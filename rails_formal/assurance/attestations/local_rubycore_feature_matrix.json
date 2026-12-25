@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/rubycore_feature_matrix.json",
+  "artifact_sha256": "36eba41b7e55630fa85c27495c84420e298e45bb28667c918c970c0bbb7d0aa3",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/rubycore_feature_matrix.json",
+    "artifact_sha256": "36eba41b7e55630fa85c27495c84420e298e45bb28667c918c970c0bbb7d0aa3",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby40-x64\\\\bin\\\\ruby.exe tools/rubycore_feature_matrix.rb matrix --ruby C:\\\\Ruby40-x64\\\\bin\\\\ruby.exe --output external_evaluations/rubycore_ruby4_matrix/report.json",
+    "commit": "a19ec04c70357be7d97696f270efc44159bc439c",
+    "exit_code": 0,
+    "input": "tools/rubycore_feature_matrix.rb",
+    "input_sha256": "e34aed8a4ee0ce6790f8cedcb0552bf42622d822d54085a8e640180e21d2d814",
+    "dependencies": {
+      "lib/rails_formal/rubycore_feature_inventory.rb": "e242e9c442bf50407e9e3845eef0f9ccf09ed9706029dfd8c61e38a78c60c885",
+      "rails_formal/assurance/rubycore_feature_inventory.json": "1ea6365ae7c477fb05dcb188ae097364c9dde329302ce05ddb885b1a4db8e96d",
+      "vendor/ruby-lean/VERSION": "a37f9fe7bd3fa9d73c6b5c339b56943e53f5e080499527175cf537b71a836c01"
+    },
+    "environment_artifacts": {
+      "vendor/ruby-lean/ruby-lean/.lake/build/bin/rubycore.exe": {
+        "sha256": "b446cb10d95a41eeb83016e81c874431ac3288c1c58c6ba46a9ae0938d99d9a1",
+        "platform": "x64-mingw-ucrt",
+        "source_snapshot": "vendor/ruby-lean/SOURCE_SNAPSHOT.json",
+        "source_snapshot_sha256": "e35a9d37353d7605053e528eae6829fd9f4055a80930139f8436c1309167f66d",
+        "generator": "lake build rubycore"
+      }
+    },
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": null,
+      "assertions": null,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "exit_code"
+    }
+  },
+  "signature": "EyVWmwNb5xmMmEtgwANB+2i8MI0HQTePAyLNmKh/8WmFj+xkwVb9e8yyt5mm4LejdaKYky4ahb4zUAuQZAzTAw=="
+}

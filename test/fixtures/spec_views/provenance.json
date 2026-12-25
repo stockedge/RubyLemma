@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "R1",
+      "statement": "Used leave must never exceed the annual total.",
+      "intent_kind": "approved",
+      "approved": true,
+      "approver": "requirements-review-board",
+      "version": "2.0.0",
+      "path": "test/fixtures/spec_views/provenance/requirement.md",
+      "sha256": "2c45deec8bfb9253254198b153c57b00d459b77f353a969e24e3e349000ee07e"
+    }
+  ],
+  "specs": [
+    {
+      "id": "S1",
+      "label": "within_balance specification",
+      "requirement_ids": [
+        "R1"
+      ],
+      "version": "2.0.0",
+      "formal": "used <= total",
+      "path": "test/fixtures/spec_views/provenance/spec.policy",
+      "sha256": "28dae62998c3a97d4231c3f00f41a40237a1906dae65fa9bfc96abc63a429f18",
+      "approver": "requirements-review-board",
+      "approved": true
+    }
+  ],
+  "tests": [
+    {
+      "id": "T1",
+      "label": "within_balance test",
+      "spec_ids": [
+        "S1"
+      ],
+      "path": "test/fixtures/spec_views/provenance/model_test.rb",
+      "sha256": "45b3a6509650ce4d798e33b025d4b2e7ead79ee6c9fb032ff800ca4464d5238b",
+      "version": "1.0.0"
+    }
+  ],
+  "code": [
+    {
+      "id": "C1",
+      "label": "within_balance implementation",
+      "test_ids": [
+        "T1"
+      ],
+      "path": "test/fixtures/spec_views/provenance/model.rb",
+      "sha256": "df8a121a345203b4e89402e8167d96cb2bb8830ed5185cddf10e0cbd505a90ae",
+      "version": "1.0.0"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "K1",
+      "label": "within_balance contract",
+      "spec_ids": [
+        "S1"
+      ],
+      "path": "test/fixtures/spec_views/provenance/contract.json",
+      "sha256": "d95dda5a649efc0b6d67377432b281c902adf6027db5dd74cd803df4fba1f963",
+      "version": "1.0.0",
+      "assumptions": [
+        "annual total is nonnegative"
+      ]
+    }
+  ],
+  "proofs": [
+    {
+      "id": "P1",
+      "label": "within_balance fixture theorem",
+      "spec_ids": [
+        "S1"
+      ],
+      "contract_ids": [
+        "K1"
+      ],
+      "path": "test/fixtures/spec_views/provenance/proof.lean",
+      "sha256": "9e9fca96048147f7a6af4d4562bd9762d578425e4e4290f058cb662d90cc4fb5",
+      "version": "1.0.0",
+      "assumptions": [
+        "Lean fixture only; not imported into the project proof audit"
+      ]
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "X1",
+      "label": "open balance counterexample",
+      "spec_ids": [
+        "S1"
+      ],
+      "path": "test/fixtures/spec_views/provenance/counterexample.json",
+      "sha256": "90267a89511054a2919eed211ebf33b2bc4efe66d20a53f44bf239f26e60b27b",
+      "version": "1.0.0"
+    }
+  ],
+  "contradictions": []
+}

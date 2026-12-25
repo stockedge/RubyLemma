@@ -1,0 +1,209 @@
+{
+  "commit": "2a928f79fa9a1a2f008f34b87aa10ce7cb37a1fc",
+  "criteria": [
+    "98.C1",
+    "98.C2",
+    "98.C3"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "57b6b3067e4e2d0282e711abb51abe18d57881958016d2062c09d1d226c0f025",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "ML50.Relational"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e16779f53e68aa5ee9607aa9f61827782a13a38df2facfdf5ec10444c0c60006",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "tools/ml50_relational.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f616aa676d62caf0962bdf90960526e5cec189c0fd9fb139728e3e7629898ffc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "sqlite": "3.54.1",
+  "gem": "2.10.2",
+  "dialect": "SQLite STRICT",
+  "ddl": "CREATE TABLE items (id INTEGER PRIMARY KEY, k INTEGER, amount INTEGER) STRICT;\nCREATE TABLE tags (id INTEGER PRIMARY KEY, k INTEGER) STRICT;\n",
+  "isolation": "private in-memory database, BEGIN IMMEDIATE, read_uncommitted=0, single connection",
+  "join": "FROM items i INNER JOIN tags t ON i.k = t.k",
+  "predicates": [
+    "",
+    " WHERE NOT (i.amount = 0)"
+  ],
+  "order": " ORDER BY i.amount ASC NULLS FIRST, i.id ASC, t.id ASC",
+  "enumeration": "exhaustive, deterministic",
+  "keys": [
+    null,
+    -1,
+    0
+  ],
+  "amounts": [
+    null,
+    -1,
+    0,
+    1
+  ],
+  "inputs": 1296,
+  "truth_table_pairs": 9,
+  "cases": {
+    "empty": 560,
+    "null_only": 142,
+    "unknown": 226,
+    "duplicates": 208,
+    "filtered_nonempty": 424,
+    "mixed_null_order": 84
+  },
+  "inputs_sha256": "9d4fd9e73a9d6781b867950bbe4470959c9106461f39b4ed7425ccddefbce30a",
+  "mutations": {
+    "null_equal": {
+      "input": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "actual": [
+        [],
+        [
+          0,
+          0,
+          null
+        ]
+      ],
+      "mutant": [
+        [
+          [
+            1,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            null
+          ],
+          [
+            2,
+            1,
+            null
+          ],
+          [
+            2,
+            2,
+            null
+          ]
+        ],
+        [
+          4,
+          0,
+          null
+        ]
+      ]
+    },
+    "distinct": {
+      "input": [
+        null,
+        null,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "actual": 2,
+      "mutant": 1
+    }
+  },
+  "files": {
+    "formal/ML50/Relational.lean": "8cfc549ef2c3844026a6265995046fbe72bc1d692bf33225ac4d8303f0929c79",
+    "formal/ML50/ExtendedIR.lean": "f0d171ebf577c898a6fe38cd5c15cca2cc194f3ce924ff19f3ccd71748f7ea5d",
+    "tools/ml50_relational.lean": "a2c5198f60b0814daf1dc3c0146140640005d229e08f699e2f711ec6a6dd9631",
+    "tools/ml50_relational.rb": "05bb55017055a75fe1235ade439a5a5fab87aa65aee926eb6f8f5ac18441b562",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "test/ml50_relational_test.rb": "e09ddea029d2ee3a028b0163eeab58c66cbe5bd036311d38dc8b5cd482f45297",
+    ".github/workflows/ml50-profiles.yml": "9ded20379e05a8bfcb3a834edc2b4cba921373915f9da679de8a3acc0fa95ff4"
+  },
+  "axioms": [
+    "'ML50.ExtendedIR.Relational.where_and' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Relational.unknown_not_selected' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Relational.pushdown' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Relational.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Relational.order_preserves_bag' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Relational.empty_aggregate' does not depend on any axioms",
+    "'ML50.ExtendedIR.Relational.aggregate_perm' depends on axioms: [propext, Quot.sound]",
+    "'ML50.ExtendedIR.Relational.query_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "statements": {
+    "where_and": "ML50.ExtendedIR.Relational.where_and (a b : SqlBool) : accepted (sqlAnd a b) = (accepted a && accepted b)",
+    "unknown_not_selected": "ML50.ExtendedIR.Relational.unknown_not_selected (x : Cell) :\n  accepted (equal none x) = false ∧ accepted (negated (equal none x)) = false",
+    "pushdown": "ML50.ExtendedIR.Relational.pushdown (p : Item → SqlBool) (items : List Item) (tags : List Tag) :\n  spec p items tags = nested p items tags",
+    "sorted": "ML50.ExtendedIR.Relational.sorted (rows : List Joined) : List.Pairwise (fun a b => lessEqual a b = true) (ordered rows)",
+    "order_preserves_bag": "ML50.ExtendedIR.Relational.order_preserves_bag (rows : List Joined) (row : Joined) :\n  List.count row (ordered rows) = List.count row rows",
+    "empty_aggregate": "ML50.ExtendedIR.Relational.empty_aggregate : aggregate [] = { countAll := 0, countAmount := 0, total := none }",
+    "aggregate_perm": "ML50.ExtendedIR.Relational.aggregate_perm {xs ys : List Joined} (h : xs.Perm ys) : aggregate xs = aggregate ys",
+    "query_preservation": "ML50.ExtendedIR.Relational.query_preservation (p : Item → SqlBool) (items : List Item) (tags : List Tag) :\n  (ordered (spec p items tags), aggregate (spec p items tags)) =\n    (ordered (nested p items tags), aggregate (nested p items tags))"
+  },
+  "trusted": [
+    "Lean.kernel",
+    "Lean.runtime",
+    "SQLite",
+    "Ruby"
+  ],
+  "limitations": [
+    "fixed_query_templates",
+    "no_concurrent_clients",
+    "no_other_dialects",
+    "bounded_SQLite_integers",
+    "mathematical_Int_model",
+    "SQL_parser_unproved"
+  ],
+  "clean_replay": {
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 98\n\n# Running:\n\n............................................................\n\nFinished in 16.954759s, 3.5388 runs/s, 44.6482 assertions/s.\n\n60 runs, 757 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

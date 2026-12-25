@@ -1,0 +1,42 @@
+import ML50.VisualBasic
+open ML50.ExtendedIR.VisualBasic
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms empty_equivalent
+#print axioms binary_case
+#print axioms absent_skips
+#print axioms overflow_first
+#print axioms zero_units
+#print axioms minimum_overflow
+#print axioms exact_half_bound
+#print axioms division_distinct
+#print axioms decision_correct
+#check source_matches
+#check empty_equivalent
+#check binary_case
+#check absent_skips
+#check overflow_first
+#check zero_units
+#check minimum_overflow
+#check exact_half_bound
+#check division_distinct
+#check decision_correct
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [code, amount, adj, units] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "bad input")
+    let key := if code == "_" then none else some (if code == "-" then "" else code)
+    let value := if amount == "_" then none else some amount.toInt!
+    match run lowered key value adj.toInt! units.toInt! with
+    | .missing => IO.println "missing"
+    | .denied => IO.println "deny"
+    | .overflow => IO.println "OverflowException"
+    | .divideByZero => IO.println "DivideByZeroException"
+    | .decision allow whole => IO.println ((if allow then "allow " else "deny ") ++ toString whole)

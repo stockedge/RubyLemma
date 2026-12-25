@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "workflow": "native_evidence_failed_tool_run",
+  "translation_scope": {
+    "included": [
+      "CDigest.fixture_digest",
+      "NativeAuth.allowed?"
+    ],
+    "excluded": [
+      "Gem internal implementations beyond the neutral stand-ins",
+      "Rails middleware and ActiveRecord callbacks",
+      "Database concurrency internals"
+    ]
+  },
+  "observation_scope": {
+    "observed_state": [
+      "digest return value",
+      "authorization decision"
+    ],
+    "observed_operations": [
+      "CDigest.fixture_digest",
+      "NativeAuth.allowed?"
+    ],
+    "out_of_scope": [
+      "C/Rust memory safety beyond the declared FFI boundary",
+      "network/clock/job side effects"
+    ]
+  },
+  "declared_unsupported": [
+    {
+      "gem": "PolicyGuard",
+      "reason": "Ruby dependency is audited by the separate contract-test fixture."
+    },
+    {
+      "gem": "rack",
+      "reason": "Framework boundary; no business predicate is assumed."
+    }
+  ],
+  "revalidation": {
+    "expected_versions": {
+      "CDigest": "2.0.1",
+      "NativeAuth": "1.2.3",
+      "PolicyGuard": "0.9.0",
+      "rack": "2.2.8"
+    },
+    "checked_at": "2026-12-10T09:15:15Z"
+  },
+  "dependencies": [
+    {
+      "id": "dep:c_digest",
+      "gem": "CDigest",
+      "version": "2.0.1",
+      "operation": "fixture_digest",
+      "native_calls": [
+        "fixture_digest"
+      ],
+      "source_paths": [
+        "test/fixtures/contracts/c_digest_stub.c"
+      ],
+      "language": "c",
+      "return_domain": "int_range",
+      "effect_frame": "pure_return_only",
+      "effect_contract": {
+        "normal": {
+          "description": "returns a deterministic 32-bit hash",
+          "return": "int_range"
+        },
+        "exceptions": [],
+        "side_effects": [],
+        "nondeterminism": {
+          "present": false,
+          "sources": []
+        },
+        "callbacks": [],
+        "thread_safety": "reentrant"
+      },
+      "contract": {
+        "status": "proved",
+        "predicate_quint": null,
+        "proof_ref": "cbmc:fixture_digest",
+        "evidence_refs": [
+          "real_tool_run:cbmc:fixture_digest"
+        ]
+      },
+      "proof_obligations": [
+        {
+          "id": "cbmc.memory_bounds",
+          "kind": "cbmc_property",
+          "proposition": "for every buffer length 0..4, fixture_digest dereferences only bytes[0, length)",
+          "boundary_aspects": [
+            "argument_types",
+            "memory_ownership",
+            "symbols"
+          ]
+        },
+        {
+          "id": "cbmc.deliberately_failing_vector",
+          "kind": "cbmc_assertion",
+          "proposition": "fixture_digest(\"abc\", 3) equals the deliberately false 0xdeadbeef value",
+          "boundary_aspects": [
+            "return_type"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dep:native_auth_allowed",
+      "gem": "NativeAuth",
+      "version": "1.2.3",
+      "operation": "NativeAuth.allowed?",
+      "native_calls": [
+        "NativeAuth.allowed?"
+      ],
+      "source_paths": [
+        "test/fixtures/contracts/native_auth_source.rb"
+      ],
+      "language": "rust",
+      "return_domain": "bool",
+      "effect_frame": "pure_return_only",
+      "effect_contract": {
+        "normal": {
+          "description": "returns a boolean authorization decision",
+          "return": "bool"
+        },
+        "exceptions": [],
+        "side_effects": [],
+        "nondeterminism": {
+          "present": false,
+          "sources": []
+        },
+        "callbacks": [],
+        "thread_safety": "stateless"
+      },
+      "contract": {
+        "status": "proved",
+        "predicate_quint": "allowed implies actor != applicant",
+        "proof_ref": "kani:NativeAuth.allowed?",
+        "evidence_refs": [
+          "real_tool_run:kani:NativeAuth.allowed?"
+        ]
+      },
+      "proof_obligations": [
+        {
+          "id": "kani.no_self_approval",
+          "kind": "kani_harness",
+          "proposition": "for every u64 id, allowed(id, id) is false",
+          "boundary_aspects": [
+            "argument_types",
+            "return_type",
+            "symbols"
+          ]
+        },
+        {
+          "id": "kani.inequality",
+          "kind": "kani_harness",
+          "proposition": "for every pair of u64 values (actor, applicant), allowed(actor, applicant) equals (actor != applicant)",
+          "boundary_aspects": [
+            "return_type"
+          ]
+        }
+      ]
+    }
+  ],
+  "target_commit": "635cdb177190df00e7715093cebc5cdbb8fb6af8"
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "protocol": {
+    "randomized_order": true,
+    "order_control": "counterbalanced",
+    "counterbalanced_order": true,
+    "prior_experience_recorded": true,
+    "prior_experience_control": "stratified_by_years_of_rails_experience",
+    "prior_experience_balanced": true,
+    "review_procedure": {
+      "approved": true,
+      "kind": "task_based_walkthrough",
+      "artifact": "review/leave-approval-walkthrough.md",
+      "reviewer": "requirements-review-board",
+      "checkbox_only": false
+    },
+    "negative_effects_reported": true,
+    "proxies_forbidden": true
+  },
+  "groups": {
+    "code_only": {
+      "participants": 6,
+      "participant_ids": ["c1", "c2", "c3", "c4", "c5", "c6"],
+      "prior_experience_years": [1, 2, 2, 4, 6, 8]
+    },
+    "spec_view": {
+      "participants": 6,
+      "participant_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "prior_experience_years": [1, 2, 3, 4, 6, 8]
+    }
+  },
+  "tasks": [
+    {
+      "id": "t1_approval_balance",
+      "answers": {
+        "code_only": [true, false, true, true, false, true],
+        "spec_view": [true, true, true, true, true, true]
+      },
+      "durations_seconds": {
+        "code_only": [42, 55, 38, 61, 49, 44],
+        "spec_view": [31, 28, 35, 30, 29, 33]
+      },
+      "impact_predictions": {
+        "code_only": [true, false, true, false, true, false],
+        "spec_view": [true, true, true, true, true, false]
+      },
+      "incident_answers": {
+        "code_only": [true, false, false, true, false, true],
+        "spec_view": [true, true, true, true, true, true]
+      },
+      "incident_diagnosis_seconds": {
+        "code_only": [120, 190, 170, 140, 210, 155],
+        "spec_view": [80, 75, 90, 85, 70, 95]
+      }
+    },
+    {
+      "id": "t2_denial_effect",
+      "answers": {
+        "code_only": [true, true, false, true, false, true],
+        "spec_view": [true, true, true, true, true, true]
+      },
+      "durations_seconds": {
+        "code_only": [37, 44, 51, 39, 58, 40],
+        "spec_view": [25, 26, 27, 31, 24, 29]
+      },
+      "impact_predictions": {
+        "code_only": [true, true, false, true, false, true],
+        "spec_view": [true, true, true, true, true, true]
+      },
+      "incident_answers": {
+        "code_only": [false, true, false, true, false, false],
+        "spec_view": [true, true, true, true, true, true]
+      },
+      "incident_diagnosis_seconds": {
+        "code_only": [160, 140, 180, 150, 200, 170],
+        "spec_view": [70, 65, 75, 80, 60, 85]
+      }
+    }
+  ],
+  "negative_effects": [
+    "Spec-view participants reported a steeper learning curve on the first task.",
+    "The state diagram was misleading when callbacks were outside the model."
+  ],
+  "limitations": [
+    "Neutral repository fixture, not a production customer study.",
+    "Six participants per group cannot support a significance claim.",
+    "Task order was counterbalanced but not every sequence appeared equally often."
+  ]
+}

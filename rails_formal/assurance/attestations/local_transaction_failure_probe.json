@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/transaction_failure_probe.json",
+  "artifact_sha256": "845af48c63e15f55abae8008e10a3f3f8bef0074014ddc772f24d4e4c5182e74",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/transaction_failure_probe.json",
+    "artifact_sha256": "845af48c63e15f55abae8008e10a3f3f8bef0074014ddc772f24d4e4c5182e74",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "ruby rails_example/test/transaction_failure_probe.rb",
+    "commit": "6e80870634e7f767ed48a4a210907534472ba8a9",
+    "exit_code": 0,
+    "input": "rails_example/test/transaction_failure_probe.rb",
+    "input_sha256": "78d2711b41bbf93be10100aff0965d7f847fa22f6e58b30315ddab57bee2a961",
+    "dependencies": {
+      "test/fixtures/contracts/rails_transaction_stages.json": "632e95cb6f3e2034010d31ccb904a756e90da4ff559aeffe89e4307c7a95fd25",
+      "rails_example/Gemfile.lock": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": null,
+      "assertions": null,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "exit_code"
+    }
+  },
+  "signature": "rDeVKI2DfXu3ZBNpt3v5wOAtzKDICiIJ07aKOYodpnPh49LKUc32YQEk6iAXDVwcMdY4ArQ8zOBPiVKKoBAWAg=="
+}

@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "kind": "specyomi_w200_minitest_spec_expectation_evidence",
+  "issue_id": 200,
+  "work_id": "W-RF03.1",
+  "feature_id": "minitest_spec_equality_expectations",
+  "status": "partial_increment",
+  "issue_state_at_check": "closed",
+  "tested_head": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+  "canonical_main_sha": "823439dcf0af7b923877d23efbb75f7066140c69",
+  "head_behind_main_commits": 2,
+  "dirty_worktree": true,
+  "source_sha256": {
+    "lib/rails_formal/rspec_expectation_extractor.rb": "395a272b7a53c4f70c3c8230be34c4c94123d931f26621c445e8470e2ab12b7c",
+    "test/rspec_minitest_extended_extractor_test.rb": "6d5d05b1615d922958856ee06afa44c44d4be5198c77207bc57d6946d1375f9f"
+  },
+  "behavior": {
+    "supported": [
+      "_(actual).must_equal(expected)",
+      "_(actual).wont_equal(expected)",
+      "assert_equal inside Minitest::Spec it blocks",
+      "_(actual).must_be_empty / wont_be_empty",
+      "_(actual).must_be_nil / wont_be_nil",
+      "_(actual).must_include(item) / wont_include(item)",
+      "_(actual).must_be_kind_of(Class) / wont_be_kind_of(Class)",
+      "_(actual).must_match(regexp) / wont_match(regexp)",
+      "_(actual).must_respond_to(symbol) / wont_respond_to(symbol)",
+      "_(actual).must_be(operator, literal) / wont_be(operator, literal) for ==, !=, <, <=, >, >=",
+      "_(...) with a block followed by must_raise(ExceptionClass); observed exception class is captured from the returned exception",
+      "must_throw with a block and literal symbol; records caught return value",
+      "must_be_silent with a block; records the Minitest assertion boolean and execution status",
+      "must_output with at most two static nil/string/regexp expectations; captured stdout and stderr are stored separately from expected values",
+      "must_be_close_to / must_be_within_delta / must_be_within_epsilon with static numeric arguments; IR distinguishes absolute vs relative tolerance",
+      "must_be_same_as with statically supported literal expectations; identity semantics are retained separately from equality",
+      "must_pattern_match for a single literal subject and simple literal/constant/array/hash pattern; pattern source and subject are retained",
+      "path_must_exist / path_wont_exist with a literal path; path, existence polarity, and pass/fail are retained",
+      "wont_pattern_match for the same admitted simple pattern form",
+      "must_be / wont_be for allowlisted standard predicate operators empty?, zero?, positive?, negative?, even?, odd?, nil?",
+      "assert_predicate / refute_predicate for literal subjects or statically analyzable target calls with literal arguments and allowlisted standard predicates; runtime records the predicate result, while dynamic predicate names and custom predicates remain unsupported"
+    ],
+    "unsupported_example": "_(actual).must_be_empty remains marked unsupported even when runtime instrumentation observes its result",
+    "runtime_observation": "Minitest::Expectation target, expected argument, example context, status, and callsite are observed for supported equality and selected known matcher methods",
+    "counterexample": "must_equal with actual 5 and expected 6 is retained as a failed runtime observation; a dynamic expected expression is runtime-observed but classified unsupported_expected_expression and excluded from success; must_raise(TypeError) receiving ArgumentError remains a failed runtime observation with expected TypeError preserved; a block printing output makes must_be_silent fail and remains a failed observation; must_output(\"right\") against stdout \"wrong\" is recorded failed with captured streams; equal-content distinct string literals fail must_be_same_as while same immediate integer values pass; an array pattern mismatch is failed, while capture-variable pattern is kept unsupported even though the runtime assertion passed; path_wont_exist on an existing file and wont_be :empty? on an empty array are failed runtime observations",
+    "wont_variant_matrix": {
+      "methods": [
+        "wont_be",
+        "wont_be_close_to",
+        "wont_be_within_delta",
+        "wont_be_within_epsilon",
+        "wont_be_same_as",
+        "wont_be_empty",
+        "wont_be_instance_of",
+        "wont_be_kind_of",
+        "wont_be_nil",
+        "wont_equal",
+        "wont_include",
+        "wont_match",
+        "wont_respond_to"
+      ],
+      "all_extracted": true,
+      "all_runtime_observed": true,
+      "all_passed": true,
+      "negative_polarity_preserved": true
+    },
+    "observation_difference": "For extracted minitest_spec expectations, any runtime outcome other than passed sets observation_differs_from_expectation=true; passed calls set false. Unsupported extraction statuses are not promoted.",
+    "must_raise_counterexample": "For must_raise(TypeError) with block raising ArgumentError('different type'), observed_exception and runtime_evidence preserve ArgumentError and its message; Minitest's assertion outcome remains failed.",
+    "aliases": [
+      "_(value)",
+      "value(value)",
+      "expect(value)"
+    ]
+  },
+  "commands": [
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/minitest_spec_(equality|failed)/'",
+      "exit_code": 0,
+      "runs": 2,
+      "assertions": 17,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -c lib/rails_formal/rspec_expectation_extractor.rb",
+      "exit_code": 0
+    },
+    {
+      "command": "ruby -c test/rspec_minitest_extended_extractor_test.rb",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/minitest_spec_(must_raise|equality|failed)/'",
+      "exit_code": 0,
+      "runs": 3,
+      "assertions": 23,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/minitest_spec_(must_raise|must_throw|must_be_silent)/'",
+      "exit_code": 0,
+      "runs": 3,
+      "assertions": 18,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/minitest_spec_must_output/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/minitest_spec_must_output/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/numeric_tolerance_and_identity/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 5,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/pattern_match_records_only_simple/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/path_expectations_capture/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/pattern_match_records_only_simple/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/wont_matcher_matrix/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/failed_equality|must_raise_records|must_output_records|path_expectations_capture|wont_matcher_matrix/'",
+      "exit_code": 0,
+      "runs": 5,
+      "assertions": 37,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/must_raise_records/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 11,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/must_raise_records/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 11,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb -n '/value_and_expect_aliases/'",
+      "exit_code": 0,
+      "runs": 1,
+      "assertions": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb",
+      "exit_code": 0,
+      "runs": 30,
+      "assertions": 852,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_minitest_extended_extractor_test.rb",
+      "exit_code": 0,
+      "runs": 31,
+      "assertions": 859,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/rspec_expectation_extractor_test.rb",
+      "exit_code": 0,
+      "runs": 24,
+      "assertions": 888,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "formal_proof": {
+    "lean_theorem_added": false,
+    "status": "not applicable to runtime expectation extraction; no Lean proof claim is made"
+  },
+  "counterexamples": [
+    "must_equal(actual: 5, expected: 6) is reported failed with both operands preserved",
+    "refute_predicate on a negative integer records false while passing; a dynamic predicate name and an application-defined predicate remain unsupported despite passing runtime assertions"
+  ],
+  "limits": [
+    "assert_predicate/refute_predicate support covers literal subjects and a fixed standard-predicate allowlist; dynamic subjects and custom predicates remain unsupported",
+    "Most Minitest 6.1 Spec expectation methods are now covered for statically admitted arguments; must_be/wont_be predicate support is allowlisted to standard side-effect-free predicates",
+    "Dynamic expectations and unsupported pattern shapes remain marked unsupported",
+    "Project-wide nine-capability objective remains incomplete"
+  ]
+}

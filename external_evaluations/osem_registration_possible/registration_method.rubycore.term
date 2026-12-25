@@ -1,0 +1,40 @@
+RubyCore.Expr.def'
+    "registration_possible?"
+    [RubyCore.Param.req "require_registration",
+     RubyCore.Param.req "state",
+     RubyCore.Param.req "max_attendees",
+     RubyCore.Param.req "registration_count"]
+    (RubyCore.Expr.seq
+      [RubyCore.Expr.if'
+         (RubyCore.Expr.send
+           (some (RubyCore.Expr.seq
+              [RubyCore.Expr.vasgn
+                 (RubyCore.VarKind.lvar)
+                 "__dt_t1"
+                 (RubyCore.Expr.var (RubyCore.VarKind.lvar) "require_registration"),
+               RubyCore.Expr.if'
+                 (RubyCore.Expr.var (RubyCore.VarKind.lvar) "__dt_t1")
+                 (RubyCore.Expr.send
+                   (some (RubyCore.Expr.var (RubyCore.VarKind.lvar) "state"))
+                   "=="
+                   [RubyCore.Expr.str "confirmed"]
+                   none)
+                 (some (RubyCore.Expr.var (RubyCore.VarKind.lvar) "__dt_t1"))]))
+           "!"
+           []
+           none)
+         (RubyCore.Expr.ret (some (RubyCore.Expr.fls)))
+         none,
+       RubyCore.Expr.if'
+         (RubyCore.Expr.send
+           (some (RubyCore.Expr.var (RubyCore.VarKind.lvar) "max_attendees"))
+           "nil?"
+           []
+           none)
+         (RubyCore.Expr.ret (some (RubyCore.Expr.tru)))
+         none,
+       RubyCore.Expr.send
+         (some (RubyCore.Expr.var (RubyCore.VarKind.lvar) "registration_count"))
+         "<"
+         [RubyCore.Expr.var (RubyCore.VarKind.lvar) "max_attendees"]
+         none])

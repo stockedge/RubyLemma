@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/g4_review_34_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/g4_review_34_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-12T15:01:33Z",
+  "finished_at": "2026-12-12T15:01:33Z",
+  "duration_seconds": 0.419,
+  "commit": "d06525792dda91a170003526fe9e9d9d4d1cf9d6",
+  "dirty_worktree": true,
+  "worktree": {
+    "before": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/attestations/clean_g_gate_matrix.json",
+        "M rails_formal/assurance/attestations/clean_pbt_strengthened.json",
+        "M rails_formal/assurance/attestations/clean_verification_portfolio.json",
+        "M rails_formal/assurance/attestations/g4_review_34.json",
+        "M rails_formal/assurance/attestations/g_gate_matrix.json",
+        "M rails_formal/assurance/attestations/g_gate_sync.json",
+        "M rails_formal/assurance/criterion_contracts.json",
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/clean/g_gate_matrix.json",
+        "M rails_formal/assurance/runs/clean/pbt_strengthened.json",
+        "M rails_formal/assurance/runs/clean/verification_portfolio.json",
+        "M rails_formal/assurance/runs/local/g4_review_34.json",
+        "M rails_formal/assurance/runs/local/g_gate_matrix.json",
+        "M rails_formal/assurance/runs/local/g_gate_sync.json",
+        "rails_formal/assurance/runs/local/g_gate_matrix.next.json",
+        "tmp_bootstrap_g1.rb",
+        "tmp_bootstrap_g3matrix.rb",
+        "tmp_fix_30g3.rb",
+        "tmp_rebind_g5_g4.rb"
+      ]
+    },
+    "after": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/attestations/clean_g_gate_matrix.json",
+        "M rails_formal/assurance/attestations/clean_pbt_strengthened.json",
+        "M rails_formal/assurance/attestations/clean_verification_portfolio.json",
+        "M rails_formal/assurance/attestations/g4_review_34.json",
+        "M rails_formal/assurance/attestations/g_gate_matrix.json",
+        "M rails_formal/assurance/attestations/g_gate_sync.json",
+        "M rails_formal/assurance/criterion_contracts.json",
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/clean/g_gate_matrix.json",
+        "M rails_formal/assurance/runs/clean/pbt_strengthened.json",
+        "M rails_formal/assurance/runs/clean/verification_portfolio.json",
+        "M rails_formal/assurance/runs/local/g4_review_34.json",
+        "M rails_formal/assurance/runs/local/g_gate_matrix.json",
+        "M rails_formal/assurance/runs/local/g_gate_sync.json",
+        "rails_formal/assurance/runs/local/g_gate_matrix.next.json",
+        "tmp_bootstrap_g1.rb",
+        "tmp_bootstrap_g3matrix.rb",
+        "tmp_fix_30g3.rb",
+        "tmp_rebind_g5_g4.rb"
+      ]
+    }
+  },
+  "input": "test/g4_review_34_test.rb",
+  "input_sha256": "a3a64136ffd2058532c6ac680b55a26d585e90dc08034ecce476ab21d61c59a7",
+  "dependencies": {
+    "rails_formal/assurance/g4_review_34.json": "c2ef889b6508b8742c38c7e860a6bb8f21b089766ba46e4c82fa19d206d3b901"
+  },
+  "stdout_sha256": "f201fb14369830d90de43e9b60160e1a38269fc838445bf425886f8295e4cdd0",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 16524\n\n# Running:\n\n.\n\nFinished in 0.001467s, 681.8957 runs/s, 24548.2441 assertions/s.\n\n1 runs, 36 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 1,
+    "assertions": 36,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "tool_versions": {
+    "ruby": "3.4.13",
+    "lean": "4.36.0"
+  },
+  "environment": {}
+}

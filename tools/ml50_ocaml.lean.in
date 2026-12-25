@@ -1,0 +1,45 @@
+import ML50.OCaml
+open ML50.ExtendedIR.OCaml
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms machine_range
+#print axioms charge_wrap
+#print axioms anonymous_trace
+#print axioms negative_stops
+#print axioms admin_trace
+#print axioms member_trace
+#print axioms cap_reorder
+#check source_matches
+#check machine_range
+#check charge_wrap
+#check anonymous_trace
+#check negative_stops
+#check admin_trace
+#check member_trace
+#check cap_reorder
+
+def parseRequest (s : String) : Option Request := do
+  if s == "A" then return .anonymous
+  let [tag,raw] := s.splitOn " " | none
+  let n ← raw.toInt?
+  if n < -4611686018427387904 || n > 4611686018427387903 then none
+  else if tag == "M" then return .member n
+  else if tag == "D" then return .admin n
+  else none
+
+def render (s : String) : String :=
+  match parseRequest s with
+  | none => "invalid"
+  | some r =>
+    let (code,fee,trace) := observe lowered r
+    s!"{code} {fee} {trace}"
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    IO.println (render line.trimAscii.toString)

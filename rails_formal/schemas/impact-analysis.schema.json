@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/impact-analysis-v1.schema.json",
+  "title": "Rails Formal change impact analysis",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "base",
+    "changed_paths_source",
+    "changed_files",
+    "mapped_files",
+    "ignored_files",
+    "unmapped_files",
+    "directly_affected_nodes",
+    "affected_nodes",
+    "checks_to_run",
+    "status",
+    "graph",
+    "graph_sha256",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "rails_formal_impact_analysis"
+    },
+    "base": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changed_paths_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changed_files": {
+      "$ref": "#/definitions/pathList"
+    },
+    "mapped_files": {
+      "$ref": "#/definitions/pathList"
+    },
+    "ignored_files": {
+      "$ref": "#/definitions/pathList"
+    },
+    "unmapped_files": {
+      "$ref": "#/definitions/pathList"
+    },
+    "directly_affected_nodes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "affected_nodes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checks_to_run": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "check",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "check": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "status": {
+      "enum": [
+        "complete_for_declared_graph",
+        "partial_unmapped_changes"
+      ]
+    },
+    "graph": {
+      "type": "string",
+      "minLength": 1
+    },
+    "graph_sha256": {
+      "$ref": "#/definitions/digest"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "pathList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?!/)"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/workflow-manifest-v1.schema.json",
+  "title": "Rails Formal resumable workflow manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "workflow",
+    "contract",
+    "target",
+    "timeout_seconds",
+    "created_at",
+    "updated_at",
+    "stages",
+    "status",
+    "manifest_checksum"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_workflow_manifest" },
+    "workflow": {
+      "type": "object",
+      "required": ["name", "version", "issue", "task"],
+      "properties": {
+        "name": { "const": "rails_formal_workflow" },
+        "version": { "type": "string", "minLength": 1 },
+        "issue": { "type": "string", "minLength": 1 },
+        "task": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "contract": {
+      "type": "object",
+      "required": ["name", "version", "sha256", "stages"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/definitions/digest" },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "required": ["name", "git_repository", "commit", "commit_status", "dirty", "dirty_state", "dirty_entry_count", "dirty_entries"],
+      "properties": {
+        "name": { "type": "string" },
+        "git_repository": { "type": "boolean" },
+        "commit": { "type": ["string", "null"] },
+        "commit_status": { "enum": ["resolved", "unversioned"] },
+        "dirty": { "type": ["boolean", "null"] },
+        "dirty_state": { "enum": ["clean", "dirty", "unversioned"] },
+        "dirty_entry_count": { "type": "integer", "minimum": 0 },
+        "dirty_entries": { "type": "array" }
+      },
+      "additionalProperties": false
+    },
+    "timeout_seconds": { "type": "integer", "minimum": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "updated_at": { "type": "string", "minLength": 1 },
+    "stages": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/stageRecord" }
+    },
+    "status": { "enum": ["in_progress", "complete", "blocked"] },
+    "manifest_checksum": { "$ref": "#/definitions/digest" }
+  },
+  "definitions": {
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "nullableDigest": {
+      "oneOf": [
+        { "$ref": "#/definitions/digest" },
+        { "type": "null" }
+      ]
+    },
+    "stageRecord": {
+      "type": "object",
+      "required": [
+        "stage",
+        "status",
+        "commit",
+        "contract_sha256",
+        "input_sha256",
+        "evidence_sha256",
+        "output_sha256",
+        "artifact",
+        "dependencies",
+        "started_at",
+        "finished_at",
+        "duration_ms",
+        "reason"
+      ],
+      "properties": {
+        "stage": { "type": "string", "minLength": 1 },
+        "status": {
+          "enum": ["complete", "pending_approval", "blocked", "rejected", "failed", "timeout"]
+        },
+        "commit": { "type": ["string", "null"] },
+        "contract_sha256": { "$ref": "#/definitions/digest" },
+        "input_sha256": { "$ref": "#/definitions/digest" },
+        "evidence_sha256": { "$ref": "#/definitions/nullableDigest" },
+        "output_sha256": { "$ref": "#/definitions/nullableDigest" },
+        "artifact": { "type": ["string", "null"] },
+        "dependencies": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/digest" }
+        },
+        "started_at": { "type": "string", "minLength": 1 },
+        "finished_at": { "type": "string", "minLength": 1 },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "reason": { "type": ["string", "null"] },
+        "details": { "type": "object" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

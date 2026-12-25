@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_phase1_corpus_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.4",
+  "case_id": "lobsters_defect_19",
+  "reproduction_category": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "executed_at": "2026-12-17T00:51:22Z",
+  "classification": "ConfirmedDefect",
+  "conditions": {
+    "has_independent_spec": true,
+    "source_authenticity_verified": true,
+    "non_empty_search_space": true,
+    "before_violates_spec": true,
+    "after_resolves_same_counterexample": true,
+    "before_normal_control_passes": true,
+    "after_normal_control_passes": true,
+    "generated_regression_fails_before_passes_after": true
+  },
+  "specification": {
+    "spec_id": "SPEC-LOBSTERS-INVITE-19",
+    "statement": "InvitationsController#create must handle nil params[:email] safely without raising NoMethodError on delete_prefix.",
+    "target": "InvitationsController#create"
+  },
+  "upstream_provenance": {
+    "repository": "lobsters/lobsters",
+    "file_path": "app/controllers/invitations_controller.rb",
+    "before_commit": "af2bc9aae53e4c9ce8b945a3cc1b838e90cb6d3b",
+    "after_commit": "5826bd817bfdc99a49921c03d6490a045ae0786a",
+    "license_spdx_verified": "BSD-3-Clause",
+    "checks": {
+      "before_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_19/upstream/invitations_controller_before.rb",
+        "expected_sha256": "b1837464471d617ef6e08743bc6a6037c2a04cfe558c0d1aa00f7211a636d870",
+        "actual_sha256": "b1837464471d617ef6e08743bc6a6037c2a04cfe558c0d1aa00f7211a636d870",
+        "expected_git_blob_sha": "027b37c482e441b4911e212399886cc5cb5c814d",
+        "actual_git_blob_sha": "027b37c482e441b4911e212399886cc5cb5c814d"
+      },
+      "after_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_19/upstream/invitations_controller_after.rb",
+        "expected_sha256": "d3d9c7105192569f2b865c5d3655a63acb502b27b8ee7d3ce2e62f2f548a915d",
+        "actual_sha256": "d3d9c7105192569f2b865c5d3655a63acb502b27b8ee7d3ce2e62f2f548a915d",
+        "expected_git_blob_sha": "aaa56b36e781b6afdedce3a51f805cd1aedda913",
+        "actual_git_blob_sha": "aaa56b36e781b6afdedce3a51f805cd1aedda913"
+      }
+    }
+  },
+  "counterexample_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-17T00:51:02Z",
+    "search_space": {
+      "domain": {
+        "type": "record",
+        "fields": {
+          "email": {
+            "type": "enum",
+            "values": [
+              null,
+              "",
+              "mailto:a@example.com",
+              "b@example.com"
+            ]
+          }
+        }
+      },
+      "seed": 20261217,
+      "boundary_count": 4,
+      "random_trial_count": 2,
+      "unique_inputs_tested": 4
+    },
+    "passed_count": 3,
+    "failure_count": 1,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": {
+        "email": null
+      },
+      "initial_size_score": 0,
+      "minimized_input": {
+        "email": null
+      },
+      "minimized_size_score": 0,
+      "shrink_steps": 0,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": {
+        "error": "NoMethodError",
+        "saved_email": null
+      },
+      "expected": {
+        "error": null,
+        "saved_email": ""
+      }
+    },
+    "counterexample_sha256": "46363857cb153dc1b2f0400ee4c5df637144d8caa613675a5fa54874283dd6a8"
+  },
+  "after_fix_verification": {
+    "observed": {
+      "ok": true,
+      "observed": {
+        "error": null,
+        "saved_email": ""
+      }
+    },
+    "resolved": true
+  },
+  "normal_control": {
+    "input": {
+      "email": "mailto:ok@example.com"
+    },
+    "expected": {
+      "error": null,
+      "saved_email": "ok@example.com"
+    },
+    "before_passed": true,
+    "after_passed": true
+  },
+  "generated_regression_verification": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_regression_verification",
+    "generated_test_sha256": "aebf34c0c28ae0fb6f827d2775886021a9f51ec1f405d647f05b58c862d6878c",
+    "before_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_19/upstream/invitations_controller_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "971d602649fa852edff6263e4a0ef9abf5b7d88629e2f964680b7f4903ee3236",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "after_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_19/upstream/invitations_controller_after.rb",
+      "exit_code": 0,
+      "passed": true,
+      "stdout_sha256": "b9d1c4ef0fe75a8fdb2147222ca82ae48336dc0a4bce16e8f6f98f0776cf7fdf",
+      "stdout_summary": "1 runs, 1 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "fails_before_and_passes_after": true
+  },
+  "assurance_boundary": {
+    "execution_level": "isolated_harness_loading_verbatim_upstream_source",
+    "full_upstream_rails_app_boot": false
+  }
+}

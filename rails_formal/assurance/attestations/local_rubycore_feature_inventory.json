@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/rubycore_feature_inventory.json",
+  "artifact_sha256": "fb790278fc4ac0c39f100221b2e18208b700e16ad157f7ed74610144428c8bfa",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/rubycore_feature_inventory.json",
+    "artifact_sha256": "fb790278fc4ac0c39f100221b2e18208b700e16ad157f7ed74610144428c8bfa",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/rubycore_feature_inventory_test.rb",
+    "commit": "a19ec04c70357be7d97696f270efc44159bc439c",
+    "exit_code": 0,
+    "input": "test/rubycore_feature_inventory_test.rb",
+    "input_sha256": "a6f4c2f32eaa5c471e34fe89d3e8fc49e02014ea959da68dd585daf8fc2421dd",
+    "dependencies": {
+      "lib/rails_formal/rubycore_feature_inventory.rb": "e242e9c442bf50407e9e3845eef0f9ccf09ed9706029dfd8c61e38a78c60c885",
+      "rails_formal/assurance/rubycore_feature_inventory.json": "1ea6365ae7c477fb05dcb188ae097364c9dde329302ce05ddb885b1a4db8e96d"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 12,
+      "assertions": 68,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "5DBr7AlS6S3Y7l8TOlfowtnCWZQm7raPgBoKmq0XTG6iUQAIE7Afb7evcNqxq01sAMTCrKEH9WC4rJrE0FDIAg=="
+}

@@ -1,0 +1,1026 @@
+{
+  "commit": "0ab243abda184b7702ddc991d21006c5cdbd4764",
+  "criteria": [
+    "97.C1",
+    "97.C2",
+    "97.C3",
+    "97.C4"
+  ],
+  "versions": {
+    "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+    "sqlite3": "3.54.1",
+    "gem": "2.10.2",
+    "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "node": "v24.18.0",
+    "quint": "0.35.0"
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "23f642c823795784930392abc63c1206cdc6f2e72ba5803d766fa0d88b669c48",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "node",
+        "tools/quint/node_modules/@informalsystems/quint/dist/src/cli.js",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "eb16b5510966aa3f5ea607e5f41f799667f344fd3f47bdd81913b8e9c1a33921",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "ML50.Effects"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e16779f53e68aa5ee9607aa9f61827782a13a38df2facfdf5ec10444c0c60006",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "tools/ml50_effects.lean"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "7e94f8d91f1503cfb6bfd6455fa8bf60c9c1a1912062088b9226dcc665853d75",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "node",
+        "tools/quint/node_modules/@informalsystems/quint/dist/src/cli.js",
+        "run",
+        "test/fixtures/ml50/effects/delivery.qnt",
+        "--backend=typescript",
+        "--verbosity=1",
+        "--init",
+        "init",
+        "--invariant",
+        "safe",
+        "--seed",
+        "97",
+        "--max-steps",
+        "7",
+        "--max-samples",
+        "40"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "515a5414cdc86f7c16bd6fe6d9c9a111c4eda017351c0995a92e536761a4bfca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "node",
+        "tools/quint/node_modules/@informalsystems/quint/dist/src/cli.js",
+        "run",
+        "test/fixtures/ml50/effects/delivery.qnt",
+        "--backend=typescript",
+        "--verbosity=1",
+        "--init",
+        "buggy",
+        "--invariant",
+        "no_partial_terminal",
+        "--seed",
+        "97",
+        "--max-steps",
+        "7",
+        "--max-samples",
+        "40",
+        "--out-itf",
+        "<tmp>/buggy.itf.json"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "c59fce006aa1e1033d93cf8339f9bbf267c726e54af420f116d3d56361ae31f0",
+      "stderr_sha256": "493103dd2270fdc5b0b1614575cfa015216b7e4ed1f5b57eef9f877789242b9e"
+    },
+    {
+      "argv": [
+        "node",
+        "tools/quint/node_modules/@informalsystems/quint/dist/src/cli.js",
+        "run",
+        "test/fixtures/ml50/effects/delivery.qnt",
+        "--backend=typescript",
+        "--verbosity=1",
+        "--init",
+        "outage",
+        "--invariant",
+        "delivery_never_fails",
+        "--seed",
+        "97",
+        "--max-steps",
+        "7",
+        "--max-samples",
+        "40",
+        "--out-itf",
+        "<tmp>/outage.itf.json"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "25560b0133fbd42c47f72a811f3cde5aec2293a96a8ac18f7bb3f123721884d6",
+      "stderr_sha256": "493103dd2270fdc5b0b1614575cfa015216b7e4ed1f5b57eef9f877789242b9e"
+    }
+  ],
+  "files": {
+    "test/fixtures/ml50/effects/delivery.qnt": "ae3d1fb38a0761edbb90e1fa449d7f40a25224a732ede58976b9212b0b87ca29",
+    "formal/ML50/Effects.lean": "1e90e48bd5133e650a0412739d0cd5935b44b796eb9f20e09d34ce4f4f626dd6",
+    "formal/ML50/ExtendedIR.lean": "f0d171ebf577c898a6fe38cd5c15cca2cc194f3ce924ff19f3ccd71748f7ea5d",
+    "tools/ml50_effects.lean": "facc8fe0d11cfc661d896571cf0928c6fefc8afdf1069fe4382ec92b8d9ba2b9",
+    "tools/ml50_effects.rb": "05a282d24ff7f77814a8426532ef393baa14df4710606ce37bbb8c65cdbb5909",
+    "lib/ml50/effects.rb": "04d837eb331688eb7ad73e83e38c5a8a146a657d4600246b36ff9543c57d04e2",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "tools/quint/package-lock.json": "5bed3e398ddde0a7259dac9c1681c97cada29499b9b3e38cadfb928c4fd32a84",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "axioms": [
+    "'ML50.ExtendedIR.Effects.pure_frame' does not depend on any axioms",
+    "'ML50.ExtendedIR.Effects.insert_pure' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Effects.effect_order' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Effects.trace_order' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Effects.trace_finish' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Effects.rollback_empty' does not depend on any axioms",
+    "'ML50.ExtendedIR.Effects.partial_visible' does not depend on any axioms",
+    "'ML50.ExtendedIR.Effects.http_after_commit' does not depend on any axioms",
+    "'ML50.ExtendedIR.Effects.queue_after_http' does not depend on any axioms",
+    "'ML50.ExtendedIR.Effects.atomic_prefix_safety' does not depend on any axioms",
+    "'ML50.ExtendedIR.Effects.ordered_delivery' depends on axioms: [propext]"
+  ],
+  "statements": {
+    "pure_frame": "ML50.ExtendedIR.Effects.pure_frame (atomic : Bool) (w : World) (f : Nat → Nat) (arg : Nat) :\n  invoke atomic w (Op.pureCall f arg) = (some (f arg), w, [])",
+    "insert_pure": "ML50.ExtendedIR.Effects.insert_pure (atomic : Bool) (w : World) (before after : List Op) (f : Nat → Nat) (arg : Nat) :\n  run atomic w (before ++ Op.pureCall f arg :: after) = run atomic w (before ++ after)",
+    "effect_order": "ML50.ExtendedIR.Effects.effect_order (atomic : Bool) (w : World) (ops : List Op) :\n  (run atomic w ops).snd = List.flatMap visible ops",
+    "trace_order": "ML50.ExtendedIR.Effects.trace_order (atomic : Bool) (w : World) (events : List Event) :\n  List.map Prod.fst (trace atomic w events) = events",
+    "trace_finish": "ML50.ExtendedIR.Effects.trace_finish (atomic : Bool) (w : World) (events : List Event) :\n  (List.map Prod.snd (trace atomic w events)).getLast?.getD w = (run atomic w (List.map Op.effect events)).fst",
+    "rollback_empty": "ML50.ExtendedIR.Effects.rollback_empty : finish true Fault.secondWrite = { }",
+    "partial_visible": "ML50.ExtendedIR.Effects.partial_visible : finish false Fault.secondWrite = { durable := 1 }",
+    "http_after_commit": "ML50.ExtendedIR.Effects.http_after_commit : finish true Fault.http = { durable := 2, http := 503 }",
+    "queue_after_http": "ML50.ExtendedIR.Effects.queue_after_http : finish true Fault.queue = { durable := 2, http := 200 }",
+    "atomic_prefix_safety": "ML50.ExtendedIR.Effects.atomic_prefix_safety (fault : Fault) :\n  ((trace true { } (schedule true fault)).all fun point => safe point.snd) = true",
+    "ordered_delivery": "ML50.ExtendedIR.Effects.ordered_delivery (atomic : Bool) (fault : Fault) :\n  Event.queued ∈ schedule atomic fault →\n    schedule atomic fault = [Event.start, Event.clock, Event.read, Event.first, Event.commit, Event.sent, Event.queued]"
+  },
+  "traces": [
+    [
+      {
+        "phase": "start",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 0
+      },
+      {
+        "phase": "clock",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 0
+      },
+      {
+        "phase": "read",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 0
+      },
+      {
+        "phase": "first",
+        "durable": 0,
+        "pending": 1,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 0
+      },
+      {
+        "phase": "commit",
+        "durable": 2,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 0
+      },
+      {
+        "phase": "sent",
+        "durable": 2,
+        "pending": 0,
+        "http": 200,
+        "queued": 0,
+        "atomic": true,
+        "fault": 0
+      },
+      {
+        "phase": "queued",
+        "durable": 2,
+        "pending": 0,
+        "http": 200,
+        "queued": 1,
+        "atomic": true,
+        "fault": 0
+      }
+    ],
+    [
+      {
+        "phase": "start",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 1
+      },
+      {
+        "phase": "clock",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 1
+      },
+      {
+        "phase": "read",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 1
+      },
+      {
+        "phase": "first",
+        "durable": 0,
+        "pending": 1,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 1
+      },
+      {
+        "phase": "rollback",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 1
+      }
+    ],
+    [
+      {
+        "phase": "start",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 2
+      },
+      {
+        "phase": "clock",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 2
+      },
+      {
+        "phase": "read",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 2
+      },
+      {
+        "phase": "first",
+        "durable": 0,
+        "pending": 1,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 2
+      },
+      {
+        "phase": "commit",
+        "durable": 2,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 2
+      },
+      {
+        "phase": "http_failed",
+        "durable": 2,
+        "pending": 0,
+        "http": 503,
+        "queued": 0,
+        "atomic": true,
+        "fault": 2
+      }
+    ],
+    [
+      {
+        "phase": "start",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 3
+      },
+      {
+        "phase": "clock",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 3
+      },
+      {
+        "phase": "read",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 3
+      },
+      {
+        "phase": "first",
+        "durable": 0,
+        "pending": 1,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 3
+      },
+      {
+        "phase": "commit",
+        "durable": 2,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": true,
+        "fault": 3
+      },
+      {
+        "phase": "sent",
+        "durable": 2,
+        "pending": 0,
+        "http": 200,
+        "queued": 0,
+        "atomic": true,
+        "fault": 3
+      },
+      {
+        "phase": "queue_failed",
+        "durable": 2,
+        "pending": 0,
+        "http": 200,
+        "queued": 0,
+        "atomic": true,
+        "fault": 3
+      }
+    ],
+    [
+      {
+        "phase": "start",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 0
+      },
+      {
+        "phase": "clock",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 0
+      },
+      {
+        "phase": "read",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 0
+      },
+      {
+        "phase": "first",
+        "durable": 1,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 0
+      },
+      {
+        "phase": "commit",
+        "durable": 2,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 0
+      },
+      {
+        "phase": "sent",
+        "durable": 2,
+        "pending": 0,
+        "http": 200,
+        "queued": 0,
+        "atomic": false,
+        "fault": 0
+      },
+      {
+        "phase": "queued",
+        "durable": 2,
+        "pending": 0,
+        "http": 200,
+        "queued": 1,
+        "atomic": false,
+        "fault": 0
+      }
+    ],
+    [
+      {
+        "phase": "start",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 1
+      },
+      {
+        "phase": "clock",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 1
+      },
+      {
+        "phase": "read",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 1
+      },
+      {
+        "phase": "first",
+        "durable": 1,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 1
+      },
+      {
+        "phase": "partial",
+        "durable": 1,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 1
+      }
+    ],
+    [
+      {
+        "phase": "start",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 2
+      },
+      {
+        "phase": "clock",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 2
+      },
+      {
+        "phase": "read",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 2
+      },
+      {
+        "phase": "first",
+        "durable": 1,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 2
+      },
+      {
+        "phase": "commit",
+        "durable": 2,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 2
+      },
+      {
+        "phase": "http_failed",
+        "durable": 2,
+        "pending": 0,
+        "http": 503,
+        "queued": 0,
+        "atomic": false,
+        "fault": 2
+      }
+    ],
+    [
+      {
+        "phase": "start",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 3
+      },
+      {
+        "phase": "clock",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 3
+      },
+      {
+        "phase": "read",
+        "durable": 0,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 3
+      },
+      {
+        "phase": "first",
+        "durable": 1,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 3
+      },
+      {
+        "phase": "commit",
+        "durable": 2,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 3
+      },
+      {
+        "phase": "sent",
+        "durable": 2,
+        "pending": 0,
+        "http": 200,
+        "queued": 0,
+        "atomic": false,
+        "fault": 3
+      },
+      {
+        "phase": "queue_failed",
+        "durable": 2,
+        "pending": 0,
+        "http": 200,
+        "queued": 0,
+        "atomic": false,
+        "fault": 3
+      }
+    ]
+  ],
+  "counterexamples": [
+    {
+      "init": "buggy",
+      "invariant": "no_partial_terminal",
+      "terminal": {
+        "phase": "partial",
+        "durable": 1,
+        "pending": 0,
+        "http": 0,
+        "queued": 0,
+        "atomic": false,
+        "fault": 1
+      },
+      "steps": 4,
+      "itf": {
+        "#meta": {
+          "format": "ITF",
+          "source": "test/fixtures/ml50/effects/delivery.qnt",
+          "status": "violation"
+        },
+        "vars": [
+          "s"
+        ],
+        "states": [
+          {
+            "#meta": {
+              "index": 0
+            },
+            "s": {
+              "atomic": false,
+              "durable": {
+                "#bigint": "0"
+              },
+              "fault": {
+                "#bigint": "1"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "start",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          },
+          {
+            "#meta": {
+              "index": 1
+            },
+            "s": {
+              "atomic": false,
+              "durable": {
+                "#bigint": "0"
+              },
+              "fault": {
+                "#bigint": "1"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "clock",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          },
+          {
+            "#meta": {
+              "index": 2
+            },
+            "s": {
+              "atomic": false,
+              "durable": {
+                "#bigint": "0"
+              },
+              "fault": {
+                "#bigint": "1"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "read",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          },
+          {
+            "#meta": {
+              "index": 3
+            },
+            "s": {
+              "atomic": false,
+              "durable": {
+                "#bigint": "1"
+              },
+              "fault": {
+                "#bigint": "1"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "first",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          },
+          {
+            "#meta": {
+              "index": 4
+            },
+            "s": {
+              "atomic": false,
+              "durable": {
+                "#bigint": "1"
+              },
+              "fault": {
+                "#bigint": "1"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "partial",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "init": "outage",
+      "invariant": "delivery_never_fails",
+      "terminal": {
+        "phase": "http_failed",
+        "durable": 2,
+        "pending": 0,
+        "http": 503,
+        "queued": 0,
+        "atomic": true,
+        "fault": 2
+      },
+      "steps": 5,
+      "itf": {
+        "#meta": {
+          "format": "ITF",
+          "source": "test/fixtures/ml50/effects/delivery.qnt",
+          "status": "violation"
+        },
+        "vars": [
+          "s"
+        ],
+        "states": [
+          {
+            "#meta": {
+              "index": 0
+            },
+            "s": {
+              "atomic": true,
+              "durable": {
+                "#bigint": "0"
+              },
+              "fault": {
+                "#bigint": "2"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "start",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          },
+          {
+            "#meta": {
+              "index": 1
+            },
+            "s": {
+              "atomic": true,
+              "durable": {
+                "#bigint": "0"
+              },
+              "fault": {
+                "#bigint": "2"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "clock",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          },
+          {
+            "#meta": {
+              "index": 2
+            },
+            "s": {
+              "atomic": true,
+              "durable": {
+                "#bigint": "0"
+              },
+              "fault": {
+                "#bigint": "2"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "read",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          },
+          {
+            "#meta": {
+              "index": 3
+            },
+            "s": {
+              "atomic": true,
+              "durable": {
+                "#bigint": "0"
+              },
+              "fault": {
+                "#bigint": "2"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "1"
+              },
+              "phase": "first",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          },
+          {
+            "#meta": {
+              "index": 4
+            },
+            "s": {
+              "atomic": true,
+              "durable": {
+                "#bigint": "2"
+              },
+              "fault": {
+                "#bigint": "2"
+              },
+              "http": {
+                "#bigint": "0"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "commit",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          },
+          {
+            "#meta": {
+              "index": 5
+            },
+            "s": {
+              "atomic": true,
+              "durable": {
+                "#bigint": "2"
+              },
+              "fault": {
+                "#bigint": "2"
+              },
+              "http": {
+                "#bigint": "503"
+              },
+              "pending": {
+                "#bigint": "0"
+              },
+              "phase": "http_failed",
+              "queued": {
+                "#bigint": "0"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "safety": {
+    "seed": 97,
+    "max_steps": 7,
+    "max_samples": 40,
+    "invariant": "safe",
+    "result": "no_violation_in_sample",
+    "scope": "atomic"
+  },
+  "liveness": {
+    "status": "unproved",
+    "fairness": "none assumed for safety",
+    "assumptions_for_eventual_delivery": [
+      "fair_retry_scheduler",
+      "eventual_HTTP_recovery",
+      "available_queue"
+    ],
+    "retry_modelled": false
+  },
+  "trusted": [
+    "Lean.kernel",
+    "Lean.runtime",
+    "Quint.typescript",
+    "Ruby",
+    "SQLite",
+    "Net::HTTP",
+    "Thread::Queue"
+  ],
+  "limitations": [
+    "fixed_clock",
+    "local_HTTP",
+    "single_process_queue",
+    "isolated_database",
+    "no_production_refinement"
+  ],
+  "clean_replay": {
+    "setup": "npm ci --prefix tools/quint --ignore-scripts --no-audit --no-fund",
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 97\n\n# Running:\n\n.......................................................\n\nFinished in 14.987921s, 3.6696 runs/s, 48.3056 assertions/s.\n\n55 runs, 724 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

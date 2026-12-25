@@ -1,0 +1,6 @@
+CBMC verification fixture (neutral, deliberately failing)
+tool: cbmc
+target: fixture_digest pure return
+result: FAILED
+counterexample: length underflow writes past the caller buffer
+scope: negative fixture; this evidence must never be accepted as a proved contract

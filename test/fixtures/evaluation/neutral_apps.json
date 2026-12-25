@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "provenance": {
+    "kind": "synthetic_fixture",
+    "note": "Hand-authored schema exemplar over pinned neutral fixtures. It is not executed evidence and the report status must stay synthetic; replace each row with a real run before claiming an evaluation result."
+  },
+  "repetitions": 3,
+  "seeds": [20261208, 20261209, 20261210],
+  "applications": [
+    {
+      "id": "neutral-authorization",
+      "category": "authorization",
+      "version": "neutral-fixture-1",
+      "holdout": true,
+      "holdout_provenance": "Hand-authored independent holdout vectors kept out of the mutation set.",
+      "known_counterexamples_only": false,
+      "known_defects": ["cross-tenant-read"],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "neutral/authorization.rb",
+        "path": "test/fixtures/evaluation/neutral/authorization.rb",
+        "sha256": "48a9558a92cb576551cfe97cdd26c4f38a5728ffff38982aa5cce16d0f69f7c8"
+      },
+      "methods": {
+        "normal": { "without_translation": { "status": "passed", "defects": ["cross-tenant-read"], "mutants_killed": 3, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.55, "extraction_accuracy": 0.90 },
+                    "with_translation": { "status": "passed", "defects": ["cross-tenant-read"], "mutants_killed": 4, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.58, "extraction_accuracy": 0.92 } },
+        "pbt": { "without_translation": { "status": "passed", "defects": ["cross-tenant-read", "nil-role-allows"], "mutants_killed": 5, "mutants_total": 8, "false_positives": 1, "unknown": 0, "coverage": 0.70, "extraction_accuracy": 0.90 },
+                 "with_translation": { "status": "passed", "defects": ["cross-tenant-read", "nil-role-allows"], "mutants_killed": 6, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.74, "extraction_accuracy": 0.92 } },
+        "model": { "without_translation": { "status": "passed", "defects": ["cross-tenant-read", "archived-approval"], "mutants_killed": 6, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.76, "extraction_accuracy": 0.90 },
+                   "with_translation": { "status": "passed", "defects": ["cross-tenant-read", "archived-approval"], "mutants_killed": 7, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.80, "extraction_accuracy": 0.92 } },
+        "theorem": { "without_translation": { "status": "not_applicable", "defects": [], "mutants_killed": 0, "mutants_total": 0, "false_positives": 0, "unknown": 0, "coverage": null, "extraction_accuracy": null },
+                     "with_translation": { "status": "passed", "defects": ["cross-tenant-read", "self-approval"], "mutants_killed": 8, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.86, "extraction_accuracy": 0.92 } }
+      }
+    },
+    {
+      "id": "neutral-calculation",
+      "category": "calculation",
+      "version": "neutral-fixture-1",
+      "holdout": true,
+      "holdout_provenance": "Independent arithmetic boundary vectors and seeded random vectors.",
+      "known_counterexamples_only": false,
+      "known_defects": [],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "neutral/calculation.rb",
+        "path": "test/fixtures/evaluation/neutral/calculation.rb",
+        "sha256": "0d39c26b829c9ebd75d79f8c9b722375f976f123ad2e3002cb11a3b4437e456e"
+      },
+      "methods": {
+        "normal": { "without_translation": { "status": "passed", "defects": [], "mutants_killed": 4, "mutants_total": 9, "false_positives": 0, "unknown": 0, "coverage": 0.60, "extraction_accuracy": 0.88 },
+                    "with_translation": { "status": "passed", "defects": [], "mutants_killed": 5, "mutants_total": 9, "false_positives": 0, "unknown": 0, "coverage": 0.62, "extraction_accuracy": 0.93 } },
+        "pbt": { "without_translation": { "status": "passed", "defects": ["negative-total"], "mutants_killed": 7, "mutants_total": 9, "false_positives": 0, "unknown": 0, "coverage": 0.72, "extraction_accuracy": 0.88 },
+                 "with_translation": { "status": "passed", "defects": ["negative-total"], "mutants_killed": 8, "mutants_total": 9, "false_positives": 0, "unknown": 0, "coverage": 0.75, "extraction_accuracy": 0.93 } },
+        "model": { "without_translation": { "status": "passed", "defects": [], "mutants_killed": 6, "mutants_total": 9, "false_positives": 1, "unknown": 0, "coverage": 0.68, "extraction_accuracy": 0.88 },
+                   "with_translation": { "status": "passed", "defects": [], "mutants_killed": 7, "mutants_total": 9, "false_positives": 1, "unknown": 0, "coverage": 0.71, "extraction_accuracy": 0.93 } },
+        "theorem": { "without_translation": { "status": "not_applicable", "defects": [], "mutants_killed": 0, "mutants_total": 0, "false_positives": 0, "unknown": 0, "coverage": null, "extraction_accuracy": null },
+                     "with_translation": { "status": "passed", "defects": ["division-overflow"], "mutants_killed": 9, "mutants_total": 9, "false_positives": 0, "unknown": 0, "coverage": 0.84, "extraction_accuracy": 0.93 } }
+      }
+    },
+    {
+      "id": "neutral-approval",
+      "category": "approval",
+      "version": "neutral-fixture-1",
+      "holdout": true,
+      "holdout_provenance": "Independent approval matrix with separate requester and approver identities.",
+      "known_counterexamples_only": false,
+      "known_defects": ["self-approval"],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "neutral/approval.rb",
+        "path": "test/fixtures/evaluation/neutral/approval.rb",
+        "sha256": "c053775ec0f4ba3edea42c1ac73083d6efe80e6f12182e3d5ffc69719846cb22"
+      },
+      "methods": {
+        "normal": { "without_translation": { "status": "passed", "defects": ["self-approval"], "mutants_killed": 2, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.50, "extraction_accuracy": 0.86 },
+                    "with_translation": { "status": "passed", "defects": ["self-approval"], "mutants_killed": 3, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.54, "extraction_accuracy": 0.91 } },
+        "pbt": { "without_translation": { "status": "passed", "defects": ["self-approval", "negative-amount"], "mutants_killed": 5, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.68, "extraction_accuracy": 0.86 },
+                 "with_translation": { "status": "passed", "defects": ["self-approval", "negative-amount"], "mutants_killed": 6, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.71, "extraction_accuracy": 0.91 } },
+        "model": { "without_translation": { "status": "passed", "defects": ["self-approval", "limit-off-by-one"], "mutants_killed": 6, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.75, "extraction_accuracy": 0.86 },
+                   "with_translation": { "status": "passed", "defects": ["self-approval", "limit-off-by-one"], "mutants_killed": 7, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.78, "extraction_accuracy": 0.91 } },
+        "theorem": { "without_translation": { "status": "not_applicable", "defects": [], "mutants_killed": 0, "mutants_total": 0, "false_positives": 0, "unknown": 0, "coverage": null, "extraction_accuracy": null },
+                     "with_translation": { "status": "passed", "defects": ["self-approval", "blocked-override"], "mutants_killed": 7, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.82, "extraction_accuracy": 0.91 } }
+      }
+    },
+    {
+      "id": "neutral-sync",
+      "category": "sync",
+      "version": "neutral-fixture-1",
+      "holdout": true,
+      "holdout_provenance": "Independent version-order vectors including stale and conflicting replicas.",
+      "known_counterexamples_only": false,
+      "known_defects": ["stale-overwrite"],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "neutral/sync.rb",
+        "path": "test/fixtures/evaluation/neutral/sync.rb",
+        "sha256": "04d36199bee4cde98b8965672569f61ede8a2ae10d8c5334815f2bffced10376"
+      },
+      "methods": {
+        "normal": { "without_translation": { "status": "passed", "defects": ["stale-overwrite"], "mutants_killed": 2, "mutants_total": 6, "false_positives": 0, "unknown": 0, "coverage": 0.48, "extraction_accuracy": 0.84 },
+                    "with_translation": { "status": "passed", "defects": ["stale-overwrite"], "mutants_killed": 3, "mutants_total": 6, "false_positives": 0, "unknown": 0, "coverage": 0.52, "extraction_accuracy": 0.90 } },
+        "pbt": { "without_translation": { "status": "passed", "defects": ["stale-overwrite", "conflict-lost"], "mutants_killed": 4, "mutants_total": 6, "false_positives": 1, "unknown": 0, "coverage": 0.66, "extraction_accuracy": 0.84 },
+                 "with_translation": { "status": "passed", "defects": ["stale-overwrite", "conflict-lost"], "mutants_killed": 5, "mutants_total": 6, "false_positives": 0, "unknown": 0, "coverage": 0.70, "extraction_accuracy": 0.90 } },
+        "model": { "without_translation": { "status": "passed", "defects": ["stale-overwrite", "version-regression"], "mutants_killed": 5, "mutants_total": 6, "false_positives": 0, "unknown": 0, "coverage": 0.72, "extraction_accuracy": 0.84 },
+                   "with_translation": { "status": "passed", "defects": ["stale-overwrite", "version-regression"], "mutants_killed": 6, "mutants_total": 6, "false_positives": 0, "unknown": 0, "coverage": 0.76, "extraction_accuracy": 0.90 } },
+        "theorem": { "without_translation": { "status": "not_applicable", "defects": [], "mutants_killed": 0, "mutants_total": 0, "false_positives": 0, "unknown": 0, "coverage": null, "extraction_accuracy": null },
+                     "with_translation": { "status": "passed", "defects": ["stale-overwrite", "duplicate-apply"], "mutants_killed": 6, "mutants_total": 6, "false_positives": 0, "unknown": 0, "coverage": 0.80, "extraction_accuracy": 0.90 } }
+      }
+    },
+    {
+      "id": "neutral-billing",
+      "category": "billing",
+      "version": "neutral-fixture-1",
+      "holdout": true,
+      "holdout_provenance": "Independent cent-level rounding and discount boundary vectors.",
+      "known_counterexamples_only": false,
+      "known_defects": [],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "neutral/billing.rb",
+        "path": "test/fixtures/evaluation/neutral/billing.rb",
+        "sha256": "749bb78d0a40df151a463c57b35dde71019cf06e3bf29ec59c59f85f2e3bd732"
+      },
+      "methods": {
+        "normal": { "without_translation": { "status": "passed", "defects": [], "mutants_killed": 3, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.54, "extraction_accuracy": 0.89 },
+                    "with_translation": { "status": "passed", "defects": [], "mutants_killed": 4, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.57, "extraction_accuracy": 0.94 } },
+        "pbt": { "without_translation": { "status": "passed", "defects": ["discount-rounding"], "mutants_killed": 6, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.71, "extraction_accuracy": 0.89 },
+                 "with_translation": { "status": "passed", "defects": ["discount-rounding"], "mutants_killed": 7, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.74, "extraction_accuracy": 0.94 } },
+        "model": { "without_translation": { "status": "passed", "defects": [], "mutants_killed": 4, "mutants_total": 8, "false_positives": 1, "unknown": 0, "coverage": 0.63, "extraction_accuracy": 0.89 },
+                   "with_translation": { "status": "passed", "defects": [], "mutants_killed": 5, "mutants_total": 8, "false_positives": 1, "unknown": 0, "coverage": 0.67, "extraction_accuracy": 0.94 } },
+        "theorem": { "without_translation": { "status": "not_applicable", "defects": [], "mutants_killed": 0, "mutants_total": 0, "false_positives": 0, "unknown": 0, "coverage": null, "extraction_accuracy": null },
+                     "with_translation": { "status": "passed", "defects": ["cap-bypass"], "mutants_killed": 8, "mutants_total": 8, "false_positives": 0, "unknown": 0, "coverage": 0.83, "extraction_accuracy": 0.94 } }
+      }
+    },
+    {
+      "id": "neutral-concurrency",
+      "category": "concurrency",
+      "version": "neutral-fixture-1",
+      "holdout": true,
+      "holdout_provenance": "Independent interleaving vectors kept separate from the mutation set.",
+      "known_counterexamples_only": false,
+      "known_defects": ["toctou"],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "neutral/concurrency.rb",
+        "path": "test/fixtures/evaluation/neutral/concurrency.rb",
+        "sha256": "9f46de2dfc607eb64b22d54bf47c001053ee097585e8276d8ebf1df4fa74e7ae"
+      },
+      "methods": {
+        "normal": { "without_translation": { "status": "passed", "defects": ["toctou"], "mutants_killed": 2, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.46, "extraction_accuracy": 0.83 },
+                    "with_translation": { "status": "passed", "defects": ["toctou"], "mutants_killed": 3, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.50, "extraction_accuracy": 0.89 } },
+        "pbt": { "without_translation": { "status": "passed", "defects": ["toctou", "nil-version"], "mutants_killed": 4, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.64, "extraction_accuracy": 0.83 },
+                 "with_translation": { "status": "passed", "defects": ["toctou", "nil-version"], "mutants_killed": 5, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.68, "extraction_accuracy": 0.89 } },
+        "model": { "without_translation": { "status": "passed", "defects": ["toctou", "lost-update"], "mutants_killed": 6, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.75, "extraction_accuracy": 0.83 },
+                   "with_translation": { "status": "passed", "defects": ["toctou", "lost-update"], "mutants_killed": 7, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.79, "extraction_accuracy": 0.89 } },
+        "theorem": { "without_translation": { "status": "not_applicable", "defects": [], "mutants_killed": 0, "mutants_total": 0, "false_positives": 0, "unknown": 0, "coverage": null, "extraction_accuracy": null },
+                     "with_translation": { "status": "passed", "defects": ["toctou", "unlocked-write"], "mutants_killed": 7, "mutants_total": 7, "false_positives": 0, "unknown": 0, "coverage": 0.81, "extraction_accuracy": 0.89 } }
+      }
+    }
+  ]
+}

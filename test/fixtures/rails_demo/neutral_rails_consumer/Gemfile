@@ -1,0 +1,17 @@
+source "https://rubygems.org"
+
+ruby ">= 3.2"
+
+gem "rails", "~> 8.0.5"
+# The locked 2.6.0 native binaries only support Ruby versions below 3.5.
+# The Windows binary can also fail to load on RubyInstaller 3.2 (error 127).
+gem "sqlite3", "~> 2.6.0", force_ruby_platform: Gem.win_platform? || RUBY_VERSION.start_with?("4.")
+gem "tzinfo-data", platforms: %i[mingw mswin x64_mingw]
+gem "rspec-rails", "~> 8.0.4"
+gem "json-schema", "= 6.2.1"
+
+# Keep the lockfile installable on every supported Ruby (3.2-4.0). RBS 4.2
+# raised its minimum Ruby to 3.3, and Prism 2.x raised it to 3.3 as well; the
+# importer tests install their own pinned versions outside this bundle.
+gem "prism", "= 1.9.0"
+gem "rbs", "= 4.1.3"

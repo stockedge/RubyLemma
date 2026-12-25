@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-sync",
+  "application_revision": "neutral-fixture-v1",
+  "method": "theorem",
+  "mode": "without_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "lean",
+    "version": null
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--app",
+    "neutral-sync",
+    "--method",
+    "theorem",
+    "--mode",
+    "without_translation"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/sync.rb",
+    "path": "test/fixtures/evaluation/neutral/sync.rb",
+    "sha256": "04d36199bee4cde98b8965672569f61ede8a2ae10d8c5334815f2bffced10376"
+  },
+  "holdout": {
+    "id": "neutral-sync-holdout",
+    "sha256": "7cdca52a79584503cf1d1213a62a787a1d51c678bd803a55e9c81ee5f8473035"
+  },
+  "mutants": [
+    "sync-m1",
+    "sync-m2",
+    "sync-m3"
+  ],
+  "runs": [],
+  "result_sha256": "36a8826376f6480dbeff6a8908203861d25ef76355b5167d153a21451bcbb9fd"
+}

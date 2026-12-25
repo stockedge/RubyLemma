@@ -1,0 +1,22 @@
+; Formal specification and contract verification for StrictCalculator.total(unit, quantity)
+(set-logic ALL)
+(declare-fun unit () Int)
+(declare-fun quantity () Int)
+(define-fun strict_total ((u Int) (q Int)) Int (* u q))
+(define-fun mutant_add_total ((u Int) (q Int)) Int (+ u q))
+
+; 1. Safety contract: for non-negative unit and quantity, strict_total >= 0 holds universally (negation is unsat)
+(push)
+(assert (and (>= unit 0) (>= quantity 0)))
+(assert (< (strict_total unit quantity) 0))
+(check-sat)
+(pop)
+
+; 2. Mutant distinguishability against holdout vector (unit=2, quantity=3): spec != mutant is sat
+(push)
+(assert (= unit 2))
+(assert (= quantity 3))
+(assert (distinct (strict_total unit quantity) (mutant_add_total unit quantity)))
+(check-sat)
+(pop)
+(exit)

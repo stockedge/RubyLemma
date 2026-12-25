@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap_191_evidence",
+  "issue_id": 191,
+  "parent_issue_id": 161,
+  "work_ids": [
+    "GAP.191.1",
+    "GAP.191.2"
+  ],
+  "commit": "e5cad6aa00d79afa08c00f278190e66d33dfecb2",
+  "status": "verified_locally_pending_clean_checkout_and_independent_review",
+  "shared_files_modified": {
+    "value": false
+  },
+  "criteria": {
+    "GAP.191.1": {
+      "work_id": "GAP.191.1",
+      "implemented": [
+        "native_binary_identity_and_tcb_boundary"
+      ],
+      "status": "verified"
+    },
+    "GAP.191.2": {
+      "work_id": "GAP.191.2",
+      "implemented": [
+        "native_binary_identity_and_tcb_boundary"
+      ],
+      "status": "verified"
+    }
+  },
+  "commands": [
+    {
+      "id": "gap_191_test",
+      "command": "ruby -w test/gap_191_native_identity_test.rb",
+      "status": "passed",
+      "exit_code": 0
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_191_native_identity.rb": "634487a56be567cc38100c9e24c5cb9533d6dc0830b35a4672c64fd93446ca8c",
+    "tools/gap_191_native_identity.rb": "91bbc13b988e3a31fac9ba02789fb346dd3bb7f522020e9c0fe76ecc5a49224d",
+    "test/gap_191_native_identity_test.rb": "6fe133a899cf60927d82b213f41ac95fb038f133552e68795caea73233b663e5"
+  },
+  "test_counts": {
+    "status": "passed",
+    "runs": 8,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "native_non_claims": {
+    "native_safety_proved": false,
+    "static_ruby_analysis_sufficient_for_native_safety": false,
+    "lean_proof_claimed": false,
+    "native_code_outside_lean_proof": true
+  },
+  "TCB": [
+    "Native C/Rust extension binaries remain external trust boundaries outside Lean kernel proofs.",
+    "Static analysis of Ruby source alone cannot establish safety of loaded native C/Rust extensions."
+  ],
+  "counterexamples": [
+    {
+      "id": "tampered_sha256",
+      "expected": "rejected",
+      "observed": "rejected"
+    },
+    {
+      "id": "unregistered_native_binary",
+      "expected": "rejected",
+      "observed": "rejected"
+    },
+    {
+      "id": "abi_version_mismatch",
+      "expected": "rejected",
+      "observed": "rejected"
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  }
+}

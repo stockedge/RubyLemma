@@ -1,0 +1,832 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_architecture_composition",
+  "levels": [
+    {
+      "level": "level_1",
+      "name": "Pure Ruby <-> Lean Core Subset (import-ruby / compileProg)",
+      "theorem_count": 10,
+      "missing_theorems": [],
+      "proved_modules": [
+        "LeanRuby.CoreToRuby.Proofs",
+        "LeanRuby.RubyImport.LiftProofs",
+        "RubyLeanBridge",
+        "RubyLeanBridge.ScalarBool"
+      ],
+      "unproved_boundaries": [
+        "Ruby Prism/RBS parser script (scripts/parse_ruby.rb) and Lean-to-Ruby emitter (LeanRuby/Emit/*) are trusted/tested, not kernel-proved",
+        "evalRuby matches CRuby runtime semantics across resource limits/encodings/stack depth via differential tests only",
+        "Prop fields in Lean structures are erased at Ruby boundaries unless explicitly guarded"
+      ],
+      "status": "linked"
+    },
+    {
+      "level": "level_2",
+      "name": "Typed Effects & Rails Workflow Subset (import-ruby-effects / Effect.Program / Rails.*)",
+      "theorem_count": 44,
+      "missing_theorems": [],
+      "proved_modules": [
+        "LeanRuby.Effect.IR",
+        "LeanRuby.Effect.Transaction",
+        "LeanRuby.Effect.TransactionalHandler",
+        "LeanRuby.Effect.RailsTrace",
+        "Rails.ScenarioIR",
+        "Rails.LeaveApprovalRefinement",
+        "Rails.EffectBridge",
+        "Rails.ImportedLeaveSqlEffects",
+        "Rails.RelationalSqlRefinement",
+        "Rails.AbstractionContract",
+        "Rails.RSpecMatcherSemantics",
+        "Rails.SpecEntailment",
+        "Rails.GemContract"
+      ],
+      "unproved_boundaries": [
+        "External HTTP calls, wall-clock reads, background jobs, random/time sources, ActiveRecord callbacks, and arbitrary unmodeled SQL syntax remain unmodeled and fail closed in strictTransactionHandler / relationalSqlAdapter",
+        "Concurrent serialization refinement is proved for the modeled two-worker row-lock protocol (lockedConcurrent_refines_sequential vs unlocked_toctou_race_exists), not for native OS threads or PostgreSQL/MySQL/SQLite C-engine locking internals",
+        "Full CRuby/Rails/ActiveRecord controller runtime outside the imported Level 1/Level 2 programs relies on replay and differential tests rather than kernel proofs"
+      ],
+      "status": "linked"
+    },
+    {
+      "level": "level_3",
+      "name": "Dynamic RubyCore Reference Semantics & TypeSoundness Checker (import-ruby-dynamic / vendor/ruby-lean)",
+      "theorem_count": 5,
+      "missing_theorems": [],
+      "proved_modules": [
+        "Books.Metatheory.Machine.Adequacy",
+        "Books.Metatheory.Reachability.TypeSafety",
+        "Books.Metatheory.Reachability.SorbetSafety",
+        "Books.Metatheory.Heap.AncestorsGrow",
+        "Books.TypeSoundness.Soundness"
+      ],
+      "unproved_boundaries": [
+        "Level 3 import-ruby-dynamic embeds target semantics into RubyCore.Booted.heap rather than claiming source-to-Level-1 equivalence",
+        "Prism desugarer, Sorbet signature reader, and derivation emitter are untrusted frontends; validateD checks derivations without trusting the emitter, while full CRuby conformance outside tested suites remains differential evidence"
+      ],
+      "status": "linked"
+    }
+  ],
+  "chains": [
+    {
+      "from": "level_1",
+      "to": "level_2",
+      "status": "composed_with_boundary",
+      "boundary": [
+        "Ruby Prism/RBS parser script (scripts/parse_ruby.rb) and Lean-to-Ruby emitter (LeanRuby/Emit/*) are trusted/tested, not kernel-proved",
+        "evalRuby matches CRuby runtime semantics across resource limits/encodings/stack depth via differential tests only",
+        "Prop fields in Lean structures are erased at Ruby boundaries unless explicitly guarded"
+      ]
+    },
+    {
+      "from": "level_2",
+      "to": "level_3",
+      "status": "composed_with_boundary",
+      "boundary": [
+        "External HTTP calls, wall-clock reads, background jobs, random/time sources, ActiveRecord callbacks, and arbitrary unmodeled SQL syntax remain unmodeled and fail closed in strictTransactionHandler / relationalSqlAdapter",
+        "Concurrent serialization refinement is proved for the modeled two-worker row-lock protocol (lockedConcurrent_refines_sequential vs unlocked_toctou_race_exists), not for native OS threads or PostgreSQL/MySQL/SQLite C-engine locking internals",
+        "Full CRuby/Rails/ActiveRecord controller runtime outside the imported Level 1/Level 2 programs relies on replay and differential tests rather than kernel proofs"
+      ]
+    },
+    {
+      "from": "level_3",
+      "to": null,
+      "status": "terminal",
+      "boundary": [
+        "Level 3 import-ruby-dynamic embeds target semantics into RubyCore.Booted.heap rather than claiming source-to-Level-1 equivalence",
+        "Prism desugarer, Sorbet signature reader, and derivation emitter are untrusted frontends; validateD checks derivations without trusting the emitter, while full CRuby conformance outside tested suites remains differential evidence"
+      ]
+    }
+  ],
+  "layer_boundaries": {
+    "layers": [
+      {
+        "layer": "evidence",
+        "question": "What is observed or cited before interpretation.",
+        "role": "Collect observed facts, commands, and hashes without interpreting them as a proof.",
+        "trust": "untrusted",
+        "inputs": [
+          "neutral fixtures",
+          "RSpec/vector observations",
+          "tool logs"
+        ],
+        "outputs": [
+          "digest-pinned evidence records"
+        ],
+        "handoff": "Evidence is cited by the formal-spec row; it is never promoted to a theorem.",
+        "artifacts": [
+          {
+            "path": "FORMAL_BOUNDARIES.json",
+            "exists": true,
+            "sha256": "fd78155645c37513b2f2befa678a62d3501e91f8fd387517a47aa4306c929f50",
+            "sha256_lf": "fd78155645c37513b2f2befa678a62d3501e91f8fd387517a47aa4306c929f50",
+            "pin": null,
+            "stale": null
+          },
+          {
+            "path": "test/fixtures/evaluation/neutral_apps.json",
+            "exists": true,
+            "sha256": "032711ba20edac6eb9df32204947c1d865a5c903d20844c7dbc9145869261989",
+            "sha256_lf": "032711ba20edac6eb9df32204947c1d865a5c903d20844c7dbc9145869261989",
+            "pin": null,
+            "stale": null
+          }
+        ],
+        "status": "linked"
+      },
+      {
+        "layer": "common_ir",
+        "question": "The shared intermediate representation the tools exchange.",
+        "role": "Shared Lean IR and scenario/effect IR exchanged by the verifier, compiler, and replay tools.",
+        "trust": "tested",
+        "inputs": [
+          "Level 1 CoreToRuby AST",
+          "Level 2 Effect.Program",
+          "Rails ScenarioIR"
+        ],
+        "outputs": [
+          "typed IR nodes",
+          "transaction traces"
+        ],
+        "handoff": "The IR is the only compiler input; printer/desugarer output is untrusted until decoded.",
+        "artifacts": [
+          {
+            "path": "LeanRuby/Effect/IR.lean",
+            "exists": true,
+            "sha256": "83f73c0e3283f4e1ceffcd44f251fc82783b597817e5d7de8527d464115cdb67",
+            "sha256_lf": "83f73c0e3283f4e1ceffcd44f251fc82783b597817e5d7de8527d464115cdb67",
+            "pin": null,
+            "stale": null
+          },
+          {
+            "path": "Rails/ScenarioIR.lean",
+            "exists": true,
+            "sha256": "8d1bd10b23bb7ca1ad41bcc70b0058abf6abc5ae1e93b500202af840a65e3e21",
+            "sha256_lf": "8d1bd10b23bb7ca1ad41bcc70b0058abf6abc5ae1e93b500202af840a65e3e21",
+            "pin": null,
+            "stale": null
+          }
+        ],
+        "status": "linked"
+      },
+      {
+        "layer": "formal_spec",
+        "question": "The reduced, machine-checkable business property.",
+        "role": "Reduced machine-checkable business property for the bounded subset.",
+        "trust": "proved",
+        "inputs": [
+          "neutral business rule",
+          "imported/generated Lean definitions"
+        ],
+        "outputs": [
+          "named Lean theorems",
+          "assumption ledger"
+        ],
+        "handoff": "Only properties with a declared theorem enter a composition chain.",
+        "artifacts": [
+          {
+            "path": "Examples/Authorization.lean",
+            "exists": true,
+            "sha256": "f63794fad92e1fe226ca79846ed9c6411dc455397ab62c8be72fbb6ffca48a11",
+            "sha256_lf": "f63794fad92e1fe226ca79846ed9c6411dc455397ab62c8be72fbb6ffca48a11",
+            "pin": null,
+            "stale": null
+          },
+          {
+            "path": "ImportedExamples/PaidLeaveProofs.lean",
+            "exists": true,
+            "sha256": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad",
+            "sha256_lf": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad",
+            "pin": null,
+            "stale": null
+          },
+          {
+            "path": "test/fixtures/evaluation/bidirectional/policy_features.json",
+            "exists": true,
+            "sha256": "cfcbe6f60709baac2d2319c96e67895ec5970d584426595910ce599672c78ded",
+            "sha256_lf": "cfcbe6f60709baac2d2319c96e67895ec5970d584426595910ce599672c78ded",
+            "pin": null,
+            "stale": null
+          }
+        ],
+        "status": "linked"
+      },
+      {
+        "layer": "verification",
+        "question": "The property/model/proof checker and its assumptions.",
+        "role": "Lean kernel, axiom gate, model checker, and differential/PBT runners.",
+        "trust": "proved",
+        "inputs": [
+          "theorem declarations",
+          "imported Lean",
+          "reduced spec vectors"
+        ],
+        "outputs": [
+          "kernel build result",
+          "axiom closure",
+          "counterexamples",
+          "vector agreements"
+        ],
+        "handoff": "A kernel build is not a runtime test; a model check is not an implementation proof.",
+        "artifacts": [
+          {
+            "path": "test/verify_proofs.lean",
+            "exists": true,
+            "sha256": "8d99c29f398c1f7c3a8819c704989a4f4b5839c6d42bc579490fe18b585ed4e1",
+            "sha256_lf": "8d99c29f398c1f7c3a8819c704989a4f4b5839c6d42bc579490fe18b585ed4e1",
+            "pin": null,
+            "stale": null
+          },
+          {
+            "path": "test/fixtures/evaluation/bidirectional/paid_leave.json",
+            "exists": true,
+            "sha256": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+            "sha256_lf": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+            "pin": null,
+            "stale": null
+          }
+        ],
+        "status": "linked"
+      },
+      {
+        "layer": "compiler",
+        "question": "The source-to-IR and IR-to-source translation steps.",
+        "role": "Ruby-to-IR frontend and IR-to-Ruby emitter, including their trusted/tested edges.",
+        "trust": "tested",
+        "inputs": [
+          "Ruby source + RBS",
+          "Lean modules"
+        ],
+        "outputs": [
+          "ImportedExamples/*.lean",
+          "rails_example/app/verified/*.rb"
+        ],
+        "handoff": "The core-to-Ruby AST step is proved; printer, desugarer, and runtime guards are tested-only boundaries.",
+        "artifacts": [
+          {
+            "path": "LeanRuby/CoreToRuby/Compile.lean",
+            "exists": true,
+            "sha256": "50f340364636aaf0352eaad6935b84108e60bb1f9aa4cde8f02d0426228f9edf",
+            "sha256_lf": "50f340364636aaf0352eaad6935b84108e60bb1f9aa4cde8f02d0426228f9edf",
+            "pin": null,
+            "stale": null
+          },
+          {
+            "path": "LeanRuby/Emit/Program.lean",
+            "exists": true,
+            "sha256": "35bf089ff09e56368a6d8cfde6223e8b1fd4385c745708452d89342b7e994c6b",
+            "sha256_lf": "35bf089ff09e56368a6d8cfde6223e8b1fd4385c745708452d89342b7e994c6b",
+            "pin": null,
+            "stale": null
+          },
+          {
+            "path": "scripts/parse_ruby.rb",
+            "exists": true,
+            "sha256": "c7346be71d757a7040bf27ab71006777922a74cbcf41c60034a97fb4df2559fc",
+            "sha256_lf": "c7346be71d757a7040bf27ab71006777922a74cbcf41c60034a97fb4df2559fc",
+            "pin": null,
+            "stale": null
+          }
+        ],
+        "status": "linked"
+      },
+      {
+        "layer": "implementation_replay",
+        "question": "Executing the generated or native implementation at its boundary.",
+        "role": "Execute the generated or native implementation at the Rails/Ruby boundary.",
+        "trust": "tested",
+        "inputs": [
+          "generated Ruby",
+          "Rails callers",
+          "boundary vectors"
+        ],
+        "outputs": [
+          "runtime decisions",
+          "precondition violations"
+        ],
+        "handoff": "Replay evidence is differential and can refute, not prove, arbitrary Ruby/Rails behavior.",
+        "artifacts": [
+          {
+            "path": "rails_example/app/verified/authorization.rb",
+            "exists": true,
+            "sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+            "sha256_lf": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+            "pin": null,
+            "stale": null
+          },
+          {
+            "path": "test/fixtures/pbt/leave_authorization.rb",
+            "exists": true,
+            "sha256": "96dfd72d75b3b0dd8070701c8ef5ede6b2881f00c526b90c3e41993a1206a1c6",
+            "sha256_lf": "96dfd72d75b3b0dd8070701c8ef5ede6b2881f00c526b90c3e41993a1206a1c6",
+            "pin": null,
+            "stale": null
+          }
+        ],
+        "status": "linked"
+      },
+      {
+        "layer": "comprehension",
+        "question": "What a human or agent can read and review, and what remains external.",
+        "role": "What a human or agent can read, review, and explain; deliberately external where unmeasured.",
+        "trust": "unverifiable",
+        "inputs": [
+          "generated source",
+          "reports",
+          "review questions"
+        ],
+        "outputs": [
+          "review findings",
+          "comprehension study results"
+        ],
+        "handoff": "No comprehension claim is inferred from code size or artifact count.",
+        "artifacts": [
+          {
+            "path": "RAILS_FORMAL_EXTENDED_EVALUATION.md",
+            "exists": true,
+            "sha256": "4ba5f3764de875f276cdc2ecb5d15d969ea41c2d593967566faf63d21567b396",
+            "sha256_lf": "4ba5f3764de875f276cdc2ecb5d15d969ea41c2d593967566faf63d21567b396",
+            "pin": null,
+            "stale": null
+          },
+          {
+            "path": "test/fixtures/spec_views/comprehension_study.json",
+            "exists": true,
+            "sha256": "6e5b0cdde13386d3d53eba7aadf87bb88555dbca9acacffb624796f358c266ed",
+            "sha256_lf": "6e5b0cdde13386d3d53eba7aadf87bb88555dbca9acacffb624796f358c266ed",
+            "pin": null,
+            "stale": null
+          }
+        ],
+        "status": "linked"
+      }
+    ],
+    "status": "linked",
+    "unverifiable_layers": [
+      "comprehension"
+    ]
+  },
+  "composition": {
+    "chains": [
+      {
+        "id": "authorization_lean_to_rails",
+        "claim": {
+          "id": "authorization-no-member-approval",
+          "property": "A member cannot approve, an admin can read, and a manager can approve only a same-department live resource within the approval limit.",
+          "boundary": "Finite ADT inputs; canonical UTF-8 department ids and non-negative Nat employee ids are caller preconditions."
+        },
+        "scope": "Bounded document/leave authorization over the modeled Role/Action/Resource/LeaveParty values; not controllers, ActiveRecord, or arbitrary Ruby.",
+        "segments": [
+          {
+            "id": "reduced-spec-to-core",
+            "from": "formal_spec",
+            "to": "authorization_core",
+            "theorem": "Examples.Authorization.member_cannot_approve",
+            "theorem_declared": true,
+            "theorem_missing": false,
+            "evidence": [
+              {
+                "path": "Examples/Authorization.lean",
+                "exists": true,
+                "sha256": "f63794fad92e1fe226ca79846ed9c6411dc455397ab62c8be72fbb6ffca48a11",
+                "sha256_lf": "f63794fad92e1fe226ca79846ed9c6411dc455397ab62c8be72fbb6ffca48a11",
+                "pin": null,
+                "stale": null
+              }
+            ],
+            "assumptions": [
+              {
+                "kind": "proved",
+                "text": "The Lean build checks the theorem in Examples/Authorization.lean.",
+                "discharged": true
+              }
+            ],
+            "kernel_replay": null,
+            "kernel_replay_verified": false,
+            "status": "declaration_linked"
+          },
+          {
+            "id": "core-to-ruby-ast",
+            "from": "authorization_core",
+            "to": "ruby_ast",
+            "theorem": "LeanRuby.CoreToRuby.compileProg_sound",
+            "theorem_declared": true,
+            "theorem_missing": false,
+            "evidence": [
+              {
+                "path": "LeanRuby/CoreToRuby/Proofs.lean",
+                "exists": true,
+                "sha256": "b120de183f8bf0897b1c7e9eb019beaa0e369ca9129d6a05b10ae2a3ca1403c0",
+                "sha256_lf": "b120de183f8bf0897b1c7e9eb019beaa0e369ca9129d6a05b10ae2a3ca1403c0",
+                "pin": null,
+                "stale": null
+              }
+            ],
+            "assumptions": [
+              {
+                "kind": "tested",
+                "text": "The IR-to-Ruby printer and emitter are syntax/differential tested, not kernel-proved.",
+                "discharged": false
+              },
+              {
+                "kind": "tested",
+                "text": "scripts/sync_verified.sh regenerates rails_example/app/verified and CI diffs it for drift.",
+                "discharged": false
+              }
+            ],
+            "kernel_replay": null,
+            "kernel_replay_verified": false,
+            "status": "conditional"
+          },
+          {
+            "id": "ruby-ast-to-rails-boundary",
+            "from": "ruby_ast",
+            "to": "rails_boundary",
+            "theorem": null,
+            "theorem_declared": true,
+            "theorem_missing": null,
+            "evidence": [
+              {
+                "path": "rails_example/app/verified/authorization.rb",
+                "exists": true,
+                "sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+                "sha256_lf": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+                "pin": null,
+                "stale": null
+              }
+            ],
+            "assumptions": [
+              {
+                "kind": "tested",
+                "text": "LeanRuntime Data guards and Nat/String/Bool checks are boundary-tested, not proved.",
+                "discharged": false
+              },
+              {
+                "kind": "contract",
+                "text": "Callers must canonicalize department ids exactly once and pass Lean Nat values; the generated guard rejects violations.",
+                "discharged": false
+              }
+            ],
+            "kernel_replay": null,
+            "kernel_replay_verified": false,
+            "status": "conditional"
+          },
+          {
+            "id": "rails-boundary-replay",
+            "from": "rails_boundary",
+            "to": "implementation_observation",
+            "theorem": null,
+            "theorem_declared": true,
+            "theorem_missing": null,
+            "evidence": [
+              {
+                "path": "test/fixtures/pbt/leave_authorization.rb",
+                "exists": true,
+                "sha256": "96dfd72d75b3b0dd8070701c8ef5ede6b2881f00c526b90c3e41993a1206a1c6",
+                "sha256_lf": "96dfd72d75b3b0dd8070701c8ef5ede6b2881f00c526b90c3e41993a1206a1c6",
+                "pin": null,
+                "stale": null
+              }
+            ],
+            "assumptions": [
+              {
+                "kind": "tested",
+                "text": "PBT and Rails replay observe the generated implementation on recorded vectors.",
+                "discharged": false
+              }
+            ],
+            "kernel_replay": null,
+            "kernel_replay_verified": false,
+            "status": "conditional"
+          }
+        ],
+        "unproved_assumptions": [
+          {
+            "segment": "core-to-ruby-ast",
+            "kind": "tested",
+            "text": "The IR-to-Ruby printer and emitter are syntax/differential tested, not kernel-proved."
+          },
+          {
+            "segment": "core-to-ruby-ast",
+            "kind": "tested",
+            "text": "scripts/sync_verified.sh regenerates rails_example/app/verified and CI diffs it for drift."
+          },
+          {
+            "segment": "ruby-ast-to-rails-boundary",
+            "kind": "tested",
+            "text": "LeanRuntime Data guards and Nat/String/Bool checks are boundary-tested, not proved."
+          },
+          {
+            "segment": "ruby-ast-to-rails-boundary",
+            "kind": "contract",
+            "text": "Callers must canonicalize department ids exactly once and pass Lean Nat values; the generated guard rejects violations."
+          },
+          {
+            "segment": "rails-boundary-replay",
+            "kind": "tested",
+            "text": "PBT and Rails replay observe the generated implementation on recorded vectors."
+          }
+        ],
+        "status": "conditional",
+        "proof_rechecked": false,
+        "claim_is_new_theorem": false,
+        "note": "The chain composes existing theorem declarations and assumption ledgers; it does not create a new end-to-end theorem."
+      },
+      {
+        "id": "paid_leave_ruby_import",
+        "claim": {
+          "id": "paid-leave-calculation-safety",
+          "property": "Remaining leave is non-negative and at most total; carryover is at most the cap and unused days; a permitted request does not exceed the remaining balance.",
+          "boundary": "Imported Int semantics and the recorded input vectors; CRuby integer/encoding behavior outside the importer is not proved."
+        },
+        "scope": "Pure paid-leave calculation imported from Ruby; the Ruby parser/frontend and the absence of a runtime equivalence proof remain boundaries.",
+        "segments": [
+          {
+            "id": "ruby-to-lean-import",
+            "from": "ruby_source",
+            "to": "imported_lean",
+            "theorem": "LeanRuby.RubyImport.imported_sound",
+            "theorem_declared": true,
+            "theorem_missing": false,
+            "evidence": [
+              {
+                "path": "LeanRuby/RubyImport/LiftProofs.lean",
+                "exists": true,
+                "sha256": "12b02d5b46118fc129e29949463883e05324fb1127fdef88155fed3e868d2b94",
+                "sha256_lf": "12b02d5b46118fc129e29949463883e05324fb1127fdef88155fed3e868d2b94",
+                "pin": null,
+                "stale": null
+              },
+              {
+                "path": "ImportedExamples/PaidLeave.lean",
+                "exists": true,
+                "sha256": "f599fbe0734a4926312df3ed73b054035005707b3b9ca449a879599bb838dea9",
+                "sha256_lf": "f599fbe0734a4926312df3ed73b054035005707b3b9ca449a879599bb838dea9",
+                "pin": null,
+                "stale": null
+              }
+            ],
+            "assumptions": [
+              {
+                "kind": "tested",
+                "text": "The Prism/RBS parser emits the IR and is tested by import_ruby_test.rb, not proved.",
+                "discharged": false
+              }
+            ],
+            "kernel_replay": null,
+            "kernel_replay_verified": false,
+            "status": "conditional"
+          },
+          {
+            "id": "imported-lean-safety",
+            "from": "imported_lean",
+            "to": "formal_spec",
+            "theorem": "PaidLeave.can_request_within_balance",
+            "theorem_declared": true,
+            "theorem_missing": false,
+            "evidence": [
+              {
+                "path": "ImportedExamples/PaidLeaveProofs.lean",
+                "exists": true,
+                "sha256": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad",
+                "sha256_lf": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad",
+                "pin": null,
+                "stale": null
+              }
+            ],
+            "assumptions": [
+              {
+                "kind": "proved",
+                "text": "The Lean build checks the imported definitions and the business-safety theorems.",
+                "discharged": true
+              }
+            ],
+            "kernel_replay": null,
+            "kernel_replay_verified": false,
+            "status": "declaration_linked"
+          },
+          {
+            "id": "ruby-runtime-boundary",
+            "from": "formal_spec",
+            "to": "implementation_observation",
+            "theorem": null,
+            "theorem_declared": true,
+            "theorem_missing": null,
+            "evidence": [
+              {
+                "path": "test/fixtures/evaluation/bidirectional/paid_leave.json",
+                "exists": true,
+                "sha256": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+                "sha256_lf": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+                "pin": null,
+                "stale": null
+              }
+            ],
+            "assumptions": [
+              {
+                "kind": "tested",
+                "text": "The reduced spec vectors execute the original Ruby and, where applicable, the generated Ruby.",
+                "discharged": false
+              },
+              {
+                "kind": "unverifiable",
+                "text": "Arbitrary CRuby values, encodings, and resource limits outside the importer subset are not modeled.",
+                "discharged": false
+              }
+            ],
+            "kernel_replay": null,
+            "kernel_replay_verified": false,
+            "status": "conditional"
+          }
+        ],
+        "unproved_assumptions": [
+          {
+            "segment": "ruby-to-lean-import",
+            "kind": "tested",
+            "text": "The Prism/RBS parser emits the IR and is tested by import_ruby_test.rb, not proved."
+          },
+          {
+            "segment": "ruby-runtime-boundary",
+            "kind": "tested",
+            "text": "The reduced spec vectors execute the original Ruby and, where applicable, the generated Ruby."
+          },
+          {
+            "segment": "ruby-runtime-boundary",
+            "kind": "unverifiable",
+            "text": "Arbitrary CRuby values, encodings, and resource limits outside the importer subset are not modeled."
+          }
+        ],
+        "status": "conditional",
+        "proof_rechecked": false,
+        "claim_is_new_theorem": false,
+        "note": "The chain composes existing theorem declarations and assumption ledgers; it does not create a new end-to-end theorem."
+      },
+      {
+        "id": "leave_sql_refinement_contract",
+        "claim": {
+          "id": "leave-sql-refinement",
+          "property": "The modeled SQL workflow preserves the database invariant and the leave balance bound; the unlocked variant has a TOCTOU counterexample.",
+          "boundary": "One modeled lock protocol and SQL adapter; engine internals, isolation levels, and arbitrary SQL stay contractual."
+        },
+        "scope": "The modeled two-worker row-lock/SQL workflow in Rails.RelationalSqlRefinement, not a PostgreSQL/MySQL/SQLite engine proof.",
+        "segments": [
+          {
+            "id": "sql-workflow-refines-db-spec",
+            "from": "sql_workflow",
+            "to": "db_spec",
+            "theorem": "Rails.RelationalSqlRefinement.relationalSql_preserves_db_and_within_balance",
+            "theorem_declared": true,
+            "theorem_missing": false,
+            "evidence": [
+              {
+                "path": "Rails/RelationalSqlRefinement.lean",
+                "exists": true,
+                "sha256": "8dd263d40cd10a93e974a1f62f6b26060b0ec2ea06e96c2039ce195589ae4ee4",
+                "sha256_lf": "8dd263d40cd10a93e974a1f62f6b26060b0ec2ea06e96c2039ce195589ae4ee4",
+                "pin": null,
+                "stale": null
+              }
+            ],
+            "assumptions": [
+              {
+                "kind": "tested",
+                "text": "The imported SQL effects are produced by the tested importer adapter.",
+                "discharged": false
+              }
+            ],
+            "kernel_replay": null,
+            "kernel_replay_verified": false,
+            "status": "conditional"
+          },
+          {
+            "id": "db-engine-contract",
+            "from": "db_spec",
+            "to": "production_database",
+            "theorem": null,
+            "theorem_declared": true,
+            "theorem_missing": null,
+            "evidence": [
+              {
+                "path": "rails_example/formal/refinement.json",
+                "exists": true,
+                "sha256": "d8539c853ca290e67f14748ecb175bfb5e520b9489591e95b11a18d6d437d25d",
+                "sha256_lf": "d8539c853ca290e67f14748ecb175bfb5e520b9489591e95b11a18d6d437d25d",
+                "pin": null,
+                "stale": null
+              }
+            ],
+            "assumptions": [
+              {
+                "kind": "contract",
+                "text": "The database engine provides the modeled row-lock serialization and the schema's unique/foreign-key constraints.",
+                "discharged": false
+              },
+              {
+                "kind": "unverifiable",
+                "text": "Database internals, isolation configuration, and unmodeled SQL syntax are outside the refinement proof.",
+                "discharged": false
+              }
+            ],
+            "kernel_replay": null,
+            "kernel_replay_verified": false,
+            "status": "conditional"
+          }
+        ],
+        "unproved_assumptions": [
+          {
+            "segment": "sql-workflow-refines-db-spec",
+            "kind": "tested",
+            "text": "The imported SQL effects are produced by the tested importer adapter."
+          },
+          {
+            "segment": "db-engine-contract",
+            "kind": "contract",
+            "text": "The database engine provides the modeled row-lock serialization and the schema's unique/foreign-key constraints."
+          },
+          {
+            "segment": "db-engine-contract",
+            "kind": "unverifiable",
+            "text": "Database internals, isolation configuration, and unmodeled SQL syntax are outside the refinement proof."
+          }
+        ],
+        "status": "conditional",
+        "proof_rechecked": false,
+        "claim_is_new_theorem": false,
+        "note": "The chain composes existing theorem declarations and assumption ledgers; it does not create a new end-to-end theorem."
+      }
+    ],
+    "unproved_assumptions": [
+      {
+        "segment": "core-to-ruby-ast",
+        "kind": "tested",
+        "text": "The IR-to-Ruby printer and emitter are syntax/differential tested, not kernel-proved."
+      },
+      {
+        "segment": "core-to-ruby-ast",
+        "kind": "tested",
+        "text": "scripts/sync_verified.sh regenerates rails_example/app/verified and CI diffs it for drift."
+      },
+      {
+        "segment": "ruby-ast-to-rails-boundary",
+        "kind": "tested",
+        "text": "LeanRuntime Data guards and Nat/String/Bool checks are boundary-tested, not proved."
+      },
+      {
+        "segment": "ruby-ast-to-rails-boundary",
+        "kind": "contract",
+        "text": "Callers must canonicalize department ids exactly once and pass Lean Nat values; the generated guard rejects violations."
+      },
+      {
+        "segment": "rails-boundary-replay",
+        "kind": "tested",
+        "text": "PBT and Rails replay observe the generated implementation on recorded vectors."
+      },
+      {
+        "segment": "ruby-to-lean-import",
+        "kind": "tested",
+        "text": "The Prism/RBS parser emits the IR and is tested by import_ruby_test.rb, not proved."
+      },
+      {
+        "segment": "ruby-runtime-boundary",
+        "kind": "tested",
+        "text": "The reduced spec vectors execute the original Ruby and, where applicable, the generated Ruby."
+      },
+      {
+        "segment": "ruby-runtime-boundary",
+        "kind": "unverifiable",
+        "text": "Arbitrary CRuby values, encodings, and resource limits outside the importer subset are not modeled."
+      },
+      {
+        "segment": "sql-workflow-refines-db-spec",
+        "kind": "tested",
+        "text": "The imported SQL effects are produced by the tested importer adapter."
+      },
+      {
+        "segment": "db-engine-contract",
+        "kind": "contract",
+        "text": "The database engine provides the modeled row-lock serialization and the schema's unique/foreign-key constraints."
+      },
+      {
+        "segment": "db-engine-contract",
+        "kind": "unverifiable",
+        "text": "Database internals, isolation configuration, and unmodeled SQL syntax are outside the refinement proof."
+      }
+    ],
+    "status": "conditional",
+    "note": "Chains compose theorem declarations and their assumption ledgers; proof re-checking stays in the axiom/proof gate."
+  },
+  "status": "linked",
+  "overall_status": "linked_with_contracts",
+  "guarantee_composition": {
+    "proved_segments": 59,
+    "conditional_segments": 8,
+    "layer_count": 7,
+    "composition_chain_count": 3,
+    "unproved_assumptions": 11,
+    "note": "Theorem declarations and their boundary labels are composed; the unproved boundaries remain explicit."
+  },
+  "limitations": [
+    "A declared theorem name is not a re-check of its proof in this report; test/verify_proofs.lean remains the axiom gate.",
+    "A composition chain lists the assumptions that each semantics-preservation theorem needs; it is not a new end-to-end theorem.",
+    "Unmodelled Ruby, Gem, and DB behavior remains in unproved_boundaries or contract/unverifiable assumptions."
+  ]
+}

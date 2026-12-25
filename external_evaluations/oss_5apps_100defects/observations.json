@@ -1,0 +1,2069 @@
+{
+  "evaluation_period": "2026-12-16",
+  "observation_count": 120,
+  "observations": [
+    {
+      "target_id": "mastodon_defect_01",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/admin/accounts_controller.rb",
+      "source_sha256": "d0d36a11fa0cebecf3b6aa24f48f75c5f021ce0e7538ce14ffcce412be08f90e",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "unguarded_bang_write"
+        ]
+      }
+    },
+    {
+      "target_id": "mastodon_defect_02",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/models/tag.rb",
+      "source_sha256": "87321ae7f6efeb7d9e6ad1db280b5f14d9740985cc2215e37a78343ff45f8fea",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_03",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/helpers/formatting_helper.rb",
+      "source_sha256": "492d75946cb65770288d69624a7085c288b8c0d59e197f43d6e8ae68d115efcd",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_04",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/models/tag.rb",
+      "source_sha256": "f5f0b80241081a0b97348f9f12b9cf173db156a9e198d7877a6a2a4c7add743e",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_05",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/api/v1/statuses/interaction_policies_controller.rb",
+      "source_sha256": "bc8fec3a2aecb9425e643cb895c2e00beb0fc830bc12824e69d3a483c6e39117",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_06",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/concerns/web_app_controller_concern.rb",
+      "source_sha256": "14edbf9d69fa966daef5955b506bcfa153dd8725f7da5c32ef6d6a161ca7a5ac",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_07",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "lib/paperclip/blurhash_transcoder.rb",
+      "source_sha256": "4a82d24d82deec99f806ade619f15e259ee109dba41bfd0c01de8580832672b0",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_08",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "lib/mastodon/redis_configuration.rb",
+      "source_sha256": "a28cf6e71e6a3c60737a5c9e6d8f6354a9e1d30bf55bc866c17bd37a849c1342",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_09",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/helpers/json_ld_helper.rb",
+      "source_sha256": "f6eeecf85cea5a7d01496c516eba630c40b5b6e893b49bb62b062c46c7a5dbdd",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_10",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/services/search_service.rb",
+      "source_sha256": "ad984e1de0ddddfd24b6aeb189e348b7c26551bee22c187f1ea3e80db5c8f04a",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_11",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/services/activitypub/process_account_service.rb",
+      "source_sha256": "df9eb7b29be11d02529e983978340f6dbd5b921fd7107c0b5c2d9c8e1763bb42",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_12",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/admin/ip_blocks_controller.rb",
+      "source_sha256": "3605992285d0c05d3410a23697a2f678edaa59c2f22e0ff5c907b5a5989c6e8b",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_13",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/models/admin/base_action.rb",
+      "source_sha256": "64bbf1af812c4ede1877415a9ccce43ffad6438e326f834b372257eed6f029dc",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_14",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/admin/custom_emojis_controller.rb",
+      "source_sha256": "3bbb4864fb3823a801257253075cdb179fafe52b9fe564059be2072ebb35c65f",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_15",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/serializers/rest/scheduled_status_serializer.rb",
+      "source_sha256": "d04f558ffae5fd8ae0f50f66f85fcd71aacf9e52a55158efb6571d69ef101f87",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_16",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/admin/reports/actions_controller.rb",
+      "source_sha256": "c65f836665abe0108075a488ae8207048a89d481822235f1128b8c2ce9e7f668",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_17",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/models/admin/server_check/media_privacy_runner.rb",
+      "source_sha256": "20054a85bd3a30c084be26dd20465722495c41c6128d623fc2b6e4ee9fc83694",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "bare_or_broad_rescue"
+        ]
+      }
+    },
+    {
+      "target_id": "mastodon_defect_18",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/auth/sessions_controller.rb",
+      "source_sha256": "4a7f4d176204cf1089eb6fddf33260c32b231fceab39e3aa180af9eca6baa9a0",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_19",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/services/activitypub/process_activity_service.rb",
+      "source_sha256": "aaaf020bf42d5c817ef5230b0252a9f4fb1728ba65ebf30a2bccc60cdf92e44b",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_defect_20",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "file_path": "app/models/user.rb",
+      "source_sha256": "7804d7c6479c6e58914c00ec5ed2752d24a0116268d3d5e50e6ea36ececb5434",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_01",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/stories_controller.rb",
+      "source_sha256": "cca0f6c90d102371da1d8fe839cfcdcd207cedfadd23ba1ed73d891de3947cbd",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_02",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/login_controller.rb",
+      "source_sha256": "19b9612d17861a867c6d696f02c0cf026f38983a58e4d813da89dbd9a3a76926",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_03",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/about_controller.rb",
+      "source_sha256": "d185f967d74d8c5aae44e66c5ded8c91c273963bed383628c9713fecbc11e18a",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_04",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/models/search_parser.rb",
+      "source_sha256": "b240508204757e537a730f67ccd86de1e51058120c77fec2f12657b89695e4d5",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_05",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/jobs/sync_story_text_job.rb",
+      "source_sha256": "82e74a25c300b6ea29e890818fc7a825dbf343294331b94829a462e9dd48e726",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_06",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/models/story_text.rb",
+      "source_sha256": "9b7d4f452a861d984a44c66082cbc3e77b58c11b3e94000e86bc043d02b72478",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_07",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/models/story.rb",
+      "source_sha256": "b2b38819e48c3b8e11f4a6b5ffe80d79d8c8fc75fb0dafb8d606e4402e127342",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_08",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/jobs/restic_job.rb",
+      "source_sha256": "03e1e6d096de93f7a75789f24617fdef990411213384760e6e989febdf38e2d5",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_09",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/models/comment.rb",
+      "source_sha256": "777edf65b7a7458abd1ae2bc7e4d87e5e982f60193ea344e401cb14ae9b5aee0",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_10",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/models/story.rb",
+      "source_sha256": "3006d78c5a8c34fa9d9d950e62e95f6adbda171050021eff0d9a515a9fc26dd3",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_11",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/models/story.rb",
+      "source_sha256": "7362b45c851332c1556c1f0248659752ed02607556f84822ee7fad8a838149e1",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_12",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/models/keystore.rb",
+      "source_sha256": "73cf88b37af2bda91444d9c6186851bddf7577c239572d0d8d419b7dc1bb9fba",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_13",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/stories_controller.rb",
+      "source_sha256": "78f3f2c83c16c03a3f5ae62de0e88a0c3ebf5944971b9bfd90fe4ad32a4b0dff",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_14",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/stories_controller.rb",
+      "source_sha256": "714064be308f621b92b19c966a4f59e90b99e8e4d5a68113b5cc5dac600a10e6",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_15",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/inbox_controller.rb",
+      "source_sha256": "794cee4d79e9f9c29242661b01a14c46e084196483f9199e37c56d087fdd6815",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_16",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/helpers/application_helper.rb",
+      "source_sha256": "10dc8951ef9a837c1df991a84889509e2bec6c5f493e55014cb44c82788e09ac",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_17",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/stories_controller.rb",
+      "source_sha256": "362bd3357c6ba3634591a8d52a5d83120d201f302b3083769bbc3fdefbad5f7f",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_18",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/models/story.rb",
+      "source_sha256": "b21ea0bf0fb3a1f48bbc7a81a9e168a4375abf138f70ad34a3c75a60bf7144ab",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_19",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/invitations_controller.rb",
+      "source_sha256": "b1837464471d617ef6e08743bc6a6037c2a04cfe558c0d1aa00f7211a636d870",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_defect_20",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "file_path": "app/models/hotspot_doc.rb",
+      "source_sha256": "7b743647fce6e6676f167a8fe84261efc48fdaeff86cf1068a003dc4f3d4c2aa",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_01",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/models/organization.rb",
+      "source_sha256": "9aa4296058cba377e1a02a9ad21c2c690d58568cfe2d0f576866c9ff5603b400",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_02",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/api/v1/github_secret_scanning_controller.rb",
+      "source_sha256": "a9fea34ba0862b0ea47efc9a2ee086f3587d212d4627a738e87229a7cf3fd822",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_03",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "lib/shoryuken/sqs_worker.rb",
+      "source_sha256": "43cea1be09c8dfbc63919d3c96444afd76ed20ff77efe55528f0f67653f0513c",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_04",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "lib/rack_attack_reset.rb",
+      "source_sha256": "41f11120a049ae41998e699a6ed6fe5fcde699d0c721ecd223b425e7495ac18e",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_05",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/concerns/require_mfa.rb",
+      "source_sha256": "491714974b6dbc84ecd9ce2ef836313d4c93de17195f63af3b89767c014761fa",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "time_now_or_date_today"
+        ]
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_06",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/jobs/verify_link_job.rb",
+      "source_sha256": "26cec9a3a769716f61320b0f6002e7de77fc2909033141714ca3fffc1ea823d7",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_07",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/models/rubygem_transfer.rb",
+      "source_sha256": "27a7781cd0da56333beb8fd738a5b8bdaf77473c252eb79e76a7675e66153a02",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_08",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/organizations/invitations_controller.rb",
+      "source_sha256": "c91f10085e251ac4a76ebdd80d97a891b6805fff771235fe9e3492ab9c607639",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_09",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/rubygems_controller.rb",
+      "source_sha256": "dc52f2c8d556ef38652e543dbe1eb79935f33f95453ff2112652fa91d0730573",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_10",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/users_controller.rb",
+      "source_sha256": "dd550e5bfe9233bddd45a396ad62254245a26b810c9d5eb2c1906553a57646e8",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_11",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/models/user.rb",
+      "source_sha256": "dd4349a3c0e5ac6e1904343f5e816d0139707f004ccc4c6e2a98f477a3c92091",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_12",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/oidc/rubygem_trusted_publishers_controller.rb",
+      "source_sha256": "abc6ff77ea10e2b16ade91f24b0fa194dc751a6e858ca8bce120c8bfb899f528",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_13",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/models/user.rb",
+      "source_sha256": "9f01c677687c1f9b477c84b81ace754e40db33183983b27c796d5a36f16a4a2a",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_14",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/models/user.rb",
+      "source_sha256": "dd4349a3c0e5ac6e1904343f5e816d0139707f004ccc4c6e2a98f477a3c92091",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_15",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "lib/github_oauthable.rb",
+      "source_sha256": "dc6dcf7f2256cce4cf6fbbd1b6ec631eda11bfd2bb978caed3899424faa31be8",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_16",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/models/oidc/trusted_publisher/github_action.rb",
+      "source_sha256": "d18b2bdcea84c0a3493df711b99cfa6a81c22e60447224a9a533e4ce33443217",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_17",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/models/concerns/user_webauthn_methods.rb",
+      "source_sha256": "3cda249cb455e35c0350fdfeb67e41ec2841241bb5543992bfba1e47262facd0",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_18",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/passwords_controller.rb",
+      "source_sha256": "4337d8fb822cecfb84e72a5b7ff48e55d4200cf4489ed6f215ee2b06c97c8f0a",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_19",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/models/pusher.rb",
+      "source_sha256": "f0a92d19c1576c72071042c692c0d51703796f92385686a805c43abd0e55d5ba",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_20",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "file_path": "app/models/rubygem_transfer.rb",
+      "source_sha256": "bbc9caa1666faad315026ed57f509f809238d9a59a90e0afc884027883a3125e",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "unguarded_bang_write"
+        ]
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_01",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/api/v1/integrations/webhooks_controller.rb",
+      "source_sha256": "86ffc913ba33189a0dbe273bd17bda8d063f9cab28be7cf7a42b3a6f2a7f9ebc",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "dynamic_dispatch"
+        ]
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_02",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/builders/messages/message_builder.rb",
+      "source_sha256": "52d9e4ee16370b781d78b2b144d4352a893746ab8ef8d03cb3d9044bc2be1042",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_03",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/jobs/inboxes/fetch_imap_emails_job.rb",
+      "source_sha256": "ecd47c4b8c14b8df52383e55b077f83fd2874b809180a57eeec055800ac035dc",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_04",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/concerns/portal_home_data.rb",
+      "source_sha256": "ffc5dae252537fa32c0f4fcb3ffe2ed05a384a70906c0f993c8d018a8a5aff22",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_05",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/api/v1/accounts/agents_controller.rb",
+      "source_sha256": "b2ac01aa553a3d5b76326f5fddb1c0ab2ff4f73931653321e0bc271346a7c359",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_06",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/devise_overrides/omniauth_callbacks_controller.rb",
+      "source_sha256": "933d380017a55a9ac62d6f88a09cad4f22f38f1ebba3d819ed776fc30d2d875d",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_07",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/builders/year_in_review_builder.rb",
+      "source_sha256": "db0a7960cc707ad20cb25655c30ecc5703c5f66d2633a84b1679a1717773402c",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_08",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/api/v1/accounts/integrations/slack_controller.rb",
+      "source_sha256": "82667086f5813844f6a3d73b9fa0d13eca6a682b7aa455434d72b3691fdf32e3",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_09",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/api/v1/accounts/inboxes_controller.rb",
+      "source_sha256": "bbd9c68d0126c5b1e2f805b5894fe082e102dc208005ae997f1269ab14c44363",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_10",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/jobs/webhooks/whatsapp_events_job.rb",
+      "source_sha256": "c292074bd8032782464e405ee45bd1f80055fc72b63f385184274f184e43cbd2",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_11",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/devise_overrides/sessions_controller.rb",
+      "source_sha256": "ce480100eafcc133c3ed3018ffe11a8526db2ec909ecbb80a4c1f9123e4c3268",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_12",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/presenters/mail_presenter.rb",
+      "source_sha256": "b66561961844bc86b31d5cd96a6b76d912ef425c5bfe2282fe70c5cb6a589f3b",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "dynamic_dispatch"
+        ]
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_13",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/jobs/webhooks/whatsapp_events_job.rb",
+      "source_sha256": "49f5b248a71faf3d6806c0e05372d02f9a519401aba5e052482b0ad958f8b5a5",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_14",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/api/v1/accounts/captain/tasks_controller.rb",
+      "source_sha256": "38927a9e38601d729dd8fd7fd4a8267e701d09b705f17ccb76368f3f2d19e5fe",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_15",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/jobs/webhooks/whatsapp_events_job.rb",
+      "source_sha256": "ccf8d0f70c0004c41325d6951fba90d1a1f0c1e2b5d43034503d34bf2b26d0a5",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_16",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "lib/portal_article_markdown_renderer.rb",
+      "source_sha256": "6dbf757f94003c7fb7fafd35164e216bac64acc42be9e4147d2d0d72d4188aa3",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_17",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "lib/captain/base_task_service.rb",
+      "source_sha256": "81f7d7c53d90a8c6c7fdd581df4875d73ef07ef242b4face5a4a278acf654150",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_18",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/api/v1/integrations/webhooks_controller.rb",
+      "source_sha256": "9efc9cb7d97b06e8e91214d3a0a8a4f96f41f8c7701debfad6b049c59d71fa5c",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "dynamic_dispatch"
+        ]
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_19",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "app/jobs/action_cable_broadcast_job.rb",
+      "source_sha256": "75e8bf869b2086d2a250e3a24125bc6afb8bf325ce26c045fdd7032e0b275d96",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_20",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "file_path": "lib/portal_article_markdown_renderer.rb",
+      "source_sha256": "7169129c5f28d6b2cbb91db49b56cc617a93d312f0f7caac21357b38c5627e10",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_01",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "lib/onebox/engine/github_gist_onebox.rb",
+      "source_sha256": "0687a57a87aaa4b8143a9d1bda8d8f61d02cdabf2de7be5bc4245995216ea0ec",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_02",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/mcp_oauth_authorizations_controller.rb",
+      "source_sha256": "923c8d529ef74d7408786116f1d42738c61c068c8ea5b4e74ce5677da76fbd4b",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_03",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "lib/final_destination/http.rb",
+      "source_sha256": "a08e4f4c4f0234f360d9880987bad1b5ccc8177dcb1ce522152fe02c6a3debdc",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_04",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/topics_controller.rb",
+      "source_sha256": "e48a7a00118626fa18ed4b4d816113ad705b89561a2ae824c90670db6300e478",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_05",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/models/post.rb",
+      "source_sha256": "3c980132521a6f4254256c7b5e7e9df02f184bbf22e514fcea551ca09133268c",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "time_now_or_date_today"
+        ]
+      }
+    },
+    {
+      "target_id": "discourse_defect_06",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/gifs_controller.rb",
+      "source_sha256": "2856a4544f2fcc78a0aeb8d3780fa0bafd4cb9b5fd95175ab321a13710550bc4",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_07",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/admin/email_controller.rb",
+      "source_sha256": "6bacac6de0a920f513baf84061d25dd0327af0a9f5c8688b77dc91ddc280f885",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_08",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/session_controller.rb",
+      "source_sha256": "65b3200d5c977c0d770a4fa9708453aeee4a1948a9560ae469848a8b194d7ca7",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_09",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/groups_controller.rb",
+      "source_sha256": "e96eb2a3d46c6a7459f61449f8912908e7883a0434b26bd70cbba2b00cd7c53e",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_10",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "lib/onebox/engine/google_calendar_onebox.rb",
+      "source_sha256": "879b24513b073e35c3d5543ba6837c2fb625c10291511b2b106f41613d4efa06",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_11",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "lib/file_store/base_store.rb",
+      "source_sha256": "93b7d366056eecb808f29a9922f5b7cac0bc90c52004091e101310ffdea82086",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_12",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/users_controller.rb",
+      "source_sha256": "21f0a692796d0641de69964432fded0703df49d25e879ce4e80fa4bddf9aaeb1",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_13",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "lib/nested_replies/tree_loader.rb",
+      "source_sha256": "3b2da0f5ae53a82fcc34f78e0f586f97fd7b5ad4daf668bfce009f87f08cfe78",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "sql_interpolation"
+        ]
+      }
+    },
+    {
+      "target_id": "discourse_defect_14",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/services/problem_check/upcoming_change_stable_opted_out.rb",
+      "source_sha256": "e94c47d4f084286e3c2e3cb6401cd53f423efdf7834b67755ebf1d879cad0baa",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_15",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/models/discourse_connect.rb",
+      "source_sha256": "b0ba15389761d03d26fe8bf6b783aee9840c0d489b794e2be13174cbe3fd833f",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_16",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/models/topic.rb",
+      "source_sha256": "66a58b0bc3e4d7cc5449f7f11d34a1f878f1860382510511847b2688245e23b0",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_17",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "lib/discourse_connect_provider.rb",
+      "source_sha256": "557c3446c75f58a8cdfa1d75538be1b9722f3abc92a7a3e0b8879e2af486365d",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_18",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "lib/email_controller_helper/topic_email_unsubscriber.rb",
+      "source_sha256": "c543b690c47375a0cededd8ac0076c316cc48fa3715dc530b7a96e585dcd72d1",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_19",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/composer_messages_controller.rb",
+      "source_sha256": "c25c3cc829ab4332c919c416a130d8905cdae76447687304fd223e13a68ce71b",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_defect_20",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "file_path": "app/controllers/admin/admin_controller.rb",
+      "source_sha256": "f540f19081fcddb8fa28263dfe56e9f2b4c9b3f73a367170df010721c69a6561",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_control_01",
+      "app_id": "mastodon",
+      "ground_truth": "normal",
+      "file_path": "app/services/activitypub/process_account_service.rb",
+      "source_sha256": "2a7344496004f9cebd13c8a7bc006a351a6c44ade89ae10ba6164e24df79e280",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_control_02",
+      "app_id": "mastodon",
+      "ground_truth": "normal",
+      "file_path": "app/models/account.rb",
+      "source_sha256": "526eef9cbf61b05a937adf80826c996e56e31e54745f7ebee2ef3e854aba9571",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_control_03",
+      "app_id": "mastodon",
+      "ground_truth": "normal",
+      "file_path": "app/models/tag.rb",
+      "source_sha256": "f5f0b80241081a0b97348f9f12b9cf173db156a9e198d7877a6a2a4c7add743e",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "mastodon_control_04",
+      "app_id": "mastodon",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/media_controller.rb",
+      "source_sha256": "3090becbfab929b926dfd0565f0bf0c150aca30507a6fc3e535605ffe6358fd9",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_control_01",
+      "app_id": "lobsters",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/comments_controller.rb",
+      "source_sha256": "7ce9a992add03a40602a6db4618977aae1f26c270327b7fea747ec5032e62215",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_control_02",
+      "app_id": "lobsters",
+      "ground_truth": "normal",
+      "file_path": "app/models/story.rb",
+      "source_sha256": "3455c091d11d5c5dfb208e2c990054cb3241b19b2b3834bcddea21678f75fcf5",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "lobsters_control_03",
+      "app_id": "lobsters",
+      "ground_truth": "normal",
+      "file_path": "app/models/full_text_search.rb",
+      "source_sha256": "2e925c93ae64ee424926fcb0cfe289a11e7af7aef28c306d8ccec830ce7c3a0d",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "dynamic_dispatch"
+        ]
+      }
+    },
+    {
+      "target_id": "lobsters_control_04",
+      "app_id": "lobsters",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/mod/mod_controller.rb",
+      "source_sha256": "f477716ea615dc9776ffe5ac40fb5cb5bd0fe7e3c120b0ffbbbe902b33f8c723",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_01",
+      "app_id": "rubygems_org",
+      "ground_truth": "normal",
+      "file_path": "app/models/events/organization_event.rb",
+      "source_sha256": "e03a9c8a82663d6c2364da5881222394ac336cb69963216ac18b04c49d568ad2",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_02",
+      "app_id": "rubygems_org",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/organizations/gems_controller.rb",
+      "source_sha256": "e08d4e4017e796a2000ed6c2b0848af064f881330ff5161d04c2717b56f7161b",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_03",
+      "app_id": "rubygems_org",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/rubygems_controller.rb",
+      "source_sha256": "4646852dbece08b228231830c48f0f0d57389f55f7816e68fb051d780e3d089c",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_04",
+      "app_id": "rubygems_org",
+      "ground_truth": "normal",
+      "file_path": "app/mailers/mailer.rb",
+      "source_sha256": "1600939747fb810e2c5d9d65af7abf06c6d3562f8d7f35e070a36faf252fe8af",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_control_01",
+      "app_id": "chatwoot",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/api/v1/accounts/portals_controller.rb",
+      "source_sha256": "9276667d832ba3c834945e56373c0ebe53617344bfde4968d26b07ae53719a95",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_control_02",
+      "app_id": "chatwoot",
+      "ground_truth": "normal",
+      "file_path": "app/models/application_record.rb",
+      "source_sha256": "05de54aea1c80b34ed8ad3658489dbfa1fb7c4e9c7071a84d2d2b2a5732aeed0",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_control_03",
+      "app_id": "chatwoot",
+      "ground_truth": "normal",
+      "file_path": "app/models/article.rb",
+      "source_sha256": "754ce371f8f273b0d02aaaa338bb99e595eaab13a58a2a590932421c4d145cb0",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "chatwoot_control_04",
+      "app_id": "chatwoot",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/api/v1/accounts/canned_responses_controller.rb",
+      "source_sha256": "ecc02f11c02ecad4ce6d4034bb8c5b6bc5e583d93c38f9a79e82ea3f030817ba",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_control_01",
+      "app_id": "discourse",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/admin/email_controller.rb",
+      "source_sha256": "4abb72cf20891739e9acc4524301be9fb309fccf90ee55310c1b26129d09b0de",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": true,
+        "gap125_diag_hits": [],
+        "structural_hits": [
+          "bare_or_broad_rescue",
+          "dynamic_dispatch"
+        ]
+      }
+    },
+    {
+      "target_id": "discourse_control_02",
+      "app_id": "discourse",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/admin/api_controller.rb",
+      "source_sha256": "f6aa03ec4960aacd4fdf840ff9e3ee4927d3035f6e75430a1f0e775fed2bba7f",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_control_03",
+      "app_id": "discourse",
+      "ground_truth": "normal",
+      "file_path": "app/controllers/reviewables_controller.rb",
+      "source_sha256": "d046c9426faae977ace0d3fd2d27c38ed9045913216ae0bcb513220932fb77ab",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    },
+    {
+      "target_id": "discourse_control_04",
+      "app_id": "discourse",
+      "ground_truth": "normal",
+      "file_path": "app/services/nested_topic/list_roots.rb",
+      "source_sha256": "3138deef4ff70097aa8b28764b1fcd5fe1d999a09c9992e7b6ab010c1015d362",
+      "static_analysis": {
+        "flagged": false,
+        "ruby_wc_exit": 0,
+        "gap125_rejected": 0
+      },
+      "rails_formal": {
+        "flagged": false,
+        "gap125_diag_hits": [],
+        "structural_hits": []
+      }
+    }
+  ]
+}

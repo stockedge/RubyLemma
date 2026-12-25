@@ -1,0 +1,34 @@
+{
+  "issue": 49,
+  "checkout": "b5d70895570c760e67451f73d11b36fbec806860",
+  "environment": {
+    "ruby": "3.4.13",
+    "pg": "1.6.3",
+    "active_record": "8.0.5.2",
+    "postgresql": "18 (temporary WSL cluster, SCRAM, loopback)",
+    "lean": "4.36.0"
+  },
+  "commands": [
+    "ruby scripts/update_dual_path_spec_pins.rb --check",
+    "ruby scripts/update_proof_composition_manifest.rb --check",
+    "ruby -w test/proof_composition_test.rb --verbose"
+  ],
+  "requirements": "Provide RAILS_FORMAL_POSTGRES_DSN for an isolated PostgreSQL database and install the frozen Rails bundle. See the verify job for the temporary cluster setup.",
+  "bindings": {
+    "theorems": 23,
+    "input_witnesses": 8
+  },
+  "tests": {
+    "runs": 20,
+    "assertions": 280,
+    "skips": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "checks": [
+    "Fresh Lean and Ruby execution on both paths for the limited create/approve spec",
+    "Reject jointly modified command fields when the trusted replay command differs",
+    "Real Action Pack replay and PostgreSQL differential with six queries and three constraint checks"
+  ],
+  "limits": "Compiler-free execution is differential evidence. Ruby lowering and the Rails adapter are tested. Neither the Ruby interpreter nor the database engine is proved equivalent to the Lean semantics. Hosted CI and independent closure review remain unverified."
+}

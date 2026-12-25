@@ -1,0 +1,27 @@
+name: TypeScript permission
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  typescript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+      - run: npm install --prefix "$RUNNER_TEMP/ts153" --ignore-scripts --no-audit --no-fund typescript@5.9.3
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build --wfail ML50.TypeScript
+      - run: NODE_PATH="$RUNNER_TEMP/ts153/node_modules" node tools/ml50_typescript.cjs

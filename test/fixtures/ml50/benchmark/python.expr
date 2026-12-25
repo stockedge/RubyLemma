@@ -1,0 +1,4 @@
+(1 if (role == 1 or role == 2) and 1 <= amount and amount <= 750 else 0)
+(amount // 10 + (5 if amount < 375 else 3) if (role == 1 or role == 2) and 1 <= amount and amount <= 750 else 0)
+(1 if (role == 1 or role == 2) and 1 <= amount and amount <= 750 and (role == 2 or amount <= 250) else 0)
+(amount + amount // 10 + (5 if amount < 375 else 3) if (role == 1 or role == 2) and 1 <= amount and amount <= 750 and (role == 2 or amount <= 250) else 0)

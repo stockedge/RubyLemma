@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/assurance_reconcile.json",
+  "artifact_sha256": "d69fb00fbe3fcc34f2d8fc28edf67332602e22cded25ef371ab94aee3612f6e9",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/assurance_reconcile.json",
+    "artifact_sha256": "d69fb00fbe3fcc34f2d8fc28edf67332602e22cded25ef371ab94aee3612f6e9",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:22Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/assurance_reconcile_test.rb",
+    "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+    "exit_code": 0,
+    "input": "test/assurance_reconcile_test.rb",
+    "input_sha256": "0f36ef133108ac0645eb135c67b34e2bbf2ff237b4c871a5e18db2c53fbf81de",
+    "dependencies": {
+      "tools/assurance_reconcile.rb": "08d5d71011eedc5a83a0a0d1887eacc7370dc9e6a4e4541be57d1978b6494408",
+      "lib/rails_formal/assurance_reconcile.rb": "68f6b32fa09f6fb78d38233436f76c108c05b3e79c075a6097e9b663a5333dbe",
+      "lib/rails_formal/assurance_sync.rb": "6f4db5e37416fc0c7be80b5d87bb6700b46244d1a25d9cc47881abb88963b310"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 13,
+      "assertions": 56,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "17myKj6Jg6DhY3iDrhFdmIabPS1wKL9z/aLo+7AET1ySJT5+vK0MRsNCdqvrfM9fL2DW/3mI9EHrdhg45bEzCA=="
+}

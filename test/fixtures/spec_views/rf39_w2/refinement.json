@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "neutral_widget_refinement",
+  "abstract_state": {
+    "status": "widget.status"
+  },
+  "observations": ["http_status", "widget.status"],
+  "effect_contract": {},
+  "operations": {
+    "create": {
+      "endpoint": "POST /widgets",
+      "controller": "WidgetsController#create"
+    },
+    "show": {
+      "endpoint": "GET /widgets/:id",
+      "controller": "WidgetsController#show"
+    },
+    "close": {
+      "endpoint": "POST /widgets/:id/close",
+      "controller": "WidgetsController#close"
+    }
+  }
+}

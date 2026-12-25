@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_axon_04_g1_evidence",
+  "issue_id": 205,
+  "criterion_id": "AXON-04.G1",
+  "criteria": [
+    "AXON-04.C1",
+    "AXON-04.C2",
+    "AXON-04.C3",
+    "AXON-04.C4",
+    "AXON-04.G1"
+  ],
+  "task_id": "AXON-04",
+  "feature_id": "AXON-04",
+  "seed": 205,
+  "language": "ruby+lean",
+  "profile": "neutral_policy_ir_candidate_exchange_retry",
+  "commit": "d5b70229a84712da06235331d8bf7e6c4f23eecb",
+  "base_commit": "d5b70229a84712da06235331d8bf7e6c4f23eecb",
+  "worktree": {
+    "clean": false,
+    "state": "uncommitted_changes_per_instruction",
+    "note": "No commit, push, or Issue Close was requested. File SHA-256 values bind the evaluated working tree; HEAD is the base commit."
+  },
+  "tool_versions": {
+    "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+    "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "input_artifact_hashes": {
+    "lib/rails_formal/policy_certificate.rb": "3f5fb6ffe6104978af6fadddfa4a338d892d27febbdad07e95ec8e6ea0621a7b",
+    "Rails/PolicyCertificate.lean": "b7aedf4d3f7b493fa8dc10dcaa8495a1891357cebdd2889b4bbcbc14f311d288",
+    "Rails/PolicyExpression.lean": "3d1697818d9621aa55a256ce92df332d9f146eae2a5e639087e53de24b9ddeb3",
+    "Rails/PolicyExpressionTyping.lean": "0cd08b0b84394fd4862bdc0f5e01ba723c7d8eb8865a917cce25d17523b4d08e",
+    "Rails/PolicyTranslation.lean": "486f3b2b8ed826bb245d2e3f90489d16757dca5931aba0640e8b2c0c1d9c0577",
+    "test/fixtures/axon04/neutral_candidate_exchange/REQUIREMENTS.md": "d0e341defb85556153a7bbb8e985367ae6e563ba7fd9fbf671b4b8a3e6dca9a9",
+    "test/fixtures/axon04/neutral_candidate_exchange/plan.json": "03af9e0caedcc4b18931b946eed23cbd2b86bb8ac56c64db1a1760090441e630",
+    "test/fixtures/axon04/neutral_candidate_exchange/expectations.json": "9f4b65c9fb1d1b3c982d701c8a7b70766beda7aa5e5fecefa20adbcd42d586ab",
+    "test/fixtures/axon04/neutral_candidate_exchange/recorded_responses.json": "af7aa6a0e2431e2e3f869c807535897bae95a2085e17ef000e93aca2ba2b1baf"
+  },
+  "output_artifact_hashes": {
+    "Rails/CandidateExchange.lean": "7c19e6857de380f4250c538c22b819054dfe71b3bcac73e1d0d3c88a39f05c24",
+    "Rails.lean": "8d30f71782edd8c1f19c31cc0f3e91600e40a31dad4695b6be94b620bbee400e",
+    "lib/rails_formal/candidate_exchange.rb": "1da02ae544d0989d9b707c2560018ca75cfcaa4cbd943824a7a43d270a989159",
+    "tools/candidate_exchange.rb": "3a7be894747e9071cc8c30b0faaa30224d37041f9189f208c64db7272bc07405",
+    "test/candidate_exchange_test.rb": "2831974baaaa52ffe50c59e88ab2c60043bab19dbd9f4e9b4dd7b76571d19426",
+    "test/fixtures/axon04/neutral_candidate_exchange/independent_expectation_test.rb": "ee437cdd25e6198317fc35c1de0a52071e28bf60659b82039dfb5dbcc8d76207",
+    ".github/workflows/lean_action_ci.yml": "8e4b0b212199bb84ee472b679c64d6c2eab27e6afc1dbab5eeffdc8f27c7842b",
+    "scripts/verify_all.sh": "470b1684d61c30e6f21ef69bcfacd7a421ddd3d684d3f7d09bebf3914d04785c"
+  },
+  "commands": [
+    {
+      "id": "lean_build_candidate_exchange",
+      "command": "lake build --wfail Rails.CandidateExchange",
+      "exit_code": 0,
+      "expected": "Lean module builds without warnings or errors",
+      "observed": "Build completed successfully (11 jobs)."
+    },
+    {
+      "id": "lean_build_rails",
+      "command": "lake build --wfail Rails",
+      "exit_code": 0,
+      "expected": "Rails root imports including Rails.CandidateExchange build",
+      "observed": "Build completed successfully (105 jobs)."
+    },
+    {
+      "id": "lean_kernel_audit",
+      "command": "lake env lean test/verify_proofs.lean",
+      "exit_code": 0,
+      "expected": "All project theorems use only propext, Classical.choice, Quot.sound and no sorryAx/user axioms",
+      "observed": "Required audit-root imports verified: [Rails.PolicyExpression]; Verified 1527 user-written theorems (+ 9150 compiler-generated lemmas) use only [propext, Classical.choice, Quot.sound]."
+    },
+    {
+      "id": "candidate_exchange_test",
+      "command": "ruby -w test/candidate_exchange_test.rb",
+      "exit_code": 0,
+      "expected": "AXON-04 C1-C4 positive/negative/retry/context-mutation/metrics/Lean/G1 tests pass without skips",
+      "observed": "11 runs, 330 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "independent_expectation_test",
+      "command": "ruby -w test/fixtures/axon04/neutral_candidate_exchange/independent_expectation_test.rb",
+      "exit_code": 0,
+      "expected": "Independent fixture expectations reproduce recorded offline outcomes through the public CLI",
+      "observed": "11 runs, 148 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_certificate_regression",
+      "command": "ruby -w test/policy_certificate_test.rb",
+      "exit_code": 0,
+      "expected": "Unchanged AXON-01 checker and soundness regressions pass",
+      "observed": "11 runs, 135 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_composition_regression",
+      "command": "ruby -w test/policy_composition_test.rb",
+      "exit_code": 0,
+      "expected": "Existing AXON-02 composition regressions pass",
+      "observed": "8 runs, 184 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "shared_misconception_regression",
+      "command": "ruby -w test/shared_misconception_test.rb",
+      "exit_code": 0,
+      "expected": "Existing AXON-03 shared misconception regressions pass",
+      "observed": "11 runs, 308 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "verify_all_shell_syntax",
+      "command": "bash -n scripts/verify_all.sh",
+      "exit_code": 0,
+      "expected": "verify_all.sh parses",
+      "observed": "exit 0"
+    },
+    {
+      "id": "diff_whitespace",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "expected": "No whitespace errors in tracked changes",
+      "observed": "exit 0, no output"
+    }
+  ],
+  "proof_name_and_type": [
+    {
+      "name": "Rails.CandidateExchange.routeCheck_eq_check",
+      "type": "(route : ProviderRoute) (types : TypeEnv) (input : Expr) (output : TargetExpr) (cert : Certificate) : routeCheck route types input output cert = check types input output cert",
+      "module": "Rails/CandidateExchange.lean",
+      "kernel_checked": true,
+      "scope": "Provider-route metadata is not an input to the fixed AXON-01 checker."
+    },
+    {
+      "name": "Rails.CandidateExchange.routeCheck_sound",
+      "type": "(route : ProviderRoute) (types : TypeEnv) (input : Expr) (output : TargetExpr) (cert : Certificate) (hcheck : routeCheck route types input output cert = true) (env : Env) (heligible : EligibleEnv types env) : ∃ b : Bool, evalBool env input = some b ∧ targetEvalBool (targetEnvOf env) output = some b",
+      "module": "Rails/CandidateExchange.lean",
+      "kernel_checked": true,
+      "scope": "The unchanged Rails.PolicyCertificate.check_sound theorem applies to every provider route without modifying the checker or soundness proof."
+    },
+    {
+      "name": "Rails.CandidateExchange.firstAccepted_only_from_accepted",
+      "type": "(attempts : List Attempt) (route : ProviderRoute) (h : firstAccepted attempts = some route) : ∃ attempt ∈ attempts, attempt.provider = route ∧ attempt.verdict = .accepted",
+      "module": "Rails/CandidateExchange.lean",
+      "kernel_checked": true,
+      "scope": "Retry selection only returns an attempt whose recorded verdict is accepted; rejected attempts are skipped."
+    },
+    {
+      "name": "Rails.CandidateExchange.all_rejected_returns_none",
+      "type": "(attempts : List Attempt) (h : ∀ attempt ∈ attempts, ∃ reason, attempt.verdict = .rejected reason) : firstAccepted attempts = none",
+      "module": "Rails/CandidateExchange.lean",
+      "kernel_checked": true,
+      "scope": "When every candidate attempt is rejected, retry selection returns no accepted candidate."
+    },
+    {
+      "name": "Rails.PolicyCertificate.check_sound",
+      "type": "(types : TypeEnv) (input : Expr) (output : TargetExpr) (cert : Certificate) (hcheck : check types input output cert = true) (env : Env) (heligible : EligibleEnv types env) : ∃ b : Bool, evalBool env input = some b ∧ targetEvalBool (targetEnvOf env) output = some b",
+      "module": "Rails/PolicyCertificate.lean",
+      "kernel_checked": true,
+      "scope": "Unchanged AXON-01 theorem; source digest pinned in checker.files and independent expectations."
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "assumptions": [
+    "Only the Boolean variable/literal/not/short-circuit-and/short-circuit-or fragment is in scope.",
+    "Eligible environments satisfy types.valid = true and EnvCompatible env types.toVarTypes for the unchanged AXON-01 theorem.",
+    "The checker and its soundness theorem are fixed for the entire retry session and pinned by repository-relative SHA-256 digests.",
+    "Recorded offline responses are not live model executions; deterministic transformer execution is local and makes no model call.",
+    "Finite observations, generator metadata, and self-reported status fields are never proof or acceptance evidence."
+  ],
+  "TCB": [
+    "Lean 4.36.0 kernel and standard axioms propext, Classical.choice, Quot.sound.",
+    "Rails.PolicyCertificate, Rails.PolicyExpression, Rails.PolicyExpressionTyping, and Rails.PolicyTranslation definitions used by the existing theorem.",
+    "Ruby JSON schema validation, digest computation, retry loop, and CLI are tested but not formally verified.",
+    "Recorded fixture metadata and the deterministic transformer implementation are outside the Lean model.",
+    "MRI Ruby 4.0.10 runtime and the host filesystem/process environment are outside the Lean theorem."
+  ],
+  "unmodeled": [
+    "LLM prompt behavior, model availability, and network retry semantics.",
+    "Ruby runtime semantics, filesystem race behavior, and process termination during a live model call.",
+    "Ruby artifact binding/printing/readback and real Ruby runtime equivalence (AXON-01 scope remains AST evaluators only).",
+    "Clean checkout at an uncommitted target commit and independent human/agent review."
+  ],
+  "test_counts": {
+    "candidate_exchange_test": {
+      "runs": 11,
+      "assertions": 330,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "independent_expectation_test": {
+      "runs": 11,
+      "assertions": 148,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "related_regressions": {
+      "runs": 30,
+      "assertions": 627,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "lean_kernel_audit": {
+      "user_written_theorems": 1527,
+      "compiler_generated_lemmas": 9150,
+      "disallowed_axioms": 0,
+      "user_axioms": 0
+    }
+  },
+  "native_observations": {
+    "offline_recorded_reproduction": {
+      "real_model_execution": false,
+      "execution_modes": [
+        "recorded_offline",
+        "local_deterministic"
+      ],
+      "same_candidate_verdict_routes": {
+        "lightweight_llm": "accepted",
+        "high_end_llm": "accepted",
+        "deterministic_transformer": "accepted"
+      },
+      "accepted_candidate_sha256": "14340b4d13f6d3cddee2238ace42324212a1216786109bd3494fbd6420a17b0a"
+    },
+    "recovery": {
+      "rejected_candidate_then_good": {
+        "status": "accepted",
+        "attempts": 2,
+        "failure_reasons": [
+          "output_binding_mismatch"
+        ],
+        "accepted_candidate_sha256": "bbe9bceb3146297a89a78aa9e0be31f5da64bc7033d1b75b36475fb4957453f4"
+      },
+      "provider_failure_then_good": {
+        "status": "accepted",
+        "attempts": 2,
+        "failure_reasons": [
+          "model_unavailable"
+        ]
+      }
+    },
+    "rejection_and_limits": {
+      "all_candidates_rejected": {
+        "status": "rejected",
+        "reason": "max_attempts_reached",
+        "attempts": 2,
+        "failure_reasons": [
+          "output_binding_mismatch",
+          "input_binding_mismatch"
+        ],
+        "accepted_candidate": null
+      },
+      "attempt_limit": {
+        "status": "rejected",
+        "reason": "max_attempts_reached",
+        "attempts": 1
+      },
+      "cost_limit": {
+        "status": "rejected",
+        "reason": "max_cost_units_reached",
+        "attempts": 1,
+        "cost_units": 7
+      },
+      "time_limit": {
+        "status": "rejected",
+        "reason": "max_elapsed_ms_reached",
+        "attempts": 1,
+        "elapsed_ms": 120
+      }
+    },
+    "context_mutation_rejections": {
+      "input": "context_changed",
+      "specification": "context_changed",
+      "assumptions": "context_changed",
+      "observations": "context_changed",
+      "checker": "context_changed",
+      "checker_file_digest_mismatch": "checker_changed",
+      "request_mutation": "request_mutated"
+    },
+    "generator_metrics": {
+      "recorded-lightweight_positive": {
+        "candidate_acceptance_rate": 1.0,
+        "total_cost_units": 2,
+        "total_elapsed_ms": 40
+      },
+      "recorded-high-end_positive": {
+        "candidate_acceptance_rate": 1.0,
+        "total_cost_units": 9,
+        "total_elapsed_ms": 120
+      },
+      "recorded-lightweight_recovery_plus_all_rejected": {
+        "sessions": 2,
+        "attempts": 4,
+        "candidate_acceptance_rate": 0.25,
+        "session_acceptance_rate": 0.5,
+        "total_cost_units": 9,
+        "total_elapsed_ms": 130
+      }
+    }
+  },
+  "counterexamples": [
+    {
+      "id": "rejected_and_to_or",
+      "input_expression": "a and b",
+      "candidate_output_kind": "or",
+      "expected_reason": "output_binding_mismatch",
+      "observed_reason": "output_binding_mismatch",
+      "assignment": {
+        "a": false,
+        "b": true
+      },
+      "input_value": false,
+      "output_value": true
+    },
+    {
+      "id": "wrong_input_binding",
+      "input_expression": "a and b",
+      "candidate_for_expression": "a or b",
+      "expected_reason": "input_binding_mismatch",
+      "observed_reason": "input_binding_mismatch"
+    },
+    {
+      "id": "recorded_claims_real_execution",
+      "mutation": "recording execution mode recorded_offline with real_model_execution=true",
+      "expected_reason": "invalid_execution",
+      "observed_reason": "invalid_execution"
+    },
+    {
+      "id": "checker_digest_mismatch",
+      "mutation": "replace pinned checker file digest with 64 zeros",
+      "expected_reason": "checker_changed",
+      "observed_reason": "checker_changed"
+    },
+    {
+      "id": "request_mutation",
+      "mutation": "provider rewrites request expression before returning a good candidate",
+      "expected_reason": "request_mutated",
+      "observed_reason": "request_mutated"
+    }
+  ],
+  "criteria_detail": {
+    "AXON-04.C1": {
+      "id": "AXON-04.C1",
+      "status": "tested",
+      "passed": true,
+      "expected": "Lightweight LLM, high-end LLM, and deterministic transformer share one request/response schema; recorded responses reproduce offline CI and are distinguished from real model execution.",
+      "observed": "test_c1_common_io_schema_and_recorded_offline_reproduction and test_c1_response_schema_rejects_binding_mismatch_and_execution_confusion pass; recorded responses declare real_model_execution=false and execution_mode=recorded_offline; deterministic route uses local_deterministic with real_model_execution=false.",
+      "evidence": [
+        "lib/rails_formal/candidate_exchange.rb",
+        "tools/candidate_exchange.rb",
+        "test/candidate_exchange_test.rb",
+        "test/fixtures/axon04/neutral_candidate_exchange/plan.json",
+        "test/fixtures/axon04/neutral_candidate_exchange/recorded_responses.json",
+        "test/fixtures/axon04/neutral_candidate_exchange/expectations.json"
+      ],
+      "unproven_or_out_of_scope": [
+        "No live model API was called; real model behavior is outside this recorded offline gate."
+      ]
+    },
+    "AXON-04.C2": {
+      "id": "AXON-04.C2",
+      "status": "proved_under_contract",
+      "test_status": "tested",
+      "passed": true,
+      "expected": "The same candidate receives the same verdict through every route, and swapping the transformer requires no change to the checker or its soundness theorem.",
+      "observed": "test_c2_same_candidate_same_verdict_across_routes_and_checker_theorem_unchanged verifies accepted digest and rejected reason/counterexample identical across lightweight_llm, high_end_llm, and deterministic_transformer; checker and theorem source digests match independent expectations; test_c2_lean_kernel_checks_exchange_theorems_and_unchanged_soundness checks routeCheck_eq_check, routeCheck_sound, and existing Rails.PolicyCertificate.check_sound with standard axioms only.",
+      "evidence": [
+        "Rails/CandidateExchange.lean",
+        "Rails/PolicyCertificate.lean",
+        "lib/rails_formal/policy_certificate.rb",
+        "lib/rails_formal/candidate_exchange.rb",
+        "test/candidate_exchange_test.rb",
+        "test/fixtures/axon04/neutral_candidate_exchange/expectations.json"
+      ],
+      "unproven_or_out_of_scope": [
+        "Lean models provider-route independence and retry selection, not LLM or Ruby semantics.",
+        "The existing AXON-01 AST-evaluator guarantee boundary is unchanged; printer/readback/MRI are not proved."
+      ]
+    },
+    "AXON-04.C3": {
+      "id": "AXON-04.C3",
+      "status": "tested",
+      "passed": true,
+      "expected": "Rejected candidates return a counterexample or failure reason, retries stop at attempt/time/cost limits, bad-to-good recovery works, and all-failed candidates are rejected.",
+      "observed": "test_c3_recovery_bad_then_good_and_all_fail_with_limits verifies recovery on rejected candidate and provider failure, all-rejected rejection, counterexample assignment {a=false,b=true} for AND->OR, and stop reasons max_attempts_reached/max_cost_units_reached/max_elapsed_ms_reached.",
+      "evidence": [
+        "lib/rails_formal/candidate_exchange.rb",
+        "test/candidate_exchange_test.rb",
+        "test/fixtures/axon04/neutral_candidate_exchange/recorded_responses.json",
+        "test/fixtures/axon04/neutral_candidate_exchange/expectations.json"
+      ],
+      "unproven_or_out_of_scope": [
+        "Wall-clock interruption of an in-flight live model call is not modeled; limits are enforced between attempts."
+      ]
+    },
+    "AXON-04.C4": {
+      "id": "AXON-04.C4",
+      "status": "tested",
+      "passed": true,
+      "expected": "Changes to input, specification, assumptions, observations, or checker during retries are rejected; failed candidates are never adopted; per-generator acceptance rate, cost, and time are recorded.",
+      "observed": "test_c4_context_changes_during_retry_are_rejected_for_every_component verifies all five context components are rejected with context_changed and no second attempt; test_c4_checker_file_change_request_mutation_and_explicit_rejection verifies checker_changed, request_mutated, and no adoption of a rejected candidate; test_c4_generator_metrics_record_acceptance_rate_cost_and_time verifies per-provider metrics and aggregation.",
+      "evidence": [
+        "lib/rails_formal/candidate_exchange.rb",
+        "test/candidate_exchange_test.rb",
+        "rails_formal/evidence/axon_04_g1.json"
+      ],
+      "unproven_or_out_of_scope": [
+        "Persistence of metrics outside the returned JSON report is not implemented; this slice records metrics in session and suite reports."
+      ]
+    },
+    "AXON-04.G1": {
+      "id": "AXON-04.G1",
+      "status": "recorded_pending_clean_checkout_commit_and_independent_review",
+      "passed": false,
+      "expected": "Record per-condition commit, clean checkout reproduction commands, expected vs actual results, evidence, unguaranteed scope, and independent review; required skips/unknown/not-run are not achieved.",
+      "observed": {
+        "evidence_recorded": true,
+        "new_and_regression_commands_executed": true,
+        "lean_kernel_audit": "passed",
+        "skipped_required_checks": 0,
+        "commit": "d5b70229a84712da06235331d8bf7e6c4f23eecb"
+      },
+      "clean_checkout_reproduction": {
+        "status": "not_run",
+        "reason": "No commit/push was requested; a clean checkout of HEAD would not include these working-tree changes.",
+        "commands_after_commit": [
+          "lake build --wfail Rails.CandidateExchange",
+          "lake build --wfail Rails",
+          "lake env lean test/verify_proofs.lean",
+          "ruby -w test/candidate_exchange_test.rb",
+          "ruby -w test/fixtures/axon04/neutral_candidate_exchange/independent_expectation_test.rb",
+          "ruby -w test/policy_certificate_test.rb",
+          "ruby -w test/policy_composition_test.rb",
+          "ruby -w test/shared_misconception_test.rb",
+          "bash -n scripts/verify_all.sh",
+          "git diff --check"
+        ]
+      },
+      "independent_review": {
+        "status": "not_run",
+        "required": true,
+        "reason": "Independent reviewer was not available in this session; Issue #84 Close gate is not claimed."
+      },
+      "evidence": [
+        "rails_formal/evidence/axon_04_g1.json",
+        "test/candidate_exchange_test.rb",
+        "test/fixtures/axon04/neutral_candidate_exchange/independent_expectation_test.rb",
+        "test/fixtures/axon04/neutral_candidate_exchange/expectations.json",
+        ".github/workflows/lean_action_ci.yml",
+        "scripts/verify_all.sh"
+      ],
+      "unproven_or_out_of_scope": [
+        "Clean checkout reproduction at the committed target is pending a commit.",
+        "Independent review is pending.",
+        "Full scripts/verify_all.sh and hosted CI were not executed in this session."
+      ]
+    }
+  },
+  "status": "recorded_pending_clean_checkout_commit_and_independent_review",
+  "reason": "AXON-04 C1-C4 implementation, neutral fixture, recorded offline replay, Lean proofs, kernel audit, and related Ruby regressions passed locally with no skips in the new tests. G1 evidence is recorded but target-commit clean checkout and independent review remain pending; no Issue Close or main push was performed."
+}

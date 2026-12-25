@@ -1,0 +1,2642 @@
+{
+  "schema_version": 1,
+  "generated_from": {
+    "snapshot": "rails_formal/ml50/snapshot.json",
+    "snapshot_sha256": "0ebaea22bbd0cc5cca399fb6dcfc10e7950b98883fb1dba6c8b692d9c7dde1c5",
+    "capabilities": "rails_formal/ml50/capabilities.json",
+    "capabilities_sha256": "bda00791fd97aa6668898ab4e701560ae166271e3bf6b188cdaadc88cd628a5e",
+    "toolchain_observations": "rails_formal/ml50/toolchain_observations.json",
+    "toolchain_observations_sha256": "9a91a75c903c4a18d4607c6e2b4e1fbd16523cfb73b0e6a8e26aa8f75981a332"
+  },
+  "summary": {
+    "languages": 50,
+    "capability_cells": 200,
+    "success_cells": 0,
+    "non_success_cells": 200,
+    "by_kind": {
+      "parsed": 0,
+      "typed": 0,
+      "executed": 0,
+      "proved": 0,
+      "translated": 0,
+      "unknown": 0,
+      "unsupported": 0,
+      "blocked": 200
+    },
+    "toolchains": {
+      "available": 9,
+      "version_mismatch": 1,
+      "blocked": 40
+    },
+    "quickstarts": {
+      "passed": 8,
+      "failed": 0,
+      "blocked": 41,
+      "not_configured": 1,
+      "unknown": 0
+    },
+    "unsupported_or_unknown_counted_as_success": false
+  },
+  "languages": [
+    {
+      "ml50_id": "ML50-L01",
+      "tiobe_rank": 1,
+      "tiobe_name": "Python",
+      "issue": 110,
+      "toolchain": {
+        "name": "CPython",
+        "target_version": "3.13",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #110 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #110 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #110 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #110 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L02",
+      "tiobe_rank": 2,
+      "tiobe_name": "C",
+      "issue": 111,
+      "toolchain": {
+        "name": "GCC",
+        "target_version": "14.0",
+        "observation_status": "available",
+        "observed_version": "16.1.0",
+        "compatible": true,
+        "quickstart": "passed"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #111 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #111 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #111 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #111 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L03",
+      "tiobe_rank": 3,
+      "tiobe_name": "C++",
+      "issue": 112,
+      "toolchain": {
+        "name": "G++",
+        "target_version": "14.0",
+        "observation_status": "available",
+        "observed_version": "16.1.0",
+        "compatible": true,
+        "quickstart": "passed"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #112 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #112 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #112 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #112 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L04",
+      "tiobe_rank": 4,
+      "tiobe_name": "Java",
+      "issue": 113,
+      "toolchain": {
+        "name": "OpenJDK javac",
+        "target_version": "21.0.0",
+        "observation_status": "available",
+        "observed_version": "21.0.12.1",
+        "compatible": true,
+        "quickstart": "passed"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #113 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #113 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #113 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #113 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L05",
+      "tiobe_rank": 5,
+      "tiobe_name": "C#",
+      "issue": 114,
+      "toolchain": {
+        "name": ".NET SDK",
+        "target_version": "8.0.0",
+        "observation_status": "available",
+        "observed_version": "8.0.424",
+        "compatible": true,
+        "quickstart": "not_configured"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #114 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #114 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #114 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #114 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L06",
+      "tiobe_rank": 6,
+      "tiobe_name": "JavaScript",
+      "issue": 115,
+      "toolchain": {
+        "name": "Node.js",
+        "target_version": "22.0.0",
+        "observation_status": "available",
+        "observed_version": "24.18.0",
+        "compatible": true,
+        "quickstart": "passed"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #115 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #115 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #115 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #115 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L07",
+      "tiobe_rank": 7,
+      "tiobe_name": "Visual Basic",
+      "issue": 116,
+      "toolchain": {
+        "name": "Visual Basic .NET compiler",
+        "target_version": "16.9",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #116 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #116 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #116 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #116 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L08",
+      "tiobe_rank": 8,
+      "tiobe_name": "SQL",
+      "issue": 117,
+      "toolchain": {
+        "name": "SQLite CLI",
+        "target_version": "3.46.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #117 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #117 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #117 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #117 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L09",
+      "tiobe_rank": 9,
+      "tiobe_name": "R",
+      "issue": 118,
+      "toolchain": {
+        "name": "Rscript",
+        "target_version": "4.4.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #118 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #118 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #118 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #118 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L10",
+      "tiobe_rank": 10,
+      "tiobe_name": "Rust",
+      "issue": 119,
+      "toolchain": {
+        "name": "rustc",
+        "target_version": "1.85.0",
+        "observation_status": "available",
+        "observed_version": "1.96.1",
+        "compatible": true,
+        "quickstart": "passed"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #119 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #119 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #119 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #119 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L11",
+      "tiobe_rank": 11,
+      "tiobe_name": "Delphi/Object Pascal",
+      "issue": 120,
+      "toolchain": {
+        "name": "Free Pascal",
+        "target_version": "3.2.2",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #120 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #120 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #120 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #120 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L12",
+      "tiobe_rank": 12,
+      "tiobe_name": "Scratch",
+      "issue": 121,
+      "toolchain": {
+        "name": "Scratch VM (browser, no headless pin)",
+        "target_version": "3.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #121 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #121 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #121 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #121 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L13",
+      "tiobe_rank": 13,
+      "tiobe_name": "PHP",
+      "issue": 122,
+      "toolchain": {
+        "name": "PHP CLI",
+        "target_version": "8.3.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #122 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #122 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #122 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #122 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L14",
+      "tiobe_rank": 14,
+      "tiobe_name": "Go",
+      "issue": 123,
+      "toolchain": {
+        "name": "Go toolchain",
+        "target_version": "1.23.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #123 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #123 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #123 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #123 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L15",
+      "tiobe_rank": 15,
+      "tiobe_name": "Fortran",
+      "issue": 124,
+      "toolchain": {
+        "name": "GFortran",
+        "target_version": "14.0.0",
+        "observation_status": "available",
+        "observed_version": "16.1.0",
+        "compatible": true,
+        "quickstart": "passed"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #124 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #124 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #124 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #124 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L16",
+      "tiobe_rank": 16,
+      "tiobe_name": "Ruby",
+      "issue": 125,
+      "toolchain": {
+        "name": "CRuby",
+        "target_version": "3.3.0",
+        "observation_status": "available",
+        "observed_version": "4.0.10",
+        "compatible": true,
+        "quickstart": "passed"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #125 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #125 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #125 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #125 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L17",
+      "tiobe_rank": 17,
+      "tiobe_name": "Swift",
+      "issue": 126,
+      "toolchain": {
+        "name": "Swift toolchain",
+        "target_version": "6.0.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #126 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #126 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #126 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #126 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L18",
+      "tiobe_rank": 18,
+      "tiobe_name": "Perl",
+      "issue": 127,
+      "toolchain": {
+        "name": "Perl",
+        "target_version": "5.40.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #127 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #127 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #127 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #127 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L19",
+      "tiobe_rank": 19,
+      "tiobe_name": "COBOL",
+      "issue": 128,
+      "toolchain": {
+        "name": "GnuCOBOL",
+        "target_version": "3.2.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #128 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #128 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #128 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #128 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L20",
+      "tiobe_rank": 20,
+      "tiobe_name": "Assembly language",
+      "issue": 129,
+      "toolchain": {
+        "name": "GNU as",
+        "target_version": "2.40.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #129 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #129 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #129 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #129 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L21",
+      "tiobe_rank": 21,
+      "tiobe_name": "Ada",
+      "issue": 130,
+      "toolchain": {
+        "name": "GNAT",
+        "target_version": "14.0.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #130 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #130 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #130 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #130 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L22",
+      "tiobe_rank": 22,
+      "tiobe_name": "Classic Visual Basic",
+      "issue": 131,
+      "toolchain": {
+        "name": "VB6 IDE (proprietary, no checked toolchain)",
+        "target_version": "6.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #131 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #131 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #131 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #131 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L23",
+      "tiobe_rank": 23,
+      "tiobe_name": "Objective-C",
+      "issue": 132,
+      "toolchain": {
+        "name": "Clang",
+        "target_version": "18.0.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #132 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #132 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #132 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #132 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L24",
+      "tiobe_rank": 24,
+      "tiobe_name": "SAS",
+      "issue": 133,
+      "toolchain": {
+        "name": "SAS 9.4 (proprietary, no checked toolchain)",
+        "target_version": "9.4",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #133 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #133 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #133 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #133 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L25",
+      "tiobe_rank": 25,
+      "tiobe_name": "MATLAB",
+      "issue": 134,
+      "toolchain": {
+        "name": "MATLAB",
+        "target_version": "24.2.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #134 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #134 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #134 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #134 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L26",
+      "tiobe_rank": 26,
+      "tiobe_name": "Julia",
+      "issue": 135,
+      "toolchain": {
+        "name": "Julia",
+        "target_version": "1.11.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #135 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #135 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #135 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #135 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L27",
+      "tiobe_rank": 27,
+      "tiobe_name": "PL/SQL",
+      "issue": 136,
+      "toolchain": {
+        "name": "SQL*Plus",
+        "target_version": "23.0.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #136 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #136 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #136 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #136 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L28",
+      "tiobe_rank": 28,
+      "tiobe_name": "Kotlin",
+      "issue": 137,
+      "toolchain": {
+        "name": "Kotlin compiler",
+        "target_version": "2.1.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #137 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #137 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #137 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #137 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L29",
+      "tiobe_rank": 29,
+      "tiobe_name": "OCaml",
+      "issue": 138,
+      "toolchain": {
+        "name": "OCaml",
+        "target_version": "5.3.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #138 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #138 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #138 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #138 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L30",
+      "tiobe_rank": 30,
+      "tiobe_name": "Transact-SQL",
+      "issue": 139,
+      "toolchain": {
+        "name": "sqlcmd",
+        "target_version": "16.0.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #139 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #139 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #139 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #139 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L31",
+      "tiobe_rank": 31,
+      "tiobe_name": "LabVIEW",
+      "issue": 140,
+      "toolchain": {
+        "name": "LabVIEW 2024 (proprietary, no checked toolchain)",
+        "target_version": "2024.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #140 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #140 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #140 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #140 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L32",
+      "tiobe_rank": 32,
+      "tiobe_name": "Dart",
+      "issue": 141,
+      "toolchain": {
+        "name": "Dart SDK",
+        "target_version": "3.6.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #141 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #141 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #141 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #141 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L33",
+      "tiobe_rank": 33,
+      "tiobe_name": "Caml",
+      "issue": 142,
+      "toolchain": {
+        "name": "Caml Light",
+        "target_version": "0.75",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #142 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #142 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #142 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #142 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L34",
+      "tiobe_rank": 34,
+      "tiobe_name": "Lua",
+      "issue": 143,
+      "toolchain": {
+        "name": "Lua",
+        "target_version": "5.4.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #143 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #143 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #143 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #143 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L35",
+      "tiobe_rank": 35,
+      "tiobe_name": "GML",
+      "issue": 144,
+      "toolchain": {
+        "name": "GameMaker runtime (proprietary, no headless pin)",
+        "target_version": "2024.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #144 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #144 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #144 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #144 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L36",
+      "tiobe_rank": 36,
+      "tiobe_name": "VHDL",
+      "issue": 145,
+      "toolchain": {
+        "name": "GHDL",
+        "target_version": "4.1.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #145 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #145 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #145 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #145 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L37",
+      "tiobe_rank": 37,
+      "tiobe_name": "Prolog",
+      "issue": 146,
+      "toolchain": {
+        "name": "SWI-Prolog",
+        "target_version": "9.2.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #146 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #146 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #146 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #146 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L38",
+      "tiobe_rank": 38,
+      "tiobe_name": "ABAP",
+      "issue": 147,
+      "toolchain": {
+        "name": "SAP ABAP Platform (proprietary, no checked toolchain)",
+        "target_version": "2023.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #147 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #147 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #147 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #147 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L39",
+      "tiobe_rank": 39,
+      "tiobe_name": "PowerShell",
+      "issue": 148,
+      "toolchain": {
+        "name": "PowerShell",
+        "target_version": "7.4.0",
+        "observation_status": "version_mismatch",
+        "observed_version": "5.1.26100",
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #148 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #148 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #148 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #148 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L40",
+      "tiobe_rank": 40,
+      "tiobe_name": "Lisp",
+      "issue": 149,
+      "toolchain": {
+        "name": "SBCL",
+        "target_version": "2.4.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #149 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #149 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #149 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #149 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L41",
+      "tiobe_rank": 41,
+      "tiobe_name": "Zig",
+      "issue": 150,
+      "toolchain": {
+        "name": "Zig",
+        "target_version": "0.14.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #150 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #150 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #150 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #150 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L42",
+      "tiobe_rank": 42,
+      "tiobe_name": "VBScript",
+      "issue": 151,
+      "toolchain": {
+        "name": "Windows Script Host VBScript",
+        "target_version": "5.8.0",
+        "observation_status": "available",
+        "observed_version": "10.8.16384",
+        "compatible": true,
+        "quickstart": "passed"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #151 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #151 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #151 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #151 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L43",
+      "tiobe_rank": 43,
+      "tiobe_name": "D",
+      "issue": 152,
+      "toolchain": {
+        "name": "DMD",
+        "target_version": "2.111.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #152 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #152 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #152 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #152 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L44",
+      "tiobe_rank": 44,
+      "tiobe_name": "TypeScript",
+      "issue": 153,
+      "toolchain": {
+        "name": "TypeScript compiler",
+        "target_version": "5.7.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #153 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #153 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #153 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #153 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L45",
+      "tiobe_rank": 45,
+      "tiobe_name": "C shell",
+      "issue": 154,
+      "toolchain": {
+        "name": "tcsh",
+        "target_version": "6.24.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #154 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #154 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #154 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #154 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L46",
+      "tiobe_rank": 46,
+      "tiobe_name": "X++",
+      "issue": 155,
+      "toolchain": {
+        "name": "Dynamics 365 X++ (proprietary, no checked toolchain)",
+        "target_version": "10.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #155 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #155 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #155 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #155 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L47",
+      "tiobe_rank": 47,
+      "tiobe_name": "Ladder Logic",
+      "issue": 156,
+      "toolchain": {
+        "name": "OpenPLC runtime (not pinned)",
+        "target_version": "3.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #156 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #156 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #156 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #156 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L48",
+      "tiobe_rank": 48,
+      "tiobe_name": "Haskell",
+      "issue": 157,
+      "toolchain": {
+        "name": "GHC",
+        "target_version": "9.10.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #157 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #157 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #157 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #157 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L49",
+      "tiobe_rank": 49,
+      "tiobe_name": "Scala",
+      "issue": 158,
+      "toolchain": {
+        "name": "Scala",
+        "target_version": "3.6.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #158 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #158 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #158 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #158 remains open."
+        }
+      ]
+    },
+    {
+      "ml50_id": "ML50-L50",
+      "tiobe_rank": 50,
+      "tiobe_name": "(Visual) FoxPro",
+      "issue": 159,
+      "toolchain": {
+        "name": "Visual FoxPro 9 (proprietary, no checked toolchain)",
+        "target_version": "9.0",
+        "observation_status": "blocked",
+        "observed_version": null,
+        "compatible": false,
+        "quickstart": "blocked"
+      },
+      "capabilities": [
+        {
+          "direction": "source_to_model",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #159 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.integer_arithmetic",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #159 remains open."
+        },
+        {
+          "direction": "source_to_model",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #159 remains open."
+        },
+        {
+          "direction": "model_to_source",
+          "feature": "subset.control_flow",
+          "evidence_kind": "blocked",
+          "status": "blocked",
+          "success": false,
+          "evidence_ids": [],
+          "reason": "No ML50 capability evidence is recorded; language issue #159 remains open."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "expressions": [
+    {
+      "id": "within_limit",
+      "source": "amount <= 100"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "not_self_approved",
+      "source": "actor_id != owner_id"
+    }
+  ],
+  "operations": [
+    {
+      "id": "approve",
+      "from": "pending",
+      "to": "approved",
+      "guard": "role == \"manager\" and tenant_id == 1",
+      "updates": {
+        "status": "\"approved\"",
+        "used": "used + 1"
+      }
+    }
+  ]
+}

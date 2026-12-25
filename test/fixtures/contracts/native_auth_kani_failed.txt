@@ -1,0 +1,6 @@
+Kani verification fixture (neutral, deliberately failing)
+tool: kani
+target: NativeAuth.allowed? Boolean postcondition
+result: FAILED
+counterexample: allowed?(applicant, applicant) returns true
+scope: negative fixture; this evidence must never be accepted as a proved contract

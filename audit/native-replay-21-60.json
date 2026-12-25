@@ -1,0 +1,43 @@
+{
+  "repository": "stockedge/lean-ruby-transpiler",
+  "issues": [
+    21,
+    60
+  ],
+  "checkout": "789190f95f5444091c71edb4396f9e8272013c42",
+  "platform": "Windows x64 with local WSL",
+  "commands": [
+    {
+      "command": "ruby test/native_evidence_reexecution_test.rb",
+      "tests": 3,
+      "assertions": 24,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby test/dependency_registry_test.rb",
+      "tests": 48,
+      "assertions": 416,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "versions": {
+    "default_shell": {
+      "cbmc": "6.6.0",
+      "kani": "0.67.0"
+    },
+    "attestation_environment": {
+      "cbmc": "6.11.0",
+      "kani": "0.68.0"
+    }
+  },
+  "evidence": "test/fixtures/contracts/native_evidence",
+  "observations": [
+    "The successful C and Rust fixtures matched the attested checks. Both deliberate failures retained their recorded nonzero exit codes.",
+    "The version probe rejected a Kani 0.67.0 banner before invoking the harness, even with the expected number present on the CBMC line."
+  ],
+  "limits": "Local replay of historical signed fixtures. No new trusted-runner attestation, fresh closure gate or independent review is asserted. External solver soundness remains an assumption."
+}

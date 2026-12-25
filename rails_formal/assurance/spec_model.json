@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "workflow": "leave_approval",
+  "source": "rails_example/formal/refinement.json",
+  "concepts": [
+    { "id": "employee", "kind": "entity", "description": "Employee and annual leave balance" },
+    { "id": "leave_request", "kind": "entity", "description": "A pending or decided leave request" },
+    { "id": "audit", "kind": "entity", "description": "Approval/denial audit row" },
+    { "id": "balance", "kind": "derived_state", "description": "leave_used must remain within annual_leave_total" }
+  ],
+  "states": ["none", "pending", "approved", "denied", "rejected"],
+  "transitions": [
+    { "from": "none", "to": "pending", "operation": "create", "guard": "owner requests for self" },
+    { "from": "pending", "to": "approved", "operation": "approve", "guard": "manager supervises owner and balance suffices" },
+    { "from": "pending", "to": "rejected", "operation": "approve", "guard": "balance insufficient" },
+    { "from": "pending", "to": "denied", "operation": "deny", "guard": "authorization fails before transaction" },
+    { "from": "pending", "to": "pending", "operation": "create", "guard": "idempotent replay returns the existing row" }
+  ],
+  "invariants": [
+    { "id": "within_balance", "description": "used <= total" },
+    { "id": "no_self_approval", "description": "approver employee id differs from owner employee id" },
+    { "id": "transaction_closed", "description": "every observed transaction begin is matched by commit or rollback" },
+    { "id": "approved_has_request_row", "description": "an approved request id has a persisted request row" }
+  ],
+  "boundaries": [
+    "The diagram describes the bounded Rails sample, not arbitrary Rails controllers.",
+    "Callback ordering, jobs, caches, wall clock, and DBMS isolation are outside the model.",
+    "HTTP 403 denial observes no write effect in the extracted scenarios."
+  ],
+  "quint_projection": {
+    "state_variables": ["created", "approvedCount", "lastStatus"],
+    "domains": {
+      "used": [0, 2, 4],
+      "approvedCount": [0, 1],
+      "created": [true, false],
+      "transactionOpen": [true, false],
+      "lastStatus": [200, 201, 403, 422]
+    },
+    "labels": [
+      { "id": "denied", "predicate": "lastStatus == 403" },
+      { "id": "rejected", "predicate": "lastStatus == 422" },
+      { "id": "approved", "predicate": "created and approvedCount > 0" },
+      { "id": "pending", "predicate": "created and approvedCount == 0" },
+      { "id": "none", "predicate": "not created" }
+    ],
+    "note": "The projection is an explicit interpretation of Quint state variables; it is not declared by the Quint module itself."
+  }
+}

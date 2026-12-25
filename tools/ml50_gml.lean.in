@@ -1,0 +1,24 @@
+import ML50.GML
+open ML50.ExtendedIR.GML
+
+def actor144 (n : Nat) : Actor :=
+  let values : Array Int := #[-21,-2,-1,0,1,2,19,20,21]
+  let target := if n < 81 then Target.missing else if n < 162 then .nobody else .live
+  ⟨target, values[(n / 9) % 9]!, values[n % 9]!, 0, .waiting⟩
+
+def output144 (i j : Nat) (a : Actor) : IO Unit := do
+  let label := match a.status with
+    | .waiting => "waiting"
+    | .absent => "absent"
+    | .won => "won"
+    | .playing => "playing"
+  IO.println s!"ML144 {i} {j} {a.score} {label}"
+
+def play144 (goal : Int) : IO Unit := do
+  for i in [:243] do
+    let initial := (actor144 i, actor144 ((i + 17) % 243))
+    let a := both goal .beginStep (i % 2 == 0) initial
+    let b := both goal .step (i / 2 % 2 == 0) a
+    let c := both goal .endStep (i / 4 % 2 == 0) b
+    output144 i 0 c.1
+    output144 i 1 c.2

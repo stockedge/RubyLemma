@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/evidence_audit.json",
+  "artifact_sha256": "1aa1893ae29f10b0cebb81c39075eb7e311fb3f1dc40206aaedfc4343331dd31",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/evidence_audit.json",
+    "artifact_sha256": "1aa1893ae29f10b0cebb81c39075eb7e311fb3f1dc40206aaedfc4343331dd31",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/evidence_audit_test.rb",
+    "commit": "a8fa1ccdeb946e0410a0f628b2a9b8336bce6af7",
+    "exit_code": 0,
+    "input": "test/evidence_audit_test.rb",
+    "input_sha256": "b4b80b18df65048fe3617327bd151e740cc6c57d50a51f7813db456719d710e9",
+    "dependencies": {
+      "lib/rails_formal/evidence_audit.rb": "83466cd99e84b5daab992a2d1bdc99e7cf9d6a82f4ee274d6f583fb2d2a5030c",
+      "lib/rails_formal/evidence.rb": "9519ecfe01fc2585f4d7fe566e72ecf01731d619101d7ee2768ab7901c12923e",
+      "lib/rails_formal/semantic_preservation.rb": "14368ee7e97467baac9033fb2cd5f1aa93a3db5cb92f6ce2c57995df28eb0705",
+      "lib/rails_formal/validation.rb": "f75e714c8f535051b1b4ecb2c089f3fbb669425b9271234e1cbce077848228dc"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 18,
+      "assertions": 167,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "z1oXe4699B5Emv6WbvCV9WsiNTEyvHxrEhiuLla6VloA01z9Vq1/Z+LzDCjcnbxNVV0LPlAVRQIW9L94EtPsBA=="
+}

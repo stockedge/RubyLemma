@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/rubycore_feature_inventory_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/rubycore_feature_inventory_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-10T14:57:02Z",
+  "finished_at": "2026-12-10T14:57:37Z",
+  "duration_seconds": 34.535,
+  "commit": "a19ec04c70357be7d97696f270efc44159bc439c",
+  "dirty_worktree": true,
+  "worktree": {
+    "before": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/local/concurrency_rails.json",
+        "M rails_formal/assurance/runs/local/domain_synthesis.json",
+        "M rails_formal/assurance/runs/local/effect_target_rails.json",
+        "M rails_formal/assurance/runs/local/observation_probe_rails.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_proposer.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_synthesis.json",
+        "M rails_formal/assurance/runs/local/policy_intervention_rails.json",
+        "M rails_formal/assurance/runs/local/policy_witness_concretizer_rails.json",
+        "M rails_formal/assurance/runs/local/replay_quint_trace.json",
+        "M rails_formal/assurance/runs/local/semantic_diff.json",
+        "M rails_formal/assurance/runs/local/spec_views.json",
+        "M rails_formal/assurance/runs/local/sql_differential_rails.json",
+        "M rails_formal/assurance/runs/local/temporal_quint.json",
+        "M rails_formal/assurance/runs/local/transaction_rails.json",
+        "M rails_formal/assurance/runs/local/transition_rails.json"
+      ]
+    },
+    "after": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/local/concurrency_rails.json",
+        "M rails_formal/assurance/runs/local/domain_synthesis.json",
+        "M rails_formal/assurance/runs/local/effect_target_rails.json",
+        "M rails_formal/assurance/runs/local/observation_probe_rails.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_proposer.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_synthesis.json",
+        "M rails_formal/assurance/runs/local/policy_intervention_rails.json",
+        "M rails_formal/assurance/runs/local/policy_witness_concretizer_rails.json",
+        "M rails_formal/assurance/runs/local/replay_quint_trace.json",
+        "M rails_formal/assurance/runs/local/semantic_diff.json",
+        "M rails_formal/assurance/runs/local/spec_views.json",
+        "M rails_formal/assurance/runs/local/sql_differential_rails.json",
+        "M rails_formal/assurance/runs/local/temporal_quint.json",
+        "M rails_formal/assurance/runs/local/transaction_rails.json",
+        "M rails_formal/assurance/runs/local/transition_rails.json"
+      ]
+    }
+  },
+  "input": "test/rubycore_feature_inventory_test.rb",
+  "input_sha256": "a6f4c2f32eaa5c471e34fe89d3e8fc49e02014ea959da68dd585daf8fc2421dd",
+  "dependencies": {
+    "lib/rails_formal/rubycore_feature_inventory.rb": "e242e9c442bf50407e9e3845eef0f9ccf09ed9706029dfd8c61e38a78c60c885",
+    "rails_formal/assurance/rubycore_feature_inventory.json": "1ea6365ae7c477fb05dcb188ae097364c9dde329302ce05ddb885b1a4db8e96d"
+  },
+  "stdout_sha256": "8b78d384c1583947d9584a1adea7c86af7ee8dcc9748335c9dc58bdaf7f3b68f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 33515\n\n# Running:\n\n............\n\nFinished in 33.667791s, 0.3564 runs/s, 2.0197 assertions/s.\n\n12 runs, 68 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 12,
+    "assertions": 68,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {}
+}

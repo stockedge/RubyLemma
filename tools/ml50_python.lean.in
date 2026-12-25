@@ -1,0 +1,27 @@
+import ML50.Python
+open ML50 ML50.Python
+
+def lowered : Expr := -- LOWERED
+theorem source_matches : lowered = fee := by rfl
+
+#print axioms source_matches
+#print axioms ML50.Python.fee_correct
+#check source_matches
+#check ML50.Python.fee_correct
+
+def main (args : List String) : IO Unit := do
+  let some source := emitFee lowered source_matches | throw (IO.userError "unrepresentable")
+  IO.FS.writeFile args.head! (source ++ "\n")
+  let stdin ← IO.getStdin
+  repeat
+    let line ← stdin.getLine
+    if line.isEmpty then break
+    let active :: amount :: limit :: divisor :: bonus :: approvals := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "missing arguments")
+    let env := bindings (active == "1") amount.toInt! (if limit == "_" then none else some limit.toInt!)
+      (approvals.map String.toInt!) divisor.toInt! (bonus == "1")
+    match eval pythonProfile 9 env lowered with
+    | .ok .none => IO.println "None"
+    | .ok (.int n) => IO.println n
+    | .err .divByZero => IO.println "ZeroDivisionError"
+    | _ => throw (IO.userError "unsupported observation")

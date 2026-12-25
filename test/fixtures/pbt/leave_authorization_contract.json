@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "property": "leave_authorization_matches_supervision_policy",
+  "target": {
+    "require": "./leave_authorization",
+    "module": "PbtLeaveAuthorization",
+    "method": "authorize"
+  },
+  "seed": 20261208,
+  "trials": 250,
+  "arguments": [
+    { "name": "actor_id", "type": "integer", "min": 1, "max": 3 },
+    { "name": "actor_role", "type": "enum", "values": ["admin", "manager", "member"] },
+    { "name": "actor_dept", "type": "enum", "values": ["eng", "hr", "ops"] },
+    { "name": "owner_id", "type": "integer", "min": 1, "max": 3 },
+    { "name": "owner_role", "type": "enum", "values": ["admin", "manager", "member"] },
+    { "name": "owner_dept", "type": "enum", "values": ["eng", "hr", "ops"] }
+  ],
+  "preconditions": [],
+  "postconditions": [
+    "result == (args[:actor_id] != args[:owner_id] && (args[:actor_role] == \"admin\" || (args[:actor_role] == \"manager\" && args[:owner_role] == \"member\" && args[:actor_dept] == args[:owner_dept])))"
+  ]
+}

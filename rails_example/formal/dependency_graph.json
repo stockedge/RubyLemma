@@ -1,0 +1,8 @@
+[
+  {"id":"evidence:rails-rspec","kind":"evidence","reference":"rails_example/spec/leave_approval_spec.rb","depends_on":[]},
+  {"id":"model:rails-core","kind":"model","reference":"rails_example/quint/rails_core.qnt","depends_on":[]},
+  {"id":"assumption:finite-sequential-model","kind":"assumption","depends_on":["model:rails-core"]},
+  {"id":"candidate:leave-balance","kind":"candidate","reference":"used <= total","depends_on":["evidence:rails-rspec"]},
+  {"id":"proof:leave-balance","kind":"proof","reference":"reachable_safety + inductive_closure_and_entailment","depends_on":["candidate:leave-balance","assumption:finite-sequential-model"]},
+  {"id":"evaluation:rails-replay","kind":"evaluation","depends_on":["proof:leave-balance","model:rails-core"]}
+]

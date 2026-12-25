@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/sql_differential_rails.json",
+  "artifact_sha256": "1fa1afe56f9a997d11c2ced3f3ce3f63bcad2895e3fb270b7aa1b3239234bc31",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/sql_differential_rails.json",
+    "artifact_sha256": "1fa1afe56f9a997d11c2ced3f3ce3f63bcad2895e3fb270b7aa1b3239234bc31",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "ruby -w test/rails_formal_test.rb -n /\\^test_sqlite_relational_differential_and_unsupported_sql_rejection\\$/",
+    "commit": "9a90e329e7dabec55be8b0037c4ea938c19ced97",
+    "exit_code": 0,
+    "input": "test/rails_formal_test.rb",
+    "input_sha256": "7ac44e0eb75ce6b42cf720e2d61b218b95be7f3e6459cf8f91fdf9dc71b02f0c",
+    "dependencies": {
+      "test/fixtures/contracts/rails_sql_differential.json": "cd3ce6ca4d74db2805b021561899653847d5f5442e0aad7be3f708d09a1894ca",
+      "Rails/RelationalSqlRefinement.lean": "8dd263d40cd10a93e974a1f62f6b26060b0ec2ea06e96c2039ce195589ae4ee4",
+      "rails_example/test/postgres_sql_differential.rb": "a7462db2e8ee45e877d25b3241e8ba21639dab5f98c2c0724acd66e7669cc77b",
+      "rails_example/test/postgres_active_record_differential.rb": "6125456d4931e3cd96a90ae4fd72965d4c648fd9245825a307ad7c92f7ace827",
+      "lib/rails_formal/evidence.rb": "9519ecfe01fc2585f4d7fe566e72ecf01731d619101d7ee2768ab7901c12923e",
+      "lib/rails_formal/governance.rb": "2edea8af823597c6c2c1251c271dbf284e2b24c3bc36223ce700b650de2b242c",
+      "lib/rails_formal/validation.rb": "f75e714c8f535051b1b4ecb2c089f3fbb669425b9271234e1cbce077848228dc",
+      "lib/rails_formal/openai_hypothesis_provider.rb": "d59e64e4764b3c9084e36cf57b144a6e953af0ab4f4c1de00627f9fbec50f83c",
+      "lib/rails_formal/gemini_hypothesis_provider.rb": "ff7e970e0306fbb3500dd257823764f3f545dfff17271c83816e237e43683110",
+      "lib/rails_formal/golden_set_evaluator.rb": "375b432098e5a69d5fe188504a9c2518442d013d6096cb12e64c6b332a4e4cbe",
+      "lib/rails_formal/semantic_preservation.rb": "14368ee7e97467baac9033fb2cd5f1aa93a3db5cb92f6ce2c57995df28eb0705",
+      "lib/rails_formal/hypothesis_checker.rb": "c709f3b3369f3a493ae0efd0fdc968c05084cb637a2de33b8b92bc3c24382318",
+      "tools/rails_formal.rb": "7735b79b567278d22b4a874dfc8129333097b97487d83745efabe66e8b133246",
+      "tools/rspec_to_quint.rb": "8da3bb9a82aa2fc14f399f8ddb56dbae5707b6d38a38cd18f5917652261a50f8",
+      "tools/rails_ruby_bin.rb": "277187d8cd945bbeb3f578f4687183d5dd3106c782e8c98cc0dc9b1d66522363",
+      "rails_example/app/effects/rails_effect_contract.rb": "2bd3316534ed644db1b2cc8af656caf1a261dfb211f32ec5ecfeb4b8ca87cbe3"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 1,
+      "assertions": 42,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "sC44aBdrui/ojhWMUclKzrnDShGcDsZJrEUK13E0W08kWzEonC9iRobv8weEpRPgzAC4NiPddOgrZkbFGqSbDQ=="
+}

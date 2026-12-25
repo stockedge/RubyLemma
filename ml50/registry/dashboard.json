@@ -1,0 +1,1393 @@
+{
+  "schema_version": 1,
+  "kind": "ml50_capability_dashboard",
+  "snapshot_month": "2026-08",
+  "total_languages": 50,
+  "counts": {
+    "passed": 19,
+    "unsupported_profile": 31
+  },
+  "strict_policy": "unavailable, timeout, and documented_boundary are never counted as passed",
+  "languages": [
+    {
+      "id": "python",
+      "issue_number": 110,
+      "tiobe_rank": 1,
+      "tiobe_name": "Python",
+      "priority": "P0",
+      "profile_id": "python_3_12",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay python operator 0 1 9577628cf0cc1b8d16117bbb73a687554df5968d82dd741398ae22592b421889"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay python branch 100 1 3ac4ddcc4bbb9a4d9b4590e8821f30262117c1761cb2d1e4ad16863782d80885"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "69e142cb44c2a7d83110b8849595702721a78c8fb2a92944299e4286dea80776",
+      "lean_theorems": [],
+      "unmodeled_boundary": "任意精度int、//と%の負数・ゼロ、boolとint、None/truthiness、短絡"
+    },
+    {
+      "id": "c",
+      "issue_number": 111,
+      "tiobe_rank": 2,
+      "tiobe_name": "C",
+      "priority": "P1",
+      "profile_id": "c_17",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay c operator 0 1 98e929c1340e286ffd51f44c5f95c6e0a7711b638dc555d0e8f555a6e242471b"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay c branch 100 1 0cf3f77593e3d2607e69db0b557cb325d984905ebb013c0ef6df3314cfb48686"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "67f92feea712876b0ec63c2bb4bfca57e547dcf6f3fefce31ca2bc1bc69a5460",
+      "lean_theorems": [],
+      "unmodeled_boundary": "整数promotion、signed overflow/UB、unsigned wrap、評価順、pointer lifetime"
+    },
+    {
+      "id": "cpp",
+      "issue_number": 112,
+      "tiobe_rank": 3,
+      "tiobe_name": "C++",
+      "priority": "P1",
+      "profile_id": "cpp_20",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay cpp operator 0 1 1cb4595ea55aca5af570464cd10545f8a7a6cb942f6f3343c17401d1206c45b8"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay cpp branch 100 1 efdda195aea4e4fe8ae45969d443f71d4f809b744b93ee4faeab41153bd3f478"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "02d2ce358d72c1aa99ff75cd963711dc3a7b5880b1261f35672b4ae2fa738f33",
+      "lean_theorems": [],
+      "unmodeled_boundary": "overload、整数promotion、RAII、例外、参照・寿命"
+    },
+    {
+      "id": "java",
+      "issue_number": 113,
+      "tiobe_rank": 4,
+      "tiobe_name": "Java",
+      "priority": "P1",
+      "profile_id": "java_21",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay java operator 0 1 750b09bcbf342ee87ca23478d6f63253a1930aa74efd1440a6760df7c3b14c5d"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay java branch 100 1 611a044197fb5ed2cf53b8d5914b01b8c8634297c9d479a5b9b0dd30d52c8696"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "887f24e80d9cab06a53eac72ece1d0965a66936e5fd74331b0321b28d3ffc8a2",
+      "lean_theorems": [],
+      "unmodeled_boundary": "int/long wrap、除算ゼロ、null、virtual dispatch、UTF-16"
+    },
+    {
+      "id": "csharp",
+      "issue_number": 114,
+      "tiobe_rank": 5,
+      "tiobe_name": "C#",
+      "priority": "P1",
+      "profile_id": "csharp_12",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay csharp operator 0 1 898e19fe1ab30a1c24042bce9b9ca18ee8bf457902152fef585f61d209f35816"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay csharp branch 100 1 4609a7536197041fcddef22f7555558c6c25985769e04f2d5c3008eb92842501"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "6d1e6b6f2354c377e05b26d27045919f514f6f587f7825504753cdbafaab9cbd",
+      "lean_theorems": [],
+      "unmodeled_boundary": "checked/unchecked、nullable、decimal、LINQ順序"
+    },
+    {
+      "id": "javascript",
+      "issue_number": 115,
+      "tiobe_rank": 6,
+      "tiobe_name": "JavaScript",
+      "priority": "P1",
+      "profile_id": "javascript_es2024",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay javascript operator 0 1 4f5bb2ee9fc1a8cba392f1bcd01478082f012b22eb4c643b8fa01ee46e8d02fb"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay javascript branch 100 1 9224279076d9c5406a360ab1885e63671918f76e4125b4ce067d07a586a8223a"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "a80b4ab7a637c07924eb64851f38932fa5fdb10220ddd0a425cdaea5dc37308a",
+      "lean_theorems": [],
+      "unmodeled_boundary": "Number/BigInt、NaN、undefined/null、===、truthiness、coercion"
+    },
+    {
+      "id": "visual_basic",
+      "issue_number": 116,
+      "tiobe_rank": 7,
+      "tiobe_name": "Visual Basic",
+      "priority": "P2",
+      "profile_id": "dotnet_vb_16_9",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay visual_basic operator 0 1 146cb0b7db7f3b2bac07a1724d80655b2c213e8df3dd5ea2876e132f1d37c07e"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay visual_basic branch 100 1 fab8838e70cf5b13d5b4fdc37af4274b7c42c9a26f2d7cabb8b7d6504b070635"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "2b04347b2740c89db57f670ee1ecc6c1c00fbb444123ed5d171b0331ea72a80f",
+      "lean_theorems": [],
+      "unmodeled_boundary": "Option Strict、Nothing、Integer overflow、\\ と /、文字列比較"
+    },
+    {
+      "id": "sql",
+      "issue_number": 117,
+      "tiobe_rank": 8,
+      "tiobe_name": "SQL",
+      "priority": "P1",
+      "profile_id": "sqlite_3",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay sql operator 0 1 b0dded85c4fce7e24312847526605176b99288b43767e0dea5994868b5e1aae0"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay sql branch 100 1 79919a46d88332a2bf9826ea51a7987eb9ad71684c8fe566b25fbf7ab5df0edd"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "0eab111aea1cca99a018e58b7eb4818fd2584e03432f6104ae871de5d0ad8cd2",
+      "lean_theorems": [],
+      "unmodeled_boundary": "NULL三値、bag、join、aggregate、ORDER BY、collation"
+    },
+    {
+      "id": "r",
+      "issue_number": 118,
+      "tiobe_rank": 9,
+      "tiobe_name": "R",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "NA/NaN、vector recycling、1-based index、integer overflow"
+    },
+    {
+      "id": "rust",
+      "issue_number": 119,
+      "tiobe_rank": 10,
+      "tiobe_name": "Rust",
+      "priority": "P1",
+      "profile_id": "rust_1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay rust operator 0 1 49cec6013c9237ce4fcad3be744445bfa320bb2a48996ba110613cb8c9f6ee28"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay rust branch 100 1 03bb07070d189b84bf07ed053b4f0c84eb157f0e64b50bec85959d3ae6b0acbd"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "1371e69b69a88271dfe59f9c65a270e7b89810b78fc0f460d1c4df8f626c924c",
+      "lean_theorems": [],
+      "unmodeled_boundary": "所有権、borrow、Option/Result、debug/release overflow、panic"
+    },
+    {
+      "id": "delphi_object_pascal",
+      "issue_number": 120,
+      "tiobe_rank": 11,
+      "tiobe_name": "Delphi/Object Pascal",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "range/overflow checks、div/mod、set、nil"
+    },
+    {
+      "id": "scratch",
+      "issue_number": 121,
+      "tiobe_rank": 12,
+      "tiobe_name": "Scratch",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "動的coercion、1-based list、broadcast、tick"
+    },
+    {
+      "id": "php",
+      "issue_number": 122,
+      "tiobe_rank": 13,
+      "tiobe_name": "PHP",
+      "priority": "P1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "strict_types、==/===、null、配列key、int overflow"
+    },
+    {
+      "id": "go",
+      "issue_number": 123,
+      "tiobe_rank": 14,
+      "tiobe_name": "Go",
+      "priority": "P0",
+      "profile_id": "go_1_22",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay go operator 0 1 26d4493574911d05be518960a741b960df19f1960129996368d6b087cee63457"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay go branch 100 1 f1d69c6db21095f1150d7e898a32ab71b05b588275ab6d6919b6fa3ebfb090c7"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "7f0832c345d6e40e703acbab318656ef0d13b357a30cfbd7e874917bb931f82c",
+      "lean_theorems": [],
+      "unmodeled_boundary": "int幅、整数除算、nil interface、panic、slice alias"
+    },
+    {
+      "id": "fortran",
+      "issue_number": 124,
+      "tiobe_rank": 15,
+      "tiobe_name": "Fortran",
+      "priority": "P2",
+      "profile_id": "fortran_2018",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay fortran operator 0 1 289654ebef207d0d354c3c84cc0b6c40c2f050ceda872b1f4ab2b0cee8d1789b"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay fortran branch 100 1 09dc4928a9d24c3fac141e07d8a902d688472e511520d647a406d75ce490ea77"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "bf4301c1aac7bcd915ed2db86210beb572052f93daa594fe93e3366ea98edb2b",
+      "lean_theorems": [],
+      "unmodeled_boundary": "kind、1-based配列、column-major、整数除算、浮動小数点"
+    },
+    {
+      "id": "ruby",
+      "issue_number": 125,
+      "tiobe_rank": 16,
+      "tiobe_name": "Ruby",
+      "priority": "P0",
+      "profile_id": "ruby_4",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay ruby operator 0 1 dc55847edab55bc4b03257c14cdab7fe8c45c41778b9a0e0670fa58a87071d41"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay ruby branch 100 1 fd0169f4217e51bf3aec45d96970e5024e52c32bb8e3ad6f2858a09570737e92"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "66036cde10f7af3af6a6bd1fbaead9b489ec7e802c903e7cbbd0de1545a0146b",
+      "lean_theorems": [],
+      "unmodeled_boundary": "floor除算、nil/truthiness、Integer、Date、動的dispatch"
+    },
+    {
+      "id": "swift",
+      "issue_number": 126,
+      "tiobe_rank": 17,
+      "tiobe_name": "Swift",
+      "priority": "P1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "Optional、Int overflow trap、&+、value/reference semantics"
+    },
+    {
+      "id": "perl",
+      "issue_number": 127,
+      "tiobe_rank": 18,
+      "tiobe_name": "Perl",
+      "priority": "P2",
+      "profile_id": "perl_5_42_integer",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay perl operator 0 1 82ce423003b48ad66f0badbc5f0d9519e9bb7e7a9f7cd67f57c0c64bd04e4e60"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay perl branch 100 1 50640604b99924de7b39686e32fc71cfee6fecb99c9e9b3d9c0b93e2fd938cf5"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "91ebf205bc111bc0368eb8d3b8569be7a2b61fcd1fd7678906f030ff59127fe3",
+      "lean_theorems": [],
+      "unmodeled_boundary": "scalar/list context、undef、数値文字列coercion、eq/=="
+    },
+    {
+      "id": "cobol",
+      "issue_number": 128,
+      "tiobe_rank": 19,
+      "tiobe_name": "COBOL",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "PIC、COMP-3、固定小数点、truncation、SIZE ERROR"
+    },
+    {
+      "id": "assembly_language",
+      "issue_number": 129,
+      "tiobe_rank": 20,
+      "tiobe_name": "Assembly language",
+      "priority": "P2",
+      "profile_id": "assembly_x86_64",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay assembly_language operator 0 1 f02ce40e0646c73fb75cf3f9a19f8d5acc6119869ebb44560be6a0e558b4f821"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay assembly_language branch 100 1 2e3419e620a99f8463883bfdf2f77e83489c92b0291fd70e5e381b1f87790132"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "df0a02436a40bd03c9e11ed04e5329e01f25125ddea8acd82c675e2cb815854e",
+      "lean_theorems": [],
+      "unmodeled_boundary": "bitvector、flags、signed/unsigned branch、memory"
+    },
+    {
+      "id": "ada",
+      "issue_number": 130,
+      "tiobe_rank": 21,
+      "tiobe_name": "Ada",
+      "priority": "P1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "range constraints、modular integer、Constraint_Error、契約"
+    },
+    {
+      "id": "classic_visual_basic",
+      "issue_number": 131,
+      "tiobe_rank": 22,
+      "tiobe_name": "Classic Visual Basic",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "Variant、Null/Empty、On Error、整数幅、ByRef"
+    },
+    {
+      "id": "objective_c",
+      "issue_number": 132,
+      "tiobe_rank": 23,
+      "tiobe_name": "Objective-C",
+      "priority": "P1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "nil message、NSInteger幅、dynamic dispatch、ARC"
+    },
+    {
+      "id": "sas",
+      "issue_number": 133,
+      "tiobe_rank": 24,
+      "tiobe_name": "SAS",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "missing値順序、PDV、retain、BY group、数値精度"
+    },
+    {
+      "id": "matlab",
+      "issue_number": 134,
+      "tiobe_rank": 25,
+      "tiobe_name": "MATLAB",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "1-based indexing、column-major、matrix vs elementwise、NaN"
+    },
+    {
+      "id": "julia",
+      "issue_number": 135,
+      "tiobe_rank": 26,
+      "tiobe_name": "Julia",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "multiple dispatch、Int wrap、missing、broadcast、1-based"
+    },
+    {
+      "id": "pl_sql",
+      "issue_number": 136,
+      "tiobe_rank": 27,
+      "tiobe_name": "PL/SQL",
+      "priority": "P1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "NULL/empty string、NUMBER、exception、transaction"
+    },
+    {
+      "id": "kotlin",
+      "issue_number": 137,
+      "tiobe_rank": 28,
+      "tiobe_name": "Kotlin",
+      "priority": "P1",
+      "profile_id": "kotlin_2_2_21",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay kotlin operator 0 1 5000acdc586d847f4e9c5224665a14edeab80ade90866994c84f791508fd2c6f"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay kotlin branch 100 1 df276f3ac74c854cb45dde28c0835924b7575791ea54969772e19c4a82409834"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "04d359548a7d3d9df9c4913df2b531ad8f31e3389407a7c3eb3c839badbd2bc5",
+      "lean_theorems": [],
+      "unmodeled_boundary": "null safety、Int wrap、smart cast、sealed class、JVM dispatch"
+    },
+    {
+      "id": "ocaml",
+      "issue_number": 138,
+      "tiobe_rank": 29,
+      "tiobe_name": "OCaml",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "machine int、pattern matching、exception、評価順"
+    },
+    {
+      "id": "transact_sql",
+      "issue_number": 139,
+      "tiobe_rank": 30,
+      "tiobe_name": "Transact-SQL",
+      "priority": "P1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "NULL三値、decimal rounding、collation、transaction/XACT_ABORT"
+    },
+    {
+      "id": "labview",
+      "issue_number": 140,
+      "tiobe_rank": 31,
+      "tiobe_name": "LabVIEW",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "dataflow token、wire type、error cluster、並列実行"
+    },
+    {
+      "id": "dart",
+      "issue_number": 141,
+      "tiobe_rank": 32,
+      "tiobe_name": "Dart",
+      "priority": "P1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "null safety、VM vs JS integer、late、async"
+    },
+    {
+      "id": "caml",
+      "issue_number": 142,
+      "tiobe_rank": 33,
+      "tiobe_name": "Caml",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "整数幅、pattern matching、例外、評価順"
+    },
+    {
+      "id": "lua",
+      "issue_number": 143,
+      "tiobe_rank": 34,
+      "tiobe_name": "Lua",
+      "priority": "P2",
+      "profile_id": "lua_5_4_8",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay lua operator 0 1 2502777cbde655eda063bf88874806f26635bf26239703b6524c47c37aa9476b"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay lua branch 100 1 524a906cf44b5129f3628d44e51579d8938279833f9c0ae543788af3c2a1f3fb"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "bcc94bd63057f39bac7686e368f8cacf64e0a0795404304b8b1363fa1be19703",
+      "lean_theorems": [],
+      "unmodeled_boundary": "nil、truthiness、integer/float、table holes、multi-return"
+    },
+    {
+      "id": "gml",
+      "issue_number": 144,
+      "tiobe_rank": 35,
+      "tiobe_name": "GML",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "undefined/noone、real、instance scope、イベント順"
+    },
+    {
+      "id": "vhdl",
+      "issue_number": 145,
+      "tiobe_rank": 36,
+      "tiobe_name": "VHDL",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "std_logic多値、delta cycles、signal vs variable、width"
+    },
+    {
+      "id": "prolog",
+      "issue_number": 146,
+      "tiobe_rank": 37,
+      "tiobe_name": "Prolog",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "unification、backtracking、cut、negation as failure"
+    },
+    {
+      "id": "abap",
+      "issue_number": 147,
+      "tiobe_rank": 38,
+      "tiobe_name": "ABAP",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "initial値、packed decimal、internal table key、sy-subrc"
+    },
+    {
+      "id": "powershell",
+      "issue_number": 148,
+      "tiobe_rank": 39,
+      "tiobe_name": "PowerShell",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "pipeline enumeration、$null、coercion、terminating/nonterminating error"
+    },
+    {
+      "id": "lisp",
+      "issue_number": 149,
+      "tiobe_rank": 40,
+      "tiobe_name": "Lisp",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "nil、bignum、lexical scope、multiple values、macro境界"
+    },
+    {
+      "id": "zig",
+      "issue_number": 150,
+      "tiobe_rank": 41,
+      "tiobe_name": "Zig",
+      "priority": "P1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "safety mode、overflow、error union、optional、pointer"
+    },
+    {
+      "id": "vbscript",
+      "issue_number": 151,
+      "tiobe_rank": 42,
+      "tiobe_name": "VBScript",
+      "priority": "P2",
+      "profile_id": "vbscript_wsh",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay vbscript operator 0 1 b3ee749ec5a116fa847ec24b361c0eb357e0b9c73b922e27c4414d1b15347d0c"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay vbscript branch 100 1 58952a3de1584251bdb330071e71a603a5ed2b57e9d9bc0eab3fccab00588c16"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "a1fd2744e1df228e624e1cb72bf94263b103735cf5ad693b62c14c2afa62e077",
+      "lean_theorems": [],
+      "unmodeled_boundary": "Variant、Null/Empty、ByRef、On Error Resume Next"
+    },
+    {
+      "id": "d",
+      "issue_number": 152,
+      "tiobe_rank": 43,
+      "tiobe_name": "D",
+      "priority": "P1",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "整数幅、overflow、slice、@safe、例外"
+    },
+    {
+      "id": "typescript",
+      "issue_number": 153,
+      "tiobe_rank": 44,
+      "tiobe_name": "TypeScript",
+      "priority": "P0",
+      "profile_id": "typescript_5",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay typescript operator 0 1 18b507d31b8ca93ef3676927d01bfc4474ad9cbfa09b2c538998046523f5e408"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay typescript branch 100 1 8da48ea610736fbb5c194029d472d9539b431b5df55b6dfccc9de6d5efb1758c"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "4dca9e675e1c2615a3751b7c7d6c4dce7759ad832a1a6836f1c80bda622d4f54",
+      "lean_theorems": [],
+      "unmodeled_boundary": "型消去、Number/BigInt、undefined/null、strictNullChecks、union narrowing"
+    },
+    {
+      "id": "c_shell",
+      "issue_number": 154,
+      "tiobe_rank": 45,
+      "tiobe_name": "C shell",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "quoting、glob、exit status、variable expansion、整数評価"
+    },
+    {
+      "id": "xpp",
+      "issue_number": 155,
+      "tiobe_rank": 46,
+      "tiobe_name": "X++",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "enum、real/decimal、null、table buffer、tts transaction"
+    },
+    {
+      "id": "ladder_logic",
+      "issue_number": 156,
+      "tiobe_rank": 47,
+      "tiobe_name": "Ladder Logic",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "scan cycle、coil/contact、latch、timer、input snapshot"
+    },
+    {
+      "id": "haskell",
+      "issue_number": 157,
+      "tiobe_rank": 48,
+      "tiobe_name": "Haskell",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "lazy evaluation、bottom、Int/Integer、pattern matching、typeclass"
+    },
+    {
+      "id": "scala",
+      "issue_number": 158,
+      "tiobe_rank": 49,
+      "tiobe_name": "Scala",
+      "priority": "P1",
+      "profile_id": "scala_3_3_6",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "status": "passed",
+      "differential_status": "passed",
+      "checked_rows": 37,
+      "domain_rows": 37,
+      "pbt_trials": 100,
+      "mutation_status": "killed",
+      "counterexamples": {
+        "operator": {
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay scala operator 0 1 74b18056d272f3c8cfa5d349274b6c4bd5ae40d4d4abcd85d42051bd6ee5a44d"
+        },
+        "branch": {
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "reproduced": true,
+          "command": "ruby tools/ml50_conformance.rb replay scala branch 100 1 739f5400ebe668ba5f7116e0888f3cb53dbff8a4dcf8674d96cd47019b766add"
+        }
+      },
+      "round_trip_status": "passed",
+      "ir_sha256": "19ed161ea8b1600da123a5c97bcd494c97db5ecb452a801fa284e81543f8a1a5",
+      "lean_theorems": [],
+      "unmodeled_boundary": "Int wrap、Option、match、implicit/given、JVM dispatch"
+    },
+    {
+      "id": "foxpro",
+      "issue_number": 159,
+      "tiobe_rank": 50,
+      "tiobe_name": "(Visual) FoxPro",
+      "priority": "P2",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      },
+      "profile_id": null,
+      "status": "unsupported_profile",
+      "differential_status": "not_run",
+      "pbt_trials": 0,
+      "mutation_status": "not_run",
+      "round_trip_status": "not_run",
+      "ir_sha256": null,
+      "lean_theorems": [],
+      "unmodeled_boundary": "NULL、空値、numeric precision、work area、SET EXACT"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "issue": 89,
+  "criteria": [
+    "#89.C1",
+    "#89.C3",
+    "#89.C4"
+  ],
+  "status": "partial_unsigned_local_evidence",
+  "commit": "22e551fb4ccb71c23ce59279d595ebe2cbdd3474",
+  "source": "git archive HEAD extracted into an empty directory",
+  "environment": "WSL Ubuntu 26.04 linux/amd64",
+  "tools": {
+    "go": "go1.22.12",
+    "ruby": "3.3.8"
+  },
+  "seed": 89,
+  "commands": [
+    "go vet adapters/ml50/go/adapter.go",
+    "ruby test/ml50_go_test.rb --seed 89",
+    "ruby tools/ml50_adapter_sdk.rb run --language go --source test/fixtures/ml50/positive/arith.go --stage all --timeout-ms 120000 --out go89.json"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "sha256": {
+    "adapters/ml50/go/adapter.go": "f28867716e01fb63eb3ec3a1063c78f634f8464bc4412cad2852b3a88e20465e",
+    "test/ml50_go_test.rb": "2c30aa217c97d365774746c326265418162dfc6468ff015e8bc95b9033e761c3",
+    "test/fixtures/ml50/positive/arith.go": "08b956f721b2de3ba5ac1cc01f0fffc28caf37d5182ca05218c49fc6341540f8",
+    "audit/ml50-89/go-test.txt": "d4b38086b67549a62893a22dfd41d24ad9d1694628fb7ce4406ab7da2b06c684",
+    "audit/ml50-89/response.json": "07f94f54b637f9c29fbe5bfabe9586331a1fd5e329b55519468556c753b89eab"
+  },
+  "raw_response_sha256": "3142b301e4021bdef821e8b9b10b208f91800f6c3e21151fdf1bb8ec614d8d77",
+  "artifacts": "response.json is the formatted response extracted from the CLI envelope. Raw process paths and timings are omitted.",
+  "tcb": [
+    "Go parser, type checker, compiler and runtime",
+    "Ruby SDK host and validators",
+    "Linux process isolation"
+  ],
+  "limitations": [
+    "go-int64/1 only",
+    "Three fixed native comparisons",
+    "Process isolation is not full OS containment",
+    "No hosted CI result, independent signature or formal equivalence proof"
+  ]
+}

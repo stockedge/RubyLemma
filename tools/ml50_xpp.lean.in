@@ -1,0 +1,27 @@
+import ML50.XPlusPlus
+open ML50.ExtendedIR.XPlusPlus
+
+def image155 : Store → String
+  | none => "none"
+  | some row => toString row.cents ++ "/" ++ (if row.posted then "1" else "0")
+
+def action155 : Action → String
+  | .missing => "missing"
+  | .already => "already"
+  | .rejected => "rejected"
+  | .aborted => "aborted"
+  | .committed => "committed"
+
+def run155 : IO Unit := do
+  let ns : List Int := [-10000,-125,-1,0,1,125,9999,10000]
+  let mut idx := 0
+  for mode in [:3] do
+    for base in ns do
+      for fee in ns do
+        for abort in [false,true] do
+          let initial := if mode == 0 then none else some (Invoice.mk base (mode == 2))
+          let t := update initial fee abort
+          IO.println s!"ML155 {idx} {action155 t.action} {image155 t.staged} {image155 t.persisted}"
+          idx := idx + 1
+
+#eval run155

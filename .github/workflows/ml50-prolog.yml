@@ -1,0 +1,31 @@
+name: SWI-Prolog permissions
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prolog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify SWI-Prolog WASM archive
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLO https://registry.npmjs.org/swipl-wasm/-/swipl-wasm-8.3.1.tgz
+          test "$(openssl dgst -sha512 -binary swipl-wasm-8.3.1.tgz | openssl base64 -A)" = '0uLjpEDPgA3QLSFdjxrOFKJH4nIFLabTi29lJBFBNx61gTOlY+K287lXxCBX27I7RDsSm3V7Z7HU/5jN4AsDiw=='
+          mkdir -p node_modules/swipl-wasm
+          tar xzf swipl-wasm-8.3.1.tgz --strip-components=1 -C node_modules/swipl-wasm
+          echo "NODE_PATH=$PWD/node_modules" >> "$GITHUB_ENV"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build --wfail ML50.Prolog
+      - run: node tools/ml50_prolog.cjs

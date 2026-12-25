@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_ml50_ci_plan",
+  "generator_version": "ml50-ci-v1",
+  "toolchains": [
+    {
+      "id": "lean4",
+      "version": "4.36.0",
+      "source": "leanprover/lean4:v4.36.0",
+      "pin_sha256": "b0c6da89f6ac74864802e28fde1f2956b9a481a96a3a9375d87ff9841fe1ace4"
+    },
+    {
+      "id": "ruby",
+      "version": "3.4.5",
+      "source": "ruby/setup-ruby 3.4.5",
+      "pin_sha256": "23fe31a6f9efb7afb41b75d152062a12b52604cacdb24ac757e2243671e42d06"
+    },
+    {
+      "id": "python",
+      "version": "3.13.0",
+      "source": "actions/setup-python 3.13.0",
+      "pin_sha256": "1850c128914b57ecafc6b7968d94e27812085357a44a6a7de0ae96f2a64ccc86"
+    },
+    {
+      "id": "go",
+      "version": "1.24.0",
+      "source": "actions/setup-go 1.24.0",
+      "pin_sha256": "657d176295da1225381f5a0b321c9b04f9181e13748d0ffc4f72a81089e20028"
+    },
+    {
+      "id": "node",
+      "version": "24.0.0",
+      "source": "actions/setup-node 24.0.0",
+      "pin_sha256": "35d04cb8ba24bdf522bb77b3011682c1af1451b49612dce9218bdf38c42815ba"
+    },
+    {
+      "id": "typescript",
+      "version": "5.9.2",
+      "source": "npm typescript@5.9.2",
+      "pin_sha256": "12e70f62d60a4233342c40264e128532eda7e61ad189ae6b2f6e926ebaea2c4b"
+    }
+  ],
+  "languages": {
+    "ruby": {
+      "runtime": "ruby",
+      "toolchain_ids": [
+        "lean4",
+        "ruby"
+      ],
+      "supported_directions": [
+        "source_to_model",
+        "model_to_source"
+      ]
+    },
+    "python": {
+      "runtime": "python",
+      "toolchain_ids": [
+        "lean4",
+        "python"
+      ],
+      "supported_directions": [
+        "source_to_model",
+        "model_to_source"
+      ]
+    },
+    "go": {
+      "runtime": "go",
+      "toolchain_ids": [
+        "lean4",
+        "go"
+      ],
+      "supported_directions": [
+        "source_to_model",
+        "model_to_source"
+      ]
+    },
+    "typescript": {
+      "runtime": "typescript",
+      "toolchain_ids": [
+        "lean4",
+        "node",
+        "typescript"
+      ],
+      "supported_directions": [
+        "source_to_model",
+        "model_to_source"
+      ]
+    }
+  },
+  "matrix": [
+    {
+      "id": "ruby-s2m",
+      "language": "ruby",
+      "direction": "source_to_model",
+      "platform": "ubuntu-24.04",
+      "profile": "ml50-p0",
+      "toolchain_ids": [
+        "lean4",
+        "ruby"
+      ],
+      "required": true
+    },
+    {
+      "id": "ruby-m2s",
+      "language": "ruby",
+      "direction": "model_to_source",
+      "platform": "ubuntu-24.04",
+      "profile": "ml50-p0",
+      "toolchain_ids": [
+        "lean4",
+        "ruby"
+      ],
+      "required": true
+    },
+    {
+      "id": "python-s2m",
+      "language": "python",
+      "direction": "source_to_model",
+      "platform": "ubuntu-24.04",
+      "profile": "ml50-p0",
+      "toolchain_ids": [
+        "lean4",
+        "python"
+      ],
+      "required": true
+    },
+    {
+      "id": "python-m2s",
+      "language": "python",
+      "direction": "model_to_source",
+      "platform": "ubuntu-24.04",
+      "profile": "ml50-p0",
+      "toolchain_ids": [
+        "lean4",
+        "python"
+      ],
+      "required": true
+    },
+    {
+      "id": "go-s2m",
+      "language": "go",
+      "direction": "source_to_model",
+      "platform": "ubuntu-24.04",
+      "profile": "ml50-p0",
+      "toolchain_ids": [
+        "lean4",
+        "go"
+      ],
+      "required": true
+    },
+    {
+      "id": "go-m2s",
+      "language": "go",
+      "direction": "model_to_source",
+      "platform": "ubuntu-24.04",
+      "profile": "ml50-p0",
+      "toolchain_ids": [
+        "lean4",
+        "go"
+      ],
+      "required": true
+    },
+    {
+      "id": "typescript-s2m",
+      "language": "typescript",
+      "direction": "source_to_model",
+      "platform": "ubuntu-24.04",
+      "profile": "ml50-p0",
+      "toolchain_ids": [
+        "lean4",
+        "node",
+        "typescript"
+      ],
+      "required": true
+    },
+    {
+      "id": "typescript-m2s",
+      "language": "typescript",
+      "direction": "model_to_source",
+      "platform": "ubuntu-24.04",
+      "profile": "ml50-p0",
+      "toolchain_ids": [
+        "lean4",
+        "node",
+        "typescript"
+      ],
+      "required": true
+    }
+  ],
+  "cache": {
+    "namespace": "ml50-evidence-v1",
+    "generator_version": "ml50-cache-v1",
+    "key_inputs": [
+      "namespace",
+      "generator_version",
+      "language",
+      "direction",
+      "platform",
+      "toolchains",
+      "profile",
+      "source_digest",
+      "contract_digest"
+    ],
+    "invalidation_inputs": [
+      "toolchains",
+      "profile",
+      "source_digest",
+      "contract_digest"
+    ],
+    "restore_keys": [
+      "ml50-evidence-v1-${os}-${toolchain_hash}",
+      "ml50-evidence-v1-${os}-"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "evidence-ruby",
+      "required": true,
+      "matrix": [
+        "ruby-s2m",
+        "ruby-m2s"
+      ],
+      "produces": [
+        "ml50/evidence/ruby.json"
+      ],
+      "command": [
+        "ruby",
+        "scripts/check_ml50_evidence.rb",
+        "--ledger",
+        "ml50/runs/ruby/ledger.json",
+        "--contracts",
+        "ml50/evidence_contracts.json",
+        "--gate",
+        "--snapshot",
+        "ml50/github_conditions.json",
+        "--output",
+        "ml50/evidence/ruby.json"
+      ],
+      "timeout_minutes": 60
+    },
+    {
+      "id": "evidence-python",
+      "required": true,
+      "matrix": [
+        "python-s2m",
+        "python-m2s"
+      ],
+      "produces": [
+        "ml50/evidence/python.json"
+      ],
+      "command": [
+        "ruby",
+        "scripts/check_ml50_evidence.rb",
+        "--ledger",
+        "ml50/runs/python/ledger.json",
+        "--contracts",
+        "ml50/evidence_contracts.json",
+        "--gate",
+        "--snapshot",
+        "ml50/github_conditions.json",
+        "--output",
+        "ml50/evidence/python.json"
+      ],
+      "timeout_minutes": 60
+    },
+    {
+      "id": "evidence-go",
+      "required": true,
+      "matrix": [
+        "go-s2m",
+        "go-m2s"
+      ],
+      "produces": [
+        "ml50/evidence/go.json"
+      ],
+      "command": [
+        "ruby",
+        "scripts/check_ml50_evidence.rb",
+        "--ledger",
+        "ml50/runs/go/ledger.json",
+        "--contracts",
+        "ml50/evidence_contracts.json",
+        "--gate",
+        "--snapshot",
+        "ml50/github_conditions.json",
+        "--output",
+        "ml50/evidence/go.json"
+      ],
+      "timeout_minutes": 60
+    },
+    {
+      "id": "evidence-typescript",
+      "required": true,
+      "matrix": [
+        "typescript-s2m",
+        "typescript-m2s"
+      ],
+      "produces": [
+        "ml50/evidence/typescript.json"
+      ],
+      "command": [
+        "ruby",
+        "scripts/check_ml50_evidence.rb",
+        "--ledger",
+        "ml50/runs/typescript/ledger.json",
+        "--contracts",
+        "ml50/evidence_contracts.json",
+        "--gate",
+        "--snapshot",
+        "ml50/github_conditions.json",
+        "--output",
+        "ml50/evidence/typescript.json"
+      ],
+      "timeout_minutes": 60
+    },
+    {
+      "id": "license-scan",
+      "required": true,
+      "scan": "license",
+      "produces": [
+        "ml50/evidence/license.json"
+      ],
+      "command": [
+        "ruby",
+        "scripts/scan_ml50_licenses.rb",
+        "--plan",
+        "ml50/ci_plan.json",
+        "--sbom",
+        "ml50/locked.spdx.json",
+        "--output",
+        "ml50/evidence/license.json"
+      ],
+      "timeout_minutes": 15
+    },
+    {
+      "id": "sbom-generation",
+      "required": true,
+      "scan": "sbom",
+      "produces": [
+        "ml50/locked.spdx.json"
+      ],
+      "command": [
+        "ruby",
+        "scripts/generate_ml50_sbom.rb",
+        "--locked",
+        "--dependencies",
+        "ml50/dependencies.json",
+        "--output",
+        "ml50/locked.spdx.json"
+      ],
+      "timeout_minutes": 15
+    },
+    {
+      "id": "secret-scan",
+      "required": true,
+      "scan": "secret",
+      "produces": [
+        "ml50/evidence/secret.json"
+      ],
+      "command": [
+        "ruby",
+        "scripts/scan_ml50_secrets.rb",
+        "--file",
+        "ml50/locked.spdx.json",
+        "--output",
+        "ml50/evidence/secret.json"
+      ],
+      "timeout_minutes": 15
+    },
+    {
+      "id": "reproducibility",
+      "required": true,
+      "produces": [
+        "ml50/evidence/reproducibility.json"
+      ],
+      "command": [
+        "ruby",
+        "scripts/compare_ml50_reproducibility.rb",
+        "--cold",
+        "ml50/runs/cold.json",
+        "--warm",
+        "ml50/runs/warm.json",
+        "--output",
+        "ml50/evidence/reproducibility.json"
+      ],
+      "timeout_minutes": 20
+    },
+    {
+      "id": "assurance-release",
+      "required": true,
+      "produces": [
+        "ml50/evidence/release.json"
+      ],
+      "command": [
+        "ruby",
+        "scripts/check_ml50_ci_plan.rb",
+        "--plan",
+        "ml50/ci_plan.json",
+        "--run",
+        "ml50/runs/release.json",
+        "--cold",
+        "ml50/runs/cold.json",
+        "--warm",
+        "ml50/runs/warm.json",
+        "--sbom",
+        "ml50/locked.spdx.json",
+        "--output",
+        "ml50/evidence/release.json"
+      ],
+      "timeout_minutes": 20
+    }
+  ],
+  "release_gate": {
+    "require_locked_inventory": true,
+    "required_jobs": [
+      "evidence-ruby",
+      "evidence-python",
+      "evidence-go",
+      "evidence-typescript",
+      "license-scan",
+      "sbom-generation",
+      "secret-scan",
+      "reproducibility",
+      "assurance-release"
+    ],
+    "required_artifacts": [
+      {
+        "path": "ml50/evidence/ruby.json"
+      },
+      {
+        "path": "ml50/evidence/python.json"
+      },
+      {
+        "path": "ml50/evidence/go.json"
+      },
+      {
+        "path": "ml50/evidence/typescript.json"
+      },
+      {
+        "path": "ml50/evidence/license.json"
+      },
+      {
+        "path": "ml50/locked.spdx.json"
+      },
+      {
+        "path": "ml50/evidence/secret.json"
+      },
+      {
+        "path": "ml50/evidence/reproducibility.json"
+      },
+      {
+        "path": "ml50/evidence/release.json"
+      }
+    ],
+    "scans": [
+      {
+        "id": "license",
+        "job": "license-scan"
+      },
+      {
+        "id": "sbom",
+        "job": "sbom-generation"
+      },
+      {
+        "id": "secret",
+        "job": "secret-scan"
+      }
+    ]
+  },
+  "license_policy": {
+    "allow": [
+      "MIT",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "ISC",
+      "MPL-2.0",
+      "Ruby",
+      "PSF-2.0",
+      "Unlicense",
+      "CC0-1.0"
+    ],
+    "deny": [
+      "GPL-2.0-only",
+      "GPL-3.0-only",
+      "AGPL-3.0-only",
+      "SSPL-1.0",
+      "BUSL-1.1"
+    ]
+  },
+  "sbom_policy": {
+    "format": "spdx-json",
+    "require_license": true,
+    "require_versions": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_trusted_runners",
+  "captured_at": "2026-12-10",
+  "policy": {
+    "worktree": "A dirty worktree is acceptable only when every declared input and dependency matches its Git blob at the recorded commit; any dirty input, untracked dependency, or undeclared Ruby require is rejected.",
+    "skips": "Any skip in the structured result fails completion, even when the process exits 0.",
+    "provenance": "Execution and proof extraction records require a detached Ed25519 attestation from an allowlisted runner. A hand-written JSON record plus a self-computed SHA-256 is not sufficient.",
+    "commits": "The recorded commit must exist in the repository and be an ancestor of HEAD; inputs and dependencies are also compared with their blobs at that commit.",
+    "boundary": "The trust root is the checked-in public key. Changing this file is a reviewed source change; the private key is never committed."
+  },
+  "generated_artifacts": {
+    "vendor/ruby-lean/ruby-lean/.lake/build/bin/rubycore.exe": "b446cb10d95a41eeb83016e81c874431ac3288c1c58c6ba46a9ae0938d99d9a1"
+  },
+  "hosted_ci": {
+    "provider": "github_actions",
+    "repository": "stockedge/lean-ruby-transpiler",
+    "allowed_run_ids": [
+      "48170712480"
+    ],
+    "boundary": "The hosted record is a downloaded GitHub Actions observation; the local attestor signs the checked-in record digest, not GitHub's internal database."
+  },
+  "runners": [
+    {
+      "id": "local-windows-ed25519-20261210",
+      "kind": "local",
+      "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEANjfUcxf5wVi4UmeqY/mjjace2ywRqjYSafAESPCFTbc=\n-----END PUBLIC KEY-----\n",
+      "allowed_evidence_kinds": [
+        "test",
+        "command",
+        "model_check",
+        "replay",
+        "run",
+        "proof"
+      ],
+      "scope": "Windows Ruby 3.4 local verification; inputs and dependencies are content-addressed to the recorded commit."
+    }
+  ],
+  "approval": {
+    "reviewed_by": "issue-52 implementation review",
+    "reason": "Add a detached trusted-runner binding so run JSON/hash agreement cannot stand in for provenance.",
+    "approved_at": "2026-12-10"
+  }
+}

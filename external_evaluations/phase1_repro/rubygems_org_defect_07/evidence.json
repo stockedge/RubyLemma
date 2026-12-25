@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_phase1_generic_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.3-RUBYGEMS07",
+  "defect_id": "rubygems_org_defect_07",
+  "executed_at": "2026-12-16T23:48:15Z",
+  "classification": "ConfirmedDefect",
+  "classification_conditions": {
+    "has_independent_spec": true,
+    "before_has_violation": true,
+    "before_normal_controls_passed": true,
+    "after_violation_resolved": true,
+    "after_normal_controls_passed": true,
+    "input_set_nonempty": true,
+    "source_authenticity_verified": true,
+    "db_re_read_verified": true
+  },
+  "reproduction_accounting_bucket": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "reused_generic_components": [
+    "RailsFormal::GenericCounterexampleEngine",
+    "RailsFormal::GenericRegressionGenerator",
+    "RailsFormal::LobstersDefect12Repro.verify_source_authenticity",
+    "RailsFormal::LobstersDefect12Repro.derive_classification"
+  ],
+  "case_specific_adapter_components": [
+    "SCHEMA_RUBY + PRELUDE_RUBY (minimal ActiveRecord tables/models for RubygemTransfer)",
+    "RubygemTransfer.serialize(:rubygems, coder: JSON) adapter for SQLite3 vs PostgreSQL integer[]",
+    "INPUT_DOMAIN (array of co-owner user IDs per selected gem)"
+  ],
+  "source_provenance": {
+    "repository": "rubygems/rubygems.org",
+    "license_spdx": "MIT",
+    "license_preserved": true,
+    "before_commit": "36e040d0c8a3282959bff078894a5d458f991472",
+    "after_commit": "a180953a34b7c9dda1f59609f86f6b0236a53e18",
+    "before_source": {
+      "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/rubygems_org_defect_07/upstream/rubygem_transfer_before.rb",
+      "expected_git_blob_sha": "df191315dde654b1db9cf2cfafecc1ed07761dec",
+      "actual_git_blob_sha": "df191315dde654b1db9cf2cfafecc1ed07761dec",
+      "expected_sha256": "27a7781cd0da56333beb8fd738a5b8bdaf77473c252eb79e76a7675e66153a02",
+      "actual_sha256": "27a7781cd0da56333beb8fd738a5b8bdaf77473c252eb79e76a7675e66153a02",
+      "exact_match": true
+    },
+    "after_source": {
+      "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/rubygems_org_defect_07/upstream/rubygem_transfer_after.rb",
+      "expected_git_blob_sha": "ea91b15c9c4481a109c437c1db1e87ccd7a77aa8",
+      "actual_git_blob_sha": "ea91b15c9c4481a109c437c1db1e87ccd7a77aa8",
+      "expected_sha256": "ea7b5d9a6d0abd734b71f72446e3f0a2cb001059dad3b9781a1be83a9c42f441",
+      "actual_sha256": "ea7b5d9a6d0abd734b71f72446e3f0a2cb001059dad3b9781a1be83a9c42f441",
+      "exact_match": true
+    },
+    "source_authenticity_verified": true
+  },
+  "environment_comparison": {
+    "upstream_production_db": "PostgreSQL",
+    "upstream_activerecord_version": "8.1.3.1",
+    "executed_adapter": "sqlite3_in_memory",
+    "executed_activerecord_version": "8.0.5.2",
+    "executed_ruby_version": "3.4.13",
+    "reproduction_assurance_level": "isolated_schema_sqlite3_activerecord_8_0_5_2_not_full_upstream_pg_app_boot"
+  },
+  "independent_normative_spec": {
+    "specification_id": "SPEC-RUBYGEMS-TRANSFER-UNIQUE-USERS-07",
+    "source": "independent_set_uniqueness_invariant",
+    "precondition": "selected rubygems are owned by creator (user 1) and co-owners in owner_ids",
+    "postcondition": "users_for_rubygem.map(&:id).sort == owner_ids.uniq.sort (no duplicate users)",
+    "approval_status": "independent_normative"
+  },
+  "before_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-16T23:48:11Z",
+    "search_space": {
+      "domain": {
+        "type": "array",
+        "min_length": 1,
+        "max_length": 4,
+        "element": {
+          "type": "int",
+          "min": 2,
+          "max": 4
+        }
+      },
+      "seed": 2026,
+      "boundary_count": 3,
+      "random_trial_count": 25,
+      "unique_inputs_tested": 13
+    },
+    "passed_count": 6,
+    "failure_count": 7,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": [
+        2,
+        2
+      ],
+      "initial_size_score": 24,
+      "minimized_input": [
+        2,
+        2
+      ],
+      "minimized_size_score": 24,
+      "shrink_steps": 1,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": [
+        2,
+        2
+      ],
+      "expected": [
+        2
+      ]
+    },
+    "counterexample_sha256": "01586c7515f0ca827eacf59f5543a83a38465c9dbe56f2c677abca903b2f38c9"
+  },
+  "after_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-16T23:48:11Z",
+    "search_space": {
+      "domain": {
+        "type": "array",
+        "min_length": 1,
+        "max_length": 4,
+        "element": {
+          "type": "int",
+          "min": 2,
+          "max": 4
+        }
+      },
+      "seed": 2026,
+      "boundary_count": 3,
+      "random_trial_count": 25,
+      "unique_inputs_tested": 13
+    },
+    "passed_count": 13,
+    "failure_count": 0,
+    "counterexample_found": false,
+    "minimal_counterexample": null
+  },
+  "minimal_counterexample": {
+    "initial_input": [
+      2,
+      2
+    ],
+    "initial_size_score": 24,
+    "minimized_input": [
+      2,
+      2
+    ],
+    "minimized_size_score": 24,
+    "shrink_steps": 1,
+    "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+    "observed": [
+      2,
+      2
+    ],
+    "expected": [
+      2
+    ]
+  },
+  "generated_regression_verification": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_regression_verification",
+    "generated_test_sha256": "fbe7c27a8f0c45a26141f8e66e089e23183e945b63eb83371f8813fd7618998b",
+    "generated_test_code": "# frozen_string_literal: true\n# AUTO-GENERATED by RailsFormal::GenericRegressionGenerator\n# Target: RubygemTransfer.users_for_rubygem\nrequire \"json\"\nrequire \"minitest/autorun\"\nrequire \"active_record\"\n\nActiveRecord::Base.establish_connection(adapter: \"sqlite3\", database: \":memory:\")\nActiveRecord::Schema.define do\n  suppress_messages do\n    create_table \"users\", force: :cascade do |t|\n      t.string \"handle\", null: false\n    end\n    create_table \"organizations\", force: :cascade do |t|\n      t.string \"name\", null: false\n    end\n    create_table \"rubygems\", force: :cascade do |t|\n      t.string \"name\", null: false\n      t.integer \"organization_id\"\n    end\n    create_table \"ownerships\", force: :cascade do |t|\n      t.integer \"rubygem_id\", null: false\n      t.integer \"user_id\", null: false\n      t.string \"role\", default: \"owner\"\n    end\n    create_table \"organization_invites\", force: :cascade do |t|\n      t.string \"invitable_type\"\n      t.integer \"invitable_id\"\n      t.integer \"user_id\"\n      t.string \"role\"\n    end\n    create_table \"rubygem_transfers\", force: :cascade do |t|\n      t.integer \"organization_id\"\n      t.integer \"created_by_id\"\n      t.string \"status\", default: \"pending\"\n      t.text \"rubygems\"\n      t.text \"error\"\n      t.datetime \"completed_at\"\n    end\n\n  end\nend\n\nclass ApplicationRecord < ActiveRecord::Base\n  self.abstract_class = true\nend\n\nclass User < ApplicationRecord\n  has_many :ownerships\n  has_many :rubygems, through: :ownerships\nend\nclass Organization < ApplicationRecord; end\nclass Rubygem < ApplicationRecord\n  belongs_to :organization, optional: true\n  has_many :ownerships\nend\nclass Ownership < ApplicationRecord\n  belongs_to :rubygem\n  belongs_to :user\nend\nclass OrganizationInvite < ApplicationRecord\n  belongs_to :invitable, polymorphic: true, optional: true\n  belongs_to :user\nend\n\n\nload ENV.fetch(\"TARGET_SOURCE_PATH\")\n\nclass RubygemsTransferDuplicateUserRegressionTest < Minitest::Test\n  def test_shrunk_counterexample_unique_users_for_rubygem\n    expected = JSON.parse(\"[2]\")\n    RubygemTransfer.serialize(:rubygems, coder: JSON)\n    @creator = User.create!(id: 1, handle: \"creator\")\n    (2..4).each { |uid| User.create!(id: uid, handle: \"owner_#{uid}\") }\n    @org = Organization.create!(id: 1, name: \"org1\")\n    @gem_ids = [2,2].each_with_index.map do |uid, idx|\n      g = Rubygem.create!(name: \"gem_#{idx}\")\n      Ownership.create!(rubygem_id: g.id, user_id: @creator.id)\n      Ownership.create!(rubygem_id: g.id, user_id: uid)\n      g.id\n    end\n\n    result = begin\n      transfer = RubygemTransfer.new(organization: @org, created_by: @creator, rubygems: @gem_ids)\n      transfer.send(:users_for_rubygem).map(&:id).sort\n\n    end\n    observed = (result)\n    assert_equal expected, observed, \"Counterexample regression failed for RubygemTransfer.users_for_rubygem\"\n  end\nend\n",
+    "before_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/rubygems_org_defect_07/upstream/rubygem_transfer_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "2ce5d256b18922f83e5723c825c9a002abe7e84b89f553abad1f096024bec2a5",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "after_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/rubygems_org_defect_07/upstream/rubygem_transfer_after.rb",
+      "exit_code": 0,
+      "passed": true,
+      "stdout_sha256": "ef373516809349467cc061640276b91c265da8afe61c91106e8cee672b5bd000",
+      "stdout_summary": "1 runs, 1 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "fails_before_and_passes_after": true
+  },
+  "reproduced_before_and_resolved_after": true
+}

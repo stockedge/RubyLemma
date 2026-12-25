@@ -1,0 +1,1904 @@
+{
+  "commit": "e5cc07952a9037e05486082d9e43afd108f62cd0",
+  "criteria": [
+    "108.C1",
+    "108.C2",
+    "108.C3",
+    "108.C4"
+  ],
+  "seed": 108,
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "1d5bc8d6b3a253e2e17e8c0faa4af465ef2cba828af8423402a8c2f2c4065430",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "ML50.Policy"
+      ],
+      "exit": 0,
+      "stdout_sha256": "31da234bfb532d5d412798fc13e5b1d95ac91fa58156c6feb697b60d6a371c19",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "88e059e4575eb96955ed26c62b8438c9bb3e32253845c6f16f31cf75fa9070ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "policy.rb"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f5d377f68d3ce7126a683fbda549370be6f91184b6f99ebfcb769b2370497618",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "88e059e4575eb96955ed26c62b8438c9bb3e32253845c6f16f31cf75fa9070ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "policy.rb"
+      ],
+      "exit": 0,
+      "stdout_sha256": "753e69fbed819a25b7071fd8fa1a92e2dc20261b71d57178a4943079e85a3372",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "88e059e4575eb96955ed26c62b8438c9bb3e32253845c6f16f31cf75fa9070ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "policy.rb"
+      ],
+      "exit": 0,
+      "stdout_sha256": "710036ef41b221e8e608f4c8cc4c42a19298649c9c024df844658581db8c0dc1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "Proof.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "42778ce29294abd97656ba12c1f3ce5b05f7de6c266d05eb2b9ef0ed4cf037bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "88e059e4575eb96955ed26c62b8438c9bb3e32253845c6f16f31cf75fa9070ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "policy.rb"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b80762466b050f28794f5326eb8aea1173d7489a125cc30f77017ec0ffc1148f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6a5d9f6462ca5dfc6788cfd216ba579fffd7875776ab9d9b35659be78858f73a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Python 3.12.10"
+    },
+    {
+      "command": [
+        "python.exe",
+        "-I",
+        "policy.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "d34caeb28316c6e89a01afe1ce37d610dc7fa15420b3d2caabf2facc76ba65a0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6a5d9f6462ca5dfc6788cfd216ba579fffd7875776ab9d9b35659be78858f73a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Python 3.12.10"
+    },
+    {
+      "command": [
+        "python.exe",
+        "-I",
+        "policy.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "bfad6b0e7e21445780118262c39c66c0d4be87c22f041ce143fa0f8f6c36ca0c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6a5d9f6462ca5dfc6788cfd216ba579fffd7875776ab9d9b35659be78858f73a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Python 3.12.10"
+    },
+    {
+      "command": [
+        "python.exe",
+        "-I",
+        "policy.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "a33b769ec46a950ae73318ca65d4f5521c30444034021b141196d4dea4328a82",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "Proof.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b4ea21d88804c95c9d271dba1bcaeed6f25abb9097987c387af73424eff01df5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6a5d9f6462ca5dfc6788cfd216ba579fffd7875776ab9d9b35659be78858f73a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Python 3.12.10"
+    },
+    {
+      "command": [
+        "python.exe",
+        "-I",
+        "policy.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0300f9f17be3bc04a7c968bd8405c857babe75e11717199319b107b001f8c8fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4fb308497a88156242226abfa743bd3b2969fcf257ba90a730c4617777caf138",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "go version go1.22.12 windows/amd64"
+    },
+    {
+      "command": [
+        "go.exe",
+        "run",
+        "policy.go"
+      ],
+      "exit": 0,
+      "stdout_sha256": "aaef80ff849acc7d58aff531cfed6333b30a71880f8e3fde8938cfc3f54fb1c1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4fb308497a88156242226abfa743bd3b2969fcf257ba90a730c4617777caf138",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "go version go1.22.12 windows/amd64"
+    },
+    {
+      "command": [
+        "go.exe",
+        "run",
+        "policy.go"
+      ],
+      "exit": 0,
+      "stdout_sha256": "74cc0b83e40370b1282b495bdfa1d61c9c133c13aece585b6194d8257967bb2c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4fb308497a88156242226abfa743bd3b2969fcf257ba90a730c4617777caf138",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "go version go1.22.12 windows/amd64"
+    },
+    {
+      "command": [
+        "go.exe",
+        "run",
+        "policy.go"
+      ],
+      "exit": 0,
+      "stdout_sha256": "457bdcc775cbb808aff0414fb99a439312f5b78a2665cf1a279fe358c978db56",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "Proof.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "85bb0732d27542318d92a905c3957bf309d75dacbdab137983fcd75520f8b45e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4fb308497a88156242226abfa743bd3b2969fcf257ba90a730c4617777caf138",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "go version go1.22.12 windows/amd64"
+    },
+    {
+      "command": [
+        "go.exe",
+        "run",
+        "policy.go"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b2f92b077f3289f8353bdb25ceefb2350209ea0900f25320d8b0a2246ac55e52",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "v24.18.0"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Version 5.9.3"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--noEmitOnError",
+        "policy.ts"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "policy.js"
+      ],
+      "exit": 0,
+      "stdout_sha256": "aaef80ff849acc7d58aff531cfed6333b30a71880f8e3fde8938cfc3f54fb1c1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "v24.18.0"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Version 5.9.3"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--noEmitOnError",
+        "policy.ts"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "policy.js"
+      ],
+      "exit": 0,
+      "stdout_sha256": "74cc0b83e40370b1282b495bdfa1d61c9c133c13aece585b6194d8257967bb2c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "v24.18.0"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Version 5.9.3"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--noEmitOnError",
+        "policy.ts"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "policy.js"
+      ],
+      "exit": 0,
+      "stdout_sha256": "457bdcc775cbb808aff0414fb99a439312f5b78a2665cf1a279fe358c978db56",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "Proof.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "9f19e237b8d1bcfc63b0374a49edb255702078046a6e64d4949bc8663f6449c3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "v24.18.0"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Version 5.9.3"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--noEmitOnError",
+        "policy.ts"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "policy.js"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b2f92b077f3289f8353bdb25ceefb2350209ea0900f25320d8b0a2246ac55e52",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "totals": {
+    "ordinary": {
+      "mutant_denominator": 48,
+      "control_denominator": 16,
+      "unknown": 0,
+      "detected": 12,
+      "incremental": 12,
+      "false_positives": 0,
+      "elapsed_ms": 2271.9
+    },
+    "pbt": {
+      "mutant_denominator": 48,
+      "control_denominator": 16,
+      "unknown": 0,
+      "detected": 16,
+      "incremental": 4,
+      "false_positives": 0,
+      "elapsed_ms": 2339.81
+    },
+    "model": {
+      "mutant_denominator": 48,
+      "control_denominator": 16,
+      "unknown": 0,
+      "detected": 20,
+      "incremental": 12,
+      "false_positives": 0,
+      "elapsed_ms": 2940.61
+    },
+    "proof": {
+      "mutant_denominator": 48,
+      "control_denominator": 16,
+      "unknown": 0,
+      "detected": 48,
+      "incremental": 20,
+      "false_positives": 0,
+      "elapsed_ms": 4381.97
+    },
+    "holdout": {
+      "mutant_denominator": 48,
+      "control_denominator": 16,
+      "unknown": 0,
+      "detected": 48,
+      "incremental": 20,
+      "false_positives": 0,
+      "elapsed_ms": 2050.64
+    }
+  },
+  "languages": {
+    "ruby": {
+      "status": "measured",
+      "stages": {
+        "ordinary": {
+          "detected": 3,
+          "additional_over_discovery": 3,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_first",
+            "permit_zero",
+            "deny_last",
+            "surcharge",
+            "fee_shift",
+            "approval_edge",
+            "preapprove",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "missing_fee": [
+              1,
+              43
+            ],
+            "unpriced": [
+              2,
+              432
+            ],
+            "excess": [
+              1,
+              480
+            ]
+          }
+        },
+        "pbt": {
+          "detected": 4,
+          "additional_over_discovery": 1,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_first",
+            "permit_zero",
+            "deny_last",
+            "surcharge",
+            "approval_edge",
+            "preapprove",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "unpriced": [
+              2,
+              541
+            ],
+            "missing_fee": [
+              2,
+              541
+            ],
+            "fee_shift": [
+              2,
+              208
+            ],
+            "excess": [
+              1,
+              635
+            ]
+          }
+        },
+        "model": {
+          "detected": 5,
+          "additional_over_discovery": 3,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_last",
+            "surcharge",
+            "unpriced",
+            "approval_edge",
+            "excess",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "missing_fee": [
+              [
+                1,
+                2
+              ],
+              [
+                "net"
+              ]
+            ],
+            "fee_shift": [
+              [
+                1,
+                73
+              ],
+              [
+                "fee"
+              ]
+            ],
+            "permit_zero": [
+              [
+                2,
+                0
+              ],
+              [
+                "authorized"
+              ]
+            ],
+            "preapprove": [
+              [
+                2,
+                0
+              ],
+              [
+                "approved"
+              ]
+            ],
+            "deny_first": [
+              [
+                2,
+                1
+              ],
+              [
+                "authorized"
+              ]
+            ]
+          }
+        },
+        "proof": {
+          "detected": 12,
+          "additional_over_discovery": 5,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [],
+          "unknown": 0,
+          "evidence": {
+            "deny_first": [
+              1,
+              1
+            ],
+            "permit_zero": [
+              2,
+              0
+            ],
+            "deny_last": [
+              2,
+              750
+            ],
+            "surcharge": [
+              2,
+              375
+            ],
+            "fee_shift": [
+              1,
+              73
+            ],
+            "unpriced": [
+              2,
+              432
+            ],
+            "approval_edge": [
+              1,
+              250
+            ],
+            "excess": [
+              1,
+              251
+            ],
+            "preapprove": [
+              1,
+              0
+            ],
+            "missing_fee": [
+              1,
+              43
+            ],
+            "net_edge": [
+              1,
+              251
+            ],
+            "net_limit": [
+              2,
+              750
+            ]
+          }
+        },
+        "holdout": {
+          "detected": 12,
+          "additional_over_discovery": 5,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [],
+          "unknown": 0,
+          "evidence": {
+            "permit_zero": [
+              1,
+              0
+            ],
+            "preapprove": [
+              1,
+              0
+            ],
+            "deny_first": [
+              1,
+              1
+            ],
+            "missing_fee": [
+              1,
+              1
+            ],
+            "fee_shift": [
+              1,
+              250
+            ],
+            "unpriced": [
+              1,
+              250
+            ],
+            "approval_edge": [
+              1,
+              250
+            ],
+            "excess": [
+              1,
+              251
+            ],
+            "net_edge": [
+              1,
+              251
+            ],
+            "surcharge": [
+              2,
+              375
+            ],
+            "deny_last": [
+              2,
+              750
+            ],
+            "net_limit": [
+              2,
+              750
+            ]
+          }
+        }
+      },
+      "elapsed_ms": {
+        "ordinary": 203.04,
+        "pbt": 186.6,
+        "model": 378.3,
+        "proof": 1326.25,
+        "holdout": 201.18
+      },
+      "artifacts": {
+        "ordinary": {
+          "sha256": "6fc9b33a02bc2798feda9630e4389ffeeb7717b7bc5985e0df6ea8ef4f4cc709",
+          "rows": 4,
+          "inputs_sha256": "c36b77a4d6645fe97a4ada3c2ca1b0535d214a5d80b85a2f60796bd92f29e4e2"
+        },
+        "pbt": {
+          "sha256": "eb1e2a8e47adf01d3bdaeca05a7833c662fb0e58b34567ccc80ead697bcd82f2",
+          "rows": 80,
+          "inputs_sha256": "e84ed7956296172a5e3cc847a793c285dc581987e16b028f64fd1e96fcf041a8"
+        },
+        "model": {
+          "sha256": "bc30f9e90fdf8bb13a6a9d43bbae9c42affa9f4639869a985666e0b35caa6ad7",
+          "rows": 401,
+          "inputs_sha256": "2d9dd362407ef364ddd77e4dc82ac274f6ca669f50afd78ea53400b645e305fb",
+          "graph": {
+            "states": 83408,
+            "edges": 166816
+          }
+        },
+        "proof": {
+          "sha256": "d507430d009a11f5d0f9a516717330f00147fb0271d0219cefde994a4a972f59",
+          "axioms": [
+            "'Evaluation.ruby_authorized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.ruby_fee' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.ruby_approved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.ruby_net' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.ruby_deny_first' does not depend on any axioms",
+            "'Evaluation.ruby_permit_zero' does not depend on any axioms",
+            "'Evaluation.ruby_deny_last' does not depend on any axioms",
+            "'Evaluation.ruby_surcharge' does not depend on any axioms",
+            "'Evaluation.ruby_fee_shift' does not depend on any axioms",
+            "'Evaluation.ruby_unpriced' does not depend on any axioms",
+            "'Evaluation.ruby_approval_edge' does not depend on any axioms",
+            "'Evaluation.ruby_excess' does not depend on any axioms",
+            "'Evaluation.ruby_preapprove' does not depend on any axioms",
+            "'Evaluation.ruby_missing_fee' does not depend on any axioms",
+            "'Evaluation.ruby_net_edge' does not depend on any axioms",
+            "'Evaluation.ruby_net_limit' does not depend on any axioms"
+          ],
+          "statements": {
+            "ruby_authorized": "Evaluation.ruby_authorized (role amount : Int) :\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then 1 else 0) =\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "ruby_fee": "Evaluation.ruby_fee (role amount : Int) :\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then amount / 10 + if amount < 375 then 5 else 3 else 0) =\n    (decideRequest role amount).fee",
+            "ruby_approved": "Evaluation.ruby_approved (role amount : Int) :\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then 1 else 0) =\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "ruby_net": "Evaluation.ruby_net (role amount : Int) :\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      amount + amount / 10 + if amount < 375 then 5 else 3\n    else 0) =\n    (decideRequest role amount).net",
+            "ruby_deny_first": "Evaluation.ruby_deny_first :\n  have role := 1;\n  have amount := 1;\n  (if ((role = 1 ∨ role = 2) ∧ 2 ≤ amount) ∧ amount ≤ 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "ruby_permit_zero": "Evaluation.ruby_permit_zero :\n  have role := 2;\n  have amount := 0;\n  (if ((role = 1 ∨ role = 2) ∧ 0 ≤ amount) ∧ amount ≤ 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "ruby_deny_last": "Evaluation.ruby_deny_last :\n  have role := 2;\n  have amount := 750;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount < 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "ruby_surcharge": "Evaluation.ruby_surcharge :\n  have role := 2;\n  have amount := 375;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then amount / 10 + if amount ≤ 375 then 5 else 3 else 0) ≠\n    (decideRequest role amount).fee",
+            "ruby_fee_shift": "Evaluation.ruby_fee_shift :\n  have role := 1;\n  have amount := 73;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then amount / 10 + if amount < 73 then 5 else 3 else 0) ≠\n    (decideRequest role amount).fee",
+            "ruby_unpriced": "Evaluation.ruby_unpriced :\n  have role := 2;\n  have amount := 432;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 100 then amount / 10 + if amount < 375 then 5 else 3 else 0) ≠\n    (decideRequest role amount).fee",
+            "ruby_approval_edge": "Evaluation.ruby_approval_edge :\n  have role := 1;\n  have amount := 250;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount < 250) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "ruby_excess": "Evaluation.ruby_excess :\n  have role := 1;\n  have amount := 251;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 750) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "ruby_preapprove": "Evaluation.ruby_preapprove :\n  have role := 1;\n  have amount := 0;\n  (if (((role = 1 ∨ role = 2) ∧ 0 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "ruby_missing_fee": "Evaluation.ruby_missing_fee :\n  have role := 1;\n  have amount := 43;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      0 + amount / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net",
+            "ruby_net_edge": "Evaluation.ruby_net_edge :\n  have role := 1;\n  have amount := 251;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 251) then\n      amount + amount / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net",
+            "ruby_net_limit": "Evaluation.ruby_net_limit :\n  have role := 2;\n  have amount := 750;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount < 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      amount + amount / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net"
+          }
+        },
+        "holdout": {
+          "sha256": "8d0d3cd4e371014f0497e3f8941e1ed41773115562ad78815baf3f2ac740cc77",
+          "rows": 16,
+          "inputs_sha256": "e345467a70177ea9010c2b176c53f8c2c89e5689dc050e12d1dec877544b2c66"
+        }
+      }
+    },
+    "python": {
+      "status": "measured",
+      "stages": {
+        "ordinary": {
+          "detected": 3,
+          "additional_over_discovery": 3,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_first",
+            "permit_zero",
+            "deny_last",
+            "surcharge",
+            "fee_shift",
+            "approval_edge",
+            "preapprove",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "missing_fee": [
+              1,
+              43
+            ],
+            "unpriced": [
+              2,
+              432
+            ],
+            "excess": [
+              1,
+              480
+            ]
+          }
+        },
+        "pbt": {
+          "detected": 4,
+          "additional_over_discovery": 1,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_first",
+            "permit_zero",
+            "deny_last",
+            "surcharge",
+            "approval_edge",
+            "preapprove",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "unpriced": [
+              2,
+              541
+            ],
+            "missing_fee": [
+              2,
+              541
+            ],
+            "fee_shift": [
+              2,
+              208
+            ],
+            "excess": [
+              1,
+              635
+            ]
+          }
+        },
+        "model": {
+          "detected": 5,
+          "additional_over_discovery": 3,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_last",
+            "surcharge",
+            "unpriced",
+            "approval_edge",
+            "excess",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "missing_fee": [
+              [
+                1,
+                2
+              ],
+              [
+                "net"
+              ]
+            ],
+            "fee_shift": [
+              [
+                1,
+                73
+              ],
+              [
+                "fee"
+              ]
+            ],
+            "permit_zero": [
+              [
+                2,
+                0
+              ],
+              [
+                "authorized"
+              ]
+            ],
+            "preapprove": [
+              [
+                2,
+                0
+              ],
+              [
+                "approved"
+              ]
+            ],
+            "deny_first": [
+              [
+                2,
+                1
+              ],
+              [
+                "authorized"
+              ]
+            ]
+          }
+        },
+        "proof": {
+          "detected": 12,
+          "additional_over_discovery": 5,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [],
+          "unknown": 0,
+          "evidence": {
+            "deny_first": [
+              1,
+              1
+            ],
+            "permit_zero": [
+              2,
+              0
+            ],
+            "deny_last": [
+              2,
+              750
+            ],
+            "surcharge": [
+              2,
+              375
+            ],
+            "fee_shift": [
+              1,
+              73
+            ],
+            "unpriced": [
+              2,
+              432
+            ],
+            "approval_edge": [
+              1,
+              250
+            ],
+            "excess": [
+              1,
+              251
+            ],
+            "preapprove": [
+              1,
+              0
+            ],
+            "missing_fee": [
+              1,
+              43
+            ],
+            "net_edge": [
+              1,
+              251
+            ],
+            "net_limit": [
+              2,
+              750
+            ]
+          }
+        },
+        "holdout": {
+          "detected": 12,
+          "additional_over_discovery": 5,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [],
+          "unknown": 0,
+          "evidence": {
+            "permit_zero": [
+              1,
+              0
+            ],
+            "preapprove": [
+              1,
+              0
+            ],
+            "deny_first": [
+              1,
+              1
+            ],
+            "missing_fee": [
+              1,
+              1
+            ],
+            "fee_shift": [
+              1,
+              250
+            ],
+            "unpriced": [
+              1,
+              250
+            ],
+            "approval_edge": [
+              1,
+              250
+            ],
+            "excess": [
+              1,
+              251
+            ],
+            "net_edge": [
+              1,
+              251
+            ],
+            "surcharge": [
+              2,
+              375
+            ],
+            "deny_last": [
+              2,
+              750
+            ],
+            "net_limit": [
+              2,
+              750
+            ]
+          }
+        }
+      },
+      "elapsed_ms": {
+        "ordinary": 118.55,
+        "pbt": 91.67,
+        "model": 283.27,
+        "proof": 1226.46,
+        "holdout": 92.54
+      },
+      "artifacts": {
+        "ordinary": {
+          "sha256": "44292d58df503258a73d245bc175f7776d02fb02f9a7ce78f2ed5d3377d70951",
+          "rows": 4,
+          "inputs_sha256": "c36b77a4d6645fe97a4ada3c2ca1b0535d214a5d80b85a2f60796bd92f29e4e2"
+        },
+        "pbt": {
+          "sha256": "b81698534cf3f431d0cbcd14c9a3d4a1e7064e5bc0cab8eb282596bf8f5492c6",
+          "rows": 80,
+          "inputs_sha256": "e84ed7956296172a5e3cc847a793c285dc581987e16b028f64fd1e96fcf041a8"
+        },
+        "model": {
+          "sha256": "73b6f46feacdb92e5d86cad1f29e99cc4f9778a894ef56156256ae5dd8fde0b2",
+          "rows": 401,
+          "inputs_sha256": "2d9dd362407ef364ddd77e4dc82ac274f6ca669f50afd78ea53400b645e305fb",
+          "graph": {
+            "states": 83408,
+            "edges": 166816
+          }
+        },
+        "proof": {
+          "sha256": "4eb4eac3a97c383c38a571b3821719a7e16c69fdb5e1edf8cc0424441869ab3f",
+          "axioms": [
+            "'Evaluation.python_authorized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.python_fee' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.python_approved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.python_net' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.python_deny_first' does not depend on any axioms",
+            "'Evaluation.python_permit_zero' does not depend on any axioms",
+            "'Evaluation.python_deny_last' does not depend on any axioms",
+            "'Evaluation.python_surcharge' does not depend on any axioms",
+            "'Evaluation.python_fee_shift' does not depend on any axioms",
+            "'Evaluation.python_unpriced' does not depend on any axioms",
+            "'Evaluation.python_approval_edge' does not depend on any axioms",
+            "'Evaluation.python_excess' does not depend on any axioms",
+            "'Evaluation.python_preapprove' does not depend on any axioms",
+            "'Evaluation.python_missing_fee' does not depend on any axioms",
+            "'Evaluation.python_net_edge' does not depend on any axioms",
+            "'Evaluation.python_net_limit' does not depend on any axioms"
+          ],
+          "statements": {
+            "python_authorized": "Evaluation.python_authorized (role amount : Int) :\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then 1 else 0) =\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "python_fee": "Evaluation.python_fee (role amount : Int) :\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then amount / 10 + if amount < 375 then 5 else 3 else 0) =\n    (decideRequest role amount).fee",
+            "python_approved": "Evaluation.python_approved (role amount : Int) :\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then 1 else 0) =\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "python_net": "Evaluation.python_net (role amount : Int) :\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      amount + amount / 10 + if amount < 375 then 5 else 3\n    else 0) =\n    (decideRequest role amount).net",
+            "python_deny_first": "Evaluation.python_deny_first :\n  have role := 1;\n  have amount := 1;\n  (if ((role = 1 ∨ role = 2) ∧ 2 ≤ amount) ∧ amount ≤ 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "python_permit_zero": "Evaluation.python_permit_zero :\n  have role := 2;\n  have amount := 0;\n  (if ((role = 1 ∨ role = 2) ∧ 0 ≤ amount) ∧ amount ≤ 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "python_deny_last": "Evaluation.python_deny_last :\n  have role := 2;\n  have amount := 750;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount < 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "python_surcharge": "Evaluation.python_surcharge :\n  have role := 2;\n  have amount := 375;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then amount / 10 + if amount ≤ 375 then 5 else 3 else 0) ≠\n    (decideRequest role amount).fee",
+            "python_fee_shift": "Evaluation.python_fee_shift :\n  have role := 1;\n  have amount := 73;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then amount / 10 + if amount < 73 then 5 else 3 else 0) ≠\n    (decideRequest role amount).fee",
+            "python_unpriced": "Evaluation.python_unpriced :\n  have role := 2;\n  have amount := 432;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 100 then amount / 10 + if amount < 375 then 5 else 3 else 0) ≠\n    (decideRequest role amount).fee",
+            "python_approval_edge": "Evaluation.python_approval_edge :\n  have role := 1;\n  have amount := 250;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount < 250) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "python_excess": "Evaluation.python_excess :\n  have role := 1;\n  have amount := 251;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 750) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "python_preapprove": "Evaluation.python_preapprove :\n  have role := 1;\n  have amount := 0;\n  (if (((role = 1 ∨ role = 2) ∧ 0 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "python_missing_fee": "Evaluation.python_missing_fee :\n  have role := 1;\n  have amount := 43;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      0 + amount / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net",
+            "python_net_edge": "Evaluation.python_net_edge :\n  have role := 1;\n  have amount := 251;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 251) then\n      amount + amount / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net",
+            "python_net_limit": "Evaluation.python_net_limit :\n  have role := 2;\n  have amount := 750;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount < 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      amount + amount / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net"
+          }
+        },
+        "holdout": {
+          "sha256": "71c21a258062ed85b0fcbe73ec6e55b8db1f4997c9710aabafad43fba980becb",
+          "rows": 16,
+          "inputs_sha256": "e345467a70177ea9010c2b176c53f8c2c89e5689dc050e12d1dec877544b2c66"
+        }
+      }
+    },
+    "go": {
+      "status": "measured",
+      "stages": {
+        "ordinary": {
+          "detected": 3,
+          "additional_over_discovery": 3,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_first",
+            "permit_zero",
+            "deny_last",
+            "surcharge",
+            "fee_shift",
+            "approval_edge",
+            "preapprove",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "missing_fee": [
+              1,
+              43
+            ],
+            "unpriced": [
+              2,
+              432
+            ],
+            "excess": [
+              1,
+              480
+            ]
+          }
+        },
+        "pbt": {
+          "detected": 4,
+          "additional_over_discovery": 1,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_first",
+            "permit_zero",
+            "deny_last",
+            "surcharge",
+            "approval_edge",
+            "preapprove",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "unpriced": [
+              2,
+              541
+            ],
+            "missing_fee": [
+              2,
+              541
+            ],
+            "fee_shift": [
+              2,
+              208
+            ],
+            "excess": [
+              1,
+              635
+            ]
+          }
+        },
+        "model": {
+          "detected": 5,
+          "additional_over_discovery": 3,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_last",
+            "surcharge",
+            "unpriced",
+            "approval_edge",
+            "excess",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "missing_fee": [
+              [
+                1,
+                2
+              ],
+              [
+                "net"
+              ]
+            ],
+            "fee_shift": [
+              [
+                1,
+                73
+              ],
+              [
+                "fee"
+              ]
+            ],
+            "permit_zero": [
+              [
+                2,
+                0
+              ],
+              [
+                "authorized"
+              ]
+            ],
+            "preapprove": [
+              [
+                2,
+                0
+              ],
+              [
+                "approved"
+              ]
+            ],
+            "deny_first": [
+              [
+                2,
+                1
+              ],
+              [
+                "authorized"
+              ]
+            ]
+          }
+        },
+        "proof": {
+          "detected": 12,
+          "additional_over_discovery": 5,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [],
+          "unknown": 0,
+          "evidence": {
+            "deny_first": [
+              1,
+              1
+            ],
+            "permit_zero": [
+              2,
+              0
+            ],
+            "deny_last": [
+              2,
+              750
+            ],
+            "surcharge": [
+              2,
+              375
+            ],
+            "fee_shift": [
+              1,
+              73
+            ],
+            "unpriced": [
+              2,
+              432
+            ],
+            "approval_edge": [
+              1,
+              250
+            ],
+            "excess": [
+              1,
+              251
+            ],
+            "preapprove": [
+              1,
+              0
+            ],
+            "missing_fee": [
+              1,
+              43
+            ],
+            "net_edge": [
+              1,
+              251
+            ],
+            "net_limit": [
+              2,
+              750
+            ]
+          }
+        },
+        "holdout": {
+          "detected": 12,
+          "additional_over_discovery": 5,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [],
+          "unknown": 0,
+          "evidence": {
+            "permit_zero": [
+              1,
+              0
+            ],
+            "preapprove": [
+              1,
+              0
+            ],
+            "deny_first": [
+              1,
+              1
+            ],
+            "missing_fee": [
+              1,
+              1
+            ],
+            "fee_shift": [
+              1,
+              250
+            ],
+            "unpriced": [
+              1,
+              250
+            ],
+            "approval_edge": [
+              1,
+              250
+            ],
+            "excess": [
+              1,
+              251
+            ],
+            "net_edge": [
+              1,
+              251
+            ],
+            "surcharge": [
+              2,
+              375
+            ],
+            "deny_last": [
+              2,
+              750
+            ],
+            "net_limit": [
+              2,
+              750
+            ]
+          }
+        }
+      },
+      "elapsed_ms": {
+        "ordinary": 1051.66,
+        "pbt": 971.22,
+        "model": 1226.42,
+        "proof": 1006.85,
+        "holdout": 977.13
+      },
+      "artifacts": {
+        "ordinary": {
+          "sha256": "7963f50790bea07ba8036d66d2b0058b21ad338ed50bf5086ee271d7dcac9c2b",
+          "rows": 4,
+          "inputs_sha256": "c36b77a4d6645fe97a4ada3c2ca1b0535d214a5d80b85a2f60796bd92f29e4e2"
+        },
+        "pbt": {
+          "sha256": "fb468622ab8f9a56e7cb98de2dfb5335037051ef872a5282b3ae7f0282160d85",
+          "rows": 80,
+          "inputs_sha256": "e84ed7956296172a5e3cc847a793c285dc581987e16b028f64fd1e96fcf041a8"
+        },
+        "model": {
+          "sha256": "d004e931df4fbcf2a98b69c056690422f18467c85d96fb9bcfab5fe70f529349",
+          "rows": 401,
+          "inputs_sha256": "2d9dd362407ef364ddd77e4dc82ac274f6ca669f50afd78ea53400b645e305fb",
+          "graph": {
+            "states": 83408,
+            "edges": 166816
+          }
+        },
+        "proof": {
+          "sha256": "9aa720fab49cc778968683d4588e839d2bb306ef76d58ca960c8ca49cbcf2472",
+          "axioms": [
+            "'Evaluation.go_authorized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.go_fee' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.go_approved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.go_net' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.go_deny_first' does not depend on any axioms",
+            "'Evaluation.go_permit_zero' does not depend on any axioms",
+            "'Evaluation.go_deny_last' does not depend on any axioms",
+            "'Evaluation.go_surcharge' does not depend on any axioms",
+            "'Evaluation.go_fee_shift' does not depend on any axioms",
+            "'Evaluation.go_unpriced' does not depend on any axioms",
+            "'Evaluation.go_approval_edge' does not depend on any axioms",
+            "'Evaluation.go_excess' does not depend on any axioms",
+            "'Evaluation.go_preapprove' does not depend on any axioms",
+            "'Evaluation.go_missing_fee' does not depend on any axioms",
+            "'Evaluation.go_net_edge' does not depend on any axioms",
+            "'Evaluation.go_net_limit' does not depend on any axioms"
+          ],
+          "statements": {
+            "go_authorized": "Evaluation.go_authorized (role amount : Int) :\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then 1 else 0) =\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "go_fee": "Evaluation.go_fee (role amount : Int) :\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then amount / 10 + if amount < 375 then 5 else 3 else 0) =\n    (decideRequest role amount).fee",
+            "go_approved": "Evaluation.go_approved (role amount : Int) :\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then 1 else 0) =\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "go_net": "Evaluation.go_net (role amount : Int) :\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      amount + amount / 10 + if amount < 375 then 5 else 3\n    else 0) =\n    (decideRequest role amount).net",
+            "go_deny_first": "Evaluation.go_deny_first :\n  have role := 1;\n  have amount := 1;\n  (if ((role = 1 ∨ role = 2) ∧ 2 ≤ amount) ∧ amount ≤ 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "go_permit_zero": "Evaluation.go_permit_zero :\n  have role := 2;\n  have amount := 0;\n  (if ((role = 1 ∨ role = 2) ∧ 0 ≤ amount) ∧ amount ≤ 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "go_deny_last": "Evaluation.go_deny_last :\n  have role := 2;\n  have amount := 750;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount < 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "go_surcharge": "Evaluation.go_surcharge :\n  have role := 2;\n  have amount := 375;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then amount / 10 + if amount ≤ 375 then 5 else 3 else 0) ≠\n    (decideRequest role amount).fee",
+            "go_fee_shift": "Evaluation.go_fee_shift :\n  have role := 1;\n  have amount := 73;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then amount / 10 + if amount < 73 then 5 else 3 else 0) ≠\n    (decideRequest role amount).fee",
+            "go_unpriced": "Evaluation.go_unpriced :\n  have role := 2;\n  have amount := 432;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 100 then amount / 10 + if amount < 375 then 5 else 3 else 0) ≠\n    (decideRequest role amount).fee",
+            "go_approval_edge": "Evaluation.go_approval_edge :\n  have role := 1;\n  have amount := 250;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount < 250) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "go_excess": "Evaluation.go_excess :\n  have role := 1;\n  have amount := 251;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 750) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "go_preapprove": "Evaluation.go_preapprove :\n  have role := 1;\n  have amount := 0;\n  (if (((role = 1 ∨ role = 2) ∧ 0 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "go_missing_fee": "Evaluation.go_missing_fee :\n  have role := 1;\n  have amount := 43;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      0 + amount / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net",
+            "go_net_edge": "Evaluation.go_net_edge :\n  have role := 1;\n  have amount := 251;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 251) then\n      amount + amount / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net",
+            "go_net_limit": "Evaluation.go_net_limit :\n  have role := 2;\n  have amount := 750;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount < 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      amount + amount / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net"
+          }
+        },
+        "holdout": {
+          "sha256": "22e895dfd0b7d1456c2794741bd6745e5610308c43f7088b4caf6b8c5a048f18",
+          "rows": 16,
+          "inputs_sha256": "e345467a70177ea9010c2b176c53f8c2c89e5689dc050e12d1dec877544b2c66"
+        }
+      }
+    },
+    "typescript": {
+      "status": "measured",
+      "stages": {
+        "ordinary": {
+          "detected": 3,
+          "additional_over_discovery": 3,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_first",
+            "permit_zero",
+            "deny_last",
+            "surcharge",
+            "fee_shift",
+            "approval_edge",
+            "preapprove",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "missing_fee": [
+              1,
+              43
+            ],
+            "unpriced": [
+              2,
+              432
+            ],
+            "excess": [
+              1,
+              480
+            ]
+          }
+        },
+        "pbt": {
+          "detected": 4,
+          "additional_over_discovery": 1,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_first",
+            "permit_zero",
+            "deny_last",
+            "surcharge",
+            "approval_edge",
+            "preapprove",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "unpriced": [
+              2,
+              541
+            ],
+            "missing_fee": [
+              2,
+              541
+            ],
+            "fee_shift": [
+              2,
+              208
+            ],
+            "excess": [
+              1,
+              635
+            ]
+          }
+        },
+        "model": {
+          "detected": 5,
+          "additional_over_discovery": 3,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [
+            "deny_last",
+            "surcharge",
+            "unpriced",
+            "approval_edge",
+            "excess",
+            "net_edge",
+            "net_limit"
+          ],
+          "unknown": 0,
+          "evidence": {
+            "missing_fee": [
+              [
+                1,
+                2
+              ],
+              [
+                "net"
+              ]
+            ],
+            "fee_shift": [
+              [
+                1,
+                73
+              ],
+              [
+                "fee"
+              ]
+            ],
+            "permit_zero": [
+              [
+                2,
+                0
+              ],
+              [
+                "authorized"
+              ]
+            ],
+            "preapprove": [
+              [
+                2,
+                0
+              ],
+              [
+                "approved"
+              ]
+            ],
+            "deny_first": [
+              [
+                2,
+                1
+              ],
+              [
+                "authorized"
+              ]
+            ]
+          }
+        },
+        "proof": {
+          "detected": 12,
+          "additional_over_discovery": 5,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [],
+          "unknown": 0,
+          "evidence": {
+            "deny_first": [
+              1,
+              1
+            ],
+            "permit_zero": [
+              2,
+              0
+            ],
+            "deny_last": [
+              2,
+              750
+            ],
+            "surcharge": [
+              2,
+              375
+            ],
+            "fee_shift": [
+              1,
+              73
+            ],
+            "unpriced": [
+              2,
+              432
+            ],
+            "approval_edge": [
+              1,
+              250
+            ],
+            "excess": [
+              1,
+              251
+            ],
+            "preapprove": [
+              1,
+              0
+            ],
+            "missing_fee": [
+              1,
+              43
+            ],
+            "net_edge": [
+              1,
+              251
+            ],
+            "net_limit": [
+              2,
+              750
+            ]
+          }
+        },
+        "holdout": {
+          "detected": 12,
+          "additional_over_discovery": 5,
+          "false_positives": 0,
+          "controls": 4,
+          "missed": [],
+          "unknown": 0,
+          "evidence": {
+            "permit_zero": [
+              1,
+              0
+            ],
+            "preapprove": [
+              1,
+              0
+            ],
+            "deny_first": [
+              1,
+              1
+            ],
+            "missing_fee": [
+              1,
+              1
+            ],
+            "fee_shift": [
+              1,
+              250
+            ],
+            "unpriced": [
+              1,
+              250
+            ],
+            "approval_edge": [
+              1,
+              250
+            ],
+            "excess": [
+              1,
+              251
+            ],
+            "net_edge": [
+              1,
+              251
+            ],
+            "surcharge": [
+              2,
+              375
+            ],
+            "deny_last": [
+              2,
+              750
+            ],
+            "net_limit": [
+              2,
+              750
+            ]
+          }
+        }
+      },
+      "elapsed_ms": {
+        "ordinary": 898.65,
+        "pbt": 1090.32,
+        "model": 1052.62,
+        "proof": 822.41,
+        "holdout": 779.79
+      },
+      "artifacts": {
+        "ordinary": {
+          "sha256": "d9c3a31ce5785b3f46270aa2a09607fb7125f3c911464adb68063f8f7b8c5509",
+          "rows": 4,
+          "inputs_sha256": "c36b77a4d6645fe97a4ada3c2ca1b0535d214a5d80b85a2f60796bd92f29e4e2"
+        },
+        "pbt": {
+          "sha256": "8483717c51180abe4329379421517878be0be943ef10445479edc372fba5b2a4",
+          "rows": 80,
+          "inputs_sha256": "e84ed7956296172a5e3cc847a793c285dc581987e16b028f64fd1e96fcf041a8"
+        },
+        "model": {
+          "sha256": "4ac66d76e3c8beae2647f05f7c920563480f4ebe891583aba9efe2a54a34a404",
+          "rows": 401,
+          "inputs_sha256": "2d9dd362407ef364ddd77e4dc82ac274f6ca669f50afd78ea53400b645e305fb",
+          "graph": {
+            "states": 83408,
+            "edges": 166816
+          }
+        },
+        "proof": {
+          "sha256": "32f9aacabbe99536cd0eff40f5b05912c0e7cd5c26719f3e69afe0d6f8795ee9",
+          "axioms": [
+            "'Evaluation.typescript_authorized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.typescript_fee' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.typescript_approved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.typescript_net' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Evaluation.typescript_deny_first' does not depend on any axioms",
+            "'Evaluation.typescript_permit_zero' does not depend on any axioms",
+            "'Evaluation.typescript_deny_last' does not depend on any axioms",
+            "'Evaluation.typescript_surcharge' does not depend on any axioms",
+            "'Evaluation.typescript_fee_shift' does not depend on any axioms",
+            "'Evaluation.typescript_unpriced' does not depend on any axioms",
+            "'Evaluation.typescript_approval_edge' does not depend on any axioms",
+            "'Evaluation.typescript_excess' does not depend on any axioms",
+            "'Evaluation.typescript_preapprove' does not depend on any axioms",
+            "'Evaluation.typescript_missing_fee' does not depend on any axioms",
+            "'Evaluation.typescript_net_edge' does not depend on any axioms",
+            "'Evaluation.typescript_net_limit' does not depend on any axioms"
+          ],
+          "statements": {
+            "typescript_authorized": "Evaluation.typescript_authorized (role amount : Int) :\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then 1 else 0) =\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "typescript_fee": "Evaluation.typescript_fee (role amount : Int) :\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then\n      (amount - amount % 10) / 10 + if amount < 375 then 5 else 3\n    else 0) =\n    (decideRequest role amount).fee",
+            "typescript_approved": "Evaluation.typescript_approved (role amount : Int) :\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then 1 else 0) =\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "typescript_net": "Evaluation.typescript_net (role amount : Int) :\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      amount + (amount - amount % 10) / 10 + if amount < 375 then 5 else 3\n    else 0) =\n    (decideRequest role amount).net",
+            "typescript_deny_first": "Evaluation.typescript_deny_first :\n  have role := 1;\n  have amount := 1;\n  (if ((role = 1 ∨ role = 2) ∧ 2 ≤ amount) ∧ amount ≤ 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "typescript_permit_zero": "Evaluation.typescript_permit_zero :\n  have role := 2;\n  have amount := 0;\n  (if ((role = 1 ∨ role = 2) ∧ 0 ≤ amount) ∧ amount ≤ 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "typescript_deny_last": "Evaluation.typescript_deny_last :\n  have role := 2;\n  have amount := 750;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount < 750 then 1 else 0) ≠\n    if (decideRequest role amount).authorized = true then 1 else 0",
+            "typescript_surcharge": "Evaluation.typescript_surcharge :\n  have role := 2;\n  have amount := 375;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then\n      (amount - amount % 10) / 10 + if amount ≤ 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).fee",
+            "typescript_fee_shift": "Evaluation.typescript_fee_shift :\n  have role := 1;\n  have amount := 73;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750 then\n      (amount - amount % 10) / 10 + if amount < 73 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).fee",
+            "typescript_unpriced": "Evaluation.typescript_unpriced :\n  have role := 2;\n  have amount := 432;\n  (if ((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 100 then\n      (amount - amount % 10) / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).fee",
+            "typescript_approval_edge": "Evaluation.typescript_approval_edge :\n  have role := 1;\n  have amount := 250;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount < 250) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "typescript_excess": "Evaluation.typescript_excess :\n  have role := 1;\n  have amount := 251;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 750) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "typescript_preapprove": "Evaluation.typescript_preapprove :\n  have role := 1;\n  have amount := 0;\n  (if (((role = 1 ∨ role = 2) ∧ 0 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then 1 else 0) ≠\n    if (decideRequest role amount).approved = true then 1 else 0",
+            "typescript_missing_fee": "Evaluation.typescript_missing_fee :\n  have role := 1;\n  have amount := 43;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      0 + (amount - amount % 10) / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net",
+            "typescript_net_edge": "Evaluation.typescript_net_edge :\n  have role := 1;\n  have amount := 251;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount ≤ 750) ∧ (role = 2 ∨ amount ≤ 251) then\n      amount + (amount - amount % 10) / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net",
+            "typescript_net_limit": "Evaluation.typescript_net_limit :\n  have role := 2;\n  have amount := 750;\n  (if (((role = 1 ∨ role = 2) ∧ 1 ≤ amount) ∧ amount < 750) ∧ (role = 2 ∨ amount ≤ 250) then\n      amount + (amount - amount % 10) / 10 + if amount < 375 then 5 else 3\n    else 0) ≠\n    (decideRequest role amount).net"
+          }
+        },
+        "holdout": {
+          "sha256": "cef48ab5c28bcb12a29dad6ea8487fe0c9bfdc4eb842370fbe5574afdd2a30a3",
+          "rows": 16,
+          "inputs_sha256": "e345467a70177ea9010c2b176c53f8c2c89e5689dc050e12d1dec877544b2c66"
+        }
+      }
+    }
+  },
+  "files": {
+    "test/fixtures/ml50/benchmark/Reference.lean": "3c382aa40d421ac1d206a0f9ebffe1c7cbc91ef6e43cf432fce3b624ff8ddbbe",
+    "test/fixtures/ml50/benchmark/go.expr": "6a0e11f531eb2c02e7b2b5fb988a5e4c6eff99b771d3e32e285e3d51b0ef1b30",
+    "test/fixtures/ml50/benchmark/holdout.json": "e5e11bb97babce1dedcecab300b5a07ed976af0ee131db409bba67ecbdf64614",
+    "test/fixtures/ml50/benchmark/plan.json": "fbe7e10c25a66e217efb88e7d0de3103fbac159b6bca64b2da4bff9b9d07b57c",
+    "test/fixtures/ml50/benchmark/python.expr": "ee1ac15ecf0f04c39d92608ee28129a9a1fa709f3c068bb138e9432f33b1dfc1",
+    "test/fixtures/ml50/benchmark/ruby.expr": "5bf28e28078d114eb1d2b9f4558b73e3e46e49b0195322ab9beab30f93759634",
+    "test/fixtures/ml50/benchmark/typescript.expr": "798002452b16851def7cc9195145290e06c1c7082c56fb585a114f16bd49efec",
+    "tools/ml50_benchmark.rb": "44c77106b5b733f46ffacdb3783b8582ab6f8edb404cbcf82062d58f5ad11ee6",
+    "tools/ml50_policy.rb": "9f94603151a599d78d510a28fc8c7d4894effbe26955d9fe69e13601ca2c7afa",
+    "lib/ml50/benchmark.rb": "e46615880389681d611da9b1eacbc3d366c2489dbcbd980b46adfd7532ebf2da",
+    "lib/ml50/decision_roundtrip.rb": "0c3b647518e190cd316f37f1c51ce3b973cafc5e8f3085e200844bde7bb27338",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lib/ml50/adapters.rb": "74ac4394b2ccde882c7f5be20ff37bfc577990f62f3ecf1f337b09fa50e3ed18",
+    "lib/ml50/adapter_sdk.rb": "8fe365a31181341caad66e1aad1de29410974a7227957e0eb59cbf816b060adb",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "formal/ML50/Policy.lean": "4996f416789021619954641790996989037c29acb00337d4538b3a398f0f05a9",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "test/ml50_benchmark_test.rb": "d3154f282dab4f7a47d7e3fb3f2d2da54397013b22734e28e8b694efbb15c05f",
+    ".github/workflows/ml50-profiles.yml": "7bece2189de446e18e64534074481251fadfef3c2241665a92f38ab00ff486ca"
+  },
+  "trusted": [
+    "Lean.kernel",
+    "Ruby",
+    "adapter_parsers",
+    "native_runtimes"
+  ],
+  "excluded": [
+    "human_study",
+    "universal_native_semantics"
+  ],
+  "holdout": "independently authored by Antigravity from the written policy, no tools",
+  "proof_mode": "universal control equivalence, supplied mutation witnesses, no discovery credit",
+  "clean_replay": {
+    "build": "lake build ML50",
+    "command": "ruby tools/ml50_benchmark.rb",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_numeric_test.rb",
+      "test/ml50_functional_test.rb",
+      "test/ml50_synchronous_test.rb",
+      "test/ml50_roundtrip_test.rb",
+      "test/ml50_native_batch_test.rb",
+      "test/ml50_external_test.rb",
+      "test/ml50_extraction_test.rb",
+      "test/ml50_frameworks_test.rb",
+      "test/ml50_language_addition_test.rb",
+      "test/ml50_oracle_receipt_test.rb",
+      "test/ml50_benchmark_test.rb",
+      "test/ml50_policy_test.rb",
+      "test/ml50_sdk_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 108\n\n# Running:\n\n.................................................................................................................................................................................\n\nFinished in 64.814316s, 2.7309 runs/s, 68.2874 assertions/s.\n\n177 runs, 4426 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

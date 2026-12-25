@@ -1,0 +1,42 @@
+import ML50.RubyLeave
+open ML50 ML50.ExtendedIR.RubyLeave
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms same_day
+#print axioms leap_century
+#print axioms ruby_truth
+#print axioms ruby_division
+#print axioms policy_fee
+#print axioms overridden
+#print axioms balance_bound
+#check source_matches
+#check same_day
+#check leap_century
+#check ruby_truth
+#check ruby_division
+#check policy_fee
+#check overridden
+#check balance_bound
+
+def flag : String → Option Val
+  | "0" => some .none
+  | "1" => some (.bool false)
+  | "2" => some (.bool true)
+  | "3" => some (.int 0)
+  | "4" => some (.str "")
+  | _ => none
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [m,f,t,u,y,a,b,z,c,d,n] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid leave row")
+    let some enabled := flag f | throw (IO.userError "invalid flag")
+    let result := quoteLeave lowered (m == "1") enabled t.toInt! u.toInt!
+      ⟨y.toInt!,a.toInt!,b.toInt!⟩ ⟨z.toInt!,c.toInt!,d.toInt!⟩ n.toInt!
+    IO.println (String.intercalate " " (result.map toString))

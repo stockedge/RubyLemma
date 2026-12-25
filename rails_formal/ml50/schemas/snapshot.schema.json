@@ -1,0 +1,302 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/ml50-snapshot-v1.schema.json",
+  "title": "ML50 fixed language snapshot",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "status",
+    "status_reason",
+    "source",
+    "target_month",
+    "target_confirmation",
+    "baseline_2026_08",
+    "substitutions",
+    "languages"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": ["provisional", "confirmed"]
+    },
+    "status_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": ["name", "url", "observed_month", "captured_at", "capture_method"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_month": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "captured_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        },
+        "capture_method": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "target_month": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "target_confirmation": {
+      "type": "object",
+      "required": ["required_month", "confirmed", "confirmed_at", "approval_issue"],
+      "properties": {
+        "required_month": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "confirmed_at": {
+          "type": ["string", "null"]
+        },
+        "approval_issue": {
+          "type": ["integer", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "baseline_2026_08": {
+      "type": "object",
+      "required": ["month", "source_url", "languages_by_rank"],
+      "properties": {
+        "month": {
+          "const": "2026-08"
+        },
+        "source_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "languages_by_rank": {
+          "type": "array",
+          "minItems": 50,
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "substitutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rank", "from", "to", "reason", "approval"],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approval": {
+            "type": "object",
+            "required": ["status", "issue", "approved_by", "approved_at", "url"],
+            "properties": {
+              "status": {
+                "const": "approved"
+              },
+              "issue": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "approved_by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "approved_at": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "ml50_id", "tiobe_rank", "tiobe_name", "dialect", "version", "toolchain",
+          "source_url", "captured_at", "snapshot_month", "issue", "issue_url", "priority"
+        ],
+        "properties": {
+          "ml50_id": {
+            "type": "string",
+            "pattern": "^ML50-L[0-9]{2}$"
+          },
+          "tiobe_rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "tiobe_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dialect": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "toolchain": {
+            "type": "object",
+            "required": ["name", "target_version", "probes", "version_pattern"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "probes": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "version_pattern": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minimum_version": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+){0,3}$"
+              },
+              "quickstart": {
+                "type": ["object", "null"],
+                "required": ["source", "steps", "expected_stdout"],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["command"],
+                      "properties": {
+                        "command": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "expected_stdout": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "negative_control": {
+                    "type": "object",
+                    "required": ["expected_stdout", "reason"],
+                    "properties": {
+                      "expected_stdout": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "source_url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "captured_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+          },
+          "snapshot_month": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+          },
+          "issue": {
+            "type": "integer",
+            "minimum": 110,
+            "maximum": 159
+          },
+          "issue_url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "enum": ["P0", "P1", "P2"]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

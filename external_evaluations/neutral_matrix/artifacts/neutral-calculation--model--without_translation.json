@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-calculation",
+  "application_revision": "neutral-fixture-v1",
+  "method": "model",
+  "mode": "without_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "z3",
+    "version": null
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--app",
+    "neutral-calculation",
+    "--method",
+    "model",
+    "--mode",
+    "without_translation"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/calculation.rb",
+    "path": "test/fixtures/evaluation/neutral/calculation.rb",
+    "sha256": "0d39c26b829c9ebd75d79f8c9b722375f976f123ad2e3002cb11a3b4437e456e"
+  },
+  "holdout": {
+    "id": "neutral-calculation-holdout",
+    "sha256": "bf03f85427e68b25675180593cf61f500ea52c96e852677b8a60b7eec03022f7"
+  },
+  "mutants": [
+    "calc-m1",
+    "calc-m2",
+    "calc-m3"
+  ],
+  "runs": [],
+  "result_sha256": "a1c7bb6f1c5e11e37988ffc0cda8a1e6f836f4d429b177e58924ca8f2103234e"
+}

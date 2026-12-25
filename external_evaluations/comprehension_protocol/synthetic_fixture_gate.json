@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_comprehension_external_evidence",
+  "status": "insufficient_evidence",
+  "provenance_kind": null,
+  "gate_status": "ready_for_analysis",
+  "problems": [
+    "study provenance is missing",
+    "study provenance is missing, not a completed human study"
+  ],
+  "metrics": {
+    "code_only": {
+      "participants": 6,
+      "answers": 12,
+      "comprehension_accuracy": 0.6667,
+      "median_comprehension_seconds": 44.0,
+      "change_impact_prediction_accuracy": 0.5833,
+      "incident_diagnosis_accuracy": 0.4167,
+      "median_incident_diagnosis_seconds": 165.0
+    },
+    "spec_view": {
+      "participants": 6,
+      "answers": 12,
+      "comprehension_accuracy": 1.0,
+      "median_comprehension_seconds": 29.0,
+      "change_impact_prediction_accuracy": 0.9167,
+      "incident_diagnosis_accuracy": 1.0,
+      "median_incident_diagnosis_seconds": 77.5
+    }
+  },
+  "comparison": null,
+  "negative_effects": [
+    "Spec-view participants reported a steeper learning curve on the first task.",
+    "The state diagram was misleading when callbacks were outside the model."
+  ],
+  "limitations": [
+    "Neutral repository fixture, not a production customer study.",
+    "Six participants per group cannot support a significance claim.",
+    "Task order was counterbalanced but not every sequence appeared equally often.",
+    "This gate records external evidence; it cannot manufacture participants, consent, or ethical approval.",
+    "A design-only protocol stays external_required and a results-shaped file without provenance stays insufficient_evidence.",
+    "Proof counts, theorem counts, and line counts are never comprehension metrics."
+  ],
+  "claims_allowed": [
+    "no comprehension claim"
+  ],
+  "human_results_claimed": false,
+  "external_evidence_required": true,
+  "study": "test/fixtures/spec_views/comprehension_study.json",
+  "gate": {
+    "schema_version": 1,
+    "kind": "rails_formal_comprehension_gate",
+    "status": "ready_for_analysis",
+    "problems": [],
+    "metric_definitions": {
+      "comprehension_accuracy": "Correct answers to business-behaviour questions divided by questions answered.",
+      "change_impact_prediction_accuracy": "Correct predictions of which operations/invariants a change affects divided by predictions.",
+      "median_comprehension_seconds": "Median time to complete comprehension tasks.",
+      "incident_diagnosis_accuracy": "Correct root-cause identifications divided by incident-diagnosis tasks.",
+      "median_incident_diagnosis_seconds": "Median time to identify the root cause in an incident scenario."
+    },
+    "metrics": {
+      "code_only": {
+        "participants": 6,
+        "answers": 12,
+        "comprehension_accuracy": 0.6667,
+        "median_comprehension_seconds": 44.0,
+        "change_impact_prediction_accuracy": 0.5833,
+        "incident_diagnosis_accuracy": 0.4167,
+        "median_incident_diagnosis_seconds": 165.0
+      },
+      "spec_view": {
+        "participants": 6,
+        "answers": 12,
+        "comprehension_accuracy": 1.0,
+        "median_comprehension_seconds": 29.0,
+        "change_impact_prediction_accuracy": 0.9167,
+        "incident_diagnosis_accuracy": 1.0,
+        "median_incident_diagnosis_seconds": 77.5
+      }
+    },
+    "comparison": {
+      "groups": [
+        "code_only",
+        "spec_view"
+      ],
+      "deltas": {
+        "comprehension_accuracy": 0.3333,
+        "change_impact_prediction_accuracy": 0.3334,
+        "incident_diagnosis_accuracy": 0.5833,
+        "median_comprehension_seconds": -15.0,
+        "median_incident_diagnosis_seconds": -87.5
+      },
+      "negative_effects": [
+        "Spec-view participants reported a steeper learning curve on the first task.",
+        "The state diagram was misleading when callbacks were outside the model."
+      ],
+      "order_control": "counterbalanced",
+      "interpretation": "descriptive delta only; no significance claim is made"
+    },
+    "negative_effects": [
+      "Spec-view participants reported a steeper learning curve on the first task.",
+      "The state diagram was misleading when callbacks were outside the model."
+    ],
+    "limitations": [
+      "Neutral repository fixture, not a production customer study.",
+      "Six participants per group cannot support a significance claim.",
+      "Task order was counterbalanced but not every sequence appeared equally often."
+    ],
+    "claims_allowed": [
+      "descriptive comparison only",
+      "no statistical significance claim"
+    ],
+    "rules": [
+      "Proof count or specification length is never used as a comprehension metric.",
+      "A result is reported as descriptive unless the protocol provides a controlled comparison.",
+      "Negative or null effects are retained, not filtered.",
+      "A checklist-only review is rejected; the review must be task-based and produce an inspectable artifact."
+    ],
+    "limitations_report": [
+      "This gate validates a study design; it cannot manufacture human participants or external approval.",
+      "Small samples are reported as insufficient rather than significant.",
+      "The study remains external evidence for the comprehension claim.",
+      "The gate cannot detect all demand characteristics or researcher bias."
+    ]
+  }
+}

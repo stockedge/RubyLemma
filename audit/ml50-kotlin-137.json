@@ -1,0 +1,5926 @@
+{
+  "commit": "1cec7d517039546f2846858787052d8f2bcf6f18",
+  "sdk": "Kotlin 2.2.21 JVM 21",
+  "jvm": "openjdk 21.0.12.1 2026-08-18 LTS\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)",
+  "ir": {
+    "profile": "kotlin2221-policy/1",
+    "plan": [
+      1,
+      10,
+      -1
+    ],
+    "nodes": [
+      {
+        "text": "sealed class Role {",
+        "span": [
+          1,
+          1,
+          19
+        ]
+      },
+      {
+        "text": "abstract fun score(base: Int): Int",
+        "span": [
+          2,
+          5,
+          38
+        ]
+      },
+      {
+        "text": "}",
+        "span": [
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "text": "class Reader(val enabled: Boolean) : Role() {",
+        "span": [
+          4,
+          1,
+          45
+        ]
+      },
+      {
+        "text": "override fun score(base: Int): Int = base + 1",
+        "span": [
+          5,
+          5,
+          49
+        ]
+      },
+      {
+        "text": "}",
+        "span": [
+          6,
+          1,
+          1
+        ]
+      },
+      {
+        "text": "object Admin : Role() {",
+        "span": [
+          7,
+          1,
+          23
+        ]
+      },
+      {
+        "text": "override fun score(base: Int): Int = base + 10",
+        "span": [
+          8,
+          5,
+          50
+        ]
+      },
+      {
+        "text": "}",
+        "span": [
+          9,
+          1,
+          1
+        ]
+      },
+      {
+        "text": "object Guest : Role() {",
+        "span": [
+          10,
+          1,
+          23
+        ]
+      },
+      {
+        "text": "override fun score(base: Int): Int = base - 1",
+        "span": [
+          11,
+          5,
+          49
+        ]
+      },
+      {
+        "text": "}",
+        "span": [
+          12,
+          1,
+          1
+        ]
+      },
+      {
+        "text": "fun decide(role: Role?, base: Int): String {",
+        "span": [
+          14,
+          1,
+          44
+        ]
+      },
+      {
+        "text": "val value = role?.score(base) ?: return \"missing\"",
+        "span": [
+          15,
+          5,
+          53
+        ]
+      },
+      {
+        "text": "val allowed = when (role) {",
+        "span": [
+          16,
+          5,
+          31
+        ]
+      },
+      {
+        "text": "is Reader -> role.enabled && value >= 0",
+        "span": [
+          17,
+          9,
+          47
+        ]
+      },
+      {
+        "text": "Admin -> true",
+        "span": [
+          18,
+          9,
+          21
+        ]
+      },
+      {
+        "text": "Guest -> false",
+        "span": [
+          19,
+          9,
+          22
+        ]
+      },
+      {
+        "text": "}",
+        "span": [
+          20,
+          5,
+          5
+        ]
+      },
+      {
+        "text": "return \"$value $allowed\"",
+        "span": [
+          21,
+          5,
+          28
+        ]
+      },
+      {
+        "text": "}",
+        "span": [
+          22,
+          1,
+          1
+        ]
+      }
+    ],
+    "typed": "CLASS CLASS name:Role modality:SEALED visibility:public superTypes:[kotlin.Any]\n      sealedSubclasses:\n        CLASS OBJECT name:Admin modality:FINAL visibility:public superTypes:[<root>.Role]\n        CLASS OBJECT name:Guest modality:FINAL visibility:public superTypes:[<root>.Role]\n        CLASS CLASS name:Reader modality:FINAL visibility:public superTypes:[<root>.Role]\n      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.Role\n      CONSTRUCTOR visibility:protected returnType:<root>.Role [primary]\n        BLOCK_BODY\n          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in kotlin.Any'\n          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Role modality:SEALED visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit\n      FUN name:score visibility:public modality:ABSTRACT returnType:kotlin.Int\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.Role\n        VALUE_PARAMETER kind:Regular name:base index:1 type:kotlin.Int\n      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?\n        overridden:\n          public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in kotlin.Any\n      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        overridden:\n          public open fun hashCode (): kotlin.Int declared in kotlin.Any\n      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        overridden:\n          public open fun toString (): kotlin.String declared in kotlin.Any\n    CLASS CLASS name:Reader modality:FINAL visibility:public superTypes:[<root>.Role]\n      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.Reader\n      CONSTRUCTOR visibility:public returnType:<root>.Reader [primary]\n        VALUE_PARAMETER kind:Regular name:enabled index:0 type:kotlin.Boolean\n        BLOCK_BODY\n          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> () [primary] declared in <root>.Role'\n          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Reader modality:FINAL visibility:public superTypes:[<root>.Role]' type=kotlin.Unit\n      PROPERTY name:enabled visibility:public modality:FINAL [val]\n        FIELD PROPERTY_BACKING_FIELD name:enabled type:kotlin.Boolean visibility:private [final]\n          EXPRESSION_BODY\n            GET_VAR 'enabled: kotlin.Boolean declared in <root>.Reader.<init>' type=kotlin.Boolean origin=INITIALIZE_PROPERTY_FROM_PARAMETER\n        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-enabled> visibility:public modality:FINAL returnType:kotlin.Boolean\n          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.Reader\n          correspondingProperty: PROPERTY name:enabled visibility:public modality:FINAL [val]\n          BLOCK_BODY\n            RETURN type=kotlin.Nothing from='public final fun <get-enabled> (): kotlin.Boolean declared in <root>.Reader'\n              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:enabled type:kotlin.Boolean visibility:private [final]' type=kotlin.Boolean origin=null\n                receiver: GET_VAR '<this>: <root>.Reader declared in <root>.Reader.<get-enabled>' type=<root>.Reader origin=null\n      FUN name:score visibility:public modality:OPEN returnType:kotlin.Int\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.Reader\n        VALUE_PARAMETER kind:Regular name:base index:1 type:kotlin.Int\n        overridden:\n          public abstract fun score (base: kotlin.Int): kotlin.Int declared in <root>.Role\n        BLOCK_BODY\n          RETURN type=kotlin.Nothing from='public open fun score (base: kotlin.Int): kotlin.Int declared in <root>.Reader'\n            CALL 'public final fun plus (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=PLUS\n              ARG <this>: GET_VAR 'base: kotlin.Int declared in <root>.Reader.score' type=kotlin.Int origin=null\n              ARG other: CONST Int type=kotlin.Int value=1\n      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?\n        overridden:\n          public open fun equals (other: kotlin.Any?): kotlin.Boolean [fake_override,operator] declared in <root>.Role\n      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        overridden:\n          public open fun hashCode (): kotlin.Int [fake_override] declared in <root>.Role\n      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        overridden:\n          public open fun toString (): kotlin.String [fake_override] declared in <root>.Role\n    CLASS OBJECT name:Admin modality:FINAL visibility:public superTypes:[<root>.Role]\n      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.Admin\n      CONSTRUCTOR visibility:private returnType:<root>.Admin [primary]\n        BLOCK_BODY\n          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> () [primary] declared in <root>.Role'\n          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Admin modality:FINAL visibility:public superTypes:[<root>.Role]' type=kotlin.Unit\n      FUN name:score visibility:public modality:OPEN returnType:kotlin.Int\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.Admin\n        VALUE_PARAMETER kind:Regular name:base index:1 type:kotlin.Int\n        overridden:\n          public abstract fun score (base: kotlin.Int): kotlin.Int declared in <root>.Role\n        BLOCK_BODY\n          RETURN type=kotlin.Nothing from='public open fun score (base: kotlin.Int): kotlin.Int declared in <root>.Admin'\n            CALL 'public final fun plus (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=PLUS\n              ARG <this>: GET_VAR 'base: kotlin.Int declared in <root>.Admin.score' type=kotlin.Int origin=null\n              ARG other: CONST Int type=kotlin.Int value=10\n      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?\n        overridden:\n          public open fun equals (other: kotlin.Any?): kotlin.Boolean [fake_override,operator] declared in <root>.Role\n      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        overridden:\n          public open fun hashCode (): kotlin.Int [fake_override] declared in <root>.Role\n      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        overridden:\n          public open fun toString (): kotlin.String [fake_override] declared in <root>.Role\n    CLASS OBJECT name:Guest modality:FINAL visibility:public superTypes:[<root>.Role]\n      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.Guest\n      CONSTRUCTOR visibility:private returnType:<root>.Guest [primary]\n        BLOCK_BODY\n          DELEGATING_CONSTRUCTOR_CALL 'protected constructor <init> () [primary] declared in <root>.Role'\n          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Guest modality:FINAL visibility:public superTypes:[<root>.Role]' type=kotlin.Unit\n      FUN name:score visibility:public modality:OPEN returnType:kotlin.Int\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.Guest\n        VALUE_PARAMETER kind:Regular name:base index:1 type:kotlin.Int\n        overridden:\n          public abstract fun score (base: kotlin.Int): kotlin.Int declared in <root>.Role\n        BLOCK_BODY\n          RETURN type=kotlin.Nothing from='public open fun score (base: kotlin.Int): kotlin.Int declared in <root>.Guest'\n            CALL 'public final fun minus (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=MINUS\n              ARG <this>: GET_VAR 'base: kotlin.Int declared in <root>.Guest.score' type=kotlin.Int origin=null\n              ARG other: CONST Int type=kotlin.Int value=1\n      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?\n        overridden:\n          public open fun equals (other: kotlin.Any?): kotlin.Boolean [fake_override,operator] declared in <root>.Role\n      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        overridden:\n          public open fun hashCode (): kotlin.Int [fake_override] declared in <root>.Role\n      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]\n        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any\n        overridden:\n          public open fun toString (): kotlin.String [fake_override] declared in <root>.Role\n    FUN name:decide visibility:public modality:FINAL returnType:kotlin.String\n      VALUE_PARAMETER kind:Regular name:role index:0 type:<root>.Role?\n      VALUE_PARAMETER kind:Regular name:base index:1 type:kotlin.Int\n      BLOCK_BODY\n        VAR name:value type:kotlin.Int [val]\n          BLOCK type=kotlin.Int origin=ELVIS\n            VAR IR_TEMPORARY_VARIABLE name:tmp1_elvis_lhs type:kotlin.Int? [val]\n              BLOCK type=kotlin.Int? origin=SAFE_CALL\n                VAR IR_TEMPORARY_VARIABLE name:tmp0_safe_receiver type:<root>.Role? [val]\n                  GET_VAR 'role: <root>.Role? declared in <root>.decide' type=<root>.Role? origin=null\n                WHEN type=kotlin.Int? origin=null\n                  BRANCH\n                    if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ\n                      ARG arg0: GET_VAR 'val tmp0_safe_receiver: <root>.Role? [val] declared in <root>.decide' type=<root>.Role? origin=null\n                      ARG arg1: CONST Null type=kotlin.Nothing? value=null\n                    then: CONST Null type=kotlin.Nothing? value=null\n                  BRANCH\n                    if: CONST Boolean type=kotlin.Boolean value=true\n                    then: CALL 'public abstract fun score (base: kotlin.Int): kotlin.Int declared in <root>.Role' type=kotlin.Int origin=null\n                      ARG <this>: TYPE_OP type=<root>.Role origin=IMPLICIT_CAST typeOperand=<root>.Role\n                        GET_VAR 'val tmp0_safe_receiver: <root>.Role? [val] declared in <root>.decide' type=<root>.Role? origin=null\n                      ARG base: GET_VAR 'base: kotlin.Int declared in <root>.decide' type=kotlin.Int origin=null\n            WHEN type=kotlin.Int origin=null\n              BRANCH\n                if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ\n                  ARG arg0: GET_VAR 'val tmp1_elvis_lhs: kotlin.Int? [val] declared in <root>.decide' type=kotlin.Int? origin=null\n                  ARG arg1: CONST Null type=kotlin.Nothing? value=null\n                then: RETURN type=kotlin.Nothing from='public final fun decide (role: <root>.Role?, base: kotlin.Int): kotlin.String declared in <root>'\n                  CONST String type=kotlin.String value=\"missing\"\n              BRANCH\n                if: CONST Boolean type=kotlin.Boolean value=true\n                then: GET_VAR 'val tmp1_elvis_lhs: kotlin.Int? [val] declared in <root>.decide' type=kotlin.Int? origin=null\n        VAR name:allowed type:kotlin.Boolean [val]\n          BLOCK type=kotlin.Boolean origin=WHEN\n            VAR IR_TEMPORARY_VARIABLE name:tmp2_subject type:<root>.Role [val]\n              TYPE_OP type=<root>.Role origin=IMPLICIT_CAST typeOperand=<root>.Role\n                GET_VAR 'role: <root>.Role? declared in <root>.decide' type=<root>.Role? origin=null\n            WHEN type=kotlin.Boolean origin=WHEN\n              BRANCH\n                if: TYPE_OP type=kotlin.Boolean origin=INSTANCEOF typeOperand=<root>.Reader\n                  GET_VAR 'val tmp2_subject: <root>.Role [val] declared in <root>.decide' type=<root>.Role origin=null\n                then: WHEN type=kotlin.Boolean origin=ANDAND\n                  BRANCH\n                    if: CALL 'public final fun <get-enabled> (): kotlin.Boolean declared in <root>.Reader' type=kotlin.Boolean origin=GET_PROPERTY\n                      ARG <this>: TYPE_OP type=<root>.Reader origin=IMPLICIT_CAST typeOperand=<root>.Reader\n                        GET_VAR 'role: <root>.Role? declared in <root>.decide' type=<root>.Role? origin=null\n                    then: CALL 'public final fun greaterOrEqual (arg0: kotlin.Int, arg1: kotlin.Int): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=GTEQ\n                      ARG arg0: GET_VAR 'val value: kotlin.Int [val] declared in <root>.decide' type=kotlin.Int origin=null\n                      ARG arg1: CONST Int type=kotlin.Int value=0\n                  BRANCH\n                    if: CONST Boolean type=kotlin.Boolean value=true\n                    then: CONST Boolean type=kotlin.Boolean value=false\n              BRANCH\n                if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ\n                  ARG arg0: GET_VAR 'val tmp2_subject: <root>.Role [val] declared in <root>.decide' type=<root>.Role origin=null\n                  ARG arg1: GET_OBJECT 'CLASS OBJECT name:Admin modality:FINAL visibility:public superTypes:[<root>.Role]' type=<root>.Admin\n                then: CONST Boolean type=kotlin.Boolean value=true\n              BRANCH\n                if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ\n                  ARG arg0: GET_VAR 'val tmp2_subject: <root>.Role [val] declared in <root>.decide' type=<root>.Role origin=null\n                  ARG arg1: GET_OBJECT 'CLASS OBJECT name:Guest modality:FINAL visibility:public superTypes:[<root>.Role]' type=<root>.Guest\n                then: CONST Boolean type=kotlin.Boolean value=false\n              BRANCH\n                if: CONST Boolean type=kotlin.Boolean value=true\n                then: CALL 'public final fun noWhenBranchMatchedException (): kotlin.Nothing declared in kotlin.internal.ir' type=kotlin.Nothing origin=null\n        RETURN type=kotlin.Nothing from='public final fun decide (role: <root>.Role?, base: kotlin.Int): kotlin.String declared in <root>'\n          STRING_CONCATENATION type=kotlin.String\n            GET_VAR 'val value: kotlin.Int [val] declared in <root>.decide' type=kotlin.Int origin=null\n            CONST String type=kotlin.String value=\" \"\n            GET_VAR 'val allowed: kotlin.Boolean [val] declared in <root>.decide' type=kotlin.Boolean origin=null\n",
+    "bytecode": "Compiled from \"Policy.kt\"\npublic final class PolicyKt {\n  public static final java.lang.String decide(Role, int);\n    Code:\n       0: aload_0\n       1: dup\n       2: ifnull        12\n       5: iload_1\n       6: invokevirtual #14                 // Method Role.score:(I)I\n       9: goto          16\n      12: pop\n      13: ldc           #16                 // String missing\n      15: areturn\n      16: istore_2\n      17: aload_0\n      18: astore        4\n      20: aload         4\n      22: instanceof    #18                 // class Reader\n      25: ifeq          50\n      28: aload_0\n      29: checkcast     #18                 // class Reader\n      32: invokevirtual #22                 // Method Reader.getEnabled:()Z\n      35: ifeq          46\n      38: iload_2\n      39: iflt          46\n      42: iconst_1\n      43: goto          88\n      46: iconst_0\n      47: goto          88\n      50: aload         4\n      52: getstatic     #28                 // Field Admin.INSTANCE:LAdmin;\n      55: invokestatic  #34                 // Method kotlin/jvm/internal/Intrinsics.areEqual:(Ljava/lang/Object;Ljava/lang/Object;)Z\n      58: ifeq          65\n      61: iconst_1\n      62: goto          88\n      65: aload         4\n      67: getstatic     #39                 // Field Guest.INSTANCE:LGuest;\n      70: invokestatic  #34                 // Method kotlin/jvm/internal/Intrinsics.areEqual:(Ljava/lang/Object;Ljava/lang/Object;)Z\n      73: ifeq          80\n      76: iconst_0\n      77: goto          88\n      80: new           #41                 // class kotlin/NoWhenBranchMatchedException\n      83: dup\n      84: invokespecial #45                 // Method kotlin/NoWhenBranchMatchedException.\"<init>\":()V\n      87: athrow\n      88: istore_3\n      89: iload_2\n      90: iload_3\n      91: invokedynamic #57,  0             // InvokeDynamic #0:makeConcatWithConstants:(IZ)Ljava/lang/String;\n      96: areturn\n}\n"
+  },
+  "seed": 137,
+  "inputs": [
+    [
+      "null",
+      -2147483648
+    ],
+    [
+      "null",
+      -2147483647
+    ],
+    [
+      "null",
+      -11
+    ],
+    [
+      "null",
+      -10
+    ],
+    [
+      "null",
+      -2
+    ],
+    [
+      "null",
+      -1
+    ],
+    [
+      "null",
+      0
+    ],
+    [
+      "null",
+      1
+    ],
+    [
+      "null",
+      2
+    ],
+    [
+      "null",
+      2147483637
+    ],
+    [
+      "null",
+      2147483638
+    ],
+    [
+      "null",
+      2147483646
+    ],
+    [
+      "null",
+      2147483647
+    ],
+    [
+      "null",
+      -1836671566
+    ],
+    [
+      "null",
+      -386138503
+    ],
+    [
+      "null",
+      2105627995
+    ],
+    [
+      "null",
+      -1155680105
+    ],
+    [
+      "null",
+      -649495707
+    ],
+    [
+      "null",
+      1377158196
+    ],
+    [
+      "null",
+      64976289
+    ],
+    [
+      "null",
+      1983358728
+    ],
+    [
+      "null",
+      109375231
+    ],
+    [
+      "null",
+      78651130
+    ],
+    [
+      "null",
+      -1539399256
+    ],
+    [
+      "null",
+      1697070818
+    ],
+    [
+      "null",
+      -1385208773
+    ],
+    [
+      "null",
+      1259485071
+    ],
+    [
+      "null",
+      1545227186
+    ],
+    [
+      "null",
+      1982103427
+    ],
+    [
+      "null",
+      1294216796
+    ],
+    [
+      "null",
+      -431203817
+    ],
+    [
+      "null",
+      44999425
+    ],
+    [
+      "null",
+      -1298594836
+    ],
+    [
+      "null",
+      417416840
+    ],
+    [
+      "null",
+      881038692
+    ],
+    [
+      "null",
+      -1981710094
+    ],
+    [
+      "null",
+      -1722992034
+    ],
+    [
+      "null",
+      939897307
+    ],
+    [
+      "null",
+      1496373475
+    ],
+    [
+      "null",
+      -1087280493
+    ],
+    [
+      "null",
+      1902891266
+    ],
+    [
+      "null",
+      1048146728
+    ],
+    [
+      "null",
+      -1157141214
+    ],
+    [
+      "null",
+      -966783960
+    ],
+    [
+      "null",
+      938534477
+    ],
+    [
+      "null",
+      1871293465
+    ],
+    [
+      "null",
+      -1507399235
+    ],
+    [
+      "null",
+      695437774
+    ],
+    [
+      "null",
+      -1564388736
+    ],
+    [
+      "null",
+      1164346592
+    ],
+    [
+      "null",
+      656710416
+    ],
+    [
+      "null",
+      386089674
+    ],
+    [
+      "null",
+      1538624493
+    ],
+    [
+      "null",
+      2071663169
+    ],
+    [
+      "null",
+      -1263146985
+    ],
+    [
+      "null",
+      829758881
+    ],
+    [
+      "null",
+      271980585
+    ],
+    [
+      "null",
+      1275935462
+    ],
+    [
+      "null",
+      -454922677
+    ],
+    [
+      "null",
+      1191491993
+    ],
+    [
+      "null",
+      949473178
+    ],
+    [
+      "null",
+      -1964386345
+    ],
+    [
+      "null",
+      1208140273
+    ],
+    [
+      "null",
+      -1736255053
+    ],
+    [
+      "null",
+      -839313742
+    ],
+    [
+      "null",
+      1939918018
+    ],
+    [
+      "null",
+      1118929218
+    ],
+    [
+      "null",
+      -2090179945
+    ],
+    [
+      "null",
+      -2101308929
+    ],
+    [
+      "null",
+      -1314994924
+    ],
+    [
+      "null",
+      -137479920
+    ],
+    [
+      "null",
+      -2024608763
+    ],
+    [
+      "null",
+      -1302404295
+    ],
+    [
+      "null",
+      1447188543
+    ],
+    [
+      "null",
+      -347117646
+    ],
+    [
+      "null",
+      -539289958
+    ],
+    [
+      "null",
+      -845908036
+    ],
+    [
+      "null",
+      1295653874
+    ],
+    [
+      "null",
+      -821652240
+    ],
+    [
+      "null",
+      1233884173
+    ],
+    [
+      "null",
+      41121512
+    ],
+    [
+      "null",
+      -496658946
+    ],
+    [
+      "null",
+      -551057280
+    ],
+    [
+      "null",
+      622188823
+    ],
+    [
+      "null",
+      -569477473
+    ],
+    [
+      "null",
+      2063991542
+    ],
+    [
+      "null",
+      653865383
+    ],
+    [
+      "null",
+      596587628
+    ],
+    [
+      "null",
+      1916968823
+    ],
+    [
+      "null",
+      -1783692490
+    ],
+    [
+      "null",
+      -797366669
+    ],
+    [
+      "null",
+      -1724676457
+    ],
+    [
+      "null",
+      -1521079162
+    ],
+    [
+      "null",
+      459696067
+    ],
+    [
+      "null",
+      2097401317
+    ],
+    [
+      "null",
+      -1719709987
+    ],
+    [
+      "null",
+      -1988712547
+    ],
+    [
+      "null",
+      -1300596248
+    ],
+    [
+      "null",
+      -928843477
+    ],
+    [
+      "null",
+      -1112960290
+    ],
+    [
+      "null",
+      -160958701
+    ],
+    [
+      "null",
+      811711424
+    ],
+    [
+      "null",
+      -233405106
+    ],
+    [
+      "null",
+      1177898792
+    ],
+    [
+      "null",
+      1813151495
+    ],
+    [
+      "null",
+      -2134566811
+    ],
+    [
+      "null",
+      -1349114966
+    ],
+    [
+      "null",
+      1172646186
+    ],
+    [
+      "null",
+      1016996982
+    ],
+    [
+      "null",
+      -868005897
+    ],
+    [
+      "null",
+      -153748057
+    ],
+    [
+      "null",
+      -406905504
+    ],
+    [
+      "null",
+      421461739
+    ],
+    [
+      "null",
+      1841738564
+    ],
+    [
+      "null",
+      1465952381
+    ],
+    [
+      "null",
+      1489222276
+    ],
+    [
+      "null",
+      -353404014
+    ],
+    [
+      "null",
+      63903385
+    ],
+    [
+      "null",
+      -512611329
+    ],
+    [
+      "null",
+      2071590199
+    ],
+    [
+      "null",
+      -928448416
+    ],
+    [
+      "null",
+      45283887
+    ],
+    [
+      "null",
+      -824086056
+    ],
+    [
+      "null",
+      2061388290
+    ],
+    [
+      "null",
+      809142941
+    ],
+    [
+      "null",
+      429990128
+    ],
+    [
+      "null",
+      -1340258254
+    ],
+    [
+      "null",
+      858044287
+    ],
+    [
+      "off",
+      -2147483648
+    ],
+    [
+      "off",
+      -2147483647
+    ],
+    [
+      "off",
+      -11
+    ],
+    [
+      "off",
+      -10
+    ],
+    [
+      "off",
+      -2
+    ],
+    [
+      "off",
+      -1
+    ],
+    [
+      "off",
+      0
+    ],
+    [
+      "off",
+      1
+    ],
+    [
+      "off",
+      2
+    ],
+    [
+      "off",
+      2147483637
+    ],
+    [
+      "off",
+      2147483638
+    ],
+    [
+      "off",
+      2147483646
+    ],
+    [
+      "off",
+      2147483647
+    ],
+    [
+      "off",
+      -1836671566
+    ],
+    [
+      "off",
+      -386138503
+    ],
+    [
+      "off",
+      2105627995
+    ],
+    [
+      "off",
+      -1155680105
+    ],
+    [
+      "off",
+      -649495707
+    ],
+    [
+      "off",
+      1377158196
+    ],
+    [
+      "off",
+      64976289
+    ],
+    [
+      "off",
+      1983358728
+    ],
+    [
+      "off",
+      109375231
+    ],
+    [
+      "off",
+      78651130
+    ],
+    [
+      "off",
+      -1539399256
+    ],
+    [
+      "off",
+      1697070818
+    ],
+    [
+      "off",
+      -1385208773
+    ],
+    [
+      "off",
+      1259485071
+    ],
+    [
+      "off",
+      1545227186
+    ],
+    [
+      "off",
+      1982103427
+    ],
+    [
+      "off",
+      1294216796
+    ],
+    [
+      "off",
+      -431203817
+    ],
+    [
+      "off",
+      44999425
+    ],
+    [
+      "off",
+      -1298594836
+    ],
+    [
+      "off",
+      417416840
+    ],
+    [
+      "off",
+      881038692
+    ],
+    [
+      "off",
+      -1981710094
+    ],
+    [
+      "off",
+      -1722992034
+    ],
+    [
+      "off",
+      939897307
+    ],
+    [
+      "off",
+      1496373475
+    ],
+    [
+      "off",
+      -1087280493
+    ],
+    [
+      "off",
+      1902891266
+    ],
+    [
+      "off",
+      1048146728
+    ],
+    [
+      "off",
+      -1157141214
+    ],
+    [
+      "off",
+      -966783960
+    ],
+    [
+      "off",
+      938534477
+    ],
+    [
+      "off",
+      1871293465
+    ],
+    [
+      "off",
+      -1507399235
+    ],
+    [
+      "off",
+      695437774
+    ],
+    [
+      "off",
+      -1564388736
+    ],
+    [
+      "off",
+      1164346592
+    ],
+    [
+      "off",
+      656710416
+    ],
+    [
+      "off",
+      386089674
+    ],
+    [
+      "off",
+      1538624493
+    ],
+    [
+      "off",
+      2071663169
+    ],
+    [
+      "off",
+      -1263146985
+    ],
+    [
+      "off",
+      829758881
+    ],
+    [
+      "off",
+      271980585
+    ],
+    [
+      "off",
+      1275935462
+    ],
+    [
+      "off",
+      -454922677
+    ],
+    [
+      "off",
+      1191491993
+    ],
+    [
+      "off",
+      949473178
+    ],
+    [
+      "off",
+      -1964386345
+    ],
+    [
+      "off",
+      1208140273
+    ],
+    [
+      "off",
+      -1736255053
+    ],
+    [
+      "off",
+      -839313742
+    ],
+    [
+      "off",
+      1939918018
+    ],
+    [
+      "off",
+      1118929218
+    ],
+    [
+      "off",
+      -2090179945
+    ],
+    [
+      "off",
+      -2101308929
+    ],
+    [
+      "off",
+      -1314994924
+    ],
+    [
+      "off",
+      -137479920
+    ],
+    [
+      "off",
+      -2024608763
+    ],
+    [
+      "off",
+      -1302404295
+    ],
+    [
+      "off",
+      1447188543
+    ],
+    [
+      "off",
+      -347117646
+    ],
+    [
+      "off",
+      -539289958
+    ],
+    [
+      "off",
+      -845908036
+    ],
+    [
+      "off",
+      1295653874
+    ],
+    [
+      "off",
+      -821652240
+    ],
+    [
+      "off",
+      1233884173
+    ],
+    [
+      "off",
+      41121512
+    ],
+    [
+      "off",
+      -496658946
+    ],
+    [
+      "off",
+      -551057280
+    ],
+    [
+      "off",
+      622188823
+    ],
+    [
+      "off",
+      -569477473
+    ],
+    [
+      "off",
+      2063991542
+    ],
+    [
+      "off",
+      653865383
+    ],
+    [
+      "off",
+      596587628
+    ],
+    [
+      "off",
+      1916968823
+    ],
+    [
+      "off",
+      -1783692490
+    ],
+    [
+      "off",
+      -797366669
+    ],
+    [
+      "off",
+      -1724676457
+    ],
+    [
+      "off",
+      -1521079162
+    ],
+    [
+      "off",
+      459696067
+    ],
+    [
+      "off",
+      2097401317
+    ],
+    [
+      "off",
+      -1719709987
+    ],
+    [
+      "off",
+      -1988712547
+    ],
+    [
+      "off",
+      -1300596248
+    ],
+    [
+      "off",
+      -928843477
+    ],
+    [
+      "off",
+      -1112960290
+    ],
+    [
+      "off",
+      -160958701
+    ],
+    [
+      "off",
+      811711424
+    ],
+    [
+      "off",
+      -233405106
+    ],
+    [
+      "off",
+      1177898792
+    ],
+    [
+      "off",
+      1813151495
+    ],
+    [
+      "off",
+      -2134566811
+    ],
+    [
+      "off",
+      -1349114966
+    ],
+    [
+      "off",
+      1172646186
+    ],
+    [
+      "off",
+      1016996982
+    ],
+    [
+      "off",
+      -868005897
+    ],
+    [
+      "off",
+      -153748057
+    ],
+    [
+      "off",
+      -406905504
+    ],
+    [
+      "off",
+      421461739
+    ],
+    [
+      "off",
+      1841738564
+    ],
+    [
+      "off",
+      1465952381
+    ],
+    [
+      "off",
+      1489222276
+    ],
+    [
+      "off",
+      -353404014
+    ],
+    [
+      "off",
+      63903385
+    ],
+    [
+      "off",
+      -512611329
+    ],
+    [
+      "off",
+      2071590199
+    ],
+    [
+      "off",
+      -928448416
+    ],
+    [
+      "off",
+      45283887
+    ],
+    [
+      "off",
+      -824086056
+    ],
+    [
+      "off",
+      2061388290
+    ],
+    [
+      "off",
+      809142941
+    ],
+    [
+      "off",
+      429990128
+    ],
+    [
+      "off",
+      -1340258254
+    ],
+    [
+      "off",
+      858044287
+    ],
+    [
+      "on",
+      -2147483648
+    ],
+    [
+      "on",
+      -2147483647
+    ],
+    [
+      "on",
+      -11
+    ],
+    [
+      "on",
+      -10
+    ],
+    [
+      "on",
+      -2
+    ],
+    [
+      "on",
+      -1
+    ],
+    [
+      "on",
+      0
+    ],
+    [
+      "on",
+      1
+    ],
+    [
+      "on",
+      2
+    ],
+    [
+      "on",
+      2147483637
+    ],
+    [
+      "on",
+      2147483638
+    ],
+    [
+      "on",
+      2147483646
+    ],
+    [
+      "on",
+      2147483647
+    ],
+    [
+      "on",
+      -1836671566
+    ],
+    [
+      "on",
+      -386138503
+    ],
+    [
+      "on",
+      2105627995
+    ],
+    [
+      "on",
+      -1155680105
+    ],
+    [
+      "on",
+      -649495707
+    ],
+    [
+      "on",
+      1377158196
+    ],
+    [
+      "on",
+      64976289
+    ],
+    [
+      "on",
+      1983358728
+    ],
+    [
+      "on",
+      109375231
+    ],
+    [
+      "on",
+      78651130
+    ],
+    [
+      "on",
+      -1539399256
+    ],
+    [
+      "on",
+      1697070818
+    ],
+    [
+      "on",
+      -1385208773
+    ],
+    [
+      "on",
+      1259485071
+    ],
+    [
+      "on",
+      1545227186
+    ],
+    [
+      "on",
+      1982103427
+    ],
+    [
+      "on",
+      1294216796
+    ],
+    [
+      "on",
+      -431203817
+    ],
+    [
+      "on",
+      44999425
+    ],
+    [
+      "on",
+      -1298594836
+    ],
+    [
+      "on",
+      417416840
+    ],
+    [
+      "on",
+      881038692
+    ],
+    [
+      "on",
+      -1981710094
+    ],
+    [
+      "on",
+      -1722992034
+    ],
+    [
+      "on",
+      939897307
+    ],
+    [
+      "on",
+      1496373475
+    ],
+    [
+      "on",
+      -1087280493
+    ],
+    [
+      "on",
+      1902891266
+    ],
+    [
+      "on",
+      1048146728
+    ],
+    [
+      "on",
+      -1157141214
+    ],
+    [
+      "on",
+      -966783960
+    ],
+    [
+      "on",
+      938534477
+    ],
+    [
+      "on",
+      1871293465
+    ],
+    [
+      "on",
+      -1507399235
+    ],
+    [
+      "on",
+      695437774
+    ],
+    [
+      "on",
+      -1564388736
+    ],
+    [
+      "on",
+      1164346592
+    ],
+    [
+      "on",
+      656710416
+    ],
+    [
+      "on",
+      386089674
+    ],
+    [
+      "on",
+      1538624493
+    ],
+    [
+      "on",
+      2071663169
+    ],
+    [
+      "on",
+      -1263146985
+    ],
+    [
+      "on",
+      829758881
+    ],
+    [
+      "on",
+      271980585
+    ],
+    [
+      "on",
+      1275935462
+    ],
+    [
+      "on",
+      -454922677
+    ],
+    [
+      "on",
+      1191491993
+    ],
+    [
+      "on",
+      949473178
+    ],
+    [
+      "on",
+      -1964386345
+    ],
+    [
+      "on",
+      1208140273
+    ],
+    [
+      "on",
+      -1736255053
+    ],
+    [
+      "on",
+      -839313742
+    ],
+    [
+      "on",
+      1939918018
+    ],
+    [
+      "on",
+      1118929218
+    ],
+    [
+      "on",
+      -2090179945
+    ],
+    [
+      "on",
+      -2101308929
+    ],
+    [
+      "on",
+      -1314994924
+    ],
+    [
+      "on",
+      -137479920
+    ],
+    [
+      "on",
+      -2024608763
+    ],
+    [
+      "on",
+      -1302404295
+    ],
+    [
+      "on",
+      1447188543
+    ],
+    [
+      "on",
+      -347117646
+    ],
+    [
+      "on",
+      -539289958
+    ],
+    [
+      "on",
+      -845908036
+    ],
+    [
+      "on",
+      1295653874
+    ],
+    [
+      "on",
+      -821652240
+    ],
+    [
+      "on",
+      1233884173
+    ],
+    [
+      "on",
+      41121512
+    ],
+    [
+      "on",
+      -496658946
+    ],
+    [
+      "on",
+      -551057280
+    ],
+    [
+      "on",
+      622188823
+    ],
+    [
+      "on",
+      -569477473
+    ],
+    [
+      "on",
+      2063991542
+    ],
+    [
+      "on",
+      653865383
+    ],
+    [
+      "on",
+      596587628
+    ],
+    [
+      "on",
+      1916968823
+    ],
+    [
+      "on",
+      -1783692490
+    ],
+    [
+      "on",
+      -797366669
+    ],
+    [
+      "on",
+      -1724676457
+    ],
+    [
+      "on",
+      -1521079162
+    ],
+    [
+      "on",
+      459696067
+    ],
+    [
+      "on",
+      2097401317
+    ],
+    [
+      "on",
+      -1719709987
+    ],
+    [
+      "on",
+      -1988712547
+    ],
+    [
+      "on",
+      -1300596248
+    ],
+    [
+      "on",
+      -928843477
+    ],
+    [
+      "on",
+      -1112960290
+    ],
+    [
+      "on",
+      -160958701
+    ],
+    [
+      "on",
+      811711424
+    ],
+    [
+      "on",
+      -233405106
+    ],
+    [
+      "on",
+      1177898792
+    ],
+    [
+      "on",
+      1813151495
+    ],
+    [
+      "on",
+      -2134566811
+    ],
+    [
+      "on",
+      -1349114966
+    ],
+    [
+      "on",
+      1172646186
+    ],
+    [
+      "on",
+      1016996982
+    ],
+    [
+      "on",
+      -868005897
+    ],
+    [
+      "on",
+      -153748057
+    ],
+    [
+      "on",
+      -406905504
+    ],
+    [
+      "on",
+      421461739
+    ],
+    [
+      "on",
+      1841738564
+    ],
+    [
+      "on",
+      1465952381
+    ],
+    [
+      "on",
+      1489222276
+    ],
+    [
+      "on",
+      -353404014
+    ],
+    [
+      "on",
+      63903385
+    ],
+    [
+      "on",
+      -512611329
+    ],
+    [
+      "on",
+      2071590199
+    ],
+    [
+      "on",
+      -928448416
+    ],
+    [
+      "on",
+      45283887
+    ],
+    [
+      "on",
+      -824086056
+    ],
+    [
+      "on",
+      2061388290
+    ],
+    [
+      "on",
+      809142941
+    ],
+    [
+      "on",
+      429990128
+    ],
+    [
+      "on",
+      -1340258254
+    ],
+    [
+      "on",
+      858044287
+    ],
+    [
+      "admin",
+      -2147483648
+    ],
+    [
+      "admin",
+      -2147483647
+    ],
+    [
+      "admin",
+      -11
+    ],
+    [
+      "admin",
+      -10
+    ],
+    [
+      "admin",
+      -2
+    ],
+    [
+      "admin",
+      -1
+    ],
+    [
+      "admin",
+      0
+    ],
+    [
+      "admin",
+      1
+    ],
+    [
+      "admin",
+      2
+    ],
+    [
+      "admin",
+      2147483637
+    ],
+    [
+      "admin",
+      2147483638
+    ],
+    [
+      "admin",
+      2147483646
+    ],
+    [
+      "admin",
+      2147483647
+    ],
+    [
+      "admin",
+      -1836671566
+    ],
+    [
+      "admin",
+      -386138503
+    ],
+    [
+      "admin",
+      2105627995
+    ],
+    [
+      "admin",
+      -1155680105
+    ],
+    [
+      "admin",
+      -649495707
+    ],
+    [
+      "admin",
+      1377158196
+    ],
+    [
+      "admin",
+      64976289
+    ],
+    [
+      "admin",
+      1983358728
+    ],
+    [
+      "admin",
+      109375231
+    ],
+    [
+      "admin",
+      78651130
+    ],
+    [
+      "admin",
+      -1539399256
+    ],
+    [
+      "admin",
+      1697070818
+    ],
+    [
+      "admin",
+      -1385208773
+    ],
+    [
+      "admin",
+      1259485071
+    ],
+    [
+      "admin",
+      1545227186
+    ],
+    [
+      "admin",
+      1982103427
+    ],
+    [
+      "admin",
+      1294216796
+    ],
+    [
+      "admin",
+      -431203817
+    ],
+    [
+      "admin",
+      44999425
+    ],
+    [
+      "admin",
+      -1298594836
+    ],
+    [
+      "admin",
+      417416840
+    ],
+    [
+      "admin",
+      881038692
+    ],
+    [
+      "admin",
+      -1981710094
+    ],
+    [
+      "admin",
+      -1722992034
+    ],
+    [
+      "admin",
+      939897307
+    ],
+    [
+      "admin",
+      1496373475
+    ],
+    [
+      "admin",
+      -1087280493
+    ],
+    [
+      "admin",
+      1902891266
+    ],
+    [
+      "admin",
+      1048146728
+    ],
+    [
+      "admin",
+      -1157141214
+    ],
+    [
+      "admin",
+      -966783960
+    ],
+    [
+      "admin",
+      938534477
+    ],
+    [
+      "admin",
+      1871293465
+    ],
+    [
+      "admin",
+      -1507399235
+    ],
+    [
+      "admin",
+      695437774
+    ],
+    [
+      "admin",
+      -1564388736
+    ],
+    [
+      "admin",
+      1164346592
+    ],
+    [
+      "admin",
+      656710416
+    ],
+    [
+      "admin",
+      386089674
+    ],
+    [
+      "admin",
+      1538624493
+    ],
+    [
+      "admin",
+      2071663169
+    ],
+    [
+      "admin",
+      -1263146985
+    ],
+    [
+      "admin",
+      829758881
+    ],
+    [
+      "admin",
+      271980585
+    ],
+    [
+      "admin",
+      1275935462
+    ],
+    [
+      "admin",
+      -454922677
+    ],
+    [
+      "admin",
+      1191491993
+    ],
+    [
+      "admin",
+      949473178
+    ],
+    [
+      "admin",
+      -1964386345
+    ],
+    [
+      "admin",
+      1208140273
+    ],
+    [
+      "admin",
+      -1736255053
+    ],
+    [
+      "admin",
+      -839313742
+    ],
+    [
+      "admin",
+      1939918018
+    ],
+    [
+      "admin",
+      1118929218
+    ],
+    [
+      "admin",
+      -2090179945
+    ],
+    [
+      "admin",
+      -2101308929
+    ],
+    [
+      "admin",
+      -1314994924
+    ],
+    [
+      "admin",
+      -137479920
+    ],
+    [
+      "admin",
+      -2024608763
+    ],
+    [
+      "admin",
+      -1302404295
+    ],
+    [
+      "admin",
+      1447188543
+    ],
+    [
+      "admin",
+      -347117646
+    ],
+    [
+      "admin",
+      -539289958
+    ],
+    [
+      "admin",
+      -845908036
+    ],
+    [
+      "admin",
+      1295653874
+    ],
+    [
+      "admin",
+      -821652240
+    ],
+    [
+      "admin",
+      1233884173
+    ],
+    [
+      "admin",
+      41121512
+    ],
+    [
+      "admin",
+      -496658946
+    ],
+    [
+      "admin",
+      -551057280
+    ],
+    [
+      "admin",
+      622188823
+    ],
+    [
+      "admin",
+      -569477473
+    ],
+    [
+      "admin",
+      2063991542
+    ],
+    [
+      "admin",
+      653865383
+    ],
+    [
+      "admin",
+      596587628
+    ],
+    [
+      "admin",
+      1916968823
+    ],
+    [
+      "admin",
+      -1783692490
+    ],
+    [
+      "admin",
+      -797366669
+    ],
+    [
+      "admin",
+      -1724676457
+    ],
+    [
+      "admin",
+      -1521079162
+    ],
+    [
+      "admin",
+      459696067
+    ],
+    [
+      "admin",
+      2097401317
+    ],
+    [
+      "admin",
+      -1719709987
+    ],
+    [
+      "admin",
+      -1988712547
+    ],
+    [
+      "admin",
+      -1300596248
+    ],
+    [
+      "admin",
+      -928843477
+    ],
+    [
+      "admin",
+      -1112960290
+    ],
+    [
+      "admin",
+      -160958701
+    ],
+    [
+      "admin",
+      811711424
+    ],
+    [
+      "admin",
+      -233405106
+    ],
+    [
+      "admin",
+      1177898792
+    ],
+    [
+      "admin",
+      1813151495
+    ],
+    [
+      "admin",
+      -2134566811
+    ],
+    [
+      "admin",
+      -1349114966
+    ],
+    [
+      "admin",
+      1172646186
+    ],
+    [
+      "admin",
+      1016996982
+    ],
+    [
+      "admin",
+      -868005897
+    ],
+    [
+      "admin",
+      -153748057
+    ],
+    [
+      "admin",
+      -406905504
+    ],
+    [
+      "admin",
+      421461739
+    ],
+    [
+      "admin",
+      1841738564
+    ],
+    [
+      "admin",
+      1465952381
+    ],
+    [
+      "admin",
+      1489222276
+    ],
+    [
+      "admin",
+      -353404014
+    ],
+    [
+      "admin",
+      63903385
+    ],
+    [
+      "admin",
+      -512611329
+    ],
+    [
+      "admin",
+      2071590199
+    ],
+    [
+      "admin",
+      -928448416
+    ],
+    [
+      "admin",
+      45283887
+    ],
+    [
+      "admin",
+      -824086056
+    ],
+    [
+      "admin",
+      2061388290
+    ],
+    [
+      "admin",
+      809142941
+    ],
+    [
+      "admin",
+      429990128
+    ],
+    [
+      "admin",
+      -1340258254
+    ],
+    [
+      "admin",
+      858044287
+    ],
+    [
+      "guest",
+      -2147483648
+    ],
+    [
+      "guest",
+      -2147483647
+    ],
+    [
+      "guest",
+      -11
+    ],
+    [
+      "guest",
+      -10
+    ],
+    [
+      "guest",
+      -2
+    ],
+    [
+      "guest",
+      -1
+    ],
+    [
+      "guest",
+      0
+    ],
+    [
+      "guest",
+      1
+    ],
+    [
+      "guest",
+      2
+    ],
+    [
+      "guest",
+      2147483637
+    ],
+    [
+      "guest",
+      2147483638
+    ],
+    [
+      "guest",
+      2147483646
+    ],
+    [
+      "guest",
+      2147483647
+    ],
+    [
+      "guest",
+      -1836671566
+    ],
+    [
+      "guest",
+      -386138503
+    ],
+    [
+      "guest",
+      2105627995
+    ],
+    [
+      "guest",
+      -1155680105
+    ],
+    [
+      "guest",
+      -649495707
+    ],
+    [
+      "guest",
+      1377158196
+    ],
+    [
+      "guest",
+      64976289
+    ],
+    [
+      "guest",
+      1983358728
+    ],
+    [
+      "guest",
+      109375231
+    ],
+    [
+      "guest",
+      78651130
+    ],
+    [
+      "guest",
+      -1539399256
+    ],
+    [
+      "guest",
+      1697070818
+    ],
+    [
+      "guest",
+      -1385208773
+    ],
+    [
+      "guest",
+      1259485071
+    ],
+    [
+      "guest",
+      1545227186
+    ],
+    [
+      "guest",
+      1982103427
+    ],
+    [
+      "guest",
+      1294216796
+    ],
+    [
+      "guest",
+      -431203817
+    ],
+    [
+      "guest",
+      44999425
+    ],
+    [
+      "guest",
+      -1298594836
+    ],
+    [
+      "guest",
+      417416840
+    ],
+    [
+      "guest",
+      881038692
+    ],
+    [
+      "guest",
+      -1981710094
+    ],
+    [
+      "guest",
+      -1722992034
+    ],
+    [
+      "guest",
+      939897307
+    ],
+    [
+      "guest",
+      1496373475
+    ],
+    [
+      "guest",
+      -1087280493
+    ],
+    [
+      "guest",
+      1902891266
+    ],
+    [
+      "guest",
+      1048146728
+    ],
+    [
+      "guest",
+      -1157141214
+    ],
+    [
+      "guest",
+      -966783960
+    ],
+    [
+      "guest",
+      938534477
+    ],
+    [
+      "guest",
+      1871293465
+    ],
+    [
+      "guest",
+      -1507399235
+    ],
+    [
+      "guest",
+      695437774
+    ],
+    [
+      "guest",
+      -1564388736
+    ],
+    [
+      "guest",
+      1164346592
+    ],
+    [
+      "guest",
+      656710416
+    ],
+    [
+      "guest",
+      386089674
+    ],
+    [
+      "guest",
+      1538624493
+    ],
+    [
+      "guest",
+      2071663169
+    ],
+    [
+      "guest",
+      -1263146985
+    ],
+    [
+      "guest",
+      829758881
+    ],
+    [
+      "guest",
+      271980585
+    ],
+    [
+      "guest",
+      1275935462
+    ],
+    [
+      "guest",
+      -454922677
+    ],
+    [
+      "guest",
+      1191491993
+    ],
+    [
+      "guest",
+      949473178
+    ],
+    [
+      "guest",
+      -1964386345
+    ],
+    [
+      "guest",
+      1208140273
+    ],
+    [
+      "guest",
+      -1736255053
+    ],
+    [
+      "guest",
+      -839313742
+    ],
+    [
+      "guest",
+      1939918018
+    ],
+    [
+      "guest",
+      1118929218
+    ],
+    [
+      "guest",
+      -2090179945
+    ],
+    [
+      "guest",
+      -2101308929
+    ],
+    [
+      "guest",
+      -1314994924
+    ],
+    [
+      "guest",
+      -137479920
+    ],
+    [
+      "guest",
+      -2024608763
+    ],
+    [
+      "guest",
+      -1302404295
+    ],
+    [
+      "guest",
+      1447188543
+    ],
+    [
+      "guest",
+      -347117646
+    ],
+    [
+      "guest",
+      -539289958
+    ],
+    [
+      "guest",
+      -845908036
+    ],
+    [
+      "guest",
+      1295653874
+    ],
+    [
+      "guest",
+      -821652240
+    ],
+    [
+      "guest",
+      1233884173
+    ],
+    [
+      "guest",
+      41121512
+    ],
+    [
+      "guest",
+      -496658946
+    ],
+    [
+      "guest",
+      -551057280
+    ],
+    [
+      "guest",
+      622188823
+    ],
+    [
+      "guest",
+      -569477473
+    ],
+    [
+      "guest",
+      2063991542
+    ],
+    [
+      "guest",
+      653865383
+    ],
+    [
+      "guest",
+      596587628
+    ],
+    [
+      "guest",
+      1916968823
+    ],
+    [
+      "guest",
+      -1783692490
+    ],
+    [
+      "guest",
+      -797366669
+    ],
+    [
+      "guest",
+      -1724676457
+    ],
+    [
+      "guest",
+      -1521079162
+    ],
+    [
+      "guest",
+      459696067
+    ],
+    [
+      "guest",
+      2097401317
+    ],
+    [
+      "guest",
+      -1719709987
+    ],
+    [
+      "guest",
+      -1988712547
+    ],
+    [
+      "guest",
+      -1300596248
+    ],
+    [
+      "guest",
+      -928843477
+    ],
+    [
+      "guest",
+      -1112960290
+    ],
+    [
+      "guest",
+      -160958701
+    ],
+    [
+      "guest",
+      811711424
+    ],
+    [
+      "guest",
+      -233405106
+    ],
+    [
+      "guest",
+      1177898792
+    ],
+    [
+      "guest",
+      1813151495
+    ],
+    [
+      "guest",
+      -2134566811
+    ],
+    [
+      "guest",
+      -1349114966
+    ],
+    [
+      "guest",
+      1172646186
+    ],
+    [
+      "guest",
+      1016996982
+    ],
+    [
+      "guest",
+      -868005897
+    ],
+    [
+      "guest",
+      -153748057
+    ],
+    [
+      "guest",
+      -406905504
+    ],
+    [
+      "guest",
+      421461739
+    ],
+    [
+      "guest",
+      1841738564
+    ],
+    [
+      "guest",
+      1465952381
+    ],
+    [
+      "guest",
+      1489222276
+    ],
+    [
+      "guest",
+      -353404014
+    ],
+    [
+      "guest",
+      63903385
+    ],
+    [
+      "guest",
+      -512611329
+    ],
+    [
+      "guest",
+      2071590199
+    ],
+    [
+      "guest",
+      -928448416
+    ],
+    [
+      "guest",
+      45283887
+    ],
+    [
+      "guest",
+      -824086056
+    ],
+    [
+      "guest",
+      2061388290
+    ],
+    [
+      "guest",
+      809142941
+    ],
+    [
+      "guest",
+      429990128
+    ],
+    [
+      "guest",
+      -1340258254
+    ],
+    [
+      "guest",
+      858044287
+    ]
+  ],
+  "expected": [
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "missing",
+    "-2147483647 false",
+    "-2147483646 false",
+    "-10 false",
+    "-9 false",
+    "-1 false",
+    "0 false",
+    "1 false",
+    "2 false",
+    "3 false",
+    "2147483638 false",
+    "2147483639 false",
+    "2147483647 false",
+    "-2147483648 false",
+    "-1836671565 false",
+    "-386138502 false",
+    "2105627996 false",
+    "-1155680104 false",
+    "-649495706 false",
+    "1377158197 false",
+    "64976290 false",
+    "1983358729 false",
+    "109375232 false",
+    "78651131 false",
+    "-1539399255 false",
+    "1697070819 false",
+    "-1385208772 false",
+    "1259485072 false",
+    "1545227187 false",
+    "1982103428 false",
+    "1294216797 false",
+    "-431203816 false",
+    "44999426 false",
+    "-1298594835 false",
+    "417416841 false",
+    "881038693 false",
+    "-1981710093 false",
+    "-1722992033 false",
+    "939897308 false",
+    "1496373476 false",
+    "-1087280492 false",
+    "1902891267 false",
+    "1048146729 false",
+    "-1157141213 false",
+    "-966783959 false",
+    "938534478 false",
+    "1871293466 false",
+    "-1507399234 false",
+    "695437775 false",
+    "-1564388735 false",
+    "1164346593 false",
+    "656710417 false",
+    "386089675 false",
+    "1538624494 false",
+    "2071663170 false",
+    "-1263146984 false",
+    "829758882 false",
+    "271980586 false",
+    "1275935463 false",
+    "-454922676 false",
+    "1191491994 false",
+    "949473179 false",
+    "-1964386344 false",
+    "1208140274 false",
+    "-1736255052 false",
+    "-839313741 false",
+    "1939918019 false",
+    "1118929219 false",
+    "-2090179944 false",
+    "-2101308928 false",
+    "-1314994923 false",
+    "-137479919 false",
+    "-2024608762 false",
+    "-1302404294 false",
+    "1447188544 false",
+    "-347117645 false",
+    "-539289957 false",
+    "-845908035 false",
+    "1295653875 false",
+    "-821652239 false",
+    "1233884174 false",
+    "41121513 false",
+    "-496658945 false",
+    "-551057279 false",
+    "622188824 false",
+    "-569477472 false",
+    "2063991543 false",
+    "653865384 false",
+    "596587629 false",
+    "1916968824 false",
+    "-1783692489 false",
+    "-797366668 false",
+    "-1724676456 false",
+    "-1521079161 false",
+    "459696068 false",
+    "2097401318 false",
+    "-1719709986 false",
+    "-1988712546 false",
+    "-1300596247 false",
+    "-928843476 false",
+    "-1112960289 false",
+    "-160958700 false",
+    "811711425 false",
+    "-233405105 false",
+    "1177898793 false",
+    "1813151496 false",
+    "-2134566810 false",
+    "-1349114965 false",
+    "1172646187 false",
+    "1016996983 false",
+    "-868005896 false",
+    "-153748056 false",
+    "-406905503 false",
+    "421461740 false",
+    "1841738565 false",
+    "1465952382 false",
+    "1489222277 false",
+    "-353404013 false",
+    "63903386 false",
+    "-512611328 false",
+    "2071590200 false",
+    "-928448415 false",
+    "45283888 false",
+    "-824086055 false",
+    "2061388291 false",
+    "809142942 false",
+    "429990129 false",
+    "-1340258253 false",
+    "858044288 false",
+    "-2147483647 false",
+    "-2147483646 false",
+    "-10 false",
+    "-9 false",
+    "-1 false",
+    "0 true",
+    "1 true",
+    "2 true",
+    "3 true",
+    "2147483638 true",
+    "2147483639 true",
+    "2147483647 true",
+    "-2147483648 false",
+    "-1836671565 false",
+    "-386138502 false",
+    "2105627996 true",
+    "-1155680104 false",
+    "-649495706 false",
+    "1377158197 true",
+    "64976290 true",
+    "1983358729 true",
+    "109375232 true",
+    "78651131 true",
+    "-1539399255 false",
+    "1697070819 true",
+    "-1385208772 false",
+    "1259485072 true",
+    "1545227187 true",
+    "1982103428 true",
+    "1294216797 true",
+    "-431203816 false",
+    "44999426 true",
+    "-1298594835 false",
+    "417416841 true",
+    "881038693 true",
+    "-1981710093 false",
+    "-1722992033 false",
+    "939897308 true",
+    "1496373476 true",
+    "-1087280492 false",
+    "1902891267 true",
+    "1048146729 true",
+    "-1157141213 false",
+    "-966783959 false",
+    "938534478 true",
+    "1871293466 true",
+    "-1507399234 false",
+    "695437775 true",
+    "-1564388735 false",
+    "1164346593 true",
+    "656710417 true",
+    "386089675 true",
+    "1538624494 true",
+    "2071663170 true",
+    "-1263146984 false",
+    "829758882 true",
+    "271980586 true",
+    "1275935463 true",
+    "-454922676 false",
+    "1191491994 true",
+    "949473179 true",
+    "-1964386344 false",
+    "1208140274 true",
+    "-1736255052 false",
+    "-839313741 false",
+    "1939918019 true",
+    "1118929219 true",
+    "-2090179944 false",
+    "-2101308928 false",
+    "-1314994923 false",
+    "-137479919 false",
+    "-2024608762 false",
+    "-1302404294 false",
+    "1447188544 true",
+    "-347117645 false",
+    "-539289957 false",
+    "-845908035 false",
+    "1295653875 true",
+    "-821652239 false",
+    "1233884174 true",
+    "41121513 true",
+    "-496658945 false",
+    "-551057279 false",
+    "622188824 true",
+    "-569477472 false",
+    "2063991543 true",
+    "653865384 true",
+    "596587629 true",
+    "1916968824 true",
+    "-1783692489 false",
+    "-797366668 false",
+    "-1724676456 false",
+    "-1521079161 false",
+    "459696068 true",
+    "2097401318 true",
+    "-1719709986 false",
+    "-1988712546 false",
+    "-1300596247 false",
+    "-928843476 false",
+    "-1112960289 false",
+    "-160958700 false",
+    "811711425 true",
+    "-233405105 false",
+    "1177898793 true",
+    "1813151496 true",
+    "-2134566810 false",
+    "-1349114965 false",
+    "1172646187 true",
+    "1016996983 true",
+    "-868005896 false",
+    "-153748056 false",
+    "-406905503 false",
+    "421461740 true",
+    "1841738565 true",
+    "1465952382 true",
+    "1489222277 true",
+    "-353404013 false",
+    "63903386 true",
+    "-512611328 false",
+    "2071590200 true",
+    "-928448415 false",
+    "45283888 true",
+    "-824086055 false",
+    "2061388291 true",
+    "809142942 true",
+    "429990129 true",
+    "-1340258253 false",
+    "858044288 true",
+    "-2147483638 true",
+    "-2147483637 true",
+    "-1 true",
+    "0 true",
+    "8 true",
+    "9 true",
+    "10 true",
+    "11 true",
+    "12 true",
+    "2147483647 true",
+    "-2147483648 true",
+    "-2147483640 true",
+    "-2147483639 true",
+    "-1836671556 true",
+    "-386138493 true",
+    "2105628005 true",
+    "-1155680095 true",
+    "-649495697 true",
+    "1377158206 true",
+    "64976299 true",
+    "1983358738 true",
+    "109375241 true",
+    "78651140 true",
+    "-1539399246 true",
+    "1697070828 true",
+    "-1385208763 true",
+    "1259485081 true",
+    "1545227196 true",
+    "1982103437 true",
+    "1294216806 true",
+    "-431203807 true",
+    "44999435 true",
+    "-1298594826 true",
+    "417416850 true",
+    "881038702 true",
+    "-1981710084 true",
+    "-1722992024 true",
+    "939897317 true",
+    "1496373485 true",
+    "-1087280483 true",
+    "1902891276 true",
+    "1048146738 true",
+    "-1157141204 true",
+    "-966783950 true",
+    "938534487 true",
+    "1871293475 true",
+    "-1507399225 true",
+    "695437784 true",
+    "-1564388726 true",
+    "1164346602 true",
+    "656710426 true",
+    "386089684 true",
+    "1538624503 true",
+    "2071663179 true",
+    "-1263146975 true",
+    "829758891 true",
+    "271980595 true",
+    "1275935472 true",
+    "-454922667 true",
+    "1191492003 true",
+    "949473188 true",
+    "-1964386335 true",
+    "1208140283 true",
+    "-1736255043 true",
+    "-839313732 true",
+    "1939918028 true",
+    "1118929228 true",
+    "-2090179935 true",
+    "-2101308919 true",
+    "-1314994914 true",
+    "-137479910 true",
+    "-2024608753 true",
+    "-1302404285 true",
+    "1447188553 true",
+    "-347117636 true",
+    "-539289948 true",
+    "-845908026 true",
+    "1295653884 true",
+    "-821652230 true",
+    "1233884183 true",
+    "41121522 true",
+    "-496658936 true",
+    "-551057270 true",
+    "622188833 true",
+    "-569477463 true",
+    "2063991552 true",
+    "653865393 true",
+    "596587638 true",
+    "1916968833 true",
+    "-1783692480 true",
+    "-797366659 true",
+    "-1724676447 true",
+    "-1521079152 true",
+    "459696077 true",
+    "2097401327 true",
+    "-1719709977 true",
+    "-1988712537 true",
+    "-1300596238 true",
+    "-928843467 true",
+    "-1112960280 true",
+    "-160958691 true",
+    "811711434 true",
+    "-233405096 true",
+    "1177898802 true",
+    "1813151505 true",
+    "-2134566801 true",
+    "-1349114956 true",
+    "1172646196 true",
+    "1016996992 true",
+    "-868005887 true",
+    "-153748047 true",
+    "-406905494 true",
+    "421461749 true",
+    "1841738574 true",
+    "1465952391 true",
+    "1489222286 true",
+    "-353404004 true",
+    "63903395 true",
+    "-512611319 true",
+    "2071590209 true",
+    "-928448406 true",
+    "45283897 true",
+    "-824086046 true",
+    "2061388300 true",
+    "809142951 true",
+    "429990138 true",
+    "-1340258244 true",
+    "858044297 true",
+    "2147483647 false",
+    "-2147483648 false",
+    "-12 false",
+    "-11 false",
+    "-3 false",
+    "-2 false",
+    "-1 false",
+    "0 false",
+    "1 false",
+    "2147483636 false",
+    "2147483637 false",
+    "2147483645 false",
+    "2147483646 false",
+    "-1836671567 false",
+    "-386138504 false",
+    "2105627994 false",
+    "-1155680106 false",
+    "-649495708 false",
+    "1377158195 false",
+    "64976288 false",
+    "1983358727 false",
+    "109375230 false",
+    "78651129 false",
+    "-1539399257 false",
+    "1697070817 false",
+    "-1385208774 false",
+    "1259485070 false",
+    "1545227185 false",
+    "1982103426 false",
+    "1294216795 false",
+    "-431203818 false",
+    "44999424 false",
+    "-1298594837 false",
+    "417416839 false",
+    "881038691 false",
+    "-1981710095 false",
+    "-1722992035 false",
+    "939897306 false",
+    "1496373474 false",
+    "-1087280494 false",
+    "1902891265 false",
+    "1048146727 false",
+    "-1157141215 false",
+    "-966783961 false",
+    "938534476 false",
+    "1871293464 false",
+    "-1507399236 false",
+    "695437773 false",
+    "-1564388737 false",
+    "1164346591 false",
+    "656710415 false",
+    "386089673 false",
+    "1538624492 false",
+    "2071663168 false",
+    "-1263146986 false",
+    "829758880 false",
+    "271980584 false",
+    "1275935461 false",
+    "-454922678 false",
+    "1191491992 false",
+    "949473177 false",
+    "-1964386346 false",
+    "1208140272 false",
+    "-1736255054 false",
+    "-839313743 false",
+    "1939918017 false",
+    "1118929217 false",
+    "-2090179946 false",
+    "-2101308930 false",
+    "-1314994925 false",
+    "-137479921 false",
+    "-2024608764 false",
+    "-1302404296 false",
+    "1447188542 false",
+    "-347117647 false",
+    "-539289959 false",
+    "-845908037 false",
+    "1295653873 false",
+    "-821652241 false",
+    "1233884172 false",
+    "41121511 false",
+    "-496658947 false",
+    "-551057281 false",
+    "622188822 false",
+    "-569477474 false",
+    "2063991541 false",
+    "653865382 false",
+    "596587627 false",
+    "1916968822 false",
+    "-1783692491 false",
+    "-797366670 false",
+    "-1724676458 false",
+    "-1521079163 false",
+    "459696066 false",
+    "2097401316 false",
+    "-1719709988 false",
+    "-1988712548 false",
+    "-1300596249 false",
+    "-928843478 false",
+    "-1112960291 false",
+    "-160958702 false",
+    "811711423 false",
+    "-233405107 false",
+    "1177898791 false",
+    "1813151494 false",
+    "-2134566812 false",
+    "-1349114967 false",
+    "1172646185 false",
+    "1016996981 false",
+    "-868005898 false",
+    "-153748058 false",
+    "-406905505 false",
+    "421461738 false",
+    "1841738563 false",
+    "1465952380 false",
+    "1489222275 false",
+    "-353404015 false",
+    "63903384 false",
+    "-512611330 false",
+    "2071590198 false",
+    "-928448417 false",
+    "45283886 false",
+    "-824086057 false",
+    "2061388289 false",
+    "809142940 false",
+    "429990127 false",
+    "-1340258255 false",
+    "858044286 false"
+  ],
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "observations": {
+    "source": [
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "-2147483647 false",
+      "-2147483646 false",
+      "-10 false",
+      "-9 false",
+      "-1 false",
+      "0 false",
+      "1 false",
+      "2 false",
+      "3 false",
+      "2147483638 false",
+      "2147483639 false",
+      "2147483647 false",
+      "-2147483648 false",
+      "-1836671565 false",
+      "-386138502 false",
+      "2105627996 false",
+      "-1155680104 false",
+      "-649495706 false",
+      "1377158197 false",
+      "64976290 false",
+      "1983358729 false",
+      "109375232 false",
+      "78651131 false",
+      "-1539399255 false",
+      "1697070819 false",
+      "-1385208772 false",
+      "1259485072 false",
+      "1545227187 false",
+      "1982103428 false",
+      "1294216797 false",
+      "-431203816 false",
+      "44999426 false",
+      "-1298594835 false",
+      "417416841 false",
+      "881038693 false",
+      "-1981710093 false",
+      "-1722992033 false",
+      "939897308 false",
+      "1496373476 false",
+      "-1087280492 false",
+      "1902891267 false",
+      "1048146729 false",
+      "-1157141213 false",
+      "-966783959 false",
+      "938534478 false",
+      "1871293466 false",
+      "-1507399234 false",
+      "695437775 false",
+      "-1564388735 false",
+      "1164346593 false",
+      "656710417 false",
+      "386089675 false",
+      "1538624494 false",
+      "2071663170 false",
+      "-1263146984 false",
+      "829758882 false",
+      "271980586 false",
+      "1275935463 false",
+      "-454922676 false",
+      "1191491994 false",
+      "949473179 false",
+      "-1964386344 false",
+      "1208140274 false",
+      "-1736255052 false",
+      "-839313741 false",
+      "1939918019 false",
+      "1118929219 false",
+      "-2090179944 false",
+      "-2101308928 false",
+      "-1314994923 false",
+      "-137479919 false",
+      "-2024608762 false",
+      "-1302404294 false",
+      "1447188544 false",
+      "-347117645 false",
+      "-539289957 false",
+      "-845908035 false",
+      "1295653875 false",
+      "-821652239 false",
+      "1233884174 false",
+      "41121513 false",
+      "-496658945 false",
+      "-551057279 false",
+      "622188824 false",
+      "-569477472 false",
+      "2063991543 false",
+      "653865384 false",
+      "596587629 false",
+      "1916968824 false",
+      "-1783692489 false",
+      "-797366668 false",
+      "-1724676456 false",
+      "-1521079161 false",
+      "459696068 false",
+      "2097401318 false",
+      "-1719709986 false",
+      "-1988712546 false",
+      "-1300596247 false",
+      "-928843476 false",
+      "-1112960289 false",
+      "-160958700 false",
+      "811711425 false",
+      "-233405105 false",
+      "1177898793 false",
+      "1813151496 false",
+      "-2134566810 false",
+      "-1349114965 false",
+      "1172646187 false",
+      "1016996983 false",
+      "-868005896 false",
+      "-153748056 false",
+      "-406905503 false",
+      "421461740 false",
+      "1841738565 false",
+      "1465952382 false",
+      "1489222277 false",
+      "-353404013 false",
+      "63903386 false",
+      "-512611328 false",
+      "2071590200 false",
+      "-928448415 false",
+      "45283888 false",
+      "-824086055 false",
+      "2061388291 false",
+      "809142942 false",
+      "429990129 false",
+      "-1340258253 false",
+      "858044288 false",
+      "-2147483647 false",
+      "-2147483646 false",
+      "-10 false",
+      "-9 false",
+      "-1 false",
+      "0 true",
+      "1 true",
+      "2 true",
+      "3 true",
+      "2147483638 true",
+      "2147483639 true",
+      "2147483647 true",
+      "-2147483648 false",
+      "-1836671565 false",
+      "-386138502 false",
+      "2105627996 true",
+      "-1155680104 false",
+      "-649495706 false",
+      "1377158197 true",
+      "64976290 true",
+      "1983358729 true",
+      "109375232 true",
+      "78651131 true",
+      "-1539399255 false",
+      "1697070819 true",
+      "-1385208772 false",
+      "1259485072 true",
+      "1545227187 true",
+      "1982103428 true",
+      "1294216797 true",
+      "-431203816 false",
+      "44999426 true",
+      "-1298594835 false",
+      "417416841 true",
+      "881038693 true",
+      "-1981710093 false",
+      "-1722992033 false",
+      "939897308 true",
+      "1496373476 true",
+      "-1087280492 false",
+      "1902891267 true",
+      "1048146729 true",
+      "-1157141213 false",
+      "-966783959 false",
+      "938534478 true",
+      "1871293466 true",
+      "-1507399234 false",
+      "695437775 true",
+      "-1564388735 false",
+      "1164346593 true",
+      "656710417 true",
+      "386089675 true",
+      "1538624494 true",
+      "2071663170 true",
+      "-1263146984 false",
+      "829758882 true",
+      "271980586 true",
+      "1275935463 true",
+      "-454922676 false",
+      "1191491994 true",
+      "949473179 true",
+      "-1964386344 false",
+      "1208140274 true",
+      "-1736255052 false",
+      "-839313741 false",
+      "1939918019 true",
+      "1118929219 true",
+      "-2090179944 false",
+      "-2101308928 false",
+      "-1314994923 false",
+      "-137479919 false",
+      "-2024608762 false",
+      "-1302404294 false",
+      "1447188544 true",
+      "-347117645 false",
+      "-539289957 false",
+      "-845908035 false",
+      "1295653875 true",
+      "-821652239 false",
+      "1233884174 true",
+      "41121513 true",
+      "-496658945 false",
+      "-551057279 false",
+      "622188824 true",
+      "-569477472 false",
+      "2063991543 true",
+      "653865384 true",
+      "596587629 true",
+      "1916968824 true",
+      "-1783692489 false",
+      "-797366668 false",
+      "-1724676456 false",
+      "-1521079161 false",
+      "459696068 true",
+      "2097401318 true",
+      "-1719709986 false",
+      "-1988712546 false",
+      "-1300596247 false",
+      "-928843476 false",
+      "-1112960289 false",
+      "-160958700 false",
+      "811711425 true",
+      "-233405105 false",
+      "1177898793 true",
+      "1813151496 true",
+      "-2134566810 false",
+      "-1349114965 false",
+      "1172646187 true",
+      "1016996983 true",
+      "-868005896 false",
+      "-153748056 false",
+      "-406905503 false",
+      "421461740 true",
+      "1841738565 true",
+      "1465952382 true",
+      "1489222277 true",
+      "-353404013 false",
+      "63903386 true",
+      "-512611328 false",
+      "2071590200 true",
+      "-928448415 false",
+      "45283888 true",
+      "-824086055 false",
+      "2061388291 true",
+      "809142942 true",
+      "429990129 true",
+      "-1340258253 false",
+      "858044288 true",
+      "-2147483638 true",
+      "-2147483637 true",
+      "-1 true",
+      "0 true",
+      "8 true",
+      "9 true",
+      "10 true",
+      "11 true",
+      "12 true",
+      "2147483647 true",
+      "-2147483648 true",
+      "-2147483640 true",
+      "-2147483639 true",
+      "-1836671556 true",
+      "-386138493 true",
+      "2105628005 true",
+      "-1155680095 true",
+      "-649495697 true",
+      "1377158206 true",
+      "64976299 true",
+      "1983358738 true",
+      "109375241 true",
+      "78651140 true",
+      "-1539399246 true",
+      "1697070828 true",
+      "-1385208763 true",
+      "1259485081 true",
+      "1545227196 true",
+      "1982103437 true",
+      "1294216806 true",
+      "-431203807 true",
+      "44999435 true",
+      "-1298594826 true",
+      "417416850 true",
+      "881038702 true",
+      "-1981710084 true",
+      "-1722992024 true",
+      "939897317 true",
+      "1496373485 true",
+      "-1087280483 true",
+      "1902891276 true",
+      "1048146738 true",
+      "-1157141204 true",
+      "-966783950 true",
+      "938534487 true",
+      "1871293475 true",
+      "-1507399225 true",
+      "695437784 true",
+      "-1564388726 true",
+      "1164346602 true",
+      "656710426 true",
+      "386089684 true",
+      "1538624503 true",
+      "2071663179 true",
+      "-1263146975 true",
+      "829758891 true",
+      "271980595 true",
+      "1275935472 true",
+      "-454922667 true",
+      "1191492003 true",
+      "949473188 true",
+      "-1964386335 true",
+      "1208140283 true",
+      "-1736255043 true",
+      "-839313732 true",
+      "1939918028 true",
+      "1118929228 true",
+      "-2090179935 true",
+      "-2101308919 true",
+      "-1314994914 true",
+      "-137479910 true",
+      "-2024608753 true",
+      "-1302404285 true",
+      "1447188553 true",
+      "-347117636 true",
+      "-539289948 true",
+      "-845908026 true",
+      "1295653884 true",
+      "-821652230 true",
+      "1233884183 true",
+      "41121522 true",
+      "-496658936 true",
+      "-551057270 true",
+      "622188833 true",
+      "-569477463 true",
+      "2063991552 true",
+      "653865393 true",
+      "596587638 true",
+      "1916968833 true",
+      "-1783692480 true",
+      "-797366659 true",
+      "-1724676447 true",
+      "-1521079152 true",
+      "459696077 true",
+      "2097401327 true",
+      "-1719709977 true",
+      "-1988712537 true",
+      "-1300596238 true",
+      "-928843467 true",
+      "-1112960280 true",
+      "-160958691 true",
+      "811711434 true",
+      "-233405096 true",
+      "1177898802 true",
+      "1813151505 true",
+      "-2134566801 true",
+      "-1349114956 true",
+      "1172646196 true",
+      "1016996992 true",
+      "-868005887 true",
+      "-153748047 true",
+      "-406905494 true",
+      "421461749 true",
+      "1841738574 true",
+      "1465952391 true",
+      "1489222286 true",
+      "-353404004 true",
+      "63903395 true",
+      "-512611319 true",
+      "2071590209 true",
+      "-928448406 true",
+      "45283897 true",
+      "-824086046 true",
+      "2061388300 true",
+      "809142951 true",
+      "429990138 true",
+      "-1340258244 true",
+      "858044297 true",
+      "2147483647 false",
+      "-2147483648 false",
+      "-12 false",
+      "-11 false",
+      "-3 false",
+      "-2 false",
+      "-1 false",
+      "0 false",
+      "1 false",
+      "2147483636 false",
+      "2147483637 false",
+      "2147483645 false",
+      "2147483646 false",
+      "-1836671567 false",
+      "-386138504 false",
+      "2105627994 false",
+      "-1155680106 false",
+      "-649495708 false",
+      "1377158195 false",
+      "64976288 false",
+      "1983358727 false",
+      "109375230 false",
+      "78651129 false",
+      "-1539399257 false",
+      "1697070817 false",
+      "-1385208774 false",
+      "1259485070 false",
+      "1545227185 false",
+      "1982103426 false",
+      "1294216795 false",
+      "-431203818 false",
+      "44999424 false",
+      "-1298594837 false",
+      "417416839 false",
+      "881038691 false",
+      "-1981710095 false",
+      "-1722992035 false",
+      "939897306 false",
+      "1496373474 false",
+      "-1087280494 false",
+      "1902891265 false",
+      "1048146727 false",
+      "-1157141215 false",
+      "-966783961 false",
+      "938534476 false",
+      "1871293464 false",
+      "-1507399236 false",
+      "695437773 false",
+      "-1564388737 false",
+      "1164346591 false",
+      "656710415 false",
+      "386089673 false",
+      "1538624492 false",
+      "2071663168 false",
+      "-1263146986 false",
+      "829758880 false",
+      "271980584 false",
+      "1275935461 false",
+      "-454922678 false",
+      "1191491992 false",
+      "949473177 false",
+      "-1964386346 false",
+      "1208140272 false",
+      "-1736255054 false",
+      "-839313743 false",
+      "1939918017 false",
+      "1118929217 false",
+      "-2090179946 false",
+      "-2101308930 false",
+      "-1314994925 false",
+      "-137479921 false",
+      "-2024608764 false",
+      "-1302404296 false",
+      "1447188542 false",
+      "-347117647 false",
+      "-539289959 false",
+      "-845908037 false",
+      "1295653873 false",
+      "-821652241 false",
+      "1233884172 false",
+      "41121511 false",
+      "-496658947 false",
+      "-551057281 false",
+      "622188822 false",
+      "-569477474 false",
+      "2063991541 false",
+      "653865382 false",
+      "596587627 false",
+      "1916968822 false",
+      "-1783692491 false",
+      "-797366670 false",
+      "-1724676458 false",
+      "-1521079163 false",
+      "459696066 false",
+      "2097401316 false",
+      "-1719709988 false",
+      "-1988712548 false",
+      "-1300596249 false",
+      "-928843478 false",
+      "-1112960291 false",
+      "-160958702 false",
+      "811711423 false",
+      "-233405107 false",
+      "1177898791 false",
+      "1813151494 false",
+      "-2134566812 false",
+      "-1349114967 false",
+      "1172646185 false",
+      "1016996981 false",
+      "-868005898 false",
+      "-153748058 false",
+      "-406905505 false",
+      "421461738 false",
+      "1841738563 false",
+      "1465952380 false",
+      "1489222275 false",
+      "-353404015 false",
+      "63903384 false",
+      "-512611330 false",
+      "2071590198 false",
+      "-928448417 false",
+      "45283886 false",
+      "-824086057 false",
+      "2061388289 false",
+      "809142940 false",
+      "429990127 false",
+      "-1340258255 false",
+      "858044286 false"
+    ],
+    "reverse": [
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "-2147483647 false",
+      "-2147483646 false",
+      "-10 false",
+      "-9 false",
+      "-1 false",
+      "0 false",
+      "1 false",
+      "2 false",
+      "3 false",
+      "2147483638 false",
+      "2147483639 false",
+      "2147483647 false",
+      "-2147483648 false",
+      "-1836671565 false",
+      "-386138502 false",
+      "2105627996 false",
+      "-1155680104 false",
+      "-649495706 false",
+      "1377158197 false",
+      "64976290 false",
+      "1983358729 false",
+      "109375232 false",
+      "78651131 false",
+      "-1539399255 false",
+      "1697070819 false",
+      "-1385208772 false",
+      "1259485072 false",
+      "1545227187 false",
+      "1982103428 false",
+      "1294216797 false",
+      "-431203816 false",
+      "44999426 false",
+      "-1298594835 false",
+      "417416841 false",
+      "881038693 false",
+      "-1981710093 false",
+      "-1722992033 false",
+      "939897308 false",
+      "1496373476 false",
+      "-1087280492 false",
+      "1902891267 false",
+      "1048146729 false",
+      "-1157141213 false",
+      "-966783959 false",
+      "938534478 false",
+      "1871293466 false",
+      "-1507399234 false",
+      "695437775 false",
+      "-1564388735 false",
+      "1164346593 false",
+      "656710417 false",
+      "386089675 false",
+      "1538624494 false",
+      "2071663170 false",
+      "-1263146984 false",
+      "829758882 false",
+      "271980586 false",
+      "1275935463 false",
+      "-454922676 false",
+      "1191491994 false",
+      "949473179 false",
+      "-1964386344 false",
+      "1208140274 false",
+      "-1736255052 false",
+      "-839313741 false",
+      "1939918019 false",
+      "1118929219 false",
+      "-2090179944 false",
+      "-2101308928 false",
+      "-1314994923 false",
+      "-137479919 false",
+      "-2024608762 false",
+      "-1302404294 false",
+      "1447188544 false",
+      "-347117645 false",
+      "-539289957 false",
+      "-845908035 false",
+      "1295653875 false",
+      "-821652239 false",
+      "1233884174 false",
+      "41121513 false",
+      "-496658945 false",
+      "-551057279 false",
+      "622188824 false",
+      "-569477472 false",
+      "2063991543 false",
+      "653865384 false",
+      "596587629 false",
+      "1916968824 false",
+      "-1783692489 false",
+      "-797366668 false",
+      "-1724676456 false",
+      "-1521079161 false",
+      "459696068 false",
+      "2097401318 false",
+      "-1719709986 false",
+      "-1988712546 false",
+      "-1300596247 false",
+      "-928843476 false",
+      "-1112960289 false",
+      "-160958700 false",
+      "811711425 false",
+      "-233405105 false",
+      "1177898793 false",
+      "1813151496 false",
+      "-2134566810 false",
+      "-1349114965 false",
+      "1172646187 false",
+      "1016996983 false",
+      "-868005896 false",
+      "-153748056 false",
+      "-406905503 false",
+      "421461740 false",
+      "1841738565 false",
+      "1465952382 false",
+      "1489222277 false",
+      "-353404013 false",
+      "63903386 false",
+      "-512611328 false",
+      "2071590200 false",
+      "-928448415 false",
+      "45283888 false",
+      "-824086055 false",
+      "2061388291 false",
+      "809142942 false",
+      "429990129 false",
+      "-1340258253 false",
+      "858044288 false",
+      "-2147483647 false",
+      "-2147483646 false",
+      "-10 false",
+      "-9 false",
+      "-1 false",
+      "0 true",
+      "1 true",
+      "2 true",
+      "3 true",
+      "2147483638 true",
+      "2147483639 true",
+      "2147483647 true",
+      "-2147483648 false",
+      "-1836671565 false",
+      "-386138502 false",
+      "2105627996 true",
+      "-1155680104 false",
+      "-649495706 false",
+      "1377158197 true",
+      "64976290 true",
+      "1983358729 true",
+      "109375232 true",
+      "78651131 true",
+      "-1539399255 false",
+      "1697070819 true",
+      "-1385208772 false",
+      "1259485072 true",
+      "1545227187 true",
+      "1982103428 true",
+      "1294216797 true",
+      "-431203816 false",
+      "44999426 true",
+      "-1298594835 false",
+      "417416841 true",
+      "881038693 true",
+      "-1981710093 false",
+      "-1722992033 false",
+      "939897308 true",
+      "1496373476 true",
+      "-1087280492 false",
+      "1902891267 true",
+      "1048146729 true",
+      "-1157141213 false",
+      "-966783959 false",
+      "938534478 true",
+      "1871293466 true",
+      "-1507399234 false",
+      "695437775 true",
+      "-1564388735 false",
+      "1164346593 true",
+      "656710417 true",
+      "386089675 true",
+      "1538624494 true",
+      "2071663170 true",
+      "-1263146984 false",
+      "829758882 true",
+      "271980586 true",
+      "1275935463 true",
+      "-454922676 false",
+      "1191491994 true",
+      "949473179 true",
+      "-1964386344 false",
+      "1208140274 true",
+      "-1736255052 false",
+      "-839313741 false",
+      "1939918019 true",
+      "1118929219 true",
+      "-2090179944 false",
+      "-2101308928 false",
+      "-1314994923 false",
+      "-137479919 false",
+      "-2024608762 false",
+      "-1302404294 false",
+      "1447188544 true",
+      "-347117645 false",
+      "-539289957 false",
+      "-845908035 false",
+      "1295653875 true",
+      "-821652239 false",
+      "1233884174 true",
+      "41121513 true",
+      "-496658945 false",
+      "-551057279 false",
+      "622188824 true",
+      "-569477472 false",
+      "2063991543 true",
+      "653865384 true",
+      "596587629 true",
+      "1916968824 true",
+      "-1783692489 false",
+      "-797366668 false",
+      "-1724676456 false",
+      "-1521079161 false",
+      "459696068 true",
+      "2097401318 true",
+      "-1719709986 false",
+      "-1988712546 false",
+      "-1300596247 false",
+      "-928843476 false",
+      "-1112960289 false",
+      "-160958700 false",
+      "811711425 true",
+      "-233405105 false",
+      "1177898793 true",
+      "1813151496 true",
+      "-2134566810 false",
+      "-1349114965 false",
+      "1172646187 true",
+      "1016996983 true",
+      "-868005896 false",
+      "-153748056 false",
+      "-406905503 false",
+      "421461740 true",
+      "1841738565 true",
+      "1465952382 true",
+      "1489222277 true",
+      "-353404013 false",
+      "63903386 true",
+      "-512611328 false",
+      "2071590200 true",
+      "-928448415 false",
+      "45283888 true",
+      "-824086055 false",
+      "2061388291 true",
+      "809142942 true",
+      "429990129 true",
+      "-1340258253 false",
+      "858044288 true",
+      "-2147483638 true",
+      "-2147483637 true",
+      "-1 true",
+      "0 true",
+      "8 true",
+      "9 true",
+      "10 true",
+      "11 true",
+      "12 true",
+      "2147483647 true",
+      "-2147483648 true",
+      "-2147483640 true",
+      "-2147483639 true",
+      "-1836671556 true",
+      "-386138493 true",
+      "2105628005 true",
+      "-1155680095 true",
+      "-649495697 true",
+      "1377158206 true",
+      "64976299 true",
+      "1983358738 true",
+      "109375241 true",
+      "78651140 true",
+      "-1539399246 true",
+      "1697070828 true",
+      "-1385208763 true",
+      "1259485081 true",
+      "1545227196 true",
+      "1982103437 true",
+      "1294216806 true",
+      "-431203807 true",
+      "44999435 true",
+      "-1298594826 true",
+      "417416850 true",
+      "881038702 true",
+      "-1981710084 true",
+      "-1722992024 true",
+      "939897317 true",
+      "1496373485 true",
+      "-1087280483 true",
+      "1902891276 true",
+      "1048146738 true",
+      "-1157141204 true",
+      "-966783950 true",
+      "938534487 true",
+      "1871293475 true",
+      "-1507399225 true",
+      "695437784 true",
+      "-1564388726 true",
+      "1164346602 true",
+      "656710426 true",
+      "386089684 true",
+      "1538624503 true",
+      "2071663179 true",
+      "-1263146975 true",
+      "829758891 true",
+      "271980595 true",
+      "1275935472 true",
+      "-454922667 true",
+      "1191492003 true",
+      "949473188 true",
+      "-1964386335 true",
+      "1208140283 true",
+      "-1736255043 true",
+      "-839313732 true",
+      "1939918028 true",
+      "1118929228 true",
+      "-2090179935 true",
+      "-2101308919 true",
+      "-1314994914 true",
+      "-137479910 true",
+      "-2024608753 true",
+      "-1302404285 true",
+      "1447188553 true",
+      "-347117636 true",
+      "-539289948 true",
+      "-845908026 true",
+      "1295653884 true",
+      "-821652230 true",
+      "1233884183 true",
+      "41121522 true",
+      "-496658936 true",
+      "-551057270 true",
+      "622188833 true",
+      "-569477463 true",
+      "2063991552 true",
+      "653865393 true",
+      "596587638 true",
+      "1916968833 true",
+      "-1783692480 true",
+      "-797366659 true",
+      "-1724676447 true",
+      "-1521079152 true",
+      "459696077 true",
+      "2097401327 true",
+      "-1719709977 true",
+      "-1988712537 true",
+      "-1300596238 true",
+      "-928843467 true",
+      "-1112960280 true",
+      "-160958691 true",
+      "811711434 true",
+      "-233405096 true",
+      "1177898802 true",
+      "1813151505 true",
+      "-2134566801 true",
+      "-1349114956 true",
+      "1172646196 true",
+      "1016996992 true",
+      "-868005887 true",
+      "-153748047 true",
+      "-406905494 true",
+      "421461749 true",
+      "1841738574 true",
+      "1465952391 true",
+      "1489222286 true",
+      "-353404004 true",
+      "63903395 true",
+      "-512611319 true",
+      "2071590209 true",
+      "-928448406 true",
+      "45283897 true",
+      "-824086046 true",
+      "2061388300 true",
+      "809142951 true",
+      "429990138 true",
+      "-1340258244 true",
+      "858044297 true",
+      "2147483647 false",
+      "-2147483648 false",
+      "-12 false",
+      "-11 false",
+      "-3 false",
+      "-2 false",
+      "-1 false",
+      "0 false",
+      "1 false",
+      "2147483636 false",
+      "2147483637 false",
+      "2147483645 false",
+      "2147483646 false",
+      "-1836671567 false",
+      "-386138504 false",
+      "2105627994 false",
+      "-1155680106 false",
+      "-649495708 false",
+      "1377158195 false",
+      "64976288 false",
+      "1983358727 false",
+      "109375230 false",
+      "78651129 false",
+      "-1539399257 false",
+      "1697070817 false",
+      "-1385208774 false",
+      "1259485070 false",
+      "1545227185 false",
+      "1982103426 false",
+      "1294216795 false",
+      "-431203818 false",
+      "44999424 false",
+      "-1298594837 false",
+      "417416839 false",
+      "881038691 false",
+      "-1981710095 false",
+      "-1722992035 false",
+      "939897306 false",
+      "1496373474 false",
+      "-1087280494 false",
+      "1902891265 false",
+      "1048146727 false",
+      "-1157141215 false",
+      "-966783961 false",
+      "938534476 false",
+      "1871293464 false",
+      "-1507399236 false",
+      "695437773 false",
+      "-1564388737 false",
+      "1164346591 false",
+      "656710415 false",
+      "386089673 false",
+      "1538624492 false",
+      "2071663168 false",
+      "-1263146986 false",
+      "829758880 false",
+      "271980584 false",
+      "1275935461 false",
+      "-454922678 false",
+      "1191491992 false",
+      "949473177 false",
+      "-1964386346 false",
+      "1208140272 false",
+      "-1736255054 false",
+      "-839313743 false",
+      "1939918017 false",
+      "1118929217 false",
+      "-2090179946 false",
+      "-2101308930 false",
+      "-1314994925 false",
+      "-137479921 false",
+      "-2024608764 false",
+      "-1302404296 false",
+      "1447188542 false",
+      "-347117647 false",
+      "-539289959 false",
+      "-845908037 false",
+      "1295653873 false",
+      "-821652241 false",
+      "1233884172 false",
+      "41121511 false",
+      "-496658947 false",
+      "-551057281 false",
+      "622188822 false",
+      "-569477474 false",
+      "2063991541 false",
+      "653865382 false",
+      "596587627 false",
+      "1916968822 false",
+      "-1783692491 false",
+      "-797366670 false",
+      "-1724676458 false",
+      "-1521079163 false",
+      "459696066 false",
+      "2097401316 false",
+      "-1719709988 false",
+      "-1988712548 false",
+      "-1300596249 false",
+      "-928843478 false",
+      "-1112960291 false",
+      "-160958702 false",
+      "811711423 false",
+      "-233405107 false",
+      "1177898791 false",
+      "1813151494 false",
+      "-2134566812 false",
+      "-1349114967 false",
+      "1172646185 false",
+      "1016996981 false",
+      "-868005898 false",
+      "-153748058 false",
+      "-406905505 false",
+      "421461738 false",
+      "1841738563 false",
+      "1465952380 false",
+      "1489222275 false",
+      "-353404015 false",
+      "63903384 false",
+      "-512611330 false",
+      "2071590198 false",
+      "-928448417 false",
+      "45283886 false",
+      "-824086057 false",
+      "2061388289 false",
+      "809142940 false",
+      "429990127 false",
+      "-1340258255 false",
+      "858044286 false"
+    ],
+    "lean": [
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "missing",
+      "-2147483647 false",
+      "-2147483646 false",
+      "-10 false",
+      "-9 false",
+      "-1 false",
+      "0 false",
+      "1 false",
+      "2 false",
+      "3 false",
+      "2147483638 false",
+      "2147483639 false",
+      "2147483647 false",
+      "-2147483648 false",
+      "-1836671565 false",
+      "-386138502 false",
+      "2105627996 false",
+      "-1155680104 false",
+      "-649495706 false",
+      "1377158197 false",
+      "64976290 false",
+      "1983358729 false",
+      "109375232 false",
+      "78651131 false",
+      "-1539399255 false",
+      "1697070819 false",
+      "-1385208772 false",
+      "1259485072 false",
+      "1545227187 false",
+      "1982103428 false",
+      "1294216797 false",
+      "-431203816 false",
+      "44999426 false",
+      "-1298594835 false",
+      "417416841 false",
+      "881038693 false",
+      "-1981710093 false",
+      "-1722992033 false",
+      "939897308 false",
+      "1496373476 false",
+      "-1087280492 false",
+      "1902891267 false",
+      "1048146729 false",
+      "-1157141213 false",
+      "-966783959 false",
+      "938534478 false",
+      "1871293466 false",
+      "-1507399234 false",
+      "695437775 false",
+      "-1564388735 false",
+      "1164346593 false",
+      "656710417 false",
+      "386089675 false",
+      "1538624494 false",
+      "2071663170 false",
+      "-1263146984 false",
+      "829758882 false",
+      "271980586 false",
+      "1275935463 false",
+      "-454922676 false",
+      "1191491994 false",
+      "949473179 false",
+      "-1964386344 false",
+      "1208140274 false",
+      "-1736255052 false",
+      "-839313741 false",
+      "1939918019 false",
+      "1118929219 false",
+      "-2090179944 false",
+      "-2101308928 false",
+      "-1314994923 false",
+      "-137479919 false",
+      "-2024608762 false",
+      "-1302404294 false",
+      "1447188544 false",
+      "-347117645 false",
+      "-539289957 false",
+      "-845908035 false",
+      "1295653875 false",
+      "-821652239 false",
+      "1233884174 false",
+      "41121513 false",
+      "-496658945 false",
+      "-551057279 false",
+      "622188824 false",
+      "-569477472 false",
+      "2063991543 false",
+      "653865384 false",
+      "596587629 false",
+      "1916968824 false",
+      "-1783692489 false",
+      "-797366668 false",
+      "-1724676456 false",
+      "-1521079161 false",
+      "459696068 false",
+      "2097401318 false",
+      "-1719709986 false",
+      "-1988712546 false",
+      "-1300596247 false",
+      "-928843476 false",
+      "-1112960289 false",
+      "-160958700 false",
+      "811711425 false",
+      "-233405105 false",
+      "1177898793 false",
+      "1813151496 false",
+      "-2134566810 false",
+      "-1349114965 false",
+      "1172646187 false",
+      "1016996983 false",
+      "-868005896 false",
+      "-153748056 false",
+      "-406905503 false",
+      "421461740 false",
+      "1841738565 false",
+      "1465952382 false",
+      "1489222277 false",
+      "-353404013 false",
+      "63903386 false",
+      "-512611328 false",
+      "2071590200 false",
+      "-928448415 false",
+      "45283888 false",
+      "-824086055 false",
+      "2061388291 false",
+      "809142942 false",
+      "429990129 false",
+      "-1340258253 false",
+      "858044288 false",
+      "-2147483647 false",
+      "-2147483646 false",
+      "-10 false",
+      "-9 false",
+      "-1 false",
+      "0 true",
+      "1 true",
+      "2 true",
+      "3 true",
+      "2147483638 true",
+      "2147483639 true",
+      "2147483647 true",
+      "-2147483648 false",
+      "-1836671565 false",
+      "-386138502 false",
+      "2105627996 true",
+      "-1155680104 false",
+      "-649495706 false",
+      "1377158197 true",
+      "64976290 true",
+      "1983358729 true",
+      "109375232 true",
+      "78651131 true",
+      "-1539399255 false",
+      "1697070819 true",
+      "-1385208772 false",
+      "1259485072 true",
+      "1545227187 true",
+      "1982103428 true",
+      "1294216797 true",
+      "-431203816 false",
+      "44999426 true",
+      "-1298594835 false",
+      "417416841 true",
+      "881038693 true",
+      "-1981710093 false",
+      "-1722992033 false",
+      "939897308 true",
+      "1496373476 true",
+      "-1087280492 false",
+      "1902891267 true",
+      "1048146729 true",
+      "-1157141213 false",
+      "-966783959 false",
+      "938534478 true",
+      "1871293466 true",
+      "-1507399234 false",
+      "695437775 true",
+      "-1564388735 false",
+      "1164346593 true",
+      "656710417 true",
+      "386089675 true",
+      "1538624494 true",
+      "2071663170 true",
+      "-1263146984 false",
+      "829758882 true",
+      "271980586 true",
+      "1275935463 true",
+      "-454922676 false",
+      "1191491994 true",
+      "949473179 true",
+      "-1964386344 false",
+      "1208140274 true",
+      "-1736255052 false",
+      "-839313741 false",
+      "1939918019 true",
+      "1118929219 true",
+      "-2090179944 false",
+      "-2101308928 false",
+      "-1314994923 false",
+      "-137479919 false",
+      "-2024608762 false",
+      "-1302404294 false",
+      "1447188544 true",
+      "-347117645 false",
+      "-539289957 false",
+      "-845908035 false",
+      "1295653875 true",
+      "-821652239 false",
+      "1233884174 true",
+      "41121513 true",
+      "-496658945 false",
+      "-551057279 false",
+      "622188824 true",
+      "-569477472 false",
+      "2063991543 true",
+      "653865384 true",
+      "596587629 true",
+      "1916968824 true",
+      "-1783692489 false",
+      "-797366668 false",
+      "-1724676456 false",
+      "-1521079161 false",
+      "459696068 true",
+      "2097401318 true",
+      "-1719709986 false",
+      "-1988712546 false",
+      "-1300596247 false",
+      "-928843476 false",
+      "-1112960289 false",
+      "-160958700 false",
+      "811711425 true",
+      "-233405105 false",
+      "1177898793 true",
+      "1813151496 true",
+      "-2134566810 false",
+      "-1349114965 false",
+      "1172646187 true",
+      "1016996983 true",
+      "-868005896 false",
+      "-153748056 false",
+      "-406905503 false",
+      "421461740 true",
+      "1841738565 true",
+      "1465952382 true",
+      "1489222277 true",
+      "-353404013 false",
+      "63903386 true",
+      "-512611328 false",
+      "2071590200 true",
+      "-928448415 false",
+      "45283888 true",
+      "-824086055 false",
+      "2061388291 true",
+      "809142942 true",
+      "429990129 true",
+      "-1340258253 false",
+      "858044288 true",
+      "-2147483638 true",
+      "-2147483637 true",
+      "-1 true",
+      "0 true",
+      "8 true",
+      "9 true",
+      "10 true",
+      "11 true",
+      "12 true",
+      "2147483647 true",
+      "-2147483648 true",
+      "-2147483640 true",
+      "-2147483639 true",
+      "-1836671556 true",
+      "-386138493 true",
+      "2105628005 true",
+      "-1155680095 true",
+      "-649495697 true",
+      "1377158206 true",
+      "64976299 true",
+      "1983358738 true",
+      "109375241 true",
+      "78651140 true",
+      "-1539399246 true",
+      "1697070828 true",
+      "-1385208763 true",
+      "1259485081 true",
+      "1545227196 true",
+      "1982103437 true",
+      "1294216806 true",
+      "-431203807 true",
+      "44999435 true",
+      "-1298594826 true",
+      "417416850 true",
+      "881038702 true",
+      "-1981710084 true",
+      "-1722992024 true",
+      "939897317 true",
+      "1496373485 true",
+      "-1087280483 true",
+      "1902891276 true",
+      "1048146738 true",
+      "-1157141204 true",
+      "-966783950 true",
+      "938534487 true",
+      "1871293475 true",
+      "-1507399225 true",
+      "695437784 true",
+      "-1564388726 true",
+      "1164346602 true",
+      "656710426 true",
+      "386089684 true",
+      "1538624503 true",
+      "2071663179 true",
+      "-1263146975 true",
+      "829758891 true",
+      "271980595 true",
+      "1275935472 true",
+      "-454922667 true",
+      "1191492003 true",
+      "949473188 true",
+      "-1964386335 true",
+      "1208140283 true",
+      "-1736255043 true",
+      "-839313732 true",
+      "1939918028 true",
+      "1118929228 true",
+      "-2090179935 true",
+      "-2101308919 true",
+      "-1314994914 true",
+      "-137479910 true",
+      "-2024608753 true",
+      "-1302404285 true",
+      "1447188553 true",
+      "-347117636 true",
+      "-539289948 true",
+      "-845908026 true",
+      "1295653884 true",
+      "-821652230 true",
+      "1233884183 true",
+      "41121522 true",
+      "-496658936 true",
+      "-551057270 true",
+      "622188833 true",
+      "-569477463 true",
+      "2063991552 true",
+      "653865393 true",
+      "596587638 true",
+      "1916968833 true",
+      "-1783692480 true",
+      "-797366659 true",
+      "-1724676447 true",
+      "-1521079152 true",
+      "459696077 true",
+      "2097401327 true",
+      "-1719709977 true",
+      "-1988712537 true",
+      "-1300596238 true",
+      "-928843467 true",
+      "-1112960280 true",
+      "-160958691 true",
+      "811711434 true",
+      "-233405096 true",
+      "1177898802 true",
+      "1813151505 true",
+      "-2134566801 true",
+      "-1349114956 true",
+      "1172646196 true",
+      "1016996992 true",
+      "-868005887 true",
+      "-153748047 true",
+      "-406905494 true",
+      "421461749 true",
+      "1841738574 true",
+      "1465952391 true",
+      "1489222286 true",
+      "-353404004 true",
+      "63903395 true",
+      "-512611319 true",
+      "2071590209 true",
+      "-928448406 true",
+      "45283897 true",
+      "-824086046 true",
+      "2061388300 true",
+      "809142951 true",
+      "429990138 true",
+      "-1340258244 true",
+      "858044297 true",
+      "2147483647 false",
+      "-2147483648 false",
+      "-12 false",
+      "-11 false",
+      "-3 false",
+      "-2 false",
+      "-1 false",
+      "0 false",
+      "1 false",
+      "2147483636 false",
+      "2147483637 false",
+      "2147483645 false",
+      "2147483646 false",
+      "-1836671567 false",
+      "-386138504 false",
+      "2105627994 false",
+      "-1155680106 false",
+      "-649495708 false",
+      "1377158195 false",
+      "64976288 false",
+      "1983358727 false",
+      "109375230 false",
+      "78651129 false",
+      "-1539399257 false",
+      "1697070817 false",
+      "-1385208774 false",
+      "1259485070 false",
+      "1545227185 false",
+      "1982103426 false",
+      "1294216795 false",
+      "-431203818 false",
+      "44999424 false",
+      "-1298594837 false",
+      "417416839 false",
+      "881038691 false",
+      "-1981710095 false",
+      "-1722992035 false",
+      "939897306 false",
+      "1496373474 false",
+      "-1087280494 false",
+      "1902891265 false",
+      "1048146727 false",
+      "-1157141215 false",
+      "-966783961 false",
+      "938534476 false",
+      "1871293464 false",
+      "-1507399236 false",
+      "695437773 false",
+      "-1564388737 false",
+      "1164346591 false",
+      "656710415 false",
+      "386089673 false",
+      "1538624492 false",
+      "2071663168 false",
+      "-1263146986 false",
+      "829758880 false",
+      "271980584 false",
+      "1275935461 false",
+      "-454922678 false",
+      "1191491992 false",
+      "949473177 false",
+      "-1964386346 false",
+      "1208140272 false",
+      "-1736255054 false",
+      "-839313743 false",
+      "1939918017 false",
+      "1118929217 false",
+      "-2090179946 false",
+      "-2101308930 false",
+      "-1314994925 false",
+      "-137479921 false",
+      "-2024608764 false",
+      "-1302404296 false",
+      "1447188542 false",
+      "-347117647 false",
+      "-539289959 false",
+      "-845908037 false",
+      "1295653873 false",
+      "-821652241 false",
+      "1233884172 false",
+      "41121511 false",
+      "-496658947 false",
+      "-551057281 false",
+      "622188822 false",
+      "-569477474 false",
+      "2063991541 false",
+      "653865382 false",
+      "596587627 false",
+      "1916968822 false",
+      "-1783692491 false",
+      "-797366670 false",
+      "-1724676458 false",
+      "-1521079163 false",
+      "459696066 false",
+      "2097401316 false",
+      "-1719709988 false",
+      "-1988712548 false",
+      "-1300596249 false",
+      "-928843478 false",
+      "-1112960291 false",
+      "-160958702 false",
+      "811711423 false",
+      "-233405107 false",
+      "1177898791 false",
+      "1813151494 false",
+      "-2134566812 false",
+      "-1349114967 false",
+      "1172646185 false",
+      "1016996981 false",
+      "-868005898 false",
+      "-153748058 false",
+      "-406905505 false",
+      "421461738 false",
+      "1841738563 false",
+      "1465952380 false",
+      "1489222275 false",
+      "-353404015 false",
+      "63903384 false",
+      "-512611330 false",
+      "2071590198 false",
+      "-928448417 false",
+      "45283886 false",
+      "-824086057 false",
+      "2061388289 false",
+      "809142940 false",
+      "429990127 false",
+      "-1340258255 false",
+      "858044286 false"
+    ]
+  },
+  "invalid": [
+    "bad 1",
+    "on -2147483649",
+    "admin 2147483648",
+    "guest 1.5",
+    "null x",
+    "on"
+  ],
+  "mutants": [
+    {
+      "change": [
+        "base + 1\n",
+        "base - 1\n"
+      ],
+      "input": [
+        "off",
+        -2147483648
+      ],
+      "actual": "2147483647 false",
+      "expected": "-2147483647 false",
+      "sha256": "13cb8c8f9ea9739cd0ffea3d94ce548e805852191f2a714c5204902bc3f806fa"
+    },
+    {
+      "change": [
+        "base + 10",
+        "base - 10"
+      ],
+      "input": [
+        "admin",
+        -2147483648
+      ],
+      "actual": "2147483638 true",
+      "expected": "-2147483638 true",
+      "sha256": "e77deb4274054389790598e6375d88918e7504a23a770b1441b09c3244c69594"
+    },
+    {
+      "change": [
+        "base - 1",
+        "base + 1"
+      ],
+      "input": [
+        "guest",
+        -2147483648
+      ],
+      "actual": "-2147483647 false",
+      "expected": "2147483647 false",
+      "sha256": "97a57a23508b13072888a972e5a37b0983e1ece2b549e5cf94854064f7e49d2f"
+    },
+    {
+      "change": [
+        "value >= 0",
+        "value > 0"
+      ],
+      "input": [
+        "on",
+        -1
+      ],
+      "actual": "0 false",
+      "expected": "0 true",
+      "sha256": "e9b704ba0fd9942d86ef21b5779b454e87c71d2eb8b289ca17b38fb3b2b1643b"
+    },
+    {
+      "change": [
+        "role.enabled &&",
+        "!role.enabled &&"
+      ],
+      "input": [
+        "off",
+        -1
+      ],
+      "actual": "0 true",
+      "expected": "0 false",
+      "sha256": "b8d29fc12f1ad31e04a2145d0e9d18f366e348c6ef8f3483a80216022b62c914"
+    },
+    {
+      "change": [
+        "Admin -> true",
+        "Admin -> false"
+      ],
+      "input": [
+        "admin",
+        -2147483648
+      ],
+      "actual": "-2147483638 false",
+      "expected": "-2147483638 true",
+      "sha256": "159dcdaeda9055185a5df9b2cdb9343f38290792edb0e5bc76555732166e7dbd"
+    },
+    {
+      "change": [
+        "Guest -> false",
+        "Guest -> true"
+      ],
+      "input": [
+        "guest",
+        -2147483648
+      ],
+      "actual": "2147483647 true",
+      "expected": "2147483647 false",
+      "sha256": "d279d710e20aa3ef917da8e18ad910519d0bfdc765d0fb758ac775a52c251c52"
+    },
+    {
+      "change": [
+        "return \"missing\"",
+        "return \"denied\""
+      ],
+      "input": [
+        "null",
+        -2147483648
+      ],
+      "actual": "denied",
+      "expected": "missing",
+      "sha256": "c5ccb8da95864b50bb5305d4c2127702cc1cd09037936a8812e4036656447df7"
+    }
+  ],
+  "log": [
+    {
+      "argv": [
+        "java",
+        "-Xmx384m",
+        "-XX:ActiveProcessorCount=2",
+        "-cp",
+        "{jars}/annotations-13.0.jar;{jars}/kotlin-compiler-embeddable-2.2.21.jar;{jars}/kotlin-daemon-embeddable-2.2.21.jar;{jars}/kotlin-reflect-1.6.10.jar;{jars}/kotlin-script-runtime-2.2.21.jar;{jars}/kotlin-stdlib-2.2.21.jar;{jars}/kotlinx-coroutines-core-jvm-1.8.0.jar",
+        "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+        "-no-stdlib",
+        "-no-reflect",
+        "-Werror",
+        "-jvm-target",
+        "21",
+        "-classpath",
+        "{jars}/kotlin-stdlib-2.2.21.jar",
+        "-Xdump-directory={tmp}/original/ir",
+        "-Xphases-to-dump-before=JvmValidateIrBeforeLowering",
+        "-d",
+        "{tmp}/original/classes",
+        "{tmp}/original/Policy.kt",
+        "{tmp}/original/Main.kt"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "javap",
+        "-classpath",
+        "{tmp}/original/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "-c",
+        "PolicyKt"
+      ],
+      "exit": 0,
+      "stdout": "8de4a4c5f1532efab185cf7322972678ef335291277789e056c475bac18e8681",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "{tmp}/Check.lean",
+        "{tmp}/reverse.kt"
+      ],
+      "exit": 0,
+      "stdout": "0b3ee00e9dc17db43019507d213418b35fb28f14212b969e6ee17c3db52f1d48",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-Xmx384m",
+        "-XX:ActiveProcessorCount=2",
+        "-cp",
+        "{jars}/annotations-13.0.jar;{jars}/kotlin-compiler-embeddable-2.2.21.jar;{jars}/kotlin-daemon-embeddable-2.2.21.jar;{jars}/kotlin-reflect-1.6.10.jar;{jars}/kotlin-script-runtime-2.2.21.jar;{jars}/kotlin-stdlib-2.2.21.jar;{jars}/kotlinx-coroutines-core-jvm-1.8.0.jar",
+        "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+        "-no-stdlib",
+        "-no-reflect",
+        "-Werror",
+        "-jvm-target",
+        "21",
+        "-classpath",
+        "{jars}/kotlin-stdlib-2.2.21.jar",
+        "-Xdump-directory={tmp}/generated/ir",
+        "-Xphases-to-dump-before=JvmValidateIrBeforeLowering",
+        "-d",
+        "{tmp}/generated/classes",
+        "{tmp}/generated/regen/Policy.kt",
+        "{tmp}/generated/regen/Main.kt",
+        "{tmp}/generated/m0/Policy.kt",
+        "{tmp}/generated/m0/Main.kt",
+        "{tmp}/generated/m1/Policy.kt",
+        "{tmp}/generated/m1/Main.kt",
+        "{tmp}/generated/m2/Policy.kt",
+        "{tmp}/generated/m2/Main.kt",
+        "{tmp}/generated/m3/Policy.kt",
+        "{tmp}/generated/m3/Main.kt",
+        "{tmp}/generated/m4/Policy.kt",
+        "{tmp}/generated/m4/Main.kt",
+        "{tmp}/generated/m5/Policy.kt",
+        "{tmp}/generated/m5/Main.kt",
+        "{tmp}/generated/m6/Policy.kt",
+        "{tmp}/generated/m6/Main.kt",
+        "{tmp}/generated/m7/Policy.kt",
+        "{tmp}/generated/m7/Main.kt"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/original/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "MainKt"
+      ],
+      "exit": 0,
+      "stdout": "c58b708f48ea93cdf6690339b677f4eafa88d2dbff95a9da78b019d40f6ee403",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "regen.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "c58b708f48ea93cdf6690339b677f4eafa88d2dbff95a9da78b019d40f6ee403",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m0.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "3967e59b884b7010eb1180c4dd09d9f3f7618c1961b378d5243cce0fb66488ab",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m0.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "4650fa29123c9d4f39791d492cfbfbf2bc5239e44630ae27bbc46accc31d051a",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m1.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "3bc0cb5cd8735dd6f4126d1613596c56b0acfae8c63ab8a0483520e90b2d165c",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m1.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "d259f0cf7d3898bf42af928c9dceed097510004a028c826912057e7988961085",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m2.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "7307c1a0b5aab78f4dafa9d44b112296b438e2766ef96513ee0e5c9fbde9c4f9",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m2.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "7188508518ccda03807161702faedf63044ab6f97a21f39919676a6862e958b7",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m3.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "d7f85d4ecc6727bfd59695e9406a513318976b1177478db416cb6b51c54383b1",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m3.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "cd0ac96c2b53f260477ac8bab8e1fc21ea0c3b31d0d956292faa6ab570bcdb62",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m4.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "bdc69c7bc2d872d066b74143bdc2374a42f5d96aad46883cea9c9d06ebeea278",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m4.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "e36363503135dca62e37648d06a0a74e15bff6f02e4992002c56677014e29399",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m5.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "9519cf88812b9e9dba3d18476b681618a02f0f014813d7ec0882d135b974ba12",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m5.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "175f19765ed3ca8bcb49933c7cad1b280cfe55f27c5b5748c9fbbf5843079738",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m6.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "52de6707bb343971bdd736d3b94bae1ce7c278408fb5993f28bfb73435a94e63",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m6.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "857d7221cb23deee4920634938fce3404bb6cf7a9f873b2af6c96b85ef404c21",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m7.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "ac4e9728eeb25f843261722e76f798eb361258fe6f91bf0a19a3eb3e9f76b219",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "-cp",
+        "{tmp}/generated/classes;{jars}/kotlin-stdlib-2.2.21.jar",
+        "m7.MainKt"
+      ],
+      "exit": 0,
+      "stdout": "ad9c44baa1b750f4391d73516cd9d55019fbf44f552efde461f9965d598d7640",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "5c16cc06c3e43af5b3f34aa9628ade6dc3e142469d505471bf48243281c31b72",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "java",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "31c56f92082dd196281086e4714d9ad56668dc30ffc27699367ee081dfc3a5ae",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "reverse": "sealed class Role {\n    abstract fun score(base: Int): Int\n}\nclass Reader(val enabled: Boolean) : Role() {\n    override fun score(base: Int): Int = base + 1\n}\nobject Admin : Role() {\n    override fun score(base: Int): Int = base + 10\n}\nobject Guest : Role() {\n    override fun score(base: Int): Int = base - 1\n}\n\nfun decide(role: Role?, base: Int): String {\n    val value = role?.score(base) ?: return \"missing\"\n    val allowed = when (role) {\n        is Reader -> value >= 0 && role.enabled\n        Admin -> true\n        Guest -> false\n    }\n    return \"$value $allowed\"\n}\n",
+  "reverse_sha256": "459dbcea7fd6a06f7070ba30f1b95e32c3db9f17a6d92671800bbd5b280bce12",
+  "generated_sha256": "7dcac4e87ae62d82e51d164c0d591dc3fa284826a83b36b412261d80ad16dde8",
+  "files": {
+    "test/fixtures/ml50/kotlin137/Policy.kt": "e60ecf9b1fa4f9fa75cf2821d904542842b70cdf2b8d54fd48cb1fd013281586",
+    "adapters/ml50/kotlin/Main.kt": "c0bcbfd9211eb67ba02f71134b28eb7fedabc5bc6ce5874c19b39bcc5d6cb06f",
+    "adapters/ml50/kotlin/packages.sha256": "3a6dcf3eeeb9ca900d6dc0a9891c27faf13ff91b03fdc95c3c3a7c9fd4f14892",
+    "tools/ml50_kotlin.py": "1c65c8ffa8ab8653798f77fb6b217120872f9a79395dfc56d759d11610282c1d",
+    "tools/ml50_kotlin.lean.in": "2d51424c0975686fee03bcac613b9294e585dcf658c65d2f6d80586a2d7c1394",
+    "formal/ML50/Kotlin.lean": "6d7c433266494d8b3190eb919e9a2f3bff31ce31a7fd989c5d5293771b026a59",
+    "formal/ML50/ExtendedIR.lean": "f0d171ebf577c898a6fe38cd5c15cca2cc194f3ce924ff19f3ccd71748f7ea5d",
+    "tools/ml50_native_process.py": "03474e41dcbd81b9501df5022bf5ef3debdda29a6f79b29513d381cfc10f10b5"
+  },
+  "axioms": [
+    "'source_matches' does not depend on any axioms",
+    "'ML50.ExtendedIR.Kotlin.null_short_circuit' does not depend on any axioms",
+    "'ML50.ExtendedIR.Kotlin.only_null' depends on axioms: [propext, Quot.sound]",
+    "'ML50.ExtendedIR.Kotlin.int_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Kotlin.admin_access' does not depend on any axioms",
+    "'ML50.ExtendedIR.Kotlin.guest_denied' depends on axioms: [propext, Quot.sound]",
+    "'ML50.ExtendedIR.Kotlin.reader_policy' does not depend on any axioms",
+    "'ML50.ExtendedIR.Kotlin.reader_access' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Kotlin.admin_wrap' depends on axioms: [propext, Quot.sound]",
+    "'ML50.ExtendedIR.Kotlin.guest_wrap' does not depend on any axioms",
+    "'ML50.ExtendedIR.Kotlin.reorder_reader' does not depend on any axioms"
+  ],
+  "statements": {
+    "source_matches": "source_matches : lowered = checked",
+    "null_short_circuit": "ML50.ExtendedIR.Kotlin.null_short_circuit (p : Plan) (x : Int) : decideRole p none x = none",
+    "only_null": "ML50.ExtendedIR.Kotlin.only_null (p : Plan) (r : Option Role) (x : Int) : decideRole p r x = none ↔ r = none",
+    "int_range": "ML50.ExtendedIR.Kotlin.int_range (n : Int) : -2147483648 ≤ wrap n ∧ wrap n ≤ 2147483647",
+    "admin_access": "ML50.ExtendedIR.Kotlin.admin_access (x : Int) : decideRole checked (some Role.admin) x = some (wrap (x + 10), true)",
+    "guest_denied": "ML50.ExtendedIR.Kotlin.guest_denied (x : Int) : decideRole checked (some Role.guest) x = some (wrap (x - 1), false)",
+    "reader_policy": "ML50.ExtendedIR.Kotlin.reader_policy (e : Bool) (x : Int) :\n  decideRole checked (some (Role.reader e)) x = some (wrap (x + 1), e && decide (wrap (x + 1) ≥ 0))",
+    "reader_access": "ML50.ExtendedIR.Kotlin.reader_access (x : Int) (lo : -2147483648 ≤ x) (hi : x ≤ 2147483647) :\n  Option.map Prod.snd (decideRole checked (some (Role.reader true)) x) = some true ↔ -1 ≤ x ∧ x < 2147483647",
+    "admin_wrap": "ML50.ExtendedIR.Kotlin.admin_wrap (x : Int) (lo : -2147483648 ≤ x) (hi : x ≤ 2147483647) :\n  score checked Role.admin x = if x > 2147483637 then x - 4294967286 else x + 10",
+    "guest_wrap": "ML50.ExtendedIR.Kotlin.guest_wrap : score checked Role.guest (-2147483648) = 2147483647",
+    "reorder_reader": "ML50.ExtendedIR.Kotlin.reorder_reader (x : Int) (e : Bool) : (decide (x ≥ 0) && e) = (e && decide (x ≥ 0))"
+  },
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "tools/ml50_kotlin.py"
+  ],
+  "tcb": [
+    "Kotlin",
+    "JVM",
+    "javap",
+    "CPython",
+    "Lean.kernel",
+    "Lean.runtime",
+    "Ruby"
+  ],
+  "trust": "local differential, no signed release attestation",
+  "criterion_bindings": {
+    "repository": "stockedge/lean-ruby-transpiler",
+    "revision": "I_kwDOWFSSGM8AAAABn6l2TQ@2026-12-13T00:57:53Z",
+    "body_sha256": "4e07c6155806d7071cf730e13f94a3b5a280ead36a0f4c760ddc2e466b30cd53",
+    "inputs": {
+      "test/fixtures/ml50/kotlin137/Policy.kt": "e60ecf9b1fa4f9fa75cf2821d904542842b70cdf2b8d54fd48cb1fd013281586",
+      "adapters/ml50/kotlin/Main.kt": "c0bcbfd9211eb67ba02f71134b28eb7fedabc5bc6ce5874c19b39bcc5d6cb06f",
+      "adapters/ml50/kotlin/packages.sha256": "3a6dcf3eeeb9ca900d6dc0a9891c27faf13ff91b03fdc95c3c3a7c9fd4f14892",
+      "tools/ml50_kotlin.py": "1c65c8ffa8ab8653798f77fb6b217120872f9a79395dfc56d759d11610282c1d",
+      "tools/ml50_kotlin.lean.in": "2d51424c0975686fee03bcac613b9294e585dcf658c65d2f6d80586a2d7c1394",
+      "formal/ML50/Kotlin.lean": "6d7c433266494d8b3190eb919e9a2f3bff31ce31a7fd989c5d5293771b026a59",
+      "formal/ML50/ExtendedIR.lean": "f0d171ebf577c898a6fe38cd5c15cca2cc194f3ce924ff19f3ccd71748f7ea5d",
+      "tools/ml50_native_process.py": "03474e41dcbd81b9501df5022bf5ef3debdda29a6f79b29513d381cfc10f10b5",
+      "ml50/github_conditions.json": "b89813109ed824515c66796ab3a14887fb7cbc0f21b78b93442b6033f37ab96f",
+      "lib/ml50/profile_evidence.rb": "229dcb47bf54f3d2480dc42afe81dc244ac78585c834112ac9b6048fa22e6491",
+      "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+      "lib/rails_formal/ml50_evidence.rb": "21a70a30a465d2b3344f55b927ec1c765c7b9b29ee3bef9040225d6eeecc29fa",
+      "tools/ml50_kotlin.rb": "9577524fcf6ad3f15c5f0c4271fc3b423180920846d315fcf780d2974b94c6df",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "propositions": {
+      "source_matches": "06010ecf5060c3437e5b38bb4b60768b55c9d81e35bfaf1976c5a24d9e8b9954",
+      "null_short_circuit": "b8ea074306e963524cf1211e6188c5893579c4875b63af2089b6b8cf3be7a678",
+      "only_null": "95dba71383e526c90694884f9d46763b580f06c742eded446cda517785850465",
+      "int_range": "7cf6a3d5cb9e93a8aae8ebd3f5a77f86ac826e3c12cf61d9dbf109ab81bbcae0",
+      "admin_access": "9c61241471298ed3b379b58694a4d8463e3a9a66bc46e6debbf4e6a4d9451a1e",
+      "guest_denied": "c9740f922484e87e4974a48692c99d512b7a070631acb6776629cbc721d8c5c3",
+      "reader_policy": "166e9f0ebd06a26cecd7cc5f3d4b369a2b9fc171b7b7c46de1e2bc07ad0449ff",
+      "reader_access": "a3c66085df0d8c708a6378afdfcdca269c84f195c3029e8f228c77593ed436b6",
+      "admin_wrap": "924b3dcebc4d5d57a400f6bace5b888d02981636c7ebfb25e4361211e15b6fe3",
+      "guest_wrap": "841e20158e70008c1bd9d873a54da93e324b9c5a4d0defef8e5aa4b862b9db51",
+      "reorder_reader": "de3e2e7e2da72483565be099d5ce7bf2f08511a78c5b644620f2b2090364d188"
+    },
+    "conditions": [
+      {
+        "id": "137.C1",
+        "normalized_sha256": "316f3f9e575fa50fbbc842218515bba7ed75edf4d5e95648f05d85db68b03b17",
+        "artifact_digests": {
+          "ir": "e8cf8af91322c29ececf733f722f0ef4da581ba94eb5fe08f14627cab9b5189d",
+          "files": "1a4a46dfa5fe32fbb0cb67baa20dbeb1f1ba803a5e2488c96c3018800812d743"
+        },
+        "status": "unverified"
+      },
+      {
+        "id": "137.C2",
+        "normalized_sha256": "4c555ffbc2536238c4f8997b006c678185adf892007ebb81761f69c586370359",
+        "artifact_digests": {
+          "axioms": "ee792a742fd2fb7ba9e7f8d69f0b231ca834d0f155753e287b7f701dad646fbc",
+          "statements": "205b6bc3cd28362a83cb8dd6ae1f150201fb30a43edf9e44d919c3d709e40a16",
+          "observations": "e0705c4c687745ff66a88288d109362fb2136939fdd97e9276c3be22e4fcfa81"
+        },
+        "status": "unverified"
+      },
+      {
+        "id": "137.C3",
+        "normalized_sha256": "fd02a6421ed3ef0f16c21a99930589627d254e0c7a31f9bd219363ee7606d0b9",
+        "artifact_digests": {
+          "mutants": "699260b01b851785f7ca1fc664d2f9dee015011bf38294ad14b2004c5760f394",
+          "observations": "e0705c4c687745ff66a88288d109362fb2136939fdd97e9276c3be22e4fcfa81"
+        },
+        "status": "unverified"
+      },
+      {
+        "id": "137.C4",
+        "normalized_sha256": "7128ddb3e92606b2b099b61230aa745e4548dbc84582ec6a74ac83dc18a7d500",
+        "artifact_digests": {
+          "reverse": "4d7bdd0b51c32e247ebba7ad0f2ed5c99465471ffcabc00fe4575ef77745511d",
+          "invalid": "221b8b4660c6f4faa33a5ae7460e3a1b8c4c412a6c7386af58b0b7af1039d931",
+          "observations": "e0705c4c687745ff66a88288d109362fb2136939fdd97e9276c3be22e4fcfa81"
+        },
+        "status": "unverified"
+      },
+      {
+        "id": "137.C5",
+        "normalized_sha256": "b2f8c651089686d3e682cca67ff2fd611958495f53ca01028b3286a6d4af1327",
+        "artifact_digests": {
+          "commit": "d2b256865ecd2ff46be0eff82b3a4e69610ba88dc3f7abf6d6c3990964e84160",
+          "tcb": "8eb2e06ef5f416bec7f8e1a5ce2e0a4d54eb6f54c6a702cb033943ece1b94f5b",
+          "command": "639e6fdc4f112cfccc3753fe10ff75788292906a681f285f26abbb40c8384d3b"
+        },
+        "status": "unverified"
+      }
+    ],
+    "release_eligible": false
+  },
+  "clean_replay": {
+    "build": "lake build ML50",
+    "command": "ruby tools/ml50_kotlin.rb",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_profile_evidence_test.rb",
+      "test/ml50_sql_test.rb",
+      "test/ml50_r_test.rb",
+      "test/ml50_rust_test.rb",
+      "test/ml50_pascal_test.rb",
+      "test/ml50_scratch_test.rb",
+      "test/ml50_php_test.rb",
+      "test/ml50_go_fee_test.rb",
+      "test/ml50_fortran_test.rb",
+      "test/ml50_ruby_leave_test.rb",
+      "test/ml50_swift_test.rb",
+      "test/ml50_perl_test.rb",
+      "test/ml50_cobol_test.rb",
+      "test/ml50_assembly_test.rb",
+      "test/ml50_ada_test.rb",
+      "test/ml50_vb6_test.rb",
+      "test/ml50_objc_test.rb",
+      "test/ml50_sas_test.rb",
+      "test/ml50_matlab_test.rb",
+      "test/ml50_julia_test.rb",
+      "test/ml50_plsql_test.rb"
+    ],
+    "log": "Run options: --seed 137\n\n# Running:\n\n.................................................................................................\n\nFinished in 15.766524s, 6.1523 runs/s, 127.8024 assertions/s.\n\n97 runs, 2015 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

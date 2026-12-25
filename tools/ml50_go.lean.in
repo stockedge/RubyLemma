@@ -1,0 +1,39 @@
+import ML50.GoFee
+open ML50.ExtendedIR.GoFee
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms wrap_range
+#print axioms wrap_identity
+#print axioms min_div_neg_one
+#print axioms shared_cell
+#print axioms nil_distinct
+#print axioms panic_zero
+#print axioms signed_division
+#print axioms policy_amount
+#check source_matches
+#check wrap_range
+#check wrap_identity
+#check min_div_neg_one
+#check shared_cell
+#check nil_distinct
+#check panic_zero
+#check signed_division
+#check policy_amount
+
+def actors : Array Actor := #[.absent,.typedNil,.guest,.inactive,.active]
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [w,k,b,d] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid Go call")
+    let width ← match w with
+      | "32" => pure Width.w32
+      | "64" => pure Width.w64
+      | _ => throw (IO.userError "unsupported width")
+    IO.println (quoteFee width lowered actors[k.toNat!]! b.toInt! d.toInt!)

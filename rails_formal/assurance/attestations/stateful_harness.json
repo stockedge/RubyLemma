@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/clean/stateful_harness.json",
+  "artifact_sha256": "8f768f3fce318100cc62c576354071d2854c4b6aa7eaf1cd7f7fc8fea21521c9",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/clean/stateful_harness.json",
+    "artifact_sha256": "8f768f3fce318100cc62c576354071d2854c4b6aa7eaf1cd7f7fc8fea21521c9",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/stateful_harness_test.rb",
+    "commit": "56af99e43c2b85c53cbc719e997aa06738968571",
+    "exit_code": 0,
+    "input": "test/stateful_harness_test.rb",
+    "input_sha256": "872d6d1ef71339f229cf2a5b327ce9ec15cd8184ea095bbfc6b5190a539d6b72",
+    "dependencies": {
+      "lib/rails_formal/stateful_harness.rb": "cb52875630fda19a516d6297dcd104a9fc892e9baf0ea5f08ee2b176bf9f6dda"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 22,
+      "assertions": 131,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "ITCmKybtgsLu8Wlak0W3sW+WXx751Q8fm8pejT1s6uU8+FxqW/G/ysdOHTDTUiH7foUCgDDsHysmPa4A1U33BQ=="
+}

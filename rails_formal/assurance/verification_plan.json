@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_property_registry",
+  "properties": [
+    {
+      "id": "leave_balance_preservation",
+      "description": "Approving or rejecting a leave request never leaves usage above the annual total or negative.",
+      "risks": {
+        "computation": "high",
+        "approval": "high",
+        "authorization": "high"
+      },
+      "methods": {
+        "normal_test": "passed",
+        "pbt": "passed",
+        "model_check": "passed",
+        "theorem": "passed",
+        "contract_test": "not_run",
+        "differential": "not_run"
+      },
+      "evidence": [
+        "test/fixtures/pbt/leave_balance_contract.json",
+        "test/fixtures/pbt/generated_leave_balance_test.rb",
+        "rails_example/quint/rails_core.qnt",
+        "Rails/LeaveApprovalRefinement.lean"
+      ],
+      "method_evidence": {
+        "normal_test": {
+          "path": "test/fixtures/pbt/generated_leave_balance_test.rb",
+          "command": "ruby -w test/fixtures/pbt/generated_leave_balance_test.rb",
+          "result": "passed"
+        },
+        "pbt": {
+          "path": "test/fixtures/pbt/leave_balance_contract.json",
+          "command": "ruby -w test/fixtures/pbt/leave_balance_contract.json",
+          "result": "passed"
+        },
+        "model_check": {
+          "path": "rails_example/quint/rails_core.qnt",
+          "command": "quint verify rails_example/quint/rails_core.qnt",
+          "result": "passed"
+        },
+        "theorem": {
+          "path": "Rails/LeaveApprovalRefinement.lean",
+          "command": "lake env lean test/verify_proofs.lean",
+          "result": "passed"
+        }
+      }
+    },
+    {
+      "id": "authorization_denial",
+      "description": "A same-department member cannot approve a request and unauthorized actions are read-only 403s.",
+      "risks": {
+        "authorization": "high",
+        "approval": "high"
+      },
+      "methods": {
+        "normal_test": "passed",
+        "pbt": "passed",
+        "model_check": "passed",
+        "theorem": "passed",
+        "contract_test": "not_run",
+        "differential": "not_run"
+      },
+      "evidence": [
+        "Rails/LeaveApproval.lean",
+        "Rails/LeaveApprovalRefinement.lean",
+        "rails_example/spec/rails_leave_approval_spec.rb",
+        "test/fixtures/pbt/generated_leave_authorization_test.rb"
+      ],
+      "method_evidence": {
+        "normal_test": {
+          "path": "rails_example/spec/rails_leave_approval_spec.rb",
+          "command": "bundle exec rspec rails_example/spec/rails_leave_approval_spec.rb",
+          "result": "passed"
+        },
+        "pbt": {
+          "path": "test/fixtures/pbt/generated_leave_authorization_test.rb",
+          "command": "ruby -w test/fixtures/pbt/generated_leave_authorization_test.rb",
+          "result": "passed"
+        },
+        "model_check": {
+          "path": "rails_example/quint/rails_core.qnt",
+          "command": "quint verify rails_example/quint/rails_core.qnt",
+          "result": "passed"
+        },
+        "theorem": {
+          "path": "Rails/LeaveApproval.lean",
+          "command": "lake env lean test/verify_proofs.lean",
+          "result": "passed"
+        }
+      }
+    },
+    {
+      "id": "request_idempotency",
+      "description": "Replaying a create with the same idempotency key returns the same row; a different payload conflicts.",
+      "risks": {
+        "crud": "high",
+        "approval": "high",
+        "synchronization": "high"
+      },
+      "methods": {
+        "normal_test": "passed",
+        "pbt": "not_run",
+        "model_check": "passed",
+        "theorem": "passed",
+        "contract_test": "not_run",
+        "differential": "passed"
+      },
+      "allowed_gaps": [
+        "pbt"
+      ],
+      "gap_rationale": [
+        "the sample has no standalone Ruby idempotency boundary outside ActiveRecord; generated PBT is deferred rather than testing a duplicate model"
+      ],
+      "evidence": [
+        "Rails/RequestCreation.lean",
+        "rails_example/quint/rails_core.qnt",
+        "rails_example/spec/rails_leave_approval_spec.rb"
+      ],
+      "method_evidence": {
+        "normal_test": {
+          "path": "rails_example/spec/rails_leave_approval_spec.rb",
+          "command": "bundle exec rspec rails_example/spec/rails_leave_approval_spec.rb",
+          "result": "passed"
+        },
+        "model_check": {
+          "path": "rails_example/quint/rails_core.qnt",
+          "command": "quint verify rails_example/quint/rails_core.qnt",
+          "result": "passed"
+        },
+        "theorem": {
+          "path": "Rails/RequestCreation.lean",
+          "command": "lake env lean test/verify_proofs.lean",
+          "result": "passed"
+        },
+        "differential": {
+          "path": "test/approval_world_differential_test.rb",
+          "command": "ruby -w test/approval_world_differential_test.rb",
+          "result": "passed"
+        }
+      }
+    },
+    {
+      "id": "transaction_and_rollback",
+      "description": "A failed approval/get sequence leaves the database and effect trace in a classified state.",
+      "risks": {
+        "synchronization": "high",
+        "authorization": "medium"
+      },
+      "methods": {
+        "normal_test": "passed",
+        "pbt": "not_run",
+        "model_check": "passed",
+        "theorem": "passed",
+        "contract_test": "not_run",
+        "differential": "passed"
+      },
+      "evidence": [
+        "Rails/RelationalSqlRefinement.lean",
+        "Rails/EffectBridge.lean",
+        "test/rails_rollback_trace_check.lean"
+      ],
+      "method_evidence": {
+        "normal_test": {
+          "path": "rails_example/test/active_record_request_test.rb",
+          "command": "ruby -w rails_example/test/active_record_request_test.rb",
+          "result": "passed"
+        },
+        "model_check": {
+          "path": "rails_example/quint/rails_core.qnt",
+          "command": "quint verify rails_example/quint/rails_core.qnt",
+          "result": "passed"
+        },
+        "theorem": {
+          "path": "Rails/RelationalSqlRefinement.lean",
+          "command": "lake env lean test/verify_proofs.lean",
+          "result": "passed"
+        },
+        "differential": {
+          "path": "test/approval_world_differential_test.rb",
+          "command": "ruby -w test/approval_world_differential_test.rb",
+          "result": "passed"
+        }
+      }
+    },
+    {
+      "id": "concurrency_toctou",
+      "description": "Row-locked workers refine the sequential specification; unlocked stale reads admit a known counterexample.",
+      "risks": {
+        "concurrency": "high",
+        "isolation": "high"
+      },
+      "methods": {
+        "normal_test": "passed",
+        "pbt": "not_run",
+        "model_check": "passed",
+        "theorem": "passed",
+        "contract_test": "not_run",
+        "differential": "passed"
+      },
+      "evidence": [
+        "Rails/RelationalSqlRefinement.lean",
+        "test/fixtures/counterexamples/16b480359f94a37e78a01d3a.json"
+      ],
+      "method_evidence": {
+        "normal_test": {
+          "path": "rails_example/test/active_record_request_test.rb",
+          "command": "ruby -w rails_example/test/active_record_request_test.rb",
+          "result": "passed"
+        },
+        "model_check": {
+          "path": "rails_example/quint/rails_core.qnt",
+          "command": "quint verify rails_example/quint/rails_core.qnt",
+          "result": "passed"
+        },
+        "theorem": {
+          "path": "Rails/RelationalSqlRefinement.lean",
+          "command": "lake env lean test/verify_proofs.lean",
+          "result": "passed"
+        },
+        "differential": {
+          "path": "test/approval_world_differential_test.rb",
+          "command": "ruby -w test/approval_world_differential_test.rb",
+          "result": "passed"
+        }
+      }
+    },
+    {
+      "id": "sql_relational_refinement",
+      "description": "The admitted SELECT/DML subset preserves DbValid, keys, and balance under the strict transaction handler.",
+      "risks": {
+        "dependency_boundary": "high",
+        "crud": "high"
+      },
+      "methods": {
+        "normal_test": "passed",
+        "pbt": "not_run",
+        "model_check": "passed",
+        "theorem": "passed",
+        "contract_test": "passed",
+        "differential": "passed"
+      },
+      "evidence": [
+        "Rails/RelationalSqlRefinement.lean",
+        "Rails/ImportedLeaveSqlEffects.lean",
+        "test/gem_contract_test.rb"
+      ],
+      "method_evidence": {
+        "normal_test": {
+          "path": "test/gem_contract_test.rb",
+          "command": "ruby -w test/gem_contract_test.rb",
+          "result": "passed"
+        },
+        "model_check": {
+          "path": "rails_example/quint/rails_core.qnt",
+          "command": "quint verify rails_example/quint/rails_core.qnt",
+          "result": "passed"
+        },
+        "theorem": {
+          "path": "Rails/RelationalSqlRefinement.lean",
+          "command": "lake env lean test/verify_proofs.lean",
+          "result": "passed"
+        },
+        "contract_test": {
+          "path": "test/gem_contract_test.rb",
+          "command": "ruby -w test/gem_contract_test.rb",
+          "result": "passed"
+        },
+        "differential": {
+          "path": "test/approval_world_differential_test.rb",
+          "command": "ruby -w test/approval_world_differential_test.rb",
+          "result": "passed"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "The registry records the repository sample's properties, not an arbitrary Rails application.",
+    "A missing method is a gap even when another method passes.",
+    "Evidence paths are pointers for review; the command that actually ran is recorded in the CI manifest."
+  ]
+}

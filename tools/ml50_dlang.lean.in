@@ -1,0 +1,17 @@
+import ML50.DLang
+open ML50.ExtendedIR.DLang
+
+def cases152 : IO Unit := do
+  let values : List ML50.ExtendedIR.DLang.Word :=
+    [0,1,2,2147483647,2147483648,4294967294,4294967295]
+  for base in values do
+    for mid in values do
+      let bill : Invoice := ⟨base,[0,mid,1,4294967295]⟩
+      for lo in [:6] do
+        for hi in [:6] do
+          match quote bill lo hi with
+          | .ok n => IO.println s!"ok {n}"
+          | .rangeError => IO.println "range"
+          | .overflow => IO.println "overflow"
+
+#eval cases152

@@ -1,0 +1,32 @@
+name: T-SQL model
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
+        with:
+          ruby-version: '4.0.10'
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build ML50.TSQL
+      - run: ruby test/ml50_tsql_test.rb
+      - run: ruby tools/ml50_tsql.rb --model-only > tsql-model-only.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tsql-model-only
+          path: tsql-model-only.json
+          if-no-files-found: error

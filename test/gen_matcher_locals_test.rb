@@ -1,0 +1,349 @@
+require "minitest/autorun"
+require "tmpdir"
+require "rspec/expectations"
+require_relative "../lib/rails_formal/gen_audit"
+
+class GenMatcherLocalsTest < Minitest::Test
+  SRC = <<~RUBY
+    RSpec::Matchers.define(:within_delta) do |target,limit|
+      match do |x|
+        offset = x-target
+        distance = offset.abs
+        distance <= limit
+      end
+    end
+    RSpec::Matchers.define(:above_scaled) do |base,multiplier|
+      match { |value| threshold=base*multiplier; value > threshold }
+    end
+    def within?(x,target,limit); d=x-target; d.abs <= limit; end
+  RUBY
+  def scan(src)
+    RailsFormal::GenSourceAudit.new.tap { |s| s.scan(src,"match.rb") }
+  end
+
+  def test_frame_widths_and_reversed_capture_order
+    widths = [0,1,2,5]
+    source = widths.map do |width|
+      names = Array.new(width) { |i| "arg#{i}" }
+      params = names.empty? ? "" : "|#{names.join(',')}|"
+      <<~RUBY
+        RSpec::Matchers.define(:slot_gate_#{width}) do #{params}
+          match do |x|
+            d = x+1
+            #{names.reverse.map { |name| "d = d*2 - #{name}" }.join("; ")}
+            d >= 0
+          end
+        end
+      RUBY
+    end.join
+    audit = scan(source)
+    assert_equal widths.map { |w| [2,w] },audit.proofs.map { |_,tree,_| tree[5].take(2) }
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal ["proved"]*widths.size,audit.proofs.map { |row,*| row["status"] }
+    end
+    obj = Class.new { include RSpec::Matchers; class_eval(source) }.new
+    widths.product([-2,1,3]).each do |w,seed|
+      args = Array.new(w) { |j| seed+j }
+      threshold = args.each_with_index.sum { |v,j| v * 2**j }
+      (-8..8).each do |x|
+        expected = (x+1) * 2**w >= threshold
+        assert_equal expected,obj.public_send("slot_gate_#{w}",*args).matches?(x)
+      end
+    end
+  end
+
+  def test_frame_operands
+    audit = scan(SRC)
+    actual = audit.proofs.first[1].fetch(5)
+    assert_equal [3,2],actual.take(2)
+    assert_equal [[:getlocal_WC_0,5],[:getlocal_WC_1,4],[:setlocal_WC_0,4],
+                  [:getlocal_WC_0,4],[:setlocal_WC_0,3],[:getlocal_WC_0,3],[:getlocal_WC_1,3]],
+                 actual.last.select { |ins| Symbol === ins.first }
+    assert_equal [4,0],audit.proofs.last[1].fetch(5).take(2)
+  end
+
+  def test_frame_tampering
+    [
+      [:getlocal_WC_1,[:getlocal_WC_0,4]],
+      [:getlocal_WC_1,[:getlocal_WC_1,3]],
+      [:getlocal_WC_0,[:getlocal_WC_0,2]],
+      [:setlocal_WC_0,[:setlocal_WC_0,3]]
+    ].each do |kind,bad|
+      audit = scan(SRC.lines.take(7).join)
+      row,tree,ops = audit.proofs.first
+      before = Marshal.dump([ops,tree[4]])
+      tree.fetch(5).last.find { |op| op.first == kind }.replace(bad)
+      Dir.mktmpdir do |dir|
+        RailsFormal::GenAudit.source_proof(audit,dir)
+        assert_equal "unknown",row["status"],bad.inspect
+        assert_equal before,Marshal.dump([ops,tree[4]])
+      end
+    end
+  end
+
+  def test_nested_slots
+    audit = scan(SRC)
+    assert_equal 3,audit.proofs.size
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal ["proved"]*3,audit.proofs.map { |row| row.first["status"] }
+      proof = File.read(File.join(dir,"translation0.lean"),encoding:"UTF-8")
+      assert_equal 3,proof.scan(/^theorem frameTranslation/).size
+      assert_equal 3,proof.scan(/^theorem booleanResult\d+/).size
+    end
+    assert_equal %w[x target limit],audit.proofs.first.first["parameters"]
+    assert_equal "unknown",audit.proofs.first.first["dispatch"]
+    obj = Class.new { include RSpec::Matchers; class_eval(SRC) }.new
+    (-4..5).to_a.product([-2,0,3],[-1,0,2]).each do |x,t,d|
+      expected = (t-d..t+d).cover?(x)
+      assert_equal expected,obj.within_delta(t,d).matches?(x)
+      assert_equal expected,obj.within?(x,t,d)
+      assert_equal x>t*d,obj.above_scaled(t,d).matches?(x)
+    end
+  end
+
+  EARLY = <<~RUBY
+    RSpec::Matchers.define(:shifted_gate) do |n|
+      match do |x|
+        d = x - n
+        next false if d < 0
+        d = d + 1
+        next true unless d > 3
+        d == 6
+      end
+    end
+  RUBY
+
+  def test_early_exit_with_reassignment
+    audit = scan(EARLY)
+    assert_equal 1,audit.proofs.size
+    row,_,ops = audit.proofs.first
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "proved",row["status"],row.inspect
+      proof = File.read(File.join(dir,"translation0.lean"))
+      assert_includes proof,"theorem booleanResult0"
+      assert_includes proof,"theorem rawTranslation0"
+    end
+    obj = Class.new { include RSpec::Matchers; class_eval(EARLY) }.new
+    (-9..9).to_a.product([-2,0,3]).each do |x,n|
+      assert_equal [0,1,2,5].include?(x-n),obj.shifted_gate(n).matches?(x)
+    end
+    ops.find { |op| op.first == "branch" }[2] += 1
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "unknown",row["status"]
+    end
+  end
+
+  def test_computed_joint
+    check_computed_joint(COMPUTED)
+  end
+
+  def test_short_joint
+    check_computed_joint(SHORT)
+  end
+
+  def check_computed_joint(matcher)
+    require_relative "../lib/rails_formal/gen_app"
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir,"computed_spec.rb"),matcher + <<~'RUBY')
+        class Shift
+          def self.twice(n) = n + n
+        end
+        RSpec.describe Shift do
+          it { expect(Shift.twice(0)).not_to computed_gate(3,4) }
+          it { expect(Shift.twice(1)).to computed_gate(3,4) }
+          it { expect(Shift.twice(2)).not_to computed_gate(3,4) }
+          it { expect(Shift.twice(2)).to computed_gate(2,4) }
+          it { expect(Shift.twice(3)).not_to computed_gate(3,4) }
+          it { expect(Shift.twice(4)).to computed_gate(3,4) }
+        end
+      RUBY
+      x = {"op"=>"var","name"=>"x"}
+      rule = {"pre"=>{"op"=>"const","value"=>true},"body"=>{"op"=>"add","args"=>[x,x]}}
+      report = RailsFormal::GenApp.analyze(dir,{"Shift.twice"=>rule},nil,runtime:true,semantics:true)
+      assert_equal "proved",report["status"],report["issues"].inspect
+      assert_equal 6,report.dig("counts","proved_assertions")
+      assert_equal "proved",report.dig("joint","status")
+    end
+  end
+
+  def test_early_exit_joint
+    require_relative "../lib/rails_formal/gen_app"
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir,"early_spec.rb"),EARLY + <<~'RUBY')
+        class Shift
+          def self.twice(n) = n + n
+        end
+        RSpec.describe Shift do
+          it { expect(Shift.twice(1)).not_to shifted_gate(3) }
+          it { expect(Shift.twice(2)).to shifted_gate(3) }
+          it { expect(Shift.twice(3)).not_to shifted_gate(3) }
+          it { expect(Shift.twice(4)).to shifted_gate(3) }
+        end
+      RUBY
+      x = {"op"=>"var","name"=>"x"}
+      rule = {"pre"=>{"op"=>"const","value"=>true},"body"=>{"op"=>"add","args"=>[x,x]}}
+      report = RailsFormal::GenApp.analyze(dir,{"Shift.twice"=>rule},nil,runtime:true,semantics:true)
+      assert_equal "proved",report["status"],report["issues"].inspect
+      assert_equal 4,report.dig("counts","proved_assertions")
+      assert_equal "proved",report.dig("joint","status")
+    end
+  end
+
+  def test_unsupported_early_values
+    ["next 7 if d < 0","next false if external(d)","break false if d < 0"].each do |bad|
+      assert_empty scan(EARLY.sub("next false if d < 0",bad)).proofs
+    end
+  end
+
+  COMPUTED = <<~RUBY
+    RSpec::Matchers.define(:computed_gate) do |n,limit|
+      match do |x|
+        d = x - n
+        next d * d <= limit if d < 0
+        d = d + 1
+        next d * 2 > limit unless d > 3
+        d == 6
+      end
+    end
+  RUBY
+
+  SHORT = COMPUTED.sub("if d < 0","if d < 0 && (x > limit || n >= 2)")
+                  .sub("unless d > 3","unless d > 3 || x == n && limit < 2")
+  def test_chained_short_circuit
+    src = EARLY.sub("if d < 0","if (d < 0 && x < n && n > 0)")
+    audit = scan(src)
+    assert_equal 1,audit.proofs.size
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "proved",audit.proofs.first.first["status"]
+    end
+    obj = Class.new { include RSpec::Matchers; class_eval(src) }.new
+    (-6..6).to_a.product([-3,0,2]).each do |x,n|
+      expected = !(x<n && n.positive?) && (x<=n+2 || x==n+5)
+      assert_equal expected,obj.shifted_gate(n).matches?(x)
+    end
+  end
+
+  def test_raw_guard_polarity_and_stack
+    [
+      ->(raw) { raw[raw.index(["dup"])+1][1] = false },
+      ->(raw) { raw[raw.index(["pop"])] = ["dup"] }
+    ].each do |mutate|
+      audit = scan(SHORT)
+      row,tree,_ = audit.proofs.first
+      mutate.call(tree.fetch(3))
+      Dir.mktmpdir do |dir|
+        RailsFormal::GenAudit.source_proof(audit,dir)
+        assert_equal "unknown",row["status"]
+      end
+    end
+  end
+
+  def test_matcher_label_identity
+    tree = scan(SHORT).proofs.fetch(0)[1]
+    expected = []
+    RubyVM::InstructionSequence.compile(SHORT).each_child do |dsl|
+      dsl.each_child do |matcher|
+        matcher.to_a[13].each do |ins|
+          if Symbol === ins && ins.to_s.start_with?("label_")
+            expected << ["mark",ins]
+          elsif Array === ins && [:branchif,:branchunless].include?(ins.first)
+            expected << ["branchBool",ins.first == :branchif,ins.last]
+          end
+        end
+      end
+    end
+    refute_empty expected
+    assert_equal expected,tree.fetch(4).select { |op| %w[mark branchBool].include?(op.first) }
+  end
+
+  def test_raw_guard_replay
+    audit = scan(SHORT)
+    row,tree,ops = audit.proofs.fetch(0)
+    raw = tree.fetch(3)
+    assert_includes raw,["dup"]
+    assert_includes raw,["pop"]
+    before = Marshal.dump(ops)
+    branch = raw.each_cons(2).find { |a,b| a == ["dup"] && b.first == "branchBool" }.last
+    branch[2] += 1
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "unknown",row["status"]
+      assert_equal before,Marshal.dump(ops)
+    end
+  end
+
+  def test_short_circuit
+    audit = scan(SHORT)
+    assert_equal 1,audit.proofs.size
+    row,_,ops = audit.proofs.first
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "proved",row["status"]
+    end
+    obj = Class.new { include RSpec::Matchers; class_eval(SHORT) }.new
+    (-9..9).to_a.product([-2,0,3],[-1,2,4,9]).each do |x,n,l|
+      d = x-n
+      expected = if x<n && (l<x || 1<n)
+                   (n-x)**2 <= l
+                 elsif d<=2 && (d!=0 || l>=2)
+                   2*d+2 > l
+                 else
+                   d==5
+                 end
+      assert_equal expected,obj.computed_gate(n,l).matches?(x)
+    end
+    ops.find { |op| op.first == "branch" }[2] += 1
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "unknown",row["status"]
+    end
+    assert_empty scan(SHORT.sub("x > limit","external(x)")).proofs
+  end
+
+  def test_computed_exit
+    audit = scan(COMPUTED)
+    assert_equal 1,audit.proofs.size
+    row,_,ops = audit.proofs.first
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "proved",row["status"],row.inspect
+    end
+    obj = Class.new { include RSpec::Matchers; class_eval(COMPUTED) }.new
+    (-9..9).to_a.product([-2,0,3],[-1,2,4,9]).each do |x,n,limit|
+      delta = x-n
+      expected = if delta.negative?
+                   delta**2 <= limit
+                 elsif delta <= 2
+                   2*delta+2 > limit
+                 else
+                   delta == 5
+                 end
+      assert_equal expected,obj.computed_gate(n,limit).matches?(x)
+    end
+    ops.find { |op| op.first == "exitCompare" }[1] = "gt"
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "unknown",row["status"]
+    end
+  end
+
+  def test_bad_capture_and_effects
+    ["e+=1; x>e","y=y+1; y>x","y=unknown(x); y<e","z=x+1; z"].each do |body|
+      assert_empty scan("RSpec::Matchers.define(:m) { |e| match { |x| #{body} } }").proofs
+    end
+    audit = scan(SRC.lines.take(7).join)
+    row,_,ops = audit.proofs.first
+    load = ops.find { |ins| ins == ["load",1] }
+    refute_nil load
+    load[1] = 2
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "unknown",row["status"]
+    end
+  end
+end

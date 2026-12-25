@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "ruby -w test/dependency_registry_test.rb",
+  "argv": [
+    "ruby",
+    "-w",
+    "test/dependency_registry_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-11T16:51:57Z",
+  "finished_at": "2026-12-11T16:52:10Z",
+  "duration_seconds": 13.72,
+  "commit": "70fa8a04af2593a9e927ef5d6862db34fa3d40fd",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/dependency_registry_test.rb",
+  "input_sha256": "18288276379be54ec63104e70a35077cb464fff7d0f145d85e6623412dee69ac",
+  "dependencies": {
+    "lib/rails_formal/dependency_registry.rb": "0ed3f4ee7d04f428c671d11855f36767b9c3e0c17f4e512cdbaada01ac66da01",
+    "test/fixtures/contracts/native_evidence/native_evidence_contract.json": "fab5ba47edf296c02634810c94c679e2732ea9e70f57e22f399c69dd52312097",
+    "test/fixtures/contracts/native_evidence/native_evidence_verification.json": "32c0d05f78286a55c01d2def3d0d2e786c44bff38efbe51263644f73043eae9e",
+    "test/fixtures/contracts/native_evidence/README.md": "9de27ff41161d6e5fdbfe7f645875684e1ec2784b799e481670cfdd66c006934",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_attestation.json": "2522c83563835280a54ec6ffba61309a166f76807d7c4a78665590bfbc582880",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_attestation.sig": "e03b560792cffe4334073e4f947ae74e035ad40d9e428e7324d7f435295353e6",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_certificate.json": "61b6fe49c8a16236ec7867b44fcbb8adbfcbc1ed2ccfaf5e0b9043c72d1b3626",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_failed.txt": "2c9f74ddf10a617a1ea64df6b117d7084efb46c2466fb005d4a57b44a299cf79",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_failed_attestation.json": "f18e5d5f97e2a11959e0d2cf551f924bee0d4e5132ce0eebaf09715736405ce2",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_failed_attestation.sig": "ec1cda5e0258b0afe9589e1ba960b5f2e945569fa111d3f33be55f4096a95f98",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_failed_certificate.json": "ab558c7d35d8460d94bd5c3c752fb301ada845d201a1393537c8dfb7e5a7db85",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_failed_harness.c": "dd1faa9fd5426a7a11ad4c21b983793efb06c87269d53abaa8fe24d948118e50",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_harness.c": "8b9247798718e14e335a7c03e883098e865978d55849bc8f29c8c27255ca0f32",
+    "test/fixtures/contracts/native_evidence/c_digest_cbmc_proof.txt": "a5bb5a14943c23e3be0d21cc596cb81680f274c9a7377ad8176ebab68fa78e36",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_attestation.json": "f24cbc11ed5e25de893e83ceb9721ec8b346abc4323bc7f6dcd61f1d66fbf5c0",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_attestation.sig": "1d1dfe42fac813f22f425cff9402cc007f2aef57dce24e107ce99ba6b9ba7bd6",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_certificate.json": "20f452cda37232e68f2201d566d47ac0e8ee74d242c160b9d19abc249b1faf9b",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_failed_attestation.json": "8be9bbf76ac8e696a0683c8d351ddae7252f405eec5f3118d2b20ce111864b32",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_failed_attestation.sig": "ac410add6310d7fd2d443dbb484dcbb700fb5cb1a36f82b79f4ae4b0254a42e0",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_failed_certificate.json": "b729509c84f03777bd11eeb7b93a3ec84c2a4285b54edde7385d7609922504b6",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_failed_proof.rs": "9e6ff2285f1d3852d84b7eb1ac8344b693e017f8abb1947bf95779dacbf98793",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_failed_run.txt": "8176ccef2ee1ab35c2b85d7e320c046c1c16bcfe609b5977b78c183b00f7167d",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_proof.rs": "f57b131750fc17946a55c80de657f5c7bc4d394ed9d6e19647330e0bf49ea110",
+    "test/fixtures/contracts/native_evidence/native_auth_kani_proof.txt": "6032b19a171761e67df222901df95ca00ec231e53ab6d4c74550a5933dded1aa",
+    "test/fixtures/contracts/native_evidence/native_evidence_contract_failed.json": "5542f173f8c433e6b2e065ca58e8fe2aea8b6dc7f9ed843b7becd09e8020b7b8",
+    "test/fixtures/contracts/native_evidence/native_evidence_verification_failed.json": "8f9c69f515441bb9dd83e14e69623b0a16a0137ffb8fe0746e7704a33fb01c64",
+    "test/fixtures/contracts/native_evidence/verus_allowed_failed_spec.rs": "d36281f5427a8a529db97ca53b621f8189891ec53a9d16af7d95b3f1d043cc86",
+    "test/fixtures/contracts/native_evidence/verus_allowed_failed_spec_output.json": "a3e285a5267ce0f6c5a287840b966324ac9dd91ce08da1e92b0a38ba033b43cc",
+    "test/fixtures/contracts/native_evidence/verus_allowed_spec.rs": "475e10649ad9c72f600f2f3865a919ed9d385a07756707cf2cc8a9375cee5b8e",
+    "test/fixtures/contracts/native_evidence/verus_allowed_spec_output.json": "90666cdc15794bfec3d014c2304984601d2edd47599aa2bd77ae8ee25f512a2e",
+    "rails_formal/native_evidence_trust.json": "7e96d86d2b06582899625305d7e5bb04160578bb7f148fd2ae63b4f71bede12a",
+    "test/fixtures/contracts/multi_gem.lock": "7055a982c99b398a546e18bf50940cae7f1773801aee2aa7eb4f4652c82bed1d",
+    "test/fixtures/contracts/c_digest_stub.c": "4e7585fdac37c44ab2c13677e593ff6125732d52052aac2892116a37ab20fbc8",
+    "test/fixtures/contracts/c_digest_ffi_contract.json": "91a493a391581b05e06da77732fd893f2b306c7870e723cbb54985eab108e7a2",
+    "test/fixtures/contracts/multi_gem_contract.json": "60c11f044f233fc8044d9be84743ed70bf93c8617f1bc3dc5f1fa644b766d408",
+    "test/fixtures/contracts/multi_gem_verification.json": "396296e8304fde326480c15b097f3ed55fe8b4949edd9e536b53470f598579b3",
+    "lib/rails_formal/native_contract.rb": "79d056a426a1ad233c11b5024974bcea0eab671b36ea62e4d60a53cbf7807881"
+  },
+  "stdout_sha256": "613613d5531bb7754d58d593935348fd534acbe48c202f2fdd5f6e3eeea223cc",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 46718\n\n# Running:\n\n................................................\n\nFinished in 13.272375s, 3.6165 runs/s, 31.3433 assertions/s.\n\n48 runs, 416 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 48,
+    "assertions": 416,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "QUINT_BIN": "C:HOME/orca/lean-ruby-transpiler/tools/quint/node_modules/.bin/quint.cmd",
+    "Z3_BIN": "C:HOME/tools/z3/z3-4.13.0-x64-win/bin/z3.exe",
+    "BUNDLE_GEMFILE": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-assurance-final3/rails_example/Gemfile",
+    "PYTHON_BIN": "C:HOME/.pyenv/pyenv-win/pyenv-win/versions/3.12.10/python.exe",
+    "RUBYLIB": "C:/Ruby34-x64/lib/ruby/gems/3.4.0/gems/sqlite3-2.6.0/lib"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap_178_independent_negative_catalog",
+  "issue_id": 178,
+  "work_id": "GAP.178.1",
+  "catalog_id": "gap_178_pinned_independent_negative_catalog_v1",
+  "pinning": {
+    "policy": "Pinned separately from target PR tests; expected verdicts come from this catalog only and the catalog digest is checked against an independently supplied SHA-256 anchor.",
+    "independent_of_target_pr_expectations": true,
+    "digest_algorithm": "SHA-256"
+  },
+  "required_negative_classes": [
+    "same_name_different_proposition",
+    "unsatisfiable_premise",
+    "both_sides_none",
+    "unchecked_external_proof",
+    "upstream_dependency_swap",
+    "empty_domain_or_evidence",
+    "unknown_timeout_unverified"
+  ],
+  "cases": [
+    {
+      "id": "NEG178-52-01",
+      "issue_id": 52,
+      "negative_class": "self_declared_guarantee",
+      "payload": {
+        "operation": "proof_carrying_assumption_self_promotion"
+      },
+      "payload_sha256": "87bb5e986b5e4320b04ad9d460a172316a363d1ad3d4c0f969ebf4c5827182aa",
+      "expected_verdict": "rejected",
+      "expected_indicator": "cannot promote itself to unconditional"
+    },
+    {
+      "id": "NEG178-52-02",
+      "issue_id": 52,
+      "negative_class": "self_declared_guarantee",
+      "payload": {
+        "operation": "verification_portfolio_self_declared_safe",
+        "document": {
+          "method": "inductive",
+          "result": "safe",
+          "unmodeled": [
+            "neutral unmodeled scope"
+          ]
+        }
+      },
+      "payload_sha256": "ee0f4ca792491f4e4833fb1d1a9710f56ed5ed696cc08f8ac2f98166024c8f6c",
+      "expected_verdict": "rejected",
+      "expected_indicator": "unverified_safe"
+    },
+    {
+      "id": "NEG178-53-01",
+      "issue_id": 53,
+      "negative_class": "unchecked_external_proof",
+      "payload": {
+        "operation": "proof_carrying_unqualified_theorem"
+      },
+      "payload_sha256": "cf75432c43137ffa74914c6e9486e6cc7ad650539dabd5359a6a0c94c23d43dd",
+      "expected_verdict": "rejected",
+      "expected_indicator": "fully qualified Lean name"
+    },
+    {
+      "id": "NEG178-53-02",
+      "issue_id": 53,
+      "negative_class": "finite_evidence_only",
+      "payload": {
+        "operation": "policy_composition_finite_evidence"
+      },
+      "payload_sha256": "8e258e38909ff39a3d465df7fb89c589753835889cbbe795cf162f1a43954f3a",
+      "expected_verdict": "rejected",
+      "expected_indicator": "finite_evidence_only"
+    },
+    {
+      "id": "NEG178-53-03",
+      "issue_id": 53,
+      "negative_class": "unsatisfiable_premise",
+      "payload": {
+        "operation": "shared_misconception_unsatisfiable_premise",
+        "precondition": "a and not a"
+      },
+      "payload_sha256": "0b1f7e36fcdc65da79738b243e2376ea0f96646d5f6138f6c1d0df7a701c8bc7",
+      "expected_verdict": "rejected",
+      "expected_indicator": "unsatisfiable_premise"
+    },
+    {
+      "id": "NEG178-64-01",
+      "issue_id": 64,
+      "negative_class": "both_sides_none",
+      "payload": {
+        "operation": "policy_expression_missing_variable_none"
+      },
+      "payload_sha256": "406171957b488a25d5ca704f8578a58bc99495392ba2141e73f9c1a14781f39c",
+      "expected_verdict": "rejected",
+      "expected_indicator": "unbound variable"
+    },
+    {
+      "id": "NEG178-64-02",
+      "issue_id": 64,
+      "negative_class": "both_sides_none",
+      "payload": {
+        "operation": "policy_certificate_missing_reference"
+      },
+      "payload_sha256": "fba16d2dcae3d77ce709ef883ee83633ce8b75c2e7cf864e47f5a186b0ea9a41",
+      "expected_verdict": "rejected",
+      "expected_indicator": "invalid_reference"
+    },
+    {
+      "id": "NEG178-66-01",
+      "issue_id": 66,
+      "negative_class": "unknown_timeout_unverified",
+      "payload": {
+        "operation": "verification_portfolio_unknown_result",
+        "document": {
+          "method": "inductive",
+          "result": "unknown"
+        }
+      },
+      "payload_sha256": "c8581aee4c8a9f0675e318749c7039ff18afe41fa5ec8e029aecb85881ff929e",
+      "expected_verdict": "rejected",
+      "expected_indicator": "unknown"
+    },
+    {
+      "id": "NEG178-66-02",
+      "issue_id": 66,
+      "negative_class": "unknown_timeout_unverified",
+      "payload": {
+        "operation": "external_execution_timeout"
+      },
+      "payload_sha256": "aa3941a82083259e1de69f76c9a772f8ceb2b14b2c4deda8e31ba89127266b35",
+      "expected_verdict": "rejected",
+      "expected_indicator": "execution_timeout"
+    },
+    {
+      "id": "NEG178-67-01",
+      "issue_id": 67,
+      "negative_class": "empty_domain_or_evidence",
+      "payload": {
+        "operation": "policy_expression_empty_domain"
+      },
+      "payload_sha256": "3438d2ceb3fc9f1f1e592d24debb3ffcff4277ce70e7b8ee5f2e11885cad52d0",
+      "expected_verdict": "rejected",
+      "expected_indicator": "incomplete"
+    },
+    {
+      "id": "NEG178-67-02",
+      "issue_id": 67,
+      "negative_class": "empty_domain_or_evidence",
+      "payload": {
+        "operation": "policy_composition_empty_bundle"
+      },
+      "payload_sha256": "83b3619d7e2707da637db69eb9b23069b2f788fceca67cd983e1891fb0e48a19",
+      "expected_verdict": "rejected",
+      "expected_indicator": "invalid_schema"
+    },
+    {
+      "id": "NEG178-179-01",
+      "issue_id": 179,
+      "negative_class": "unchecked_external_proof",
+      "payload": {
+        "operation": "external_missing_certificate"
+      },
+      "payload_sha256": "6329c39bc9817c0c3335ef2a928908eaa55225295534bfce144035ca5384f985",
+      "expected_verdict": "rejected",
+      "expected_indicator": "missing_certificate"
+    },
+    {
+      "id": "NEG178-179-02",
+      "issue_id": 179,
+      "negative_class": "same_name_different_proposition",
+      "payload": {
+        "operation": "external_proposition_mismatch"
+      },
+      "payload_sha256": "5b1aa3cf3df1510d02b4f7db7e8c00a8818208edfe675e8f1e1ca9d4bf17bd45",
+      "expected_verdict": "rejected",
+      "expected_indicator": "proposition_mismatch"
+    },
+    {
+      "id": "NEG178-179-03",
+      "issue_id": 179,
+      "negative_class": "unknown_timeout_unverified",
+      "payload": {
+        "operation": "external_execution_skipped"
+      },
+      "payload_sha256": "babb2489277ccf48c716f01820a75705b900f312b3a1f4a5d3ff6325f03cf612",
+      "expected_verdict": "rejected",
+      "expected_indicator": "execution_skipped"
+    },
+    {
+      "id": "NEG178-179-04",
+      "issue_id": 179,
+      "negative_class": "upstream_dependency_swap",
+      "payload": {
+        "operation": "upstream_dependency_swap"
+      },
+      "payload_sha256": "0b8330c060c6bb5d65b8963601926f2f12ecc0aa884398eb56e24a7adc4aa89b",
+      "expected_verdict": "rejected",
+      "expected_indicator": "upstream_semantics_version_changed"
+    },
+    {
+      "id": "NEG178-179-05",
+      "issue_id": 179,
+      "negative_class": "unresolved_assumption",
+      "payload": {
+        "operation": "unresolved_assumption_closure"
+      },
+      "payload_sha256": "2c692c6c6ffd035b564ade39bbfc973676533e5b8e5729c8b273ec048e092ba3",
+      "expected_verdict": "rejected",
+      "expected_indicator": "unresolved_assumption"
+    },
+    {
+      "id": "NEG178-179-06",
+      "issue_id": 179,
+      "negative_class": "nonzero_external_checker",
+      "payload": {
+        "operation": "external_checker_failed"
+      },
+      "payload_sha256": "2c322214ce4503ac22233add79fa836c01b514454c7559ebe390cc9a1eb27d7b",
+      "expected_verdict": "rejected",
+      "expected_indicator": "external_checker_failed"
+    },
+    {
+      "id": "NEG178-206-01",
+      "issue_id": 206,
+      "negative_class": "rule_or_reference_mismatch",
+      "payload": {
+        "operation": "policy_certificate_unknown_rule"
+      },
+      "payload_sha256": "c1556c41d356ad9db763795880dca5bb007c66579be92707780c5e64023d8dbd",
+      "expected_verdict": "rejected",
+      "expected_indicator": "unknown_rule"
+    },
+    {
+      "id": "NEG178-206-02",
+      "issue_id": 206,
+      "negative_class": "rule_or_reference_mismatch",
+      "payload": {
+        "operation": "policy_certificate_rule_mismatch"
+      },
+      "payload_sha256": "56ecd41de61734cb814667aafccae87114eead2bc087a51cb3a2b64467148c54",
+      "expected_verdict": "rejected",
+      "expected_indicator": "rule_mismatch"
+    },
+    {
+      "id": "NEG178-207-01",
+      "issue_id": 207,
+      "negative_class": "intermediate_binding_mismatch",
+      "payload": {
+        "operation": "policy_composition_intermediate_digest_mismatch"
+      },
+      "payload_sha256": "596340586ea4297cd65c9ca751d3dcda6af3b80161d62b6e9ddc3a8717eb9e17",
+      "expected_verdict": "rejected",
+      "expected_indicator": "intermediate_digest_mismatch"
+    },
+    {
+      "id": "NEG178-207-02",
+      "issue_id": 207,
+      "negative_class": "observation_drop",
+      "payload": {
+        "operation": "policy_composition_observation_drop"
+      },
+      "payload_sha256": "5e5beed528b8e5bc789550e29f497a156349e52389066a0c44c7bbf80a463dc6",
+      "expected_verdict": "rejected",
+      "expected_indicator": "observation_dropped"
+    },
+    {
+      "id": "NEG178-207-03",
+      "issue_id": 207,
+      "negative_class": "reverse_refinement",
+      "payload": {
+        "operation": "policy_composition_reverse_refinement"
+      },
+      "payload_sha256": "62ad896f189f7b1f110e5e60fb5fabe28223b9186eefd87a328fd026a3661292",
+      "expected_verdict": "rejected",
+      "expected_indicator": "reverse_refinement_as_equiv"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "language": "ruby",
+  "profile_id": "ruby_4",
+  "source_span": {
+    "start_line": 1,
+    "end_line": 1
+  },
+  "types": {
+    "unit": "int",
+    "qty": "int"
+  },
+  "symbol_resolution": {
+    "unit": {
+      "resolved": true,
+      "scope": "param"
+    },
+    "qty": {
+      "resolved": true,
+      "scope": "param"
+    }
+  },
+  "ir": {
+    "kind": "bin",
+    "op": "add",
+    "lhs": {
+      "kind": "bin",
+      "op": "mul",
+      "lhs": {
+        "kind": "bin",
+        "op": "sub",
+        "lhs": {
+          "kind": "var",
+          "name": "unit"
+        },
+        "rhs": {
+          "kind": "lit",
+          "value": 2
+        }
+      },
+      "rhs": {
+        "kind": "var",
+        "name": "qty"
+      }
+    },
+    "rhs": {
+      "kind": "lit",
+      "value": 3
+    }
+  },
+  "sha256": "37c6531f5f4150b321f734e43ba6eba0ea0b983ff14c2a1f05542a28dfa57867"
+}

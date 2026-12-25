@@ -1,0 +1,13 @@
+import ML50.FoxPro
+open ML50.ExtendedIR.FoxPro
+
+#eval show IO Unit from do
+  let mut rows : List Row := []
+  for c in ["","A","AB","B"] do
+    for v in ([none,some (-9999999),some (-1),some 0,some 1,some 10,some 101,some 99999999] : List (Option Int)) do
+      rows := rows ++ [⟨c.toList,v⟩]
+  for x in rows do
+    for y in rows do
+      for a in [Area.sales,Area.returns] do
+        for e in [false,true] do
+          IO.println (report ⟨[x,y],[y]⟩ a e)

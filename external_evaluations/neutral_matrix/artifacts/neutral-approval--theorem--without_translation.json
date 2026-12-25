@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-approval",
+  "application_revision": "neutral-fixture-v1",
+  "method": "theorem",
+  "mode": "without_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "lean",
+    "version": null
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--app",
+    "neutral-approval",
+    "--method",
+    "theorem",
+    "--mode",
+    "without_translation"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/approval.rb",
+    "path": "test/fixtures/evaluation/neutral/approval.rb",
+    "sha256": "c053775ec0f4ba3edea42c1ac73083d6efe80e6f12182e3d5ffc69719846cb22"
+  },
+  "holdout": {
+    "id": "neutral-approval-holdout",
+    "sha256": "e6fc1b47346809d7d47740c9d7a73c9cd63bf49086dbb84031fefca39449f681"
+  },
+  "mutants": [
+    "appr-m1",
+    "appr-m2",
+    "appr-m3"
+  ],
+  "runs": [],
+  "result_sha256": "39e9d73ae4ee0f081d29ddc0e6db54d351cac6108f2a198d3ed4a20741b3d8cc"
+}

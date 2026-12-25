@@ -1,0 +1,16 @@
+RubyCore.Expr.def'
+    "abstract_word_count"
+    [RubyCore.Param.req "abstract_text"]
+    (RubyCore.Expr.send
+      (some (RubyCore.Expr.send
+         (some (RubyCore.Expr.send
+            (some (RubyCore.Expr.var (RubyCore.VarKind.lvar) "abstract_text"))
+            "to_s"
+            []
+            none))
+         "split"
+         []
+         none))
+      "size"
+      []
+      none)

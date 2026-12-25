@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_rf02_w4_plan",
+  "issue_id": 199,
+  "task_id": "W-RF02.4",
+  "feature_id": "RF02.C3",
+  "criterion_id": "RF02.C3",
+  "criteria": [
+    "W-RF02.4",
+    "RF02.C1",
+    "RF02.C2",
+    "RF02.C3",
+    "RF02.G1"
+  ],
+  "seed": 20261215,
+  "pbt_trials": 100,
+  "language": "ruby",
+  "profile": "neutral_rails_activerecord_sqlite_defect_evaluation",
+  "fixed_defects": {
+    "cohort": "fixed_defects",
+    "catalog_path": "rails_formal/defects/regressions.json",
+    "catalog_sha256": "e4f0515e753f6ccd12155cdf24fefdceaa6e35069ca69c983d6e4bdb70982798",
+    "priority_catalog_path": "rails_formal/defects/priority_classes.json",
+    "priority_catalog_sha256": "d6db99865a8d56993b9e09f57dd1837500d3fe95b20eadae7578b5dfeadf41da",
+    "fixture_path": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+    "fixture_sha256": "7304b0a36915893cc1fb2226cf1e4777f72f7ca66814bd03b364af6d8b4dbbd3",
+    "defect_ids": [
+      "RF-REG-0001",
+      "RF-REG-0002",
+      "RF-REG-0003",
+      "RF-REG-0004",
+      "RF-REG-0005",
+      "RF-REG-0007",
+      "RF-REG-0006"
+    ]
+  },
+  "unknown_holdout": {
+    "cohort": "unknown_holdout",
+    "catalog_path": "rails_formal/defects/evaluation_holdout.json",
+    "catalog_sha256": "1b4bd68a1ecb624e7e84f93d05d2438dec733d76f93da9faae50f6f275b23be5",
+    "fixture_path": "test/fixtures/defect_evaluation/holdout_app.rb",
+    "fixture_sha256": "079015cf23d1bf461f5d031729b54d6cbe681f7aa8f655fb41ed6688d611ceea",
+    "defect_ids": [
+      "RF-HOLD-0001",
+      "RF-HOLD-0002",
+      "RF-HOLD-0003",
+      "RF-HOLD-0004",
+      "RF-HOLD-0005",
+      "RF-HOLD-0006",
+      "RF-HOLD-0007"
+    ]
+  },
+  "registry_basis": {
+    "path": "rails_formal/defects/registry.json",
+    "sha256": "f018a46455e79d8344f0f9e33ab303a762db11631b099775bd9271d9343c79df",
+    "expected_defect_ids": [
+      "RF-DEF-0001",
+      "RF-DEF-0002"
+    ],
+    "notes": "The two existing replay examples are classified independently by the W-RF02.1 registry; they are not reused as holdout defects or counted as fixed regression pairs here."
+  },
+  "methods": {
+    "normal": {
+      "applicable": true,
+      "adapter": "ruby_normal_independent",
+      "issue_47_method": "normal",
+      "command": [
+        "ruby",
+        "test/fixtures/defect_evaluation/normal_method.rb"
+      ],
+      "oracle_implementation": {
+        "id": "rf02-w4-normal-independent",
+        "files": [
+          "test/fixtures/defect_evaluation/normal_method.rb"
+        ]
+      },
+      "provenance": {
+        "files": [
+          "test/fixtures/defect_evaluation/normal_method.rb"
+        ]
+      }
+    },
+    "pbt": {
+      "applicable": true,
+      "adapter": "pbt_json",
+      "issue_47_method": "pbt",
+      "command": [
+        "ruby",
+        "test/fixtures/defect_evaluation/pbt_method.rb"
+      ],
+      "oracle_implementation": {
+        "id": "rf02-w4-pbt-independent",
+        "files": [
+          "test/fixtures/defect_evaluation/pbt_method.rb"
+        ]
+      },
+      "provenance": {
+        "files": [
+          "test/fixtures/defect_evaluation/pbt_method.rb"
+        ]
+      }
+    },
+    "model": {
+      "applicable": false,
+      "adapter": "quint",
+      "issue_47_method": "model",
+      "reason": "W-RF02.4 measures the existing neutral ActiveRecord buggy/fixed corpus; it does not add a Quint refinement for these fixtures and never counts model checking as executed."
+    },
+    "theorem": {
+      "applicable": false,
+      "adapter": "lean",
+      "issue_47_method": "theorem",
+      "reason": "W-RF02.4 is an empirical independent evaluation; no Lean theorem is asserted for the neutral fixture implementations."
+    }
+  },
+  "recurrence_prevention": {
+    "generator": "rails_formal_defect_regression_rspec_v1",
+    "source": "lib/rails_formal/defect_regression.rb",
+    "scope": "fixed_defects_only",
+    "protocol": "Run the generated RSpec regression on buggy (reintroduced) and fixed modes; prevented only when buggy is expected_failure and fixed passes."
+  },
+  "expectation_provenance": {
+    "kind": "independent_neutral_requirements",
+    "derived_from_implementation": false,
+    "notes": "Fixed expectations come from the W-RF02.3 neutral catalog; holdout expectations come from an independently authored holdout catalog and separate fixture. Neither is generated from the method or fixed implementation under evaluation."
+  },
+  "connections": {
+    "issue_47": {
+      "plan_path": "test/fixtures/evaluation/neutral/plan.json",
+      "plan_sha256": "65e5a8068e6e20f6af07ea14a5d4721a16c6356c15c24c2883cefdd308123e83",
+      "app_id": "neutral-approval"
+    },
+    "issue_185": {
+      "protocol": "holdout_separation_and_non_detection_accounting",
+      "artifact_role": "per_defect_evaluation_export"
+    },
+    "issue_84": {
+      "sync_module": "RailsFormal::ReviewRequirementGate",
+      "issue_fixture": null,
+      "close_eligibility": "not_evaluated_by_this_task"
+    },
+    "issue_95": {
+      "protocol": "Issue #95 common work protocol"
+    }
+  },
+  "limitations": [
+    "All fixed and holdout defects are neutral repository fixtures; none is a real OSS defect or customer incident.",
+    "Runtime scope is ActiveRecord 8.0.5.2 with SQLite in-memory; PostgreSQL and HTTP/controller stacks are not covered by this evaluation.",
+    "Fix time is measured neutral-fixture verification time (buggy reproduction through fixed control), not human remediation effort.",
+    "The holdout corpus is public in-repository and independent of the fixed regression catalog; it is not a secret cryptographic holdout.",
+    "No Lean theorem, Quint model check, or #84 Close decision is claimed by this evaluation artifact."
+  ],
+  "related_regression_tests": [
+    "test/defect_registry_test.rb",
+    "test/defect_regression_test.rb",
+    "test/defect_evaluation_test.rb"
+  ]
+}

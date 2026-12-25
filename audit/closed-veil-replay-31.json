@@ -1,0 +1,58 @@
+{
+  "issues": [
+    31
+  ],
+  "date": "2026-12-14",
+  "checkout": "9e6954033ca2e1891a532fab68b35ad666bb744d",
+  "closure_verified": false,
+  "environment": "Windows x64 Ruby 4.0.10, QUINT_BIN local CLI and Quint 0.35.0 via WSL Ubuntu Node with REQUIRE_VEIL=1. QUINT_CLI_WSL points to dist/src/cli.js, VEIL_WSL_HOME to WSL user home and VEIL_WSL_PATH includes Node and Elan. Z3 5.1.0 and cvc5 1.5.0 for domain tests.",
+  "checks": [
+    {
+      "command": "ruby test/updr_veil_test.rb --verbose --seed 49308",
+      "runs": 9,
+      "assertions": 121,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/updr_preservation_test.rb --seed 3100",
+      "runs": 18,
+      "assertions": 94,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/domain_synthesis_test.rb --seed 3100",
+      "runs": 53,
+      "assertions": 321,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby scripts/check_updr_mutation.rb",
+      "result": "rejected suppression of simulation failures"
+    }
+  ],
+  "transcript_lines": [
+    "[Veil] Searching with #updr for invariants that make mutually_exclusive inductive, for every value of the constants...",
+    "Veil's solver calls: 23, 2.3 s (preprocessing 0.9 s, elaboration 0.1 s, solving 1.0 s, decoding 0.0 s); transition relation normalized once in 0.0 s",
+    "Veil found 1 strengthening clause, at frame 2:",
+    "invariant [ic3_0] active ∨ ¬ committed",
+    "Certified: theorem updr_strengthening.ic3_safe, on the axioms propext, Classical.choice, Quot.sound; kernel-checked, standard axioms only.",
+    "[ok] Found an inductive invariant that proves mutually_exclusive (18486ms).",
+    "[Veil] Searching with #updr for invariants that make mutually_exclusive inductive, for every value of the constants...",
+    "Veil's solver calls: 3, 0.4 s (preprocessing 0.2 s, elaboration 0.0 s, solving 0.1 s, decoding 0.0 s); transition relation normalized once in 0.0 s",
+    "Veil found the invariants inductive on their own, at frame 1.",
+    "Certified: theorem updr_strengthening_reduced_refined.ic3_safe, on the axioms propext, Classical.choice, Quot.sound; kernel-checked, standard axioms only.",
+    "[ok] Found an inductive invariant that proves mutually_exclusive (8770ms).",
+    "> [1/3] Checking whether the inductive invariant '__updr_obligation_candidate' holds in the initial state(s) defined by 'init'...",
+    "> [2/3] Checking whether 'step' preserves the inductive invariant '__updr_obligation_candidate'...",
+    "> [3/3] Checking whether the inductive invariant '__updr_obligation_candidate' implies 'mutually_exclusive'...",
+    "[ok] No violation found (12740ms).",
+    "Use --verbosity to produce more (or less) output."
+  ],
+  "scope": "Separate real runs for original, refined reduced model, obligations, CTI and reachable violation. Finite simulation for the declared mapping. Approval metadata and model bytes checked. Reviewer identity authentication and Rails runtime correspondence are outside these checks."
+}

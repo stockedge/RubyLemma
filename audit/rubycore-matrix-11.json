@@ -1,0 +1,2622 @@
+{
+  "status": "measured",
+  "validation": {
+    "status": "valid",
+    "feature_count": 27,
+    "axis_count": 108,
+    "unsupported_boundary_count": 10,
+    "candidate_feature_count": 37,
+    "denominator": {
+      "unit": "feature",
+      "feature_count": 27,
+      "axes_per_feature": 4,
+      "unsupported_boundary_count": 10,
+      "candidate_feature_count": 37,
+      "note": "File-level decoder coverage is not used as the denominator. Supported features and explicitly fail-closed unsupported boundaries are counted separately; every axis has an explicit status."
+    },
+    "axis_counts": {
+      "grammar": 27,
+      "semantics": 27,
+      "proof": 27,
+      "measured": 27
+    },
+    "proof_counts": {
+      "unproved_against_mri": 27
+    },
+    "measured_counts": {
+      "fixture_present": 27
+    },
+    "semantics": {
+      "checked": 16,
+      "missing": [],
+      "status": "linked"
+    },
+    "errors": []
+  },
+  "environment": {
+    "ruby_version": "4.0.10",
+    "ruby_bin": "ruby.exe",
+    "rubycore_version": "0.01",
+    "rubycore_fuel": 1000000,
+    "fixture_timeout_seconds": 20,
+    "prism_version": "1.8.2"
+  },
+  "denominator": {
+    "supported_features": 27,
+    "unsupported_boundaries": 10,
+    "candidates": 37,
+    "axes_per_feature": 4
+  },
+  "features": [
+    {
+      "id": "local_variables_and_assignment",
+      "grammar": [
+        "LocalVariableWriteNode",
+        "LocalVariableOperatorWriteNode",
+        "LocalVariableReadNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Machine"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/local_variables.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_local_variables.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/local_variables.rb",
+          "status": "matched",
+          "expected": "12\n",
+          "actual": "12\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "LocalVariableWriteNode",
+              "LocalVariableOperatorWriteNode",
+              "LocalVariableReadNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "IntegerNode",
+              "LocalVariableOperatorWriteNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_local_variables.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "LocalVariableWriteNode",
+              "LocalVariableOperatorWriteNode",
+              "LocalVariableReadNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "IntegerNode",
+              "LocalVariableOperatorWriteNode",
+              "IfNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "StringNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "conditionals_and_booleans",
+      "grammar": [
+        "IfNode",
+        "UnlessNode",
+        "AndNode",
+        "OrNode",
+        "TrueNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/conditionals.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_conditionals.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/conditionals.rb",
+          "status": "matched",
+          "expected": "12\n",
+          "actual": "12\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "IfNode",
+              "UnlessNode",
+              "AndNode",
+              "OrNode",
+              "TrueNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "IntegerNode",
+              "IfNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "ElseNode",
+              "LocalVariableOperatorWriteNode",
+              "UnlessNode",
+              "TrueNode",
+              "AndNode",
+              "OrNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_conditionals.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "IfNode",
+              "UnlessNode",
+              "AndNode",
+              "OrNode",
+              "TrueNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "TrueNode",
+              "UnlessNode",
+              "FalseNode",
+              "IfNode",
+              "AndNode",
+              "LocalVariableReadNode",
+              "ParenthesesNode",
+              "OrNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "IntegerNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "method_dispatch",
+      "grammar": [
+        "CallNode",
+        "DefNode",
+        "SelfNode",
+        "ClassNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/dispatch.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_dispatch.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/dispatch.rb",
+          "status": "matched",
+          "expected": "Hello, Ada!\nGreeter\n",
+          "actual": "Hello, Ada!\nGreeter\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CallNode",
+              "DefNode",
+              "SelfNode",
+              "ClassNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "InstanceVariableWriteNode",
+              "LocalVariableReadNode",
+              "InterpolatedStringNode",
+              "EmbeddedStatementsNode",
+              "InstanceVariableReadNode",
+              "StringNode",
+              "CallNode",
+              "SelfNode",
+              "LocalVariableWriteNode",
+              "ArgumentsNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_dispatch.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CallNode",
+              "DefNode",
+              "SelfNode",
+              "ClassNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "IfNode",
+              "SelfNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "grammar": [
+        "BlockNode",
+        "BlockArgumentNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.BlockPass",
+        "RubyCore.Interp.Dispatch"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/blocks.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_blocks.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/blocks.rb",
+          "status": "matched",
+          "expected": "12\n1,2,3\n",
+          "actual": "12\n1,2,3\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "BlockNode",
+              "BlockArgumentNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "ArrayNode",
+              "IntegerNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "BlockNode",
+              "BlockParametersNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "ArgumentsNode",
+              "BlockArgumentNode",
+              "SymbolNode",
+              "StringNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_blocks.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "BlockNode",
+              "BlockArgumentNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "CallNode",
+              "ArrayNode",
+              "IntegerNode",
+              "BlockArgumentNode",
+              "SymbolNode",
+              "BlockNode",
+              "BlockParametersNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "ArgumentsNode",
+              "StringNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "keyword_arguments",
+      "grammar": [
+        "KeywordHashNode",
+        "AssocNode",
+        "RequiredKeywordParameterNode",
+        "DefNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Support"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/keyword_args.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_keyword_args.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/keyword_args.rb",
+          "status": "matched",
+          "expected": "12\n",
+          "actual": "12\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "KeywordHashNode",
+              "AssocNode",
+              "RequiredKeywordParameterNode",
+              "DefNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredKeywordParameterNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "KeywordHashNode",
+              "AssocNode",
+              "SymbolNode",
+              "IntegerNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_keyword_args.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "KeywordHashNode",
+              "AssocNode",
+              "RequiredKeywordParameterNode",
+              "DefNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredKeywordParameterNode",
+              "OptionalKeywordParameterNode",
+              "TrueNode",
+              "IfNode",
+              "LocalVariableReadNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "KeywordHashNode",
+              "AssocNode",
+              "SymbolNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "exceptions",
+      "grammar": [
+        "BeginNode",
+        "RescueNode",
+        "CallNode",
+        "LocalVariableTargetNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Interp.Construct"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/exceptions.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_exceptions.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/exceptions.rb",
+          "status": "matched",
+          "expected": "bad\n",
+          "actual": "bad\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "BeginNode",
+              "RescueNode",
+              "CallNode",
+              "LocalVariableTargetNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "BeginNode",
+              "CallNode",
+              "ArgumentsNode",
+              "ConstantReadNode",
+              "StringNode",
+              "RescueNode",
+              "LocalVariableTargetNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_exceptions.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "BeginNode",
+              "RescueNode",
+              "CallNode",
+              "LocalVariableTargetNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "BeginNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "RescueNode",
+              "ConstantReadNode",
+              "LocalVariableTargetNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "mutable_state",
+      "grammar": [
+        "InstanceVariableWriteNode",
+        "InstanceVariableReadNode",
+        "InstanceVariableOperatorWriteNode",
+        "BlockNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Heap",
+        "RubyCore.Interp.Mutation"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/mutable_state.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_mutable_state.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/mutable_state.rb",
+          "status": "matched",
+          "expected": "4\n4\n",
+          "actual": "4\n4\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "InstanceVariableWriteNode",
+              "InstanceVariableReadNode",
+              "InstanceVariableOperatorWriteNode",
+              "BlockNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "InstanceVariableWriteNode",
+              "IntegerNode",
+              "InstanceVariableOperatorWriteNode",
+              "InstanceVariableReadNode",
+              "LocalVariableWriteNode",
+              "CallNode",
+              "BlockNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_mutable_state.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "InstanceVariableWriteNode",
+              "InstanceVariableReadNode",
+              "InstanceVariableOperatorWriteNode",
+              "BlockNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "InstanceVariableWriteNode",
+              "IntegerNode",
+              "InstanceVariableOperatorWriteNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "InstanceVariableReadNode",
+              "ArrayNode",
+              "BlockNode",
+              "BlockParametersNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "inheritance_and_super",
+      "grammar": [
+        "ClassNode",
+        "ForwardingSuperNode",
+        "DefNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Kont"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/inheritance.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_inheritance.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/inheritance.rb",
+          "status": "matched",
+          "expected": "15\n",
+          "actual": "15\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "ForwardingSuperNode",
+              "DefNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "IntegerNode",
+              "CallNode",
+              "ForwardingSuperNode",
+              "ArgumentsNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_inheritance.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "ForwardingSuperNode",
+              "DefNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "ForwardingSuperNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "strings_unicode_and_collections",
+      "grammar": [
+        "StringNode",
+        "ArrayNode",
+        "HashNode",
+        "AssocNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Strings",
+        "RubyCore.Builtins.Collections",
+        "RubyCore.Generated.Unicode"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/strings_collections.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_strings_collections.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/strings_collections.rb",
+          "status": "matched",
+          "expected": "[3, 6, 3]\n",
+          "actual": "[3, 6, 3]\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "StringNode",
+              "ArrayNode",
+              "HashNode",
+              "AssocNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "StringNode",
+              "ArrayNode",
+              "IntegerNode",
+              "HashNode",
+              "AssocNode",
+              "SymbolNode",
+              "CallNode",
+              "ArgumentsNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_strings_collections.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "StringNode",
+              "ArrayNode",
+              "HashNode",
+              "AssocNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "HashNode",
+              "AssocNode",
+              "StringNode",
+              "ArrayNode",
+              "CallNode",
+              "ArgumentsNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "dynamic_dispatch_and_send",
+      "grammar": [
+        "CallNode",
+        "SymbolNode",
+        "DefNode",
+        "InterpolatedStringNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Send",
+        "RubyCore.Interp.Dispatch"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/dynamic_dispatch.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_dynamic_dispatch.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/dynamic_dispatch.rb",
+          "status": "matched",
+          "expected": "Hello, Ada\nHello, Bob\n",
+          "actual": "Hello, Ada\nHello, Bob\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CallNode",
+              "SymbolNode",
+              "DefNode",
+              "InterpolatedStringNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "InterpolatedStringNode",
+              "StringNode",
+              "EmbeddedStatementsNode",
+              "LocalVariableReadNode",
+              "LocalVariableWriteNode",
+              "CallNode",
+              "ArgumentsNode",
+              "SymbolNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_dynamic_dispatch.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CallNode",
+              "SymbolNode",
+              "DefNode",
+              "InterpolatedStringNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "LocalVariableWriteNode",
+              "StringNode",
+              "CallNode",
+              "ArgumentsNode",
+              "InterpolatedStringNode",
+              "EmbeddedStatementsNode",
+              "LocalVariableReadNode",
+              "SymbolNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "method_missing",
+      "grammar": [
+        "DefNode",
+        "RestParameterNode",
+        "InterpolatedStringNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Support"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/method_missing.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_method_missing.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/method_missing.rb",
+          "status": "matched",
+          "expected": "boo:0\nboo:2\n",
+          "actual": "boo:0\nboo:2\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "DefNode",
+              "RestParameterNode",
+              "InterpolatedStringNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "RestParameterNode",
+              "InterpolatedStringNode",
+              "EmbeddedStatementsNode",
+              "LocalVariableReadNode",
+              "StringNode",
+              "CallNode",
+              "LocalVariableWriteNode",
+              "ArgumentsNode",
+              "IntegerNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_method_missing.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "DefNode",
+              "RestParameterNode",
+              "InterpolatedStringNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "RestParameterNode",
+              "IfNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "InterpolatedStringNode",
+              "EmbeddedStatementsNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "blocks_yield_and_block_given",
+      "grammar": [
+        "YieldNode",
+        "BlockNode",
+        "IfNode",
+        "ElseNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.BlockPass",
+        "RubyCore.Interp.Kont"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/blocks_yield.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_blocks_yield.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/blocks_yield.rb",
+          "status": "matched",
+          "expected": "3\n14\n0\n",
+          "actual": "3\n14\n0\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "YieldNode",
+              "BlockNode",
+              "IfNode",
+              "ElseNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "DefNode",
+              "YieldNode",
+              "ArgumentsNode",
+              "IntegerNode",
+              "LocalVariableWriteNode",
+              "CallNode",
+              "BlockNode",
+              "BlockParametersNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "LocalVariableOperatorWriteNode",
+              "LocalVariableReadNode",
+              "IfNode",
+              "ElseNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_blocks_yield.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "YieldNode",
+              "BlockNode",
+              "IfNode",
+              "ElseNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "DefNode",
+              "IfNode",
+              "CallNode",
+              "YieldNode",
+              "ArgumentsNode",
+              "StringNode",
+              "ElseNode",
+              "IntegerNode",
+              "BlockNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "procs_and_lambdas",
+      "grammar": [
+        "LambdaNode",
+        "BlockArgumentNode",
+        "BlockNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Objects",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/procs_lambdas.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_procs_lambdas.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/procs_lambdas.rb",
+          "status": "matched",
+          "expected": "42\n12\n6\n",
+          "actual": "42\n12\n6\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "LambdaNode",
+              "BlockArgumentNode",
+              "BlockNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "LambdaNode",
+              "BlockParametersNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "IntegerNode",
+              "BlockNode",
+              "ArrayNode",
+              "BlockArgumentNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_procs_lambdas.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "LambdaNode",
+              "BlockArgumentNode",
+              "BlockNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "LambdaNode",
+              "BlockParametersNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "LocalVariableReadNode",
+              "ArrayNode",
+              "IntegerNode",
+              "BlockNode",
+              "BlockArgumentNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "keyword_defaults_and_splat",
+      "grammar": [
+        "OptionalKeywordParameterNode",
+        "KeywordRestParameterNode",
+        "KeywordHashNode",
+        "AssocNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Support"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/keyword_defaults_splat.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_keyword_defaults_splat.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/keyword_defaults_splat.rb",
+          "status": "matched",
+          "expected": "6\n6\n",
+          "actual": "6\n6\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "OptionalKeywordParameterNode",
+              "KeywordRestParameterNode",
+              "KeywordHashNode",
+              "AssocNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredKeywordParameterNode",
+              "OptionalKeywordParameterNode",
+              "IntegerNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "KeywordRestParameterNode",
+              "KeywordHashNode",
+              "AssocNode",
+              "SymbolNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_keyword_defaults_splat.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "OptionalKeywordParameterNode",
+              "KeywordRestParameterNode",
+              "KeywordHashNode",
+              "AssocNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "DefNode",
+              "ParametersNode",
+              "OptionalKeywordParameterNode",
+              "StringNode",
+              "KeywordRestParameterNode",
+              "CallNode",
+              "ArgumentsNode",
+              "LocalVariableReadNode",
+              "SymbolNode",
+              "KeywordHashNode",
+              "AssocNode",
+              "TrueNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "exception_ensure_and_retry",
+      "grammar": [
+        "BeginNode",
+        "RescueNode",
+        "EnsureNode",
+        "RetryNode",
+        "IfNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Interp.Construct"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/exception_retry_ensure.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_exception_retry_ensure.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/exception_retry_ensure.rb",
+          "status": "matched",
+          "expected": "ensure 3\ndone\n",
+          "actual": "ensure 3\ndone\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "BeginNode",
+              "RescueNode",
+              "EnsureNode",
+              "RetryNode",
+              "IfNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "IntegerNode",
+              "BeginNode",
+              "LocalVariableOperatorWriteNode",
+              "IfNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "StringNode",
+              "RescueNode",
+              "ConstantReadNode",
+              "RetryNode",
+              "EnsureNode",
+              "InterpolatedStringNode",
+              "EmbeddedStatementsNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_exception_retry_ensure.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "BeginNode",
+              "RescueNode",
+              "EnsureNode",
+              "RetryNode",
+              "IfNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "IntegerNode",
+              "BeginNode",
+              "LocalVariableOperatorWriteNode",
+              "IfNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "StringNode",
+              "RescueNode",
+              "ConstantReadNode",
+              "RetryNode",
+              "EnsureNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "custom_exception_classes",
+      "grammar": [
+        "ClassNode",
+        "BeginNode",
+        "RescueNode",
+        "ElseNode",
+        "EnsureNode",
+        "LocalVariableTargetNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Objects",
+        "RubyCore.Interp.Construct"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/custom_exceptions.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_custom_exceptions.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/custom_exceptions.rb",
+          "status": "matched",
+          "expected": "boom\ncleanup\n",
+          "actual": "boom\ncleanup\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "BeginNode",
+              "RescueNode",
+              "ElseNode",
+              "EnsureNode",
+              "LocalVariableTargetNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "BeginNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "RescueNode",
+              "LocalVariableTargetNode",
+              "LocalVariableReadNode",
+              "ElseNode",
+              "EnsureNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_custom_exceptions.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "BeginNode",
+              "RescueNode",
+              "ElseNode",
+              "EnsureNode",
+              "LocalVariableTargetNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "BeginNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "RescueNode",
+              "LocalVariableTargetNode",
+              "LocalVariableReadNode",
+              "ElseNode",
+              "EnsureNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "collection_mutation",
+      "grammar": [
+        "ArrayNode",
+        "HashNode",
+        "AssocNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Collections",
+        "RubyCore.Interp.Mutation"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/collection_mutation.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_collection_mutation.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/collection_mutation.rb",
+          "status": "matched",
+          "expected": "15\n3\n",
+          "actual": "15\n3\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ArrayNode",
+              "HashNode",
+              "AssocNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "ArrayNode",
+              "IntegerNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "HashNode",
+              "AssocNode",
+              "SymbolNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_collection_mutation.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ArrayNode",
+              "HashNode",
+              "AssocNode",
+              "CallNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "ArrayNode",
+              "IntegerNode",
+              "CallNode",
+              "LocalVariableReadNode",
+              "ArgumentsNode",
+              "HashNode",
+              "AssocNode",
+              "StringNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "modules_and_mixins",
+      "grammar": [
+        "ModuleNode",
+        "ClassNode",
+        "CallNode",
+        "DefNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Modules",
+        "RubyCore.Interp.Dispatch"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/modules_and_mixins.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_modules.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/modules_and_mixins.rb",
+          "status": "matched",
+          "expected": "42\n",
+          "actual": "42\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ModuleNode",
+              "ClassNode",
+              "CallNode",
+              "DefNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ModuleNode",
+              "ConstantReadNode",
+              "DefNode",
+              "CallNode",
+              "ArgumentsNode",
+              "IntegerNode",
+              "ClassNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_modules.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ModuleNode",
+              "ClassNode",
+              "CallNode",
+              "DefNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ModuleNode",
+              "ConstantReadNode",
+              "DefNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "ClassNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "nested_classes_and_constants",
+      "grammar": [
+        "ClassNode",
+        "ConstantWriteNode",
+        "ConstantPathNode",
+        "ConstantReadNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Construct",
+        "RubyCore.Builtins.Modules"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/nested_classes_constants.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_nested_classes_constants.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/nested_classes_constants.rb",
+          "status": "matched",
+          "expected": "5\n5\n",
+          "actual": "5\n5\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "ConstantWriteNode",
+              "ConstantPathNode",
+              "ConstantReadNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "ConstantWriteNode",
+              "IntegerNode",
+              "DefNode",
+              "CallNode",
+              "ArgumentsNode",
+              "ConstantPathNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_nested_classes_constants.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "ConstantWriteNode",
+              "ConstantPathNode",
+              "ConstantReadNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "ConstantWriteNode",
+              "StringNode",
+              "DefNode",
+              "CallNode",
+              "ArgumentsNode",
+              "ConstantPathNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "attribute_accessors_and_visibility",
+      "grammar": [
+        "ClassNode",
+        "CallNode",
+        "CallOperatorWriteNode",
+        "InstanceVariableOperatorWriteNode",
+        "DefNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Objects",
+        "RubyCore.Interp.Mutation"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/attribute_accessors_visibility.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_attribute_accessors_visibility.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/attribute_accessors_visibility.rb",
+          "status": "matched",
+          "expected": "6\n",
+          "actual": "6\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "CallNode",
+              "CallOperatorWriteNode",
+              "InstanceVariableOperatorWriteNode",
+              "DefNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "CallNode",
+              "ArgumentsNode",
+              "SymbolNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "InstanceVariableWriteNode",
+              "LocalVariableReadNode",
+              "InstanceVariableOperatorWriteNode",
+              "IntegerNode",
+              "LocalVariableWriteNode",
+              "CallOperatorWriteNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_attribute_accessors_visibility.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "CallNode",
+              "CallOperatorWriteNode",
+              "InstanceVariableOperatorWriteNode",
+              "DefNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "CallNode",
+              "ArgumentsNode",
+              "SymbolNode",
+              "DefNode",
+              "InstanceVariableWriteNode",
+              "IntegerNode",
+              "InstanceVariableOperatorWriteNode",
+              "IfNode",
+              "InstanceVariableReadNode",
+              "StringNode",
+              "LocalVariableWriteNode",
+              "CallOperatorWriteNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "comparable_protocol",
+      "grammar": [
+        "ClassNode",
+        "CallNode",
+        "DefNode",
+        "ConstantReadNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Objects",
+        "RubyCore.Builtins.Numerics"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/comparable_protocol.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_comparable_protocol.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/comparable_protocol.rb",
+          "status": "matched",
+          "expected": "true\ntrue\n",
+          "actual": "true\ntrue\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "CallNode",
+              "DefNode",
+              "ConstantReadNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "CallNode",
+              "ArgumentsNode",
+              "SymbolNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "InstanceVariableWriteNode",
+              "LocalVariableReadNode",
+              "IntegerNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_comparable_protocol.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "ClassNode",
+              "CallNode",
+              "DefNode",
+              "ConstantReadNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ClassNode",
+              "ConstantReadNode",
+              "CallNode",
+              "ArgumentsNode",
+              "SymbolNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "InstanceVariableWriteNode",
+              "LocalVariableReadNode",
+              "IfNode",
+              "StringNode",
+              "IntegerNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "case_when",
+      "grammar": [
+        "CaseNode",
+        "WhenNode",
+        "ElseNode",
+        "ConstantReadNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/case_when.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_case_when.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/case_when.rb",
+          "status": "matched",
+          "expected": "int\nstr\n",
+          "actual": "int\nstr\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CaseNode",
+              "WhenNode",
+              "ElseNode",
+              "ConstantReadNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "DefNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "CaseNode",
+              "LocalVariableReadNode",
+              "WhenNode",
+              "ConstantReadNode",
+              "StringNode",
+              "ElseNode",
+              "CallNode",
+              "ArgumentsNode",
+              "IntegerNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_case_when.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CaseNode",
+              "WhenNode",
+              "ElseNode",
+              "ConstantReadNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "CaseNode",
+              "IntegerNode",
+              "WhenNode",
+              "ConstantReadNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "ElseNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "integer_division_and_modulo",
+      "grammar": [
+        "CallNode",
+        "ArrayNode",
+        "IntegerNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Numerics",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/integer_division_modulo.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_integer_division_modulo.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/integer_division_modulo.rb",
+          "status": "matched",
+          "expected": "[3, -4, 1, 1]\n",
+          "actual": "[3, -4, 1, 1]\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CallNode",
+              "ArrayNode",
+              "IntegerNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "CallNode",
+              "ArgumentsNode",
+              "ArrayNode",
+              "IntegerNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_integer_division_modulo.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CallNode",
+              "ArrayNode",
+              "IntegerNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "ArrayNode",
+              "CallNode",
+              "IntegerNode",
+              "ArgumentsNode",
+              "IfNode",
+              "LocalVariableReadNode",
+              "StringNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "multiple_assignment",
+      "grammar": [
+        "MultiWriteNode",
+        "LocalVariableTargetNode",
+        "ArrayNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Machine"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/multiple_assignment.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_multiple_assignment.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/multiple_assignment.rb",
+          "status": "matched",
+          "expected": "[2, 1]\n",
+          "actual": "[2, 1]\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "MultiWriteNode",
+              "LocalVariableTargetNode",
+              "ArrayNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "MultiWriteNode",
+              "LocalVariableTargetNode",
+              "ArrayNode",
+              "IntegerNode",
+              "LocalVariableReadNode",
+              "CallNode",
+              "ArgumentsNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_multiple_assignment.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "MultiWriteNode",
+              "LocalVariableTargetNode",
+              "ArrayNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "MultiWriteNode",
+              "LocalVariableTargetNode",
+              "ArrayNode",
+              "StringNode",
+              "LocalVariableReadNode",
+              "CallNode",
+              "ArgumentsNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "string_interpolation",
+      "grammar": [
+        "InterpolatedStringNode",
+        "EmbeddedStatementsNode",
+        "CallNode",
+        "StringNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Strings",
+        "RubyCore.Generated.Unicode"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/string_interpolation.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_string_interpolation.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/string_interpolation.rb",
+          "status": "matched",
+          "expected": "hi ADA\n3\n",
+          "actual": "hi ADA\n3\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "InterpolatedStringNode",
+              "EmbeddedStatementsNode",
+              "CallNode",
+              "StringNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "StringNode",
+              "CallNode",
+              "ArgumentsNode",
+              "InterpolatedStringNode",
+              "EmbeddedStatementsNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_string_interpolation.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "InterpolatedStringNode",
+              "EmbeddedStatementsNode",
+              "CallNode",
+              "StringNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "LocalVariableWriteNode",
+              "StringNode",
+              "CallNode",
+              "ArgumentsNode",
+              "InterpolatedStringNode",
+              "EmbeddedStatementsNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "enumerable_chains",
+      "grammar": [
+        "BlockNode",
+        "BlockParametersNode",
+        "CallNode",
+        "ArrayNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Collections",
+        "RubyCore.Interp.BlockPass"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/enumerable_chains.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_enumerable_chains.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/enumerable_chains.rb",
+          "status": "matched",
+          "expected": "60\n",
+          "actual": "60\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "BlockNode",
+              "BlockParametersNode",
+              "CallNode",
+              "ArrayNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "CallNode",
+              "ArgumentsNode",
+              "ArrayNode",
+              "IntegerNode",
+              "BlockNode",
+              "BlockParametersNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "LocalVariableReadNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/negative_enumerable_chains.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "BlockNode",
+              "BlockParametersNode",
+              "CallNode",
+              "ArrayNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "CallNode",
+              "ArrayNode",
+              "IntegerNode",
+              "BlockNode",
+              "BlockParametersNode",
+              "ParametersNode",
+              "RequiredParameterNode",
+              "LocalVariableReadNode",
+              "IfNode",
+              "ArgumentsNode",
+              "StringNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    },
+    {
+      "id": "modeled_stdlib_require",
+      "grammar": [
+        "CallNode",
+        "ConstantReadNode",
+        "ArrayNode",
+        "StringNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Modules",
+        "RubyCore.Interp.Require"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "matched",
+      "fixtures": [
+        "test/fixtures/rubycore/features/modeled_stdlib_require.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/unsupported_require.rb"
+      ],
+      "positive": [
+        {
+          "fixture": "test/fixtures/rubycore/features/modeled_stdlib_require.rb",
+          "status": "matched",
+          "expected": "[1,2,3]\n",
+          "actual": "[1,2,3]\n",
+          "rubycore_status": "ok",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CallNode",
+              "ConstantReadNode",
+              "ArrayNode",
+              "StringNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "CallNode",
+              "ArgumentsNode",
+              "StringNode",
+              "ConstantReadNode",
+              "ArrayNode",
+              "IntegerNode"
+            ],
+            "missing": []
+          },
+          "reason": null
+        }
+      ],
+      "negative": [
+        {
+          "fixture": "test/fixtures/rubycore/features/unsupported_require.rb",
+          "status": "fail_closed",
+          "grammar": {
+            "status": "matched",
+            "required": [
+              "CallNode",
+              "ConstantReadNode",
+              "ArrayNode",
+              "StringNode"
+            ],
+            "observed": [
+              "ProgramNode",
+              "StatementsNode",
+              "ConstantWriteNode",
+              "ArrayNode",
+              "StringNode",
+              "CallNode",
+              "ArgumentsNode",
+              "ConstantReadNode",
+              "IntegerNode"
+            ],
+            "missing": []
+          },
+          "cruby_accepted": true,
+          "rubycore_status": "rejected",
+          "resource_limited": false,
+          "reason": "Error: require of an unmodeled library: socket"
+        }
+      ]
+    }
+  ],
+  "unsupported_boundaries": [
+    {
+      "id": "eval_of_string",
+      "reason": "Error: eval of string (out of scope, Semantics 00 §6)",
+      "fixture": "test/fixtures/rubycore/boundaries/eval_of_string.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    },
+    {
+      "id": "backtick_process",
+      "reason": "Error: backtick x-string (spawns an external process — out of scope, cf. eval)",
+      "fixture": "test/fixtures/rubycore/boundaries/backtick_process.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    },
+    {
+      "id": "threads",
+      "reason": "Error: unmodeled constant Thread",
+      "fixture": "test/fixtures/rubycore/boundaries/threads.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    },
+    {
+      "id": "fibers",
+      "reason": "Error: unmodeled constant Fiber",
+      "fixture": "test/fixtures/rubycore/boundaries/fibers.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    },
+    {
+      "id": "clock_reads",
+      "reason": "Error: unmodeled constant Time",
+      "fixture": "test/fixtures/rubycore/boundaries/clock_reads.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    },
+    {
+      "id": "randomness",
+      "reason": "Error: unmodeled method Object#srand",
+      "fixture": "test/fixtures/rubycore/boundaries/randomness.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    },
+    {
+      "id": "filesystem_io",
+      "reason": "Error: File.read: no such file (Errno::ENOENT gated at step 1)",
+      "fixture": "test/fixtures/rubycore/boundaries/filesystem_io.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    },
+    {
+      "id": "process_control",
+      "reason": "Error: unmodeled method Object#exit",
+      "fixture": "test/fixtures/rubycore/boundaries/process_control.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    },
+    {
+      "id": "native_marshalling",
+      "reason": "Error: unmodeled constant Marshal",
+      "fixture": "test/fixtures/rubycore/boundaries/native_marshalling.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    },
+    {
+      "id": "require_unmodeled_library",
+      "reason": "Error: require of an unmodeled library: socket",
+      "fixture": "test/fixtures/rubycore/boundaries/require_unmodeled_library.rb",
+      "expected_cruby": "accepted",
+      "status": "fail_closed",
+      "cruby_accepted": true,
+      "rubycore_status": "rejected"
+    }
+  ],
+  "counts": {
+    "features": 27,
+    "matched": 27,
+    "mismatched": 0,
+    "blocked": 0,
+    "unsupported_features": 0,
+    "supported_denominator": 27,
+    "unsupported_boundaries": 10,
+    "fail_closed_boundaries": 10,
+    "unexpected_accepts": 0,
+    "invalid_boundary_fixtures": 0,
+    "candidate_denominator": 37,
+    "axes": {
+      "grammar": 27,
+      "semantics": 27,
+      "proof": 27,
+      "measured": 27
+    }
+  },
+  "resource_limits": {
+    "timeout_seconds": 20,
+    "fuel": 1000000
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "gen09-fee-overfit-training-only",
+  "pre": {
+    "op": "lt",
+    "args": [{ "op": "var", "name": "x" }, { "op": "const", "value": 300 }]
+  },
+  "body": {
+    "op": "add",
+    "args": [
+      { "op": "div", "args": [{ "op": "var", "name": "x" }, { "op": "const", "value": 10 }] },
+      { "op": "const", "value": 3 }
+    ]
+  }
+}

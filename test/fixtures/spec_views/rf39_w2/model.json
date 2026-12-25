@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "workflow": "neutral_widget_review",
+  "source": "test/fixtures/spec_views/rf39_w2/model.json",
+  "concepts": [
+    { "id": "widget_record", "kind": "entity", "description": "Neutral tenant-scoped widget record" }
+  ],
+  "states": ["open", "closed"],
+  "transitions": [
+    { "from": "open", "to": "closed", "operation": "close", "guard": "widget is open" }
+  ],
+  "invariants": [
+    { "id": "widget_visible", "description": "Widget is visible only inside its tenant" }
+  ],
+  "boundaries": [
+    "Neutral fixture boundary; no real tenant or customer data."
+  ],
+  "unmodeled_areas": [
+    "Background export jobs are outside this neutral fixture."
+  ]
+}

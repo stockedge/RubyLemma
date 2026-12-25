@@ -1,0 +1,39 @@
+import ML50.Php
+open ML50.ExtendedIR.Php
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms null_difference
+#print axioms strict_identity
+#print axioms key_collision
+#print axioms leading_zero
+#print axioms strict_caller
+#print axioms safe_sum
+#print axioms promoted_sum
+#print axioms no_underflow
+#check source_matches
+#check null_difference
+#check strict_identity
+#check key_collision
+#check leading_zero
+#check strict_caller
+#check safe_sum
+#check promoted_sum
+#check no_underflow
+
+def tokens : Array Token := #[.null,.intZero,.strZero,.intOne,.strOne,.padded,.empty,.other,.other]
+def keys : Array Key := #[.intOne,.strOne,.padded,.intZero,.strZero,.other,.other,.other]
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [a,b,c] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid PHP call")
+    let t := tokens[b.toNat!]!
+    let k := keys[c.toNat!]!
+    let result := authorize lowered (if a == "_" then none else some a.toInt!) t k
+    IO.println s!"{(looseNull t).toNat}:{(strictNull t).toNat} {result}"

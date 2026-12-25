@@ -1,0 +1,58 @@
+import ML50.TSQL
+open ML50.ExtendedIR.TSQL
+
+def scale : Nat := -- LOWERED
+theorem source_matches : scale = 2 := by rfl
+#print axioms source_matches
+#print axioms null_unknown
+#print axioms case_distinction
+#print axioms null_no_credit
+#print axioms missing_amount
+#print axioms half_away
+#print axioms safe_aggregate
+#print axioms commit_sum
+#print axioms rollback
+#print axioms abort_effect
+#print axioms no_open_transaction
+#check source_matches
+#check null_unknown
+#check case_distinction
+#check null_no_credit
+#check missing_amount
+#check half_away
+#check safe_aggregate
+#check commit_sum
+#check rollback
+#check abort_effect
+#check no_open_transaction
+
+def encode : Truth → Int
+  | .yes => 1
+  | .no => 0
+  | .unknown => -1
+
+def parseTag : String → Option Tag
+  | "N" => some .absent
+  | "A" => some .upper
+  | "a" => some .lower
+  | "B" => some .other
+  | _ => none
+
+def render (s : String) : String := Id.run do
+  let [tag,raw,ab,fail] := s.splitOn " " | return "invalid"
+  let some t := parseTag tag | return "invalid"
+  let n := raw.toInt?
+  if n.isNone && raw != "N" then return "invalid"
+  if n.any (fun v => v < -2147483648 || v > 2147483647) then return "invalid"
+  if !["0","1"].contains ab || !["0","1"].contains fail then return "invalid"
+  let cents := ((n.map roundCents).map toString).getD "N"
+  let r := transact [125] (contribution t n) (ab == "1") (fail == "1")
+  return s!"{encode (equalA true t)} {encode (equalA false t)} {cents} {r.error} {r.caught} {r.ledger.length} {r.ledger.sum} {r.finalState}"
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit scale source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    IO.println (render line.trimAscii.toString)

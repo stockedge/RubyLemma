@@ -1,0 +1,29 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Desugar Ruby source (stdin or file arg) and print the RubyCore AST as JSON.
+# This is the harness↔Lean interface (`../ruby-lean/RubyCore/README.md` §Mechanization).
+#
+#   bin/export-json < prog.rb
+#   bin/export-json prog.rb
+#
+# Exit codes: 0 = ok (JSON on stdout); 3 = out of desugar fragment (reason on
+# stderr) — the difftest SUT contract's clean Unsupported gate.
+lib = File.expand_path("../lib", __dir__)
+$LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
+require "desugar"
+require "export"
+
+filepath = ARGV.empty? ? "<compiled>" : ARGV[0]
+src = ARGV.empty? ? $stdin.read : File.read(filepath)
+
+begin
+  core, = Desugar.program(src, filepath: filepath)
+  puts Export.json(core)
+rescue Desugar::Unsupported => e
+  warn e.message
+  exit 3
+rescue Export::Unsupported => e
+  warn e.message
+  exit 3
+end

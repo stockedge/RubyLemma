@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evd18_runner_evidence",
+  "origin": "independent_runner",
+  "issue_id": 209,
+  "work_ids": [
+    "AXON-05",
+    "GAP.209.1",
+    "GAP.209.2"
+  ],
+  "run_id": "run-20261216T085140Z-ea39dfa5",
+  "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+  "environment": {
+    "label": "clean_checkout_1",
+    "ruby_version": "4.0.10",
+    "ruby_platform": "x64-mingw-ucrt"
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "rails_formal_evd18_execution_plan",
+    "issue_id": 209,
+    "work_ids": [
+      "AXON-05",
+      "GAP.209.1",
+      "GAP.209.2"
+    ],
+    "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+    "source_files": [
+      "lib/rails_formal/axon05_economics.rb",
+      "lib/rails_formal/axon05_verification_comparison.rb",
+      "test/axon05_test.rb",
+      "tools/axon05.rb"
+    ],
+    "commands": [
+      {
+        "id": "axon_05_test",
+        "kind": "minitest",
+        "required": true,
+        "argv": [
+          "C:/Ruby40-x64/bin/ruby.exe",
+          "-w",
+          "test/axon05_test.rb"
+        ],
+        "timeout_seconds": 180.0,
+        "env": {}
+      }
+    ],
+    "unmet_external_requirements": [
+      {
+        "id": "real_cost_roi_data",
+        "owner_issue": 209,
+        "missing_dependency": "Real measured period costs & #43/#47 real outcomes",
+        "unblock_condition": "Compute ROI from real measured costs rather than neutral sample fixtures"
+      }
+    ],
+    "review_status": "not_run",
+    "plan_sha256": "9d6d5ed6478f3d67fd66e19159fc50d7e273b68a4bf8b9cd33839c7f17ec8991"
+  },
+  "status": "verified_tests_only_unmet_external_requirements",
+  "reason": "all_required_commands_passed_but_external_requirements_unmet",
+  "unit_tests_passed": true,
+  "unmet_external_requirements": [
+    {
+      "id": "real_cost_roi_data",
+      "owner_issue": 209,
+      "missing_dependency": "Real measured period costs & #43/#47 real outcomes",
+      "unblock_condition": "Compute ROI from real measured costs rather than neutral sample fixtures"
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/axon05_economics.rb": "251559d3e3713d748ac42f10a750bc555a96e3ec2184660e7908f0ba250584fb",
+    "lib/rails_formal/axon05_verification_comparison.rb": "4e5d9abc4a3c8ec8b2b4c7bb92491e24654f99e42c734af729926106ed5450cb",
+    "test/axon05_test.rb": "f907e4860f654ddcc2990bf15f2e47dd772b4ef193b0c9914a01541cc66003a9",
+    "tools/axon05.rb": "669d1d7109f3f6ec058fe9ea30fc4e15b21fff421c3e5d97225630ec9a6c61bf"
+  },
+  "commands": [
+    {
+      "id": "axon_05_test",
+      "kind": "minitest",
+      "required": true,
+      "argv": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "-w",
+        "test/axon05_test.rb"
+      ],
+      "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+      "started_at": "2026-12-16T08:51:40.448Z",
+      "finished_at": "2026-12-16T08:51:41.895Z",
+      "duration_seconds": 1.447,
+      "execution_status": "completed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout_log": "run-20261216T085140Z-ea39dfa5_a1_axon_05_test.stdout.log",
+      "stderr_log": "run-20261216T085140Z-ea39dfa5_a1_axon_05_test.stderr.log",
+      "stdout_sha256": "cea3acc8edb3b7dd28a52bd7cd0773e92738ec93a7a910d6bdea45f5ac16092d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "metrics": {
+        "metric_type": "minitest",
+        "parsed": true,
+        "runs": 13,
+        "assertions": 413,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "outcome": "passed"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "runs": 13,
+    "assertions": 413,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "run-20261216T085140Z-ea39dfa5",
+      "recorded_at": "2026-12-16T08:51:41.900Z",
+      "status": "verified_tests_only_unmet_external_requirements",
+      "reason": "all_required_commands_passed_but_external_requirements_unmet",
+      "commands": [
+        {
+          "id": "axon_05_test",
+          "kind": "minitest",
+          "required": true,
+          "argv": [
+            "C:/Ruby40-x64/bin/ruby.exe",
+            "-w",
+            "test/axon05_test.rb"
+          ],
+          "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+          "started_at": "2026-12-16T08:51:40.448Z",
+          "finished_at": "2026-12-16T08:51:41.895Z",
+          "duration_seconds": 1.447,
+          "execution_status": "completed",
+          "exit_code": 0,
+          "signal": null,
+          "error": null,
+          "stdout_log": "run-20261216T085140Z-ea39dfa5_a1_axon_05_test.stdout.log",
+          "stderr_log": "run-20261216T085140Z-ea39dfa5_a1_axon_05_test.stderr.log",
+          "stdout_sha256": "cea3acc8edb3b7dd28a52bd7cd0773e92738ec93a7a910d6bdea45f5ac16092d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "metrics": {
+            "metric_type": "minitest",
+            "parsed": true,
+            "runs": 13,
+            "assertions": 413,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  },
+  "signature": {
+    "algorithm": "HMAC-SHA256",
+    "key_id": "evd18-independent-runner-local-v1",
+    "origin": "independent_runner",
+    "payload_sha256": "53be3ddad11c5b4424f7bd2be8576876c815b394e81910b2e45703adf58cfde6",
+    "hmac_sha256": "f998e53cecf83102782aa9bf55235ed4c97c61f897b4869bb1e0ad5c9ada6461"
+  }
+}

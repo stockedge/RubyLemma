@@ -1,0 +1,1520 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-13T03:17:39Z",
+  "host": {
+    "platform": "x64-mingw-ucrt",
+    "ruby_version": "3.4.13",
+    "note": "Observed on the machine that generated this file; absence is reported as blocked, never as a pass."
+  },
+  "languages": [
+    {
+      "ml50_id": "ML50-L01",
+      "toolchain": "CPython",
+      "target_version": "3.13",
+      "probe": {
+        "command": [
+          "python",
+          "--version"
+        ],
+        "exit_code": 1,
+        "stdout": "No global/local python version has been set yet. Please set the global/local version by typing:\npyenv global 3.7.4\npyenv local 3.7.4\n",
+        "stderr": "",
+        "stdout_sha256": "c6ba1d73ef2999c0634bc2195ff53abd000cec24ff7883e08c3623421929816c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L02",
+      "toolchain": "GCC",
+      "target_version": "14.0",
+      "probe": {
+        "command": [
+          "gcc",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "stderr": "",
+        "stdout_sha256": "9eaa578e330ee4eed357f0a1474867ea6a92a5c0e2a2736d3cd6a645a8f0f1d3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "16.1.0",
+      "compatible": true,
+      "reason": "probe succeeded and the version satisfies the declared minimum",
+      "status": "available",
+      "quickstart": {
+        "status": "passed",
+        "reason": null,
+        "exit_code": 0,
+        "stdout": "ML50_OK\n",
+        "stderr": "",
+        "expected_stdout": "ML50_OK\n",
+        "negative_control": {
+          "status": "detected",
+          "expected_stdout": "ML50_NOT_OK\n",
+          "observed_stdout": "ML50_OK\n",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L03",
+      "toolchain": "G++",
+      "target_version": "14.0",
+      "probe": {
+        "command": [
+          "g++",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "stderr": "",
+        "stdout_sha256": "f1b82566bd4c2aaaf60914cbb5f12181c8f5fe86f579f2413687c768c0990662",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "16.1.0",
+      "compatible": true,
+      "reason": "probe succeeded and the version satisfies the declared minimum",
+      "status": "available",
+      "quickstart": {
+        "status": "passed",
+        "reason": null,
+        "exit_code": 0,
+        "stdout": "ML50_OK\n",
+        "stderr": "",
+        "expected_stdout": "ML50_OK\n",
+        "negative_control": {
+          "status": "detected",
+          "expected_stdout": "ML50_NOT_OK\n",
+          "observed_stdout": "ML50_OK\n",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L04",
+      "toolchain": "OpenJDK javac",
+      "target_version": "21.0.0",
+      "probe": {
+        "command": [
+          "javac",
+          "-version"
+        ],
+        "exit_code": 0,
+        "stdout": "javac 21.0.12.1\n",
+        "stderr": "",
+        "stdout_sha256": "2df6b9c76e710158266aeaae8f3578eaed8ddd747a2272483506ad9a8a5e644a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "21.0.12.1",
+      "compatible": true,
+      "reason": "probe succeeded and the version satisfies the declared minimum",
+      "status": "available",
+      "quickstart": {
+        "status": "passed",
+        "reason": null,
+        "exit_code": 0,
+        "stdout": "ML50_OK\n",
+        "stderr": "",
+        "expected_stdout": "ML50_OK\n",
+        "negative_control": {
+          "status": "detected",
+          "expected_stdout": "ML50_NOT_OK\n",
+          "observed_stdout": "ML50_OK\n",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L05",
+      "toolchain": ".NET SDK",
+      "target_version": "8.0.0",
+      "probe": {
+        "command": [
+          "dotnet",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "8.0.424\n",
+        "stderr": "",
+        "stdout_sha256": "d0193537c5fe44c1065f08f75d8ffdaf780e7d451d6fc76ec5792db3960f41cc",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "8.0.424",
+      "compatible": true,
+      "reason": "probe succeeded and the version satisfies the declared minimum",
+      "status": "available",
+      "quickstart": {
+        "status": "not_configured",
+        "reason": "no executable quickstart is checked in for this language",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "not_configured"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L06",
+      "toolchain": "Node.js",
+      "target_version": "22.0.0",
+      "probe": {
+        "command": [
+          "node",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "v24.18.0\n",
+        "stderr": "",
+        "stdout_sha256": "8f9258d5e9da5443c42966a661aee09292b49d1c64e718dcc5f72976500bac48",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "24.18.0",
+      "compatible": true,
+      "reason": "probe succeeded and the version satisfies the declared minimum",
+      "status": "available",
+      "quickstart": {
+        "status": "passed",
+        "reason": null,
+        "exit_code": 0,
+        "stdout": "ML50_OK\n",
+        "stderr": "",
+        "expected_stdout": "ML50_OK\n",
+        "negative_control": {
+          "status": "detected",
+          "expected_stdout": "ML50_NOT_OK\n",
+          "observed_stdout": "ML50_OK\n",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L07",
+      "toolchain": "Visual Basic .NET compiler",
+      "target_version": "16.9",
+      "probe": {
+        "command": [
+          "vbc",
+          "-version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - vbc",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "8b2de93e9d76ff9e3be2c90e76e20c00975b07a2e6d04fa4b0baeca47c5fec39"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L08",
+      "toolchain": "SQLite CLI",
+      "target_version": "3.46.0",
+      "probe": {
+        "command": [
+          "sqlite3",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - sqlite3",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "3181c15b3f5cfda53268eff3f28a1492f40f338630a8fc12e271926a6023749b"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L09",
+      "toolchain": "Rscript",
+      "target_version": "4.4.0",
+      "probe": {
+        "command": [
+          "R",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - R",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "ef335be247dcdf7edc94ce220574be341ad7f40af70ea97ba587d7b201e38196"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L10",
+      "toolchain": "rustc",
+      "target_version": "1.85.0",
+      "probe": {
+        "command": [
+          "rustc",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "rustc 1.96.1 (31fca3adb 2026-06-26)\n",
+        "stderr": "",
+        "stdout_sha256": "2d65913be579a9932e833cc5a9ec9da203ac9b56868eee0f01b450c929001c40",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "1.96.1",
+      "compatible": true,
+      "reason": "probe succeeded and the version satisfies the declared minimum",
+      "status": "available",
+      "quickstart": {
+        "status": "passed",
+        "reason": null,
+        "exit_code": 0,
+        "stdout": "ML50_OK\n",
+        "stderr": "",
+        "expected_stdout": "ML50_OK\n",
+        "negative_control": {
+          "status": "detected",
+          "expected_stdout": "ML50_NOT_OK\n",
+          "observed_stdout": "ML50_OK\n",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L11",
+      "toolchain": "Free Pascal",
+      "target_version": "3.2.2",
+      "probe": {
+        "command": [
+          "fpc",
+          "-iV"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - fpc",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9a40b459ff3b69f633cb90f327c094724e7a70810e23b4e92574aca0337c8d15"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L12",
+      "toolchain": "Scratch VM (browser, no headless pin)",
+      "target_version": "3.0",
+      "probe": {
+        "command": [],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L13",
+      "toolchain": "PHP CLI",
+      "target_version": "8.3.0",
+      "probe": {
+        "command": [
+          "php",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - php",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "94af3dac02dbeb0b1e93dad43881879528743ed8d203b92c98755293e129b00c"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L14",
+      "toolchain": "Go toolchain",
+      "target_version": "1.23.0",
+      "probe": {
+        "command": [
+          "go",
+          "version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - go",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "a896f30de6fdfd2adfd46a0b33dd5587621a1206405bca4367432501813365b1"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L15",
+      "toolchain": "GFortran",
+      "target_version": "14.0.0",
+      "probe": {
+        "command": [
+          "gfortran",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "stderr": "",
+        "stdout_sha256": "8ea79cc5fe02d9dd4e6a248a4023df0bcd7e71cf21b8983d37f4f10ad272ed95",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "16.1.0",
+      "compatible": true,
+      "reason": "probe succeeded and the version satisfies the declared minimum",
+      "status": "available",
+      "quickstart": {
+        "status": "passed",
+        "reason": null,
+        "exit_code": 0,
+        "stdout": "ML50_OK\n",
+        "stderr": "",
+        "expected_stdout": "ML50_OK\n",
+        "negative_control": {
+          "status": "detected",
+          "expected_stdout": "ML50_NOT_OK\n",
+          "observed_stdout": "ML50_OK\n",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L16",
+      "toolchain": "CRuby",
+      "target_version": "3.3.0",
+      "probe": {
+        "command": [
+          "ruby",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]\n",
+        "stderr": "",
+        "stdout_sha256": "6e97ccf1559f427b69b6a0af1ef1532449128a89e02cabaac0f331e7e0b9a371",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "4.0.10",
+      "compatible": true,
+      "reason": "probe succeeded and the version satisfies the declared minimum",
+      "status": "available",
+      "quickstart": {
+        "status": "passed",
+        "reason": null,
+        "exit_code": 0,
+        "stdout": "ML50_OK\n",
+        "stderr": "",
+        "expected_stdout": "ML50_OK\n",
+        "negative_control": {
+          "status": "detected",
+          "expected_stdout": "ML50_NOT_OK\n",
+          "observed_stdout": "ML50_OK\n",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L17",
+      "toolchain": "Swift toolchain",
+      "target_version": "6.0.0",
+      "probe": {
+        "command": [
+          "swift",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - swift",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "49d6bb493d7696c3d22c33006fe371796c4f5db0cb2f9403dd7eb22279661345"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L18",
+      "toolchain": "Perl",
+      "target_version": "5.40.0",
+      "probe": {
+        "command": [
+          "perl",
+          "-v"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - perl",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "b211242c704a4289e3011d4a38beddfbb0bf9a6658140a83c972a475ee0abe1d"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L19",
+      "toolchain": "GnuCOBOL",
+      "target_version": "3.2.0",
+      "probe": {
+        "command": [
+          "cobc",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - cobc",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "792e6aea45eada547efd41f67fd96f741a837088d2c3cab94b22da6713fd023a"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L20",
+      "toolchain": "GNU as",
+      "target_version": "2.40.0",
+      "probe": {
+        "command": [
+          "as",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "GNU assembler (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r2) 2.46.0.20260210\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-w64-mingw32'.\n",
+        "stderr": "",
+        "stdout_sha256": "985481f0e7f3b2448b208e845b365339391ef00152337ec9c5e00b336fc4325a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "probe succeeded but no version matched \"GNU assembler \\\\(GNU Binutils\\\\) (\\\\d+\\\\.\\\\d+(?:\\\\.\\\\d+)?)\"",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L21",
+      "toolchain": "GNAT",
+      "target_version": "14.0.0",
+      "probe": {
+        "command": [
+          "gnatmake",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - gnatmake",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2e0ade05616a99dc2f9b0b26818aca1362677d15cc5dc84a7480f8cd441207d5"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L22",
+      "toolchain": "VB6 IDE (proprietary, no checked toolchain)",
+      "target_version": "6.0",
+      "probe": {
+        "command": [],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L23",
+      "toolchain": "Clang",
+      "target_version": "18.0.0",
+      "probe": {
+        "command": [
+          "clang",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - clang",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "98ff7b852f95d1d28120f64023550f6eae70ed3eaba2e5bbaea84b468cde4c2c"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L24",
+      "toolchain": "SAS 9.4 (proprietary, no checked toolchain)",
+      "target_version": "9.4",
+      "probe": {
+        "command": [],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L25",
+      "toolchain": "MATLAB",
+      "target_version": "24.2.0",
+      "probe": {
+        "command": [
+          "matlab",
+          "-batch",
+          "disp(version)"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - matlab",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "372cec56cf564094545267755cf26d703417bafdbb9ade79e02defe3e040a4ba"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L26",
+      "toolchain": "Julia",
+      "target_version": "1.11.0",
+      "probe": {
+        "command": [
+          "julia",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - julia",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "1f5485e317f1c373a7f4bae3629ce1126d556b40e00499f15d9b8e8f63d9d2e5"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L27",
+      "toolchain": "SQL*Plus",
+      "target_version": "23.0.0",
+      "probe": {
+        "command": [
+          "sqlplus",
+          "-V"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - sqlplus",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "fe997707dc18134e33a1bed319889bb0733f8d2f2e9960825c6028caf48cb2fe"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L28",
+      "toolchain": "Kotlin compiler",
+      "target_version": "2.1.0",
+      "probe": {
+        "command": [
+          "kotlinc",
+          "-version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - kotlinc",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "3b63a4d67e43841ff18b858f9ed2bc3e42a1b6e6a5e74e392ac8ee0df5a23b88"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L29",
+      "toolchain": "OCaml",
+      "target_version": "5.3.0",
+      "probe": {
+        "command": [
+          "ocaml",
+          "-version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - ocaml",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "cbf99d0de7f90fe876333786a2266d59a7a030ef42fe416a0b214d8eb63b3e19"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L30",
+      "toolchain": "sqlcmd",
+      "target_version": "16.0.0",
+      "probe": {
+        "command": [
+          "sqlcmd",
+          "-?"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - sqlcmd",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "f15dc4fc3359a364a4cb0db527f22407e3d3dee4131c23a8db794d6072b05a1d"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L31",
+      "toolchain": "LabVIEW 2024 (proprietary, no checked toolchain)",
+      "target_version": "2024.0",
+      "probe": {
+        "command": [],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L32",
+      "toolchain": "Dart SDK",
+      "target_version": "3.6.0",
+      "probe": {
+        "command": [
+          "dart",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - dart",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "b4b9542cc8a1fea2b51413205d11c3d3746a023614b99907d109a84b8357de11"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L33",
+      "toolchain": "Caml Light",
+      "target_version": "0.75",
+      "probe": {
+        "command": [
+          "camlc",
+          "-version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - camlc",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "d54884d98ac33afb948b43bc6123b7608f37f38ff6e3253a1bcc17769f4c6fcb"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L34",
+      "toolchain": "Lua",
+      "target_version": "5.4.0",
+      "probe": {
+        "command": [
+          "lua",
+          "-v"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - lua",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "5bb45ed5595afdf34bf464287243f1b1a8d4f98b35049f644d0f5ce4515c1f30"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L35",
+      "toolchain": "GameMaker runtime (proprietary, no headless pin)",
+      "target_version": "2024.0",
+      "probe": {
+        "command": [],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L36",
+      "toolchain": "GHDL",
+      "target_version": "4.1.0",
+      "probe": {
+        "command": [
+          "ghdl",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - ghdl",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "b7dd4477f6e5f13ad6a1319d062abdcb712451f85a4f50bafeda72a6eb8a8e7c"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L37",
+      "toolchain": "SWI-Prolog",
+      "target_version": "9.2.0",
+      "probe": {
+        "command": [
+          "swipl",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - swipl",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "628d09b786bb82bea8450c01f929619832ce6a77bdcc58136b645edd81d7d4a2"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L38",
+      "toolchain": "SAP ABAP Platform (proprietary, no checked toolchain)",
+      "target_version": "2023.0",
+      "probe": {
+        "command": [],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L39",
+      "toolchain": "PowerShell",
+      "target_version": "7.4.0",
+      "probe": {
+        "command": [
+          "powershell",
+          "-NoProfile",
+          "-Command",
+          "$PSVersionTable.PSVersion.ToString()"
+        ],
+        "exit_code": 0,
+        "stdout": "5.1.26100.10248\n",
+        "stderr": "",
+        "stdout_sha256": "199e348694c251631a1b0cb94d062b32e2cca9084eb88b37916d8e53f829037f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "5.1.26100",
+      "compatible": false,
+      "reason": "observed 5.1.26100 is below the declared minimum 7.4.0",
+      "status": "version_mismatch",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain version is below the declared minimum",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "ML50_OK\n",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L40",
+      "toolchain": "SBCL",
+      "target_version": "2.4.0",
+      "probe": {
+        "command": [
+          "sbcl",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - sbcl",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2adbf607ad8d446deebbd259f1749a2f190231013f9e944634c4d58cfc90f29d"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L41",
+      "toolchain": "Zig",
+      "target_version": "0.14.0",
+      "probe": {
+        "command": [
+          "zig",
+          "version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - zig",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "0e1260211192a82eaa67ad393b49a04eda5c53592f76ea63e7deab6d1cd605df"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L42",
+      "toolchain": "Windows Script Host VBScript",
+      "target_version": "5.8.0",
+      "probe": {
+        "command": [
+          "cscript",
+          "//nologo",
+          "{root}/rails_formal/ml50/quickstarts/vbscript/probe.vbs"
+        ],
+        "exit_code": 0,
+        "stdout": "VBScript 10.8.16384\n",
+        "stderr": "",
+        "stdout_sha256": "56fff41dac44adaedaee446693bab5388def435786ec38d87dcd5f44e767ec4c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": "10.8.16384",
+      "compatible": true,
+      "reason": "probe succeeded and the version satisfies the declared minimum",
+      "status": "available",
+      "quickstart": {
+        "status": "passed",
+        "reason": null,
+        "exit_code": 0,
+        "stdout": "ML50_OK\n",
+        "stderr": "",
+        "expected_stdout": "ML50_OK\n",
+        "negative_control": {
+          "status": "detected",
+          "expected_stdout": "ML50_NOT_OK\n",
+          "observed_stdout": "ML50_OK\n",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L43",
+      "toolchain": "DMD",
+      "target_version": "2.111.0",
+      "probe": {
+        "command": [
+          "dmd",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - dmd",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "1c82e365a1531dea5bc2d1a3351a136b3f4058a127d824b178439f3b2e24bde0"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L44",
+      "toolchain": "TypeScript compiler",
+      "target_version": "5.7.0",
+      "probe": {
+        "command": [
+          "tsc",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - tsc",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "31d3557b7f418f662933fe3018fc6a67264486eef3bed8e30e51d94e45fd26cb"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L45",
+      "toolchain": "tcsh",
+      "target_version": "6.24.0",
+      "probe": {
+        "command": [
+          "csh",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - csh",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "83747fe17d4669dba0a2625439a66317b39d0e5502be41059e9a942e8e15772a"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L46",
+      "toolchain": "Dynamics 365 X++ (proprietary, no checked toolchain)",
+      "target_version": "10.0",
+      "probe": {
+        "command": [],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L47",
+      "toolchain": "OpenPLC runtime (not pinned)",
+      "target_version": "3.0",
+      "probe": {
+        "command": [],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L48",
+      "toolchain": "GHC",
+      "target_version": "9.10.0",
+      "probe": {
+        "command": [
+          "ghc",
+          "--version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - ghc",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "c0f1a10b251629af49b02e5ddb7c4e289712fd038474053dd63c762206d27b3d"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L49",
+      "toolchain": "Scala",
+      "target_version": "3.6.0",
+      "probe": {
+        "command": [
+          "scala",
+          "-version"
+        ],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "No such file or directory - scala",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "7a28a0d7f32ca557fb72dbe9aea8678e83453d69b46ccff8a50dab5466b5fba1"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "ml50_id": "ML50-L50",
+      "toolchain": "Visual FoxPro 9 (proprietary, no checked toolchain)",
+      "target_version": "9.0",
+      "probe": {
+        "command": [],
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed_version": null,
+      "compatible": false,
+      "reason": "no declared probe command executed successfully",
+      "status": "blocked",
+      "quickstart": {
+        "status": "blocked",
+        "reason": "toolchain is not available",
+        "exit_code": null,
+        "stdout": "",
+        "expected_stdout": "",
+        "negative_control": {
+          "status": "blocked"
+        }
+      }
+    }
+  ]
+}

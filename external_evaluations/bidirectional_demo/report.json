@@ -1,0 +1,1703 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_bidirectional_demo",
+  "source": "neutral fixtures in this repository",
+  "artifacts": {
+    "ruby_to_lean_source": {
+      "path": "import_examples/paid_leave.rb",
+      "exists": true,
+      "sha256": "103a07368c05b4bae4a1fdcebd6ad4ac4eba19597020d4f0456ab1ad4cfcead0",
+      "sha256_lf": "103a07368c05b4bae4a1fdcebd6ad4ac4eba19597020d4f0456ab1ad4cfcead0"
+    },
+    "ruby_to_lean_rbs": {
+      "path": "import_examples/paid_leave.rbs",
+      "exists": true,
+      "sha256": "0b14e660cbc7bd393056cef8fb3f29569cb3511bd47309522ca49f635140fdf6",
+      "sha256_lf": "0b14e660cbc7bd393056cef8fb3f29569cb3511bd47309522ca49f635140fdf6"
+    },
+    "generated_lean": {
+      "path": "ImportedExamples/PaidLeave.lean",
+      "exists": true,
+      "sha256": "f599fbe0734a4926312df3ed73b054035005707b3b9ca449a879599bb838dea9",
+      "sha256_lf": "f599fbe0734a4926312df3ed73b054035005707b3b9ca449a879599bb838dea9"
+    },
+    "generated_lean_proofs": {
+      "path": "ImportedExamples/PaidLeaveProofs.lean",
+      "exists": true,
+      "sha256": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad",
+      "sha256_lf": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad"
+    },
+    "policy_features_source": {
+      "path": "import_examples/policy_features.rb",
+      "exists": true,
+      "sha256": "a399615a614471024fb6b036bb460e4b39e9c5911489f95c77876502a7d60e37",
+      "sha256_lf": "a399615a614471024fb6b036bb460e4b39e9c5911489f95c77876502a7d60e37"
+    },
+    "policy_features_generated_lean": {
+      "path": "ImportedExamples/PolicyFeatures.lean",
+      "exists": true,
+      "sha256": "4474bd55f782906271e4579e5ed76d976d3e6c24f45d1d0b9ca70f42b2984949",
+      "sha256_lf": "4474bd55f782906271e4579e5ed76d976d3e6c24f45d1d0b9ca70f42b2984949"
+    },
+    "lean_to_ruby_leave_sample": {
+      "path": "rails_example/app/verified/paid_leave.rb",
+      "exists": true,
+      "sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+      "sha256_lf": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407"
+    },
+    "lean_to_ruby_authorization_sample": {
+      "path": "rails_example/app/verified/authorization.rb",
+      "exists": true,
+      "sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+      "sha256_lf": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f"
+    },
+    "lean_authorization_proofs": {
+      "path": "Examples/Authorization.lean",
+      "exists": true,
+      "sha256": "f63794fad92e1fe226ca79846ed9c6411dc455397ab62c8be72fbb6ffca48a11",
+      "sha256_lf": "f63794fad92e1fe226ca79846ed9c6411dc455397ab62c8be72fbb6ffca48a11"
+    }
+  },
+  "cores": [
+    {
+      "schema_version": 1,
+      "kind": "rails_formal_dual_path_evaluation",
+      "spec_id": "paid-leave-reduced-spec",
+      "spec": {
+        "path": "test/fixtures/evaluation/bidirectional/paid_leave.json",
+        "sha256": "df3e109a0e784a1326ce1bfcf443bb78dd1c28132541429b0bae7dbf5dbf0373",
+        "file_sha256": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+        "spec_id": "paid-leave-reduced-spec",
+        "property_ids": [
+          "remaining-nonnegative",
+          "remaining-bounded",
+          "carryover-bounded",
+          "request-within-balance",
+          "balance-after-nonnegative"
+        ],
+        "property_theorems": [
+          "PaidLeave.remaining_nonneg",
+          "PaidLeave.remaining_le_total",
+          "PaidLeave.carryover_le_cap",
+          "PaidLeave.can_request_within_balance",
+          "PaidLeave.balance_after_request_nonneg"
+        ],
+        "input_domain_sha256": "f4265ba576f169ef408933a2b2ba16f13c523ed5cae863a30d45111336ddd943"
+      },
+      "run_id": "6d3916bc-f789-4015-8f65-7e7be68084fb",
+      "claim": {
+        "id": "paid-leave-calculation",
+        "property": "Remaining leave is non-negative and bounded by the total; carryover is bounded by the cap and unused days; an unblocked request is possible only for a positive request within the remaining balance; the balance after a request never exceeds the previous remaining balance.",
+        "scope": "Neutral paid-leave calculation imported from RBS-typed Ruby; bounded input vectors, no Rails controller, database, or arbitrary Ruby."
+      },
+      "paths": {
+        "compiler_free": {
+          "id": "compiler_free",
+          "role": "original Ruby source executed directly",
+          "boundary": "No compiler or runtime guard: Ruby receives its normal Integer/Bool arguments.",
+          "artifact": {
+            "path": "import_examples/paid_leave.rb",
+            "exists": true,
+            "sha256": "103a07368c05b4bae4a1fdcebd6ad4ac4eba19597020d4f0456ab1ad4cfcead0",
+            "sha256_lf": "103a07368c05b4bae4a1fdcebd6ad4ac4eba19597020d4f0456ab1ad4cfcead0",
+            "pin": "103a07368c05b4bae4a1fdcebd6ad4ac4eba19597020d4f0456ab1ad4cfcead0",
+            "stale": false
+          },
+          "harness": {
+            "path": "test/fixtures/evaluation/bidirectional/harness_paid_leave_source.rb",
+            "exists": true,
+            "sha256": "d102d27858ea4cfe22b8f9b17855bfa9c054681d1bbbe9500b7461eb140500a9",
+            "sha256_lf": "d102d27858ea4cfe22b8f9b17855bfa9c054681d1bbbe9500b7461eb140500a9",
+            "pin": "d102d27858ea4cfe22b8f9b17855bfa9c054681d1bbbe9500b7461eb140500a9",
+            "stale": false
+          },
+          "theorem_links": {
+            "required": [],
+            "missing": [],
+            "header_linked": true
+          },
+          "status": "ok",
+          "results": [
+            {
+              "id": "rem-1",
+              "value": 7
+            },
+            {
+              "id": "rem-2",
+              "value": 0
+            },
+            {
+              "id": "rem-3",
+              "value": 0
+            },
+            {
+              "id": "carry-1",
+              "value": 3
+            },
+            {
+              "id": "carry-2",
+              "value": 2
+            },
+            {
+              "id": "carry-3",
+              "value": 0
+            },
+            {
+              "id": "carry-4",
+              "value": 0
+            },
+            {
+              "id": "request-1",
+              "value": true
+            },
+            {
+              "id": "request-2",
+              "value": false
+            },
+            {
+              "id": "request-3",
+              "value": false
+            },
+            {
+              "id": "request-4",
+              "value": false
+            },
+            {
+              "id": "balance-1",
+              "value": 3
+            },
+            {
+              "id": "balance-2",
+              "value": 2
+            }
+          ],
+          "command": [
+            "ruby",
+            "-w",
+            "test/fixtures/evaluation/bidirectional/harness_paid_leave_source.rb",
+            "import_examples/paid_leave.rb",
+            "<tmp>/vectors.json"
+          ],
+          "exit_status": 0,
+          "stdout_sha256": "eadc3de23a1b521ccae524baef544f8c175540e4c560555d738a919fd1d9ee1b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "error": null,
+          "execution": {
+            "kind": "rails_formal_path_execution_attestation",
+            "run_id": "6d3916bc-f789-4015-8f65-7e7be68084fb/compiler_free",
+            "path_id": "compiler_free",
+            "spec": {
+              "path": "test/fixtures/evaluation/bidirectional/paid_leave.json",
+              "spec_id": "paid-leave-reduced-spec",
+              "sha256": "df3e109a0e784a1326ce1bfcf443bb78dd1c28132541429b0bae7dbf5dbf0373",
+              "file_sha256": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+              "property_ids": [
+                "remaining-nonnegative",
+                "remaining-bounded",
+                "carryover-bounded",
+                "request-within-balance",
+                "balance-after-nonnegative"
+              ],
+              "property_theorems": [
+                "PaidLeave.remaining_nonneg",
+                "PaidLeave.remaining_le_total",
+                "PaidLeave.carryover_le_cap",
+                "PaidLeave.can_request_within_balance",
+                "PaidLeave.balance_after_request_nonneg"
+              ]
+            },
+            "input_domain": {
+              "full_vectors_sha256": "f4265ba576f169ef408933a2b2ba16f13c523ed5cae863a30d45111336ddd943",
+              "vectors_sha256": "7eaaa342bfcbd6dbfe1cbbae00d3f4a888b1c73d7bbf856ba954268f28e5182d",
+              "vector_ids": [
+                "rem-1",
+                "rem-2",
+                "rem-3",
+                "carry-1",
+                "carry-2",
+                "carry-3",
+                "carry-4",
+                "request-1",
+                "request-2",
+                "request-3",
+                "request-4",
+                "balance-1",
+                "balance-2"
+              ],
+              "precondition_ids": []
+            },
+            "implementation": {
+              "path": "import_examples/paid_leave.rb",
+              "declared_sha256": "103a07368c05b4bae4a1fdcebd6ad4ac4eba19597020d4f0456ab1ad4cfcead0",
+              "sha256": "103a07368c05b4bae4a1fdcebd6ad4ac4eba19597020d4f0456ab1ad4cfcead0",
+              "exists": true
+            },
+            "harness": {
+              "path": "test/fixtures/evaluation/bidirectional/harness_paid_leave_source.rb",
+              "declared_sha256": "d102d27858ea4cfe22b8f9b17855bfa9c054681d1bbbe9500b7461eb140500a9",
+              "sha256": "d102d27858ea4cfe22b8f9b17855bfa9c054681d1bbbe9500b7461eb140500a9",
+              "exists": true
+            },
+            "dependencies": {
+              "ruby": "3.4.13",
+              "ruby_platform": "arm64-darwin25",
+              "lean_toolchain": "leanprover/lean4:v4.36.0",
+              "generated_runtime_version": "3"
+            },
+            "repository": {
+              "commit": "f303933beed79e8a2b16d8d754fd5fabd45a5afb",
+              "dirty": true
+            },
+            "command": [
+              "ruby",
+              "-w",
+              "test/fixtures/evaluation/bidirectional/harness_paid_leave_source.rb",
+              "import_examples/paid_leave.rb",
+              "<tmp>/vectors.json"
+            ],
+            "started_at": "2026-12-24T08:21:34.194769Z",
+            "finished_at": "2026-12-24T08:21:34.258055Z",
+            "exit_status": 0,
+            "path_status": "ok",
+            "lean_check": {
+              "status": "passed",
+              "sha256": "a991d57a8534451a092c7d97384866d899cabdd3058ecf7c33bf53a3f6aaf995",
+              "vectors_proved": 13
+            },
+            "results_sha256": "f0d26bf1da8d9a538f9929d75422ccabd261c593f85c777eed3c60b81ff0f6aa",
+            "stdout_sha256": "eadc3de23a1b521ccae524baef544f8c175540e4c560555d738a919fd1d9ee1b",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_sha256": "37ef2d6e91317e5660f55efc5bdd1af45c9d96c481b377241cd25579bae15c3a"
+          }
+        },
+        "compiler_backed": {
+          "id": "compiler_backed",
+          "role": "Lean-authored core emitted to Ruby by lean_ruby",
+          "boundary": "Generated Ruby + LeanRuntime nat!/Data guards; runtime version is checked by the generated file.",
+          "artifact": {
+            "path": "rails_example/app/verified/paid_leave.rb",
+            "exists": true,
+            "sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+            "sha256_lf": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+            "pin": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+            "stale": false
+          },
+          "harness": {
+            "path": "test/fixtures/evaluation/bidirectional/harness_paid_leave_generated.rb",
+            "exists": true,
+            "sha256": "8cba7025d13898c9202e8b0a360a2ae50741eb9946510605551e17ad92302ebd",
+            "sha256_lf": "8cba7025d13898c9202e8b0a360a2ae50741eb9946510605551e17ad92302ebd",
+            "pin": "8cba7025d13898c9202e8b0a360a2ae50741eb9946510605551e17ad92302ebd",
+            "stale": false
+          },
+          "theorem_links": {
+            "required": [
+              "Examples.PaidLeave.remainingLeave_le_total",
+              "Examples.PaidLeave.remainingLeave_zero_when_exceeded",
+              "Examples.PaidLeave.carryoverDays_le_cap",
+              "Examples.PaidLeave.carryoverDays_le_unused",
+              "Examples.PaidLeave.approved_never_exceeds_total",
+              "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard"
+            ],
+            "missing": [],
+            "unlisted_in_generated_header": [],
+            "lean_source": "Examples/PaidLeave.lean",
+            "header_linked": true
+          },
+          "status": "ok",
+          "results": [
+            {
+              "id": "rem-1",
+              "value": 7
+            },
+            {
+              "id": "rem-2",
+              "value": 0
+            },
+            {
+              "id": "rem-3",
+              "value": 0
+            },
+            {
+              "id": "carry-1",
+              "value": 3
+            },
+            {
+              "id": "carry-2",
+              "value": 2
+            },
+            {
+              "id": "carry-3",
+              "value": 0
+            },
+            {
+              "id": "carry-4",
+              "value": 0
+            },
+            {
+              "id": "request-1",
+              "value": true
+            },
+            {
+              "id": "request-2",
+              "value": false
+            },
+            {
+              "id": "request-3",
+              "value": false
+            },
+            {
+              "id": "request-4",
+              "value": false
+            },
+            {
+              "id": "balance-1",
+              "value": 3
+            },
+            {
+              "id": "balance-2",
+              "value": 2
+            },
+            {
+              "id": "pre-neg-total",
+              "error": "ArgumentError",
+              "message": "total must be a non-negative Integer (Lean Nat), got a negative Integer"
+            },
+            {
+              "id": "pre-neg-cap",
+              "error": "ArgumentError",
+              "message": "policy.max_carryover must be a non-negative Integer (Lean Nat), got a negative Integer"
+            },
+            {
+              "id": "pre-float-total",
+              "error": "ArgumentError",
+              "message": "total must be a non-negative Integer (Lean Nat), got #<Float>"
+            }
+          ],
+          "command": [
+            "ruby",
+            "-w",
+            "test/fixtures/evaluation/bidirectional/harness_paid_leave_generated.rb",
+            "rails_example/app/verified/paid_leave.rb",
+            "<tmp>/vectors.json"
+          ],
+          "exit_status": 0,
+          "stdout_sha256": "0c760c73a059d48f4acbffca38bf5c7d1a50b6b4cd35cffaddcb569d068c5adc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "error": null,
+          "execution": {
+            "kind": "rails_formal_path_execution_attestation",
+            "run_id": "6d3916bc-f789-4015-8f65-7e7be68084fb/compiler_backed",
+            "path_id": "compiler_backed",
+            "spec": {
+              "path": "test/fixtures/evaluation/bidirectional/paid_leave.json",
+              "spec_id": "paid-leave-reduced-spec",
+              "sha256": "df3e109a0e784a1326ce1bfcf443bb78dd1c28132541429b0bae7dbf5dbf0373",
+              "file_sha256": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+              "property_ids": [
+                "remaining-nonnegative",
+                "remaining-bounded",
+                "carryover-bounded",
+                "request-within-balance",
+                "balance-after-nonnegative"
+              ],
+              "property_theorems": [
+                "PaidLeave.remaining_nonneg",
+                "PaidLeave.remaining_le_total",
+                "PaidLeave.carryover_le_cap",
+                "PaidLeave.can_request_within_balance",
+                "PaidLeave.balance_after_request_nonneg"
+              ]
+            },
+            "input_domain": {
+              "full_vectors_sha256": "f4265ba576f169ef408933a2b2ba16f13c523ed5cae863a30d45111336ddd943",
+              "vectors_sha256": "f4265ba576f169ef408933a2b2ba16f13c523ed5cae863a30d45111336ddd943",
+              "vector_ids": [
+                "rem-1",
+                "rem-2",
+                "rem-3",
+                "carry-1",
+                "carry-2",
+                "carry-3",
+                "carry-4",
+                "request-1",
+                "request-2",
+                "request-3",
+                "request-4",
+                "balance-1",
+                "balance-2",
+                "pre-neg-total",
+                "pre-neg-cap",
+                "pre-float-total"
+              ],
+              "precondition_ids": [
+                "pre-neg-total",
+                "pre-neg-cap",
+                "pre-float-total"
+              ]
+            },
+            "implementation": {
+              "path": "rails_example/app/verified/paid_leave.rb",
+              "declared_sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+              "sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+              "exists": true
+            },
+            "harness": {
+              "path": "test/fixtures/evaluation/bidirectional/harness_paid_leave_generated.rb",
+              "declared_sha256": "8cba7025d13898c9202e8b0a360a2ae50741eb9946510605551e17ad92302ebd",
+              "sha256": "8cba7025d13898c9202e8b0a360a2ae50741eb9946510605551e17ad92302ebd",
+              "exists": true
+            },
+            "dependencies": {
+              "ruby": "3.4.13",
+              "ruby_platform": "arm64-darwin25",
+              "lean_toolchain": "leanprover/lean4:v4.36.0",
+              "generated_runtime_version": "3"
+            },
+            "repository": {
+              "commit": "f303933beed79e8a2b16d8d754fd5fabd45a5afb",
+              "dirty": true
+            },
+            "command": [
+              "ruby",
+              "-w",
+              "test/fixtures/evaluation/bidirectional/harness_paid_leave_generated.rb",
+              "rails_example/app/verified/paid_leave.rb",
+              "<tmp>/vectors.json"
+            ],
+            "started_at": "2026-12-24T08:21:34.336624Z",
+            "finished_at": "2026-12-24T08:21:34.398754Z",
+            "exit_status": 0,
+            "path_status": "ok",
+            "lean_check": {
+              "status": "passed",
+              "sha256": "a991d57a8534451a092c7d97384866d899cabdd3058ecf7c33bf53a3f6aaf995",
+              "vectors_proved": 13
+            },
+            "results_sha256": "8c95f554663397efac2772063785529d4d2b78503943d24ce2d5cdf56a0f345e",
+            "stdout_sha256": "0c760c73a059d48f4acbffca38bf5c7d1a50b6b4cd35cffaddcb569d068c5adc",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_sha256": "2c6631480e79c8ad3c3414aadcd019860715a782240857eeec697f169c3a1972"
+          }
+        }
+      },
+      "runtime": {
+        "status": "equivalent",
+        "vectors_checked": 13,
+        "preconditions_checked": 3,
+        "mismatches": [],
+        "precondition_failures": [],
+        "path_count": 2
+      },
+      "lean": {
+        "status": "passed",
+        "checks": [
+          {
+            "status": "passed",
+            "exit_status": 0,
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "PaidLeaveProofs.lean"
+            ],
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_error": null,
+            "file": "ImportedExamples/PaidLeaveProofs.lean",
+            "sha256": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad"
+          },
+          {
+            "status": "passed",
+            "exit_status": 0,
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "vectors.lean"
+            ],
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_error": null,
+            "kind": "generated_vectors",
+            "proved": 13,
+            "vector_ids": [
+              "rem-1",
+              "rem-2",
+              "rem-3",
+              "carry-1",
+              "carry-2",
+              "carry-3",
+              "carry-4",
+              "request-1",
+              "request-2",
+              "request-3",
+              "request-4",
+              "balance-1",
+              "balance-2"
+            ]
+          }
+        ],
+        "vectors_proved": 13,
+        "files_checked": 1
+      },
+      "guarantee_scope": {
+        "transformations": [
+          {
+            "id": "ruby-to-lean-import",
+            "status": "tested",
+            "theorem": "LeanRuby.RubyImport.imported_sound",
+            "scope": "Prism/RBS frontend; imported_sound is per-module translation validation, not a parser proof."
+          },
+          {
+            "id": "core-to-ruby",
+            "status": "proved",
+            "theorem": "LeanRuby.CoreToRuby.compileProg_sound",
+            "scope": "The Core AST to Ruby AST step; printer output remains tested."
+          }
+        ],
+        "runtime": [
+          {
+            "id": "lean-runtime-guards",
+            "status": "tested",
+            "scope": "LeanRuntime nat!/Data/version guards are boundary tests, not kernel proofs."
+          },
+          {
+            "id": "ruby-version",
+            "status": "contract",
+            "scope": "Generated code requires Ruby >= 3.2 and the generated runtime version 3."
+          }
+        ],
+        "dependency_contracts": [
+          {
+            "id": "rbs-signatures",
+            "status": "tested",
+            "scope": "The importer consumes the checked-in RBS signatures; missing or widened signatures are rejected."
+          }
+        ],
+        "unsupported": [
+          "loops, recursion, exceptions, mutable receiver state, and unmodeled stdlib behavior",
+          "arbitrary CRuby integer/encoding/resource semantics outside the imported subset",
+          "Rails controllers, ActiveRecord, and database behavior"
+        ],
+        "unproved_count": 4
+      },
+      "comparison": {
+        "comprehension": {
+          "status": "not_measured",
+          "note": "A human/agent comprehension study is external; no claim is inferred from artifact size."
+        },
+        "assurance_strength": [
+          {
+            "approach": "compiler_free",
+            "level": "S2",
+            "basis": "Differential execution of the original Ruby on recorded vectors."
+          },
+          {
+            "approach": "compiler_backed",
+            "level": "S3",
+            "basis": "Kernel-checked Lean core plus tested printer/runtime, conditional on the listed contracts."
+          }
+        ],
+        "defect_detection": {
+          "compiler_free": {
+            "status": "not_measured",
+            "basis": "Only recorded vectors; no mutation run is claimed here."
+          },
+          "compiler_backed": {
+            "status": "not_measured",
+            "basis": "Lean can refute the modeled property, but a mutation study is external."
+          }
+        },
+        "note": "Comprehension and human review stay external unless a measured study is supplied; the report never infers them from code size."
+      },
+      "status": "verified_bounded",
+      "dependencies": {
+        "ruby": "3.4.13",
+        "ruby_platform": "arm64-darwin25",
+        "lean_toolchain": "leanprover/lean4:v4.36.0",
+        "generated_runtime_version": "3"
+      },
+      "repository": {
+        "commit": "f303933beed79e8a2b16d8d754fd5fabd45a5afb",
+        "dirty": true
+      },
+      "limitations": [
+        "Equivalence is claimed only over the recorded vectors and the reduced spec, not over arbitrary Ruby or arbitrary inputs.",
+        "A runtime match is differential evidence; only the Lean result is kernel-checked, and only within the imported/generated subset.",
+        "Generated code depends on the printer/runtime guards; those remain tested or contract boundaries and are listed in guarantee_scope.",
+        "Unsupported Ruby, Gem, DB, and OS behavior is not silently promoted to proved."
+      ],
+      "spec_path": "test/fixtures/evaluation/bidirectional/paid_leave.json"
+    },
+    {
+      "schema_version": 1,
+      "kind": "rails_formal_dual_path_evaluation",
+      "spec_id": "neutral-authorization-reduced-spec",
+      "spec": {
+        "path": "test/fixtures/evaluation/bidirectional/authorization.json",
+        "sha256": "e3816b3e0bd98c5e84c3836780ab3831531bfebdc829c4f671923298d611f8e9",
+        "file_sha256": "b576be909139a90b7410d95bf9194818ea3051f4630870ed52bc71e7660a44b7",
+        "spec_id": "neutral-authorization-reduced-spec",
+        "property_ids": [
+          "admin-read",
+          "archived-not-approved",
+          "manager-limit",
+          "member-cannot-approve",
+          "no-self-approval",
+          "manager-other-department"
+        ],
+        "property_theorems": [
+          "Examples.Authorization.admin_can_always_read",
+          "Examples.Authorization.archived_cannot_be_approved",
+          "Examples.Authorization.manager_can_approve_up_to_limit",
+          "Examples.Authorization.member_cannot_approve",
+          "Examples.Authorization.leave_requester_cannot_approve_own_request",
+          "Examples.Authorization.leave_manager_of_other_department_cannot_approve"
+        ],
+        "input_domain_sha256": "0bfb36916ea1794cd11fb9ece074a2fcfdabde60e940b4b9c34f64e744b1338c"
+      },
+      "run_id": "4e8d9caa-245c-4310-9428-ec5e6c42d00a",
+      "claim": {
+        "id": "authorization-decisions",
+        "property": "Document authorization follows the reduced role/action/resource rules, and leave approval excludes self-approval, member approval, and cross-department manager approval.",
+        "scope": "Modeled Role/Action/Resource/LeaveParty values with canonical UTF-8 departments and Nat employee ids; not controllers, ActiveRecord, or arbitrary Ruby."
+      },
+      "paths": {
+        "compiler_free": {
+          "id": "compiler_free",
+          "role": "independent hand-written Ruby reference",
+          "boundary": "No Lean and no generated code; decisions are computed from the reduced spec directly.",
+          "artifact": {
+            "path": "test/fixtures/evaluation/bidirectional/authorization_reference.rb",
+            "exists": true,
+            "sha256": "2b5f40b64346d9c37bb089bc83159272721a33da60307fcaf127bc56d0a473f5",
+            "sha256_lf": "2b5f40b64346d9c37bb089bc83159272721a33da60307fcaf127bc56d0a473f5",
+            "pin": "2b5f40b64346d9c37bb089bc83159272721a33da60307fcaf127bc56d0a473f5",
+            "stale": false
+          },
+          "harness": {
+            "path": "test/fixtures/evaluation/bidirectional/harness_authorization_reference.rb",
+            "exists": true,
+            "sha256": "2a8740fb48e33869705d45b3bbc99427119560966be62679072eb9b4abb6f921",
+            "sha256_lf": "2a8740fb48e33869705d45b3bbc99427119560966be62679072eb9b4abb6f921",
+            "pin": "2a8740fb48e33869705d45b3bbc99427119560966be62679072eb9b4abb6f921",
+            "stale": false
+          },
+          "theorem_links": {
+            "required": [],
+            "missing": [],
+            "header_linked": true
+          },
+          "status": "ok",
+          "results": [
+            {
+              "id": "admin-read-archived",
+              "value": true
+            },
+            {
+              "id": "admin-approve-archived",
+              "value": false
+            },
+            {
+              "id": "manager-read-same",
+              "value": true
+            },
+            {
+              "id": "manager-read-other",
+              "value": false
+            },
+            {
+              "id": "manager-approve-limit",
+              "value": true
+            },
+            {
+              "id": "manager-approve-above-limit",
+              "value": false
+            },
+            {
+              "id": "manager-approve-archived",
+              "value": false
+            },
+            {
+              "id": "member-read-same",
+              "value": true
+            },
+            {
+              "id": "member-read-archived",
+              "value": false
+            },
+            {
+              "id": "member-approve",
+              "value": false
+            },
+            {
+              "id": "member-delete",
+              "value": false
+            },
+            {
+              "id": "manager-delete",
+              "value": false
+            },
+            {
+              "id": "leave-admin-approves-member",
+              "value": true
+            },
+            {
+              "id": "leave-no-self-approval",
+              "value": false
+            },
+            {
+              "id": "leave-manager-same-dept",
+              "value": true
+            },
+            {
+              "id": "leave-manager-other-dept",
+              "value": false
+            },
+            {
+              "id": "leave-member-cannot-approve",
+              "value": false
+            },
+            {
+              "id": "leave-manager-cannot-approve-manager",
+              "value": false
+            },
+            {
+              "id": "leave-owner-view-self",
+              "value": true
+            }
+          ],
+          "command": [
+            "ruby",
+            "-w",
+            "test/fixtures/evaluation/bidirectional/harness_authorization_reference.rb",
+            "test/fixtures/evaluation/bidirectional/authorization_reference.rb",
+            "<tmp>/vectors.json"
+          ],
+          "exit_status": 0,
+          "stdout_sha256": "d1d62651ab6fdea36c9089fc6bff07309915955f6a188620d64724dfe4c27cb1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "error": null,
+          "execution": {
+            "kind": "rails_formal_path_execution_attestation",
+            "run_id": "4e8d9caa-245c-4310-9428-ec5e6c42d00a/compiler_free",
+            "path_id": "compiler_free",
+            "spec": {
+              "path": "test/fixtures/evaluation/bidirectional/authorization.json",
+              "spec_id": "neutral-authorization-reduced-spec",
+              "sha256": "e3816b3e0bd98c5e84c3836780ab3831531bfebdc829c4f671923298d611f8e9",
+              "file_sha256": "b576be909139a90b7410d95bf9194818ea3051f4630870ed52bc71e7660a44b7",
+              "property_ids": [
+                "admin-read",
+                "archived-not-approved",
+                "manager-limit",
+                "member-cannot-approve",
+                "no-self-approval",
+                "manager-other-department"
+              ],
+              "property_theorems": [
+                "Examples.Authorization.admin_can_always_read",
+                "Examples.Authorization.archived_cannot_be_approved",
+                "Examples.Authorization.manager_can_approve_up_to_limit",
+                "Examples.Authorization.member_cannot_approve",
+                "Examples.Authorization.leave_requester_cannot_approve_own_request",
+                "Examples.Authorization.leave_manager_of_other_department_cannot_approve"
+              ]
+            },
+            "input_domain": {
+              "full_vectors_sha256": "0bfb36916ea1794cd11fb9ece074a2fcfdabde60e940b4b9c34f64e744b1338c",
+              "vectors_sha256": "2bd479a2e4171a569c7e3607cf4b6f3f239e5cf361d65b3196a161307786774d",
+              "vector_ids": [
+                "admin-read-archived",
+                "admin-approve-archived",
+                "manager-read-same",
+                "manager-read-other",
+                "manager-approve-limit",
+                "manager-approve-above-limit",
+                "manager-approve-archived",
+                "member-read-same",
+                "member-read-archived",
+                "member-approve",
+                "member-delete",
+                "manager-delete",
+                "leave-admin-approves-member",
+                "leave-no-self-approval",
+                "leave-manager-same-dept",
+                "leave-manager-other-dept",
+                "leave-member-cannot-approve",
+                "leave-manager-cannot-approve-manager",
+                "leave-owner-view-self"
+              ],
+              "precondition_ids": []
+            },
+            "implementation": {
+              "path": "test/fixtures/evaluation/bidirectional/authorization_reference.rb",
+              "declared_sha256": "2b5f40b64346d9c37bb089bc83159272721a33da60307fcaf127bc56d0a473f5",
+              "sha256": "2b5f40b64346d9c37bb089bc83159272721a33da60307fcaf127bc56d0a473f5",
+              "exists": true
+            },
+            "harness": {
+              "path": "test/fixtures/evaluation/bidirectional/harness_authorization_reference.rb",
+              "declared_sha256": "2a8740fb48e33869705d45b3bbc99427119560966be62679072eb9b4abb6f921",
+              "sha256": "2a8740fb48e33869705d45b3bbc99427119560966be62679072eb9b4abb6f921",
+              "exists": true
+            },
+            "dependencies": {
+              "ruby": "3.4.13",
+              "ruby_platform": "arm64-darwin25",
+              "lean_toolchain": "leanprover/lean4:v4.36.0",
+              "generated_runtime_version": "3"
+            },
+            "repository": {
+              "commit": "f303933beed79e8a2b16d8d754fd5fabd45a5afb",
+              "dirty": true
+            },
+            "command": [
+              "ruby",
+              "-w",
+              "test/fixtures/evaluation/bidirectional/harness_authorization_reference.rb",
+              "test/fixtures/evaluation/bidirectional/authorization_reference.rb",
+              "<tmp>/vectors.json"
+            ],
+            "started_at": "2026-12-24T08:21:35.512491Z",
+            "finished_at": "2026-12-24T08:21:35.585212Z",
+            "exit_status": 0,
+            "path_status": "ok",
+            "lean_check": {
+              "status": "passed",
+              "sha256": "bcda422fda3b7887d660e6c64a6df14a6a0aee6321ba7a053527256b90f4fb65",
+              "vectors_proved": 19
+            },
+            "results_sha256": "03d557af87bb37d53db3670b8983b7851a0247a74a4c30dfc77f80e0d520f314",
+            "stdout_sha256": "d1d62651ab6fdea36c9089fc6bff07309915955f6a188620d64724dfe4c27cb1",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_sha256": "1aac52b725724263e3738d55e7b57538b8400283abdfd3a60669d3bfcb804bee"
+          }
+        },
+        "compiler_backed": {
+          "id": "compiler_backed",
+          "role": "Lean-authored authorization core emitted to Ruby by lean_ruby",
+          "boundary": "Generated Ruby + LeanRuntime Data/Nat/String guards; controller and database behavior stay outside this path.",
+          "artifact": {
+            "path": "rails_example/app/verified/authorization.rb",
+            "exists": true,
+            "sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+            "sha256_lf": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+            "pin": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+            "stale": false
+          },
+          "harness": {
+            "path": "test/fixtures/evaluation/bidirectional/harness_authorization_generated.rb",
+            "exists": true,
+            "sha256": "56c7673c8d331de4ea62bb61de7f46b1e03810fee90628e9e220f0324cb06cd6",
+            "sha256_lf": "56c7673c8d331de4ea62bb61de7f46b1e03810fee90628e9e220f0324cb06cd6",
+            "pin": "56c7673c8d331de4ea62bb61de7f46b1e03810fee90628e9e220f0324cb06cd6",
+            "stale": false
+          },
+          "theorem_links": {
+            "required": [
+              "Examples.Authorization.admin_can_always_read",
+              "Examples.Authorization.archived_cannot_be_approved",
+              "Examples.Authorization.leave_manager_cannot_approve_manager_or_admin",
+              "Examples.Authorization.leave_manager_of_other_department_cannot_approve",
+              "Examples.Authorization.leave_manager_of_other_department_cannot_view",
+              "Examples.Authorization.leave_member_cannot_approve",
+              "Examples.Authorization.leave_request_only_by_owner",
+              "Examples.Authorization.leave_requester_cannot_approve_own_request",
+              "Examples.Authorization.manager_can_approve_up_to_limit",
+              "Examples.Authorization.manager_cannot_approve_above_limit",
+              "Examples.Authorization.manager_cannot_delete",
+              "Examples.Authorization.manager_of_other_department_is_denied",
+              "Examples.Authorization.member_cannot_approve",
+              "Examples.Authorization.member_cannot_delete",
+              "Examples.Authorization.member_of_other_department_cannot_read"
+            ],
+            "missing": [],
+            "unlisted_in_generated_header": [],
+            "lean_source": "Examples/Authorization.lean",
+            "header_linked": true
+          },
+          "status": "ok",
+          "results": [
+            {
+              "id": "admin-read-archived",
+              "value": true
+            },
+            {
+              "id": "admin-approve-archived",
+              "value": false
+            },
+            {
+              "id": "manager-read-same",
+              "value": true
+            },
+            {
+              "id": "manager-read-other",
+              "value": false
+            },
+            {
+              "id": "manager-approve-limit",
+              "value": true
+            },
+            {
+              "id": "manager-approve-above-limit",
+              "value": false
+            },
+            {
+              "id": "manager-approve-archived",
+              "value": false
+            },
+            {
+              "id": "member-read-same",
+              "value": true
+            },
+            {
+              "id": "member-read-archived",
+              "value": false
+            },
+            {
+              "id": "member-approve",
+              "value": false
+            },
+            {
+              "id": "member-delete",
+              "value": false
+            },
+            {
+              "id": "manager-delete",
+              "value": false
+            },
+            {
+              "id": "leave-admin-approves-member",
+              "value": true
+            },
+            {
+              "id": "leave-no-self-approval",
+              "value": false
+            },
+            {
+              "id": "leave-manager-same-dept",
+              "value": true
+            },
+            {
+              "id": "leave-manager-other-dept",
+              "value": false
+            },
+            {
+              "id": "leave-member-cannot-approve",
+              "value": false
+            },
+            {
+              "id": "leave-manager-cannot-approve-manager",
+              "value": false
+            },
+            {
+              "id": "leave-owner-view-self",
+              "value": true
+            },
+            {
+              "id": "pre-invalid-role",
+              "error": "ArgumentError",
+              "message": "role must be Role, got #<String bytesize=5>"
+            },
+            {
+              "id": "pre-invalid-archived",
+              "error": "ArgumentError",
+              "message": "res.archived must be a Boolean (Lean Bool), got #<String bytesize=5>"
+            },
+            {
+              "id": "pre-negative-amount",
+              "error": "ArgumentError",
+              "message": "action.amount must be a non-negative Integer (Lean Nat), got a negative Integer"
+            },
+            {
+              "id": "pre-negative-employee-id",
+              "error": "ArgumentError",
+              "message": "actor.employee_id must be a non-negative Integer (Lean Nat), got a negative Integer"
+            }
+          ],
+          "command": [
+            "ruby",
+            "-w",
+            "test/fixtures/evaluation/bidirectional/harness_authorization_generated.rb",
+            "rails_example/app/verified/authorization.rb",
+            "<tmp>/vectors.json"
+          ],
+          "exit_status": 0,
+          "stdout_sha256": "44a25396ccee69d889cc4973e91c7f85b88d37cb714f91345adf9d4ccbcb5532",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "error": null,
+          "execution": {
+            "kind": "rails_formal_path_execution_attestation",
+            "run_id": "4e8d9caa-245c-4310-9428-ec5e6c42d00a/compiler_backed",
+            "path_id": "compiler_backed",
+            "spec": {
+              "path": "test/fixtures/evaluation/bidirectional/authorization.json",
+              "spec_id": "neutral-authorization-reduced-spec",
+              "sha256": "e3816b3e0bd98c5e84c3836780ab3831531bfebdc829c4f671923298d611f8e9",
+              "file_sha256": "b576be909139a90b7410d95bf9194818ea3051f4630870ed52bc71e7660a44b7",
+              "property_ids": [
+                "admin-read",
+                "archived-not-approved",
+                "manager-limit",
+                "member-cannot-approve",
+                "no-self-approval",
+                "manager-other-department"
+              ],
+              "property_theorems": [
+                "Examples.Authorization.admin_can_always_read",
+                "Examples.Authorization.archived_cannot_be_approved",
+                "Examples.Authorization.manager_can_approve_up_to_limit",
+                "Examples.Authorization.member_cannot_approve",
+                "Examples.Authorization.leave_requester_cannot_approve_own_request",
+                "Examples.Authorization.leave_manager_of_other_department_cannot_approve"
+              ]
+            },
+            "input_domain": {
+              "full_vectors_sha256": "0bfb36916ea1794cd11fb9ece074a2fcfdabde60e940b4b9c34f64e744b1338c",
+              "vectors_sha256": "0bfb36916ea1794cd11fb9ece074a2fcfdabde60e940b4b9c34f64e744b1338c",
+              "vector_ids": [
+                "admin-read-archived",
+                "admin-approve-archived",
+                "manager-read-same",
+                "manager-read-other",
+                "manager-approve-limit",
+                "manager-approve-above-limit",
+                "manager-approve-archived",
+                "member-read-same",
+                "member-read-archived",
+                "member-approve",
+                "member-delete",
+                "manager-delete",
+                "leave-admin-approves-member",
+                "leave-no-self-approval",
+                "leave-manager-same-dept",
+                "leave-manager-other-dept",
+                "leave-member-cannot-approve",
+                "leave-manager-cannot-approve-manager",
+                "leave-owner-view-self",
+                "pre-invalid-role",
+                "pre-invalid-archived",
+                "pre-negative-amount",
+                "pre-negative-employee-id"
+              ],
+              "precondition_ids": [
+                "pre-invalid-role",
+                "pre-invalid-archived",
+                "pre-negative-amount",
+                "pre-negative-employee-id"
+              ]
+            },
+            "implementation": {
+              "path": "rails_example/app/verified/authorization.rb",
+              "declared_sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+              "sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+              "exists": true
+            },
+            "harness": {
+              "path": "test/fixtures/evaluation/bidirectional/harness_authorization_generated.rb",
+              "declared_sha256": "56c7673c8d331de4ea62bb61de7f46b1e03810fee90628e9e220f0324cb06cd6",
+              "sha256": "56c7673c8d331de4ea62bb61de7f46b1e03810fee90628e9e220f0324cb06cd6",
+              "exists": true
+            },
+            "dependencies": {
+              "ruby": "3.4.13",
+              "ruby_platform": "arm64-darwin25",
+              "lean_toolchain": "leanprover/lean4:v4.36.0",
+              "generated_runtime_version": "3"
+            },
+            "repository": {
+              "commit": "f303933beed79e8a2b16d8d754fd5fabd45a5afb",
+              "dirty": true
+            },
+            "command": [
+              "ruby",
+              "-w",
+              "test/fixtures/evaluation/bidirectional/harness_authorization_generated.rb",
+              "rails_example/app/verified/authorization.rb",
+              "<tmp>/vectors.json"
+            ],
+            "started_at": "2026-12-24T08:21:35.677703Z",
+            "finished_at": "2026-12-24T08:21:35.741805Z",
+            "exit_status": 0,
+            "path_status": "ok",
+            "lean_check": {
+              "status": "passed",
+              "sha256": "bcda422fda3b7887d660e6c64a6df14a6a0aee6321ba7a053527256b90f4fb65",
+              "vectors_proved": 19
+            },
+            "results_sha256": "82bec1df014c4e3193e7a1ca5f0c578afa1a54c04b441fe9a77141f74ab5a568",
+            "stdout_sha256": "44a25396ccee69d889cc4973e91c7f85b88d37cb714f91345adf9d4ccbcb5532",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_sha256": "f71e90252e0e2c590958923aa04daa708121097a3f201b845c0c6ceb1b3057a3"
+          }
+        }
+      },
+      "runtime": {
+        "status": "equivalent",
+        "vectors_checked": 19,
+        "preconditions_checked": 4,
+        "mismatches": [],
+        "precondition_failures": [],
+        "path_count": 2
+      },
+      "lean": {
+        "status": "passed",
+        "checks": [
+          {
+            "status": "passed",
+            "exit_status": 0,
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "Authorization.lean"
+            ],
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_error": null,
+            "file": "Examples/Authorization.lean",
+            "sha256": "f63794fad92e1fe226ca79846ed9c6411dc455397ab62c8be72fbb6ffca48a11"
+          },
+          {
+            "status": "passed",
+            "exit_status": 0,
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "vectors.lean"
+            ],
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_error": null,
+            "kind": "generated_vectors",
+            "proved": 19,
+            "vector_ids": [
+              "admin-read-archived",
+              "admin-approve-archived",
+              "manager-read-same",
+              "manager-read-other",
+              "manager-approve-limit",
+              "manager-approve-above-limit",
+              "manager-approve-archived",
+              "member-read-same",
+              "member-read-archived",
+              "member-approve",
+              "member-delete",
+              "manager-delete",
+              "leave-admin-approves-member",
+              "leave-no-self-approval",
+              "leave-manager-same-dept",
+              "leave-manager-other-dept",
+              "leave-member-cannot-approve",
+              "leave-manager-cannot-approve-manager",
+              "leave-owner-view-self"
+            ]
+          }
+        ],
+        "vectors_proved": 19,
+        "files_checked": 1
+      },
+      "guarantee_scope": {
+        "transformations": [
+          {
+            "id": "lean-core-to-ruby-ast",
+            "status": "proved",
+            "theorem": "LeanRuby.CoreToRuby.compileProg_sound",
+            "scope": "Core AST to Ruby AST; printer and naming are tested, not proved."
+          },
+          {
+            "id": "generated-artifact-sync",
+            "status": "tested",
+            "scope": "scripts/sync_verified.sh and the CI drift diff connect Examples/*.lean to rails_example/app/verified/*.rb."
+          }
+        ],
+        "runtime": [
+          {
+            "id": "lean-runtime-guards",
+            "status": "tested",
+            "scope": "Data/Nat/String/Bool guards reject wrong types and negative Nat values at the Ruby boundary."
+          },
+          {
+            "id": "ruby-version",
+            "status": "contract",
+            "scope": "Generated code requires Ruby >= 3.2 and LeanRuntime RUNTIME_VERSION == 3."
+          }
+        ],
+        "dependency_contracts": [
+          {
+            "id": "department-canonicalization",
+            "status": "contract",
+            "scope": "Callers canonicalize department ids exactly once; the generated code compares strings byte-exactly."
+          },
+          {
+            "id": "controller-and-database",
+            "status": "unverifiable",
+            "scope": "Rails controllers, ActiveRecord, callbacks, and database engines are outside the modeled authorization core."
+          }
+        ],
+        "unsupported": [
+          "dynamic method dispatch and metaprogramming",
+          "arbitrary Ruby exceptions and mutable object state",
+          "database/query behavior and concurrent transactions"
+        ],
+        "unproved_count": 5
+      },
+      "comparison": {
+        "comprehension": {
+          "status": "not_measured",
+          "note": "Human/agent comprehension remains external."
+        },
+        "assurance_strength": [
+          {
+            "approach": "compiler_free",
+            "level": "S2",
+            "basis": "Independent reference plus recorded runtime vectors."
+          },
+          {
+            "approach": "compiler_backed",
+            "level": "S3",
+            "basis": "Kernel-checked Lean core, tested printer/runtime, and explicit caller contracts."
+          }
+        ],
+        "defect_detection": {
+          "compiler_free": {
+            "status": "not_measured",
+            "basis": "Differential vectors can refute values but do not enumerate all cases."
+          },
+          "compiler_backed": {
+            "status": "not_measured",
+            "basis": "The Lean core supports general refutation within the model; mutation study is external."
+          }
+        },
+        "note": "Comprehension and human review stay external unless a measured study is supplied; the report never infers them from code size."
+      },
+      "status": "verified_bounded",
+      "dependencies": {
+        "ruby": "3.4.13",
+        "ruby_platform": "arm64-darwin25",
+        "lean_toolchain": "leanprover/lean4:v4.36.0",
+        "generated_runtime_version": "3"
+      },
+      "repository": {
+        "commit": "f303933beed79e8a2b16d8d754fd5fabd45a5afb",
+        "dirty": true
+      },
+      "limitations": [
+        "Equivalence is claimed only over the recorded vectors and the reduced spec, not over arbitrary Ruby or arbitrary inputs.",
+        "A runtime match is differential evidence; only the Lean result is kernel-checked, and only within the imported/generated subset.",
+        "Generated code depends on the printer/runtime guards; those remain tested or contract boundaries and are listed in guarantee_scope.",
+        "Unsupported Ruby, Gem, DB, and OS behavior is not silently promoted to proved."
+      ],
+      "spec_path": "test/fixtures/evaluation/bidirectional/authorization.json"
+    },
+    {
+      "schema_version": 1,
+      "kind": "rails_formal_dual_path_evaluation",
+      "spec_id": "policy-features-reduced-spec",
+      "spec": {
+        "path": "test/fixtures/evaluation/bidirectional/policy_features.json",
+        "sha256": "b2a75e4b332104cf5b9fb48b3565c5fe1bb2b2a5cba1af8d2945dab4944931c4",
+        "file_sha256": "109833ac77805e0a4672c9c0434d8db7ce688381765b97a5babfc2b684f5b954",
+        "spec_id": "policy-features-reduced-spec",
+        "property_ids": [
+          "grace-period",
+          "charging-bay",
+          "voucher-overstay"
+        ],
+        "property_theorems": [
+          "EvaluationPolicyFeatures.grace_period_is_free",
+          "EvaluationPolicyFeatures.charging_is_surcharged",
+          "EvaluationPolicyFeatures.voucher_excludes_overstay"
+        ],
+        "input_domain_sha256": "a1121d4b667b3da4a09aa9a6ad8e0ddb46a9cd9cf98550988fd94643fc570797"
+      },
+      "run_id": "f5e15fe8-1aea-4b99-8e8f-7c23d4cd7fb8",
+      "claim": {
+        "id": "policy-features-parking-rules",
+        "property": "A stay of up to fifteen minutes is free, charging is only allowed in a surcharged bay, and a usable voucher excludes overstaying.",
+        "scope": "Pure RBS-typed Ruby parking helpers imported to Lean; records supplied as pure inputs, no ActiveRecord or controller."
+      },
+      "paths": {
+        "compiler_free": {
+          "id": "compiler_free",
+          "role": "original Ruby parking helpers executed directly",
+          "boundary": "Ruby receives Symbols and plain records; no generated boundary guards are involved.",
+          "artifact": {
+            "path": "import_examples/policy_features.rb",
+            "exists": true,
+            "sha256": "a399615a614471024fb6b036bb460e4b39e9c5911489f95c77876502a7d60e37",
+            "sha256_lf": "a399615a614471024fb6b036bb460e4b39e9c5911489f95c77876502a7d60e37",
+            "pin": "a399615a614471024fb6b036bb460e4b39e9c5911489f95c77876502a7d60e37",
+            "stale": false
+          },
+          "harness": {
+            "path": "test/fixtures/evaluation/bidirectional/harness_policy_features.rb",
+            "exists": true,
+            "sha256": "29349a00e80059b049d8b3ce7768ca6746058ef0f28e429c32ab6eabc30d3a8b",
+            "sha256_lf": "29349a00e80059b049d8b3ce7768ca6746058ef0f28e429c32ab6eabc30d3a8b",
+            "pin": "29349a00e80059b049d8b3ce7768ca6746058ef0f28e429c32ab6eabc30d3a8b",
+            "stale": false
+          },
+          "theorem_links": {
+            "required": [],
+            "missing": [],
+            "header_linked": true
+          },
+          "status": "ok",
+          "results": [
+            {
+              "id": "grace-edge",
+              "value": 0
+            },
+            {
+              "id": "first-hour",
+              "value": 200
+            },
+            {
+              "id": "second-hour",
+              "value": 600
+            },
+            {
+              "id": "charge-electric",
+              "value": true
+            },
+            {
+              "id": "charge-wrong-bay",
+              "value": false
+            },
+            {
+              "id": "charge-diesel",
+              "value": false
+            },
+            {
+              "id": "overstay-day",
+              "value": true
+            },
+            {
+              "id": "overstay-edge",
+              "value": false
+            },
+            {
+              "id": "overstay-voucher",
+              "value": false
+            }
+          ],
+          "command": [
+            "ruby",
+            "-w",
+            "test/fixtures/evaluation/bidirectional/harness_policy_features.rb",
+            "import_examples/policy_features.rb",
+            "<tmp>/vectors.json"
+          ],
+          "exit_status": 0,
+          "stdout_sha256": "978c58593e425d4e189002d75bd52460e91f5507a0ff0f4da282ef511613ac50",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "error": null,
+          "execution": {
+            "kind": "rails_formal_path_execution_attestation",
+            "run_id": "f5e15fe8-1aea-4b99-8e8f-7c23d4cd7fb8/compiler_free",
+            "path_id": "compiler_free",
+            "spec": {
+              "path": "test/fixtures/evaluation/bidirectional/policy_features.json",
+              "spec_id": "policy-features-reduced-spec",
+              "sha256": "b2a75e4b332104cf5b9fb48b3565c5fe1bb2b2a5cba1af8d2945dab4944931c4",
+              "file_sha256": "109833ac77805e0a4672c9c0434d8db7ce688381765b97a5babfc2b684f5b954",
+              "property_ids": [
+                "grace-period",
+                "charging-bay",
+                "voucher-overstay"
+              ],
+              "property_theorems": [
+                "EvaluationPolicyFeatures.grace_period_is_free",
+                "EvaluationPolicyFeatures.charging_is_surcharged",
+                "EvaluationPolicyFeatures.voucher_excludes_overstay"
+              ]
+            },
+            "input_domain": {
+              "full_vectors_sha256": "a1121d4b667b3da4a09aa9a6ad8e0ddb46a9cd9cf98550988fd94643fc570797",
+              "vectors_sha256": "a1121d4b667b3da4a09aa9a6ad8e0ddb46a9cd9cf98550988fd94643fc570797",
+              "vector_ids": [
+                "grace-edge",
+                "first-hour",
+                "second-hour",
+                "charge-electric",
+                "charge-wrong-bay",
+                "charge-diesel",
+                "overstay-day",
+                "overstay-edge",
+                "overstay-voucher"
+              ],
+              "precondition_ids": []
+            },
+            "implementation": {
+              "path": "import_examples/policy_features.rb",
+              "declared_sha256": "a399615a614471024fb6b036bb460e4b39e9c5911489f95c77876502a7d60e37",
+              "sha256": "a399615a614471024fb6b036bb460e4b39e9c5911489f95c77876502a7d60e37",
+              "exists": true
+            },
+            "harness": {
+              "path": "test/fixtures/evaluation/bidirectional/harness_policy_features.rb",
+              "declared_sha256": "29349a00e80059b049d8b3ce7768ca6746058ef0f28e429c32ab6eabc30d3a8b",
+              "sha256": "29349a00e80059b049d8b3ce7768ca6746058ef0f28e429c32ab6eabc30d3a8b",
+              "exists": true
+            },
+            "dependencies": {
+              "ruby": "3.4.13",
+              "ruby_platform": "arm64-darwin25",
+              "lean_toolchain": "leanprover/lean4:v4.36.0",
+              "generated_runtime_version": "3"
+            },
+            "repository": {
+              "commit": "f303933beed79e8a2b16d8d754fd5fabd45a5afb",
+              "dirty": true
+            },
+            "command": [
+              "ruby",
+              "-w",
+              "test/fixtures/evaluation/bidirectional/harness_policy_features.rb",
+              "import_examples/policy_features.rb",
+              "<tmp>/vectors.json"
+            ],
+            "started_at": "2026-12-24T08:21:36.649748Z",
+            "finished_at": "2026-12-24T08:21:36.712324Z",
+            "exit_status": 0,
+            "path_status": "ok",
+            "lean_check": {
+              "status": "passed",
+              "sha256": "226901a97e5d3c2726c7cc25b977c8905222877e8810e94d9afe0e3c81cfec29",
+              "vectors_proved": 9
+            },
+            "results_sha256": "9cf4e0e99272645376c613ff410ec6d85783200caaa47ad1e9bf3d75bb2b393b",
+            "stdout_sha256": "978c58593e425d4e189002d75bd52460e91f5507a0ff0f4da282ef511613ac50",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_sha256": "0b2fe52ea332da39b89c7d13137de679f6cd838bc60dbb841635e1a76684af39"
+          }
+        }
+      },
+      "runtime": {
+        "status": "equivalent",
+        "vectors_checked": 9,
+        "preconditions_checked": 0,
+        "mismatches": [],
+        "precondition_failures": [],
+        "path_count": 1
+      },
+      "lean": {
+        "status": "passed",
+        "checks": [
+          {
+            "status": "passed",
+            "exit_status": 0,
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "PolicyFeaturesBusinessSpec.lean"
+            ],
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_error": null,
+            "file": "test/fixtures/evaluation/bidirectional/PolicyFeaturesBusinessSpec.lean",
+            "sha256": "a8038e929ac8196d2eaec2a2aca21c0d0bf0959e0e37526555e43fdd8f2898bf"
+          },
+          {
+            "status": "passed",
+            "exit_status": 0,
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "vectors.lean"
+            ],
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "first_error": null,
+            "kind": "generated_vectors",
+            "proved": 9,
+            "vector_ids": [
+              "grace-edge",
+              "first-hour",
+              "second-hour",
+              "charge-electric",
+              "charge-wrong-bay",
+              "charge-diesel",
+              "overstay-day",
+              "overstay-edge",
+              "overstay-voucher"
+            ]
+          }
+        ],
+        "vectors_proved": 9,
+        "files_checked": 1
+      },
+      "guarantee_scope": {
+        "transformations": [
+          {
+            "id": "ruby-to-lean-import",
+            "status": "tested",
+            "theorem": "LeanRuby.RubyImport.imported_sound",
+            "scope": "RBS-typed pure helpers; the Prism/RBS frontend is tested, not proved."
+          },
+          {
+            "id": "reduced-business-proof",
+            "status": "proved",
+            "theorem": "EvaluationPolicyFeatures.charging_is_surcharged",
+            "scope": "The reduced parking properties are proved over the imported definitions."
+          }
+        ],
+        "runtime": [
+          {
+            "id": "ruby-vector-execution",
+            "status": "tested",
+            "scope": "The original Ruby is executed on the recorded vectors; no Lean runtime is linked in this path."
+          }
+        ],
+        "dependency_contracts": [
+          {
+            "id": "rbs-shapes",
+            "status": "tested",
+            "scope": "Ticket/Vehicle/Voucher fields are pure inputs; the RBS reader fixes their shapes."
+          },
+          {
+            "id": "activerecord",
+            "status": "unverifiable",
+            "scope": "ActiveRecord attribute reads and optional association semantics are replaced by explicit inputs in this core."
+          }
+        ],
+        "unsupported": [
+          "dynamic method overrides and metaprogramming",
+          "Rails controllers, callbacks, and database reads",
+          "arbitrary Ruby mutation and exceptions"
+        ],
+        "unproved_count": 4
+      },
+      "comparison": {
+        "comprehension": {
+          "status": "not_measured",
+          "note": "External comprehension study."
+        },
+        "assurance_strength": [
+          {
+            "approach": "compiler_free",
+            "level": "S2",
+            "basis": "Runtime vectors over the original Ruby."
+          },
+          {
+            "approach": "compiler_backed",
+            "level": "S3",
+            "basis": "Imported definitions plus kernel-checked reduced spec; frontend remains tested."
+          }
+        ],
+        "defect_detection": {
+          "compiler_free": {
+            "status": "not_measured",
+            "basis": "Recorded vectors only."
+          },
+          "compiler_backed": {
+            "status": "not_measured",
+            "basis": "General model refutation is available; mutation study is external."
+          }
+        },
+        "note": "Comprehension and human review stay external unless a measured study is supplied; the report never infers them from code size."
+      },
+      "status": "verified_bounded",
+      "dependencies": {
+        "ruby": "3.4.13",
+        "ruby_platform": "arm64-darwin25",
+        "lean_toolchain": "leanprover/lean4:v4.36.0",
+        "generated_runtime_version": "3"
+      },
+      "repository": {
+        "commit": "f303933beed79e8a2b16d8d754fd5fabd45a5afb",
+        "dirty": true
+      },
+      "limitations": [
+        "Equivalence is claimed only over the recorded vectors and the reduced spec, not over arbitrary Ruby or arbitrary inputs.",
+        "A runtime match is differential evidence; only the Lean result is kernel-checked, and only within the imported/generated subset.",
+        "Generated code depends on the printer/runtime guards; those remain tested or contract boundaries and are listed in guarantee_scope.",
+        "Unsupported Ruby, Gem, DB, and OS behavior is not silently promoted to proved."
+      ],
+      "spec_path": "test/fixtures/evaluation/bidirectional/policy_features.json"
+    }
+  ],
+  "rails_boundary": {
+    "status": "passed",
+    "request_evidence": {
+      "checked_requests": [
+        [
+          "balance",
+          401
+        ],
+        [
+          "balance",
+          200
+        ],
+        [
+          "balance",
+          200
+        ],
+        [
+          "create",
+          403
+        ],
+        [
+          "create",
+          400
+        ],
+        [
+          "create",
+          422
+        ],
+        [
+          "create",
+          201
+        ],
+        [
+          "approve",
+          403
+        ],
+        [
+          "approve",
+          200
+        ],
+        [
+          "approve",
+          200
+        ]
+      ],
+      "approval_events": 1
+    },
+    "rails_version": "8.0.5.2",
+    "command": [
+      "ruby",
+      "-S",
+      "bundle",
+      "exec",
+      "ruby",
+      "-w",
+      "rails_example/test/action_pack_test.rb"
+    ],
+    "exit_status": 0,
+    "stdout_sha256": "8f28f0c2469308d5191a4ed953cc854d5ffaf9755e3ae919e49d1c8731f43a7d",
+    "stderr_sha256": "14c449376aaa8d52cc0e0064de364041f277184c6b37e4986ee1f5c6722b3f3c",
+    "stdout_tail": "{\"checked_requests\":[[\"balance\",401],[\"balance\",200],[\"balance\",200],[\"create\",403],[\"create\",400],[\"create\",422],[\"create\",201],[\"approve\",403],[\"approve\",200],[\"approve\",200]],\"approval_events\":1}\nACTION PACK REQUEST TESTS PASSED (10 requests).",
+    "stderr_tail": "<ruby>/lib/ruby/gems/3.4.0/gems/bundler-2.4.19/lib/bundler/rubygems_ext.rb:171: warning: method redefined; discarding old encode_with\n<ruby>/lib/ruby/3.4.0/rubygems/dependency.rb:341: warning: previous definition of encode_with was here",
+    "boundary": "Action Pack request call into rails_example/app/verified/authorization.rb and paid_leave.rb",
+    "covers": [
+      "controller request env",
+      "generated authorization core",
+      "generated paid-leave core",
+      "LeanRuntime guards"
+    ]
+  },
+  "status": "verified_bounded",
+  "limitations": [
+    "Each core is verified only over its reduced spec and recorded vectors; no universal Ruby<->Lean round-trip is claimed.",
+    "Runtime paths are differential evidence; Lean checks are kernel-checked only within the imported/generated subset.",
+    "A human/agent comprehension study and arbitrary OSS evaluation remain external and are not inferred here.",
+    "Unsupported Ruby, Gem, DB, and controller behavior remains contract or unverifiable in each core's guarantee_scope."
+  ]
+}

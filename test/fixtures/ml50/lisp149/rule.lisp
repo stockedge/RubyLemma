@@ -1,0 +1,8 @@
+(defun authorize (role amounts)
+  (let ((limit 10))
+    (labels ((walk (xs total)
+               (if (null xs)
+                   (values (and role (>= total limit)) total)
+                   (walk (cdr xs) (+ total (or (car xs) 0))))))
+      (let ((limit -1))
+        (walk amounts (1+ limit))))))

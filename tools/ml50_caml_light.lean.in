@@ -1,0 +1,31 @@
+import ML50.CamlLight
+open ML50.ExtendedIR.CamlLight
+
+def cases142 : List Tree :=
+  [lo, lo + 1, -2, -1, 0, 1, 2, hi - 1, hi].map Tree.leaf ++
+    [.invalid 7, .invalid 8]
+
+def domain142 : List Tree := cases142.flatMap fun a => cases142.flatMap fun b =>
+  [.fork a b, .fork (.fork a (.leaf 1)) (.fork b (.invalid 9)),
+   .fork (.leaf (-1)) (.fork a b)]
+
+def literal142 (n : Int) : String :=
+  if n = lo then "(-1073741823 - 1)" else "(" ++ toString n ++ ")"
+
+def emit142 : Tree → String
+  | .leaf n => "Leaf " ++ literal142 n
+  | .invalid e => "Invalid " ++ literal142 e
+  | .fork a b => "Fork (" ++ emit142 a ++ "," ++ emit142 b ++ ")"
+
+def show142 (t : Tree) : String :=
+  let (outcome, events) := eval t
+  let label := match outcome with
+    | .ok n => classify n ++ " " ++ toString n
+    | .error e => "error " ++ toString e
+  String.join events ++ " " ++ label
+
+def main142 : IO Unit := do
+  for t in domain142 do
+    IO.println (show142 t ++ "|check (" ++ emit142 t ++ ");;")
+
+#eval main142

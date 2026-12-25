@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/proof_integrity.json",
+  "artifact_sha256": "14b3d555c100d50be4622684fec66c5805586079b4c3f65a4e00ef47eae64389",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/proof_integrity.json",
+    "artifact_sha256": "14b3d555c100d50be4622684fec66c5805586079b4c3f65a4e00ef47eae64389",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:22Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/proof_integrity_test.rb",
+    "commit": "9c68d839dbc314a8bd2d7f5efa16850222170aa1",
+    "exit_code": 0,
+    "input": "test/proof_integrity_test.rb",
+    "input_sha256": "18cb9dd15db1806e529f44b5017ea7cf0fd7fec6c55347eb2ecad09b0191dcc0",
+    "dependencies": {
+      "Examples/NeutralBusiness.lean": "ae0a081b21405631560d84bffc6b973e2076d82a6ad2a887fe8bdb933576533a",
+      "test/fixtures/proof_integrity/contract.json": "db155ca2a081f957773d44291a2b621216ce57fb6a57cc93e650747d057c6564",
+      "test/fixtures/proof_integrity/equivalence_claim.json": "72179141ea7521af0469734be5949e256de1aa01a87bf7104bced84a8260fe2b",
+      "test/fixtures/proof_integrity/evidence.json": "91b9566b38639235b48d3c0f16925636b3f4b7e2179c53286d307b04d42f8666",
+      "test/fixtures/proof_integrity/kernel_log.json": "10824b44ce4f805f3a9eb2eaf9eb1c3b33bb1df542c9fc0fbaa00910fa73b47d",
+      "test/fixtures/proof_integrity/proof_carrying.json": "5e117c7582164a0c682e1448e723b6b7fc2aa6fccfb5d4f2782e1f48e05c75a0",
+      "test/fixtures/proof_integrity/run.json": "426b746be2d3cb99ac1e2c3cb08808dae2bdd09f32814660bf4c4e555bc24b8b",
+      "test/fixtures/proof_integrity/theorem_evidence.json": "b40ca22728943d4739f8e863c4a669cee6a86ed8c142cee7b7f9b5e4d623e74e",
+      "test/fixtures/proof_integrity/README.md": "528e65ef7ba2d6ea74eb5a97da5629fabbef685e8112447b6d1a6a59fbd6a497",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "lake-manifest.json": "13537aef70e75416cc14b0a976dde1f9a6351a2e738f93980161409ed5245d71",
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 16,
+      "assertions": 88,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "9JlEocxqqsiPu0LWndSIlySB1Pj/sQo2MDwBn9DwGzBIKBiWfSE7N7UGL2aCIQpcDW9SBTcsP7uqpXRmC3NyCg=="
+}

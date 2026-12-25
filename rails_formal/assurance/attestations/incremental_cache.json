@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/incremental_cache.json",
+  "artifact_sha256": "1b43f4dc65df1402052e49a7e1fcb6b350d89eeea53fa3e08affa843be80f21f",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/incremental_cache.json",
+    "artifact_sha256": "1b43f4dc65df1402052e49a7e1fcb6b350d89eeea53fa3e08affa843be80f21f",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:22Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/incremental_cache_test.rb",
+    "commit": "9c68d839dbc314a8bd2d7f5efa16850222170aa1",
+    "exit_code": 0,
+    "input": "test/incremental_cache_test.rb",
+    "input_sha256": "379e97e9d63963cf55ef23ca667a88c992d51644f9ae8bf1fff0103c01a7d24a",
+    "dependencies": {
+      "test/fixtures/proof_integrity/kernel_log.json": "10824b44ce4f805f3a9eb2eaf9eb1c3b33bb1df542c9fc0fbaa00910fa73b47d",
+      "test/fixtures/proof_integrity/theorem_evidence.json": "b40ca22728943d4739f8e863c4a669cee6a86ed8c142cee7b7f9b5e4d623e74e",
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 8,
+      "assertions": 44,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "qfWCz63ioY5SRsewGf2L7cBnK6kM6htbN+MVEpweVYE3LAk++TQH4VYUwbe3CyCNWtJdtiZQa23ZVTvZqmwRDw=="
+}

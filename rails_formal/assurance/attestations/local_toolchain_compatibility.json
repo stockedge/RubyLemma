@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/toolchain_compatibility.json",
+  "artifact_sha256": "6fcc77e80b0feca162fefb0801f17b943815452fd9fab1958fbc1e273316061d",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/toolchain_compatibility.json",
+    "artifact_sha256": "6fcc77e80b0feca162fefb0801f17b943815452fd9fab1958fbc1e273316061d",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/toolchain_compatibility_test.rb",
+    "commit": "9c68d839dbc314a8bd2d7f5efa16850222170aa1",
+    "exit_code": 0,
+    "input": "test/toolchain_compatibility_test.rb",
+    "input_sha256": "91fbd86855df11700f1cf64328c786695eca1d6661708358f301d0a121d42d11",
+    "dependencies": {
+      "tools/toolchain_compatibility.json": "ae26866c81fd295c62973a48499ef62edc6591cac0cf3cf96f3cd7676c1b2d97",
+      ".github/workflows/lean_action_ci.yml": "591b6cec2db92e06621e382b231ed4d763dac4ae10c712741ecb324ba0da6eb4",
+      "rails_example/Gemfile.lock": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6",
+      "tools/quint/package.json": "3933a81b61b0503a695c3e6a9264ba0a8d9fb5d3154a46e83d4d4a6f755226ca",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 8,
+      "assertions": 74,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "Nymvp+3uQZLEMjTU9KhOh62+6ur2okdmEd927es8iSSdh1DbwBj0+TxNoprC/gAGbwP58HHPS4CnFIjNulbPAg=="
+}

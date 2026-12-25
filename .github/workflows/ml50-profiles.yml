@@ -1,0 +1,415 @@
+name: ML50 native semantic profiles
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  julia-dispatch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
+        with:
+          ruby-version: '4.0.10'
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9
+        with:
+          version: '1.11.7'
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build ML50.Julia
+      - run: ruby test/ml50_julia_test.rb
+      - run: ruby tools/ml50_julia.rb > julia-results.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: julia-dispatch-results
+          path: julia-results.json
+          if-no-files-found: error
+  objc-arc:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
+        with:
+          ruby-version: '4.0.10'
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build ML50.ObjC
+      - run: ruby tools/ml50_objc.rb > objc-results.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: objc-arc-results
+          path: objc-results.json
+          if-no-files-found: error
+  native-profiles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '4.0.10'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.22.12'
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.10'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.18.0'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '8.0.424'
+      - name: Check evidence validation and release policy
+        run: |
+          ruby test/ml50_evidence_test.rb --seed 92
+          ruby test/ml50_profile_evidence_test.rb --seed 114
+          ruby test/ml50_sql_test.rb --seed 117
+          ruby test/ml50_r_test.rb --seed 118
+          ruby test/ml50_rust_test.rb --seed 119
+          ruby test/ml50_pascal_test.rb --seed 120
+          ruby test/ml50_scratch_test.rb --seed 121
+          ruby test/ml50_php_test.rb --seed 122
+          ruby test/ml50_release_test.rb --seed 92
+          ruby test/ml50_ci_test.rb --seed 92
+          ruby test/ml50_inventory_test.rb --seed 93
+      - name: Reject stale approvals and unauthenticated oracle claims
+        run: |
+          ruby test/ml50_language_addition_test.rb --seed 107
+          ruby test/ml50_oracle_receipt_test.rb --seed 107
+          ruby tools/ml50_language.rb validate --root . --proposal test/fixtures/ml50/language/neutral_example_proposal.json > proposal-results.json
+      - name: Replay SBOM, license and secret scans with isolated cache
+        run: ruby scripts/replay_ml50_scans.rb > scan-results.json
+      - uses: shogo82148/actions-setup-perl@731a1cc491e84727c03a267e9450d079595b6bf3
+        with:
+          perl-version: '5.42.2'
+      - name: Prepare the profile runtimes
+        run: |
+          printf '%s\n' '{"sdk":{"version":"8.0.424","rollForward":"disable"}}' > global.json
+          gem install sqlite3 --version 2.10.2 --no-document
+          npm install --prefix "$RUNNER_TEMP/ts" --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          echo "ML50_TSC_JS=$RUNNER_TEMP/ts/node_modules/typescript/bin/tsc" >> "$GITHUB_ENV"
+          mkdir -p .lake/kotlin137
+          while read -r digest file; do
+            artifact=${file%-[0-9]*}
+            version=${file#"$artifact"-}
+            version=${version%.jar}
+            case "$artifact" in
+              annotations) group=org/jetbrains ;;
+              kotlinx-*) group=org/jetbrains/kotlinx ;;
+              kotlin-*) group=org/jetbrains/kotlin ;;
+              *) exit 1 ;;
+            esac
+            curl -fsSL --retry 2 "https://repo.maven.apache.org/maven2/$group/$artifact/$version/$file" -o ".lake/kotlin137/$file"
+            echo "$digest  .lake/kotlin137/$file" | sha256sum -c -
+          done < adapters/ml50/kotlin/packages.sha256
+      - name: Prepare pinned Scala compiler
+        run: bash scripts/ml50_scala_deps.sh
+      - name: Compare all registered profiles
+        run: |
+          ruby test/ml50_profile_test.rb --seed 90
+          ruby tools/ml50_profile_probe.rb > profile-results.json
+      - name: Run generated programs, mutations and minimized counterexamples
+        run: |
+          ruby test/ml50_native_batch_test.rb --seed 91
+          ruby test/ml50_conformance_test.rb --seed 91
+          ruby tools/ml50_conformance.rb suite --dashboard dashboard.json > conformance.json
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build: false
+          test: false
+          lint: false
+      - name: Certify annotated Python fee and replay native mutants
+        run: |
+          lake build ML50
+          ruby tools/ml50_python.rb > python-results.json
+      - name: Check SSA conversion, loop invariants and native control flow
+        run: |
+          ruby test/ml50_control_flow_test.rb --seed 96
+          ruby tools/ml50_control_flow.rb > control-flow-results.json
+      - name: Replay Quint violations through SQLite, loopback HTTP and a local queue
+        run: |
+          npm ci --prefix tools/quint --ignore-scripts --no-audit --no-fund
+          ruby test/ml50_effects_test.rb --seed 97
+          ruby tools/ml50_effects.rb > effects-results.json
+      - name: Compare nullable bag queries with SQLite
+        run: |
+          ruby test/ml50_relational_test.rb --seed 98
+          ruby tools/ml50_relational.rb > relational-results.json
+      - name: Check ownership, aliasing and memory faults
+        run: |
+          ruby test/ml50_memory_test.rb --seed 99
+          ruby tools/ml50_memory.rb > memory-results.json
+      - name: Replay all bounded two-worker schedules
+        run: |
+          ruby test/ml50_concurrency_test.rb --seed 100
+          ruby tools/ml50_concurrency.rb > concurrency-results.json
+      - name: Compare numerical contracts with Decimal and NumPy
+        run: |
+          python -m venv "$RUNNER_TEMP/num101"
+          export ML50_NUMERIC_PYTHON="$RUNNER_TEMP/num101/bin/python"
+          "$ML50_NUMERIC_PYTHON" -m pip install --only-binary=:all: --require-hashes -r tools/numeric/requirements.txt
+          ruby test/ml50_numeric_test.rb --seed 101
+          ruby tools/ml50_numeric.rb > numeric-results.json
+      - name: Check generated closures and ordered Prolog search
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends swi-prolog-core iverilog clang z3 fp-compiler-3.2.2 fp-units-rtl-3.2.2
+          ruby test/ml50_functional_test.rb --seed 102
+          ruby tools/ml50_functional.rb > functional-results.json
+      - name: Certify packet bounds and replay GCC witnesses with Clang
+        run: ruby tools/ml50_c.rb > c-results.json
+      - name: Exhaust C++ fee inputs and replay destructor and exception witnesses
+        run: ruby tools/ml50_cpp.rb > cpp-results.json
+      - name: Check Java record authorization and UTF-16 dispatch on Temurin 21.0.12.1
+        run: |
+          curl -fsSL --retry 3 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz' -o "$RUNNER_TEMP/java113.tar.gz"
+          echo "ce79869e1307ed8ee1e2baa86a412b1eb5b75d10a01006d788a6f968bcfaee94  $RUNNER_TEMP/java113.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/java113"
+          tar -xzf "$RUNNER_TEMP/java113.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/java113"
+          PATH="$RUNNER_TEMP/java113/bin:$PATH" ruby tools/ml50_java.rb > java-results.json
+      - name: Check Roslyn payroll, nullable LINQ ordering and decimal rounding
+        run: ruby tools/ml50_csharp.rb > csharp-results.json
+      - name: Check JavaScript strict equality, BigInt conversion and short-circuiting
+        run: ruby tools/ml50_javascript.rb > javascript-results.json
+      - name: Check VB.NET strict typing, binary comparison and division
+        run: ruby tools/ml50_vb.rb > vb-results.json
+      - name: Compare PostgreSQL permission queries with Lean
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes --target .lake/sql117 -r adapters/ml50/sql/requirements.txt
+          (
+            cd "$RUNNER_TEMP"
+            curl -fsSLO https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2
+            echo '441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd  postgresql-18.7.tar.bz2' | sha256sum -c -
+            tar xf postgresql-18.7.tar.bz2
+            cd postgresql-18.7
+            ./configure --prefix="$RUNNER_TEMP/pg117" --without-icu --without-readline
+            make -s -j2
+            make -s install
+          )
+          export ML50_PG_BIN="$RUNNER_TEMP/pg117/bin"
+          ruby tools/ml50_sql.rb > sql-results.json
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
+        with:
+          r-version: '4.5.2'
+      - name: Replay integer recycling and missing values in GNU R
+        run: ruby tools/ml50_r.rb > r-results.json
+      - name: Replay Rust fees with overflow checks on and off
+        run: |
+          rustup toolchain install 1.96.1 --profile minimal
+          RUSTUP_TOOLCHAIN=1.96.1 ruby tools/ml50_rust.rb > rust-results.json
+      - name: Replay settlement with Free Pascal in Delphi mode
+        run: ruby tools/ml50_pascal.rb > pascal-results.json
+      - name: Replay SB3 score traces in Scratch VM
+        run: |
+          mkdir -p .lake/scratch121
+          curl -fsSL https://registry.npmjs.org/scratch-vm/-/scratch-vm-5.0.300.tgz -o .lake/scratch121/vm.tgz
+          test "$(openssl dgst -sha512 -binary .lake/scratch121/vm.tgz | openssl base64 -A)" = "S7pWgtUKJPAsqfPkfuBejEABPBxjhFjVXmVTW/Q+2OirwsSySiSEKO7A0kfuXMINOZ0G3JcCCJMJl5ZWUwjHqw=="
+          tar -xzf .lake/scratch121/vm.tgz -C .lake/scratch121 package/dist/web/scratch-vm.js
+          ruby tools/ml50_scratch.rb > scratch-results.json
+      - name: Check strict PHP calls and numeric array keys
+        run: |
+          mkdir -p .lake/php122
+          (
+            cd .lake/php122
+            for pkg in main/p/php8.5/php8.5-{cli,common}_8.5.4-0ubuntu1.8_amd64.deb universe/p/php-parser/php-parser_5.7.0-2ubuntu1_all.deb main/a/argon2/libargon2-1_0~20190702+dfsg-5_amd64.deb; do
+              curl -fsSLO "https://archive.ubuntu.com/ubuntu/pool/$pkg"
+            done
+          )
+          docker build -t ml50-php122 - <<'EOF'
+          FROM ubuntu:26.04
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 php8.5-cli
+          EOF
+          ML50_PHP_DOCKER=1 ruby tools/ml50_php.rb > php-results.json
+      - name: Compare Go 386 and amd64 authorization and fee semantics
+        run: |
+          ruby test/ml50_go_fee_test.rb --seed 123
+          ruby tools/ml50_go.rb > go-results.json
+      - name: Compare Fortran matrix results at two optimization levels
+        run: |
+          mkdir -p .lake/f124
+          (
+            cd .lake/f124
+            for pkg in main/g/gcc-15/{gfortran-15-x86-64-linux-gnu,libgfortran-15-dev}_15.2.0-16ubuntu1_amd64.deb main/g/gcc-16/libgfortran5_16-20260322-1ubuntu1.1_amd64.deb universe/f/fparser/python3-fparser_0.2.1-1_all.deb; do
+              curl -fsSLO "https://archive.ubuntu.com/ubuntu/pool/$pkg"
+            done
+          )
+          docker build -t ml50-fortran124 - <<'EOF'
+          FROM ubuntu:26.04
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 gcc-15 libc6-dev
+          EOF
+          ruby test/ml50_fortran_test.rb --seed 124
+          ML50_FORTRAN_DOCKER=1 ruby tools/ml50_fortran.rb > fortran-results.json
+      - name: Compare leave policies across Ruby IRs, RubyCore, Lean and CRuby
+        run: |
+          lake build lean_ruby
+          (cd vendor/ruby-lean/ruby-lean && lake build rubycore)
+          ruby test/ml50_ruby_leave_test.rb --seed 125
+          ruby tools/ml50_ruby.rb > ruby-results.json
+      - name: Compare Swift optional decisions and observe overflow traps
+        run: |
+          docker build -t ml50-swift126 - <<'EOF'
+          FROM ubuntu:26.04
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 swiftlang=6.1.3-4build1 libswiftlang=6.1.3-4build1 libc6-dev
+          EOF
+          ruby test/ml50_swift_test.rb --seed 126
+          ML50_SWIFT_DOCKER=1 ruby tools/ml50_swift.rb > swift-results.json
+      - name: Check Perl validation in scalar, list and void contexts
+        run: |
+          docker build -t ml50-perl127 - <<'EOF'
+          FROM ubuntu:26.04
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 perl libppi-perl=1.284-1
+          EOF
+          ruby test/ml50_perl_test.rb --seed 127
+          ML50_PERL_DOCKER=1 ruby tools/ml50_perl.rb > perl-results.json
+      - name: Enumerate signed six-digit invoices and replay COBOL counterexamples
+        run: |
+          docker build -t ml50-cobol128 - <<'EOF'
+          FROM ubuntu:26.04
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 gnucobol3=3.2-4build1 libc6-dev
+          EOF
+          ruby test/ml50_cobol_test.rb --seed 128
+          ML50_COBOL_DOCKER=1 ruby tools/ml50_cobol.rb > cobol-results.json
+      - name: Compare x86-64 flags and memory for all byte pairs
+        run: |
+          docker build -t ml50-assembly129 - <<'EOF'
+          FROM ubuntu:26.04
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 python3-capstone=5.0.7-2 gcc libc6-dev binutils
+          EOF
+          ruby test/ml50_assembly_test.rb --seed 129
+          ML50_ASSEMBLY_DOCKER=1 ruby tools/ml50_assembly.rb > assembly-results.json
+      - name: Check Ada subtype conversion, modular addition and contracts
+        run: |
+          docker build -t ml50-ada130 - <<'EOF'
+          FROM ubuntu:26.04
+          RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 gnat-15=15.2.0-16ubuntu1
+          EOF
+          ruby test/ml50_ada_test.rb --seed 130
+          ML50_ADA_DOCKER=1 ruby tools/ml50_ada.rb > ada-results.json
+      - name: Verify Kotlin smart casts, dispatch and wrapping Int scores
+        run: |
+          ruby test/ml50_kotlin_test.rb --seed 137
+          ruby tools/ml50_kotlin.rb > kotlin-results.json
+      - name: Check VB6 model only (no licensed runtime on Linux)
+        run: |
+          ruby test/ml50_vb6_test.rb
+          ruby tools/ml50_vb6.rb --model-only > vb6-model-only.json
+      - name: Check SAS model only (licensed runtime required separately)
+        run: |
+          ruby test/ml50_sas_test.rb
+          ruby tools/ml50_sas.rb --model-only > sas-model-only.json
+      - name: Check MATLAB model only (licensed runtime required separately)
+        run: |
+          ruby test/ml50_matlab_test.rb
+          ruby tools/ml50_matlab.rb --model-only > matlab-model-only.json
+      - name: Check PL/SQL model only (Oracle test database required separately)
+        run: |
+          ruby test/ml50_plsql_test.rb
+          ruby tools/ml50_plsql.rb --model-only > plsql-model-only.json
+      - name: Replay sampled signals in Icarus Verilog
+        run: |
+          ruby test/ml50_synchronous_test.rb --seed 103
+          ruby tools/ml50_synchronous.rb > synchronous-results.json
+      - name: Execute both guarded round-trip directions
+        run: |
+          ruby test/ml50_roundtrip_test.rb --seed 104
+          ruby tools/ml50_roundtrip.rb > roundtrip-results.json
+      - name: Check C and Rust LLVM arithmetic with Z3
+        run: |
+          ruby test/ml50_external_test.rb --seed 105
+          ruby tools/ml50_external.rb > external-results.json
+      - name: Measure incremental detection on the fixed policy corpus
+        run: |
+          ruby test/ml50_benchmark_test.rb --seed 108
+          ruby tools/ml50_benchmark.rb > benchmark-results.json
+      - name: Compare four native policies and their boundary mutants against Lean
+        run: |
+          ruby test/ml50_policy_test.rb --seed 95
+          ruby test/ml50_sdk_test.rb --seed 95
+          ruby tools/ml50_policy.rb > policy-results.json
+      - name: Check the observed primitive results in Lean
+        run: |
+          ruby test/ml50_profile_replay_test.rb --seed 90
+          ruby tools/ml50_profile_replay.rb profile-results.json > profile-replay.json
+          ruby test/ml50_fee_proof_test.rb --seed 91
+          ruby tools/ml50_fee_proof.rb conformance.json > fee-proof.json
+      - name: Enforce locked dependency license policy on release tags
+        if: startsWith(github.ref, 'refs/tags/')
+        run: ruby scripts/scan_ml50_licenses.rb --output locked-licenses.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ml50-native-profiles
+          path: |
+            profile-results.json
+            fee-proof.json
+            policy-results.json
+            control-flow-results.json
+            effects-results.json
+            relational-results.json
+            memory-results.json
+            concurrency-results.json
+            numeric-results.json
+            functional-results.json
+            c-results.json
+            cpp-results.json
+            java-results.json
+            csharp-results.json
+            javascript-results.json
+            vb-results.json
+            sql-results.json
+            r-results.json
+            rust-results.json
+            pascal-results.json
+            scratch-results.json
+            php-results.json
+            go-results.json
+            fortran-results.json
+            ruby-results.json
+            swift-results.json
+            perl-results.json
+            cobol-results.json
+            assembly-results.json
+            ada-results.json
+            kotlin-results.json
+            vb6-model-only.json
+            sas-model-only.json
+            matlab-model-only.json
+            plsql-model-only.json
+            synchronous-results.json
+            roundtrip-results.json
+            external-results.json
+            benchmark-results.json
+            python-results.json
+            proposal-results.json
+            scan-results.json
+            locked-licenses.json
+            profile-replay.json
+            dashboard.json
+            conformance.json
+          if-no-files-found: error

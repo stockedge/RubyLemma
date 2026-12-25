@@ -1,0 +1,11 @@
+{
+  "status": "fixed",
+  "filed_by": "hand-filed in L124/N43",
+  "arm": "hand",
+  "case_id": "anon-eigen-lazy-name",
+  "first_reconciled": "2026-08-14 (L124), lean SUT",
+  "observed_then": "disagree",
+  "diff_then": "stdout: 'after  => #<Class:#<K:0xADDR>>' vs 'after  => #<Class:#<#<Class:0xADDR>:0xADDR>>'",
+  "note": "L276: singleton classes retain their attached object and render its current heap name; Module#name remains a separate constant name. Covers delayed naming, singleton naming and nested singleton classes.",
+  "fixed_in": "L276 (2026-09-27)"
+}

@@ -1,0 +1,39 @@
+import ML50.Ada
+open ML50.ExtendedIR.Ada
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms post_preserved
+#print axioms wrong_answer_rejected
+#print axioms subtype_failure
+#print axioms precondition_failure
+#print axioms next_ticket
+#print axioms decision_spec
+#print axioms reverse_predicate
+#check source_matches
+#check post_preserved
+#check wrong_answer_rejected
+#check subtype_failure
+#check precondition_failure
+#check next_ticket
+#check decision_spec
+#check reverse_predicate
+
+def render : Result → String
+  | .constraintError => "Constraint_Error"
+  | .assertionError => "Assertion_Error"
+  | .decision answer id => (if answer then "TRUE " else "FALSE ") ++ toString id
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [a,b,c] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid Ada input")
+    let xs := [a.toInt!,b.toInt!,c.toInt!]
+    if xs.all (fun x => -2147483648 ≤ x && x ≤ 2147483647) then
+      IO.println (render (approve lowered a.toInt! b.toInt! c.toInt!))
+    else IO.println "invalid"

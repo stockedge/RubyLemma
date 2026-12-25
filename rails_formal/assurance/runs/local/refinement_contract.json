@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "ruby tools/check_refinement_contract.rb",
+  "argv": [
+    "ruby",
+    "tools/check_refinement_contract.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-10T10:15:25Z",
+  "finished_at": "2026-12-10T10:15:28Z",
+  "duration_seconds": 2.554,
+  "commit": "463e845dee3b1dea4836d8e3f50f49b80301d70d",
+  "dirty_worktree": false,
+  "input": "rails_example/formal/refinement.json",
+  "input_sha256": "c1c023d8860df95c54ad5b700903e282e6255f0a4790a7697df89c4bd12c0681",
+  "dependencies": {
+    "tools/check_refinement_contract.rb": "226e862b9845be7aeeb2ac213998f62304735f75fa03e4df201bf0dc213a0adf",
+    "Rails/EffectBridge.lean": "0bca62bb8f1b0bf79c47346275ecda13e5dcbc3ac513fcff3fdcffa433b70ec5",
+    "Rails/RelationalSqlRefinement.lean": "8dd263d40cd10a93e974a1f62f6b26060b0ec2ea06e96c2039ce195589ae4ee4",
+    "Rails/TransactionSemantics.lean": "c00eb8cf4f650c2a01cc6efc757fdb15adf0777010a9895fbf81108116d59eab",
+    "Rails/ConcurrencyIsolation.lean": "1eb68ee14d9ae12b215a1c370bbf09ec929e0328e95d29683e1b556e0f549214",
+    "Rails/LeaveApprovalRefinement.lean": "f7b170b5bca78a7e9e94e47656c03f76083a047611239dea0bbfd01d2d6123c6",
+    "Rails/AbstractionContract.lean": "b47b91c1614cf46c325a87e985241f0fb059bfcd521a712e9c97d57342951a22"
+  },
+  "stdout_sha256": "ab2a9b072064d8363c8505c5754c6bc7fdff33bb420114041fe201d5e6f606a7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Contract.lean\":\"b47b91c1614cf46c325a87e985241f0fb059bfcd521a712e9c97d57342951a22\",\"Rails/TransactionSemantics.lean\":\"c00eb8cf4f650c2a01cc6efc757fdb15adf0777010a9895fbf81108116d59eab\",\"Rails/ConcurrencyIsolation.lean\":\"1eb68ee14d9ae12b215a1c370bbf09ec929e0328e95d29683e1b556e0f549214\",\"test/rails_runtime_trace_check.lean\":\"580b14deadd0d40a6dd1ca37fa583c810174da212973aaa01255546850b19c30\",\"rails_example/test/replay_rails_scenario.rb\":\"8a355f708b91ebcd798e411fb7997820c4b88eece28e4b387ec8634c3d4a43e8\",\"tools/replay_leave_trace.rb\":\"2f61e899852bfabe981e971e4e820cab4d797696829ddbb5fb128138777c5692\",\"rails_example/quint/rails_core.qnt\":\"9a476c21f9d854e4cdc86a9371de225413def00fc66e27ca8d8379320b1bf1a5\",\"rails_example/app/controllers/rails_leave_requests_controller.rb\":\"10e37f537cbd3ae1f1c7c6b2a73800e7d2322a91cff161b2cb2d8541d5f3ee75\",\"rails_example/app/effects/lean_contract.json\":\"657e644f736fa658d5d7129d487bb6ed97a828ad3c709f4d5fe3c87b159e9c89\",\"Rails/ImportedLeaveSqlEffects.lean\":\"58f2a382acf8d6e5445aaa12ceafe0a9a4c0dd10e6c6430967683054d2376ac6\"},\"claims\":{\"lean_scenario_model_correspondence\":\"proved for checked finite scenarios\",\"lean_weak_forward_simulation_subset\":\"proved for the admitted create/approve + internal-stutter subset (Rails.LeaveApprovalRefinement)\",\"lean_level2_effect_refinement\":\"proved for Rails.EffectBridge and Level 2 imported LeaveSqlWorkflow under strictTransactionHandler\",\"lean_parametric_relational_sql_refinement\":\"proved for arbitrary valid multi-table RelationalDb, structured SqlStmt DML, and LeavePolicy (Rails.RelationalSqlRefinement)\",\"quint_to_rails_selected_trace\":\"runtime_checked for repository scenarios and selected counterexamples\",\"external_io_effects\":\"fail_closed_unmodeled (httpGet, readClock, enqueueJob)\",\"rails_database_semantics\":\"parametric_relational_sql_subset_proved_sqlite_and_postgresql_differential_observed\",\"concurrent_refinement\":\"proved_for_two_worker_row_locked_protocol_and_unlocked_toctou_counterexample_os_dbms_unproved\"}}\n",
+  "stderr_tail": "",
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {}
+}

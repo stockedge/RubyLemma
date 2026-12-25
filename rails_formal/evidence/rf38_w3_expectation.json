@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_independent_expectation",
+  "id": "rf38_neutral_approval_policy",
+  "approval": {
+    "status": "accepted",
+    "reviewer": "neutral-fixture-review",
+    "reason": "reviewed against test/fixtures/rf38_w3/approval_policy.md",
+    "subject_sha256": "39f14ce228b4c90cdcb058f8ac81b0580ad89bf5324809b74f3a9d7616c4ec99"
+  },
+  "source": {
+    "id": "rf38-approval-policy",
+    "kind": "independent_spec"
+  },
+  "provenance": {
+    "files": [
+      "test/fixtures/rf38_w3/approval_policy.md"
+    ],
+    "derived_from": [
+      "rf38-approval-policy"
+    ]
+  },
+  "expectation": {
+    "id": "rf38_neutral_approval_policy",
+    "target_module": "NeutralApproval",
+    "target_method": "approve?",
+    "cases": [
+      {
+        "id": "blocked",
+        "args": {
+          "requester_id": 1,
+          "approver_id": 2,
+          "amount_cents": 5,
+          "limit_cents": 10,
+          "blocked": true
+        },
+        "expected": false
+      },
+      {
+        "id": "self_approval",
+        "args": {
+          "requester_id": 1,
+          "approver_id": 1,
+          "amount_cents": 5,
+          "limit_cents": 10,
+          "blocked": false
+        },
+        "expected": false
+      },
+      {
+        "id": "negative_amount",
+        "args": {
+          "requester_id": 1,
+          "approver_id": 2,
+          "amount_cents": -1,
+          "limit_cents": 10,
+          "blocked": false
+        },
+        "expected": false
+      },
+      {
+        "id": "over_limit",
+        "args": {
+          "requester_id": 1,
+          "approver_id": 2,
+          "amount_cents": 11,
+          "limit_cents": 10,
+          "blocked": false
+        },
+        "expected": false
+      },
+      {
+        "id": "equal_limit",
+        "args": {
+          "requester_id": 1,
+          "approver_id": 2,
+          "amount_cents": 10,
+          "limit_cents": 10,
+          "blocked": false
+        },
+        "expected": true
+      },
+      {
+        "id": "within_limit",
+        "args": {
+          "requester_id": 1,
+          "approver_id": 2,
+          "amount_cents": 5,
+          "limit_cents": 10,
+          "blocked": false
+        },
+        "expected": true
+      }
+    ]
+  }
+}

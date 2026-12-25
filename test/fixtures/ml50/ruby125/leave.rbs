@@ -1,0 +1,11 @@
+class Employee
+  def approve?: (Integer amount) -> bool
+end
+
+class Manager < Employee
+  def approve?: (Integer amount) -> bool
+end
+
+module LeaveQuote
+  def self.quote: (Employee policy, (bool | nil | Integer | String) enabled, Integer total, Integer used, Date first, Date last, Integer amount) -> [Integer, Integer, Integer, Integer, Integer]
+end

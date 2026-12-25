@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap_43_evidence",
+  "issue_id": 43,
+  "work_ids": [
+    "GAP.43"
+  ],
+  "commit": "9f3bbe9b83caf7f448a5f5cd26c46fb446d9c8ce",
+  "status": "verified_locally_pending_human_study_and_independent_review",
+  "human_study": {
+    "status": "not_run",
+    "note": "Actual human 5-arm study has not been executed; synthetic/AI-only data is never promoted."
+  },
+  "commands": [
+    {
+      "id": "gap_43_test",
+      "command": "ruby -w test/gap_43_five_arm_study_test.rb",
+      "status": "passed",
+      "exit_code": 0
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_43_five_arm_study.rb": "0ea45d4bb15fc38c2943c53703cdd4fc7ccb51fb383ba1d2e688e875017e2ceb",
+    "tools/gap_43_five_arm_study.rb": "31561b838b670e49348562f4f171380d85796be7af42db5dfcbdc2b5acbc550c",
+    "test/gap_43_five_arm_study_test.rb": "75c3bb3f9f1920195e751b9be32a6620dba2049a897debd4f37b7b2a335a86df"
+  },
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  }
+}

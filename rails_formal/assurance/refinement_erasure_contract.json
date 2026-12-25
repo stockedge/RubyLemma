@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "policy": "Prop fields and Fin/Subtype predicates are erased before Ruby emission. A type whose invariant is not enforced by the Ruby boundary must be listed here; an unlisted type rejects the module.",
+  "allowed": {
+    "Examples.EdgeCases": [
+      "Examples.EdgeCases.PropMid"
+    ],
+    "Examples.NestedStructs": [
+      "Examples.NestedStructs.PositiveQuantity"
+    ]
+  },
+  "notes": [
+    "The allowed entry documents a known boundary, not a proof that the invariant is enforced at runtime.",
+    "Fin and Subtype remain unsupported by the frontend instead of being silently widened."
+  ]
+}

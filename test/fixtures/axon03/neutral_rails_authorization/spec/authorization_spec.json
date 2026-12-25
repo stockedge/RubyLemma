@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "axon03_authorization_spec",
+  "id": "axon03-neutral-rails-authorization-spec",
+  "version": "1.0.0",
+  "origin": {
+    "kind": "specification_artifact",
+    "requirement_path": "test/fixtures/axon03/neutral_rails_authorization/REQUIREMENTS.md",
+    "generator_id": "spec-author-v1",
+    "derived_from": ["normative_requirement"],
+    "authoring_order": 3
+  },
+  "expression": "role_is_admin and actor_tenant_id == resource_tenant_id"
+}

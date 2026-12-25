@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/evidence-graph-verification-v1.schema.json",
+  "title": "Rails Formal independent evidence graph verification report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "verifier",
+    "status",
+    "checks",
+    "errors",
+    "expected",
+    "observed",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_evidence_graph_independent_verification" },
+    "verifier": { "const": "independent_reimplementation_v1" },
+    "status": { "enum": ["passed", "failed"] },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "failures"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["passed", "failed"] },
+          "failures": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "errors": { "type": "array", "items": { "type": "string" } },
+    "expected": { "type": "object" },
+    "observed": {
+      "type": "object",
+      "required": ["status", "node_count", "edge_count"]
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

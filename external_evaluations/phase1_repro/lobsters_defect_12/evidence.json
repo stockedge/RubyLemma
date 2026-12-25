@@ -1,0 +1,280 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_phase1_real_db_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.3",
+  "defect_id": "lobsters_defect_12",
+  "executed_at": "2026-12-16T23:43:38Z",
+  "classification": "ConfirmedDefect",
+  "classification_conditions": {
+    "has_independent_spec": true,
+    "before_has_violation": true,
+    "before_normal_controls_passed": true,
+    "after_violation_resolved": true,
+    "after_normal_controls_passed": true,
+    "input_set_nonempty": true,
+    "source_authenticity_verified": true,
+    "db_re_read_verified": true
+  },
+  "reproduction_accounting_bucket": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "reproduction_assurance_level": "isolated_upstream_schema_activerecord_8_0_5_2_not_full_upstream_app_boot",
+  "source_provenance": {
+    "repository": "lobsters/lobsters",
+    "license_spdx": "BSD-3-Clause",
+    "license_preserved": true,
+    "license_file_git_blob_sha": "1e864e13e9746645e92860f455f12c363460fb8a",
+    "file_path": "app/models/keystore.rb",
+    "before_commit": "0cd9f1798bea3a25687b815d266861e9ef4a6745",
+    "after_commit": "7b2de89fe0ba4a40c39d722c97140712bca73640",
+    "before_source": {
+      "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_12/upstream/keystore_before.rb",
+      "expected_git_blob_sha": "b91f99529a69d87f75660fc4ea7ee5439574cfd8",
+      "actual_git_blob_sha": "b91f99529a69d87f75660fc4ea7ee5439574cfd8",
+      "expected_sha256": "73cf88b37af2bda91444d9c6186851bddf7577c239572d0d8d419b7dc1bb9fba",
+      "actual_sha256": "73cf88b37af2bda91444d9c6186851bddf7577c239572d0d8d419b7dc1bb9fba",
+      "exact_match": true
+    },
+    "after_source": {
+      "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_12/upstream/keystore_after.rb",
+      "expected_git_blob_sha": "c664aa581421d3e22e0f3a2d6b5bcd08da503b54",
+      "actual_git_blob_sha": "c664aa581421d3e22e0f3a2d6b5bcd08da503b54",
+      "expected_sha256": "448650e9e0d60a4df09b4997b019f54d36786c471c7b121b4c8a6fa92c4323e6",
+      "actual_sha256": "448650e9e0d60a4df09b4997b019f54d36786c471c7b121b4c8a6fa92c4323e6",
+      "exact_match": true
+    },
+    "source_authenticity_verified": true
+  },
+  "environment_comparison": {
+    "upstream_production_db": "SQLite",
+    "upstream_activerecord_version": "8.1.4.1",
+    "upstream_schema_matched": true,
+    "executed_adapter": "sqlite3_in_memory",
+    "executed_activerecord_version": "8.0.5.2",
+    "executed_ruby_version": "3.4.13",
+    "version_delta_note": "Upstream Gemfile.lock specifies activerecord 8.1.4.1; local rails_example bundle ran activerecord 8.0.5.2 on SQLite3 using the exact upstream db/schema.rb keystores table."
+  },
+  "independent_normative_spec": {
+    "specification_id": "SPEC-LOBSTERS-KEYSTORE-ADDITIVE-01",
+    "source": "independent_counter_algebra_invariant",
+    "precondition": "key is valid (length <= 50) and existing row has integer value v0",
+    "postcondition": "Keystore.incremented_value_for(key, amount) == v0 + amount && Keystore.value_for(key) == v0 + amount",
+    "approval_status": "independent_normative"
+  },
+  "before_fix": {
+    "total_cases": 8,
+    "violation_count": 6,
+    "normal_control_count": 2,
+    "normal_controls_all_passed": true,
+    "all_db_re_reads_performed": true,
+    "minimal_counterexample": {
+      "initial_value": 0,
+      "amount": 0,
+      "expected": 0,
+      "actual_returned": 1,
+      "actual_persisted": 1,
+      "db_re_read_performed": true,
+      "spec_satisfied": false,
+      "is_normal_control_unit_delta": false
+    },
+    "captured_sql_sample": [
+      "DELETE FROM \"keystores\"",
+      "INSERT INTO \"keystores\" (\"key\",\"value\") VALUES ('user:1:stories_deleted', 0) ON CONFLICT (\"key\") DO UPDATE SET \"value\"=excluded.\"value\"",
+      "INSERT INTO \"keystores\" (\"key\",\"value\") VALUES ('user:1:stories_deleted', 1) ON CONFLICT (\"key\") DO UPDATE SET value = value + 1 RETURNING \"id\"",
+      "SELECT \"keystores\".\"value\" FROM \"keystores\" WHERE \"keystores\".\"key\" = ? LIMIT ?",
+      "SELECT id, key, value FROM keystores WHERE key = 'user:1:stories_deleted'",
+      "INSERT INTO \"keystores\" (\"key\",\"value\") VALUES ('user:1:stories_deleted', 5) ON CONFLICT (\"key\") DO UPDATE SET \"value\"=excluded.\"value\""
+    ],
+    "observations": [
+      {
+        "initial_value": 0,
+        "amount": 1,
+        "expected": 1,
+        "actual_returned": 1,
+        "actual_persisted": 1,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": true
+      },
+      {
+        "initial_value": 5,
+        "amount": 1,
+        "expected": 6,
+        "actual_returned": 6,
+        "actual_persisted": 6,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": true
+      },
+      {
+        "initial_value": 0,
+        "amount": 0,
+        "expected": 0,
+        "actual_returned": 1,
+        "actual_persisted": 1,
+        "db_re_read_performed": true,
+        "spec_satisfied": false,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 0,
+        "amount": -1,
+        "expected": -1,
+        "actual_returned": 1,
+        "actual_persisted": 1,
+        "db_re_read_performed": true,
+        "spec_satisfied": false,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 5,
+        "amount": -1,
+        "expected": 4,
+        "actual_returned": 6,
+        "actual_persisted": 6,
+        "db_re_read_performed": true,
+        "spec_satisfied": false,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 5,
+        "amount": 3,
+        "expected": 8,
+        "actual_returned": 6,
+        "actual_persisted": 6,
+        "db_re_read_performed": true,
+        "spec_satisfied": false,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 10,
+        "amount": -10,
+        "expected": 0,
+        "actual_returned": 11,
+        "actual_persisted": 11,
+        "db_re_read_performed": true,
+        "spec_satisfied": false,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 100,
+        "amount": 25,
+        "expected": 125,
+        "actual_returned": 101,
+        "actual_persisted": 101,
+        "db_re_read_performed": true,
+        "spec_satisfied": false,
+        "is_normal_control_unit_delta": false
+      }
+    ]
+  },
+  "after_fix": {
+    "total_cases": 8,
+    "violation_count": 0,
+    "normal_control_count": 2,
+    "normal_controls_all_passed": true,
+    "all_db_re_reads_performed": true,
+    "minimal_counterexample": null,
+    "captured_sql_sample": [
+      "DELETE FROM \"keystores\"",
+      "INSERT INTO \"keystores\" (\"key\",\"value\") VALUES ('user:1:stories_deleted', 0) ON CONFLICT (\"key\") DO UPDATE SET \"value\"=excluded.\"value\"",
+      "INSERT INTO \"keystores\" (\"key\",\"value\") VALUES ('user:1:stories_deleted', 1) ON CONFLICT (\"key\") DO UPDATE SET value = value + excluded.value RETURNING \"id\"",
+      "SELECT \"keystores\".\"value\" FROM \"keystores\" WHERE \"keystores\".\"key\" = ? LIMIT ?",
+      "SELECT id, key, value FROM keystores WHERE key = 'user:1:stories_deleted'",
+      "INSERT INTO \"keystores\" (\"key\",\"value\") VALUES ('user:1:stories_deleted', 5) ON CONFLICT (\"key\") DO UPDATE SET \"value\"=excluded.\"value\""
+    ],
+    "observations": [
+      {
+        "initial_value": 0,
+        "amount": 1,
+        "expected": 1,
+        "actual_returned": 1,
+        "actual_persisted": 1,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": true
+      },
+      {
+        "initial_value": 5,
+        "amount": 1,
+        "expected": 6,
+        "actual_returned": 6,
+        "actual_persisted": 6,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": true
+      },
+      {
+        "initial_value": 0,
+        "amount": 0,
+        "expected": 0,
+        "actual_returned": 0,
+        "actual_persisted": 0,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 0,
+        "amount": -1,
+        "expected": -1,
+        "actual_returned": -1,
+        "actual_persisted": -1,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 5,
+        "amount": -1,
+        "expected": 4,
+        "actual_returned": 4,
+        "actual_persisted": 4,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 5,
+        "amount": 3,
+        "expected": 8,
+        "actual_returned": 8,
+        "actual_persisted": 8,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 10,
+        "amount": -10,
+        "expected": 0,
+        "actual_returned": 0,
+        "actual_persisted": 0,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": false
+      },
+      {
+        "initial_value": 100,
+        "amount": 25,
+        "expected": 125,
+        "actual_returned": 125,
+        "actual_persisted": 125,
+        "db_re_read_performed": true,
+        "spec_satisfied": true,
+        "is_normal_control_unit_delta": false
+      }
+    ]
+  },
+  "minimal_counterexample": {
+    "initial_value": 0,
+    "amount": 0,
+    "expected": 0,
+    "actual_returned": 1,
+    "actual_persisted": 1,
+    "db_re_read_performed": true,
+    "spec_satisfied": false,
+    "is_normal_control_unit_delta": false
+  },
+  "reproduced_before_and_resolved_after": true
+}

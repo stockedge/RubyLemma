@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/business-rule-catalog-v1.schema.json",
+  "title": "Rails Formal business rule catalog",
+  "type": "object",
+  "required": ["schema_version", "kind", "catalog_version", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_business_rule_catalog" },
+    "catalog_version": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "domains": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/rule" }
+    }
+  },
+  "definitions": {
+    "nonempty": { "type": "string", "minLength": 1 },
+    "strings": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/nonempty" }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["id", "kind", "title", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,}$" },
+        "kind": { "enum": ["authorization", "calculation", "approval", "other"] },
+        "title": { "$ref": "#/definitions/nonempty" },
+        "description": { "$ref": "#/definitions/nonempty" },
+        "keywords": { "$ref": "#/definitions/strings" },
+        "call_patterns": { "$ref": "#/definitions/strings" },
+        "callback_patterns": { "$ref": "#/definitions/strings" },
+        "constant_patterns": { "$ref": "#/definitions/strings" },
+        "state_fields": { "$ref": "#/definitions/strings" },
+        "effect_kinds": { "$ref": "#/definitions/strings" },
+        "domains": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    }
+  }
+}

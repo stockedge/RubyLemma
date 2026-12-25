@@ -1,0 +1,20 @@
+import ML50.Haskell
+open ML50.Functional.Haskell
+
+def atoms157 : List Policy :=
+  [.bottom, .score none] ++
+  ([-(2^63), -1, 0, 8, 9, 10, 2^63-2, 2^63-1, 2^63, 2^100] : List Int).map
+    (fun n => .score (some n))
+
+def examples157 : IO Unit := do
+  for w in [Width.machine, .arbitrary] do
+    for a in atoms157 do
+      for b in atoms157 do
+        for p in [Policy.eitherOf a b, .branch true a b, .branch false a b,
+          .eitherOf (.branch false .bottom a) (.eitherOf b .bottom)] do
+          IO.println (match evalPolicy w p with
+            | none => "bottom"
+            | some true => "allow"
+            | some false => "deny")
+
+#eval examples157

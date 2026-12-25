@@ -1,0 +1,28 @@
+name: Common Lisp permissions
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lisp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
+        with:
+          ruby-version: '4.0.10'
+      - run: sudo apt-get update && sudo apt-get install -y sbcl
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build --wfail ML50.CommonLisp
+      - run: ruby test/ml50_lisp_test.rb
+      - run: ruby tools/ml50_lisp.rb

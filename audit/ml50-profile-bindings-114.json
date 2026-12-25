@@ -1,0 +1,492 @@
+{
+  "commit": "ff6279897d6256c0eac0cd5d088973d5cf5e1852",
+  "profiles": {
+    "110": {
+      "repository": "stockedge/lean-ruby-transpiler",
+      "revision": "I_kwDOWFSSGM8AAAABn6lAag@2026-12-13T00:56:36Z",
+      "body_sha256": "7978b6572b0e776b73dbd08d6a4fa79c8db48273ec065344b098b4740d9e440f",
+      "inputs": {
+        "test/fixtures/ml50/python110/approval.py": "e768619ecf15f56bd8b2bd3da1d37c874c4a105eb5f9e075bdd39b54fec9ea68",
+        "adapters/ml50/python/fee.py": "91de855e2e421cd8251140fe2517f10b43a3e8482c467d23f03b6419c8dd4f26",
+        "tools/ml50_python.lean.in": "000bc511b7cd12b7e6b7dfa919990239f4817cec351e9bd119c0c4c870ec211d",
+        "tools/ml50_python.py": "d3371baf9467aea33f2f2e7f07503c091e2e29a829d534dd4331a75e1f8d83af",
+        "formal/ML50/Python.lean": "522eccdbb093b11a4331007ef90f2609b95b7a598b11d4fceb205d5d063b2562",
+        "formal/ML50/Semantics.lean": "3222f3c8ecd76a25cfa7f721d174a5deb24212712866222f62e68dc722dd025d",
+        "formal/ML50/Profiles.lean": "9a7c397c5fb8076aea5236942ba6d98af97a31ace7114f2c70b07a726d6eeeab",
+        "formal/ML50/Syntax.lean": "65b68cd216863effa9c03fe8a9bf2abbff95a23c4b26c0b0fa72dd488fc96674",
+        "ml50/github_conditions.json": "b89813109ed824515c66796ab3a14887fb7cbc0f21b78b93442b6033f37ab96f",
+        "lib/ml50/profile_evidence.rb": "93d0733a2b06d60babc851ce4f659776800aff0a9b8e3d4c190d848a1fd14f78",
+        "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+        "lib/rails_formal/ml50_evidence.rb": "21a70a30a465d2b3344f55b927ec1c765c7b9b29ee3bef9040225d6eeecc29fa",
+        "tools/ml50_python.rb": "20ba5a99018dbce9bbd8a25ca817d86d85f3515a0cbda11145ae0666e80996d1",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      },
+      "propositions": {
+        "source_matches": "685716d2e52e175490552b8e03e7ef09ac6352cf722127babc8711832dd2b021",
+        "fee_correct": "84226511ca302a2466e4b8eb728cea8eaa21df2d5cb0313ea9d08a79e85cb682"
+      },
+      "conditions": [
+        {
+          "id": "110.C1",
+          "normalized_sha256": "316f3f9e575fa50fbbc842218515bba7ed75edf4d5e95648f05d85db68b03b17",
+          "artifact_digests": {
+            "ir": "c99350adafccb4fadd0d149c5c3ceea447d6f99fd4f87c6999e30fd686fdd9b3",
+            "files": "2c3d2fadb31873190e863426cb88fef1de9ea37c88e170dc23248f963bfaf354"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "110.C2",
+          "normalized_sha256": "4c555ffbc2536238c4f8997b006c678185adf892007ebb81761f69c586370359",
+          "artifact_digests": {
+            "axioms": "2a49a298e1d2bc5add493284a4318018428825402c821d53465fd9172df556d4",
+            "statements": "d525e651e84bb35e2984d9dae98674bf9624f3cb7c2c0cdb15eab9b2d5f75ba7",
+            "observations": "caf5cb5de1d7b8bec57c06c07d981d70c1d77b83c5f659784bd1eb3ea1ae3f4e"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "110.C3",
+          "normalized_sha256": "fd02a6421ed3ef0f16c21a99930589627d254e0c7a31f9bd219363ee7606d0b9",
+          "artifact_digests": {
+            "mutants": "2826708af3ca65c5a528a12321cf1216e85c98d77bf9ded9e5bf579ed15193d6",
+            "observations": "caf5cb5de1d7b8bec57c06c07d981d70c1d77b83c5f659784bd1eb3ea1ae3f4e"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "110.C4",
+          "normalized_sha256": "7128ddb3e92606b2b099b61230aa745e4548dbc84582ec6a74ac83dc18a7d500",
+          "artifact_digests": {
+            "reverse": "7a5697decff691c2a1d64840a9361eddd017598d6b86ac068082e2b2c960ef9f",
+            "invalid": "0a5afc5cd853140597f909eb2e42f42954423dd0427b841be27e7ab800a8fd9d",
+            "observations": "caf5cb5de1d7b8bec57c06c07d981d70c1d77b83c5f659784bd1eb3ea1ae3f4e"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "110.C5",
+          "normalized_sha256": "425bf74d6273bef2b0ff10b371628b0453e3436b3691b32d93da1b83617910bf",
+          "artifact_digests": {
+            "commit": "99ab723180a368f956d44e97332a995775ed4a1de652e6d0f89b07c69d94465b",
+            "tcb": "10bd36e83b2c801464f96263778d7e01f3ccd696e9e28be1ce3aab1f12e2dd66",
+            "command": "4abcd14cf42fcd8fa8d30749d608ad676ad1e90c66c7cdcae2028f8b86cc8f4c"
+          },
+          "status": "unverified"
+        }
+      ],
+      "release_eligible": false,
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tools/ml50_python.py"
+      ],
+      "profile": "python-fee/1",
+      "proof_audit": [
+        "'source_matches' does not depend on any axioms",
+        "'ML50.Python.fee_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "observations_sha256": "a0405bed6e877334935e2d279c6ea7efa0bcc3bf0b17b0f5d558b399901ba01f"
+    },
+    "111": {
+      "repository": "stockedge/lean-ruby-transpiler",
+      "revision": "I_kwDOWFSSGM8AAAABn6lBmA@2026-12-13T00:56:37Z",
+      "body_sha256": "b6676a1e7a902a860868af2b64f4cbd6aed57129a694b98b81f38a1783944a5d",
+      "inputs": {
+        "test/fixtures/ml50/c111/lookup.c": "1b965b54ab12c035b94796a7e5ab0a22758866210f0e8727a37f57174d57045f",
+        "adapters/ml50/c/bounds.py": "b46354ac0092ebd3821d52af927be72ee6c7745bb75a6f49e671a69c13d63759",
+        "adapters/ml50/c/bounds.ast": "0f1aed6a81f43c4f8fcd5caefe58c433219937fd97b09b283bd8f6fefc4f6c00",
+        "tools/ml50_native_process.py": "d540654ac0a3064d42ad80e661c173c046a90ce0aeb983ce0b49b2f19c89e8a6",
+        "tools/ml50_c.py": "08f8252f5e8ece46b6d72fe7a4f1396f254a4a7781d95abb9117931a11182a43",
+        "tools/ml50_c.rb": "5a3857afdf9c67091ca2071e76537550d95e05b9b68feee14aa5c9063eee0c7a",
+        "tools/ml50_c.lean.in": "288c1acb21c2c00ed19eac68de021344b38e936bb996d9bc1f008965f18a943a",
+        "formal/ML50/CBounds.lean": "bff03ba42b6aed2df8c2bf1fb11d06860d6e2f6eb2a68b059f0fe892e031dd83",
+        "formal/ML50/Memory.lean": "4cdbb4f7d4667c79d909b526718d5dc7c39127336d622f5d7ee17782c497a40b",
+        "ml50/github_conditions.json": "b89813109ed824515c66796ab3a14887fb7cbc0f21b78b93442b6033f37ab96f",
+        "lib/ml50/profile_evidence.rb": "93d0733a2b06d60babc851ce4f659776800aff0a9b8e3d4c190d848a1fd14f78",
+        "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+        "lib/rails_formal/ml50_evidence.rb": "21a70a30a465d2b3344f55b927ec1c765c7b9b29ee3bef9040225d6eeecc29fa",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      },
+      "propositions": {
+        "source_matches": "06010ecf5060c3437e5b38bb4b60768b55c9d81e35bfaf1976c5a24d9e8b9954",
+        "bounds_first": "2dc44874de287b8d3002bed8f3fc2ccb7cf2f21c0e3ce45aa8fa7778d0fba00c",
+        "index_live": "d2bb908ec39e7087c1f724a6a399a8d26680e32e8b769336f071c5eab758b9de",
+        "promoted_sum": "82c7dae50f0788c4d5bbbe4dd2ad78f3f6b000ba8f4d450b57a63ecb3fbcefdb",
+        "safe_add": "4b956980347c45b027eec1a048b6deec3bca54baed71a9865209f594e126c9f0",
+        "lookup_correct": "359dd33b76011895fb62dc9baa50a3c24c49e5f3803cf2fe6e4cff2cceee59d0",
+        "ML50.Memory.free_invalidates": "d0705088528cc9fa77dd80ee140cf8ae98133b1f730ca061743a37eb0e90ad4b"
+      },
+      "conditions": [
+        {
+          "id": "111.C1",
+          "normalized_sha256": "316f3f9e575fa50fbbc842218515bba7ed75edf4d5e95648f05d85db68b03b17",
+          "artifact_digests": {
+            "ir": "074e86683eab5cb7a9122e7c4807a8dd0d2527b44b2e71c4bf671cd2369505c7",
+            "files": "2d155d04ead7eac0d741ca2387e788d391cc728cc17aceecce877a566468bfd0"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "111.C2",
+          "normalized_sha256": "4c555ffbc2536238c4f8997b006c678185adf892007ebb81761f69c586370359",
+          "artifact_digests": {
+            "axioms": "f6e6d6321dcc32e1e774f797929aa3d2391ae63df709fde622d4c0225992a05c",
+            "statements": "0f573e6fc1db4fad45bf1eff698dade2c857ae582d281c34f0c638f9657f63c1",
+            "observations": "98779be915931e0cf551651cfc3f5abf30a2c9940126ea0e28a1bbe4ca2944eb"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "111.C3",
+          "normalized_sha256": "fd02a6421ed3ef0f16c21a99930589627d254e0c7a31f9bd219363ee7606d0b9",
+          "artifact_digests": {
+            "mutants": "ec28bae38a736d3799c70161097d4389e3ec699440149707066c30b8cbc1d21a",
+            "observations": "98779be915931e0cf551651cfc3f5abf30a2c9940126ea0e28a1bbe4ca2944eb"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "111.C4",
+          "normalized_sha256": "7128ddb3e92606b2b099b61230aa745e4548dbc84582ec6a74ac83dc18a7d500",
+          "artifact_digests": {
+            "reverse": "4a055d7277c715d8ce4fdae17485788bbe8b152d71cca4cf5a2edea16504ba0b",
+            "invalid": "6a5926a5cfee9bae27526c296e52b626aea1ff0c985d187f8a71af4137fc36d8",
+            "observations": "98779be915931e0cf551651cfc3f5abf30a2c9940126ea0e28a1bbe4ca2944eb"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "111.C5",
+          "normalized_sha256": "425bf74d6273bef2b0ff10b371628b0453e3436b3691b32d93da1b83617910bf",
+          "artifact_digests": {
+            "commit": "99ab723180a368f956d44e97332a995775ed4a1de652e6d0f89b07c69d94465b",
+            "tcb": "63042eeee67d71865ac2dd0b3ce764d78345649d8d3aa6bdda1aad040d27cf6b",
+            "command": "04d40621d6f7107959831c44e29f36830bc720d474e362e2fc82e1551a06050c"
+          },
+          "status": "unverified"
+        }
+      ],
+      "release_eligible": false,
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tools/ml50_c.py"
+      ],
+      "profile": "c17-packet/1",
+      "proof_audit": [
+        "'source_matches' does not depend on any axioms",
+        "'ML50.CBounds.bounds_first' depends on axioms: [propext]",
+        "'ML50.CBounds.index_live' depends on axioms: [propext, Quot.sound]",
+        "'ML50.CBounds.promoted_sum' depends on axioms: [propext, Quot.sound]",
+        "'ML50.CBounds.safe_add' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ML50.CBounds.lookup_correct' depends on axioms: [propext, Quot.sound]",
+        "'ML50.Memory.free_invalidates' depends on axioms: [propext, Quot.sound]"
+      ],
+      "observations_sha256": "7b46e22a1e18b397215dc66b62defa4b0a1eccb17b4d1664e1b3c43a7f6fc494"
+    },
+    "112": {
+      "repository": "stockedge/lean-ruby-transpiler",
+      "revision": "I_kwDOWFSSGM8AAAABn6lC6Q@2026-12-13T00:56:39Z",
+      "body_sha256": "0bc738d4bb018629c073d1d6de369bba7d6044286cbe04b76c5e215639b09b22",
+      "inputs": {
+        "test/fixtures/ml50/cpp112/fee.cpp": "0a8fc7e22676ca600002605b425d02dc6775f1f86fc366215213297bfa914a45",
+        "tools/ml50_cpp.py": "068aab091aee34ee6ad135bb32c9234c6745f1e5e9dfa3aa0b223a14ac466c7d",
+        "tools/ml50_cpp.rb": "438d58bf8b74e541063fdd437a69ed9d437756ab5aa3785ea63d5c6a4d424b25",
+        "tools/ml50_native_process.py": "d540654ac0a3064d42ad80e661c173c046a90ce0aeb983ce0b49b2f19c89e8a6",
+        "adapters/ml50/cpp/fee.py": "8abc18faf7c19ea5c85b4435fdf98b97cc45b01416666baa2f6cbb2c42ff43da",
+        "adapters/ml50/cpp/fee.ast": "bb8fb4b11b67d7d3bddef801f7dc1cf91a8eb416419071a375601c36e7480ca5",
+        "tools/ml50_cpp.lean.in": "bdd61759621bbd978804310871f0a71344bf89730adabd99499e89318249bc29",
+        "formal/ML50/CppFee.lean": "f978e14d0776d33798f08d6a0cb9832ed1701af5beecfd9702900399fc818e6b",
+        "ml50/github_conditions.json": "b89813109ed824515c66796ab3a14887fb7cbc0f21b78b93442b6033f37ab96f",
+        "lib/ml50/profile_evidence.rb": "93d0733a2b06d60babc851ce4f659776800aff0a9b8e3d4c190d848a1fd14f78",
+        "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+        "lib/rails_formal/ml50_evidence.rb": "21a70a30a465d2b3344f55b927ec1c765c7b9b29ee3bef9040225d6eeecc29fa",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      },
+      "propositions": {
+        "source_matches": "06010ecf5060c3437e5b38bb4b60768b55c9d81e35bfaf1976c5a24d9e8b9954",
+        "unwind": "c8453dd766a74ee293f16ae8947d0c863cb047c4b559ab26345f72c91aeb08af",
+        "empty_order": "ae709481a5dda49d89de0fbe85bf318eb0eb17df0e97028efebf76fa83137c5e",
+        "fee_correct": "55967b1192fa2e8bfadd4c0803b0e6f3d34072ba57a60f0e01f39dad3f528ebf",
+        "promoted_safe": "6e4c3d96b94f0545bd3c96fdcf3bb2e05197cd26c51d8975aea66bb5e093f26d"
+      },
+      "conditions": [
+        {
+          "id": "112.C1",
+          "normalized_sha256": "316f3f9e575fa50fbbc842218515bba7ed75edf4d5e95648f05d85db68b03b17",
+          "artifact_digests": {
+            "ir": "903800d2f8a884820c4f3352ee358f58c1bb75f71ef4e0859e1d6747d11d94a9",
+            "files": "25c32076ea20a2ba62091d51b7bc022a2cdfe0652b21c928e2db1c133fd85a9a"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "112.C2",
+          "normalized_sha256": "4c555ffbc2536238c4f8997b006c678185adf892007ebb81761f69c586370359",
+          "artifact_digests": {
+            "axioms": "b81622596fb62d96ca0f08b7dd5f9d648600a6637b635ca677552a36d9182739",
+            "statements": "7c6776946c86784f9ede480d5cccdd2452f18e790af0243ace3ac69086cacd44",
+            "observations": "fd481b4db17939ac2b90530c50eaeef54011752324c3b64374c168279c49c31b"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "112.C3",
+          "normalized_sha256": "fd02a6421ed3ef0f16c21a99930589627d254e0c7a31f9bd219363ee7606d0b9",
+          "artifact_digests": {
+            "mutants": "011d0c3dfd259d1e21c0332f8353ecc9e112627584f1cc177e30540955f2c98e",
+            "observations": "fd481b4db17939ac2b90530c50eaeef54011752324c3b64374c168279c49c31b"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "112.C4",
+          "normalized_sha256": "7128ddb3e92606b2b099b61230aa745e4548dbc84582ec6a74ac83dc18a7d500",
+          "artifact_digests": {
+            "reverse": "f970e28a81d0010d2bce2fbcdef0a0c1c714eb63e491d739be4a02a43e414f96",
+            "invalid": "9695779dbf24abf09ad429198ca95d1ed735f19354a7bb26bf81e244702c9c9c",
+            "observations": "fd481b4db17939ac2b90530c50eaeef54011752324c3b64374c168279c49c31b"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "112.C5",
+          "normalized_sha256": "425bf74d6273bef2b0ff10b371628b0453e3436b3691b32d93da1b83617910bf",
+          "artifact_digests": {
+            "commit": "99ab723180a368f956d44e97332a995775ed4a1de652e6d0f89b07c69d94465b",
+            "tcb": "4d4e13d21dff5cfba9ef5de58ed3f4990aa65ee00a347bde0ee41a10959696a0",
+            "command": "56f4d6d9f3bd6ed2563e61d123b580ce2db1e2387f31452acc3cb302483454cb"
+          },
+          "status": "unverified"
+        }
+      ],
+      "release_eligible": false,
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tools/ml50_cpp.py"
+      ],
+      "profile": "cpp20-fee/1",
+      "proof_audit": [
+        "'source_matches' does not depend on any axioms",
+        "'ML50.ExtendedIR.CppFee.unwind' depends on axioms: [propext, Quot.sound]",
+        "'ML50.ExtendedIR.CppFee.empty_order' does not depend on any axioms",
+        "'ML50.ExtendedIR.CppFee.fee_correct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ML50.ExtendedIR.CppFee.promoted_safe' depends on axioms: [propext, Quot.sound]"
+      ],
+      "observations_sha256": "65a23d9538d01049b40afee6bbecb6a451f75531098af91ccb0e51aec933eb8e"
+    },
+    "113": {
+      "repository": "stockedge/lean-ruby-transpiler",
+      "revision": "I_kwDOWFSSGM8AAAABn6lD1w@2026-12-13T00:56:41Z",
+      "body_sha256": "404f9e5b82d65dd9069ec15a7e439c6d74a4d02b0fa98f919241d8c23ba2fbef",
+      "inputs": {
+        "test/fixtures/ml50/java113/Policy.java": "77f10e6422884cf9ecbc103e2b3fbd5a7afa5093a71a6edb4bc531ab796a63e3",
+        "adapters/ml50/java/Analyze.java": "e90bf66a94fbba756f3e952b705c27fed13dc5aae1aa87392b5d4977c14133f9",
+        "adapters/ml50/java/policy.ast": "7d622c7969fbf0676bdee6b21f2e844fd86dfecb9601189d197d81273ca98e56",
+        "tools/ml50_java.py": "787852ef66b0678b37883a1baee2ce57c5a32ea58a74128a918febd1655ccf8d",
+        "tools/ml50_java.rb": "6dc7c48181f76763c72cb7f970d09c540835d05cde6e06c1ee67594e5bd1caa7",
+        "tools/ml50_native_process.py": "d540654ac0a3064d42ad80e661c173c046a90ce0aeb983ce0b49b2f19c89e8a6",
+        "tools/ml50_java.lean.in": "4877bfde5de57c24d3eff095c7ff4cbd9129a205c9cb2ae63aa85d622ac64519",
+        "formal/ML50/JavaPolicy.lean": "c70aed21bec9520b905aa27cf9beb9cdf9234171b5506b9a9e354bd26869dd54",
+        "ml50/github_conditions.json": "b89813109ed824515c66796ab3a14887fb7cbc0f21b78b93442b6033f37ab96f",
+        "lib/ml50/profile_evidence.rb": "93d0733a2b06d60babc851ce4f659776800aff0a9b8e3d4c190d848a1fd14f78",
+        "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+        "lib/rails_formal/ml50_evidence.rb": "21a70a30a465d2b3344f55b927ec1c765c7b9b29ee3bef9040225d6eeecc29fa",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      },
+      "propositions": {
+        "source_matches": "06010ecf5060c3437e5b38bb4b60768b55c9d81e35bfaf1976c5a24d9e8b9954",
+        "wrap_range": "07f5dd9781b76213f9c823bc2794c5b9d144cd0a91cc4767c6128c7fcc6884d1",
+        "wrap_identity": "fc7e0cb1d755b540add3c8800cc0a43bc9e7618d61bc9094ff27965ec3884c7d",
+        "wrap_period": "329acef082bd09a592a2c689577b56b6bff8fe6d70aadd370ef39cd6800659a9",
+        "normalize32": "dd46e8e4d86231b913975519bca127eae6d362021c3d8e1d9e527432fa8186e7",
+        "normalize64": "db91a9264290a6539b51027363f93ee761614b837b691759914272d825dedacd",
+        "division32": "62622ed58b5e6859872fb6d9b9b1180866eded5e9cc3100a5d7b93fa42ea19b6",
+        "null_name": "0082805f96bdcdbd98ecfedd8975bf876bfe689578a7893e0c9dc3e33709590d",
+        "short_name": "a5749f282fbbf5f6d7f83b2efe3f96bd8e74c61aef3705ab9200d666aedb4dce",
+        "dispatch_pair": "4fa7b1ea58e8a41a4f39f4dbc8e6149b2d472ca6340dbc74dcbdcc88a1636f97",
+        "decision_correct": "c2104d0867a505fc43dd7dd6cfa66f22272dff0af23020269a1ade55c4ba3a55",
+        "min_div_neg_one": "28e2457e1c4d1a0f67bc92ffb23b48b9f127bf960b5c5bbe7e3d62583bf5f8a7"
+      },
+      "conditions": [
+        {
+          "id": "113.C1",
+          "normalized_sha256": "316f3f9e575fa50fbbc842218515bba7ed75edf4d5e95648f05d85db68b03b17",
+          "artifact_digests": {
+            "ir": "a2589c0d24beae7e7008bc3e37525a0064584f7f4e93dd99f5200a2e914d3e58",
+            "files": "2741b4010505b55950a23e8759e712940058e65962de383532f8b56e686b0320"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "113.C2",
+          "normalized_sha256": "4c555ffbc2536238c4f8997b006c678185adf892007ebb81761f69c586370359",
+          "artifact_digests": {
+            "axioms": "00e665dfc648d6c83695a8070637d62ac6b675d37746a64f5a9e7d75f3d57d13",
+            "statements": "04396d3193d036d712f753a111f67a5a1705a36d4bc5aa85042d9f83fc88c7e5",
+            "observations": "7f24590869232a5cb5d564adf5f62603b8556221a61a8bfd564973efc18bd50f"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "113.C3",
+          "normalized_sha256": "fd02a6421ed3ef0f16c21a99930589627d254e0c7a31f9bd219363ee7606d0b9",
+          "artifact_digests": {
+            "mutants": "9195bc1423a8a2ac411d3fb1082b77223172e5d3357d47b6c175ba249224d0c6",
+            "observations": "7f24590869232a5cb5d564adf5f62603b8556221a61a8bfd564973efc18bd50f"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "113.C4",
+          "normalized_sha256": "7128ddb3e92606b2b099b61230aa745e4548dbc84582ec6a74ac83dc18a7d500",
+          "artifact_digests": {
+            "reverse": "354687dda015ab1fec3bf498c7e1c0ab04a90df400051fd61ca54304d170da66",
+            "invalid": "03dce2957004f4ca44c938e07be04235416f042873db2bc11b602c14a956d578",
+            "observations": "7f24590869232a5cb5d564adf5f62603b8556221a61a8bfd564973efc18bd50f"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "113.C5",
+          "normalized_sha256": "425bf74d6273bef2b0ff10b371628b0453e3436b3691b32d93da1b83617910bf",
+          "artifact_digests": {
+            "commit": "99ab723180a368f956d44e97332a995775ed4a1de652e6d0f89b07c69d94465b",
+            "tcb": "1c8260c2556eb2c4a4be9653e5c6bcd4f5b2f3c51e75c71e4eebfe36d566c9d2",
+            "command": "91a97fed4d1c349a5cfd6bd0bdf79108dc39c4d3f911fe21815d645525f8eb20"
+          },
+          "status": "unverified"
+        }
+      ],
+      "release_eligible": false,
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tools/ml50_java.py"
+      ],
+      "profile": "java21-policy/1",
+      "proof_audit": [
+        "'source_matches' does not depend on any axioms",
+        "'ML50.ExtendedIR.JavaPolicy.wrap_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ML50.ExtendedIR.JavaPolicy.wrap_identity' depends on axioms: [propext, Quot.sound]",
+        "'ML50.ExtendedIR.JavaPolicy.wrap_period' depends on axioms: [propext, Quot.sound]",
+        "'ML50.ExtendedIR.JavaPolicy.normalize32' depends on axioms: [propext, Quot.sound]",
+        "'ML50.ExtendedIR.JavaPolicy.normalize64' depends on axioms: [propext, Quot.sound]",
+        "'ML50.ExtendedIR.JavaPolicy.division32' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ML50.ExtendedIR.JavaPolicy.null_name' depends on axioms: [propext]",
+        "'ML50.ExtendedIR.JavaPolicy.short_name' depends on axioms: [propext]",
+        "'ML50.ExtendedIR.JavaPolicy.dispatch_pair' depends on axioms: [propext]",
+        "'ML50.ExtendedIR.JavaPolicy.decision_correct' depends on axioms: [propext]",
+        "'ML50.ExtendedIR.JavaPolicy.min_div_neg_one' does not depend on any axioms"
+      ],
+      "observations_sha256": "ee9ce1b6e376769aa887a12b15d0cbb1a21338bd53ed66185304b55a2ba4a7c9"
+    },
+    "114": {
+      "repository": "stockedge/lean-ruby-transpiler",
+      "revision": "I_kwDOWFSSGM8AAAABn6lFKQ@2026-12-13T00:56:42Z",
+      "body_sha256": "9ab3feed63c3086c8aad792f7988ab92a106358bb13c193765db80fd3330d6e9",
+      "inputs": {
+        "test/fixtures/ml50/csharp114/Payroll.cs": "cdfe441a95b9a208ffcdb28a906820f3468896e4b9f60184626d7eb6099a1af2",
+        "adapters/ml50/csharp/payroll.ast": "2828d3868f3def78ce993e107a189c73d7fc356f2f011aa026800123fde42d96",
+        "adapters/ml50/csharp/Program.cs": "69d5c6b2ed4a0771eeef6945a4f3cb15ce082cf3a2693f41cdd37556f141edb6",
+        "adapters/ml50/csharp/Runner.csproj": "e87c5308e40961214b3aca3fd2a77d5db6184730e65f8e4f5868f4a927f52337",
+        "tools/ml50_csharp.py": "208b486c923be7e231c8c441228d842970e900c47b8ba656ce9f98159dbb672b",
+        "tools/ml50_csharp.rb": "d6a7d2c526910ca636508a24f6c469d435b10654a42ce10eb897b879f3b8a869",
+        "tools/ml50_csharp.lean.in": "566e765e23ecd1a02fcf7c5bbf75d14c78ad289c1ff57bdacfcddf24c8e802db",
+        "tools/ml50_native_process.py": "d540654ac0a3064d42ad80e661c173c046a90ce0aeb983ce0b49b2f19c89e8a6",
+        "formal/ML50/CSharpPayroll.lean": "740f2531e92340efb6c9f0b3327b965a2f4e0b91a24ee652df32ccc470f8f79b",
+        "formal/ML50/JavaPolicy.lean": "c70aed21bec9520b905aa27cf9beb9cdf9234171b5506b9a9e354bd26869dd54",
+        "ml50/github_conditions.json": "b89813109ed824515c66796ab3a14887fb7cbc0f21b78b93442b6033f37ab96f",
+        "lib/ml50/profile_evidence.rb": "93d0733a2b06d60babc851ce4f659776800aff0a9b8e3d4c190d848a1fd14f78",
+        "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+        "lib/rails_formal/ml50_evidence.rb": "21a70a30a465d2b3344f55b927ec1c765c7b9b29ee3bef9040225d6eeecc29fa",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      },
+      "propositions": {
+        "source_matches": "c209b03c6f2cf3cb5f870c08a92bd0e8fd603c86a5bdda649f0d7f68e65f3c6c",
+        "first_in_order": "830fa5d9c094391d249e2eee5a94c410c3014b889dffda49d03664c7f5e4f6f5",
+        "closest_cent": "084b0090fec7f15ec848da7ac992f1664e49cf972a9b685e19c2651c1535590b",
+        "even_midpoint": "1236e5de60d9492808279f987d32d082e26369cd1ffebe9ed4b969f6f82357ed",
+        "missing_first": "9333b06e62c4d42d7ad9036a0292e9a109eb16e7db50bfefd9be0e2631a16d8c",
+        "checked_limit": "92d3dbc89816c21e783002716cf66a63c340f5db6fbbd255b981042e53aecc07",
+        "unchecked_limit": "d92a2d7d8cf54cc5bfadcc98017e937db164b229c2b5a09bc2dee4eb612dcdfb",
+        "payroll_correct": "142a96b997677a8218db5eb8bb30ca61996b97ed2b7b4ca351ae4726ba8d4c72"
+      },
+      "conditions": [
+        {
+          "id": "114.C1",
+          "normalized_sha256": "316f3f9e575fa50fbbc842218515bba7ed75edf4d5e95648f05d85db68b03b17",
+          "artifact_digests": {
+            "ir": "110f17e9dc628078252db94606030c2486589e27f41eb65787235c2b0364ea8d",
+            "files": "a2c0d82aab0287a3195f6bee0c7b8af8938e5b0ea6699d17b464389555e7a3fa"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "114.C2",
+          "normalized_sha256": "4c555ffbc2536238c4f8997b006c678185adf892007ebb81761f69c586370359",
+          "artifact_digests": {
+            "axioms": "2d0904de292d13837f8e714697feb7ea31b0ef568d9445be4379ebe7de3f68c4",
+            "statements": "b8fa66c0ef3403f6b04067c06132b123d541ff63842854e7dc355aa49153f6ca",
+            "observations": "a6ae8315c2472e48b72dbea550c123b6d70a8c2c3844a440a5712e857c420063"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "114.C3",
+          "normalized_sha256": "fd02a6421ed3ef0f16c21a99930589627d254e0c7a31f9bd219363ee7606d0b9",
+          "artifact_digests": {
+            "mutants": "da6435d58153cebfe2949df7f0143793bc7b7f5bd96c7df8ee0e22ad0a94bbfd",
+            "observations": "a6ae8315c2472e48b72dbea550c123b6d70a8c2c3844a440a5712e857c420063"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "114.C4",
+          "normalized_sha256": "7128ddb3e92606b2b099b61230aa745e4548dbc84582ec6a74ac83dc18a7d500",
+          "artifact_digests": {
+            "reverse": "13ba6aecc53b7243026a9b7ceaafac101b9872c0de90bc6c31d2900e0e7eb59d",
+            "invalid": "9caf0e52677cccb0cad2990c912219cc378403b289f79a03649d44720ad061a0",
+            "observations": "a6ae8315c2472e48b72dbea550c123b6d70a8c2c3844a440a5712e857c420063"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "114.C5",
+          "normalized_sha256": "425bf74d6273bef2b0ff10b371628b0453e3436b3691b32d93da1b83617910bf",
+          "artifact_digests": {
+            "commit": "99ab723180a368f956d44e97332a995775ed4a1de652e6d0f89b07c69d94465b",
+            "tcb": "d325334ab2880a0b583ca733abeeae6698cee7e2cf0ca5a3d735a9040c35af19",
+            "command": "54d3c8d78305e6e8d89d32deca711b3d937cfd5fdde468b5597c4ea25f9e7bde"
+          },
+          "status": "unverified"
+        }
+      ],
+      "release_eligible": false,
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tools/ml50_csharp.py"
+      ],
+      "profile": "csharp12-payroll/1",
+      "proof_audit": [
+        "'source_matches' does not depend on any axioms",
+        "'ML50.ExtendedIR.CSharpPayroll.first_in_order' does not depend on any axioms",
+        "'ML50.ExtendedIR.CSharpPayroll.closest_cent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ML50.ExtendedIR.CSharpPayroll.even_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ML50.ExtendedIR.CSharpPayroll.missing_first' does not depend on any axioms",
+        "'ML50.ExtendedIR.CSharpPayroll.checked_limit' does not depend on any axioms",
+        "'ML50.ExtendedIR.CSharpPayroll.unchecked_limit' depends on axioms: [propext]",
+        "'ML50.ExtendedIR.CSharpPayroll.payroll_correct' depends on axioms: [propext, Quot.sound]"
+      ],
+      "observations_sha256": "15116a59877df443a08d026399999a43fa2855b61e7054afba076ac18260364e"
+    }
+  }
+}

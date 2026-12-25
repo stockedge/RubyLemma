@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "profile_id": "python_3_12",
+  "source_span": {
+    "start_line": 1,
+    "end_line": 1
+  },
+  "types": {
+    "unit": "int",
+    "qty": "int"
+  },
+  "symbol_resolution": {
+    "unit": {
+      "resolved": true,
+      "scope": "param"
+    },
+    "qty": {
+      "resolved": true,
+      "scope": "param"
+    }
+  },
+  "ir": {
+    "kind": "bin",
+    "op": "add",
+    "lhs": {
+      "kind": "bin",
+      "op": "mul",
+      "lhs": {
+        "kind": "bin",
+        "op": "sub",
+        "lhs": {
+          "kind": "var",
+          "name": "unit"
+        },
+        "rhs": {
+          "kind": "lit",
+          "value": 2
+        }
+      },
+      "rhs": {
+        "kind": "var",
+        "name": "qty"
+      }
+    },
+    "rhs": {
+      "kind": "lit",
+      "value": 3
+    }
+  },
+  "sha256": "4ef24eb5dd7b254e7f710e086a02a6a5a29c950fe3dcc803ce3f8d725a78440f"
+}

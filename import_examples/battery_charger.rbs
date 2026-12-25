@@ -1,0 +1,27 @@
+type chemistry = :lithium_ion | :lead_acid | :nickel_metal
+
+class Pack
+  attr_reader chemistry: chemistry?
+end
+
+class Request
+  attr_reader charger_id: String
+  attr_reader milliamps: Integer
+  def paused?: () -> bool
+end
+
+class BatteryCharger
+  attr_reader id: String
+  attr_reader celsius: Integer
+  attr_reader pack: Pack?
+  attr_reader series_cells: Integer
+  attr_reader charged_percent: Integer
+  def fault_latched?: () -> bool
+  def temperature_safe?: () -> bool
+  def cell_millivolts: () -> Integer
+  def pack_millivolts: () -> Integer
+  def ready?: () -> bool
+  def current_limit_milliamps: () -> Integer
+  def accepts?: (Request) -> bool
+  def full?: () -> bool
+end

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_rf40_w3_witness_scenarios",
+  "scenarios": [
+    {
+      "id": "approve_cross_tenant_manager",
+      "operation": "approve",
+      "input": {
+        "role": "manager",
+        "tenant_id": 2,
+        "used": 0,
+        "actor_id": 4,
+        "request_id": 100
+      },
+      "sequence": [
+        "seed_pending_request",
+        "dispatch RequestsController#approve"
+      ]
+    },
+    {
+      "id": "boundary_amount_100",
+      "operation": "fee_within_limit",
+      "input": {
+        "amount": 100
+      },
+      "sequence": [
+        "call FeeService.fee_within_limit?(100)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/change_authorization.json",
+  "artifact_sha256": "4b5d0d34542e999f1d71e52ef27adabdbb36d7438f2945ca0e1137125b45134f",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/change_authorization.json",
+    "artifact_sha256": "4b5d0d34542e999f1d71e52ef27adabdbb36d7438f2945ca0e1137125b45134f",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/change_authorization_test.rb",
+    "commit": "9c68d839dbc314a8bd2d7f5efa16850222170aa1",
+    "exit_code": 0,
+    "input": "test/change_authorization_test.rb",
+    "input_sha256": "43213b9ede043f0becc2fa3b7a8fa10f9b030a2d7a6942701eb14528691deed6",
+    "dependencies": {
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 12,
+      "assertions": 64,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "DSSM1HGVXiux48/ekZeCtGvIyYKaHL2jRfJXUzuB+DHIu6bA64ybMjDLz9rIBPqUReKqPVVYbaAEwnDsY6L9CQ=="
+}

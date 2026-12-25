@@ -1,0 +1,10 @@
+{
+  "id": "fun-calling-another-fun",
+  "tier": 6,
+  "description": "Annotated def inc(x) = x + 1; def twice(x) = inc(inc(x)); twice(3) : Int. Check both bodies at their annotations and refresh inc's proof when twice is defined. This source order tests a checked predecessor; forward references remain a separate target.",
+  "expect_sorbet": true,
+  "expect_validate": true,
+  "false_reason": null,
+  "defs": 2,
+  "annotated": true
+}

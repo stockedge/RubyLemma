@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_hoare_model",
+  "variables": {
+    "used": "int",
+    "created": "bool",
+    "approvedCount": "int"
+  },
+  "constants": {
+    "requestDays": 2,
+    "total": 4
+  },
+  "domains": {
+    "used": [0, 2, 4],
+    "created": [true, false],
+    "approvedCount": [0, 1]
+  },
+  "initial": [
+    { "used": 0, "created": false, "approvedCount": 0 }
+  ],
+  "state_predicates": {
+    "none": "not created",
+    "pending": "created and approvedCount == 0",
+    "approved": "created and approvedCount == 1"
+  },
+  "operations": [
+    {
+      "id": "create",
+      "source": "none",
+      "pre": "not created",
+      "outcomes": [
+        {
+          "id": "create_ok",
+          "guard": "used + requestDays <= total",
+          "updates": { "created": true, "used": "used" }
+        },
+        {
+          "id": "create_rejected",
+          "guard": "not (used + requestDays <= total)",
+          "updates": { "created": false, "used": "used" }
+        }
+      ],
+      "post": "(created and used + requestDays <= total) or (not created and used <= total)"
+    },
+    {
+      "id": "approve",
+      "source": "pending",
+      "pre": "created",
+      "outcomes": [
+        {
+          "id": "approve_ok",
+          "guard": "used + requestDays <= total",
+          "updates": { "used": "used + requestDays", "approvedCount": "approvedCount + 1" }
+        },
+        {
+          "id": "approve_rejected",
+          "guard": "not (used + requestDays <= total)",
+          "updates": { "used": "used" }
+        }
+      ],
+      "post": "used <= total and (approvedCount == 0 or used >= requestDays)"
+    }
+  ],
+  "evidence": [
+    { "id": "train-observations", "role": "train", "path": "test/fixtures/spec_views/train_observations.jsonl", "sha256": "fd4e2b7c23655a112068698f385a11daf138eaf98be9a39ae3fbe2f19f40b431" },
+    { "id": "eval-observations", "role": "eval", "path": "test/fixtures/spec_views/eval_observations.jsonl", "sha256": "aed2caa28a45005d62507e3300c115878773ce93cbbad63a954745945eee2242" }
+  ],
+  "arguments": []
+}

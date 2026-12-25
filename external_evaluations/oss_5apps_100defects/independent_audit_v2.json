@@ -1,0 +1,3297 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap_47_independent_audit_v2",
+  "issue_id": 47,
+  "work_id": "RF47.W1",
+  "audited_at": "2026-12-17T00:45:33Z",
+  "external_ai_reexecuted": false,
+  "independent_reverification_status": "pending_independent_reverification",
+  "saved_artifacts_digests": {
+    "registry.json": "3adee4f3f8e40bbc45386e870c4a8bb63f9dca0fa65fd11aa9989b2379da65ba",
+    "compare_input.json": "772cb120b08888685c9fdecae6ed2b32169e81a62770009cb6fc0a21cd84ea37",
+    "ai_review_workers_ai.json": "0506afa0b67b2bd0fb9457acc0b5c54f277abab2b28eb8660144bdfd8bebda49",
+    "report.json": "d8979653721e000b2962c55e7d1321e5542fdfc2fd76e1cc6d8a23de2aebc229",
+    "adjudications.json": "396fe6218cd95703bc898593f2aec0f677a1b980b07b64308691a36d31f1a468",
+    "pr233_ai_review.json": "93750e2b713d7a06517b5c07789eadd68e77f8a095fd97a3475b474d8351aa41"
+  },
+  "benchmark_validity_audit": {
+    "valid_for_unbiased_benchmark_claim": false,
+    "input_generation_audit": {
+      "status": "leakage_detected",
+      "leakage_detected": true,
+      "symmetric": false,
+      "safe_confirmed": false,
+      "inspected_sources": [
+        {
+          "kind": "script",
+          "path": "C:HOME/orca/lean-ruby-transpiler/tools/run_gap47_workers_ai_review.rb",
+          "sha256": "9ed449669748fbc303dc90893dd4ccb185b098ed3b32e0672a46d7260c839125"
+        }
+      ],
+      "violations": [
+        "script_references_future_changed_lines"
+      ],
+      "symmetry_mismatches": [
+        {
+          "field": "window_strategy",
+          "detail": "script uses different windowing when changed_lines is empty (controls) vs non-empty (defects)"
+        }
+      ]
+    },
+    "unknown_selection_bias_detected": true,
+    "rspec_baseline_executed": false
+  },
+  "scoring": {
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "run_id": "pr234-e289ba4",
+    "counts": {
+      "exact_root_cause_match": 8,
+      "partial_match": 3,
+      "unrelated_warning": 30,
+      "unreviewed": 0,
+      "adjudication_mismatch": 0,
+      "missed": 54,
+      "false_positive": 3,
+      "true_negative": 11,
+      "defect_unknown": 5,
+      "control_unknown": 6,
+      "defect_not_run": 0,
+      "control_not_run": 0
+    },
+    "adjudication_rate": 1.0,
+    "adjudication_mismatches": [],
+    "denominators": {
+      "total_targets": 120,
+      "total_defects": 100,
+      "total_flagged_defects": 41,
+      "adjudicated_flagged_defects": 41,
+      "adjudicated_decided_defects": 95,
+      "strict_precision_denominator": 41,
+      "exact_plus_partial_precision_denominator": 44,
+      "total_controls": 20,
+      "decided_controls": 14
+    },
+    "root_cause_strict": {
+      "unrelated_warning_counted_as_tp": false,
+      "confirmed_root_cause_tp": 8,
+      "unique_root_cause_tp": 8,
+      "duplicate_root_cause_notifications_deduped": 0,
+      "unrelated_warning_count": 30,
+      "precision": 0.195122,
+      "precision_ci95": {
+        "lower": 0.102343,
+        "upper": 0.340139
+      },
+      "recall_decided": 0.084211,
+      "recall_decided_ci95": {
+        "lower": 0.043288,
+        "upper": 0.157454
+      },
+      "recall_full_denominator": 0.08,
+      "recall_full_denominator_ci95": {
+        "lower": 0.041093,
+        "upper": 0.149983
+      },
+      "control_fpr_decided": 0.214286,
+      "control_fpr_ci95": {
+        "lower": 0.075712,
+        "upper": 0.475897
+      },
+      "balanced_accuracy_decided": 0.434963
+    },
+    "root_cause_with_partial": {
+      "exact_plus_partial_tp": 11,
+      "unique_exact_plus_partial_root_causes": 11,
+      "precision": 0.25,
+      "recall_decided": 0.115789,
+      "recall_full_denominator": 0.11
+    },
+    "unknown_selection_bias": {
+      "all_unknown": false,
+      "unknown_total": 11,
+      "unknown_rate_total": 0.091667,
+      "unknown_rate_defect": 0.05,
+      "unknown_rate_control": 0.3,
+      "defect_vs_control_unknown_gap": 0.25,
+      "selection_bias_detected": true
+    },
+    "per_target": [
+      {
+        "target_id": "mastodon_defect_01",
+        "root_cause_id": "mastodon:9d2a74b644c5",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "fb55c5f0b9afd117021b7474b8ce0325396818cf6eafdd4a77382caa87b6b5ac",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "mastodon_defect_02",
+        "root_cause_id": "mastodon:4767924749f5",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "3a52e56c9cd9473831eab584061bb1f9615d706bf919abe64e566b124bf76c92",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_03",
+        "root_cause_id": "mastodon:12b199bb398f",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "94bc0983608b4c9cca8d00f1b497d3b2017311f73993043e552da1ce85135272",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_04",
+        "root_cause_id": "mastodon:f2a5a82e8205",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "d6751475a18bd80b988aca8ff3f28ece676c66d369b76f5f02f161cb94e55094",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_05",
+        "root_cause_id": "mastodon:62f40fdd6474",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "fd951832ee1e77f5f5246ff8ea0003c93995db1ed2ea87a202ddaed4a88017ea",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_06",
+        "root_cause_id": "mastodon:43dd7f5c08b6",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "c92a9b3dd98eb4d05788c74bdfd2c87a46506c233db59cc28e129d74a5b8f4c5",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_07",
+        "root_cause_id": "mastodon:7419169e3133",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "43d6d8f127af90322f020268fa4b4378c7451a6a039064d78e093613ec47c8db",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_08",
+        "root_cause_id": "mastodon:04726d6e6c97",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "87ade92d97134c0a95c9c90bdaef86c05787151d507d3751f9dcde0d5090be79",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_09",
+        "root_cause_id": "mastodon:44b2c974f253",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "e42238fea9bb212538aff6ca3543bdaef599e2853960a51eaf181ce8e2f04eee",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_10",
+        "root_cause_id": "mastodon:4da4f9982464",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "211aa6d52be5704923ec1f5f8f967e64f3159ed4198f593a728d7f60b7614ac9",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "mastodon_defect_11",
+        "root_cause_id": "mastodon:71ee277e30c3",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "de6b893c42a26cfd7889b506c32ed3d640bce8fea03bd8ef6e3c23407e7b8f6a",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "mastodon_defect_12",
+        "root_cause_id": "mastodon:ab39fd4b8ccc",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "b76747ee8186350a4fe0f2af6d08be57d93b9fe6836717450c49d1d45db0878a",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "mastodon_defect_13",
+        "root_cause_id": "mastodon:db13cc1ea423",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "e7a7c34b9eb675afccf2a3b81c50d7e6b7ef1e05d00ba9ebf309020ddad1b1d7",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "mastodon_defect_14",
+        "root_cause_id": "mastodon:d735e28069c8",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "33ed784eb87e51a8ba9f8dcd321b91e229507d55d3f2626ebf9e60837d44f9b4",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_15",
+        "root_cause_id": "mastodon:1ca4f311949d",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "427b040d94cb2e54e10ac1d34caf2f66a07769aba8b5c80e4fad74cae8f62704",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_16",
+        "root_cause_id": "mastodon:1fecf7241157",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "b17f8d90c1c09d204b8cda3a53bfe0dd4f7ca86dd72014c208137c75a7c61b81",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_17",
+        "root_cause_id": "mastodon:acb36a0014e0",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "7d42b0d0b2d9851bab8844dfffeb5fb3723f3b8d79ae798615ae45e1a37186d9",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "mastodon_defect_18",
+        "root_cause_id": "mastodon:57b7c9b82d98",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "17630f51ba1610662188e5915ee63346a5d026aab3dffcb32cd1b3d093853fe8",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_19",
+        "root_cause_id": "mastodon:b39d8f40e766",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "ea8544f21981645818670cd709867311da2d17df65c7cc34a002d2b30daaafab",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_defect_20",
+        "root_cause_id": "mastodon:048c1f099b4d",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "75f56c332799eca8af7c826dd927150aa1dc12ab6280ad9d445a180e8901fea3",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "lobsters_defect_01",
+        "root_cause_id": "lobsters:fb653a6b000f",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "47070b97841e6e93476646c168bfcd235034a799308bd6d2371b7af72a050c1d",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "lobsters_defect_02",
+        "root_cause_id": "lobsters:6291100b81ab",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "7dac94a78e216ff2ff5d83d18a0ac36e3c00ca0dcccac9903495f7fb1e0309c7",
+        "resolved_verdict": "exact_root_cause_match"
+      },
+      {
+        "target_id": "lobsters_defect_03",
+        "root_cause_id": "lobsters:416f4cb1be69",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "bdfbc57d8a745abdda1eb0e27b23a22b6a54e0a4fe624796730d55bc5e77d488",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "lobsters_defect_04",
+        "root_cause_id": "lobsters:9b7009d95a5c",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "bbaa005a18080daac8f209f5c67a9e6a103e4427bfa4fbb923bd256b60914683",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "lobsters_defect_05",
+        "root_cause_id": "lobsters:477e28b3bd7e",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "de15a66fccd60f709fdc89cc387aa53ad49cdc49fd556db2d2cfd73aa0410841",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "lobsters_defect_06",
+        "root_cause_id": "lobsters:421211ce9407",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "3d21b510f7c3d6ce4c3764dcbdf166cbd1df1cfd27669bf256e14b0ac5effe20",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "lobsters_defect_07",
+        "root_cause_id": "lobsters:3232b873e114",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "0acfcd2fc2d72ed18d8fddaaabd4a6602dac7b943bbff78201985246f8668411",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "lobsters_defect_08",
+        "root_cause_id": "lobsters:d23941fd73b7",
+        "ground_truth": "defect",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "lobsters_defect_09",
+        "root_cause_id": "lobsters:fca31f668077",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "0b9f4d509dd97cdd11c172f3d5c002766f89d8c4cddc4815f4a354f37a2a2ef1",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "lobsters_defect_10",
+        "root_cause_id": "lobsters:85389661e77e",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "4d054fe64e58f3505e964e6c376cc2140967f8d8302cf67ed6e82de2479570bc",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "lobsters_defect_11",
+        "root_cause_id": "lobsters:28bc8d6b53f4",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "ecbe5d0a2563b0813f4c2ebc756b5f1d72cde18aed8a38296d6cfe4d34b7ff2c",
+        "resolved_verdict": "exact_root_cause_match"
+      },
+      {
+        "target_id": "lobsters_defect_12",
+        "root_cause_id": "lobsters:7b2de89fe0ba",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "a6592c44fbff7d08c3a97298d6a2103e8c96f50b692fc8aa85be29316c135e70",
+        "resolved_verdict": "exact_root_cause_match"
+      },
+      {
+        "target_id": "lobsters_defect_13",
+        "root_cause_id": "lobsters:769714c9cd57",
+        "ground_truth": "defect",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "lobsters_defect_14",
+        "root_cause_id": "lobsters:36f631c083ba",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "c3cc3a8e0d85bef2cfdca7040fed53ca48d1de47d506a68d48c59feadfe33f32",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "lobsters_defect_15",
+        "root_cause_id": "lobsters:82e01523d464",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "5cf21db852606d05feaddfcde2d6ee480bfacff86a00a54cbecd9301a2c1e30e",
+        "resolved_verdict": "exact_root_cause_match"
+      },
+      {
+        "target_id": "lobsters_defect_16",
+        "root_cause_id": "lobsters:6a60f940b6a8",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "906f0d58819318d92db4bdba06d05c255be9f89fd16c64c1cc2ace35d4edd724",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "lobsters_defect_17",
+        "root_cause_id": "lobsters:02aebcf919fe",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "40ef33c625d9536708dd8ff0d5f931903655c1ff495bc05565c3a93d859de667",
+        "resolved_verdict": "partial_match"
+      },
+      {
+        "target_id": "lobsters_defect_18",
+        "root_cause_id": "lobsters:c06650ec17e9",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "3edf97a42c46e08a282518d1e3131175bff34ac3dd9f84e55f925f8d825cf66d",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "lobsters_defect_19",
+        "root_cause_id": "lobsters:5826bd817bfd",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "67cff88398ffcc843408a1354db64e7bea10c0efa843ad1f1371a14aa82752bc",
+        "resolved_verdict": "exact_root_cause_match"
+      },
+      {
+        "target_id": "lobsters_defect_20",
+        "root_cause_id": "lobsters:af2bc9aae53e",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "745f71d316a15a8e4390137686f9a5cb05b71b932d9eb6ff7a3780d8d94ce3b0",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "rubygems_org_defect_01",
+        "root_cause_id": "rubygems_org:71f6318600c0",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "39d23d13bd01eded9d963158311da8ae470fd5737f7459e9aab6f9c5e167abf4",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "rubygems_org_defect_02",
+        "root_cause_id": "rubygems_org:96a4bd1f759e",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "0e372d8b0f0fca05f5289c032e190ee357e9f3b7d81035a8844367416bcbc0fa",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_03",
+        "root_cause_id": "rubygems_org:47b2e20da1bd",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "dfe94fe07b432e647ab346a92b38fdd334623d383525eb7806a8f029c4b1d352",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_04",
+        "root_cause_id": "rubygems_org:8d20ee798e02",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "82ca451610b878f10e79b74de86594f32d77d7ed9d8bb642e86862dae34f4e08",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_05",
+        "root_cause_id": "rubygems_org:e5c129c001d3",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "e4c0b33940795d968d4a41ffa8ae893eda95f3896290201d78b61177fc3f9ef7",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_06",
+        "root_cause_id": "rubygems_org:f814456e5320",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "1fc666ed97967ee050164133f8dab4a77dc4e1b59a6d9755e7fd4c0ec7be9ff8",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "rubygems_org_defect_07",
+        "root_cause_id": "rubygems_org:a180953a34b7",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "8225c307bb009a87f4932a56787aa1b00bd688758519e41d040530d954a4c61c",
+        "resolved_verdict": "exact_root_cause_match"
+      },
+      {
+        "target_id": "rubygems_org_defect_08",
+        "root_cause_id": "rubygems_org:36e040d0c8a3",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "f800d7d4acf166e73441c51bb2a07eb26f981d7cbc763dd34aebc2ebdb28f1c7",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_09",
+        "root_cause_id": "rubygems_org:a6d3b2db97d1",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "e6e1578142ef3d418438dd284e090b52175361f8b7865982443c5404e9551366",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "rubygems_org_defect_10",
+        "root_cause_id": "rubygems_org:222eb80d65fd",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "21de7813bc0ea87ee03e69c7e65805f24bef2ff8baecdbe084c39c65ddf21cca",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_11",
+        "root_cause_id": "rubygems_org:81657d8f9520",
+        "ground_truth": "defect",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "rubygems_org_defect_12",
+        "root_cause_id": "rubygems_org:51683a636fb4",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "56a85e8560ae57eb333f7592808d6d78fd3e4ad2ad91f379f14792fba5a6a72f",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_13",
+        "root_cause_id": "rubygems_org:c08c02b1edba",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "00715d86b064c9626d66f85c7bf028296f88f8a791dee15c98265e95916ecb44",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "rubygems_org_defect_14",
+        "root_cause_id": "rubygems_org:ad83daf211de",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "f9bd77ef4bcf750d2dba9c9514c625292c5ddfd5fe02c3acd310877af0741015",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "rubygems_org_defect_15",
+        "root_cause_id": "rubygems_org:2283c2be61cc",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "fd0b1bef0b6e5ed9c265826f41325d340f45cd30c3b23dceffc4da0a71240584",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_16",
+        "root_cause_id": "rubygems_org:3506de99c845",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "8b03ed113a356c33032c601a8b542cc28f5f28bdfb600bc3d7ecefbf68784eeb",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "rubygems_org_defect_17",
+        "root_cause_id": "rubygems_org:b3fdfec0322a",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "1292eb94df1c912b3f1a0b87b0e94bf283b45db44152c0482c541134f49e0d9e",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_18",
+        "root_cause_id": "rubygems_org:bee81e49373e",
+        "ground_truth": "defect",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "rubygems_org_defect_19",
+        "root_cause_id": "rubygems_org:1d50388676eb",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "e09314dc0938e6cb68846c7b0accf494cbaffa387a38a75b657644b52b52179e",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "rubygems_org_defect_20",
+        "root_cause_id": "rubygems_org:69b5c31c5ca7",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "7349ab55d39db1ad16ef21e989587b20c7cbf5d3b2379f1e6492090cd4ec582f",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_01",
+        "root_cause_id": "chatwoot:499bb89fa14d",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "e86ee31eefbe44f198a867d3b2a5126ac73a6cf607cbecd907ed3fd0d493ec8f",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_02",
+        "root_cause_id": "chatwoot:019a5223f656",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "d2c2ea5f996b022662ba49ad8c32ab6905861157eabeae49d2360895a5a205e7",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_03",
+        "root_cause_id": "chatwoot:6f356899847e",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "a78b6d0c80b135e7d8a021b49eae25fabf400e3d548c4db083c603d8e9d1e28d",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "chatwoot_defect_04",
+        "root_cause_id": "chatwoot:3f6cbd5751a4",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "1ef3afa6caccef283b947689d2d920b140fdfa3e3aa7925ce38687fdd105590d",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_05",
+        "root_cause_id": "chatwoot:69a4c3ad0629",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "508a524d06eb71abfe7f3b27411b7c5c22af2117270fde36ff59d9baffefaa6c",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_06",
+        "root_cause_id": "chatwoot:2f3b6195551f",
+        "ground_truth": "defect",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "chatwoot_defect_07",
+        "root_cause_id": "chatwoot:2cb744ae27dd",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "223a103bc7ca8c07360f1da64d82283bc530855eefcdf8fc12e9b4fa7896f8e9",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_08",
+        "root_cause_id": "chatwoot:44afbcd56bcf",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "1f5433b61e01f7716359e951deab4699ee164bec378108c5654702956e84b185",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "chatwoot_defect_09",
+        "root_cause_id": "chatwoot:c0f82f30413a",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "4ac3153303e5abc17f88ce20384776b925b00309fc5bc8f1582539b232d1043b",
+        "resolved_verdict": "exact_root_cause_match"
+      },
+      {
+        "target_id": "chatwoot_defect_10",
+        "root_cause_id": "chatwoot:5d0f055461e0",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "64b1092a9f1bef42f98e813618e55bfbe54a4e36e3201fb1442aece52adf28e6",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_11",
+        "root_cause_id": "chatwoot:0477936a9781",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "66c341b3821308c255d96fa731cfc78d656528f085bba1794f1fdc7ae07217ff",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_12",
+        "root_cause_id": "chatwoot:a2a20f2350af",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "155a7bb133565c17c75f222025a975a5bf15ece496f2b810f182c5c120b046f6",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "chatwoot_defect_13",
+        "root_cause_id": "chatwoot:8b314ca1d021",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "7b4f5142c1b629dba345df1d2f0af8a8202388fad8875f555b3d28b83960f3b0",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_14",
+        "root_cause_id": "chatwoot:86ae00a3179d",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "a01105630fb7d0400aa8a2d0cd1a4925aa6795ac4a46f8369cc951e97e0c1dce",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_15",
+        "root_cause_id": "chatwoot:4aa76158c02b",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "1ae8b5b0d3c980c12fb9f27bb77d79705314f0ddab6f07f20f36de561198da85",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_16",
+        "root_cause_id": "chatwoot:12d8dd4d16bc",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "695968ea1105bbf45ce181cb5d6f77eb1d9ed0f51f79c48701ca2f8594dc73a7",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "chatwoot_defect_17",
+        "root_cause_id": "chatwoot:6c45255f6b2d",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "bb206a4c27c60ea6c56f17ee3fc6ea086896c91ba0bed9a69a97fc44be2a2837",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_18",
+        "root_cause_id": "chatwoot:350305a6b315",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "f2877094db5c06ca300a1300f6ecb65e987fc5ec96b75408d898cc677fde9699",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "chatwoot_defect_19",
+        "root_cause_id": "chatwoot:20355aa247a9",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "d930e1ceba46ddda6bd8ba8b65dd1fe281dff7485ef83beeef526a10a68d2293",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "chatwoot_defect_20",
+        "root_cause_id": "chatwoot:4ba991a23aa0",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "b1369a83c374ab9824fa514a2a34d07a07a42497edc1159da3c6ff8b9e249e76",
+        "resolved_verdict": "exact_root_cause_match"
+      },
+      {
+        "target_id": "discourse_defect_01",
+        "root_cause_id": "discourse:93b7487fd3a0",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "2de93f02d0744221f1edf46bd7fb8ce3f23347855437802af8dd4c49aa371e5d",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "discourse_defect_02",
+        "root_cause_id": "discourse:02720a64b756",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "ad908695a2f4fb470714ae1590e93be85de018f532d3e05245e9db2ed11031b2",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_03",
+        "root_cause_id": "discourse:c2ff15aad90c",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "9daeea34d694d9bced72c828d8eacb4c6ad919ecb56a15c24ab5cc54c8ef612e",
+        "resolved_verdict": "partial_match"
+      },
+      {
+        "target_id": "discourse_defect_04",
+        "root_cause_id": "discourse:2b54f4b0be6a",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "944a803541a56c7b799456522ff2365e0ee4b3c7a9300437935839dce0c654b3",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_05",
+        "root_cause_id": "discourse:1a87bb199b73",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "018d5fcb7a596ee3bb62299b9ad5e64b62fc20581e80db881d6d6559256918b0",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_06",
+        "root_cause_id": "discourse:2ae8b007726f",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "8b33fdee6f1611d496001927890ce758ec1b59ca471c7fb8a156d29128707891",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_07",
+        "root_cause_id": "discourse:b0173e2cfd55",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "995e87612a8eb9f6e4add711971dcc7829c29d37047719e81bb0c62781c1027f",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "discourse_defect_08",
+        "root_cause_id": "discourse:12f8bd5d5a4b",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "8f50ed80ddf52f3873acd29f1ed72fae3217b7bfa0f79af78f2f93d7ba30d328",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "discourse_defect_09",
+        "root_cause_id": "discourse:0a037e74ce92",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "451a69b0e7c9c344585c4ff98a3913f6f8ffecda2717af8fd84bee09f2f83e29",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_10",
+        "root_cause_id": "discourse:3bf7421445dc",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "e1f3483fa5776460dec9d5fac0c4e16403316059ff0af5dbdadee32dd3a629da",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "discourse_defect_11",
+        "root_cause_id": "discourse:283347e49047",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "b60c537d768335e6aefbb3efae823e66ba7bed6e020467720623d0e6571a35ba",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_12",
+        "root_cause_id": "discourse:72fe8b498c66",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "b2ac8b5f54cb5bf9a2ec941ecf6487349b4ca8e1b3d90a49f28bf7dc7339b1bb",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_13",
+        "root_cause_id": "discourse:8510e72a332a",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "cf6c24185e111cf960cb12d85a5cc4a6636344918f8fcb11097a72522e48fa0f",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_14",
+        "root_cause_id": "discourse:19bccc61bf88",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "c90eb49fbaa448e9e3fff3cbbfa9fb8ad75215f641213d180f241420b6e8030b",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_15",
+        "root_cause_id": "discourse:9d1694fddd40",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "106fa1adba9baab8509de77e702968a23abb15b888c9968f1847d5ca2ef78787",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_16",
+        "root_cause_id": "discourse:57ee0660c562",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "5c9101d7657b473987bcec88ece12d0cbad34165b79d3994fac5c72c6795d35e",
+        "resolved_verdict": "unrelated_warning"
+      },
+      {
+        "target_id": "discourse_defect_17",
+        "root_cause_id": "discourse:15202649f57e",
+        "ground_truth": "defect",
+        "raw_outcome": "detected",
+        "ai_response_sha256": "a79e98aea638e0ae561373aabb9869a49abd84e338446b90c9af90a401e11a34",
+        "resolved_verdict": "partial_match"
+      },
+      {
+        "target_id": "discourse_defect_18",
+        "root_cause_id": "discourse:4f66b74b6cf6",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "575f818fafc6ed668c87d79fd8beddf8d84362bbdc40dd2be3ad3249e1ac066d",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_19",
+        "root_cause_id": "discourse:0144b3d84987",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "79407ca57b974648b83a77d2998a5ae13b043bffceb34b0e17f83788b3b7a77c",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "discourse_defect_20",
+        "root_cause_id": "discourse:f2973ee79b9d",
+        "ground_truth": "defect",
+        "raw_outcome": "missed",
+        "ai_response_sha256": "925b560f06dd863e5bf8e2e55b4d4dd2b8ef3b78db00097f311bf8d54aca86f7",
+        "resolved_verdict": "missed"
+      },
+      {
+        "target_id": "mastodon_control_01",
+        "root_cause_id": "mastodon:ctrl:25c64f9019ae",
+        "ground_truth": "normal",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "mastodon_control_02",
+        "root_cause_id": "mastodon:ctrl:0a8b9939830c",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "4484f62b1e108fd0115355b6819bbf87fc15a2382d8b8365155a6157677d1592",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "mastodon_control_03",
+        "root_cause_id": "mastodon:ctrl:f85790d64ca2",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "06ef47f1b00b7d586861612700abd17994384b938e6e2fd49eeda0f2c0334aee",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "mastodon_control_04",
+        "root_cause_id": "mastodon:ctrl:cd38652cb44e",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "537aa0441fff02dfb22f4a77ac9b1681c56940df5b4ee906fd0b271e72c39711",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "lobsters_control_01",
+        "root_cause_id": "lobsters:ctrl:a95d7e4f6e6a",
+        "ground_truth": "normal",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "lobsters_control_02",
+        "root_cause_id": "lobsters:ctrl:6b4712e830f0",
+        "ground_truth": "normal",
+        "raw_outcome": "false_positive",
+        "ai_response_sha256": "5f311ac00a74b2c2cbb2bd060c195535345c9d182a7893e558d5abce46a7c3cc",
+        "resolved_verdict": "false_positive"
+      },
+      {
+        "target_id": "lobsters_control_03",
+        "root_cause_id": "lobsters:ctrl:4ec74ba1db65",
+        "ground_truth": "normal",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "lobsters_control_04",
+        "root_cause_id": "lobsters:ctrl:b9c0e340c681",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "91d908b31e34d37fca5d13b44010fc23daf3007f073cafccaffdd58c9bc0c3e5",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "rubygems_org_control_01",
+        "root_cause_id": "rubygems_org:ctrl:805db53e6b5e",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "34b51cc55af98032fc99b28229104c00cae06ebde0719c4cb9488937559a8b27",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "rubygems_org_control_02",
+        "root_cause_id": "rubygems_org:ctrl:c7384c444d05",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "47e5654cf054b3f9d3492d68c43c99e81e9308d3ba7bae2fb72849b4deabd362",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "rubygems_org_control_03",
+        "root_cause_id": "rubygems_org:ctrl:25bd06766209",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "ba40f0080cbd08efe7c68e5213cb29493656151ca45210c46458146720b02c43",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "rubygems_org_control_04",
+        "root_cause_id": "rubygems_org:ctrl:46dfbc038a4c",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "a2c5d353298d0349961c2e82e6e3561257e782d5a743ebca627b6ee6f0c3bcee",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "chatwoot_control_01",
+        "root_cause_id": "chatwoot:ctrl:ccc240890e1d",
+        "ground_truth": "normal",
+        "raw_outcome": "false_positive",
+        "ai_response_sha256": "dc5979417501886f884eb07ec46458daf71d30805336e6c4b764d2a7075959c8",
+        "resolved_verdict": "false_positive"
+      },
+      {
+        "target_id": "chatwoot_control_02",
+        "root_cause_id": "chatwoot:ctrl:64b7a7e68837",
+        "ground_truth": "normal",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "chatwoot_control_03",
+        "root_cause_id": "chatwoot:ctrl:a88b10718a85",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "a234db48da4b93aefa85ec59f7b204773d0b91b94c16b2c79464e673d022af41",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "chatwoot_control_04",
+        "root_cause_id": "chatwoot:ctrl:dfe7458ae8fc",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "92dbae27fced54041a0f6dc0cd82a1180d03288199c0d39bef8d2a9bf3819d02",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "discourse_control_01",
+        "root_cause_id": "discourse:ctrl:a947a56659c4",
+        "ground_truth": "normal",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "discourse_control_02",
+        "root_cause_id": "discourse:ctrl:b5847f484345",
+        "ground_truth": "normal",
+        "raw_outcome": "true_negative",
+        "ai_response_sha256": "d7bbb95df2d17b67456f7f137ef00b66e0c6633c101a3a99ac2e4979136c5135",
+        "resolved_verdict": "true_negative"
+      },
+      {
+        "target_id": "discourse_control_03",
+        "root_cause_id": "discourse:ctrl:e64fae23784e",
+        "ground_truth": "normal",
+        "raw_outcome": "unknown",
+        "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "resolved_verdict": "unknown"
+      },
+      {
+        "target_id": "discourse_control_04",
+        "root_cause_id": "discourse:ctrl:90dfd2366e0f",
+        "ground_truth": "normal",
+        "raw_outcome": "false_positive",
+        "ai_response_sha256": "5ff61e460a5446de135558a215b89e1d3c6cb817290c1fd8f5fdc5638be1eb66",
+        "resolved_verdict": "false_positive"
+      }
+    ]
+  },
+  "pr233_vs_pr234_reconciliation": {
+    "pr233_executed_at": "2026-12-16T14:19:25Z",
+    "pr234_executed_at": "2026-12-16T14:44:23Z",
+    "target_count": 120,
+    "changed_outcome_count": 46,
+    "pr233_tally": {
+      "unknown": 57,
+      "detected": 28,
+      "missed": 26,
+      "true_negative": 6,
+      "false_positive": 3
+    },
+    "pr234_tally": {
+      "detected": 41,
+      "missed": 54,
+      "unknown": 11,
+      "true_negative": 11,
+      "false_positive": 3
+    },
+    "transitions": [
+      {
+        "target_id": "chatwoot_control_01",
+        "pr233_outcome": "false_positive",
+        "pr234_outcome": "false_positive",
+        "outcome_changed": false,
+        "pr233_response_sha256": "dc5979417501886f884eb07ec46458daf71d30805336e6c4b764d2a7075959c8",
+        "pr234_response_sha256": "dc5979417501886f884eb07ec46458daf71d30805336e6c4b764d2a7075959c8",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_control_02",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_control_03",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "a234db48da4b93aefa85ec59f7b204773d0b91b94c16b2c79464e673d022af41",
+        "response_changed": true
+      },
+      {
+        "target_id": "chatwoot_control_04",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "92dbae27fced54041a0f6dc0cd82a1180d03288199c0d39bef8d2a9bf3819d02",
+        "response_changed": true
+      },
+      {
+        "target_id": "chatwoot_defect_01",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "e86ee31eefbe44f198a867d3b2a5126ac73a6cf607cbecd907ed3fd0d493ec8f",
+        "pr234_response_sha256": "e86ee31eefbe44f198a867d3b2a5126ac73a6cf607cbecd907ed3fd0d493ec8f",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_02",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "d2c2ea5f996b022662ba49ad8c32ab6905861157eabeae49d2360895a5a205e7",
+        "pr234_response_sha256": "d2c2ea5f996b022662ba49ad8c32ab6905861157eabeae49d2360895a5a205e7",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_03",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "a78b6d0c80b135e7d8a021b49eae25fabf400e3d548c4db083c603d8e9d1e28d",
+        "pr234_response_sha256": "a78b6d0c80b135e7d8a021b49eae25fabf400e3d548c4db083c603d8e9d1e28d",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_04",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "1ef3afa6caccef283b947689d2d920b140fdfa3e3aa7925ce38687fdd105590d",
+        "response_changed": true
+      },
+      {
+        "target_id": "chatwoot_defect_05",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "508a524d06eb71abfe7f3b27411b7c5c22af2117270fde36ff59d9baffefaa6c",
+        "pr234_response_sha256": "508a524d06eb71abfe7f3b27411b7c5c22af2117270fde36ff59d9baffefaa6c",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_06",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_07",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "223a103bc7ca8c07360f1da64d82283bc530855eefcdf8fc12e9b4fa7896f8e9",
+        "pr234_response_sha256": "223a103bc7ca8c07360f1da64d82283bc530855eefcdf8fc12e9b4fa7896f8e9",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_08",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "1f5433b61e01f7716359e951deab4699ee164bec378108c5654702956e84b185",
+        "pr234_response_sha256": "1f5433b61e01f7716359e951deab4699ee164bec378108c5654702956e84b185",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_09",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4ac3153303e5abc17f88ce20384776b925b00309fc5bc8f1582539b232d1043b",
+        "pr234_response_sha256": "4ac3153303e5abc17f88ce20384776b925b00309fc5bc8f1582539b232d1043b",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_10",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "64b1092a9f1bef42f98e813618e55bfbe54a4e36e3201fb1442aece52adf28e6",
+        "response_changed": true
+      },
+      {
+        "target_id": "chatwoot_defect_11",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "66c341b3821308c255d96fa731cfc78d656528f085bba1794f1fdc7ae07217ff",
+        "response_changed": true
+      },
+      {
+        "target_id": "chatwoot_defect_12",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "155a7bb133565c17c75f222025a975a5bf15ece496f2b810f182c5c120b046f6",
+        "pr234_response_sha256": "155a7bb133565c17c75f222025a975a5bf15ece496f2b810f182c5c120b046f6",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_13",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "7b4f5142c1b629dba345df1d2f0af8a8202388fad8875f555b3d28b83960f3b0",
+        "response_changed": true
+      },
+      {
+        "target_id": "chatwoot_defect_14",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "a01105630fb7d0400aa8a2d0cd1a4925aa6795ac4a46f8369cc951e97e0c1dce",
+        "pr234_response_sha256": "a01105630fb7d0400aa8a2d0cd1a4925aa6795ac4a46f8369cc951e97e0c1dce",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_15",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "1ae8b5b0d3c980c12fb9f27bb77d79705314f0ddab6f07f20f36de561198da85",
+        "pr234_response_sha256": "1ae8b5b0d3c980c12fb9f27bb77d79705314f0ddab6f07f20f36de561198da85",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_16",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "695968ea1105bbf45ce181cb5d6f77eb1d9ed0f51f79c48701ca2f8594dc73a7",
+        "pr234_response_sha256": "695968ea1105bbf45ce181cb5d6f77eb1d9ed0f51f79c48701ca2f8594dc73a7",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_17",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "bb206a4c27c60ea6c56f17ee3fc6ea086896c91ba0bed9a69a97fc44be2a2837",
+        "pr234_response_sha256": "bb206a4c27c60ea6c56f17ee3fc6ea086896c91ba0bed9a69a97fc44be2a2837",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_18",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "f2877094db5c06ca300a1300f6ecb65e987fc5ec96b75408d898cc677fde9699",
+        "pr234_response_sha256": "f2877094db5c06ca300a1300f6ecb65e987fc5ec96b75408d898cc677fde9699",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_19",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "d930e1ceba46ddda6bd8ba8b65dd1fe281dff7485ef83beeef526a10a68d2293",
+        "pr234_response_sha256": "d930e1ceba46ddda6bd8ba8b65dd1fe281dff7485ef83beeef526a10a68d2293",
+        "response_changed": false
+      },
+      {
+        "target_id": "chatwoot_defect_20",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "b1369a83c374ab9824fa514a2a34d07a07a42497edc1159da3c6ff8b9e249e76",
+        "response_changed": true
+      },
+      {
+        "target_id": "discourse_control_01",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_control_02",
+        "pr233_outcome": "true_negative",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": false,
+        "pr233_response_sha256": "d7bbb95df2d17b67456f7f137ef00b66e0c6633c101a3a99ac2e4979136c5135",
+        "pr234_response_sha256": "d7bbb95df2d17b67456f7f137ef00b66e0c6633c101a3a99ac2e4979136c5135",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_control_03",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_control_04",
+        "pr233_outcome": "false_positive",
+        "pr234_outcome": "false_positive",
+        "outcome_changed": false,
+        "pr233_response_sha256": "5ff61e460a5446de135558a215b89e1d3c6cb817290c1fd8f5fdc5638be1eb66",
+        "pr234_response_sha256": "5ff61e460a5446de135558a215b89e1d3c6cb817290c1fd8f5fdc5638be1eb66",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_01",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "2de93f02d0744221f1edf46bd7fb8ce3f23347855437802af8dd4c49aa371e5d",
+        "pr234_response_sha256": "2de93f02d0744221f1edf46bd7fb8ce3f23347855437802af8dd4c49aa371e5d",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_02",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "ad908695a2f4fb470714ae1590e93be85de018f532d3e05245e9db2ed11031b2",
+        "response_changed": true
+      },
+      {
+        "target_id": "discourse_defect_03",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "9daeea34d694d9bced72c828d8eacb4c6ad919ecb56a15c24ab5cc54c8ef612e",
+        "response_changed": true
+      },
+      {
+        "target_id": "discourse_defect_04",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "944a803541a56c7b799456522ff2365e0ee4b3c7a9300437935839dce0c654b3",
+        "response_changed": true
+      },
+      {
+        "target_id": "discourse_defect_05",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "018d5fcb7a596ee3bb62299b9ad5e64b62fc20581e80db881d6d6559256918b0",
+        "pr234_response_sha256": "018d5fcb7a596ee3bb62299b9ad5e64b62fc20581e80db881d6d6559256918b0",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_06",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "8b33fdee6f1611d496001927890ce758ec1b59ca471c7fb8a156d29128707891",
+        "response_changed": true
+      },
+      {
+        "target_id": "discourse_defect_07",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "995e87612a8eb9f6e4add711971dcc7829c29d37047719e81bb0c62781c1027f",
+        "response_changed": true
+      },
+      {
+        "target_id": "discourse_defect_08",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "8f50ed80ddf52f3873acd29f1ed72fae3217b7bfa0f79af78f2f93d7ba30d328",
+        "pr234_response_sha256": "8f50ed80ddf52f3873acd29f1ed72fae3217b7bfa0f79af78f2f93d7ba30d328",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_09",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "451a69b0e7c9c344585c4ff98a3913f6f8ffecda2717af8fd84bee09f2f83e29",
+        "pr234_response_sha256": "451a69b0e7c9c344585c4ff98a3913f6f8ffecda2717af8fd84bee09f2f83e29",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_10",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "e1f3483fa5776460dec9d5fac0c4e16403316059ff0af5dbdadee32dd3a629da",
+        "pr234_response_sha256": "e1f3483fa5776460dec9d5fac0c4e16403316059ff0af5dbdadee32dd3a629da",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_11",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "b60c537d768335e6aefbb3efae823e66ba7bed6e020467720623d0e6571a35ba",
+        "pr234_response_sha256": "b60c537d768335e6aefbb3efae823e66ba7bed6e020467720623d0e6571a35ba",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_12",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "b2ac8b5f54cb5bf9a2ec941ecf6487349b4ca8e1b3d90a49f28bf7dc7339b1bb",
+        "response_changed": true
+      },
+      {
+        "target_id": "discourse_defect_13",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "cf6c24185e111cf960cb12d85a5cc4a6636344918f8fcb11097a72522e48fa0f",
+        "pr234_response_sha256": "cf6c24185e111cf960cb12d85a5cc4a6636344918f8fcb11097a72522e48fa0f",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_14",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "c90eb49fbaa448e9e3fff3cbbfa9fb8ad75215f641213d180f241420b6e8030b",
+        "pr234_response_sha256": "c90eb49fbaa448e9e3fff3cbbfa9fb8ad75215f641213d180f241420b6e8030b",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_15",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "106fa1adba9baab8509de77e702968a23abb15b888c9968f1847d5ca2ef78787",
+        "response_changed": true
+      },
+      {
+        "target_id": "discourse_defect_16",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "5c9101d7657b473987bcec88ece12d0cbad34165b79d3994fac5c72c6795d35e",
+        "pr234_response_sha256": "5c9101d7657b473987bcec88ece12d0cbad34165b79d3994fac5c72c6795d35e",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_17",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "a79e98aea638e0ae561373aabb9869a49abd84e338446b90c9af90a401e11a34",
+        "pr234_response_sha256": "a79e98aea638e0ae561373aabb9869a49abd84e338446b90c9af90a401e11a34",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_18",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "575f818fafc6ed668c87d79fd8beddf8d84362bbdc40dd2be3ad3249e1ac066d",
+        "pr234_response_sha256": "575f818fafc6ed668c87d79fd8beddf8d84362bbdc40dd2be3ad3249e1ac066d",
+        "response_changed": false
+      },
+      {
+        "target_id": "discourse_defect_19",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "79407ca57b974648b83a77d2998a5ae13b043bffceb34b0e17f83788b3b7a77c",
+        "response_changed": true
+      },
+      {
+        "target_id": "discourse_defect_20",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "925b560f06dd863e5bf8e2e55b4d4dd2b8ef3b78db00097f311bf8d54aca86f7",
+        "pr234_response_sha256": "925b560f06dd863e5bf8e2e55b4d4dd2b8ef3b78db00097f311bf8d54aca86f7",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_control_01",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_control_02",
+        "pr233_outcome": "false_positive",
+        "pr234_outcome": "false_positive",
+        "outcome_changed": false,
+        "pr233_response_sha256": "5f311ac00a74b2c2cbb2bd060c195535345c9d182a7893e558d5abce46a7c3cc",
+        "pr234_response_sha256": "5f311ac00a74b2c2cbb2bd060c195535345c9d182a7893e558d5abce46a7c3cc",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_control_03",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_control_04",
+        "pr233_outcome": "true_negative",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": false,
+        "pr233_response_sha256": "91d908b31e34d37fca5d13b44010fc23daf3007f073cafccaffdd58c9bc0c3e5",
+        "pr234_response_sha256": "91d908b31e34d37fca5d13b44010fc23daf3007f073cafccaffdd58c9bc0c3e5",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_01",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "47070b97841e6e93476646c168bfcd235034a799308bd6d2371b7af72a050c1d",
+        "response_changed": true
+      },
+      {
+        "target_id": "lobsters_defect_02",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "7dac94a78e216ff2ff5d83d18a0ac36e3c00ca0dcccac9903495f7fb1e0309c7",
+        "pr234_response_sha256": "7dac94a78e216ff2ff5d83d18a0ac36e3c00ca0dcccac9903495f7fb1e0309c7",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_03",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "bdfbc57d8a745abdda1eb0e27b23a22b6a54e0a4fe624796730d55bc5e77d488",
+        "response_changed": true
+      },
+      {
+        "target_id": "lobsters_defect_04",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "bbaa005a18080daac8f209f5c67a9e6a103e4427bfa4fbb923bd256b60914683",
+        "response_changed": true
+      },
+      {
+        "target_id": "lobsters_defect_05",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "de15a66fccd60f709fdc89cc387aa53ad49cdc49fd556db2d2cfd73aa0410841",
+        "response_changed": true
+      },
+      {
+        "target_id": "lobsters_defect_06",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "3d21b510f7c3d6ce4c3764dcbdf166cbd1df1cfd27669bf256e14b0ac5effe20",
+        "response_changed": true
+      },
+      {
+        "target_id": "lobsters_defect_07",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "0acfcd2fc2d72ed18d8fddaaabd4a6602dac7b943bbff78201985246f8668411",
+        "pr234_response_sha256": "0acfcd2fc2d72ed18d8fddaaabd4a6602dac7b943bbff78201985246f8668411",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_08",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_09",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "0b9f4d509dd97cdd11c172f3d5c002766f89d8c4cddc4815f4a354f37a2a2ef1",
+        "pr234_response_sha256": "0b9f4d509dd97cdd11c172f3d5c002766f89d8c4cddc4815f4a354f37a2a2ef1",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_10",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4d054fe64e58f3505e964e6c376cc2140967f8d8302cf67ed6e82de2479570bc",
+        "response_changed": true
+      },
+      {
+        "target_id": "lobsters_defect_11",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "ecbe5d0a2563b0813f4c2ebc756b5f1d72cde18aed8a38296d6cfe4d34b7ff2c",
+        "response_changed": true
+      },
+      {
+        "target_id": "lobsters_defect_12",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "a6592c44fbff7d08c3a97298d6a2103e8c96f50b692fc8aa85be29316c135e70",
+        "pr234_response_sha256": "a6592c44fbff7d08c3a97298d6a2103e8c96f50b692fc8aa85be29316c135e70",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_13",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_14",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "c3cc3a8e0d85bef2cfdca7040fed53ca48d1de47d506a68d48c59feadfe33f32",
+        "pr234_response_sha256": "c3cc3a8e0d85bef2cfdca7040fed53ca48d1de47d506a68d48c59feadfe33f32",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_15",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "5cf21db852606d05feaddfcde2d6ee480bfacff86a00a54cbecd9301a2c1e30e",
+        "pr234_response_sha256": "5cf21db852606d05feaddfcde2d6ee480bfacff86a00a54cbecd9301a2c1e30e",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_16",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "906f0d58819318d92db4bdba06d05c255be9f89fd16c64c1cc2ace35d4edd724",
+        "pr234_response_sha256": "906f0d58819318d92db4bdba06d05c255be9f89fd16c64c1cc2ace35d4edd724",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_17",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "40ef33c625d9536708dd8ff0d5f931903655c1ff495bc05565c3a93d859de667",
+        "pr234_response_sha256": "40ef33c625d9536708dd8ff0d5f931903655c1ff495bc05565c3a93d859de667",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_18",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "3edf97a42c46e08a282518d1e3131175bff34ac3dd9f84e55f925f8d825cf66d",
+        "pr234_response_sha256": "3edf97a42c46e08a282518d1e3131175bff34ac3dd9f84e55f925f8d825cf66d",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_19",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "67cff88398ffcc843408a1354db64e7bea10c0efa843ad1f1371a14aa82752bc",
+        "pr234_response_sha256": "67cff88398ffcc843408a1354db64e7bea10c0efa843ad1f1371a14aa82752bc",
+        "response_changed": false
+      },
+      {
+        "target_id": "lobsters_defect_20",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "745f71d316a15a8e4390137686f9a5cb05b71b932d9eb6ff7a3780d8d94ce3b0",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_control_01",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "mastodon_control_02",
+        "pr233_outcome": "true_negative",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4484f62b1e108fd0115355b6819bbf87fc15a2382d8b8365155a6157677d1592",
+        "pr234_response_sha256": "4484f62b1e108fd0115355b6819bbf87fc15a2382d8b8365155a6157677d1592",
+        "response_changed": false
+      },
+      {
+        "target_id": "mastodon_control_03",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "06ef47f1b00b7d586861612700abd17994384b938e6e2fd49eeda0f2c0334aee",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_control_04",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "537aa0441fff02dfb22f4a77ac9b1681c56940df5b4ee906fd0b271e72c39711",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_01",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "fb55c5f0b9afd117021b7474b8ce0325396818cf6eafdd4a77382caa87b6b5ac",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_02",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "3a52e56c9cd9473831eab584061bb1f9615d706bf919abe64e566b124bf76c92",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_03",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "94bc0983608b4c9cca8d00f1b497d3b2017311f73993043e552da1ce85135272",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_04",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "d6751475a18bd80b988aca8ff3f28ece676c66d369b76f5f02f161cb94e55094",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_05",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "fd951832ee1e77f5f5246ff8ea0003c93995db1ed2ea87a202ddaed4a88017ea",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_06",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "c92a9b3dd98eb4d05788c74bdfd2c87a46506c233db59cc28e129d74a5b8f4c5",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_07",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "43d6d8f127af90322f020268fa4b4378c7451a6a039064d78e093613ec47c8db",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_08",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "87ade92d97134c0a95c9c90bdaef86c05787151d507d3751f9dcde0d5090be79",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_09",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "e42238fea9bb212538aff6ca3543bdaef599e2853960a51eaf181ce8e2f04eee",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_10",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "211aa6d52be5704923ec1f5f8f967e64f3159ed4198f593a728d7f60b7614ac9",
+        "pr234_response_sha256": "211aa6d52be5704923ec1f5f8f967e64f3159ed4198f593a728d7f60b7614ac9",
+        "response_changed": false
+      },
+      {
+        "target_id": "mastodon_defect_11",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "de6b893c42a26cfd7889b506c32ed3d640bce8fea03bd8ef6e3c23407e7b8f6a",
+        "pr234_response_sha256": "de6b893c42a26cfd7889b506c32ed3d640bce8fea03bd8ef6e3c23407e7b8f6a",
+        "response_changed": false
+      },
+      {
+        "target_id": "mastodon_defect_12",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "b76747ee8186350a4fe0f2af6d08be57d93b9fe6836717450c49d1d45db0878a",
+        "pr234_response_sha256": "b76747ee8186350a4fe0f2af6d08be57d93b9fe6836717450c49d1d45db0878a",
+        "response_changed": false
+      },
+      {
+        "target_id": "mastodon_defect_13",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "e7a7c34b9eb675afccf2a3b81c50d7e6b7ef1e05d00ba9ebf309020ddad1b1d7",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_14",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "33ed784eb87e51a8ba9f8dcd321b91e229507d55d3f2626ebf9e60837d44f9b4",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_15",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "427b040d94cb2e54e10ac1d34caf2f66a07769aba8b5c80e4fad74cae8f62704",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_16",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "b17f8d90c1c09d204b8cda3a53bfe0dd4f7ca86dd72014c208137c75a7c61b81",
+        "pr234_response_sha256": "b17f8d90c1c09d204b8cda3a53bfe0dd4f7ca86dd72014c208137c75a7c61b81",
+        "response_changed": false
+      },
+      {
+        "target_id": "mastodon_defect_17",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "7d42b0d0b2d9851bab8844dfffeb5fb3723f3b8d79ae798615ae45e1a37186d9",
+        "pr234_response_sha256": "7d42b0d0b2d9851bab8844dfffeb5fb3723f3b8d79ae798615ae45e1a37186d9",
+        "response_changed": false
+      },
+      {
+        "target_id": "mastodon_defect_18",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "17630f51ba1610662188e5915ee63346a5d026aab3dffcb32cd1b3d093853fe8",
+        "response_changed": true
+      },
+      {
+        "target_id": "mastodon_defect_19",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "ea8544f21981645818670cd709867311da2d17df65c7cc34a002d2b30daaafab",
+        "pr234_response_sha256": "ea8544f21981645818670cd709867311da2d17df65c7cc34a002d2b30daaafab",
+        "response_changed": false
+      },
+      {
+        "target_id": "mastodon_defect_20",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "75f56c332799eca8af7c826dd927150aa1dc12ab6280ad9d445a180e8901fea3",
+        "response_changed": true
+      },
+      {
+        "target_id": "rubygems_org_control_01",
+        "pr233_outcome": "true_negative",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": false,
+        "pr233_response_sha256": "34b51cc55af98032fc99b28229104c00cae06ebde0719c4cb9488937559a8b27",
+        "pr234_response_sha256": "34b51cc55af98032fc99b28229104c00cae06ebde0719c4cb9488937559a8b27",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_control_02",
+        "pr233_outcome": "true_negative",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": false,
+        "pr233_response_sha256": "47e5654cf054b3f9d3492d68c43c99e81e9308d3ba7bae2fb72849b4deabd362",
+        "pr234_response_sha256": "47e5654cf054b3f9d3492d68c43c99e81e9308d3ba7bae2fb72849b4deabd362",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_control_03",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "ba40f0080cbd08efe7c68e5213cb29493656151ca45210c46458146720b02c43",
+        "response_changed": true
+      },
+      {
+        "target_id": "rubygems_org_control_04",
+        "pr233_outcome": "true_negative",
+        "pr234_outcome": "true_negative",
+        "outcome_changed": false,
+        "pr233_response_sha256": "a2c5d353298d0349961c2e82e6e3561257e782d5a743ebca627b6ee6f0c3bcee",
+        "pr234_response_sha256": "a2c5d353298d0349961c2e82e6e3561257e782d5a743ebca627b6ee6f0c3bcee",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_01",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "39d23d13bd01eded9d963158311da8ae470fd5737f7459e9aab6f9c5e167abf4",
+        "pr234_response_sha256": "39d23d13bd01eded9d963158311da8ae470fd5737f7459e9aab6f9c5e167abf4",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_02",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "0e372d8b0f0fca05f5289c032e190ee357e9f3b7d81035a8844367416bcbc0fa",
+        "response_changed": true
+      },
+      {
+        "target_id": "rubygems_org_defect_03",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "dfe94fe07b432e647ab346a92b38fdd334623d383525eb7806a8f029c4b1d352",
+        "pr234_response_sha256": "dfe94fe07b432e647ab346a92b38fdd334623d383525eb7806a8f029c4b1d352",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_04",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "82ca451610b878f10e79b74de86594f32d77d7ed9d8bb642e86862dae34f4e08",
+        "pr234_response_sha256": "82ca451610b878f10e79b74de86594f32d77d7ed9d8bb642e86862dae34f4e08",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_05",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "e4c0b33940795d968d4a41ffa8ae893eda95f3896290201d78b61177fc3f9ef7",
+        "pr234_response_sha256": "e4c0b33940795d968d4a41ffa8ae893eda95f3896290201d78b61177fc3f9ef7",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_06",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "1fc666ed97967ee050164133f8dab4a77dc4e1b59a6d9755e7fd4c0ec7be9ff8",
+        "pr234_response_sha256": "1fc666ed97967ee050164133f8dab4a77dc4e1b59a6d9755e7fd4c0ec7be9ff8",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_07",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "8225c307bb009a87f4932a56787aa1b00bd688758519e41d040530d954a4c61c",
+        "response_changed": true
+      },
+      {
+        "target_id": "rubygems_org_defect_08",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "f800d7d4acf166e73441c51bb2a07eb26f981d7cbc763dd34aebc2ebdb28f1c7",
+        "response_changed": true
+      },
+      {
+        "target_id": "rubygems_org_defect_09",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "e6e1578142ef3d418438dd284e090b52175361f8b7865982443c5404e9551366",
+        "pr234_response_sha256": "e6e1578142ef3d418438dd284e090b52175361f8b7865982443c5404e9551366",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_10",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "21de7813bc0ea87ee03e69c7e65805f24bef2ff8baecdbe084c39c65ddf21cca",
+        "pr234_response_sha256": "21de7813bc0ea87ee03e69c7e65805f24bef2ff8baecdbe084c39c65ddf21cca",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_11",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_12",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "56a85e8560ae57eb333f7592808d6d78fd3e4ad2ad91f379f14792fba5a6a72f",
+        "pr234_response_sha256": "56a85e8560ae57eb333f7592808d6d78fd3e4ad2ad91f379f14792fba5a6a72f",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_13",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "00715d86b064c9626d66f85c7bf028296f88f8a791dee15c98265e95916ecb44",
+        "pr234_response_sha256": "00715d86b064c9626d66f85c7bf028296f88f8a791dee15c98265e95916ecb44",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_14",
+        "pr233_outcome": "detected",
+        "pr234_outcome": "detected",
+        "outcome_changed": false,
+        "pr233_response_sha256": "f9bd77ef4bcf750d2dba9c9514c625292c5ddfd5fe02c3acd310877af0741015",
+        "pr234_response_sha256": "f9bd77ef4bcf750d2dba9c9514c625292c5ddfd5fe02c3acd310877af0741015",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_15",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "fd0b1bef0b6e5ed9c265826f41325d340f45cd30c3b23dceffc4da0a71240584",
+        "pr234_response_sha256": "fd0b1bef0b6e5ed9c265826f41325d340f45cd30c3b23dceffc4da0a71240584",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_16",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "detected",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "8b03ed113a356c33032c601a8b542cc28f5f28bdfb600bc3d7ecefbf68784eeb",
+        "response_changed": true
+      },
+      {
+        "target_id": "rubygems_org_defect_17",
+        "pr233_outcome": "missed",
+        "pr234_outcome": "missed",
+        "outcome_changed": false,
+        "pr233_response_sha256": "1292eb94df1c912b3f1a0b87b0e94bf283b45db44152c0482c541134f49e0d9e",
+        "pr234_response_sha256": "1292eb94df1c912b3f1a0b87b0e94bf283b45db44152c0482c541134f49e0d9e",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_18",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "unknown",
+        "outcome_changed": false,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "response_changed": false
+      },
+      {
+        "target_id": "rubygems_org_defect_19",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "e09314dc0938e6cb68846c7b0accf494cbaffa387a38a75b657644b52b52179e",
+        "response_changed": true
+      },
+      {
+        "target_id": "rubygems_org_defect_20",
+        "pr233_outcome": "unknown",
+        "pr234_outcome": "missed",
+        "outcome_changed": true,
+        "pr233_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+        "pr234_response_sha256": "7349ab55d39db1ad16ef21e989587b20c7cbf5d3b2379f1e6492090cd4ec582f",
+        "response_changed": true
+      }
+    ]
+  },
+  "reclassification_100_items": {
+    "total_items": 100,
+    "category_tally": {
+      "actual_defect": 8,
+      "spec_change": 0,
+      "refactoring": 3,
+      "feature_addition": 0,
+      "performance_improvement": 1,
+      "unreproducible": 0,
+      "pending_review": 88
+    },
+    "items": [
+      {
+        "id": "mastodon_defect_01",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "1682fa5370027294406727e19c127f307278436b",
+        "after_commit": "9d2a74b644c5fa93b06d59d4e4e2b8bafc86f84d",
+        "file_path": "app/controllers/admin/accounts_controller.rb",
+        "subject": "Fix non-RESTful endpoint naming for admin header/avatar destroy (#42339)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_02",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "eb5e4008e8cdc71d8d52a46193df579cf5e6f484",
+        "after_commit": "4767924749f53e80efcd04c0391f6bbf88613ffb",
+        "file_path": "app/models/tag.rb",
+        "subject": "Refactor and fix status documents with existing long hashtags (#42332)",
+        "category": "refactoring",
+        "rationale": "commit_subject_indicates_refactoring"
+      },
+      {
+        "id": "mastodon_defect_03",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "2d199fc7cf785d1b3f027fdc52fe62a166bf4293",
+        "after_commit": "12b199bb398f26998ee8938cbca18878294ac9ae",
+        "file_path": "app/helpers/formatting_helper.rb",
+        "subject": "Avoid extra interpolation variable passed in email subs notification (#42292)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_04",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "a935cc30c012c8dae5590dc923c31aaab12def5c",
+        "after_commit": "f2a5a82e8205dfbd37dfc32005f1988a2c29f9b6",
+        "file_path": "app/models/tag.rb",
+        "subject": "Fix long hashtags breaking indexing (#42329)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_05",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "43dd7f5c08b6dd9b9219486a70f4ceb7adc613cd",
+        "after_commit": "62f40fdd64742235c107af270e8e64f0f5e50138",
+        "file_path": "app/controllers/api/v1/statuses/interaction_policies_controller.rb",
+        "subject": "Fix non-functional users being allowed to change quote interaction policies and revoke existing quotes (#42215)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_06",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "c4ff78b3d9162c951514c6d8fdfe90ca82f2cd59",
+        "after_commit": "43dd7f5c08b6dd9b9219486a70f4ceb7adc613cd",
+        "file_path": "app/controllers/concerns/web_app_controller_concern.rb",
+        "subject": "Fix minor open redirect (#42218)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_07",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "c89a650f2d2fd306b3ab5778fbd959a78a02530d",
+        "after_commit": "7419169e313302229b3bb73a2c307ba5cf7b844f",
+        "file_path": "lib/paperclip/blurhash_transcoder.rb",
+        "subject": "Raise `Paperclip::Error` on invalid blurhash sizing (#42225)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_08",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "3725556da9e2601c9e7a569940b064be9c526581",
+        "after_commit": "04726d6e6c974d53d5dc8d070062846555327dd1",
+        "file_path": "lib/mastodon/redis_configuration.rb",
+        "subject": "Fix error when Redis password or username contains `/`, `?` or `#` (#42142)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_09",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "ba7dca8a374f30279e9ba03f19ac5e9ab517d2b1",
+        "after_commit": "44b2c974f2532680fca681cfe47caf1ddee52456",
+        "file_path": "app/helpers/json_ld_helper.rb",
+        "subject": "Fix malformed nodes being silently dropped",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_10",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "b0fd7f63549503a9f19a95d538924d9c30a23c19",
+        "after_commit": "4da4f998246495fb02271bba7a16df0bdb9ed7a8",
+        "file_path": "app/services/search_service.rb",
+        "subject": "Fix search not resolving URLs with an uppercase scheme (#42017)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_11",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "a3b7ad5c257075bd6cc2012300083018ff247e4f",
+        "after_commit": "71ee277e30c31623fa44507cd25080c9558a5b30",
+        "file_path": "app/services/activitypub/process_account_service.rb",
+        "subject": "Fix remote profile fields being ignored when `attachment` is a single object (#41659)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_12",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "27ce2003f9f4ae363215088320319064afabb391",
+        "after_commit": "ab39fd4b8cccacc541a720c1399017c74cec8684",
+        "file_path": "app/controllers/admin/ip_blocks_controller.rb",
+        "subject": "Fix app error on non-IP-address search query on admin page (#41894)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_13",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "735c9978133b5af1c47a1a92b071a50a2ed9a0e4",
+        "after_commit": "db13cc1ea423934e2db9a0194cbcf1c6736599e9",
+        "file_path": "app/models/admin/base_action.rb",
+        "subject": "Fix moderation actions on statuses failing without “Include reported posts in the e-mail” (#41945)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_14",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "82768f1cc2bb98ddbd57611e352b80f71882b16a",
+        "after_commit": "d735e28069c894a400c99ab7daa628c2a3df06cb",
+        "file_path": "app/controllers/admin/custom_emojis_controller.rb",
+        "subject": "Fix filter combination logic on admin emojis listing (#41925)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_15",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "06d8886a0fb7998c78e20fcc1fddb7d548657e7e",
+        "after_commit": "1ca4f311949d5ff5e5abb7bce3374ce02c88d2c6",
+        "file_path": "app/serializers/rest/scheduled_status_serializer.rb",
+        "subject": "Avoid dupe JSON keys (#41883)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_16",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "b42562d01a159ec53b3bc3a1e3f8f7e68eb706d2",
+        "after_commit": "1fecf72411572084834d90dcc8d3e4e01417c9f9",
+        "file_path": "app/controllers/admin/reports/actions_controller.rb",
+        "subject": "Change the account actions new page to handle moderation actions and unify their quick-actions (#41558)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_17",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "9286733c4ff52683c34cbfbb02cb760cd63d1165",
+        "after_commit": "acb36a0014e0bc6e194392e6d8d7c97722dc40b8",
+        "file_path": "app/models/admin/server_check/media_privacy_runner.rb",
+        "subject": "Fix media privacy server check ignoring `S3_ENDPOINT` (#41834)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_18",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "be7ea3db849051d95fdd994e321f25945c138ec2",
+        "after_commit": "57b7c9b82d988f9888aeb82a73551a238ddf1eca",
+        "file_path": "app/controllers/auth/sessions_controller.rb",
+        "subject": "Refactor authentication code to avoid a few footguns (#41502)",
+        "category": "refactoring",
+        "rationale": "commit_subject_indicates_refactoring"
+      },
+      {
+        "id": "mastodon_defect_19",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "27ffd02208d82bd8858376f8a49a2e31eca2e299",
+        "after_commit": "b39d8f40e766c55a62df9d96dfcf3939890d0c03",
+        "file_path": "app/services/activitypub/process_activity_service.rb",
+        "subject": "Fix ActivityPub node count check (#41482)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "mastodon_defect_20",
+        "app_id": "mastodon",
+        "split": "development",
+        "before_commit": "0c57b0cdd0e3307f914e3324990adc3db07abe74",
+        "after_commit": "048c1f099b4d8e017073f060544cc97ca043053b",
+        "file_path": "app/models/user.rb",
+        "subject": "Fix invite uses decreasing on invitee account deletion (#41458)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_01",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "16f467bf77d531fa7bfa4dfe7e041178e84432d3",
+        "after_commit": "fb653a6b000f5078cf39b25c4c4aa7216a27ef36",
+        "file_path": "app/controllers/stories_controller.rb",
+        "subject": "fix build, treat stories as single stories",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_02",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "d07768a3644937595c85bcfdc7a4d7a4756c5bb9",
+        "after_commit": "6291100b81aba42eedeebada22326ce9eaa5dbe1",
+        "file_path": "app/controllers/login_controller.rb",
+        "subject": "fix build from d07768a3",
+        "category": "actual_defect",
+        "rationale": "externally_adjudicated_exact_root_cause_match"
+      },
+      {
+        "id": "lobsters_defect_03",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "1442d719f8cdcb6aedd9795002c9709a2c0c943c",
+        "after_commit": "416f4cb1be698ecb33f71086223ea43fe0246e2a",
+        "file_path": "app/controllers/about_controller.rb",
+        "subject": "fix rails 500ing on 404s with mime-types",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_04",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "3055b911295e6485b7a0d41cb568595094afac8a",
+        "after_commit": "9b7009d95a5c0b4a9052731a5b67dcb85c95223d",
+        "file_path": "app/models/search_parser.rb",
+        "subject": "SearchParser fix tag, exposed by tvkuwsup",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_05",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "421211ce9407dafd179628250e697573233cc643",
+        "after_commit": "477e28b3bd7e28475beeaf9ea698d82612c6c671",
+        "file_path": "app/jobs/sync_story_text_job.rb",
+        "subject": "diffbot: fix name, ignore their 500s #2220",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_06",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "b98c312663c1b029b4636cead04641abe6302d59",
+        "after_commit": "421211ce9407dafd179628250e697573233cc643",
+        "file_path": "app/models/story_text.rb",
+        "subject": "update to current diffbot API, fix #2220 again",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_07",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "3586db2ca13fc320d525ab59b070a5b9c99fc40f",
+        "after_commit": "3232b873e11483b5875caa2f2be53edafed42262",
+        "file_path": "app/models/story.rb",
+        "subject": "fix #2272",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_08",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "e972acdab1b1da8808406d8e82fd64a056ebc005",
+        "after_commit": "d23941fd73b7a0a7280f1f40c54013b4e4db5328",
+        "file_path": "app/jobs/restic_job.rb",
+        "subject": "fix ResticJob to exclude a file it can't read",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_09",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "85389661e77e7d0abab07b8a56b69ed06a40b4aa",
+        "after_commit": "fca31f668077d73415bae96873fc9f903c0f8cd5",
+        "file_path": "app/models/comment.rb",
+        "subject": "replace confidence_order_path kludge with RCTE, fix #1236",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_10",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "95d0bed51b5674a0b3ebf9532f1702c1332c230c",
+        "after_commit": "85389661e77e7d0abab07b8a56b69ed06a40b4aa",
+        "file_path": "app/models/story.rb",
+        "subject": "move diffbot to a background job, fix #2220",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_11",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "ccc6610e097d43c2254b359d7c25fecd34b54fc2",
+        "after_commit": "28bc8d6b53f405cf0d7b18e16f4c5b2f7448e470",
+        "file_path": "app/models/story.rb",
+        "subject": "fix Story#send_referrer",
+        "category": "actual_defect",
+        "rationale": "externally_adjudicated_exact_root_cause_match"
+      },
+      {
+        "id": "lobsters_defect_12",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "0cd9f1798bea3a25687b815d266861e9ef4a6745",
+        "after_commit": "7b2de89fe0ba4a40c39d722c97140712bca73640",
+        "file_path": "app/models/keystore.rb",
+        "subject": "fix #1084 deleted stories count",
+        "category": "actual_defect",
+        "rationale": "externally_adjudicated_exact_root_cause_match"
+      },
+      {
+        "id": "lobsters_defect_13",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "36f631c083baf1aa1bf0cf7ed22a8e9fe277c41c",
+        "after_commit": "769714c9cd5793c83876657733d8fa4af67c69cd",
+        "file_path": "app/controllers/stories_controller.rb",
+        "subject": "refactor CommentVoteHydrator to forcibly prevent repeated loops",
+        "category": "refactoring",
+        "rationale": "commit_subject_indicates_refactoring"
+      },
+      {
+        "id": "lobsters_defect_14",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "82e01523d464706982c65a3bec80ecc756fff1ef",
+        "after_commit": "36f631c083baf1aa1bf0cf7ed22a8e9fe277c41c",
+        "file_path": "app/controllers/stories_controller.rb",
+        "subject": "fix 1 + n fetching unread count on merged stories",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_15",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "09c7a915b00f432aa240c097e26268846a193966",
+        "after_commit": "82e01523d464706982c65a3bec80ecc756fff1ef",
+        "file_path": "app/controllers/inbox_controller.rb",
+        "subject": "fix vote hydration in inbox",
+        "category": "actual_defect",
+        "rationale": "externally_adjudicated_exact_root_cause_match"
+      },
+      {
+        "id": "lobsters_defect_16",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "9dd1947ca3fbacfb357a2c5bec7599c517638923",
+        "after_commit": "6a60f940b6a8be78165fb754715ba8aa82870137",
+        "file_path": "app/helpers/application_helper.rb",
+        "subject": "fix excerpt to truncate the end, not the start",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_17",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "c06650ec17e9e8f915106e7be6747ade07364a26",
+        "after_commit": "02aebcf919fe73519780161af4e85b9684f83c83",
+        "file_path": "app/controllers/stories_controller.rb",
+        "subject": "fix 500 if visitor posted to check_url_dupe instead of /stories/all",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_18",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "5826bd817bfdc99a49921c03d6490a045ae0786a",
+        "after_commit": "c06650ec17e9e8f915106e7be6747ade07364a26",
+        "file_path": "app/models/story.rb",
+        "subject": "fix: don't parse huge pages",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "lobsters_defect_19",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "af2bc9aae53e4c9ce8b945a3cc1b838e90cb6d3b",
+        "after_commit": "5826bd817bfdc99a49921c03d6490a045ae0786a",
+        "file_path": "app/controllers/invitations_controller.rb",
+        "subject": "fix 500 if invitation email is blank",
+        "category": "actual_defect",
+        "rationale": "externally_adjudicated_exact_root_cause_match"
+      },
+      {
+        "id": "lobsters_defect_20",
+        "app_id": "lobsters",
+        "split": "development",
+        "before_commit": "5f0fbfbb1e7c186d370d32ba1ead2127565040fc",
+        "after_commit": "af2bc9aae53e4c9ce8b945a3cc1b838e90cb6d3b",
+        "file_path": "app/models/hotspot_doc.rb",
+        "subject": "fix local database_consistency in build task, and issues from f1d15bcb",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_01",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "868ef9b8a8f1db27a264b300b648a7897c9e46e5",
+        "after_commit": "71f6318600c0f328db0c13030accfa9b56859c23",
+        "file_path": "app/models/organization.rb",
+        "subject": "Fix: Remove requirement for Unique global handles (#7040)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_02",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "34bf6befa59621ce3f412ed9ea7d20f86bb24ea3",
+        "after_commit": "96a4bd1f759e4082a45df5d345373ff4226d8092",
+        "file_path": "app/controllers/api/v1/github_secret_scanning_controller.rb",
+        "subject": "Avoid duplicate API key revocation notifications (#7006)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_03",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "b4cc6fb5ad9db8f0f38e28180dbfbf6fa82e0fe5",
+        "after_commit": "47b2e20da1bdea3eb570ae7ff74d2f2942ae8a83",
+        "file_path": "lib/shoryuken/sqs_worker.rb",
+        "subject": "Fix Shoryuken polling configuration (#6981)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_04",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "fa16827b0c630af646c277d0048502ff58952e50",
+        "after_commit": "8d20ee798e02d3d03e266cdf9a70652df7e94096",
+        "file_path": "lib/rack_attack_reset.rb",
+        "subject": "Fix gem push backoff reset discriminator normalization (#6969)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_05",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "46dfbc038a4c5e34f8560e837d381c2aa0631e6f",
+        "after_commit": "e5c129c001d33a6145808dd885f4b848eea21edf",
+        "file_path": "app/controllers/concerns/require_mfa.rb",
+        "subject": "Email confirmation security follow-ups (#6916)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_06",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "76d4cd80656898d9006379c844121b57df7d4a21",
+        "after_commit": "f814456e532070f71116bc91709d0d36375ad93c",
+        "file_path": "app/jobs/verify_link_job.rb",
+        "subject": "VerifyLinkJob: Avoid Datadog service creation for user-supplied URLs (#6905)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_07",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "36e040d0c8a3282959bff078894a5d458f991472",
+        "after_commit": "a180953a34b7c9dda1f59609f86f6b0236a53e18",
+        "file_path": "app/models/rubygem_transfer.rb",
+        "subject": "Fix saving a gem transfer when one person owns several selected gems (#6891)",
+        "category": "actual_defect",
+        "rationale": "externally_adjudicated_exact_root_cause_match"
+      },
+      {
+        "id": "rubygems_org_defect_08",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "54ce432fe2acf949d083b988337758af476ba896",
+        "after_commit": "36e040d0c8a3282959bff078894a5d458f991472",
+        "file_path": "app/controllers/organizations/invitations_controller.rb",
+        "subject": "Fix declining organization invitations and show invitation expiry (#6889)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_09",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "d5f1142c7dfc6688268c13846e038c61fc7116fd",
+        "after_commit": "a6d3b2db97d16b6e0b5555f644a0ea4e0a87557a",
+        "file_path": "app/controllers/rubygems_controller.rb",
+        "subject": "Gem page security advisories (#6814)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_10",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "7469462f62efc33be4a7f24da1e73b7a57ac8861",
+        "after_commit": "222eb80d65fd8ef1fecc1e75ec650d4ecd3dd901",
+        "file_path": "app/controllers/users_controller.rb",
+        "subject": "Handle blank public email on signup (#6876)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_11",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "555dec08fc0e305e145483bb90e1ab0ba4a2f7f4",
+        "after_commit": "81657d8f9520e5ab2f0af0f49424a5b3e5509ec2",
+        "file_path": "app/models/user.rb",
+        "subject": "Avoid organization handle query on unrelated user saves (#6836)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_12",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "52453b0b207bb4cc74436ea438c98952e3944993",
+        "after_commit": "51683a636fb4e9ae8d9c1da9dc3724fe10943c6a",
+        "file_path": "app/controllers/oidc/rubygem_trusted_publishers_controller.rb",
+        "subject": "Fix trusted publisher lookup for missing gems (#6867)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_13",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "e65eab26a8daedd1a8daee4a422ead557b472b0c",
+        "after_commit": "c08c02b1edbace4d32297b9491b43675740c6c09",
+        "file_path": "app/models/user.rb",
+        "subject": "Remove obsolete user created_at guard (#6862)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_14",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "edeb73714c19dc7bd0f5df657e5a88e7d0cb365c",
+        "after_commit": "ad83daf211de083abcdaa61c7ae5cfb5d495fb01",
+        "file_path": "app/models/user.rb",
+        "subject": "Guard nil user creation time (#6858)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_15",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "2a08939b77a92c1c9aad0c3f3aa3a4caf64164c3",
+        "after_commit": "2283c2be61cc11f1b90339fc8d009504cb66adec",
+        "file_path": "lib/github_oauthable.rb",
+        "subject": "fix: read the admin header by name in the logger; lib/github_oauthable.rb loads before SimpleCov starts, so any line added there is uncovered (this is how it was before)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_16",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "199fafbbadca2a935b595d875865b8ea3e9f96a1",
+        "after_commit": "3506de99c845154f95cbd3fc24e3be833902a626",
+        "file_path": "app/models/oidc/trusted_publisher/github_action.rb",
+        "subject": "Fix reusable workflow attestation verification (#6811)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_17",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "c2e7bcc5e4be7efa4944d8bb5caa9d9c0c3bc3ed",
+        "after_commit": "b3fdfec0322ae4ef4ee199cb254e91d0a2f327c2",
+        "file_path": "app/models/concerns/user_webauthn_methods.rb",
+        "subject": "Avoid mutating persisted users on initialization (#6801)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_18",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "cf2b7c3e202173bb15c67fd84b25bf70c46c27eb",
+        "after_commit": "bee81e49373e444a9535ac9bd6ae4f65102cedbc",
+        "file_path": "app/controllers/passwords_controller.rb",
+        "subject": "Fix password reset links with strict SameSite cookies (#6794)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_19",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "f2cd96ee87a0b303e7a407aef3afc87c8ea9486e",
+        "after_commit": "1d50388676ebc72c81cb4590d8c62bbaf337510d",
+        "file_path": "app/models/pusher.rb",
+        "subject": "Include Ruby ABI in uniqueness checks and duplicate detection",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "rubygems_org_defect_20",
+        "app_id": "rubygems_org",
+        "split": "holdout",
+        "before_commit": "baa58adfad5b3d33933d129fc64d11e6db7d31d3",
+        "after_commit": "69b5c31c5ca7fc091ea423670c378ae1053eb770",
+        "file_path": "app/models/rubygem_transfer.rb",
+        "subject": "Fix gem transfer when co-owners are already organization members",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_01",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "ccc240890e1da70918a96abaa2ba0b8c400abca8",
+        "after_commit": "499bb89fa14ddb477da293db6906cad9cd6c7e5a",
+        "file_path": "app/controllers/api/v1/integrations/webhooks_controller.rb",
+        "subject": "fix: reject slack webhooks when `SLACK_SIGNING_SECRET` is not configured (#16653)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_02",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "fdee18640ce3026417441434e7e0dc29f771ce18",
+        "after_commit": "019a5223f6560ada00a3fbe1b4b1b3423189cbb4",
+        "file_path": "app/builders/messages/message_builder.rb",
+        "subject": "fix: show the invalid message_type and accepted values in the error (#17095)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_03",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "804490d009204d5c5581798cd5ee7cc0470655f8",
+        "after_commit": "6f356899847ef057f150fcbcc970b0e20adf81b2",
+        "file_path": "app/jobs/inboxes/fetch_imap_emails_job.rb",
+        "subject": "fix(email): save each IMAP email before fetching the next one (#16823)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_04",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "42b0abd112b0ee51feff71b4a94aaa3be17f2ba3",
+        "after_commit": "3f6cbd5751a4fd6fa33c31fc890bf0cff49674cf",
+        "file_path": "app/controllers/concerns/portal_home_data.rb",
+        "subject": "fix(help-center): keep article and category links within the same portal (#16835)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_05",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "2f3b6195551fba96fe1e86e19dc2484e984f7d6f",
+        "after_commit": "69a4c3ad06292dc41bfdd55514603bf3d659e952",
+        "file_path": "app/controllers/api/v1/accounts/agents_controller.rb",
+        "subject": "fix(agents): keep the name of agents who belong to other accounts on update (#16927)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_06",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "dcb1e798d28d6ae389458bef1259db4d17e82e36",
+        "after_commit": "2f3b6195551fba96fe1e86e19dc2484e984f7d6f",
+        "file_path": "app/controllers/devise_overrides/omniauth_callbacks_controller.rb",
+        "subject": "fix(auth): start Google sign in through OmniAuth and verify its state (#16878)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_07",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "39a9ad6dee2ccc1211587f9eafc810014bd457c9",
+        "after_commit": "2cb744ae27dd17b364e33d1c24e1a2b5f6bffd98",
+        "file_path": "app/builders/year_in_review_builder.rb",
+        "subject": "fix: skip Wrapped metrics whose queries time out (#17077)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_08",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "a88b10718a858feeacb52176f5b124f0e629d71e",
+        "after_commit": "44afbcd56bcfbd7188f9b452f33a99f892ec9d7e",
+        "file_path": "app/controllers/api/v1/accounts/integrations/slack_controller.rb",
+        "subject": "fix(slack): validate OAuth state when connecting Slack (#17023)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_09",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "5d0f055461e08c93288042c9d2dd9a655913d181",
+        "after_commit": "c0f82f30413af1e0f8bcb34034a81457fbd0b2a0",
+        "file_path": "app/controllers/api/v1/accounts/inboxes_controller.rb",
+        "subject": "fix: keep email inbox settings when the connection check fails (#16913)",
+        "category": "actual_defect",
+        "rationale": "externally_adjudicated_exact_root_cause_match"
+      },
+      {
+        "id": "chatwoot_defect_10",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "dfe7458ae8fc78afe032be53bc5c281d44e8bac3",
+        "after_commit": "5d0f055461e08c93288042c9d2dd9a655913d181",
+        "file_path": "app/jobs/webhooks/whatsapp_events_job.rb",
+        "subject": "fix(whatsapp): process webhooks after mutex retry exhaustion instead of dropping them (#17062)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_11",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "a2a20f2350afe36133f653e1d426d497b54ca2db",
+        "after_commit": "0477936a97817eddaf388b8097105ae7fc0ce3c4",
+        "file_path": "app/controllers/devise_overrides/sessions_controller.rb",
+        "subject": "fix: return 401 instead of 500 for a non-string sign-in email (#17025)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_12",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "8b314ca1d02108f2f32f6ca5c2cb56d81da45834",
+        "after_commit": "a2a20f2350afe36133f653e1d426d497b54ca2db",
+        "file_path": "app/presenters/mail_presenter.rb",
+        "subject": "fix: keep forwarded mail with repeated headers from failing (#17050)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_13",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "adec817feffcca955a3fe65bb776a387c5396415",
+        "after_commit": "8b314ca1d02108f2f32f6ca5c2cb56d81da45834",
+        "file_path": "app/jobs/webhooks/whatsapp_events_job.rb",
+        "subject": "fix(whatsapp): send the webhook-confirmed messaging_account_id with Cloud API requests (#16814)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_14",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "d31c014fae3bacdeed96e71ba0cab78dfd3e7f7e",
+        "after_commit": "86ae00a3179d6bb25fd3ea2392910a0e177d1b7e",
+        "file_path": "app/controllers/api/v1/accounts/captain/tasks_controller.rb",
+        "subject": "fix: keep Copilot suggestions to the formatting each channel supports (#16926)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_15",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "a0b03041ff2ea589994689abcc08f13121f5d0fb",
+        "after_commit": "4aa76158c02b2c193f3e43c659d23be4e4f54445",
+        "file_path": "app/jobs/webhooks/whatsapp_events_job.rb",
+        "subject": "fix(whatsapp): switch to the webhook Messaging account when template sync rejects the stored one (#16871)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_16",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "6c45255f6b2d5612dd2a74c963ccc180b1bd9d57",
+        "after_commit": "12d8dd4d16bcd6d07826e8a8aa803397505a99e7",
+        "file_path": "lib/portal_article_markdown_renderer.rb",
+        "subject": "fix: lists disappearing from table cells in help center articles (#16693)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_17",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "ea277baf45b19d1763cac0e6fc56ab2809d708c1",
+        "after_commit": "6c45255f6b2d5612dd2a74c963ccc180b1bd9d57",
+        "file_path": "lib/captain/base_task_service.rb",
+        "subject": "fix(llm): report prompt cache tokens to Langfuse (#16996)",
+        "category": "performance_improvement",
+        "rationale": "commit_subject_indicates_performance_optimization"
+      },
+      {
+        "id": "chatwoot_defect_18",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "20355aa247a9dc29e468e35e56f4d5579e1e8723",
+        "after_commit": "350305a6b3157bcaa0f411742816c4fd93369dd5",
+        "file_path": "app/controllers/api/v1/integrations/webhooks_controller.rb",
+        "subject": "fix(webhooks): process the signed request body instead of params (#16886)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_19",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "4ba991a23aa0538231adce466ad71c39a502ce16",
+        "after_commit": "20355aa247a9dc29e468e35e56f4d5579e1e8723",
+        "file_path": "app/jobs/action_cable_broadcast_job.rb",
+        "subject": "fix(jobs): filter sensitive keys from logged job arguments (#16904)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "chatwoot_defect_20",
+        "app_id": "chatwoot",
+        "split": "holdout",
+        "before_commit": "8fb3d758d3bbb33189605daddc3c0a0e67fb9b56",
+        "after_commit": "4ba991a23aa0538231adce466ad71c39a502ce16",
+        "file_path": "lib/portal_article_markdown_renderer.rb",
+        "subject": "fix: use literal substitution for article embed values (#16979)",
+        "category": "actual_defect",
+        "rationale": "externally_adjudicated_exact_root_cause_match"
+      },
+      {
+        "id": "discourse_defect_01",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "02720a64b7566e02667b30a4f4466f70c7588b8d",
+        "after_commit": "93b7487fd3a079061906989a10c9924f51fef7e2",
+        "file_path": "lib/onebox/engine/github_gist_onebox.rb",
+        "subject": "SECURITY: Read only the shown lines of a previewed source file (#47876)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_02",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "fab02e9df379c71e6df19dae4c9160c9a353952f",
+        "after_commit": "02720a64b7566e02667b30a4f4466f70c7588b8d",
+        "file_path": "app/controllers/mcp_oauth_authorizations_controller.rb",
+        "subject": "FIX: Allow MCP clients to authorize in a popup (#47874)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_03",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "94a7a7880cccbd9591e31bb007d957fb41d7773f",
+        "after_commit": "c2ff15aad90c52d9726eb8d33187c86ffadd1cbb",
+        "file_path": "lib/final_destination/http.rb",
+        "subject": "SECURITY: Cap every byte read for an outbound HTTP response (#47866)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_04",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "1a87bb199b73cffba3a3ccb1026b0c8df74e4239",
+        "after_commit": "2b54f4b0be6af5a45a2195493f8db1c4843e8dde",
+        "file_path": "app/controllers/topics_controller.rb",
+        "subject": "FIX: Account for parent tags when changing a topic's category (#47861)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_05",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "30a71f7503398603a18fa7259759375c349c7096",
+        "after_commit": "1a87bb199b73cffba3a3ccb1026b0c8df74e4239",
+        "file_path": "app/models/post.rb",
+        "subject": "FIX: Wait for commit before publishing post and notification changes (#47862)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_06",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "6e002851811a441aa872234e25e92c9c21bf86ab",
+        "after_commit": "2ae8b007726f1edc5f9c71028ab3e413f4ca7975",
+        "file_path": "app/controllers/gifs_controller.rb",
+        "subject": "SECURITY: Apply strict limits to all outbound HTTP through one client (#47746)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_07",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "311808094c264d9b2f39c9af6712c59d1274390b",
+        "after_commit": "b0173e2cfd5551839956b7dc9fb1c1dffd44741e",
+        "file_path": "app/controllers/admin/email_controller.rb",
+        "subject": "FIX: Isolate email previews and omit unsubscribe credentials (#45511)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_08",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "06d19de175c37ee93f0ccf8ae69f8f56d0b169b8",
+        "after_commit": "12f8bd5d5a4be32fe3647ed2fdcb7325e069b44b",
+        "file_path": "app/controllers/session_controller.rb",
+        "subject": "FIX: Preserve sign-in state when switching between password and email code login (#47788)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_09",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "58f20b430bf1136b76265a5285d2b677e8d9c467",
+        "after_commit": "0a037e74ce92ddcdfb4c0520bb7de24ad51b0500",
+        "file_path": "app/controllers/groups_controller.rb",
+        "subject": "FIX: Hide inactive accounts from group member listings (#47835)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_10",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "e815abb92e7aaabd24964452df5c4a64e3f1107e",
+        "after_commit": "3bf7421445dc3d4dd98fc205015bbc2819070add",
+        "file_path": "lib/onebox/engine/google_calendar_onebox.rb",
+        "subject": "FIX: Don't embed Google Calendar appointment booking pages (#47786)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_11",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "6b151ee7108c19d8133de3947f4f399a79043924",
+        "after_commit": "283347e490477bdfa9309e198dfeb451d2125095",
+        "file_path": "lib/file_store/base_store.rb",
+        "subject": "SECURITY: Bound the file extension kept in temporary upload paths (#47838)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_12",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "0d18e6fb6e07dfd5214ff70dc3aabec9b389595a",
+        "after_commit": "72fe8b498c6601db3146024d1f0a9c482d2b998a",
+        "file_path": "app/controllers/users_controller.rb",
+        "subject": "FIX: Hide taken email errors on otherwise invalid signups (#47830)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_13",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "90dfd2366e0f49dd61da959d64e2bda4b654521c",
+        "after_commit": "8510e72a332a2a0547b1968bf7c0d985dba5d8a2",
+        "file_path": "lib/nested_replies/tree_loader.rb",
+        "subject": "FIX: Hide fully deleted threads from nested replies roots (#47207)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_14",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "83d312210ac684e18013f303450b52b3f2415113",
+        "after_commit": "19bccc61bf88a8631131a8cb736c2e534cc5e458",
+        "file_path": "app/services/problem_check/upcoming_change_stable_opted_out.rb",
+        "subject": "FIX: Skip stable opt-out admin notice for changes without a permanent warning (#47800)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_15",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "06e6d200e121f7204754485a19658bf9c2d7b346",
+        "after_commit": "9d1694fddd409c548d585e00b60ca0d108569860",
+        "file_path": "app/models/discourse_connect.rb",
+        "subject": "FIX: Let DiscourseConnect clear the name when auth_overrides_name is on (#47669)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_16",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "15202649f57e287cc8152ca702c65f4522198224",
+        "after_commit": "57ee0660c562fe8412b7d397f52c4758a510e429",
+        "file_path": "app/models/topic.rb",
+        "subject": "FIX: Do not report a bogus featured link error when the category is missing (#47576)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_17",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "d90abbef830a9c908c0013cbeb05c0762af06ce9",
+        "after_commit": "15202649f57e287cc8152ca702c65f4522198224",
+        "file_path": "lib/discourse_connect_provider.rb",
+        "subject": "FIX: Return 422 for DiscourseConnect provider requests whose return_sso_url has no host (#47498)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_18",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "2bdee42b6705b358a8720c6e05443bfde9b6d51f",
+        "after_commit": "4f66b74b6cf68aed45c581fb10d38457b4a91536",
+        "file_path": "lib/email_controller_helper/topic_email_unsubscriber.rb",
+        "subject": "FIX: Respect topic visibility on email unsubscribe pages (#47783)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_19",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "b3afe0143e2c02276ce7f349a614a62a03823ea0",
+        "after_commit": "0144b3d84987cedbd008b097ffe50e00ba4f1329",
+        "file_path": "app/controllers/composer_messages_controller.rb",
+        "subject": "FIX: Respect profile visibility in composer inactivity warnings (#47778)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      },
+      {
+        "id": "discourse_defect_20",
+        "app_id": "discourse",
+        "split": "holdout",
+        "before_commit": "cd9ae21058d68c2af0290aa19d8aeb5b44c90ab5",
+        "after_commit": "f2973ee79b9d2babb8dae854e732655019900d90",
+        "file_path": "app/controllers/admin/admin_controller.rb",
+        "subject": "FIX: Redact secret site settings from API-key responses (#47775)",
+        "category": "pending_review",
+        "rationale": "pending_independent_reproduction_and_adjudication"
+      }
+    ]
+  }
+}

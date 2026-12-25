@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/proof_composition_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/proof_composition_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-12T03:59:31Z",
+  "finished_at": "2026-12-12T04:12:09Z",
+  "duration_seconds": 757.649,
+  "commit": "56af99e43c2b85c53cbc719e997aa06738968571",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/proof_composition_test.rb",
+  "input_sha256": "a2766c52de2ef740a64ed303f924c0825f6b868af3fe972d7bc92863f88908d7",
+  "dependencies": {
+    "lib/rails_formal/architecture.rb": "dfaa5f2d36f11efb6037a5d7f55bee1f28df7cd1d0ec3ae02b07b287a625e3e5",
+    "lib/rails_formal/proof_composition.rb": "7809ee4f151b70ea087295c526ee2849800aa52a427b84843076f4d715149137",
+    "lib/rails_formal/stable_digest.rb": "4770d9c405ac9263d3cb05a2bcba034afa73cb2e9a62a0c41dd95eb2bed0aaf4"
+  },
+  "stdout_sha256": "455c0856146cac88c8923592871ad8fadd4e96c859b8111c27e4c2b53a79209c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 43830\n\n# Running:\n\n...................\n\nFinished in 756.852744s, 0.0251 runs/s, 0.3052 assertions/s.\n\n19 runs, 231 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 19,
+    "assertions": 231,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "tool_versions": {
+    "ruby": "3.4.13",
+    "lean": "4.36.0"
+  },
+  "environment": {
+    "BUNDLE_GEMFILE": "C:\\Users\\issei\\AppData\\Local\\Temp\\opencode\\g-gates-x0b\\rails_example\\Gemfile",
+    "RUBYLIB": "C:\\Ruby34-x64\\lib\\ruby\\gems\\3.4.0\\gems\\sqlite3-2.6.0\\lib",
+    "RAILS_FORMAL_POSTGRES_DSN": "[REDACTED]"
+  }
+}

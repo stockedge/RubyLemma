@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_phase1_corpus_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.4",
+  "case_id": "lobsters_defect_11",
+  "reproduction_category": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "executed_at": "2026-12-17T00:53:52Z",
+  "classification": "ConfirmedDefect",
+  "conditions": {
+    "has_independent_spec": true,
+    "source_authenticity_verified": true,
+    "non_empty_search_space": true,
+    "before_violates_spec": true,
+    "after_resolves_same_counterexample": true,
+    "before_normal_control_passes": true,
+    "after_normal_control_passes": true,
+    "generated_regression_fails_before_passes_after": true
+  },
+  "specification": {
+    "spec_id": "SPEC-LOBSTERS-STORY-11",
+    "statement": "send_referrer? must compare created_at against 1.hour.ago without raising ArgumentError/TypeError and return true iff created_at is within 1 hour and merged_story_id is nil.",
+    "target": "Story#send_referrer?"
+  },
+  "upstream_provenance": {
+    "repository": "lobsters/lobsters",
+    "file_path": "app/models/story.rb",
+    "before_commit": "ccc6610e097d43c2254b359d7c25fecd34b54fc2",
+    "after_commit": "28bc8d6b53f405cf0d7b18e16f4c5b2f7448e470",
+    "license_spdx_verified": "BSD-3-Clause",
+    "checks": {
+      "before_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_11/upstream/story_before.rb",
+        "expected_sha256": "7362b45c851332c1556c1f0248659752ed02607556f84822ee7fad8a838149e1",
+        "actual_sha256": "7362b45c851332c1556c1f0248659752ed02607556f84822ee7fad8a838149e1",
+        "expected_git_blob_sha": "188154fcc1daf6532835e22c1271dd30ce939dc8",
+        "actual_git_blob_sha": "188154fcc1daf6532835e22c1271dd30ce939dc8"
+      },
+      "after_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_11/upstream/story_after.rb",
+        "expected_sha256": "682658775fe50951dd38bc20b951e536003475d45f9dccd21b23424a20abc6c9",
+        "actual_sha256": "682658775fe50951dd38bc20b951e536003475d45f9dccd21b23424a20abc6c9",
+        "expected_git_blob_sha": "13952d62503ead9ab0c599b7c891ec4096ecaeed",
+        "actual_git_blob_sha": "13952d62503ead9ab0c599b7c891ec4096ecaeed"
+      }
+    }
+  },
+  "counterexample_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-17T00:53:40Z",
+    "search_space": {
+      "domain": {
+        "type": "record",
+        "fields": {
+          "age_minutes": {
+            "type": "int",
+            "min": 0,
+            "max": 120
+          },
+          "merged": {
+            "type": "bool"
+          }
+        }
+      },
+      "seed": 20261217,
+      "boundary_count": 6,
+      "random_trial_count": 2,
+      "unique_inputs_tested": 8
+    },
+    "passed_count": 6,
+    "failure_count": 2,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": {
+        "age_minutes": 0,
+        "merged": false
+      },
+      "initial_size_score": 0,
+      "minimized_input": {
+        "age_minutes": 0,
+        "merged": false
+      },
+      "minimized_size_score": 0,
+      "shrink_steps": 0,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": {
+        "error": null,
+        "value": false
+      },
+      "expected": {
+        "error": null,
+        "value": true
+      }
+    },
+    "counterexample_sha256": "cd149ea311b78ffd7a98313bef7753091aaea364ac3618273c25774543627486"
+  },
+  "after_fix_verification": {
+    "observed": {
+      "ok": true,
+      "observed": {
+        "error": null,
+        "value": true
+      }
+    },
+    "resolved": true
+  },
+  "normal_control": {
+    "input": {
+      "age_minutes": null,
+      "merged": false
+    },
+    "expected": {
+      "error": null,
+      "value": false
+    },
+    "before_passed": true,
+    "after_passed": true
+  },
+  "generated_regression_verification": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_regression_verification",
+    "generated_test_sha256": "bf9704e5e05be5edbfdd05a759fcd1a906db316e2c57939b9263bcd27b60510e",
+    "before_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_11/upstream/story_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "0e38a3802f4a65c7630ba55abd01b5ed17f3100ed872f7f49ee21d64f0d98011",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "after_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_11/upstream/story_after.rb",
+      "exit_code": 0,
+      "passed": true,
+      "stdout_sha256": "eec2298b8b634daa7af6ed1e9e8c0049d00bd54ea0ddbc53e8781044864f691b",
+      "stdout_summary": "1 runs, 1 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "fails_before_and_passes_after": true
+  },
+  "assurance_boundary": {
+    "execution_level": "isolated_harness_loading_verbatim_upstream_source",
+    "full_upstream_rails_app_boot": false
+  }
+}

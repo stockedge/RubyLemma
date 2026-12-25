@@ -1,0 +1,51 @@
+import ML50.PLSQL
+open ML50.ExtendedIR.PLSQL
+
+def cap : Nat := -- LOWERED
+theorem source_matches : cap = 500 := by rfl
+#print axioms source_matches
+#print axioms empty_is_null
+#print axioms null_before_conversion
+#print axioms rounding_bound
+#print axioms ties_away
+#print axioms number_overflow
+#print axioms caller_preserved
+#print axioms rollback
+#print axioms approved_range
+#check source_matches
+#check empty_is_null
+#check null_before_conversion
+#check rounding_bound
+#check ties_away
+#check number_overflow
+#check caller_preserved
+#check rollback
+#check approved_range
+
+def render (fields : List String) : String := Id.run do
+  let [c,a,m] := fields | return "invalid"
+  let some caller := c.toInt? | return "invalid"
+  if caller.natAbs > 999999 then return "invalid"
+  if !["N","E","A","S"].contains a then return "invalid"
+  let actor := match a with
+    | "N" => none
+    | "E" => some ""
+    | "S" => some " "
+    | _ => some "A"
+  if m != "N" && m.toInt?.isNone then return "invalid"
+  let mills := m.toInt?
+  if mills.any (fun v => v.natAbs > 999999999) then return "invalid"
+  let (status,state) := approve caller actor mills
+  let code := match status with
+    | .approved => "approved"
+    | .denied => "denied"
+    | .overflow => "overflow"
+  return s!"{code} {state.caller} {(state.staged.map toString).getD "_"}"
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit cap source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    IO.println (render (line.trimAscii.toString.splitOn " "))

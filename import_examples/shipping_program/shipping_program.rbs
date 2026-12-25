@@ -1,0 +1,21 @@
+class Parcel
+  attr_reader weight_grams: Integer
+  attr_reader longest_side_mm: Integer
+  def fragile?: () -> bool
+  def heavy?: () -> bool
+  def oversized?: () -> bool
+  def needs_freight?: () -> bool
+end
+
+class BaseRule
+  attr_reader parcel: Parcel
+  def eligible?: () -> bool
+  def surcharge_cents: () -> Integer
+  def can_quote?: () -> bool
+end
+
+class ExpressRule < BaseRule
+  attr_reader parcel: Parcel
+  def eligible?: () -> bool
+  def surcharge_cents: () -> Integer
+end

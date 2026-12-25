@@ -1,0 +1,840 @@
+{
+  "schema_version": 1,
+  "kind": "axon04_recorded_responses",
+  "real_model_execution": false,
+  "execution_mode": "recorded_offline",
+  "note": "Public neutral recorded responses for offline CI. No live model was called to produce this replay.",
+  "scenarios": {
+    "same_candidate_positive": {
+      "recorded-lightweight": {
+        "provider_kind": "lightweight_llm",
+        "execution": {
+          "mode": "recorded_offline",
+          "real_model_execution": false,
+          "recording_id": "axon04-neutral-pos-lightweight",
+          "provider_version": "axon04-neutral-recorded-v1"
+        },
+        "responses": [
+          {
+            "attempt": 1,
+            "input_binding_sha256": "a5ead63dcaf2a8c676551ae9f192ed3fb96fac8c4f422bb2bd6a4ca95d6401e8",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "not",
+                  "operand": {
+                    "kind": "var",
+                    "name": "b"
+                  }
+                }
+              },
+              "output_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "not",
+                  "operand": {
+                    "kind": "var",
+                    "name": "b"
+                  }
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "not",
+                  "operand": {
+                    "rule": "var",
+                    "name": "b"
+                  }
+                }
+              }
+            },
+            "cost_units": 2,
+            "elapsed_ms": 40
+          }
+        ]
+      },
+      "recorded-high-end": {
+        "provider_kind": "high_end_llm",
+        "execution": {
+          "mode": "recorded_offline",
+          "real_model_execution": false,
+          "recording_id": "axon04-neutral-pos-high-end",
+          "provider_version": "axon04-neutral-recorded-v1"
+        },
+        "responses": [
+          {
+            "attempt": 1,
+            "input_binding_sha256": "a5ead63dcaf2a8c676551ae9f192ed3fb96fac8c4f422bb2bd6a4ca95d6401e8",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "not",
+                  "operand": {
+                    "kind": "var",
+                    "name": "b"
+                  }
+                }
+              },
+              "output_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "not",
+                  "operand": {
+                    "kind": "var",
+                    "name": "b"
+                  }
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "not",
+                  "operand": {
+                    "rule": "var",
+                    "name": "b"
+                  }
+                }
+              }
+            },
+            "cost_units": 9,
+            "elapsed_ms": 120
+          }
+        ]
+      }
+    },
+    "recovery_bad_then_good": {
+      "recorded-lightweight": {
+        "provider_kind": "lightweight_llm",
+        "execution": {
+          "mode": "recorded_offline",
+          "real_model_execution": false,
+          "recording_id": "axon04-neutral-recovery-lightweight",
+          "provider_version": "axon04-neutral-recorded-v1"
+        },
+        "responses": [
+          {
+            "attempt": 1,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "or",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 3,
+            "elapsed_ms": 50
+          },
+          {
+            "attempt": 2,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 4,
+            "elapsed_ms": 60
+          }
+        ]
+      },
+      "recorded-high-end": {
+        "provider_kind": "high_end_llm",
+        "execution": {
+          "mode": "recorded_offline",
+          "real_model_execution": false,
+          "recording_id": "axon04-neutral-recovery-high-end",
+          "provider_version": "axon04-neutral-recorded-v1"
+        },
+        "responses": [
+          {
+            "attempt": 1,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "failure",
+            "failure": {
+              "reason": "model_unavailable",
+              "detail": "recorded high-end route unavailable"
+            },
+            "cost_units": 2,
+            "elapsed_ms": 30
+          },
+          {
+            "attempt": 2,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 8,
+            "elapsed_ms": 150
+          }
+        ]
+      }
+    },
+    "all_rejected": {
+      "recorded-lightweight": {
+        "provider_kind": "lightweight_llm",
+        "execution": {
+          "mode": "recorded_offline",
+          "real_model_execution": false,
+          "recording_id": "axon04-neutral-all-rejected",
+          "provider_version": "axon04-neutral-recorded-v1"
+        },
+        "responses": [
+          {
+            "attempt": 1,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "or",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 1,
+            "elapsed_ms": 10
+          },
+          {
+            "attempt": 2,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "or",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "or",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "or",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 1,
+            "elapsed_ms": 10
+          }
+        ]
+      }
+    },
+    "attempt_limit_stops_before_recovery": {
+      "recorded-lightweight": {
+        "provider_kind": "lightweight_llm",
+        "execution": {
+          "mode": "recorded_offline",
+          "real_model_execution": false,
+          "recording_id": "axon04-neutral-attempt-limit",
+          "provider_version": "axon04-neutral-recorded-v1"
+        },
+        "responses": [
+          {
+            "attempt": 1,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "or",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 1,
+            "elapsed_ms": 10
+          },
+          {
+            "attempt": 2,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 1,
+            "elapsed_ms": 10
+          }
+        ]
+      }
+    },
+    "cost_limit_stops_before_recovery": {
+      "recorded-lightweight": {
+        "provider_kind": "lightweight_llm",
+        "execution": {
+          "mode": "recorded_offline",
+          "real_model_execution": false,
+          "recording_id": "axon04-neutral-cost-limit",
+          "provider_version": "axon04-neutral-recorded-v1"
+        },
+        "responses": [
+          {
+            "attempt": 1,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "or",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 7,
+            "elapsed_ms": 10
+          },
+          {
+            "attempt": 2,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 1,
+            "elapsed_ms": 10
+          }
+        ]
+      }
+    },
+    "time_limit_stops_before_recovery": {
+      "recorded-lightweight": {
+        "provider_kind": "lightweight_llm",
+        "execution": {
+          "mode": "recorded_offline",
+          "real_model_execution": false,
+          "recording_id": "axon04-neutral-time-limit",
+          "provider_version": "axon04-neutral-recorded-v1"
+        },
+        "responses": [
+          {
+            "attempt": 1,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "or",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 1,
+            "elapsed_ms": 120
+          },
+          {
+            "attempt": 2,
+            "input_binding_sha256": "fcab52bc3697e024d1edfe12949c4a963405fb5232173a0600d065cb3e0ceb1b",
+            "status": "candidate",
+            "candidate": {
+              "schema_version": 1,
+              "kind": "policy_translation_certificate",
+              "input_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "output_ast": {
+                "kind": "and",
+                "left": {
+                  "kind": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "var",
+                  "name": "b"
+                }
+              },
+              "type_env": [
+                {
+                  "name": "a",
+                  "type": "bool"
+                },
+                {
+                  "name": "b",
+                  "type": "bool"
+                }
+              ],
+              "derivation": {
+                "rule": "and",
+                "left": {
+                  "rule": "var",
+                  "name": "a"
+                },
+                "right": {
+                  "rule": "var",
+                  "name": "b"
+                }
+              }
+            },
+            "cost_units": 1,
+            "elapsed_ms": 10
+          }
+        ]
+      }
+    }
+  }
+}

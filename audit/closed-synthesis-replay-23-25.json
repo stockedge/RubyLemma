@@ -1,0 +1,31 @@
+{
+  "issues": [
+    23,
+    24,
+    25
+  ],
+  "date": "2026-12-14",
+  "checkout": "4bf0b11beef0f021889882daf1c402ed1db69efb",
+  "closure_verified": false,
+  "environment": "Windows x64 Ruby 3.4.13, frozen rails_example/Gemfile, Z3 5.1.0, cvc5 1.5.0, Quint, LEAN_NUM_THREADS=1",
+  "command": "ruby -rbundler/setup -Itest -e 'Dir[\"test/{domain_synthesis,policy_observation_integrity,policy_intervention*,policy_witness*,synthesis_closed_loop,policy_expression_synthesizer,policy_synthesis_comparison}_test.rb\"].each{|f|require_relative f}' -- --seed 24125",
+  "runs": 165,
+  "assertions": 967,
+  "errors": 0,
+  "failures": 0,
+  "skips": 0,
+  "scope": [
+    "All 16 two-input Boolean functions compared with exhaustive unpruned trees up to size nine, including one-below-minimum checks where possible.",
+    "Budget boundaries before and after the target, oversized substitutions, conflicting labels and non-boolean observations.",
+    "Real Rails policy and SQLite execution, intervention completeness and missing witness values. The on-disk tests supersede the temporary in-memory checks."
+  ],
+  "limits": "The finite Boolean oracle does not cover the full grammar. Exact witness comparison is relative to the variables of the supplied witness.",
+  "delegation": {
+    "tool": "Antigravity",
+    "calls": 1,
+    "timeout_seconds": 20,
+    "requested_max_words": 45,
+    "scope": "Review the class cutoff after a target was reached. Added and verified the corresponding regression.",
+    "token_usage": "not reported"
+  }
+}

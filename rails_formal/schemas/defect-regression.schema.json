@@ -1,0 +1,276 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/defect-regression-v1.schema.json",
+  "title": "Rails Formal neutral buggy/fixed defect regression catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "catalog_version",
+    "updated_at",
+    "source_issue",
+    "task_id",
+    "required_critical_defect_classes",
+    "fixture_files",
+    "oracle",
+    "environment",
+    "evaluation_reuse",
+    "limitations",
+    "pairs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_defect_regression_catalog" },
+    "catalog_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "updated_at": { "$ref": "#/definitions/nonempty" },
+    "source_issue": { "const": 199 },
+    "task_id": { "const": "W-RF02.3" },
+    "required_critical_defect_classes": {
+      "type": "array",
+      "minItems": 6,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/defect_class" }
+    },
+    "fixture_files": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/definitions/file_digest" }
+    },
+    "oracle": { "$ref": "#/definitions/file_digest" },
+    "environment": { "$ref": "#/definitions/environment" },
+    "evaluation_reuse": {
+      "type": "object",
+      "required": ["rf37", "rf38", "rf47"],
+      "additionalProperties": false,
+      "properties": {
+        "rf37": { "$ref": "#/definitions/nonempty" },
+        "rf38": { "$ref": "#/definitions/nonempty" },
+        "rf47": { "$ref": "#/definitions/nonempty" }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/definitions/nonempty" }
+    },
+    "pairs": {
+      "type": "array",
+      "minItems": 6,
+      "items": { "$ref": "#/definitions/pair" }
+    }
+  },
+  "definitions": {
+    "nonempty": { "type": "string", "minLength": 1 },
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\][^\\\\]*$"
+    },
+    "defect_class": {
+      "enum": [
+        "authorization_omission",
+        "tenant_boundary",
+        "boundary_value",
+        "double_approval",
+        "partial_commit_rollback",
+        "retry_duplication",
+        "toctou_race"
+      ]
+    },
+    "file_digest": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "$ref": "#/definitions/relative_path" },
+        "sha256": { "$ref": "#/definitions/digest" }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": true,
+      "properties": {
+        "type": { "$ref": "#/definitions/nonempty" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["runtime", "bundler", "lockfile", "dependencies", "database", "guarantee_scope"],
+      "additionalProperties": false,
+      "properties": {
+        "runtime": { "$ref": "#/definitions/versioned_name" },
+        "bundler": { "$ref": "#/definitions/versioned_name" },
+        "lockfile": { "$ref": "#/definitions/file_digest" },
+        "dependencies": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/definitions/versioned_name" }
+        },
+        "database": {
+          "type": "object",
+          "required": ["adapter", "mode"],
+          "additionalProperties": false,
+          "properties": {
+            "adapter": { "const": "sqlite3" },
+            "mode": { "const": "in_memory" }
+          }
+        },
+        "guarantee_scope": { "$ref": "#/definitions/nonempty" }
+      }
+    },
+    "versioned_name": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/definitions/nonempty" },
+        "version": { "$ref": "#/definitions/nonempty" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["kind", "real_defect_counted", "basis", "license", "isolation", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "neutral_artificial" },
+        "real_defect_counted": { "const": false },
+        "basis": { "const": "neutral_artificial" },
+        "license": { "const": "neutral_fixture_origin" },
+        "isolation": { "const": "repository_neutral_fixture_only" },
+        "notes": { "$ref": "#/definitions/nonempty" }
+      }
+    },
+    "target_property": {
+      "type": "object",
+      "required": [
+        "id",
+        "invariant",
+        "observable",
+        "failure_signature",
+        "expected_buggy_status",
+        "expected_fixed_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/nonempty" },
+        "invariant": { "$ref": "#/definitions/nonempty" },
+        "observable": { "$ref": "#/definitions/nonempty" },
+        "failure_signature": { "$ref": "#/definitions/nonempty" },
+        "expected_buggy_status": { "const": "violation" },
+        "expected_fixed_status": { "const": "safe" }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "required": ["label", "file", "symbol", "behavior"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "$ref": "#/definitions/nonempty" },
+        "file": { "$ref": "#/definitions/relative_path" },
+        "symbol": { "$ref": "#/definitions/nonempty" },
+        "behavior": { "$ref": "#/definitions/nonempty" }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": ["db", "schedule"],
+      "additionalProperties": false,
+      "properties": {
+        "db": {
+          "type": "object",
+          "required": ["engine", "mode", "description"],
+          "additionalProperties": false,
+          "properties": {
+            "engine": { "const": "sqlite3" },
+            "mode": { "const": "in_memory" },
+            "description": { "$ref": "#/definitions/nonempty" }
+          }
+        },
+        "schedule": {
+          "type": "object",
+          "required": ["kind", "description"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "$ref": "#/definitions/nonempty" },
+            "description": { "$ref": "#/definitions/nonempty" }
+          }
+        }
+      }
+    },
+    "pair": {
+      "type": "object",
+      "required": [
+        "id",
+        "defect_class",
+        "feature_id",
+        "priority",
+        "critical",
+        "provenance",
+        "risks",
+        "target_property",
+        "buggy_revision",
+        "fixed_revision",
+        "input",
+        "counterexample",
+        "normal_control"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^RF-REG-[0-9]{4}$" },
+        "defect_class": { "$ref": "#/definitions/defect_class" },
+        "feature_id": { "type": "string", "pattern": "^RF-FEAT-[0-9]{3}$" },
+        "priority": { "enum": ["P0", "P1"] },
+        "critical": { "type": "boolean" },
+        "provenance": { "$ref": "#/definitions/provenance" },
+        "risks": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "enum": ["low", "medium", "high"] },
+          "properties": {
+            "crud": { "enum": ["low", "medium", "high"] },
+            "computation": { "enum": ["low", "medium", "high"] },
+            "authorization": { "enum": ["low", "medium", "high"] },
+            "isolation": { "enum": ["low", "medium", "high"] },
+            "approval": { "enum": ["low", "medium", "high"] },
+            "synchronization": { "enum": ["low", "medium", "high"] },
+            "concurrency": { "enum": ["low", "medium", "high"] },
+            "dependency_boundary": { "enum": ["low", "medium", "high"] }
+          }
+        },
+        "target_property": { "$ref": "#/definitions/target_property" },
+        "buggy_revision": { "$ref": "#/definitions/revision" },
+        "fixed_revision": { "$ref": "#/definitions/revision" },
+        "input": { "$ref": "#/definitions/input" },
+        "counterexample": {
+          "type": "object",
+          "required": ["actions", "values"],
+          "additionalProperties": false,
+          "properties": {
+            "actions": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/definitions/action" }
+            },
+            "values": { "type": "object", "minProperties": 1 }
+          }
+        },
+        "normal_control": {
+          "type": "object",
+          "required": ["actions", "expected_observations"],
+          "additionalProperties": false,
+          "properties": {
+            "actions": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/definitions/action" }
+            },
+            "expected_observations": { "type": "object", "minProperties": 1 }
+          }
+        }
+      }
+    }
+  }
+}

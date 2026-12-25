@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "ruby -w test/policy_expression_typing_test.rb",
+  "argv": [
+    "ruby",
+    "-w",
+    "test/policy_expression_typing_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-10T07:00:46Z",
+  "finished_at": "2026-12-10T07:00:46Z",
+  "duration_seconds": 0.249,
+  "commit": "466e0e9fc19ba2163cc2765cb4d3c29122ef3d89",
+  "dirty_worktree": true,
+  "input": "test/policy_expression_typing_test.rb",
+  "input_sha256": "befd15e138068bf7b0158ddaa86b226a2d257ecd33263d730721f7e92389fba9",
+  "dependencies": {
+    "lib/rails_formal/policy_expression_typing.rb": "a36b2a0572002de5a08e243c8aa21f20753457a16e12bf5904b02e276f4fd100",
+    "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6"
+  },
+  "stdout_sha256": "8a66650435bb6889a00aadf2784c444db1ee5a70b6d6423dcad95aa7f7dd9a95",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 18163\n\n# Running:\n\n.......\n\nFinished in 0.001288s, 5436.0488 runs/s, 20191.0383 assertions/s.\n\n7 runs, 26 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  }
+}

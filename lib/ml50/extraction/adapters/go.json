@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "contract_version": "ml50.extraction.adapter.v1",
+  "framework": "go",
+  "language": "go",
+  "adapter_version": "1.0.0",
+  "detection": {
+    "markers": ["go.mod", "main.go"],
+    "source_globs": ["**/*.go"]
+  },
+  "source_roles": [
+    { "glob": "main.go", "role": "route" },
+    { "glob": "handlers/**/*.go", "role": "controller" },
+    { "glob": "**/*.go", "role": "service" }
+  ],
+  "dependency_files": ["go.mod"],
+  "dependency_contract": {
+    "contract_id": "go.dependencies.opaque.v1",
+    "reason": "Module requirements and transitive Go packages are treated as an opaque frame bound by the go.mod digest.",
+    "mode": "digest_pinned_opaque"
+  },
+  "rules": [
+    {
+      "id": "go.guard.positive_days",
+      "kind": "input_validation",
+      "regex": "^\\s*if\\s+([a-zA-Z_][A-Za-z0-9_.]*)\\s*<=\\s*(\\d+)\\s*\\{",
+      "expression": "${1} > ${2}",
+      "confidence": 0.9,
+      "unknowns": []
+    },
+    {
+      "id": "go.routes.approve_endpoint",
+      "kind": "endpoint_contract",
+      "regex": "HandleFunc\\(\\s*[\"']([^\"']+)[\"']",
+      "expression": "endpoint ${1}",
+      "confidence": 0.95,
+      "unknowns": []
+    }
+  ],
+  "unmodeled_markers": [
+    { "construct": "raw_sql", "regex": "\\bdb\\.(?:Query|Exec)(?:Context)?\\(" },
+    { "construct": "http_client", "regex": "http\\.DefaultClient|http\\.Client\\{" },
+    { "construct": "goroutine", "regex": "\\bgo\\s+func\\b" }
+  ],
+  "contracts": [],
+  "provenance": {
+    "neutral_fixture": true,
+    "license": "MIT",
+    "origin": "authored for the ML50 neutral fixture set"
+  }
+}

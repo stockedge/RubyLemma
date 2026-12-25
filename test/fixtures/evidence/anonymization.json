@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "mapping": {
+    "employee:1": "anon_employee_a",
+    "employee:2": "anon_employee_b",
+    "request:1": "anon_request_a"
+  },
+  "original_ids": ["employee:1", "employee:2", "request:1"],
+  "equalities": [["employee:1", "employee:1"], ["employee:1", "employee:2"]],
+  "sets": [
+    { "name": "approvers", "members": ["employee:1", "employee:2"] },
+    { "name": "requests", "members": ["request:1"] }
+  ],
+  "subsets": [
+    { "subset": ["request:1"], "superset": ["request:1", "employee:1"] }
+  ],
+  "expectations": [
+    { "expected": 200, "actual": 200 },
+    { "expected": "ok", "actual": "ok" }
+  ],
+  "protected_literals": ["200", "201", "422", "403", "ok"]
+}

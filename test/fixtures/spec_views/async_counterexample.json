@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "property": "job_completes",
+  "violation": "status == \"queued\"",
+  "states": [
+    { "values": { "status": "idle", "retries": 0, "recovery_enabled": true } },
+    { "values": { "status": "queued", "retries": 0, "recovery_enabled": true } },
+    { "values": { "status": "processing", "retries": 0, "recovery_enabled": true } },
+    { "values": { "status": "queued", "retries": 1, "recovery_enabled": true } }
+  ],
+  "actions": [
+    { "action": "enqueue", "inputs": {} },
+    { "action": "start", "inputs": {} },
+    { "action": "fail", "inputs": { "failure": "transient" } }
+  ],
+  "replays": [
+    {
+      "status": "reproduced",
+      "rails_result": {
+        "http_status": 503,
+        "job_state": "retrying",
+        "attempts": 1
+      },
+      "note": "Neutral fixture replay only; no customer data."
+    }
+  ],
+  "minimal_actions": [
+    { "action": "start", "inputs": {} },
+    { "action": "fail", "inputs": { "failure": "transient" } }
+  ]
+}

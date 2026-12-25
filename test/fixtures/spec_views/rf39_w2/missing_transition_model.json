@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "workflow": "neutral_missing_transition",
+  "source": "test/fixtures/spec_views/rf39_w2/missing_transition_model.json",
+  "concepts": [
+    { "id": "stage_concept", "kind": "entity", "description": "Neutral staged record" }
+  ],
+  "states": ["pending", "done"],
+  "transitions": [
+    { "from": "pending", "to": "done", "operation": "advance", "guard": "stage == 1" }
+  ],
+  "invariants": [
+    { "id": "stage_bounded", "description": "stage <= 2" }
+  ],
+  "boundaries": [
+    "Neutral missing-transition fixture."
+  ],
+  "quint_projection": {
+    "state_variables": ["stage"],
+    "domains": { "stage": [0, 1, 2] },
+    "labels": [
+      { "id": "pending", "predicate": "stage < 2" },
+      { "id": "done", "predicate": "stage == 2" }
+    ]
+  }
+}

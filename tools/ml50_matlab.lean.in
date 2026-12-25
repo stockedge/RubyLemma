@@ -1,0 +1,47 @@
+import ML50.Matlab
+open ML50.ExtendedIR.Matlab
+
+def count : Nat := -- LOWERED
+theorem source_matches : count = 4 := by rfl
+#print axioms source_matches
+#print axioms valid_index
+#print axioms column_major
+#print axioms nan_dot
+#print axioms nan_total
+#print axioms multiplication_entry
+#print axioms distinct_products
+#print axioms exact_product_range
+#print axioms exact_sum_range
+#check source_matches
+#check valid_index
+#check column_major
+#check nan_dot
+#check nan_total
+#check multiplication_entry
+#check distinct_products
+#check exact_product_range
+#check exact_sum_range
+
+def scalar (s : String) : Option Scalar := do
+  if s = "NaN" then return none
+  let n ← s.toInt?
+  if n.natAbs > 1000 then none else return some n
+
+def render (s : Scalar) := (s.map toString).getD "NaN"
+
+def observe (fields : List String) : String := Id.run do
+  let k :: cells := fields | return "invalid"
+  let some index := k.toInt? | return "invalid"
+  if index.natAbs > 9007199254740992 then return "invalid"
+  let some [a,b,c,d,e,f,g,h] := cells.mapM scalar | return "invalid"
+  match aggregate ⟨a,b,c,d⟩ ⟨e,f,g,h⟩ index with
+  | none => return "bounds"
+  | some result => return String.intercalate " " (result.map render)
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit count source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    IO.println (observe (line.trimAscii.toString.splitOn " "))

@@ -1,0 +1,416 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/extraction-effectiveness-v1.schema.json",
+  "title": "Rails Formal W-RF03.4 refactoring effectiveness measurement",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "tool",
+    "mapping",
+    "mode",
+    "status",
+    "reason",
+    "blockers",
+    "gaps",
+    "commit",
+    "tool_versions",
+    "commands",
+    "input_artifact_hashes",
+    "output_artifact_hashes",
+    "proof_name_and_type",
+    "axioms",
+    "semantic_preservation_binding",
+    "assumptions",
+    "TCB",
+    "unproved_boundaries",
+    "limitations",
+    "metrics",
+    "test_counts",
+    "native_observations",
+    "counterexamples",
+    "findings",
+    "governance",
+    "connections",
+    "started_at",
+    "finished_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_extraction_effectiveness" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "ruby_version", "prism_version", "llm_used", "input_root_basename", "duration_seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "const": "rails_formal_extraction_effectiveness" },
+        "version": { "type": "string", "minLength": 1 },
+        "ruby_version": { "type": "string", "minLength": 1 },
+        "prism_version": { "type": "string", "minLength": 1 },
+        "llm_used": { "const": false },
+        "input_root_basename": { "type": ["string", "null"], "minLength": 1 },
+        "duration_seconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "required": ["issue_id", "criterion_id", "task_id", "feature_id", "language", "profile"],
+      "additionalProperties": false,
+      "properties": {
+        "issue_id": { "const": "#200" },
+        "criterion_id": { "const": "RF03.C3" },
+        "task_id": { "const": "W-RF03.4" },
+        "feature_id": { "type": "string", "minLength": 1 },
+        "language": { "const": "ruby" },
+        "profile": { "type": "string", "minLength": 1 }
+      }
+    },
+    "mode": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["measured", "unverified", "incomplete", "rejected"] },
+    "reason": { "type": "string", "minLength": 1 },
+    "blockers": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "gaps": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "commit": {
+      "type": "object",
+      "required": ["repository_commit", "repository_dirty", "source_root_git_commit", "source_root_relative"],
+      "additionalProperties": false,
+      "properties": {
+        "repository_commit": { "type": ["string", "null"] },
+        "repository_dirty": { "type": ["boolean", "null"] },
+        "source_root_git_commit": { "type": ["string", "null"] },
+        "source_root_relative": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tool_versions": { "type": "object", "additionalProperties": { "type": ["string", "number", "null"] } },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "command", "exit_status", "timed_out", "missing_executable", "started_at", "duration_seconds", "stdout_sha256", "stderr_sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "command": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "exit_status": { "type": "integer" },
+          "timed_out": { "type": "boolean" },
+          "missing_executable": { "type": "boolean" },
+          "started_at": { "type": "string", "minLength": 1 },
+          "duration_seconds": { "type": "number", "minimum": 0 },
+          "stdout_sha256": { "$ref": "#/definitions/digest" },
+          "stderr_sha256": { "$ref": "#/definitions/digest" }
+        }
+      }
+    },
+    "input_artifact_hashes": { "type": "object" },
+    "output_artifact_hashes": { "type": "object" },
+    "proof_name_and_type": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["function_name", "rule_id", "source_expression", "lean_module", "theorem_name", "theorem_kind", "theorem_type", "proof_scope", "axioms", "assumptions", "unproved_boundaries"],
+        "additionalProperties": true,
+        "properties": {
+          "function_name": { "type": "string", "minLength": 1 },
+          "rule_id": { "type": "string", "minLength": 1 },
+          "source_expression": { "type": "string", "minLength": 1 },
+          "lean_module": { "type": "string", "minLength": 1 },
+          "theorem_name": { "type": "string", "minLength": 1 },
+          "theorem_kind": { "type": "string", "minLength": 1 },
+          "theorem_type": { "type": "string", "minLength": 1 },
+          "proof_scope": { "type": "string", "minLength": 1 },
+          "axioms": { "type": "array", "items": { "type": "string" } },
+          "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "unproved_boundaries": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "axioms": {
+      "type": "object",
+      "required": ["allowed", "by_theorem", "disallowed", "audit_status"],
+      "additionalProperties": false,
+      "properties": {
+        "allowed": { "type": "array", "items": { "type": "string" } },
+        "by_theorem": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } },
+        "disallowed": { "type": "array" },
+        "audit_status": { "enum": ["not_run", "passed", "failed"] }
+      }
+    },
+    "semantic_preservation_binding": {
+      "type": "object",
+      "required": ["status", "source", "evidence_sha256", "candidate_count", "matched_candidates", "proof_count", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["proved_under_contract", "not_supplied", "not_proved", "invalid", "mismatch"] },
+        "source": { "const": "w_rf03_3_equivalence_evidence" },
+        "evidence_sha256": { "$ref": "#/definitions/digest_or_null" },
+        "candidate_count": { "type": "integer", "minimum": 0 },
+        "matched_candidates": { "type": "integer", "minimum": 0 },
+        "proof_count": { "type": "integer", "minimum": 0 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "TCB": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "unproved_boundaries": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "metrics": {
+      "type": "object",
+      "required": ["status", "rule_duplication", "source_to_spec_traceability", "comprehension", "loc_auxiliary"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["measured", "not_run"] },
+        "rule_duplication": {
+          "type": "object",
+          "required": ["before", "after", "delta", "centralized_definitions", "refactoring_scope"],
+          "additionalProperties": false,
+          "properties": {
+            "before": { "$ref": "#/definitions/duplication_side" },
+            "after": { "$ref": "#/definitions/duplication_side" },
+            "delta": {
+              "type": "object",
+              "required": ["duplicate_group_reduction", "duplicated_site_reduction", "scattered_rule_reduction", "duplicate_group_reduction_rate"],
+              "additionalProperties": false,
+              "properties": {
+                "duplicate_group_reduction": { "type": "integer" },
+                "duplicated_site_reduction": { "type": "integer" },
+                "scattered_rule_reduction": { "type": "integer" },
+                "duplicate_group_reduction_rate": { "type": "number", "minimum": -1, "maximum": 1 }
+              }
+            },
+            "centralized_definitions": {
+              "type": "object",
+              "required": ["path", "sha256", "function_count", "per_rule"],
+              "additionalProperties": false,
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "$ref": "#/definitions/digest_or_null" },
+                "function_count": { "type": "integer", "minimum": 0 },
+                "per_rule": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
+              }
+            },
+            "refactoring_scope": {
+              "type": "object",
+              "required": ["changed_file_count", "changed_files"],
+              "additionalProperties": false,
+              "properties": {
+                "changed_file_count": { "type": "integer", "minimum": 0 },
+                "changed_files": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+              }
+            }
+          }
+        },
+        "source_to_spec_traceability": {
+          "type": "object",
+          "required": ["definition", "before", "after", "delta"],
+          "additionalProperties": false,
+          "properties": {
+            "definition": { "type": "string", "minLength": 1 },
+            "before": { "$ref": "#/definitions/traceability_side" },
+            "after": { "$ref": "#/definitions/traceability_side" },
+            "delta": {
+              "type": "object",
+              "required": ["traceable_to_spec_rate", "proved_traceability_rate"],
+              "additionalProperties": false,
+              "properties": {
+                "traceable_to_spec_rate": { "type": "number", "minimum": -1, "maximum": 1 },
+                "proved_traceability_rate": { "type": "number", "minimum": -1, "maximum": 1 }
+              }
+            }
+          }
+        },
+        "comprehension": { "$ref": "#/definitions/comprehension" },
+        "loc_auxiliary": {
+          "type": "object",
+          "required": ["before", "after", "delta", "not_understanding_metric", "note"],
+          "additionalProperties": false,
+          "properties": {
+            "before": { "type": "integer", "minimum": 0 },
+            "after": { "type": ["integer", "null"], "minimum": 0 },
+            "delta": { "type": ["integer", "null"] },
+            "not_understanding_metric": { "const": true },
+            "note": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "test_counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "native_observations": { "type": "object" },
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "equivalent_claimed"],
+        "additionalProperties": true,
+        "properties": {
+          "kind": { "type": "string", "minLength": 1 },
+          "equivalent_claimed": { "type": "boolean" }
+        }
+      }
+    },
+    "findings": { "type": "array", "items": { "type": "object" } },
+    "governance": {
+      "type": "object",
+      "required": [
+        "refactoring_applied_to_source", "auto_apply_forbidden", "approved_for_refactor",
+        "approved_normative_spec", "llm_used", "issue_closed", "loc_not_understanding_metric",
+        "human_results_claimed", "semantic_preservation_verified", "claims_allowed",
+        "normative_specification", "requires_human_review_and_pr"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "refactoring_applied_to_source": { "const": false },
+        "auto_apply_forbidden": { "const": true },
+        "approved_for_refactor": { "const": false },
+        "approved_normative_spec": { "const": false },
+        "llm_used": { "const": false },
+        "issue_closed": { "const": false },
+        "loc_not_understanding_metric": { "const": true },
+        "human_results_claimed": { "type": "boolean" },
+        "semantic_preservation_verified": { "type": "boolean" },
+        "claims_allowed": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "normative_specification": {
+          "type": "object",
+          "required": ["status", "llm_used", "llm_summary_is_normative", "descriptive_only", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "status": { "const": "not_established" },
+            "llm_used": { "const": false },
+            "llm_summary_is_normative": { "const": false },
+            "descriptive_only": { "const": true },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        },
+        "requires_human_review_and_pr": { "const": true }
+      }
+    },
+    "connections": {
+      "type": "object",
+      "required": ["issue_43", "issue_185", "issue_84", "issue_95"],
+      "additionalProperties": false,
+      "properties": {
+        "issue_43": { "$ref": "#/definitions/issue_connection" },
+        "issue_185": { "$ref": "#/definitions/issue_connection" },
+        "issue_84": { "type": "object" },
+        "issue_95": { "type": "object" }
+      }
+    },
+    "started_at": { "type": "string", "minLength": 1 },
+    "finished_at": { "type": "string", "minLength": 1 }
+  },
+  "definitions": {
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "digest_or_null": {
+      "oneOf": [
+        { "$ref": "#/definitions/digest" },
+        { "type": "null" }
+      ]
+    },
+    "duplication_side": {
+      "type": "object",
+      "required": ["duplicate_group_count", "duplicated_site_count", "scattered_rule_count", "rule_count", "site_count", "test_site_count", "unconfirmed_site_count", "dynamic_call_count", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "duplicate_group_count": { "type": "integer", "minimum": 0 },
+        "duplicated_site_count": { "type": "integer", "minimum": 0 },
+        "scattered_rule_count": { "type": "integer", "minimum": 0 },
+        "rule_count": { "type": "integer", "minimum": 0 },
+        "site_count": { "type": "integer", "minimum": 0 },
+        "test_site_count": { "type": "integer", "minimum": 0 },
+        "unconfirmed_site_count": { "type": "integer", "minimum": 0 },
+        "dynamic_call_count": { "type": "integer", "minimum": 0 },
+        "rules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["kind", "site_count", "file_count", "duplicate_group_count", "duplicated_site_count", "scattered", "duplicate_expressions"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "type": "string", "minLength": 1 },
+              "site_count": { "type": "integer", "minimum": 0 },
+              "file_count": { "type": "integer", "minimum": 0 },
+              "duplicate_group_count": { "type": "integer", "minimum": 0 },
+              "duplicated_site_count": { "type": "integer", "minimum": 0 },
+              "scattered": { "type": "boolean" },
+              "duplicate_expressions": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "traceability_level": {
+      "type": "object",
+      "required": ["count", "rate"],
+      "additionalProperties": false,
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "rate": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "traceability_side": {
+      "type": "object",
+      "required": [
+        "occurrence_count", "with_rule_id_and_source_span", "with_independent_typed_contract",
+        "with_kernel_checked_proof", "with_approved_normative_spec", "traceable_to_spec_rate",
+        "proved_traceability_rate"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "occurrence_count": { "type": "integer", "minimum": 0 },
+        "with_rule_id_and_source_span": { "$ref": "#/definitions/traceability_level" },
+        "with_independent_typed_contract": { "$ref": "#/definitions/traceability_level" },
+        "with_kernel_checked_proof": { "$ref": "#/definitions/traceability_level" },
+        "with_approved_normative_spec": { "$ref": "#/definitions/traceability_level" },
+        "traceable_to_spec_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "proved_traceability_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "replacement_call_sites_verified": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "comprehension": {
+      "type": "object",
+      "required": [
+        "status", "measured", "human_results_claimed", "claims_allowed", "gate_status",
+        "provenance_kind", "study_supplied", "study_sha256", "problems", "raw_gate_metrics",
+        "metrics", "comparison", "denominators", "negative_effects", "limitations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["not_run", "external_required", "insufficient_evidence", "descriptive_ready"] },
+        "measured": { "type": "boolean" },
+        "human_results_claimed": { "type": "boolean" },
+        "claims_allowed": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "gate_status": { "type": ["string", "null"] },
+        "provenance_kind": { "type": ["string", "null"] },
+        "study_supplied": { "type": "boolean" },
+        "study_path": { "type": "string" },
+        "study_sha256": { "$ref": "#/definitions/digest_or_null" },
+        "problems": { "type": "array", "items": { "type": "string" } },
+        "raw_gate_metrics": { "type": ["object", "null"] },
+        "metrics": { "type": ["object", "null"] },
+        "comparison": { "type": ["object", "null"] },
+        "denominators": { "type": "object" },
+        "negative_effects": { "type": "array", "items": { "type": "string" } },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "issue_connection": {
+      "type": "object",
+      "required": ["status", "target_issue", "artifact"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "const": "connected" },
+        "target_issue": { "type": "integer" },
+        "artifact": {
+          "type": "object",
+          "required": ["kind", "sha256", "payload"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "type": "string", "minLength": 1 },
+            "sha256": { "$ref": "#/definitions/digest" },
+            "payload": { "type": "object" }
+          }
+        }
+      }
+    }
+  }
+}

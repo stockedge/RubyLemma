@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "kind": "specyomi_w125_2_prism_rbs_common_policy_slice",
+  "issue_id": 125,
+  "task_id": "W125.2",
+  "feature_id": "ruby_prism_rbs_pure_authorization_accounting",
+  "status": "partial",
+  "tested_head": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+  "base_origin_main": "823439dcf0af7b923877d23efbb75f7066140c69",
+  "dirty_worktree": true,
+  "source_sha256": {
+    "test/fixtures/ml50/dogfood/ruby/authorization.rb": "05399661f9d63a522653282f921f9a137e44e730e4385497538b6b01f8c2f6e5",
+    "test/fixtures/ml50/dogfood/ruby/authorization.rbs": "04cb45675f44a35409d872bcba08f92a321b1109a67988b6982b48b42fa22ab9",
+    "test/fixtures/ml50/dogfood/ruby/accounting.rb": "0217c7fcbc1db693cf2e7374346b2d4e9f3a9acf115615e94423da5f79def023",
+    "test/fixtures/ml50/dogfood/ruby/accounting.rbs": "25e0b3d2c599b12afa9946381711b93b289771df185a17aba0c8841502dd375e",
+    "test/fixtures/ml50/dogfood/ruby/oracle.py": "97af0adae4551a8a9bd21d5bf6b6ea2c617a272fc31bc33f0db3e1a62568d988",
+    "test/ml50_ruby_dogfood_consumer_test.rb": "21c3dcada34461d2bba7d4a623a288f882e37fec9fa601cf2f25fead975882c1",
+    "formal/ML50/DogfoodPolicy.lean": "485471c5481815d04e5c446dddc2c8280a0478effcd0a104b914761aa7beee42"
+  },
+  "imported_methods": [
+    "RubyDogfood::Authorization.allowed?",
+    "RubyDogfood::Authorization.approved?",
+    "RubyDogfood::Accounting.fee",
+    "RubyDogfood::Accounting.net"
+  ],
+  "commands": [
+    {
+      "command": "mise exec ruby@4.0.10 python@3.12.16 -- ruby test/ml50_ruby_dogfood_consumer_test.rb (baseline before frontend integration)",
+      "exit_code": 0,
+      "runs": 5,
+      "assertions": 43,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "lake env lean_ruby compile-ruby --source authorization.rb --rbs authorization.rbs --level 1 --methods RubyDogfood::Authorization:allowed?,approved?",
+      "exit_code": 0,
+      "status": "generated Lean from Prism/RBS"
+    },
+    {
+      "command": "lake env lean_ruby compile-ruby --source accounting.rb --rbs accounting.rbs --level 1 --methods RubyDogfood::Accounting:fee,net",
+      "exit_code": 0,
+      "status": "generated Lean from Prism/RBS"
+    },
+    {
+      "command": "mise exec ruby@4.0.10 python@3.12.16 -- ruby test/ml50_ruby_dogfood_consumer_test.rb",
+      "exit_code": 0,
+      "runs": 7,
+      "assertions": 78,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "checks": [
+        "clean temporary consumer",
+        "existing CLI under lockfile",
+        "generated Lean elaboration",
+        "3,008 generated Lean rows equal independent Python oracle",
+        "threshold mutants detected by CRuby oracle",
+        "wrong-type rejection",
+        "legacy-policy negative",
+        "two generated-Lean threshold mutants rejected by independent boundary oracle (approval 250 and allow limit 750)",
+        "generated Lean universal theorem generated_eq_model: generated four-method Decision equals ML50.DogfoodPolicy.decide for all Int role/amount inputs",
+        "generated Lean universal theorem generated_correct: generated Decision satisfies ML50.DogfoodPolicy.Meets for all Int inputs",
+        "axiom audit includes propext, Classical.choice, Quot.sound; no sorryAx",
+        "256 fixed-seed typed runtime probes plus 13 explicit edge probes, including negative and up to 101-digit Integers",
+        "CRuby, Python oracle, and generated Lean agree on all 269 additional probes; total checked input rows 3,277"
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "formal_scope": {
+    "theorems": [
+      {
+        "name": "RubyDogfood.SourceBinding.generated_eq_model",
+        "type": "∀ role amount : Int, generated source Decision = ML50.DogfoodPolicy.decide role amount"
+      },
+      {
+        "name": "RubyDogfood.SourceBinding.generated_correct",
+        "type": "∀ role amount : Int, ML50.DogfoodPolicy.Meets role amount (generated source Decision role amount)"
+      }
+    ],
+    "claim": "universal correctness of the exact Lean artifact generated at test time from the checked-in four Ruby methods and RBS signatures",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "source_semantics_limit": "the Lean theorem is about importer-generated Lean definitions; it does not alone prove CRuby operational semantics for every input. CRuby/Python/Lean source/runtime differential is exhaustive only for role 0..3 and amount 0..751."
+  },
+  "known_counterexample": {
+    "id": "legacy_profile_is_not_shared_policy",
+    "role": 1,
+    "amount": 375,
+    "legacy": [
+      1,
+      1,
+      42,
+      417
+    ],
+    "common_policy": [
+      1,
+      0,
+      40,
+      0
+    ]
+  },
+  "remaining": [
+    "no independent proof that CRuby source semantics refines importer-generated Lean for all integers; source/runtime comparison is finite",
+    "other Ruby syntax/features, blocks/Proc, dynamic dispatch, exceptions/effects, FFI and multiple-module linkage are not covered by this slice",
+    "tenant and database properties remain separate from this scalar ML50 policy",
+    "no independent review or signed hosted attestation",
+    "project-wide nine-capability objective remains incomplete"
+  ],
+  "runtime_differential": {
+    "base_exhaustive_domain": "roles 0..3 × amounts 0..751 (3,008 rows)",
+    "additional_fixed_seed_probes": 256,
+    "additional_explicit_edges": 13,
+    "additional_probe_scope": "roles -3..5; amounts sampled from -10^80..10^80 plus explicit -10^100 and 10^100 cases",
+    "total_rows": 3277,
+    "participants": [
+      "CRuby 4.0.10",
+      "independent Python oracle",
+      "generated Lean artifact"
+    ],
+    "all_equal": true
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "backend": "postgresql",
+  "server_version": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+  "scenarios": [
+    {
+      "name": "row_lock_blocks_second",
+      "status": "passed",
+      "second_wait_sqlstate": "55P03",
+      "final_used": 1,
+      "claim": "the second writer cannot read the row while the first holds FOR UPDATE"
+    },
+    {
+      "name": "unique_violation_concurrent",
+      "status": "passed",
+      "observed": [
+        {
+          "outcome": "committed"
+        },
+        {
+          "outcome": "unique_violation",
+          "sqlstate": "23505"
+        }
+      ],
+      "rows": 1,
+      "claim": "the unique constraint admits exactly one of two concurrent duplicate inserts"
+    },
+    {
+      "name": "deadlock_detected_then_retry",
+      "status": "passed",
+      "observed": [
+        {
+          "worker": "left",
+          "outcome": "deadlock",
+          "sqlstate": "40P01"
+        },
+        {
+          "worker": "right",
+          "outcome": "committed"
+        }
+      ],
+      "retry_sum_used": 4,
+      "before_retry": [
+        1,
+        1
+      ],
+      "after_retry": [
+        2,
+        2
+      ],
+      "claim": "PostgreSQL aborts one opposite-order transaction (40P01); an ordered retry commits"
+    },
+    {
+      "name": "lost_update_read_committed",
+      "isolation": "READ COMMITTED",
+      "status": "observed",
+      "initial_reads": [
+        0,
+        0
+      ],
+      "serialization_failure_sqlstate": null,
+      "final_used": 1,
+      "lost_update_observed": true
+    },
+    {
+      "name": "lost_update_serializable",
+      "isolation": "SERIALIZABLE",
+      "status": "aborted",
+      "initial_reads": [
+        0,
+        0
+      ],
+      "serialization_failure_sqlstate": "40001",
+      "final_used": 1,
+      "lost_update_observed": false
+    }
+  ],
+  "derived": {
+    "read_committed_lost_update": {
+      "observed": true,
+      "interpretation": "READ COMMITTED permits the observed blind-write lost update; this is a negative result, not serializability."
+    },
+    "serializable_rejects_lost_update": {
+      "observed": true,
+      "interpretation": "For two stale reads followed by blind writes of 1, SERIALIZABLE rejects the second write and preserves the first."
+    }
+  },
+  "failed": [],
+  "cross_backend_inference": false,
+  "sqlite_note": "SQLite is not executed by this probe; SQLite lock/busy behavior is not used to infer PostgreSQL guarantees."
+}

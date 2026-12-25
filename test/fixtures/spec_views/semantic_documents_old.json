@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "expressions": [
+    { "id": "within_balance", "source": "used <= total" },
+    { "id": "approver_allowed", "source": "role == \"admin\"" }
+  ],
+  "invariants": [
+    { "id": "no_self_approval", "source": "actor_id != owner_id" }
+  ],
+  "operations": [
+    {
+      "id": "approve",
+      "from": "pending",
+      "to": "approved",
+      "guard": "role == \"admin\"",
+      "updates": { "used": "used + requested" }
+    }
+  ]
+}

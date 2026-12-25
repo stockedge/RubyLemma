@@ -1,0 +1,105 @@
+{
+  "issue": 54,
+  "generator_revision": "5902013fce96346855dda5dad4d43334e9b1be13",
+  "fixtures_revision": "649c4784943f5d37d452358fbc3e473f686678b0",
+  "checks": {
+    "tests": [
+      "pbt_strengthened_test",
+      "pbt_exception_swap_test",
+      "verification_portfolio_test"
+    ],
+    "runs": 79,
+    "assertions": 1019,
+    "skips": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "solver": "Z3 4.15.4 via Z3_BIN",
+  "fixtures": [
+    {
+      "property": "edge_domain_preservation",
+      "seed": 20261210,
+      "tested": 120,
+      "rejected": 0,
+      "status": "passed",
+      "diagnosis": "ok",
+      "generation": {
+        "seed": 20261210,
+        "trials": 120,
+        "attempted": 120,
+        "accepted": 120,
+        "rejected": 0,
+        "min_tested": 20,
+        "budget": {
+          "trials": 120,
+          "shrink_executions": 400,
+          "shrink_candidate_limit": 2000,
+          "shrink_timeout_seconds": 2.0
+        },
+        "diagnosis": "ok",
+        "reason": "domain_too_large_for_exhaustive_enumeration",
+        "executed": true,
+        "not_run": false
+      },
+      "generator_commit": "5902013fce96346855dda5dad4d43334e9b1be13",
+      "generator_source_sha256": "187edae992626b490d00908cd6f8a06ca4244b8480b9ae1ef9f6f6a64c42042c"
+    },
+    {
+      "property": "leave_authorization_matches_supervision_policy",
+      "seed": 20261208,
+      "tested": 250,
+      "rejected": 0,
+      "status": "passed",
+      "diagnosis": "ok",
+      "generation": {
+        "seed": 20261208,
+        "trials": 250,
+        "attempted": 250,
+        "accepted": 250,
+        "rejected": 0,
+        "min_tested": 125,
+        "budget": {
+          "trials": 250,
+          "shrink_executions": 400,
+          "shrink_candidate_limit": 2000,
+          "shrink_timeout_seconds": 2.0
+        },
+        "diagnosis": "ok",
+        "reason": "exhaustive_enumeration_found_valid_input",
+        "executed": true,
+        "not_run": false
+      },
+      "generator_commit": "5902013fce96346855dda5dad4d43334e9b1be13",
+      "generator_source_sha256": "187edae992626b490d00908cd6f8a06ca4244b8480b9ae1ef9f6f6a64c42042c"
+    },
+    {
+      "property": "leave_balance_preservation",
+      "seed": 20261208,
+      "tested": 152,
+      "rejected": 148,
+      "status": "passed",
+      "diagnosis": "ok",
+      "generation": {
+        "seed": 20261208,
+        "trials": 300,
+        "attempted": 300,
+        "accepted": 152,
+        "rejected": 148,
+        "min_tested": 150,
+        "budget": {
+          "trials": 300,
+          "shrink_executions": 400,
+          "shrink_candidate_limit": 2000,
+          "shrink_timeout_seconds": 2.0
+        },
+        "diagnosis": "ok",
+        "reason": "exhaustive_enumeration_found_valid_input",
+        "executed": true,
+        "not_run": false
+      },
+      "generator_commit": "5902013fce96346855dda5dad4d43334e9b1be13",
+      "generator_source_sha256": "187edae992626b490d00908cd6f8a06ca4244b8480b9ae1ef9f6f6a64c42042c"
+    }
+  ],
+  "limits": "SMT replay accepts integer interval domains and direct integer comparisons. Unsupported constraints and unconfirmed claims cannot establish UNSAT. Finite enumeration must complete without evaluation errors. No universal claim follows from random samples."
+}

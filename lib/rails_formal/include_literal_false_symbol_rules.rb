@@ -1,0 +1,266 @@
+# frozen_string_literal: true
+
+require "digest"
+require "json"
+require_relative "include_literal_symbol_rules"
+
+module RailsFormal
+  module IncludeLiteralFalseSymbolRules
+    module_function
+
+    def members_of(expected_members, expected_value)
+      return unless expected_members.is_a?(Array) && expected_members.size == 2
+
+      falses = expected_members.select { |member| member == false }
+      symbols = expected_members.select { |member| IncludeLiteralSymbolRules.symbol?(member) }
+      return unless falses.size == 1 && symbols.size == 1
+      return if !expected_value.nil? && expected_value != expected_members
+
+      { "literal" => false, "needle" => symbols.first }
+    end
+
+    def constraint(name, polarity, expected_members, expected_value, observed)
+      return unless polarity == "to" && name == "include"
+      return unless observed.is_a?(Array)
+
+      members_of(expected_members, expected_value)
+    end
+
+    def combine_singleton_false_symbol_expectations(expectations)
+      return expectations unless expectations.is_a?(Array) && expectations.any?
+      return expectations unless expectations.all? do |exp|
+        exp["include_literal_false"] == true ||
+          IncludeLiteralSymbolRules.symbol?(exp["include_literal_symbol"])
+      end
+      return expectations unless expectations.any? { |exp| exp["include_literal_false"] == true }
+      return expectations unless expectations.any? { |exp| IncludeLiteralSymbolRules.symbol?(exp["include_literal_symbol"]) }
+
+      mixed_by_input = {}
+      expectations.group_by { |exp| exp.dig("operation", "args") }.each do |input, group|
+        return expectations unless input.is_a?(Array) && input.all?(Integer)
+        observed = group.flat_map { |exp| Array(exp["runtime_evidence"]).map { |event| event["observed_value"] } }.uniq
+        falses = group.filter_map { |exp| exp["include_literal_false"] }.uniq
+        needles = group.filter_map { |exp| exp["include_literal_symbol"] }.uniq
+        return expectations unless observed.size == 1 && falses == [true] && needles.size == 1
+        return expectations unless accepts?(observed.first, false, needles.first)
+
+        mixed_by_input[input] = { "literal" => false, "needle" => needles.first }
+      end
+
+      expectations.map do |exp|
+        rewritten = exp.merge("include_literal_false_symbol" => mixed_by_input.fetch(exp.dig("operation", "args")))
+        rewritten.delete("include_literal_false")
+        rewritten.delete("include_literal_symbol")
+        rewritten
+      end
+    end
+
+    def combine_singleton_false_symbol_rows(rows)
+      return rows unless rows.is_a?(Array) && rows.any?
+      return rows unless rows.all? do |row|
+        (row["include_literal_false"] == true && row["needle"] == false) ||
+          (row["include_literal_symbol"] && IncludeLiteralSymbolRules.symbol?(row["needle"]))
+      end
+      return rows unless rows.any? { |row| row["include_literal_false"] == true && row["needle"] == false }
+      return rows unless rows.any? { |row| row["include_literal_symbol"] && IncludeLiteralSymbolRules.symbol?(row["needle"]) }
+
+      mixed_by_input = {}
+      rows.group_by { |row| row["input"] }.each do |input, group|
+        observed = group.map { |row| row["observed"] }.uniq
+        falses = group.select { |row| row["include_literal_false"] == true && row["needle"] == false }
+        needles = group.filter_map { |row| row["needle"] if row["include_literal_symbol"] }.uniq
+        return rows unless observed.size == 1 && falses.any? && needles.size == 1
+        return rows unless accepts?(observed.first, false, needles.first)
+
+        mixed_by_input[input] = { "literal" => false, "needle" => needles.first }
+      end
+
+      rows.map do |row|
+        mixed = mixed_by_input.fetch(row["input"])
+        rewritten = row.merge("output" => [false, mixed["needle"]],
+                              "literal" => false, "needle" => mixed["needle"],
+                              "include_literal_false_symbol" => true)
+        rewritten.delete("include_literal_false")
+        rewritten.delete("include_literal_symbol")
+        rewritten
+      end
+    end
+
+    def serialized_completely?(value)
+      IncludeLiteralStringRules.serialized_completely?(value)
+    end
+
+    def unresolved?(observed)
+      IncludeLiteralStringRules.unresolved?(observed)
+    end
+
+    def holds_members?(observed, literal, needle)
+      literal == false && IncludeLiteralSymbolRules.symbol?(needle) && observed.is_a?(Array) &&
+        observed.include?(false) && observed.include?(needle)
+    end
+
+    def accepts?(observed, literal, needle)
+      serialized_completely?(observed) && holds_members?(observed, literal, needle)
+    end
+
+    def holds?(constraint_row, observed)
+      return false if unresolved?(observed)
+
+      holds_members?(observed, constraint_row["literal"], constraint_row["needle"])
+    end
+
+    def extra_member(needle)
+      IncludeLiteralSymbolRules.tagged(needle.fetch("name") == "" ? "x" : "")
+    end
+
+    def lean_member(item, _literal, needle)
+      return "falseLit" if item == false
+      return "symLit" if item == needle
+
+      "other"
+    end
+
+    def lean_list(values, literal, needle)
+      "[#{Array(values).map { |item| lean_member(item, literal, needle) }.join(', ')}]"
+    end
+
+    def witnesses(row)
+      literal = row.fetch("literal")
+      needle = row.fetch("needle")
+      observed = row["observed"]
+      first = accepts?(observed, literal, needle) ? observed : [literal, needle]
+      second = [literal, needle]
+      second = [literal, needle, extra_member(needle)] if lean_list(first, literal, needle) == lean_list(second, literal, needle)
+      [first, second]
+    end
+
+    def synthesize(rows, domain, target)
+      result = { "schema_version" => 1, "kind" => "rails_formal_spec_candidate_set",
+                 "domain" => domain, "target" => target, "training_examples_checked" => [],
+                 "candidates" => [], "normative_approved" => false, "search_scope" => "recorded_inputs_only" }
+      return result.merge("status" => "missing_example") if rows.empty?
+
+      arity = Array(rows.first["input"]).size
+      valid = arity.positive? && rows.all? do |row|
+        input = row["input"]
+        input.is_a?(Array) && input.size == arity && input.all?(Integer) &&
+          row["literal"] == false && IncludeLiteralSymbolRules.symbol?(row["needle"]) &&
+          row["polarity"] == "to" && accepts?(row["observed"], row["literal"], row["needle"])
+      end
+      return result.merge("status" => "unsupported_input") unless valid
+
+      result["training_examples_checked"] = rows
+      constraints = rows.group_by { |row| row["input"] }.map do |input, group|
+        observed = group.map { |row| row["observed"] }.uniq
+        literals = group.map { |row| row["literal"] }.uniq
+        needles = group.map { |row| row["needle"] }.uniq
+        if observed.size > 1 || literals.size > 1 || needles.size > 1
+          return result.merge("status" => "contradictory_expectations", "contradiction_subset" => group)
+        end
+        return result.merge("status" => "unsupported_input") unless accepts?(observed.first, literals.first, needles.first)
+
+        { "input" => input, "literal" => literals.first, "needle" => needles.first, "observed" => observed.first }
+      end
+      left, right = constraints.map { |row| witnesses(row) }.transpose
+      candidates = [left, right].map do |outputs|
+        id = Digest::SHA256.hexdigest(JSON.generate([target, domain, constraints, outputs]))
+        { "candidate_id" => id, "outputs" => outputs, "evidence_ids" => rows.map { |row| row["evidence_id"] },
+          "normative_approved" => false }
+      end
+      result.merge("status" => "candidates_generated", "constraints" => constraints, "candidates" => candidates,
+                   "surviving_candidate_ids" => candidates.map { |c| c["candidate_id"] })
+    end
+
+    def applicable?(artifact, input)
+      input.is_a?(Array) && artifact.fetch("constraints").any? { |row| row["input"] == input }
+    end
+
+    def evaluators(artifact)
+      return [] unless artifact && artifact["status"] == "candidates_generated"
+
+      inputs = artifact.fetch("constraints").map { |row| row["input"] }
+      artifact.fetch("candidates").map do |candidate|
+        table = inputs.zip(candidate.fetch("outputs")).to_h
+        { "id" => candidate["candidate_id"], "evidence_ids" => candidate["evidence_ids"], "eval" => ->(input) { table.fetch(input) } }
+      end
+    end
+
+    def distinguish(artifact)
+      a, b = evaluators(artifact)
+      return { "status" => "no_candidates_to_distinguish" } unless b
+
+      row = artifact.fetch("constraints").find { |item| witnesses(item).uniq.size > 1 }
+      return { "status" => "no_candidates_to_distinguish" } unless row
+
+      input = row.fetch("input")
+      { "status" => "distinguishing_input_found", "distinguishing_input" => input,
+        "candidate_a_id" => a["id"], "candidate_b_id" => b["id"],
+        "output_a" => a["eval"].call(input), "output_b" => b["eval"].call(input) }
+    end
+
+    def replay_inputs(_artifact, _random, _trials)
+      []
+    end
+
+    def lean_source(artifact)
+      constraints = artifact.fetch("constraints")
+      names = constraints.first.fetch("input").each_index.map { |i| "x#{i}" }
+      params = names.map { |name| "(#{name} : Int)" }.join(" ")
+      body = "false"
+      constraints.reverse_each do |row|
+        tests = names.zip(row["input"]).map { |name, value| "(#{name} == (#{value}))" }
+        body = "if #{tests.join(' && ')} then (anyFalseLit y && anySymLit y) else #{body}"
+      end
+      lines = [
+        "inductive FalseOrSymMember where",
+        "  | falseLit : FalseOrSymMember",
+        "  | symLit : FalseOrSymMember",
+        "  | other : FalseOrSymMember",
+        "  deriving DecidableEq, Repr",
+        "open FalseOrSymMember",
+        "def anyFalseLit : List FalseOrSymMember → Bool",
+        "  | [] => false",
+        "  | falseLit :: _ => true",
+        "  | _ :: xs => anyFalseLit xs",
+        "def anySymLit : List FalseOrSymMember → Bool",
+        "  | [] => false",
+        "  | symLit :: _ => true",
+        "  | _ :: xs => anySymLit xs",
+        "def accepts_output #{params} (y : List FalseOrSymMember) : Bool := #{body}"
+      ]
+      constraints.each_with_index do |row, index|
+        literal = row.fetch("literal")
+        needle = row.fetch("needle")
+        extra = extra_member(needle)
+        present = lean_list(row["observed"], literal, needle)
+        missing_sym = lean_list([literal], literal, needle)
+        missing_false = lean_list([needle], literal, needle)
+        with_extra = lean_list([literal, needle, extra], literal, needle)
+        reversed = lean_list([needle, literal], literal, needle)
+        lines << "theorem constraint_#{index} : (anyFalseLit #{present} && anySymLit #{present}) = true := by decide"
+        lines << "theorem missing_symbol_#{index} : (anyFalseLit #{missing_sym} && anySymLit #{missing_sym}) = false := by decide"
+        lines << "theorem missing_false_#{index} : (anyFalseLit #{missing_false} && anySymLit #{missing_false}) = false := by decide"
+        lines << "theorem empty_#{index} : (anyFalseLit [] && anySymLit []) = false := by decide"
+        lines << "theorem with_extra_#{index} : (anyFalseLit #{with_extra} && anySymLit #{with_extra}) = true := by decide"
+        lines << "theorem reversed_#{index} : (anyFalseLit #{reversed} && anySymLit #{reversed}) = true := by decide"
+        lines << "#print axioms constraint_#{index}"
+      end
+      artifact.fetch("candidates").each_with_index do |candidate, i|
+        outputs = candidate.fetch("outputs")
+        constraints.each_with_index do |row, k|
+          encoded = lean_list(outputs[k], row.fetch("literal"), row.fetch("needle"))
+          lines << "theorem include_literal_false_symbol_#{i}_#{k} : (anyFalseLit #{encoded} && anySymLit #{encoded}) = true := by decide"
+          lines << "#print axioms include_literal_false_symbol_#{i}_#{k}"
+        end
+      end
+      if artifact["candidates"].size > 1
+        found = distinguish(artifact)
+        index = constraints.index { |row| row["input"] == found["distinguishing_input"] }
+        row = constraints.fetch(index)
+        lines << "theorem candidates_differ : #{lean_list(found['output_a'], row['literal'], row['needle'])} ≠ #{lean_list(found['output_b'], row['literal'], row['needle'])} := by decide"
+        lines << "#print axioms candidates_differ"
+      end
+      lines.join("\n") + "\n"
+    end
+  end
+end

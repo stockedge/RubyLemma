@@ -1,0 +1,1806 @@
+{
+  "schema_version": 1,
+  "classification": "IMPLEMENTATION_MISMATCH",
+  "property": "bug:osem_registration_limit_toctou",
+  "total_days": 1,
+  "seed": null,
+  "model": {
+    "path": "test/fixtures/quint/osem_registration_limit.qnt",
+    "sha256": "5a665b67beb4fffbff57e4d90b8ede39d32429fcaeaaa7c52040647930765a99"
+  },
+  "trace": {
+    "actions": [
+      {
+        "type": "register_begin",
+        "worker": 0,
+        "conference_id": 0,
+        "user_id": 101
+      },
+      {
+        "type": "register_begin",
+        "worker": 1,
+        "conference_id": 0,
+        "user_id": 102
+      },
+      {
+        "type": "register_commit",
+        "worker": 0,
+        "conference_id": 0,
+        "user_id": 101
+      },
+      {
+        "type": "register_commit",
+        "worker": 1,
+        "conference_id": 0,
+        "user_id": 102
+      }
+    ],
+    "states": [
+      {
+        "step": 1,
+        "type": "register_begin",
+        "status": 200,
+        "target_registrations_count": 0,
+        "target_registration_limit": 1
+      },
+      {
+        "step": 2,
+        "type": "register_begin",
+        "status": 200,
+        "target_registrations_count": 0,
+        "target_registration_limit": 1
+      },
+      {
+        "step": 3,
+        "type": "register_commit",
+        "status": 201,
+        "target_registrations_count": 1,
+        "target_registration_limit": 1
+      },
+      {
+        "step": 4,
+        "type": "register_commit",
+        "status": 201,
+        "target_registrations_count": 2,
+        "target_registration_limit": 1
+      }
+    ]
+  },
+  "trace_sha256": "34390ad210b8d87b7b768298a0070ff858cf894ce6be9bc429bfee6ae33f1046",
+  "minimization": {
+    "status": "action_minimized",
+    "method": "delta debugging with model/Rails replay oracle",
+    "original_action_count": 9,
+    "retained_action_count": 4,
+    "failure_signature": "bug:osem_registration_limit_toctou",
+    "oracle_command": [
+      "ruby",
+      "tools/rails_bug_replay_oracle.rb",
+      "--mode",
+      "buggy",
+      "--bug",
+      "bug:osem_registration_limit_toctou"
+    ],
+    "minimality": "1-minimal under single-action deletion, single JSON array-item/object-field deletion, and single scalar shrinking (numbers toward zero, booleans to false, strings to prefixes/empty) with the configured replay oracle",
+    "single_action_deletion_checks": 20,
+    "single_scalar_shrink_checks": 64,
+    "oracle_attempt_budget": 500,
+    "oracle_attempts_used": 99,
+    "attempts": [
+      {
+        "action_count": 9,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 1,
+        "exit_status": 0,
+        "stdout_sha256": "ed778f791c62911b677acace3be6b47fbc3e77187ff6c17f8e1a1f8849ff5026",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 2,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 5,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 3,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 6,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 4,
+        "exit_status": 0,
+        "stdout_sha256": "dac75d3dfc7bc17e164bacdc76599e48be59ab2252dabd00380792c11caa0682",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 5,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 6,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 7,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 5,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 8,
+        "exit_status": 0,
+        "stdout_sha256": "78a7c5deab30b453e7c43eaf2f5ec27787e16fe0cc94c87debd9dabc533bb4fd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 9,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 10,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 11,
+        "exit_status": 0,
+        "stdout_sha256": "0e1e49dac28ff0ef5044ab7bd483f141bf69336e1f45abb36aa004a272ae8316",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 12,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 13,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 14,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 15,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 16,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 17,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 18,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 19,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 20,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 21,
+        "exit_status": 0,
+        "stdout_sha256": "d9a1a71a8180c00e612aa585c421e82fe556932e8c5fddf977e41b5294beabf1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 22,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 23,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 24,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 25,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 26,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 27,
+        "exit_status": 0,
+        "stdout_sha256": "ea60190da7d60310c6d1c66ca9186e04c1cfaba0f62f3fed6668ea3b14ea80b4",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 28,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 29,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 30,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 31,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 32,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 33,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 34,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 35,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 36,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 37,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 38,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 39,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 40,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 41,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 42,
+        "exit_status": 0,
+        "stdout_sha256": "ede602c79745afe7f95798e15d92f0fb1c68928dbdf6ace551540b014c306b6e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 43,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 44,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 45,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 46,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 47,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 48,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 49,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 50,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 51,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 52,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 53,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 54,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 55,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 56,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 57,
+        "exit_status": 0,
+        "stdout_sha256": "c157ba2ab8cfb8268c1cfeabda57d705f754238bdaa532ed20e5f2d1af560bc1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 58,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 59,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 60,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 3,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 61,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_action_deletion"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 62,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 63,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 64,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 65,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 66,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 67,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 68,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 69,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 70,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 71,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 72,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 73,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 74,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 75,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 76,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 77,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 78,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 79,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 80,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 81,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 82,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 83,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 84,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 85,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 86,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 87,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 88,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 89,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 90,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 91,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 92,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 93,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 94,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 95,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 96,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 97,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 98,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      },
+      {
+        "action_count": 4,
+        "command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou",
+          "<candidate.json>"
+        ],
+        "attempt_number": 99,
+        "exit_status": 0,
+        "stdout_sha256": "57e9d30aedc6486d313501d0c62211dc477ee236e84c8bbb0fe2613ed700eb88",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "check": "single_scalar_shrink"
+      }
+    ],
+    "replay_required": false,
+    "oracle_sha256": "2f2ae7bbca3a093f3dceb3a1dce58cb95c1e501b87159e88ab8b0165bb1d93e4"
+  },
+  "replay": {
+    "status": "reproduced",
+    "method": "action sequence replay oracle",
+    "trace_sha256": "34390ad210b8d87b7b768298a0070ff858cf894ce6be9bc429bfee6ae33f1046",
+    "failure_signature": "bug:osem_registration_limit_toctou",
+    "oracle_command": [
+      "ruby",
+      "tools/rails_bug_replay_oracle.rb",
+      "--mode",
+      "buggy",
+      "--bug",
+      "bug:osem_registration_limit_toctou"
+    ],
+    "oracle_sha256": "2f2ae7bbca3a093f3dceb3a1dce58cb95c1e501b87159e88ab8b0165bb1d93e4"
+  },
+  "regression": {
+    "status": "promoted",
+    "reviewer": "rails-formal-maintainer",
+    "reason": "Real openSUSE/osem Registration#registration_limit_not_exceed TOCTOU race minimized via action-ddmin (9 -> 4 1-minimal actions) with differential fixed Conference.lock verification",
+    "trace_sha256": "34390ad210b8d87b7b768298a0070ff858cf894ce6be9bc429bfee6ae33f1046",
+    "at": "2026-12-07T14:32:59Z"
+  },
+  "id": "96bf73fb36c7dd348afe6109",
+  "differential_oracle": {
+    "fixed_oracle_command": [
+      "ruby",
+      "tools/rails_bug_replay_oracle.rb",
+      "--mode",
+      "fixed",
+      "--bug",
+      "bug:osem_registration_limit_toctou"
+    ],
+    "oracle_sha256": "2f2ae7bbca3a093f3dceb3a1dce58cb95c1e501b87159e88ab8b0165bb1d93e4",
+    "fixed_status": "not_reproduced",
+    "checked_at": "2026-12-07T14:32:59Z"
+  },
+  "bug_reference": {
+    "source": "openSUSE/osem",
+    "revision": "88e51877fd10fe6c5c6818ecfaac07b315ec88de",
+    "file": "app/models/registration.rb",
+    "lines": "30,63-67",
+    "symbol": "Registration#registration_limit_not_exceed",
+    "summary": "Model-level count check against conference.registration_limit without DB lock allows concurrent inserts to exceed limit."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "repository": "stockedge/lean-ruby-transpiler",
+  "date": "2026-12-14",
+  "platform": "Windows x64 UCRT",
+  "issues": [
+    {
+      "number": 6,
+      "checkout": "67e5ec801a0634a0d6d3c03abc061d2805fef3c0",
+      "command": "ruby -w -Itest -e 'require \"policy_expression_test\";require \"policy_expression_typing_test\";require \"policy_expression_backends_test\";require \"policy_expression_lean_semantics_test\";require \"policy_expression_translation_validation_test\";require \"policy_expression_domain_test\";require \"policy_expression_synthesizer_test\";require \"policy_expression_atom_proposer_test\"' -- --seed 26633",
+      "ruby": "4.0.10",
+      "env": {
+        "QUINT_BIN": "0.35.0",
+        "Z3_BIN": "5.1.0",
+        "CVC5_BIN": "1.5.0"
+      },
+      "runs": 156,
+      "assertions": 1021,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "negative_controls": [
+        "unknown.contains(missing) previously inferred Bool",
+        "Set(1).contains(false) previously evaluated to false",
+        "empty Set[int] variable tested with Bool now matches Lean evaluation failure",
+        "non-Boolean values are not Boolean successes and non-Boolean recordings never match"
+      ],
+      "limits": "Z3 4.15.4 failed 12 tests before switching executables. An isolated contradictory QF_LIA query exited -1073741818 with no verdict on the 4.15.4 executable. Results apply to the listed versions and tested inputs only."
+    },
+    {
+      "number": 12,
+      "checkout": "21b27e27eec2e3d6ff40a1f4bc2bb9958f800d84",
+      "ruby": [
+        "3.2.11",
+        "3.3.14",
+        "3.4.13",
+        "4.0.10"
+      ],
+      "command": "BUNDLE_GEMFILE=rails_example/Gemfile BUNDLE_FROZEN=true bundle _2.4.19_ exec rspec test/rspec_matcher_runtime_spec.rb",
+      "execution": "Loaded bundler/setup 2.4.19 and the rspec-core executable via Gem.bin_path. Ruby 4.0 required prepending the bundle's sqlite3-2.6.0 extensions directory after normal loading failed. Ruby 3.4 used an isolated gem path.",
+      "examples_per_leg": 6,
+      "failures": 0,
+      "audit_command": "ruby -w test/evidence_audit_test.rb",
+      "audit_ruby": "4.0.10",
+      "audit_runs": 23,
+      "audit_assertions": 263,
+      "audit_failures": 0,
+      "audit_errors": 0,
+      "audit_skips": 0,
+      "negative_controls": [
+        "Uncounted dynamic matcher",
+        "Escaped strings, hexadecimal and underscored integers, symbol/string distinction and nil",
+        "Dynamic constraints, invalid arity and blocks"
+      ],
+      "limits": "Finite RSpec comparisons and source audit only. No general AST-to-Quint preservation result inferred."
+    }
+  ],
+  "closure_verified": false
+}

@@ -1,0 +1,215 @@
+# frozen_string_literal: true
+
+require "digest"
+require "json"
+require_relative "contain_literal_truthy_rules"
+require_relative "contain_be_nil_falsey_rules"
+
+module RailsFormal
+  module ContainFalseTruthyRules
+    module_function
+
+    def truthy_matcher?(member)
+      ContainLiteralTruthyRules.truthy_matcher?(member)
+    end
+
+    def false_literal?(member)
+      member == false
+    end
+
+    def training_member?(item)
+      ContainLiteralTruthyRules.training_member?(item)
+    end
+
+    def runtime_truthy?(item)
+      ContainLiteralTruthyRules.runtime_truthy?(item)
+    end
+
+    def constraint(name, polarity, expected_value)
+      return unless polarity == "to" && %w[contain_exactly match_array].include?(name)
+      return unless expected_value.is_a?(Array) && expected_value.size == 2
+
+      literals = expected_value.count { |member| false_literal?(member) }
+      matchers = expected_value.count { |member| truthy_matcher?(member) }
+      return unless literals == 1 && matchers == 1
+
+      "contain_false_truthy"
+    end
+
+    def serialized_completely?(observed)
+      observed.is_a?(Array) && observed.all? { |item| training_member?(item) }
+    end
+
+    def unresolved?(observed)
+      ContainLiteralTruthyRules.unresolved?(observed)
+    end
+
+    def accepts?(observed)
+      serialized_completely?(observed) && holds_members?(observed)
+    end
+
+    def holds_members?(observed)
+      return false unless observed.is_a?(Array) && observed.size == 2
+
+      first, second = observed
+      (first == false && runtime_truthy?(second)) || (second == false && runtime_truthy?(first))
+    end
+
+    def holds?(_constraint_row, observed)
+      return false if unresolved?(observed)
+
+      holds_members?(observed)
+    end
+
+    def witnesses(row)
+      observed = row["observed"]
+      first = holds_members?(observed) ? observed : [false, 0]
+      second = first.reverse
+      second = [false, 0] if second == first
+      second = [0, false] if second == first
+      [first, second]
+    end
+
+    def synthesize(rows, domain, target)
+      result = { "schema_version" => 1, "kind" => "rails_formal_spec_candidate_set",
+                 "domain" => domain, "target" => target, "training_examples_checked" => [],
+                 "candidates" => [], "normative_approved" => false, "search_scope" => "recorded_inputs_only" }
+      return result.merge("status" => "missing_example") if rows.empty?
+
+      arity = Array(rows.first["input"]).size
+      valid = arity.positive? && rows.all? do |row|
+        input = row["input"]
+        input.is_a?(Array) && input.size == arity && input.all?(Integer) &&
+          row["parity"] == "contain_false_truthy" && serialized_completely?(row["observed"]) &&
+          row["polarity"] == "to" && accepts?(row["observed"])
+      end
+      return result.merge("status" => "unsupported_input") unless valid
+
+      result["training_examples_checked"] = rows
+      constraints = rows.group_by { |row| row["input"] }.map do |input, group|
+        observed = group.map { |row| row["observed"] }.uniq
+        return result.merge("status" => "contradictory_expectations", "contradiction_subset" => group) if observed.size > 1
+        return result.merge("status" => "unsupported_input") unless accepts?(observed.first)
+
+        { "input" => input, "parity" => "contain_false_truthy", "observed" => observed.first }
+      end
+      left, right = constraints.map { |row| witnesses(row) }.transpose
+      candidates = [left, right].map do |outputs|
+        id = Digest::SHA256.hexdigest(JSON.generate([target, domain, constraints, outputs]))
+        { "candidate_id" => id, "outputs" => outputs, "evidence_ids" => rows.map { |row| row["evidence_id"] },
+          "normative_approved" => false }
+      end
+      result.merge("status" => "candidates_generated", "constraints" => constraints, "candidates" => candidates,
+                   "surviving_candidate_ids" => candidates.map { |c| c["candidate_id"] })
+    end
+
+    def applicable?(artifact, input)
+      input.is_a?(Array) && artifact.fetch("constraints").any? { |row| row["input"] == input }
+    end
+
+    def evaluators(artifact)
+      return [] unless artifact && artifact["status"] == "candidates_generated"
+
+      inputs = artifact.fetch("constraints").map { |row| row["input"] }
+      artifact.fetch("candidates").map do |candidate|
+        table = inputs.zip(candidate.fetch("outputs")).to_h
+        { "id" => candidate["candidate_id"], "evidence_ids" => candidate["evidence_ids"], "eval" => ->(input) { table.fetch(input) } }
+      end
+    end
+
+    def distinguish(artifact)
+      a, b = evaluators(artifact)
+      return { "status" => "no_candidates_to_distinguish" } unless b
+
+      row = artifact.fetch("constraints").find { |item| witnesses(item).uniq.size > 1 }
+      return { "status" => "no_candidates_to_distinguish" } unless row
+
+      input = row.fetch("input")
+      { "status" => "distinguishing_input_found", "distinguishing_input" => input,
+        "candidate_a_id" => a["id"], "candidate_b_id" => b["id"],
+        "output_a" => a["eval"].call(input), "output_b" => b["eval"].call(input) }
+    end
+
+    def replay_inputs(_artifact, _random, _trials)
+      []
+    end
+
+    def lean_int(value)
+      value.negative? ? "(#{value})" : value.to_s
+    end
+
+    def lean_member(value)
+      return "nilv" if value.nil?
+      return "fls" if value == false
+      return "tru" if value == true || value.is_a?(String)
+
+      "(int #{lean_int(value)})"
+    end
+
+    def lean_list(values)
+      "[#{values.map { |value| lean_member(value) }.join(', ')}]"
+    end
+
+    def lean_source(artifact)
+      constraints = artifact.fetch("constraints")
+      names = constraints.first.fetch("input").each_index.map { |i| "x#{i}" }
+      params = names.map { |name| "(#{name} : Int)" }.join(" ")
+      body = "false"
+      constraints.reverse_each do |row|
+        tests = names.zip(row["input"]).map { |name, value| "(#{name} == (#{value}))" }
+        body = "if #{tests.join(' && ')} then containFalseTruthy y else #{body}"
+      end
+      lines = [
+        "inductive LiteralOrTruthy where",
+        "  | int : Int → LiteralOrTruthy",
+        "  | tru : LiteralOrTruthy",
+        "  | fls : LiteralOrTruthy",
+        "  | nilv : LiteralOrTruthy",
+        "  deriving DecidableEq, Repr",
+        "open LiteralOrTruthy",
+        "def isFalseMember : LiteralOrTruthy → Bool",
+        "  | fls => true",
+        "  | int _ => false",
+        "  | tru => false",
+        "  | nilv => false",
+        "def isTruthyMember : LiteralOrTruthy → Bool",
+        "  | int _ => true",
+        "  | tru => true",
+        "  | fls => false",
+        "  | nilv => false",
+        "def firstMember : List LiteralOrTruthy → LiteralOrTruthy",
+        "  | [] => nilv",
+        "  | a :: _ => a",
+        "def secondMember : List LiteralOrTruthy → LiteralOrTruthy",
+        "  | [] => nilv",
+        "  | _ :: rest => firstMember rest",
+        "def containFalseTruthy (xs : List LiteralOrTruthy) : Bool :=",
+        "  xs.length == 2 && ((isFalseMember (firstMember xs) && isTruthyMember (secondMember xs)) || (isFalseMember (secondMember xs) && isTruthyMember (firstMember xs)))",
+        "def accepts_output #{params} (y : List LiteralOrTruthy) : Bool := #{body}"
+      ]
+      constraints.each_with_index do |row, index|
+        lines << "theorem constraint_#{index} : containFalseTruthy #{lean_list(row['observed'])} = true := by decide"
+        lines << "theorem both_false_#{index} : containFalseTruthy [fls, fls] = false := by decide"
+        lines << "theorem nil_other_#{index} : containFalseTruthy [fls, nilv] = false := by decide"
+        lines << "theorem missing_false_#{index} : containFalseTruthy [int 1, tru] = false := by decide"
+        lines << "theorem extra_#{index} : containFalseTruthy [fls, int 1, int 0] = false := by decide"
+        lines << "theorem reversed_#{index} : containFalseTruthy [int 1, fls] = true := by decide"
+        lines << "theorem string_other_#{index} : containFalseTruthy [fls, tru] = true := by decide"
+        lines << "#print axioms constraint_#{index}"
+      end
+      artifact.fetch("candidates").each_with_index do |candidate, i|
+        outputs = candidate.fetch("outputs")
+        constraints.each_with_index do |_row, k|
+          lines << "theorem contain_false_truthy_#{i}_#{k} : containFalseTruthy #{lean_list(outputs[k])} = true := by decide"
+          lines << "#print axioms contain_false_truthy_#{i}_#{k}"
+        end
+      end
+      if artifact["candidates"].size > 1
+        found = distinguish(artifact)
+        lines << "theorem candidates_differ : #{lean_list(found['output_a'])} ≠ #{lean_list(found['output_b'])} := by decide"
+        lines << "#print axioms candidates_differ"
+      end
+      lines.join("\n") + "\n"
+    end
+  end
+end

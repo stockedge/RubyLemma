@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap_178_rejection_mapping",
+  "issue_id": 178,
+  "mapping_id": "GAP.178.1",
+  "work_id": "GAP.178.1",
+  "issues": [52, 53, 64, 66, 67, 179, 206, 207],
+  "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+  "soundness_premises": [
+    "proposition_name_matches",
+    "proposition_digest_matches",
+    "premise_satisfiable",
+    "normal_bool_observation_witness",
+    "observation_map_complete",
+    "external_certificate_present_and_checked",
+    "assumptions_closed",
+    "derivation_rule_binding_matches",
+    "kernel_proof_basis",
+    "dependency_digest_matches",
+    "equivalence_claim_justified",
+    "nonempty_domain_and_evidence",
+    "verification_status_verified"
+  ],
+  "entries": [
+    {
+      "id": "REJ-178-52-01",
+      "issue_id": 52,
+      "rejection_condition": "Self-declared observed assumptions may not be promoted to unconditional evidence.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "assumptions_closed",
+      "implementation": {
+        "path": "lib/rails_formal/proof_carrying.rb",
+        "symbol": "verify_assumptions",
+        "branch": "kind != proved with unconditional == true raises InvalidSpec"
+      },
+      "negative_example_ids": ["NEG178-52-01"]
+    },
+    {
+      "id": "REJ-178-52-02",
+      "issue_id": 52,
+      "rejection_condition": "Self-declared safe exploration without proof or execution artifacts is not an upper guarantee.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "kernel_proof_basis",
+      "implementation": {
+        "path": "lib/rails_formal/verification_portfolio.rb",
+        "symbol": "exploration_report",
+        "branch": "result == safe requires proof/execution evidence; self-declared safe returns unverified_safe"
+      },
+      "negative_example_ids": ["NEG178-52-02"]
+    },
+    {
+      "id": "REJ-178-53-01",
+      "issue_id": 53,
+      "rejection_condition": "An unqualified or unrelated proof theorem name is rejected instead of self-certifying proof.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "external_certificate_present_and_checked",
+      "implementation": {
+        "path": "lib/rails_formal/proof_carrying.rb",
+        "symbol": "verify_proof_binding",
+        "branch": "proof theorem must be a fully qualified Lean name"
+      },
+      "negative_example_ids": ["NEG178-53-01"]
+    },
+    {
+      "id": "REJ-178-53-02",
+      "issue_id": 53,
+      "rejection_condition": "Finite tests or observations cannot replace a kernel theorem proof basis.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "kernel_proof_basis",
+      "implementation": {
+        "path": "lib/rails_formal/policy_composition.rb",
+        "symbol": "check_proof!",
+        "branch": "FINITE_EVIDENCE_BASIS raises finite_evidence_only"
+      },
+      "negative_example_ids": ["NEG178-53-02"]
+    },
+    {
+      "id": "REJ-178-53-03",
+      "issue_id": 53,
+      "rejection_condition": "A vacuous unsatisfiable proof premise is not evidence of the intended proposition.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "premise_satisfiable",
+      "implementation": {
+        "path": "lib/rails_formal/shared_misconception.rb",
+        "symbol": "precondition_analysis",
+        "branch": "contradictory Boolean precondition yields satisfiable=false"
+      },
+      "negative_example_ids": ["NEG178-53-03"]
+    },
+    {
+      "id": "REJ-178-64-01",
+      "issue_id": 64,
+      "rejection_condition": "Both sides missing/none cannot be accepted as normal Bool equality evidence.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "normal_bool_observation_witness",
+      "implementation": {
+        "path": "lib/rails_formal/policy_expression.rb",
+        "symbol": "evaluate",
+        "branch": "unbound variable raises UnboundVariable instead of accepting none=none"
+      },
+      "negative_example_ids": ["NEG178-64-01"]
+    },
+    {
+      "id": "REJ-178-64-02",
+      "issue_id": 64,
+      "rejection_condition": "A certificate with missing type/reference binding is rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "normal_bool_observation_witness",
+      "implementation": {
+        "path": "lib/rails_formal/policy_certificate.rb",
+        "symbol": "check_derivation!",
+        "branch": "var rule requires Boolean type entry and exact bound input/output ASTs"
+      },
+      "negative_example_ids": ["NEG178-64-02"]
+    },
+    {
+      "id": "REJ-178-66-01",
+      "issue_id": 66,
+      "rejection_condition": "An unknown exploration result cannot claim proof_of_all_states.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "verification_status_verified",
+      "implementation": {
+        "path": "lib/rails_formal/verification_portfolio.rb",
+        "symbol": "exploration_report",
+        "branch": "result != safe maps status from result and claims.proof_of_all_states=false"
+      },
+      "negative_example_ids": ["NEG178-66-01"]
+    },
+    {
+      "id": "REJ-178-66-02",
+      "issue_id": 66,
+      "rejection_condition": "Timed-out execution is rejected and never promoted to verified evidence.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "verification_status_verified",
+      "implementation": {
+        "path": "lib/rails_formal/external_verification.rb",
+        "symbol": "verify_execution_evidence",
+        "branch": "execution.timed_out == true raises execution_timeout"
+      },
+      "negative_example_ids": ["NEG178-66-02"]
+    },
+    {
+      "id": "REJ-178-67-01",
+      "issue_id": 67,
+      "rejection_condition": "An empty validation domain cannot produce translation_validated.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "nonempty_domain_and_evidence",
+      "implementation": {
+        "path": "lib/rails_formal/policy_expression_backends.rb",
+        "symbol": "validate",
+        "branch": "empty domain raises EvaluationError and returns status=incomplete"
+      },
+      "negative_example_ids": ["NEG178-67-01"]
+    },
+    {
+      "id": "REJ-178-67-02",
+      "issue_id": 67,
+      "rejection_condition": "An empty evidence bundle is rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "nonempty_domain_and_evidence",
+      "implementation": {
+        "path": "lib/rails_formal/policy_composition.rb",
+        "symbol": "validate_bundle!",
+        "branch": "bundle.evidence must be a non-empty array"
+      },
+      "negative_example_ids": ["NEG178-67-02"]
+    },
+    {
+      "id": "REJ-178-179-01",
+      "issue_id": 179,
+      "rejection_condition": "A missing independent certificate is rejected rather than treated as proof.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "external_certificate_present_and_checked",
+      "implementation": {
+        "path": "lib/rails_formal/external_verification.rb",
+        "symbol": "verify_certificate",
+        "branch": "certificate.nil? with required=true raises missing_certificate"
+      },
+      "negative_example_ids": ["NEG178-179-01"]
+    },
+    {
+      "id": "REJ-178-179-02",
+      "issue_id": 179,
+      "rejection_condition": "The same theorem identity with a different proposition digest is rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "proposition_digest_matches",
+      "implementation": {
+        "path": "lib/rails_formal/external_verification.rb",
+        "symbol": "verify_certificate",
+        "branch": "proposition canonical/sha256 mismatch raises proposition_mismatch"
+      },
+      "negative_example_ids": ["NEG178-179-02"]
+    },
+    {
+      "id": "REJ-178-179-03",
+      "issue_id": 179,
+      "rejection_condition": "Skipped execution evidence is rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "verification_status_verified",
+      "implementation": {
+        "path": "lib/rails_formal/external_verification.rb",
+        "symbol": "verify_execution_evidence",
+        "branch": "execution.skipped == true raises execution_skipped"
+      },
+      "negative_example_ids": ["NEG178-179-03"]
+    },
+    {
+      "id": "REJ-178-179-04",
+      "issue_id": 179,
+      "rejection_condition": "An upstream metadata/dependency swap invalidates evidence even when downstream output is identical.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "dependency_digest_matches",
+      "implementation": {
+        "path": "lib/rails_formal/external_verification.rb",
+        "symbol": "apply_upstream_change",
+        "branch": "upstream_semantics_version_changed invalidates downstream evidence and recomputes TCB"
+      },
+      "negative_example_ids": ["NEG178-179-04"]
+    },
+    {
+      "id": "REJ-178-179-05",
+      "issue_id": 179,
+      "rejection_condition": "Unresolved assumptions keep TCB closure unsafe and are rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "assumptions_closed",
+      "implementation": {
+        "path": "lib/rails_formal/external_verification.rb",
+        "symbol": "ensure_tcb_closed!",
+        "branch": "unresolved_assumptions non-empty raises unresolved_assumption"
+      },
+      "negative_example_ids": ["NEG178-179-05"]
+    },
+    {
+      "id": "REJ-178-179-06",
+      "issue_id": 179,
+      "rejection_condition": "A nonzero external checker exit is rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "external_certificate_present_and_checked",
+      "implementation": {
+        "path": "lib/rails_formal/external_verification.rb",
+        "symbol": "verify_external_checker",
+        "branch": "exit_code non-zero raises external_checker_failed"
+      },
+      "negative_example_ids": ["NEG178-179-06"]
+    },
+    {
+      "id": "REJ-178-206-01",
+      "issue_id": 206,
+      "rejection_condition": "An unknown certificate derivation rule is rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "derivation_rule_binding_matches",
+      "implementation": {
+        "path": "lib/rails_formal/policy_certificate.rb",
+        "symbol": "check_document",
+        "branch": "decode_derivation! rejects unknown_rule"
+      },
+      "negative_example_ids": ["NEG178-206-01"]
+    },
+    {
+      "id": "REJ-178-206-02",
+      "issue_id": 206,
+      "rejection_condition": "An AND-to-OR certificate with mismatched rule/derivation is rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "derivation_rule_binding_matches",
+      "implementation": {
+        "path": "lib/rails_formal/policy_certificate.rb",
+        "symbol": "check_derivation!",
+        "branch": "input/output AST kind mismatch raises rule_mismatch"
+      },
+      "negative_example_ids": ["NEG178-206-02"]
+    },
+    {
+      "id": "REJ-178-207-01",
+      "issue_id": 207,
+      "rejection_condition": "Individually valid composition stages with different intermediate artifacts are rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "dependency_digest_matches",
+      "implementation": {
+        "path": "lib/rails_formal/policy_composition.rb",
+        "symbol": "check_document",
+        "branch": "stage1 output_sha256 != stage2 input_sha256 raises intermediate_digest_mismatch"
+      },
+      "negative_example_ids": ["NEG178-207-01"]
+    },
+    {
+      "id": "REJ-178-207-02",
+      "issue_id": 207,
+      "rejection_condition": "A dropped intermediate observation map is rejected.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "observation_map_complete",
+      "implementation": {
+        "path": "lib/rails_formal/policy_composition.rb",
+        "symbol": "check_observation_binding!",
+        "branch": "missing expected observation source raises observation_dropped"
+      },
+      "negative_example_ids": ["NEG178-207-02"]
+    },
+    {
+      "id": "REJ-178-207-03",
+      "issue_id": 207,
+      "rejection_condition": "A one-way forward refinement cannot be promoted to equivalence.",
+      "soundness_theorem": "Rails.SoundnessGap178.checkClaim_sound",
+      "soundness_premise": "equivalence_claim_justified",
+      "implementation": {
+        "path": "lib/rails_formal/policy_composition.rb",
+        "symbol": "check_proof!",
+        "branch": "one-way theorem with equiv direction raises reverse_refinement_as_equiv"
+      },
+      "negative_example_ids": ["NEG178-207-03"]
+    }
+  ]
+}

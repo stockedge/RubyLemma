@@ -1,0 +1,289 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/evidence-v1.schema.json",
+  "title": "Rails Formal evidence bundle",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "extractor_version",
+    "repository",
+    "sources",
+    "evidence",
+    "coverage"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "extractor_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "object",
+      "required": [
+        "commit"
+      ],
+      "properties": {
+        "commit": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "source_class": {
+            "enum": [
+              "rspec",
+              "minitest",
+              "database",
+              "rbs",
+              "implementation",
+              "documentation",
+              "observation",
+              "configuration",
+              "other"
+            ]
+          },
+          "line_count": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sha256": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/evidence"
+      }
+    },
+    "extraction_summary": {
+      "type": "object"
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "status"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "source_class": {
+            "enum": [
+              "rspec",
+              "minitest",
+              "database",
+              "rbs",
+              "implementation",
+              "documentation",
+              "observation",
+              "configuration",
+              "other"
+            ]
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "partial",
+              "unsupported",
+              "failed_closed",
+              "not_scanned"
+            ]
+          },
+          "disposition": {
+            "enum": [
+              "extracted",
+              "uninterpreted",
+              "unsupported",
+              "not_scanned"
+            ]
+          },
+          "evidence_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assertion_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uninterpreted_construct_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unsupported_construct_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "diagnostic_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "disposition_counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "evidence_kinds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "construct_inventory": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "unsupported_constructs": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "definitions": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "class",
+        "statement",
+        "data",
+        "source",
+        "extractor"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "class": {
+          "enum": [
+            "normative",
+            "test_expectation",
+            "enforced_constraint",
+            "implementation_rule",
+            "observation",
+            "hypothesis"
+          ]
+        },
+        "statement": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "path",
+            "line",
+            "commit",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?!/)"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "column": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ast_path": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "commit": {
+              "type": "string"
+            },
+            "sha256": {
+              "$ref": "#/definitions/digest"
+            }
+          },
+          "additionalProperties": false
+        },
+        "extractor": {
+          "type": "object",
+          "required": [
+            "name",
+            "version",
+            "method"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

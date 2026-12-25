@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evd18_runner_evidence",
+  "origin": "independent_runner",
+  "issue_id": 43,
+  "work_ids": [
+    "GAP.43"
+  ],
+  "run_id": "run-20261216T084822Z-28eb8394",
+  "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+  "environment": {
+    "label": "clean_checkout_1",
+    "ruby_version": "4.0.10",
+    "ruby_platform": "x64-mingw-ucrt"
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "rails_formal_evd18_execution_plan",
+    "issue_id": 43,
+    "work_ids": [
+      "GAP.43"
+    ],
+    "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+    "source_files": [
+      "lib/rails_formal/gap_43_five_arm_study.rb",
+      "test/gap_43_five_arm_study_test.rb",
+      "tools/gap_43_five_arm_study.rb"
+    ],
+    "commands": [
+      {
+        "id": "gap_43_test",
+        "kind": "minitest",
+        "required": true,
+        "argv": [
+          "C:/Ruby40-x64/bin/ruby.exe",
+          "-w",
+          "test/gap_43_five_arm_study_test.rb"
+        ],
+        "timeout_seconds": 180.0,
+        "env": {}
+      }
+    ],
+    "unmet_external_requirements": [
+      {
+        "id": "human_5arm_study",
+        "owner_issue": 43,
+        "missing_dependency": "Human study participants (n > 0)",
+        "unblock_condition": "Execute preregistered 5-arm study with real human participants; 0 participants cannot claim comprehension improvement"
+      }
+    ],
+    "review_status": "not_run",
+    "plan_sha256": "70e5c250a79c819fbeb1dc38d89c442b1ae71f89704ebe9428f9a312c299f6ad"
+  },
+  "status": "verified_tests_only_unmet_external_requirements",
+  "reason": "all_required_commands_passed_but_external_requirements_unmet",
+  "unit_tests_passed": true,
+  "unmet_external_requirements": [
+    {
+      "id": "human_5arm_study",
+      "owner_issue": 43,
+      "missing_dependency": "Human study participants (n > 0)",
+      "unblock_condition": "Execute preregistered 5-arm study with real human participants; 0 participants cannot claim comprehension improvement"
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_43_five_arm_study.rb": "0ea45d4bb15fc38c2943c53703cdd4fc7ccb51fb383ba1d2e688e875017e2ceb",
+    "test/gap_43_five_arm_study_test.rb": "76772509288fa1721484cd3a670441fc136f320486f065ec3c14821cb599fdd6",
+    "tools/gap_43_five_arm_study.rb": "31561b838b670e49348562f4f171380d85796be7af42db5dfcbdc2b5acbc550c"
+  },
+  "commands": [
+    {
+      "id": "gap_43_test",
+      "kind": "minitest",
+      "required": true,
+      "argv": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "-w",
+        "test/gap_43_five_arm_study_test.rb"
+      ],
+      "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+      "started_at": "2026-12-16T08:48:22.615Z",
+      "finished_at": "2026-12-16T08:48:23.301Z",
+      "duration_seconds": 0.6859,
+      "execution_status": "completed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout_log": "run-20261216T084822Z-28eb8394_a1_gap_43_test.stdout.log",
+      "stderr_log": "run-20261216T084822Z-28eb8394_a1_gap_43_test.stderr.log",
+      "stdout_sha256": "556fd8b6328f522e4be2182a4787054a875c12a6fee74e7c1bee24f87fad9e85",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "metrics": {
+        "metric_type": "minitest",
+        "parsed": true,
+        "runs": 5,
+        "assertions": 35,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "outcome": "passed"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "runs": 5,
+    "assertions": 35,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "run-20261216T084822Z-28eb8394",
+      "recorded_at": "2026-12-16T08:48:23.308Z",
+      "status": "verified_tests_only_unmet_external_requirements",
+      "reason": "all_required_commands_passed_but_external_requirements_unmet",
+      "commands": [
+        {
+          "id": "gap_43_test",
+          "kind": "minitest",
+          "required": true,
+          "argv": [
+            "C:/Ruby40-x64/bin/ruby.exe",
+            "-w",
+            "test/gap_43_five_arm_study_test.rb"
+          ],
+          "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+          "started_at": "2026-12-16T08:48:22.615Z",
+          "finished_at": "2026-12-16T08:48:23.301Z",
+          "duration_seconds": 0.6859,
+          "execution_status": "completed",
+          "exit_code": 0,
+          "signal": null,
+          "error": null,
+          "stdout_log": "run-20261216T084822Z-28eb8394_a1_gap_43_test.stdout.log",
+          "stderr_log": "run-20261216T084822Z-28eb8394_a1_gap_43_test.stderr.log",
+          "stdout_sha256": "556fd8b6328f522e4be2182a4787054a875c12a6fee74e7c1bee24f87fad9e85",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "metrics": {
+            "metric_type": "minitest",
+            "parsed": true,
+            "runs": 5,
+            "assertions": 35,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  },
+  "signature": {
+    "algorithm": "HMAC-SHA256",
+    "key_id": "evd18-independent-runner-local-v1",
+    "origin": "independent_runner",
+    "payload_sha256": "f038f8cf840342270d05481f25a24d0f9fc77d6d08f9b32623e776ae4cda2968",
+    "hmac_sha256": "7791f3d592639a468eb962fc5d43ad6f5d00779565909fe4156c5be8c36b4f92"
+  }
+}

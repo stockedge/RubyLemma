@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_ml50_dependency_seed",
+  "scope": "toolchain",
+  "reviewed_at": "2026-12-13",
+  "limitations": [
+    "This seed inventories the reviewed toolchains only.",
+    "Language packages, Gemfile.lock gems, and native dependencies must be imported by the release SBOM job before the epic closes."
+  ],
+  "components": [
+    {
+      "name": "lean4",
+      "version": "4.36.0",
+      "license": ["Apache-2.0"],
+      "scope": "toolchain",
+      "role": "kernel-and-model-checker"
+    },
+    {
+      "name": "ruby",
+      "version": "3.4.5",
+      "license": ["Ruby", "BSD-2-Clause"],
+      "scope": "toolchain",
+      "role": "reference-runtime"
+    },
+    {
+      "name": "python",
+      "version": "3.13.0",
+      "license": ["PSF-2.0"],
+      "scope": "toolchain",
+      "role": "reference-runtime"
+    },
+    {
+      "name": "go",
+      "version": "1.24.0",
+      "license": ["BSD-3-Clause"],
+      "scope": "toolchain",
+      "role": "reference-runtime"
+    },
+    {
+      "name": "node",
+      "version": "24.0.0",
+      "license": ["MIT"],
+      "scope": "toolchain",
+      "role": "javascript-runtime"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.2",
+      "license": ["Apache-2.0"],
+      "scope": "toolchain",
+      "role": "type-checker"
+    }
+  ]
+}

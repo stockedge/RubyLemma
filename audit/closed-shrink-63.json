@@ -1,0 +1,28 @@
+{
+  "issue": 63,
+  "revision": "ddb11e473d6e119f97d8112adf8ce51790d0c4da",
+  "status": "partial_local",
+  "environment": "Windows Ruby 4.0.10, Z3 4.15.4, Quint 0.35.0, Lean 4.36.0",
+  "command": "ruby -w -Itest -e 'require \"pbt_strengthened_test\";require \"pbt_exception_swap_test\";require \"verification_portfolio_test\"' -- --verbose",
+  "results": {
+    "runs": 81,
+    "assertions": 1048,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0
+  },
+  "counterexamples": [
+    "Nested array mutation previously made POST pass. Now input [[0],[0]] and result [[],[0]] remain distinct.",
+    "Target KeyError at n=11 previously shrank to a POST KeyError at 10. Now 11 is retained.",
+    "Missing or inconsistent replay fields rejected before RSpec emission. Checksums detect corruption, not forgery."
+  ],
+  "other_checks": [
+    "0/-1 cycle, negative floor division, strict measure gate mutation, Lean termination proof",
+    "Three generated fixture suites rerun and regenerated without tracked diff"
+  ],
+  "review": "One Antigravity prompt with 35s cap suggested the target/POST exception collision. No independent attestation.",
+  "remaining": [
+    "Independent verification of all criteria, reset behavior and same-class failures within target code",
+    "Hosted CI and current assurance ledger"
+  ]
+}

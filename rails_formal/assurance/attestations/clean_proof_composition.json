@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/clean/proof_composition.json",
+  "artifact_sha256": "c6d39fd95c66d5418fa4d86d7f6d3b55b18952a3be57668e529e2b0384701e46",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/clean/proof_composition.json",
+    "artifact_sha256": "c6d39fd95c66d5418fa4d86d7f6d3b55b18952a3be57668e529e2b0384701e46",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/proof_composition_test.rb",
+    "commit": "56af99e43c2b85c53cbc719e997aa06738968571",
+    "exit_code": 0,
+    "input": "test/proof_composition_test.rb",
+    "input_sha256": "a2766c52de2ef740a64ed303f924c0825f6b868af3fe972d7bc92863f88908d7",
+    "dependencies": {
+      "lib/rails_formal/architecture.rb": "dfaa5f2d36f11efb6037a5d7f55bee1f28df7cd1d0ec3ae02b07b287a625e3e5",
+      "lib/rails_formal/proof_composition.rb": "7809ee4f151b70ea087295c526ee2849800aa52a427b84843076f4d715149137",
+      "lib/rails_formal/stable_digest.rb": "4770d9c405ac9263d3cb05a2bcba034afa73cb2e9a62a0c41dd95eb2bed0aaf4"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 19,
+      "assertions": 231,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "MkyP6SgSgDHTjB5giegMobYbC5Tdlx83sGaCfrdXNAGmlzOdMXvGFUOp31HsW7Pqw4V5YikBuchlWSKZ9a8ABQ=="
+}

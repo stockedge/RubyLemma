@@ -1,0 +1,15 @@
+import ML50.VHDL
+open ML50.ExtendedIR.VHDL
+
+def levels145 : List Logic := [.u,.x,.zero,.one,.z,.w,.l,.h,.dash]
+
+def enumerate145 : IO Unit := do
+  for q in [:8] do
+    for a in levels145 do
+      for b in levels145 do
+        for r in [Logic.zero,.one,.x] do
+          for en in levels145 do
+            let s := execute q ⟨a,b,r,en⟩
+            IO.println s!"{s.oldSignal} {s.localVar} {s.nextDelta}"
+
+#eval enumerate145

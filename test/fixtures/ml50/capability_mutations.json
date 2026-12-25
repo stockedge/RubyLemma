@@ -1,0 +1,89 @@
+{
+  "valid_parsed_claim": {
+    "claim": {
+      "id": "CLAIM-ML50-L16-S2M-PARSED",
+      "language_id": "ML50-L16",
+      "direction": "source_to_model",
+      "feature": "subset.integer_arithmetic",
+      "kind": "parsed",
+      "status": "passed",
+      "evidence_id": "EV-ML50-L16-S2M-PARSED",
+      "reason": "Test fixture only; not a checked ML50 capability."
+    },
+    "evidence": {
+      "id": "EV-ML50-L16-S2M-PARSED",
+      "language_id": "ML50-L16",
+      "direction": "source_to_model",
+      "feature": "subset.integer_arithmetic",
+      "kind": "parsed",
+      "status": "passed",
+      "command": ["ruby", "test/fixtures/ml50/evidence/emit_parsed_trace.rb"],
+      "tool": "CRuby",
+      "tool_version": "4.0.10",
+      "commit": "3e25f99bb56e35cf7dff8778cd9be73f7656d5d3",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "artifact": {
+        "path": "test/fixtures/ml50/evidence/parsed_trace.txt",
+        "sha256": "f5216af86a6605fd1c8713f77c29f679ea92993fcb6ce124ff5f8d2ae401d320"
+      },
+      "boundary": "Fixture demonstrating claim generation only; it does not establish ML50 Ruby capability.",
+      "assumptions": ["The fixture producer is run by the test."],
+      "tcb": ["Ruby interpreter"]
+    }
+  },
+  "overclaim_proved": {
+    "claim": {
+      "id": "CLAIM-ML50-L16-S2M-PROVED",
+      "language_id": "ML50-L16",
+      "direction": "source_to_model",
+      "feature": "subset.integer_arithmetic",
+      "kind": "proved",
+      "status": "passed",
+      "evidence_id": "EV-ML50-L16-S2M-PROVED"
+    },
+    "evidence": []
+  },
+  "overclaim_unknown": {
+    "claim": {
+      "id": "CLAIM-ML50-L16-S2M-UNKNOWN",
+      "language_id": "ML50-L16",
+      "direction": "source_to_model",
+      "feature": "subset.integer_arithmetic",
+      "kind": "unknown",
+      "status": "passed",
+      "evidence_id": "EV-ML50-L16-S2M-UNKNOWN"
+    },
+    "evidence": []
+  },
+  "missing_toolchain": {
+    "claim": {
+      "id": "CLAIM-ML50-L01-S2M-PARSED",
+      "language_id": "ML50-L01",
+      "direction": "source_to_model",
+      "feature": "subset.integer_arithmetic",
+      "kind": "parsed",
+      "status": "passed",
+      "evidence_id": "EV-ML50-L01-S2M-PARSED"
+    },
+    "evidence": {
+      "id": "EV-ML50-L01-S2M-PARSED",
+      "language_id": "ML50-L01",
+      "direction": "source_to_model",
+      "feature": "subset.integer_arithmetic",
+      "kind": "parsed",
+      "status": "passed",
+      "command": ["python3", "--version"],
+      "tool": "CPython",
+      "tool_version": "3.13.0",
+      "commit": "3e25f99bb56e35cf7dff8778cd9be73f7656d5d3",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "artifact": {
+        "path": "test/fixtures/ml50/evidence/parsed_trace.txt",
+        "sha256": "f5216af86a6605fd1c8713f77c29f679ea92993fcb6ce124ff5f8d2ae401d320"
+      },
+      "boundary": "Fixture demonstrating fail-closed toolchain gating only.",
+      "assumptions": [],
+      "tcb": []
+    }
+  }
+}

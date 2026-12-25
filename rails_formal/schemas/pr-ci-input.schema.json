@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/pr-ci-input-v1.schema.json",
+  "title": "Rails Formal PR verification input",
+  "type": "object",
+  "required": ["schema_version", "kind"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_pr_ci_input" },
+    "contract_path": { "type": "string", "minLength": 1 },
+    "domains": { "type": "object" },
+    "domains_file": { "type": "string", "minLength": 1 },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "paths"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string" },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "dependencies": { "type": "array" },
+    "assumptions": {
+      "type": "object",
+      "properties": {
+        "old": { "type": "array", "items": { "type": "string" } },
+        "new": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "replay": { "type": "object" },
+    "replay_file": { "type": "string", "minLength": 1 },
+    "required_gates": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "minLength": 1 },
+          "evidence_file": { "type": "string", "minLength": 1 },
+          "evidence_sha256": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "reproduction_commands": { "type": "array" }
+  },
+  "additionalProperties": false
+}

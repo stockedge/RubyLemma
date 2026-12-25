@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/policy_expression_atom_governance.json",
+  "artifact_sha256": "8e044a200ab3ffa6527bc683f5a34446614557218f9383486880ddc8ed1182b9",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/policy_expression_atom_governance.json",
+    "artifact_sha256": "8e044a200ab3ffa6527bc683f5a34446614557218f9383486880ddc8ed1182b9",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/policy_expression_atom_governance_test.rb",
+    "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+    "exit_code": 0,
+    "input": "test/policy_expression_atom_governance_test.rb",
+    "input_sha256": "403966150c16639473575a488868020b728a82b6bac87dde4d94b5f12f63290f",
+    "dependencies": {
+      "lib/rails_formal/policy_expression_atom_proposer.rb": "fbe26299c4243d4ec59fb7eb1e905f0bfebd270caa01fd022f4b954eb00ccd9e",
+      "lib/rails_formal/policy_expression_atom_synthesis.rb": "39db0b35738aa38fa8ff4c621085fa1c5e18e8b056f6f8c20735e6b9a7939bcc",
+      "lib/rails_formal/policy_expression_evaluation.rb": "1d37a9679c6d8f7677a7914bd220c43cdf072977bae30022c6b121465287d2f9",
+      "lib/rails_formal/trusted_approval.rb": "6ce432b056062f753e4dd788ccc8e0915305ae7bc55c6efcba85aa742c9dc953",
+      "test/fixtures/spec_views/reviewer_keys.json": "45683c1f61a6cc8760c9c8eb625c81a9d07a9602c3d1c467a28d2f777461ab13",
+      "lib/rails_formal/policy_expression_synthesizer.rb": "6869f4daf60fe804e1c3c1da2eabeda9a082e19508662320fa62bb236bbf5feb",
+      "lib/rails_formal/policy_feature_tier.rb": "6322a8d62e966b7350039d4a85bffe2dbd409fe9c7ca107aace131615bdfdccb",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 11,
+      "assertions": 42,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "G9ho8f/zF9R4mNfMAPQ9euYHCx3HMNc6CzGV4Mof7wuNdoYW+zWuKLK7x8qePrpET9rWeg4dQYFflJe1ShtsCg=="
+}

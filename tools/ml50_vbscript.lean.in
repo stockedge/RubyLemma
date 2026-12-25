@@ -1,0 +1,19 @@
+import ML50.VBScript
+open ML50.ExtendedIR.VBScript
+
+def label151 : ML50.ExtendedIR.VBScript.Status → String
+  | .missing => "null"
+  | .input e => "input" ++ toString e
+  | .sumError e => "sum" ++ toString e
+  | .limit => "limit"
+  | .ok => "ok"
+
+def cases151 (bound : Int) : IO Unit := do
+  let inputs : List Variant := [.empty,.null,.flag false,.flag true,.numericText,.badText,
+    .wide (-32769),.wide (-32768),.small (-1),.small 0,.small 1,.small 199,.small 200,
+    .small 201,.small 32767,.wide 32768]
+  let balances : List Int := [-32768,-32767,-200,-1,0,1,199,200,201,32766,32767]
+  for x in inputs do
+    for s in balances do
+      let (st,final) := run bound s x
+      IO.println s!"{tag x} {label151 st} {final} 2"

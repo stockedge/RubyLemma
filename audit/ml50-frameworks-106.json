@@ -1,0 +1,674 @@
+{
+  "commit": "b3c949bb2585d0e6c12f656a7a045dd2c606f6c0",
+  "criteria": [
+    "106.C1",
+    "106.C2",
+    "106.C3",
+    "106.C4"
+  ],
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "files": {
+    "lib/ml50/extraction.rb": "30b7d4c70ab45834059143adaa3999012ca550991934e331cea55edcae89850c",
+    "lib/ml50/framework_coverage.rb": "ed104bb23eb80d69118715321a4c5a6b1f47343bb1297ac21f881a8ba8774609",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "tools/ml50_frameworks.rb": "440e87867cd6c8f04ae5694fbf5e3725fc4969f4d364fbbf819a26f1575a990f",
+    "test/ml50_extraction_test.rb": "39f83e0698485f18f66e53e23a5e7cf9752be93844dfdbaca2fa7532d2f3ae16",
+    "test/ml50_frameworks_test.rb": "c796137913c8e73302051616a8307f25f36e171881246b781aabfa6cce0e26c8",
+    ".github/workflows/ml50-frameworks.yml": "ae54854d904ef00cef8842e8df665649289af2594e7a6a012a3f8659437c5adc"
+  },
+  "dependency_fingerprint": "527cc44b90c9efe57de5ede1cb2eba433357b308bb742628d8ebb0ded7c5458b",
+  "observed": {
+    "rails": [
+      [
+        1,
+        200,
+        true,
+        true
+      ],
+      [
+        11,
+        403,
+        false,
+        false
+      ],
+      [
+        0,
+        "validation",
+        false,
+        false
+      ],
+      [
+        "index",
+        200,
+        true
+      ]
+    ],
+    "django": [
+      [
+        1,
+        200,
+        true
+      ],
+      [
+        0,
+        422,
+        false
+      ]
+    ],
+    "fastapi": [
+      [
+        1,
+        200,
+        true
+      ],
+      [
+        0,
+        422,
+        false
+      ],
+      [
+        "bad",
+        422,
+        false
+      ]
+    ],
+    "node": [
+      [
+        1,
+        200,
+        true
+      ],
+      [
+        0,
+        422,
+        false
+      ],
+      [
+        "bad",
+        400,
+        false
+      ]
+    ],
+    "go": [
+      [
+        1,
+        200,
+        true
+      ],
+      [
+        0,
+        422,
+        false
+      ],
+      [
+        "bad",
+        400,
+        false
+      ]
+    ],
+    "spring": [
+      [
+        1,
+        200,
+        true
+      ],
+      [
+        0,
+        400,
+        false
+      ],
+      [
+        11,
+        403,
+        false
+      ]
+    ],
+    "aspnet": [
+      [
+        1,
+        200,
+        true
+      ],
+      [
+        0,
+        400,
+        false
+      ],
+      [
+        366,
+        400,
+        false
+      ]
+    ]
+  },
+  "versions": {
+    "rails": [
+      "3.4.13",
+      "8.0.5.2"
+    ],
+    "django": [
+      "3.12.10",
+      "5.0.9"
+    ],
+    "fastapi": [
+      "3.12.10",
+      "0.115.0"
+    ],
+    "node": [
+      "v24.18.0",
+      "4.21.0"
+    ],
+    "go": "go version go1.22.12 windows/amd64",
+    "spring": {
+      "java": "openjdk 21.0.12.1 2026-08-18 LTS",
+      "artifacts": {
+        "spring-boot-starter-test-3.3.4.jar": "79395ecdc31e58c3deb36ede9c4d416fc5384850b869ca05d511a4ca2206def0",
+        "spring-boot-starter-3.3.4.jar": "fffdc544ad660a1f5cb123e321e0862c6684569d80761e3ba448b798fbc8d9cb",
+        "spring-boot-3.3.4.jar": "2d3b43ade67d8b8ff23e80fa7f9f3d469a28413a826042808bcb3b718f13e01a",
+        "spring-boot-autoconfigure-3.3.4.jar": "cf89db95e87ce6205e94f7fd3e324b2aecc1b6022119b02f23520287ae6c0f62",
+        "spring-boot-starter-logging-3.3.4.jar": "dfa686a413542bf080852bde922d5468d1e9fc8e1c2213969ec92d5e03d4d49f",
+        "logback-classic-1.5.8.jar": "89b0f7bec5fa8a9c9246acd1e99f0e84d6cb3bbadaa5b095a14c2cd0f4732d05",
+        "logback-core-1.5.8.jar": "a698e4cff3eac45eec9b2755df93bb7a9725d853f7938030654ce5430b37c41d",
+        "log4j-to-slf4j-2.23.1.jar": "7937a84055156910234e3b42868f55e68ff4b7becbb6ffd10146f72f5bf54dd5",
+        "log4j-api-2.23.1.jar": "92ec1fd36ab3bc09de6198d2d7c0914685c0f7127ea931acc32fd2ecdd82ea89",
+        "jul-to-slf4j-2.0.16.jar": "0f2ec396ea29c9a440890d1f09fdb82fdd574b47b298435764235451c193861d",
+        "jakarta.annotation-api-2.1.1.jar": "5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe",
+        "snakeyaml-2.2.jar": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b",
+        "spring-boot-test-3.3.4.jar": "37f1d43333e7ce5730c89d70e49ae4f0fdbc534b85eea4380e39478c7121bcdd",
+        "spring-boot-test-autoconfigure-3.3.4.jar": "a0b14211552ac09f68f3d878034281cff1127a2dbf4a737a5973b9de5bc58b84",
+        "json-path-2.9.0.jar": "11a9ee6f88bb31f1450108d1cf6441377dec84aca075eb6bb2343be157575bea",
+        "slf4j-api-2.0.11.jar": "ce0e71d673acb9036bb55d0244b261cf033f8e4c1245f14f931dfb1937dd4c95",
+        "jakarta.xml.bind-api-4.0.2.jar": "0d6bcfe47763e85047acf7c398336dc84ff85ebcad0a7cb6f3b9d3e981245406",
+        "jakarta.activation-api-2.1.3.jar": "01b176d718a169263e78290691fc479977186bcc6b333487325084d6586f4627",
+        "json-smart-2.5.1.jar": "86c0c189581b79b57b0719f443a724e9f628ffbb9eef645cf79194f5973a1001",
+        "accessors-smart-2.5.1.jar": "2796ae857d0c7be4bc3580daa4d3828d555212355f4c83d38dd0af0742b3c812",
+        "asm-9.6.jar": "3c6fac2424db3d4a853b669f4e3d1d9c3c552235e19a319673f887083c2303a1",
+        "assertj-core-3.25.3.jar": "7fbdffa1996d43cc08e2576e01008b07e57bbad2b4741aa6c3ab73ce8511130e",
+        "byte-buddy-1.14.11.jar": "62ae28187ed2b062813da6a9d567bfee733c341582699b62dd980230729a0313",
+        "awaitility-4.2.2.jar": "e831fee30ed401e2208f1bd5a0ef9add538d9cb1103c0e43216691b647bde9c6",
+        "hamcrest-2.2.jar": "5e62846a89f05cd78cd9c1a553f340d002458380c320455dd1f8fc5497a8a1c1",
+        "junit-jupiter-5.10.3.jar": "e6fc09f881eba8b8d8a7660a6c7f4d582fa7881f306136afe2d82964a2e7c22f",
+        "junit-jupiter-api-5.10.3.jar": "6efe6e01ca1ff79b7bf4c6f1eed0b29292e166c27eaf7b00ac981a14d4de61aa",
+        "opentest4j-1.3.0.jar": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b",
+        "junit-platform-commons-1.10.3.jar": "9787f04d49db59397cdd7555d421a5bd2d1445666997d327b94f85e38bed57f1",
+        "apiguardian-api-1.1.2.jar": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38",
+        "junit-jupiter-params-5.10.3.jar": "7c3ed8cefb12496b76c53c3da986ea8f0bf3f426781869475551ae3a506c1ad8",
+        "junit-jupiter-engine-5.10.3.jar": "bbd3ce8dc11e9925071ef9691d68af1ab6e712faa6851f7c5275bc8aafc88673",
+        "junit-platform-engine-1.10.3.jar": "df7c32bf75cf47c4c8ddd1942091027947a7d765d30b731fe00830115fafa133",
+        "mockito-core-5.11.0.jar": "f076c96b1f49b8d9bc42e46b0969aaf5684c40c8b5b679d400e5d880073a0e00",
+        "byte-buddy-agent-1.14.12.jar": "2b309a9300092e0b696f7c471fd51d9969001df784c8ab9f07997437d757ad6d",
+        "objenesis-3.3.jar": "02dfd0b0439a5591e35b708ed2f5474eb0948f53abf74637e959b8e4ef69bfeb",
+        "mockito-junit-jupiter-5.11.0.jar": "a30ea4fe0484e54f64cdc15269a6c6ff1bd89bc26a0d41e4c27cb91cb78dc548",
+        "jsonassert-1.5.3.jar": "719095c07d4203961320da593441d8b3b643c18eb1d81aa98ea933bb7eb351ba",
+        "android-json-0.0.20131108.vaadin1.jar": "dfb7bae2f404cfe0b72b4d23944698cb716b7665171812a0a4d0f5926c0fac79",
+        "spring-core-6.1.13.jar": "5f0059701b1c0bcdab78bb72dc252fce9eab16147819587238cacbdbf7b794cf",
+        "spring-jcl-6.1.13.jar": "5beec23ef64d0fa1b6ce06d444357f1a6829fd923be5cfabf3215d724f766239",
+        "spring-test-6.1.13.jar": "f0f5a88489dd01643733f3cd9b7446a5a531d00999a55f709200775f32181827",
+        "xmlunit-core-2.9.1.jar": "7e70f23d4f75e05f0ee79f0f6b9e13b6cf51d34f36c5fc3a6b839429dde1efef",
+        "spring-boot-starter-validation-3.3.4.jar": "ff4081a291b440f8b8db53afe368c6e734f5b7974fb7e14640dbd6ca4d392db8",
+        "tomcat-embed-el-10.1.30.jar": "ee94bb23409ac67cc6c79c0f7c3e61be0262adcf6e4d778bfe292944109f6697",
+        "hibernate-validator-8.0.1.Final.jar": "8c1244a498231091fe723d9666a93444ee9f93607245c6b29829dc5fe57a335c",
+        "jakarta.validation-api-3.0.2.jar": "291c25e6910cc6a7ebd96d4c6baebf6d7c37676c5482c2d96146e901b62c1fc9",
+        "jboss-logging-3.4.3.Final.jar": "0b324cca4d550060e51e70cc0045a6cce62f264278ec1f5082aafeb670fcac49",
+        "classmate-1.5.1.jar": "aab4de3006808c09d25dd4ff4a3611cfb63c95463cfd99e73d2e1680d229a33b",
+        "spring-boot-starter-web-3.3.4.jar": "066e91bfda3d47012fc21d66d59e09823fbc3f07fe5463324fb8cb19641bb373",
+        "spring-boot-starter-json-3.3.4.jar": "0eb0ce8459bfcecbccae26daa0df42db3f453d61b0c246756c8668de8b77f99c",
+        "jackson-databind-2.17.2.jar": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c",
+        "jackson-annotations-2.17.2.jar": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1",
+        "jackson-core-2.17.2.jar": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46",
+        "jackson-datatype-jdk8-2.17.2.jar": "aaa98d3edabf50426bd822fad1442fbdada6e470969326cbcab5c2798f1738d9",
+        "jackson-datatype-jsr310-2.17.2.jar": "9b80024a9822e70b07f6bb13824c76c137c1064a1b5eb518374ab141870fdbcc",
+        "jackson-module-parameter-names-2.17.2.jar": "1ee5e2f3593d44726b900868c6f64d1a50636a5683d6d40427f5984a61de53c0",
+        "spring-boot-starter-tomcat-3.3.4.jar": "700b7bdebb4809a910932529c2f1438e135b50bfbc67912c0e6715b385d8a4f0",
+        "tomcat-embed-core-10.1.30.jar": "2eba5a20566f7ecb307508a6faef631652e59a865c0dba3c97c3bee1f4774bef",
+        "tomcat-embed-websocket-10.1.30.jar": "75e7d188ef9577efd90542422f048826bfc2a0f80b955fab8bea6630d1b3465b",
+        "spring-web-6.1.13.jar": "8ebf053db3d81756d92797060b5c4edc80a9b39262266ce16cd084448fa13c90",
+        "spring-beans-6.1.13.jar": "f8e29abf4d143c91fb264ef34567011a173d07f2b9a8bcaa1f8cec57448fe52a",
+        "micrometer-observation-1.12.10.jar": "332ffde8304f4dcba4b147de0d199350792c0eb4e13363ffee54c7ed1fe28a7b",
+        "micrometer-commons-1.12.10.jar": "11649fac6fb1a525cd049d2c4fb61f85fb2aa4e5d5a89ef6d93a5ee30b6e44b3",
+        "spring-webmvc-6.1.13.jar": "ca2d637672d9b9eedeb743304a37182b4b6b89b2c224e8482b4827098119c05e",
+        "spring-aop-6.1.13.jar": "b3e7db10b36d33794ba420b95034f5f7706e1bc1ce080ee4a7c248a70798b77b",
+        "spring-context-6.1.13.jar": "29508408a8d4b9656cd133d52b3fe54b663179d51e58d50cde01a46cb872f413",
+        "spring-expression-6.1.13.jar": "42e07bb39674b2b5dd49c27b60681df3cd6a49b63cacacb3620a0e73f4332495"
+      }
+    },
+    "aspnet": "8.0.424"
+  },
+  "commands": [
+    {
+      "framework": null,
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "stdout_sha256": "54f575341be9ce67c209466da605e0e4d206717a882e440fb7d73901e7913ace",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "rails",
+      "argv": [
+        "ruby.exe",
+        "-rbundler/setup",
+        "-e",
+        "puts RUBY_VERSION, Gem.loaded_specs.fetch(\"rails\").version"
+      ],
+      "stdout_sha256": "b63aaf8ec6770e8a063b4d86f12028903d94331a99888a48bfd9fc4f0096e084",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "rails",
+      "argv": [
+        "ruby.exe",
+        "probe.rb"
+      ],
+      "stdout_sha256": "382a3da33d7e087fd8ea86f80cad5644636dae0ad04a12350db580c96e6af246",
+      "stderr_sha256": "e5818ebe21bca531968e858f8d42372b4157da5229aa02c7195fd274307bb523",
+      "exit": 0
+    },
+    {
+      "framework": "django",
+      "argv": [
+        "python.exe",
+        "-I",
+        "-m",
+        "pip",
+        "freeze",
+        "--disable-pip-version-check"
+      ],
+      "stdout_sha256": "3e0dd85bc28d8c201758c855564545e5580d82e131573d3e5f4d6512f8824125",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "django",
+      "argv": [
+        "python.exe",
+        "-I",
+        "-c",
+        "import sys,django;print(sys.version.split()[0],django.__version__)"
+      ],
+      "stdout_sha256": "3199a349679c19957f186308546eba422d0f6d338bb641f5d844f04ee2caf5ff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "django",
+      "argv": [
+        "python.exe",
+        "-I",
+        "django_probe.py"
+      ],
+      "stdout_sha256": "6619487018ab56402c65f3ff58bf6abf608f04c319ee631160594a845ccfa0d3",
+      "stderr_sha256": "ae15807a73255a0fb8345afdad7acb4bd2d1a69068190acf2aa2b3c8d565dd7a",
+      "exit": 0
+    },
+    {
+      "framework": "fastapi",
+      "argv": [
+        "python.exe",
+        "-I",
+        "-m",
+        "pip",
+        "freeze",
+        "--disable-pip-version-check"
+      ],
+      "stdout_sha256": "3e0dd85bc28d8c201758c855564545e5580d82e131573d3e5f4d6512f8824125",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "fastapi",
+      "argv": [
+        "python.exe",
+        "-I",
+        "-c",
+        "import sys,fastapi;print(sys.version.split()[0],fastapi.__version__)"
+      ],
+      "stdout_sha256": "dc3403482cfa24d241525406740d20957148ee0c76c4700a679d1a78193f8603",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "fastapi",
+      "argv": [
+        "python.exe",
+        "-I",
+        "fastapi_probe.py"
+      ],
+      "stdout_sha256": "72abfd1faae5bcc70c780878bbde16607e5243212d932d6c8407a331d624a34a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "node",
+      "argv": [
+        "node",
+        "-p",
+        "process.version+' '+require('express/package.json').version"
+      ],
+      "stdout_sha256": "843e4dcfca672a527784c544f1e682f32366808ce9e6595a9c37cfd08736f6ea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "node",
+      "argv": [
+        "node",
+        "probe.cjs"
+      ],
+      "stdout_sha256": "0a8c7aad0333b2b173f441d72b997936f66df63e6a64f9efabd913a1678f7adf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "go",
+      "argv": [
+        "go.exe",
+        "version"
+      ],
+      "stdout_sha256": "4fb308497a88156242226abfa743bd3b2969fcf257ba90a730c4617777caf138",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "go",
+      "argv": [
+        "go.exe",
+        "test",
+        "-count=1",
+        "-run",
+        "^TestApproval$",
+        "-v",
+        "."
+      ],
+      "stdout_sha256": "29455dc9c0702ed0dddd4748c872eea676d8a128c20dc08fe916eff4dbc94149",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "spring",
+      "argv": [
+        "java",
+        "--version"
+      ],
+      "stdout_sha256": "f584082c926f482b59e8c6084522ce992429073d80e088299f993e6bebd128fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "spring",
+      "argv": [
+        "javac",
+        "-proc:none",
+        "-cp",
+        "$CLASSPATH",
+        "-d",
+        ".",
+        "src/main/java/com/example/leave/LeaveController.java",
+        "src/main/java/com/example/leave/LeavePolicy.java",
+        "Probe.java"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "spring",
+      "argv": [
+        "java",
+        "-cp",
+        "$CLASSPATH",
+        "Probe"
+      ],
+      "stdout_sha256": "a55393661a571d7e58fcbaa1646d38eb297b290403d17d509111a6710624d1bc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "aspnet",
+      "argv": [
+        "dotnet",
+        "--version"
+      ],
+      "stdout_sha256": "d431370954fffbac8949338e91ab683ed6a5b007f7b58559f609d10572cbe339",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "aspnet",
+      "argv": [
+        "dotnet",
+        "build",
+        "--nologo",
+        "-o",
+        "out"
+      ],
+      "stdout_sha256": "9a4c74e638fb7f723674a8990b13f771945c3d71dda5f1d89a7754266d0415bf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "framework": "aspnet",
+      "argv": [
+        "dotnet",
+        "out/AspNetApp.dll"
+      ],
+      "stdout_sha256": "481adc7e2d121e1240962f7c34ff365effb14c84dc8f0f50c5709f62152e366c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    }
+  ],
+  "coverage": {
+    "source_files": 19,
+    "files_with_rules": 14,
+    "expected_rules": 23,
+    "matched_rules": 23,
+    "endpoints": 8,
+    "files": {
+      "README.md": "3e7d70423b798c5cee2a236eb909cd555fe96809a8c808222b536ef6db099f32",
+      "aspnet_app/AspNetApp.csproj": "b3a7c7279cbf69b276b22b3e22d3f0d492b416156ae60f735ce1762c599c7d9f",
+      "aspnet_app/Controllers/LeaveController.cs": "ff5ec6ac6585471dbffab53fc1da29d36b0bb1edc11fc1fda4b5fbe7a78e1733",
+      "aspnet_app/Program.cs": "a782a820f6256833d9a6935fb2c5790d35c071ca553128a7efafb4bace6a4ab1",
+      "django_app/app/models.py": "a0a66cedc873874d0345a0e849db980d3039c941567f41602e0d75394e1e961d",
+      "django_app/app/urls.py": "d2f787c0b7aea692d8e0d09cb6631295485d257a7b476edde485062fc6761b60",
+      "django_app/app/views.py": "4c9a6a2f9924d985a41e6b2975ca2136f9aa3c2a6b4579b4970e35f5363b5f0d",
+      "django_app/config/settings.py": "a179c0422eab9839363c1bd44d04db4e80aa0b0faecfa14154cdca7bd4b0324d",
+      "django_app/manage.py": "6ffa720d9cc06bb1a21e79d1af90d17c8612685a19bbb88e6286aa8e9276e5b0",
+      "django_app/requirements.txt": "cf65f5323c5d3c304277b3a2caa6cfd54b2b1da7b10709f3e78fd1b1232cdf3a",
+      "fastapi_app/app/main.py": "7e15c1354b563bb4be29904e63d63750bf3e17026923d0ce0f95f541c3c1c78f",
+      "fastapi_app/app/models.py": "673b5394892128a0e486c5d728b0ba722d4496bf3d925bdba10613bdb96bdbdc",
+      "fastapi_app/requirements.txt": "ecedb2f73f13964229564b506864a4d509dce63a96ca9ac842e35042b8df1df6",
+      "go_app/go.mod": "fc154e0675e81ed832a651e9625c48303d7147709553e39d3eccf9464c856d2d",
+      "go_app/handlers/leave.go": "a85766adc12399b338ee3599c5671e69eab41225e0ea30a6d06062d3d9640655",
+      "go_app/main.go": "cd1e87c0409b9b82628edc627f213a27ecf771d8bb62b13b02e572558d5bfe69",
+      "node_app/package.json": "5ee5ffa4e3f9bd7d1c530350a013d9af809198247eae64b33b2cb88d00b0659b",
+      "node_app/server.js": "eef216a7fa490981565a34409e359174c417721075fae48748025f83c7c7b991",
+      "node_app/src/routes.js": "d9bc2c9ad00814c8949e036dc179ee8e8b18fd7039b3d67e1cb20be563e8d5ac",
+      "rails_app/Gemfile": "0f35bca296fed3c62c96b2d4d2dbe6a3c7714cecdba8c1dcabb57ca4857e1c67",
+      "rails_app/Gemfile.lock": "703bf559c5dc762ef2cf75a2e8138f99006982272783d91f8c20520c137af007",
+      "rails_app/app/controllers/leave_requests_controller.rb": "bf8c2ae9c14f86083b7d29789979b93512e2a1211e2e504e758a931c7741d8a4",
+      "rails_app/app/models/leave_request.rb": "b37389a7a848cb98a2b1d5938993bb249e47b6738ba699b3a3dae79564c3dd2d",
+      "rails_app/app/policies/leave_policy.rb": "e9ed189a742ca2c5fffee23b5f65f0bfcded67f59d5c86d01292db10b7dbde51",
+      "rails_app/config/routes.rb": "d9c51c7dfec662bbf1b595009fef9e900f5e03098c05a3d8cb7620b03318cf46",
+      "spring_app/pom.xml": "d96c08f1dc9e0bc416af66b680da93e5a91f1595107c537a7d3ecd9091f64884",
+      "spring_app/src/main/java/com/example/leave/LeaveController.java": "49243df2abd2d460fc74ceb882688f02f05bdc7e53cad4fdbd41720b1b3ed727",
+      "spring_app/src/main/java/com/example/leave/LeavePolicy.java": "9a57138b67b068e20097a6e5087e12f8a127bdc2322de9ea22cf99a855aa0923"
+    },
+    "adapter_validation": {
+      "independent": true,
+      "expected_candidates": 23,
+      "submitted_candidates": 23,
+      "matched_candidates": 23,
+      "missing_candidates": [],
+      "fabricated_candidates": [],
+      "by_framework": {
+        "aspnet": {
+          "expected": 3,
+          "submitted": 3,
+          "verified": 3,
+          "unknown": 0,
+          "rejected": 0,
+          "coverage_ratio": 1.0
+        },
+        "django": {
+          "expected": 3,
+          "submitted": 3,
+          "verified": 3,
+          "unknown": 0,
+          "rejected": 0,
+          "coverage_ratio": 1.0
+        },
+        "fastapi": {
+          "expected": 4,
+          "submitted": 4,
+          "verified": 4,
+          "unknown": 0,
+          "rejected": 0,
+          "coverage_ratio": 1.0
+        },
+        "go": {
+          "expected": 2,
+          "submitted": 2,
+          "verified": 2,
+          "unknown": 0,
+          "rejected": 0,
+          "coverage_ratio": 1.0
+        },
+        "node": {
+          "expected": 2,
+          "submitted": 2,
+          "verified": 2,
+          "unknown": 0,
+          "rejected": 0,
+          "coverage_ratio": 1.0
+        },
+        "rails": {
+          "expected": 5,
+          "submitted": 5,
+          "verified": 5,
+          "unknown": 0,
+          "rejected": 0,
+          "coverage_ratio": 1.0
+        },
+        "spring": {
+          "expected": 4,
+          "submitted": 4,
+          "verified": 4,
+          "unknown": 0,
+          "rejected": 0,
+          "coverage_ratio": 1.0
+        }
+      }
+    },
+    "dependencies": [
+      {
+        "app": "aspnet_app",
+        "path": "aspnet_app/AspNetApp.csproj",
+        "sha256": "b3a7c7279cbf69b276b22b3e22d3f0d492b416156ae60f735ce1762c599c7d9f"
+      },
+      {
+        "app": "django_app",
+        "path": "django_app/requirements.txt",
+        "sha256": "cf65f5323c5d3c304277b3a2caa6cfd54b2b1da7b10709f3e78fd1b1232cdf3a"
+      },
+      {
+        "app": "fastapi_app",
+        "path": "fastapi_app/requirements.txt",
+        "sha256": "ecedb2f73f13964229564b506864a4d509dce63a96ca9ac842e35042b8df1df6"
+      },
+      {
+        "app": "go_app",
+        "path": "go_app/go.mod",
+        "sha256": "fc154e0675e81ed832a651e9625c48303d7147709553e39d3eccf9464c856d2d"
+      },
+      {
+        "app": "node_app",
+        "path": "node_app/package.json",
+        "sha256": "5ee5ffa4e3f9bd7d1c530350a013d9af809198247eae64b33b2cb88d00b0659b"
+      },
+      {
+        "app": "rails_app",
+        "path": "rails_app/Gemfile.lock",
+        "sha256": "703bf559c5dc762ef2cf75a2e8138f99006982272783d91f8c20520c137af007"
+      },
+      {
+        "app": "spring_app",
+        "path": "spring_app/pom.xml",
+        "sha256": "d96c08f1dc9e0bc416af66b680da93e5a91f1595107c537a7d3ecd9091f64884"
+      }
+    ]
+  },
+  "probes": {
+    "Probe.cs": "a62b710ead9f4b29942eea84c0fa615b5c1098a747d9d3422ff2e3b266861e47",
+    "Probe.java": "ddd366187cc14af6b9393efa45a29584fcbb9433109406cf989d8a74f08762bc",
+    "django_probe.py": "30899191e02b53da358953623e565c1fa092c0c813158e7f14dd126f6cbbe733",
+    "fastapi_probe.py": "396d4a37a8184ecdd7372317bf324c5c031caab1a7f266e30620f9d418125d40",
+    "package-lock.json": "c5a121c69f7195d1d801ce92482762584918479e6c849f84368601c333bd8bd3",
+    "probe.cjs": "825557f4bf3f68821775985450509a7122997d67eeb6a0d128c867584199a2b0",
+    "probe_test.go": "4a10bacbd677387fb310a70c5fbe6d1d3e7f51d84649530aeae06e30258b489e",
+    "python.lock": "06033ca0d6583d4259676bceb21cfe8b6088dd3f173ac2c833c580693cc5076e",
+    "rails.rb": "33fbcb87bbf51d48141d7e5eab0f7c71a342f0fbcd26f7b8c32356f88c373803",
+    "reviewed.json": "bb1d977ec3f76ecede4eda71e1cce58cb40de1dfdb8ac886862a57c80a2e0378",
+    "spring-lock.json": "417e52290bae7f5518027af8e505313489c2c198984083ae662af9a383a46dfb"
+  },
+  "adapters": {
+    "aspnet.json": "10aee8205cb27f4a076d3719b7651c92ddfc073c85be020d2ef31b14b0994126",
+    "django.json": "d92a9f60cb818843c6883c9195420b9053832888bbd2213438daa0ecf3c03a7c",
+    "fastapi.json": "1ba790ae1743a08194858b497e331cd490156ed5cda74bc9ed4a62ffa4d31b9c",
+    "go.json": "d5920afdeb2ae84735b9d3ce247b6e70db27089f78a77eb7a33f2a95ae191abf",
+    "node.json": "b813d0321e0c721f5e59431f5c55a205a00ebe52afd3ad66457eabb53ba1c994",
+    "rails.json": "c6df03602e221b90a8fc583f21675ab86a26fa018454dc53fb0a32f508838677",
+    "spring.json": "48ff7595fd356f72f9759c82cbbdab65d4741167521202de08a74e4b3e720932"
+  },
+  "inputs_sha256": "f46fc3edba1f02ed9110f53318a6aaf8cc126aa47d9243ea538896c05f181ad4",
+  "runtime_contracts": {
+    "rails": "Rails routes, ActiveRecord in-memory SQLite, balance 10",
+    "django": "test client, in-memory SQLite ORM, inserted rows bypass model validation",
+    "fastapi": "ASGI TestClient, query validator",
+    "spring": "MockMvc, bean validation, injected LeavePolicy",
+    "aspnet": "Kestrel loopback, replace terminal app.Run only",
+    "go": "ServeMux and httptest",
+    "node": "Express loopback with route-local express.json parser"
+  },
+  "trusted": [
+    "frameworks",
+    "runtimes",
+    "ORM",
+    "dependency_resolvers",
+    "reviewed_source_hashes"
+  ],
+  "excluded": [
+    "arbitrary_application_coverage",
+    "arbitrary_callbacks",
+    "dependency_internals",
+    "production_databases"
+  ],
+  "clean_replay": {
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_numeric_test.rb",
+      "test/ml50_functional_test.rb",
+      "test/ml50_synchronous_test.rb",
+      "test/ml50_roundtrip_test.rb",
+      "test/ml50_native_batch_test.rb",
+      "test/ml50_external_test.rb",
+      "test/ml50_extraction_test.rb",
+      "test/ml50_frameworks_test.rb",
+      "test/ml50_sdk_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 106\n\n# Running:\n\n.................................................................................................................................................\n\nFinished in 56.970505s, 2.5452 runs/s, 73.3186 assertions/s.\n\n145 runs, 4177 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

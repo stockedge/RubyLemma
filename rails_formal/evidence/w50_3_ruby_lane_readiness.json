@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "kind": "specyomi_w50_3_ruby_lane_readiness",
+  "issue_id": 50,
+  "task_id": "W50.3",
+  "feature_id": "ruby40-leave/1",
+  "status": "partial_not_deployable",
+  "judgment": "The Ruby leave/fee subset is reproducible locally, but is not independently deployable as an Issue #95 lane-A consumer slice because the run is not from a clean external checkout, the assurance snapshot is stale relative to the current GitHub conditions, and independent review/attestation is missing.",
+  "repository": "stockedge/lean-ruby-transpiler",
+  "tested_commit": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+  "latest_main": "823439dcf0af7b923877d23efbb75f7066140c69",
+  "latest_main_distance": {
+    "behind": 2,
+    "ahead": 0
+  },
+  "worktree_clean": false,
+  "criterion_bindings": [
+    {
+      "issue": "https://github.com/stockedge/specyomi/issues/95",
+      "state": "open",
+      "updated_at": "2026-12-16T11:29:00Z",
+      "criteria": [
+        "DF.95.C2",
+        "DF.95.C3",
+        "W95.2",
+        "W95.4",
+        "DF.95.WG1"
+      ]
+    },
+    {
+      "issue": "https://github.com/stockedge/specyomi/issues/125",
+      "state": "closed",
+      "updated_at": "2026-12-17T00:56:24Z",
+      "criteria": [
+        "DF.125.C2",
+        "DF.125.C3",
+        "W125.4",
+        "RF.125.C1"
+      ]
+    },
+    {
+      "issue": "https://github.com/stockedge/specyomi/issues/84",
+      "state": "open",
+      "criteria": [
+        "SYNC.C1",
+        "SYNC.C2",
+        "SYNC.C3",
+        "SYNC.C5",
+        "SYNC.C8",
+        "DF.84.WG1"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "command": "lake build ML50 lean_ruby",
+      "status": "passed",
+      "exit_code": 0,
+      "jobs": 272
+    },
+    {
+      "command": "(cd vendor/ruby-lean/ruby-lean && lake build rubycore)",
+      "status": "passed",
+      "exit_code": 0,
+      "jobs": 161,
+      "warnings": true
+    },
+    {
+      "command": "mise exec ruby@4.0.10 -- env RUBYOPT=-r/private/tmp/ml50_ruby_40_pins.rb ruby tools/ml50_ruby.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "ruby": "4.0.10",
+      "prism": "1.8.2",
+      "rbs": "3.10.0",
+      "date": "3.5.1"
+    },
+    {
+      "command": "mise exec ruby@4.0.10 -- env RUBYOPT=-r/private/tmp/ml50_ruby_40_pins.rb ruby test/ml50_ruby_leave_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "runs": 5,
+      "assertions": 33,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "stdout_sha256": "b6e8815148a7c88b808f4055e3220a3f2d76f1db8aea4133fb7c392304267f19"
+    },
+    {
+      "command": "ruby tools/ml50_ruby.rb (CRuby 3.4.5 without pinned gem activation)",
+      "status": "rejected",
+      "exit_code": 1,
+      "reason": "wrong Ruby runtime"
+    }
+  ],
+  "runtime_comparison": {
+    "source_expected_lean_reverse_rows": 1096,
+    "rubycore_migration_distinct_amounts": 268,
+    "rubycore_count": 274,
+    "seed": 125,
+    "mutants": 8,
+    "invalid_calls": 9,
+    "rejected_programs": 4
+  },
+  "proofs": {
+    "build": "lake build ML50 lean_ruby",
+    "theorem_names": [
+      "ML50.ExtendedIR.RubyLeave.same_day",
+      "ML50.ExtendedIR.RubyLeave.leap_century",
+      "ML50.ExtendedIR.RubyLeave.ruby_truth",
+      "ML50.ExtendedIR.RubyLeave.ruby_division",
+      "ML50.ExtendedIR.RubyLeave.policy_fee",
+      "ML50.ExtendedIR.RubyLeave.overridden",
+      "ML50.ExtendedIR.RubyLeave.balance_bound"
+    ],
+    "axiom_audit": [
+      "'source_matches' does not depend on any axioms",
+      "'ML50.ExtendedIR.RubyLeave.same_day' depends on axioms: [propext]",
+      "'ML50.ExtendedIR.RubyLeave.leap_century' does not depend on any axioms",
+      "'ML50.ExtendedIR.RubyLeave.ruby_truth' depends on axioms: [propext]",
+      "'ML50.ExtendedIR.RubyLeave.ruby_division' does not depend on any axioms",
+      "'ML50.ExtendedIR.RubyLeave.policy_fee' does not depend on any axioms",
+      "'ML50.ExtendedIR.RubyLeave.overridden' depends on axioms: [propext, Quot.sound]",
+      "'ML50.ExtendedIR.RubyLeave.balance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "scope": "pinned leave/fee fixture and profile only; Ruby frontend/source meaning and arbitrary Rails are not proved"
+  },
+  "input_artifact_hashes": {
+    "formal/ML50/RubyLeave.lean": "d2a182deb82ed045e23c8cd93d9bf4bcec99effa1f097405295dd5b1bbd513c1",
+    "test/fixtures/ml50/ruby125/leave.rb": "4a7ad50380096387251bcb2f7a97cac455f3e523ce92a493d543d4c2326eaa90",
+    "test/fixtures/ml50/ruby125/leave.rbs": "6be64407835cd810799470fa068e42d50242d4e00496576a813358d43243ea96",
+    "tools/ml50_ruby.py": "a0c25a6daaa8b9a11769385819c1c1c04f42f550b0da91aac619ed23e6d3cd48",
+    "tools/ml50_ruby_driver.rb": "79313082dfe0ee61af11f07c9ce804d6151d00a334db5b271660b0c9faefe154",
+    "test/ml50_ruby_leave_test.rb": "adfdea47f657adbc8eec8f33ae3c1f3d136229d9eff4564ef889370c56f1c4e0",
+    "ml50/ruby.md": "fe90b0364a218ef388f4d587077ee21eaf9a3feb7dd2524f8c402b6bd7120296"
+  },
+  "output_artifact_hashes": {
+    "local_runtime_report_sha256": "2c23308d6fe1504709e6c5fc909f1e7c0b3572eee06c2c931d836d234148a5f8",
+    "local_test_log_sha256": "b6e8815148a7c88b808f4055e3220a3f2d76f1db8aea4133fb7c392304267f19"
+  },
+  "unmet": [
+    "clean external consumer checkout",
+    "reproducible dependency setup: the pinned gem activation used an ephemeral /private/tmp RubyOPT shim rather than a repository-pinned external-consumer bundle",
+    "clean worktree at latest main",
+    "current #84 issue/body/criteria synchronization and close eligibility",
+    "independent review",
+    "signed or hosted release attestation",
+    "general Ruby/Rails semantic preservation beyond this profile"
+  ],
+  "next_work_id": "W95.2 / W125.4: external consumer installation and clean-checkout differential for the Ruby slice",
+  "tcb": [
+    "CRuby",
+    "Prism",
+    "RBS",
+    "Date",
+    "ML50RubyAdapter",
+    "RubyCore",
+    "lean_ruby",
+    "CPython",
+    "Lean.kernel",
+    "Lean.runtime",
+    "Ruby"
+  ],
+  "assumptions": [
+    "No clean-checkout or external-consumer success is inferred from local tests.",
+    "The local report trust field says local differential with no signed release attestation.",
+    "The fetched GitHub issue states are snapshots and may change; W50.3 is not an Issue-close authorization.",
+    "Pinned dependency activation is local-only: /private/tmp/ml50_ruby_40_pins.rb is not a repository artifact or clean-checkout setup contract."
+  ]
+}

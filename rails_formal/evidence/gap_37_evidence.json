@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap_37_evidence",
+  "issue_id": 37,
+  "work_ids": [
+    "GAP.37"
+  ],
+  "commit": "e5cad6aa00d79afa08c00f278190e66d33dfecb2",
+  "status": "verified_locally_pending_clean_checkout_and_independent_review",
+  "commands": [
+    {
+      "id": "gap_37_test",
+      "command": "ruby -w test/gap_37_model_check_soundness_test.rb",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "id": "gap_37_cli",
+      "command": "ruby tools/gap_37_model_check_soundness.rb verify",
+      "status": "passed",
+      "exit_code": 0
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_37_model_check_soundness.rb": "32991a210d0b0861eb7f5c41031e49991c0c62689f9eaf85549714a6a830d604",
+    "tools/gap_37_model_check_soundness.rb": "bc252c2a97d18105c1196521ec2e28af762ea3b49e60fcbb8be806065a64737c",
+    "test/gap_37_model_check_soundness_test.rb": "0c89419c62abf5977adc9aeefc3a1c32153f762e5e583b20040fbed8c5d6aa7c"
+  },
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  }
+}

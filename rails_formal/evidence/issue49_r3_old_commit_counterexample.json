@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_issue49_r3_old_commit_counterexample",
+  "issue": 49,
+  "criterion": "R3",
+  "fixture": "fake dual report transcribed from the manifest; neither path is executed",
+  "old": {
+    "commit": "2a7f3fa8fa0e6a1c908f02f61f79067e4391de41",
+    "command": "git show 2a7f3fa8fa0e6a1c908f02f61f79067e4391de41:lib/rails_formal/proof_composition.rb; load; verify_same_specification!",
+    "result": {
+      "status": "same_spec_verified",
+      "accepted": true
+    },
+    "defect": "status, path, artifact, harness, and header_linked strings were accepted without execution evidence"
+  },
+  "new": {
+    "command": [
+      "C:/Ruby40-x64/bin/ruby.exe",
+      "-w",
+      "test/proof_composition_test.rb",
+      "-n",
+      "test_r3_fake_dual_report_without_execution_evidence_is_rejected"
+    ],
+    "exit_status": 0,
+    "status": "rejected_by_regression",
+    "stdout_tail": "Run options: -n test_r3_fake_dual_report_without_execution_evidence_is_rejected --seed 36567\n\n# Running:\n\n.\n\nFinished in 0.125332s, 7.9788 runs/s, 23.9365 assertions/s.\n\n1 runs, 3 assertions, 0 failures, 0 errors, 0 skips\n",
+    "stderr_tail": ""
+  },
+  "mutation_evidence": {
+    "test": "test_r3_negative_dual_reports_are_rejected",
+    "mutations": [
+      "missing execution",
+      "missing signature",
+      "failed path",
+      "failed lean",
+      "tampered result",
+      "reused run id",
+      "different input set",
+      "different commit",
+      "different artifact",
+      "different spec content",
+      "wrong spec id"
+    ]
+  },
+  "trust_boundary": "The old commit is loaded only to reproduce the defect. The current test is independent of the old module."
+}

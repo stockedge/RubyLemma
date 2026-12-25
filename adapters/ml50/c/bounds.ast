@@ -1,0 +1,57 @@
+RecordDecl Packet
+  FieldDecl bytes unsigned char[4]
+FunctionDecl lookup unsigned long long (struct Packet, int, unsigned char, int, unsigned int)
+  ParmVarDecl data struct Packet
+  ParmVarDecl i int
+  ParmVarDecl delta unsigned char
+  ParmVarDecl offset int
+  ParmVarDecl seed unsigned int
+  CompoundStmt
+    IfStmt
+      BinaryOperator int ||
+        BinaryOperator int <
+          ImplicitCastExpr int LValueToRValue
+            DeclRefExpr i int
+          IntegerLiteral int 0
+        BinaryOperator int >=
+          ImplicitCastExpr int LValueToRValue
+            DeclRefExpr i int
+          IntegerLiteral int 4
+      ReturnStmt
+        IntegerLiteral unsigned long long 4294967296
+    DeclStmt
+      VarDecl sum int
+        BinaryOperator int +
+          ImplicitCastExpr int IntegralCast
+            ImplicitCastExpr unsigned char LValueToRValue
+              ArraySubscriptExpr unsigned char
+                ImplicitCastExpr unsigned char * ArrayToPointerDecay
+                  MemberExpr bytes unsigned char[4]
+                    DeclRefExpr data struct Packet
+                ImplicitCastExpr int LValueToRValue
+                  DeclRefExpr i int
+          ImplicitCastExpr int IntegralCast
+            ImplicitCastExpr unsigned char LValueToRValue
+              DeclRefExpr delta unsigned char
+    IfStmt
+      BinaryOperator int >
+        ImplicitCastExpr int LValueToRValue
+          DeclRefExpr offset int
+        BinaryOperator int -
+          IntegerLiteral int 2147483647
+          ImplicitCastExpr int LValueToRValue
+            DeclRefExpr sum int
+      ReturnStmt
+        IntegerLiteral unsigned long long 4294967297
+    ReturnStmt
+      ImplicitCastExpr unsigned long long IntegralCast
+        BinaryOperator unsigned int +
+          ImplicitCastExpr unsigned int LValueToRValue
+            DeclRefExpr seed unsigned int
+          CStyleCastExpr unsigned int IntegralCast
+            ParenExpr int
+              BinaryOperator int +
+                ImplicitCastExpr int LValueToRValue
+                  DeclRefExpr offset int
+                ImplicitCastExpr int LValueToRValue
+                  DeclRefExpr sum int

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "rf39_w3_independent_expectations",
+  "note": "Hand-authored neutral expectations for RF39.W3 canonical JSON rendering, source-linked Q&A, and evidence binding. This file is written independently from the rails_formal/spec_views_render implementation.",
+  "related_issues": ["#84", "#95", "#198", "#43"],
+  "permission": {
+    "authorization_ir_path": "test/fixtures/spec_views/rf39_w2/authorization_ir.json",
+    "expected_outcomes_path": "test/fixtures/spec_views/rf39_w2/expected_outcomes.json",
+    "expected_question_count": 72,
+    "expected_issue_links": ["#198", "#43", "#39"],
+    "representative_answers": [
+      {
+        "id": "permission:tenant-a/admin/non-owner/active:approve",
+        "answer": "conditional",
+        "condition_contains": ["actor.tenant_id == owner.tenant_id", "actor.status == active"]
+      },
+      {
+        "id": "permission:tenant-a/member/owner/active:edit",
+        "answer": "allowed"
+      },
+      {
+        "id": "permission:tenant-b/member/owner/active:view",
+        "answer": "denied"
+      },
+      {
+        "id": "permission:tenant-a/member/owner/legacy:view",
+        "answer": "unknown"
+      }
+    ],
+    "required_markdown_sections": [
+      "## Concepts",
+      "## Permission matrix",
+      "## State transitions",
+      "## Human Q&A (permissions and transitions)",
+      "## Evidence and revision binding",
+      "## Boundaries"
+    ],
+    "required_diagram_markers": [
+      "stateDiagram-v2",
+      "[*] --> pending",
+      "pending --> pending",
+      "permission_matrix"
+    ]
+  },
+  "transition": {
+    "quint_path": "test/fixtures/spec_views/rf39_w2/missing_transition.qnt",
+    "quint_sha256": "9a686882a8ea3483e3a47a0ae36c236b6ae258bb93bfa2122e545a1e5f2a0cdd",
+    "model_path": "test/fixtures/spec_views/rf39_w2/missing_transition_model.json",
+    "model_sha256": "25ce07c3e74681afacfc7b10be92945f9d42e9f44e5c38edc1abfb1f78e6f172",
+    "expected_question_count": 2,
+    "expected_questions": [
+      {
+        "id": "transition:pending->pending:advance",
+        "answer": "may_reach",
+        "modality": "may",
+        "from_concrete": { "stage": 0 },
+        "to_concrete": { "stage": 1 },
+        "guard": "stage == 0",
+        "source_path": "test/fixtures/spec_views/rf39_w2/missing_transition.qnt",
+        "source_sha256": "9a686882a8ea3483e3a47a0ae36c236b6ae258bb93bfa2122e545a1e5f2a0cdd"
+      },
+      {
+        "id": "transition:pending->done:advance",
+        "answer": "unverified_name_only_mismatch",
+        "source_path": "test/fixtures/spec_views/rf39_w2/missing_transition_model.json",
+        "source_sha256": "25ce07c3e74681afacfc7b10be92945f9d42e9f44e5c38edc1abfb1f78e6f172"
+      }
+    ]
+  }
+}

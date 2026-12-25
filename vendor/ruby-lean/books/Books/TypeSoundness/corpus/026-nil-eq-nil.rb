@@ -1,0 +1,2 @@
+# typed: true
+nil == nil

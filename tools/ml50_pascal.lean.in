@@ -1,0 +1,47 @@
+import ML50.Pascal
+open ML50.ExtendedIR.Pascal
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms nil_first
+#print axioms set_membership
+#print axioms blocked_first
+#print axioms charge_bounds
+#print axioms discount_bounds
+#print axioms quotient_range
+#print axioms paid_iff
+#print axioms reconstruct
+#check source_matches
+#check nil_first
+#check set_membership
+#check blocked_first
+#check charge_bounds
+#check discount_bounds
+#check quotient_range
+#check paid_iff
+#check reconstruct
+
+def render : Outcome → String
+  | .absent => "nil"
+  | .blocked => "blocked"
+  | .zero => "zero"
+  | .overflow => "overflow"
+  | .range => "range"
+  | .paid q r => s!"{q} {r}"
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [a,b,c,d] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid invoice")
+    let t ← match b with
+      | "0" => pure Level.suspended
+      | "1" => pure Level.regular
+      | "2" => pure Level.premium
+      | _ => throw (IO.userError "invalid tier")
+    let inv := if a == "0" then none else some (Invoice.mk t c.toInt! d.toInt!)
+    IO.println (render (settle lowered inv))

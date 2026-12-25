@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-calculation",
+  "application_revision": "neutral-fixture-v1",
+  "method": "theorem",
+  "mode": "with_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "lean",
+    "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--seed",
+    "20261208",
+    "--seed",
+    "20261209",
+    "--output",
+    "external_evaluations/neutral_matrix"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/calculation.rb",
+    "path": "test/fixtures/evaluation/neutral/calculation.rb",
+    "sha256": "0d39c26b829c9ebd75d79f8c9b722375f976f123ad2e3002cb11a3b4437e456e"
+  },
+  "holdout": {
+    "id": "neutral-calculation-holdout",
+    "sha256": "ba0acae9040a6886dbe67407986991127a680edb68ca6a9d2afae2597845f7cf"
+  },
+  "mutants": [
+    "calc-m1",
+    "calc-m2",
+    "calc-m3"
+  ],
+  "runs": [
+    {
+      "seed": 20261208,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    },
+    {
+      "seed": 20261209,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    }
+  ],
+  "result_sha256": "102ab1aac31abbe3992591e52b9bd71a88c54278ebbb7223a996dcd04fd55909"
+}

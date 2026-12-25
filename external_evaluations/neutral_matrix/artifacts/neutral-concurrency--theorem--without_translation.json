@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-concurrency",
+  "application_revision": "neutral-fixture-v1",
+  "method": "theorem",
+  "mode": "without_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "lean",
+    "version": null
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--app",
+    "neutral-concurrency",
+    "--method",
+    "theorem",
+    "--mode",
+    "without_translation"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/concurrency.rb",
+    "path": "test/fixtures/evaluation/neutral/concurrency.rb",
+    "sha256": "9f46de2dfc607eb64b22d54bf47c001053ee097585e8276d8ebf1df4fa74e7ae"
+  },
+  "holdout": {
+    "id": "neutral-concurrency-holdout",
+    "sha256": "0f08690b6c2db60b375c806dba5cd96353ec77a63633d13d1cdd58fc1e0912ae"
+  },
+  "mutants": [
+    "conc-m1",
+    "conc-m2",
+    "conc-m3"
+  ],
+  "runs": [],
+  "result_sha256": "95584ae07c8a81f97fbaee25be52f44b99c88de9d334dc4f69dd20d958fd1434"
+}

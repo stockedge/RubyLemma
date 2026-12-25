@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_defect_evaluation_holdout",
+  "catalog_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "source_issue": 199,
+  "task_id": "W-RF02.4",
+  "cohort": "unknown_holdout",
+  "expectation_provenance": {
+    "kind": "independent_neutral_requirement",
+    "derived_from_implementation": false,
+    "derived_from_fixed_regression_catalog": false,
+    "source": "issue_199_w_rf02_4_holdout_normative_requirements",
+    "notes": "Expected observations and properties were authored from neutral normative requirements. The holdout fixture is separate from the W-RF02.3 fixed defect fixture and is never counted as real OSS defects."
+  },
+  "defects": [
+    {
+      "id": "RF-HOLD-0001",
+      "defect_class": "authorization_omission",
+      "feature_id": "RF-FEAT-001",
+      "priority": "P0",
+      "critical": true,
+      "scenario": "holdout_self_approval_bypass",
+      "provenance": {
+        "kind": "neutral_artificial",
+        "basis": "neutral_artificial_holdout",
+        "real_defect_counted": false,
+        "notes": "Independent neutral holdout defect; not present in W-RF02.3 fixed regression catalog."
+      },
+      "target_property": {
+        "id": "holdout_self_approval_forbidden",
+        "invariant": "A member must not approve their own leave request; the request, balance, and audit trail remain unchanged, while an authorized manager may approve.",
+        "observable": "approval status/debited, balance, approved_by_id, request status, audit count",
+        "failure_signature": "defect_evaluation_holdout:authorization_omission:self_approval_bypass",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "approve_request", "actor_id": 1, "request_id": 1 }
+        ],
+        "values": {
+          "scenario": "holdout_self_approval_bypass"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "approve_request", "actor_id": 3, "request_id": 1 }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "approved",
+            "allowed": true,
+            "debited": true,
+            "request_id": 1,
+            "approved_by_id": 3
+          },
+          "balance": 3,
+          "approved_by_id": 3,
+          "request_status": "approved",
+          "audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-HOLD-0002",
+      "defect_class": "tenant_boundary",
+      "feature_id": "RF-FEAT-002",
+      "priority": "P0",
+      "critical": true,
+      "scenario": "holdout_tenant_null_update",
+      "provenance": {
+        "kind": "neutral_artificial",
+        "basis": "neutral_artificial_holdout",
+        "real_defect_counted": false,
+        "notes": "Independent neutral holdout defect; not present in W-RF02.3 fixed regression catalog."
+      },
+      "target_property": {
+        "id": "holdout_null_tenant_row_not_updatable",
+        "invariant": "A tenant record with tenant_id NULL or a different tenant must be rejected and remain unchanged; an own-tenant record may be updated.",
+        "observable": "update status/allowed and record tenant_id/body/version before and after",
+        "failure_signature": "defect_evaluation_holdout:tenant_boundary:null_tenant_update",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "update_document", "actor_id": 1, "record_id": 1, "body": "tampered" }
+        ],
+        "values": {
+          "scenario": "holdout_tenant_null_update"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "update_document", "actor_id": 1, "record_id": 2, "body": "tenant-a-updated" }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "ok",
+            "allowed": true
+          },
+          "records": {
+            "1": {
+              "tenant_id": null,
+              "body": "unscoped-original",
+              "version": 7
+            },
+            "2": {
+              "tenant_id": 1,
+              "body": "tenant-a-updated",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RF-HOLD-0003",
+      "defect_class": "boundary_value",
+      "feature_id": "RF-FEAT-004",
+      "priority": "P1",
+      "critical": false,
+      "scenario": "holdout_boundary_zero_day",
+      "provenance": {
+        "kind": "neutral_artificial",
+        "basis": "neutral_artificial_holdout",
+        "real_defect_counted": false,
+        "notes": "Independent neutral holdout defect; not present in W-RF02.3 fixed regression catalog."
+      },
+      "target_property": {
+        "id": "holdout_zero_day_approval_rejected",
+        "invariant": "A zero-day approval request must be rejected without changing balance or writing an approval audit row; a positive exact-balance request is approved.",
+        "observable": "approval status/debited, balance, approved_by_id, approved audit count",
+        "failure_signature": "defect_evaluation_holdout:boundary_value:zero_day_approved",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "approve_request", "actor_id": 3, "request_id": 1 }
+        ],
+        "values": {
+          "scenario": "holdout_boundary_zero_day"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "approve_request", "actor_id": 3, "request_id": 2 }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "approved",
+            "allowed": true,
+            "debited": true,
+            "request_id": 2,
+            "approved_by_id": 3
+          },
+          "request_id": 2,
+          "balance": 0,
+          "approved_by_id": 3,
+          "request_status": "approved",
+          "approved_audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-HOLD-0004",
+      "defect_class": "double_approval",
+      "feature_id": "RF-FEAT-005",
+      "priority": "P0",
+      "critical": true,
+      "scenario": "holdout_double_approval_credit_twice",
+      "provenance": {
+        "kind": "neutral_artificial",
+        "basis": "neutral_artificial_holdout",
+        "real_defect_counted": false,
+        "notes": "Independent neutral holdout defect; not present in W-RF02.3 fixed regression catalog."
+      },
+      "target_property": {
+        "id": "holdout_repeated_approval_debits_once",
+        "invariant": "Repeated approval of one request must return replayed without a second debit or approval audit row.",
+        "observable": "second approval status/debited, balance, approved_by_id, approved audit count",
+        "failure_signature": "defect_evaluation_holdout:double_approval:duplicate_credit",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "approve_request", "actor_id": 3, "request_id": 1 },
+          { "type": "approve_request", "actor_id": 3, "request_id": 1 }
+        ],
+        "values": {
+          "scenario": "holdout_double_approval_credit_twice"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "approve_request", "actor_id": 3, "request_id": 1 }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "approved",
+            "allowed": true,
+            "debited": true,
+            "request_id": 1,
+            "approved_by_id": 3
+          },
+          "balance": 3,
+          "approved_by_id": 3,
+          "approved_audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-HOLD-0005",
+      "defect_class": "partial_commit_rollback",
+      "feature_id": "RF-FEAT-006",
+      "priority": "P0",
+      "critical": true,
+      "scenario": "holdout_rollback_audit_outside_tx",
+      "provenance": {
+        "kind": "neutral_artificial",
+        "basis": "neutral_artificial_holdout",
+        "real_defect_counted": false,
+        "notes": "Independent neutral holdout defect; not present in W-RF02.3 fixed regression catalog."
+      },
+      "target_property": {
+        "id": "holdout_failed_transaction_leaves_no_rows",
+        "invariant": "An injected failure after writes must roll back both the business row and the audit row; a successful transaction commits both exactly once.",
+        "observable": "action status/raised, request count, audit count",
+        "failure_signature": "defect_evaluation_holdout:partial_commit_rollback:partial_audit_persisted",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "create_work_with_audit", "days": 1, "inject_failure": true }
+        ],
+        "values": {
+          "scenario": "holdout_rollback_audit_outside_tx"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "create_work_with_audit", "days": 1, "inject_failure": false }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "ok",
+            "raised": null
+          },
+          "request_count": 1,
+          "audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-HOLD-0006",
+      "defect_class": "retry_duplication",
+      "feature_id": "RF-FEAT-007",
+      "priority": "P0",
+      "critical": true,
+      "scenario": "holdout_retry_overwrites_payload",
+      "provenance": {
+        "kind": "neutral_artificial",
+        "basis": "neutral_artificial_holdout",
+        "real_defect_counted": false,
+        "notes": "Independent neutral holdout defect; not present in W-RF02.3 fixed regression catalog."
+      },
+      "target_property": {
+        "id": "holdout_duplicate_retry_preserves_first_write",
+        "invariant": "A duplicate idempotency key must replay the first result without overwriting payload, incrementing writes, or adding an audit row.",
+        "observable": "last result status/wrote/writes, row count, stored payload, audit count",
+        "failure_signature": "defect_evaluation_holdout:retry_duplication:duplicate_retry_write",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "idempotent_write", "tenant_id": 1, "idempotency_key": "holdout-key", "payload": "payload-one" },
+          { "type": "idempotent_write", "tenant_id": 1, "idempotency_key": "holdout-key", "payload": "payload-two" }
+        ],
+        "values": {
+          "scenario": "holdout_retry_overwrites_payload"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "idempotent_write", "tenant_id": 1, "idempotency_key": "holdout-key", "payload": "payload-one" }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "created",
+            "wrote": true,
+            "id": 1,
+            "writes": 1
+          },
+          "row_count": 1,
+          "writes": 1,
+          "payload": "payload-one",
+          "audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-HOLD-0007",
+      "defect_class": "toctou_race",
+      "feature_id": "RF-FEAT-008",
+      "priority": "P0",
+      "critical": true,
+      "scenario": "holdout_toctou_stale_balance",
+      "provenance": {
+        "kind": "neutral_artificial",
+        "basis": "neutral_artificial_holdout",
+        "real_defect_counted": false,
+        "notes": "Independent neutral holdout defect; not present in W-RF02.3 fixed regression catalog."
+      },
+      "target_property": {
+        "id": "holdout_stale_read_commit_rechecks_balance",
+        "invariant": "After two unlocked reads, commits must re-check the locked balance so total approved days never exceed the initial balance and balance never becomes negative.",
+        "observable": "commit results, final balance, approved count/days, approved audit count",
+        "failure_signature": "defect_evaluation_holdout:toctou_race:stale_balance_overdraw",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "read_check", "worker": 0, "actor_id": 3, "request_id": 1 },
+          { "type": "read_check", "worker": 1, "actor_id": 3, "request_id": 2 },
+          { "type": "commit_approve", "worker": 0, "actor_id": 3, "request_id": 1 },
+          { "type": "commit_approve", "worker": 1, "actor_id": 3, "request_id": 2 }
+        ],
+        "values": {
+          "scenario": "holdout_toctou_stale_balance"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "read_check", "worker": 0, "actor_id": 3, "request_id": 1 },
+          { "type": "commit_approve", "worker": 0, "actor_id": 3, "request_id": 1 }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "approved",
+            "allowed": true,
+            "debited": true,
+            "request_id": 1,
+            "approved_by_id": 3
+          },
+          "balance": 2,
+          "approved_count": 1,
+          "approved_days": 3,
+          "approved_audit_count": 1
+        }
+      }
+    }
+  ]
+}

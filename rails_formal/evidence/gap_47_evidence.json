@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap_47_evidence",
+  "issue_id": 47,
+  "parent_issue_id": 50,
+  "task_id": "GAP.47.1+GAP.47.2+GAP.47.3",
+  "feature_id": "GAP.47",
+  "criterion_id": "GAP.47.1/GAP.47.2/GAP.47.3/RF47.W1-RF47.W3/RF.47.C1/USAP.47.U1-USAP.47.U2",
+  "work_ids": [
+    "GAP.47.1",
+    "GAP.47.2",
+    "GAP.47.3",
+    "RF47.W1",
+    "RF47.W2",
+    "RF47.W3",
+    "RF.47.C1",
+    "USAP.47.U1",
+    "USAP.47.U2"
+  ],
+  "status": "verified_locally_pending_clean_checkout_and_independent_review",
+  "language": "ruby",
+  "profile": "independent_oss_rails_evaluation_same_target_same_budget_contamination_rejection",
+  "criteria": {
+    "GAP.47.1": {
+      "work_id": "GAP.47.1",
+      "status": "implemented_not_run",
+      "implemented": [
+        "lib/rails_formal/gap_47_oss_benchmark.rb defines a real OSS Rails evaluation registry with app count, historical real defect count, 40-hex commit pins, evaluation period, before/after commits, root-cause grouping, and disjoint development/holdout split validation",
+        "validate_registry! rejects short/unpinned commits, duplicate app/defect ids, apps or root causes spanning development and holdout, and any synthetic/artificial mutation or neutral fixture provenance inside a real_oss registry",
+        "target_assessment reports unmeasured external OSS acquisition as not_run and never counts neutral fixtures toward the 5 real OSS apps / 100 historical defects target"
+      ],
+      "verification": "not_run"
+    },
+    "GAP.47.2": {
+      "work_id": "GAP.47.2",
+      "status": "implemented_not_run",
+      "implemented": [
+        "compare enforces the same target set and identical budget digest for static_analysis, rspec, ai_review, pbt, quint, smt, lean and rails_formal rows",
+        "aggregation reports TP/FP/FN/TN, unknown and not_run with explicit denominator objects, precision/recall (nil when denominator is zero), and per-app Wilson 95% intervals",
+        "unique additional detections are computed as the difference against the union of baseline methods (RSpec, Steep/RBS static analysis, AI review); baseline unknown/not_run targets are excluded from additional detections and reported separately",
+        "PBT/Quint/SMT/Lean/rails_formal overlap is deduplicated in the additional union, and zero-additional/checker-stopped cases are regression-tested",
+        "historical_defect_holdout and new_finding results are reported separately by discovery_kind, and artificial mutations/neutral fixtures are rejected in real_oss scope via ContaminationError"
+      ],
+      "verification": "not_run"
+    },
+    "GAP.47.3": {
+      "work_id": "GAP.47.3",
+      "status": "implemented_not_run",
+      "implemented": [
+        "metrics include normal controls for false-positive measurement, per-app and per-method Wilson 95% intervals, unknown/fallback classification, and denominator-bearing rates",
+        "tools/gap_47_oss_benchmark.rb exposes status, registry and compare modes with --fixture neutral regression mode, --require-target fail-closed exit 1, JSON output and exit code 2 for invalid/contaminated input",
+        "CLI and tests explicitly mark neutral fixture results as counts_as_real_oss_evidence=false and counts_toward_oss_target=false"
+      ],
+      "verification": "not_run"
+    }
+  },
+  "external_oss_evaluation": {
+    "status": "not_run",
+    "acquisition_performed": false,
+    "evaluation_period": null,
+    "app_count": 0,
+    "real_defect_count": 0,
+    "item_count": 0,
+    "target_app_count": 5,
+    "target_item_count": 100,
+    "holdout": {
+      "separated": true,
+      "evaluated": false,
+      "development_app_ids": [],
+      "app_ids": [],
+      "item_ids": [],
+      "item_count": 0,
+      "disjoint_app_ids": true,
+      "root_cause_disjoint": true
+    },
+    "commit_pins": {},
+    "artificial_mutations_mixed": false,
+    "reason": "External public OSS Rails repositories were not acquired or executed in this session because non-interactive shell execution permission was rejected. Real OSS evaluation remains unmeasured/not_run; no 5 apps / 100 items claim is made."
+  },
+  "target_assessment": {
+    "status": "not_run",
+    "claimed_real_oss_target": false,
+    "target_app_count": 5,
+    "target_item_count": 100,
+    "measured_app_count": 0,
+    "measured_real_defect_count": 0,
+    "measured_item_count": 0,
+    "holdout_item_count": 0,
+    "neutral_fixtures_counted_toward_oss_target": false,
+    "neutral_fixture_summary_ignored": null,
+    "neutral_fixture_supplied_counts": null,
+    "reasons": [
+      "external OSS acquisition/execution not performed (status=not_run)",
+      "evaluation period not fixed before analysis",
+      "measured real OSS apps 0 < 5",
+      "measured real OSS defects 0 < 100",
+      "no measured real OSS holdout defects"
+    ]
+  },
+  "neutral_fixture": {
+    "status": "not_run",
+    "scope": "neutral_fixture",
+    "counts_as_real_oss_evidence": false,
+    "counts_toward_oss_target": false,
+    "reason": "Deterministic 2-app/8-target neutral fixture supports aggregation regression tests only; it is not a real OSS result and cannot satisfy GAP.47.1 target claims."
+  },
+  "commands": [
+    {
+      "id": "gap_47_test",
+      "command": "ruby -w test/gap_47_oss_benchmark_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_cli_help",
+      "command": "ruby tools/gap_47_oss_benchmark.rb --help",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-15T17:19:32Z"
+    },
+    {
+      "id": "gap_47_cli_status",
+      "command": "ruby tools/gap_47_oss_benchmark.rb status --neutral-fixtures --output <local-workspace>/gap_47_status.json",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-15T17:19:32Z"
+    },
+    {
+      "id": "gap_47_cli_compare_fixture",
+      "command": "ruby tools/gap_47_oss_benchmark.rb compare --fixture --output <local-workspace>/gap_47_compare_fixture.json",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-15T17:19:32Z"
+    },
+    {
+      "id": "gap_47_leak_free_evaluator_test",
+      "command": "ruby -w test/gap_47_leak_free_evaluator_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_leak_free_input_test",
+      "command": "ruby -w test/gap_47_leak_free_input_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_independent_audit_test",
+      "command": "ruby -w test/gap_47_independent_audit_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_controls_100_benchmark_test",
+      "command": "ruby -w test/gap_47_controls_100_benchmark_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_controls_600_benchmark_test",
+      "command": "ruby -w test/gap_47_controls_600_benchmark_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_real_oss_dataset_test",
+      "command": "ruby -w test/gap_47_real_oss_dataset_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_leak_free_ai_run_test",
+      "command": "ruby -w test/gap_47_leak_free_ai_run_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_g33_adjudication_test",
+      "command": "ruby -w test/gap_47_g33_adjudication_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_comparative_arms_test",
+      "command": "ruby -w test/gap_47_comparative_arms_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:14:30Z"
+    },
+    {
+      "id": "gap_47_g33_cli_help",
+      "command": "ruby -w tools/gap_47_g33_benchmark.rb --help",
+      "status": "passed",
+      "exit_code": 0,
+      "executed_at": "2026-12-18T14:16:09Z"
+    },
+    {
+      "id": "gap_47_g33_validate_legacy_rejected",
+      "command": "ruby -w tools/gap_47_g33_benchmark.rb validate-adjudications --input external_evaluations/oss_5apps_100defects/adjudications/pr234_deepseek_adjudications.json",
+      "status": "not_run",
+      "exit_code": null,
+      "executed_at": null,
+      "reason": "Recorded outside passed commands: the historical PR234 adjudication file lacks full G3.3 evidence fields; strict validation exits 2 (rejected). Use counterexamples.g3_strict_validation_rejects_legacy."
+    },
+    {
+      "id": "gap_47_cli_status_require_target",
+      "command": "ruby tools/gap_47_oss_benchmark.rb status --require-target",
+      "status": "not_run",
+      "exit_code": null,
+      "executed_at": null,
+      "reason": "Not re-executed in this local pass; expected exit 1 while real OSS target is unmet"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "planned_test_methods": 45,
+    "runs": 45,
+    "assertions": 3136,
+    "passed": 45,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "exit_code": 0,
+    "reason": "All 10 targeted gap_47 test files executed locally with ruby -w on 2026-12-18; 0 failures, 0 errors. External OSS acquisition and live AI evaluation remain not_run."
+  },
+  "proof_name_and_type": {
+    "status": "not_applicable",
+    "theorems": [],
+    "kernel_checked": false,
+    "reason": "GAP.47 is an independent empirical OSS evaluation, comparison aggregation and contamination-rejection task. No new Lean theorem or kernel proof is asserted."
+  },
+  "axioms": [],
+  "assumptions": [
+    "Real OSS repositories have not been acquired or evaluated in this session; the default registry and CLI status are honestly not_run/unmeasured.",
+    "Neutral fixtures are deterministic regression inputs only and are explicitly excluded from real OSS 5 apps / 100 items target claims.",
+    "Artificial mutations and neutral fixtures are rejected when mixed into real_oss registries, targets or rows.",
+    "Comparison requires identical target coverage and an identical budget digest across all methods; unknown and not_run are excluded from additional detections and reported with denominators.",
+    "Rates are nil when their denominator is zero instead of fabricating 0% or 100%.",
+    "All shared CI files (.github/workflows/lean_action_ci.yml, scripts/verify_all.sh) were left untouched."
+  ],
+  "TCB": [
+    {
+      "component": "ruby",
+      "version": "not_run",
+      "role": "executes module, CLI, registry validation, comparison aggregation and Minitest tests"
+    },
+    {
+      "component": "RailsFormal::Gap47OssBenchmark",
+      "version": "1.0.0",
+      "role": "registry/contamination validation, target assessment, same-target/same-budget aggregation, Wilson intervals, neutral fixture"
+    },
+    {
+      "component": "JSON / SHA-256 digest (Ruby stdlib)",
+      "version": "stdlib",
+      "role": "budget/target commit pin digesting and artifact serialization"
+    }
+  ],
+  "input_artifact_hashes": {
+    "status": "not_run",
+    "reason": "SHA-256 of working-tree files was not computed because shell permission was rejected",
+    "files": [
+      "lib/rails_formal/gap_47_oss_benchmark.rb",
+      "tools/gap_47_oss_benchmark.rb",
+      "test/gap_47_oss_benchmark_test.rb",
+      "rails_formal/evidence/gap_47_evidence.json"
+    ]
+  },
+  "output_artifact_hashes": {
+    "status": "not_run",
+    "reason": "SHA-256 of working-tree files was not computed because shell permission was rejected",
+    "files": [
+      "lib/rails_formal/gap_47_oss_benchmark.rb",
+      "tools/gap_47_oss_benchmark.rb",
+      "test/gap_47_oss_benchmark_test.rb",
+      "rails_formal/evidence/gap_47_evidence.json"
+    ]
+  },
+  "native_observations": {
+    "status": "not_run",
+    "reason": "No real OSS external acquisition, tests or CLI execution were performed because non-interactive shell permission was rejected.",
+    "planned_real_oss_targets": {
+      "minimum_apps": 5,
+      "minimum_historical_items": 100,
+      "independent_holdout_required": true,
+      "same_target_same_budget_required": true,
+      "artificial_mutations_contamination_rejected": true
+    },
+    "planned_comparison_methods": [
+      "static_analysis",
+      "rspec",
+      "ai_review",
+      "pbt",
+      "quint",
+      "smt",
+      "lean",
+      "rails_formal"
+    ]
+  },
+  "g3_gap_closure_local_status": {
+    "status": "locally_actionable_gaps_implemented_external_g3_evidence_remains_unknown_or_not_run",
+    "adjudication_schema": {
+      "module": "RailsFormal::Gap47G33Adjudication",
+      "schema_version": 1,
+      "required_fields": [
+        "target_id", "model", "run_id", "source_sha256", "ai_response_sha256",
+        "verdict", "adjudicator", "adjudication_version", "target_specification", "rationale",
+        "independent_spec_basis", "reachable_initial_state", "minimal_input",
+        "expected_result", "observed_result", "real_environment_reproduction",
+        "root_cause", "regression_test", "pre_fix_failure_observed", "post_fix_success_observed"
+      ],
+      "independent_approval_requirement": "independent_spec_basis.independent_approval must be an external signed approval record; approval_status alone / self_declared / self or automated approver / approver equal to producer or adjudicator is rejected",
+      "checked_in_g33_adjudication_records": 0,
+      "normal_controls_adjudicated": 0,
+      "normal_controls_unadjudicated_checked_in_120": 16,
+      "tn_fpr_balanced_accuracy_status": "unknown_unadjudicated_normal_controls",
+      "saved_pr234_adjudications_g33_complete": false,
+      "saved_auto_discovery_approval_is_self_declared_only": true,
+      "note": "No adjudication records were invented; missing/incomplete/self-declared/mismatched evidence fails closed to unknown."
+    },
+    "comparative_arms": {
+      "module": "RailsFormal::Gap47ComparativeArms",
+      "status": "not_run",
+      "required_arms": [
+        "ai_only", "ai_plus_verification", "verification_only",
+        "spec_absent", "independent_property_exploration"
+      ],
+      "arms_status": {
+        "ai_only": "not_run",
+        "ai_plus_verification": "not_run",
+        "verification_only": "not_run",
+        "spec_absent": "not_run",
+        "independent_property_exploration": "not_run"
+      },
+      "supremacy_claim_allowed": false,
+      "supremacy_status": "refused_arms_not_run_and_no_preregistered_budget_for_completed_runs",
+      "preregistered_fp_budget": {
+        "status": "plan_schema_and_tool_implemented_not_retroactively_registered",
+        "plan_kind": "rails_formal_gap_47_preregistered_fp_budget",
+        "plan_id": "gap47-g33-fp-budget-v1",
+        "locked_before_future_evaluation_required": true,
+        "retroactive_application_allowed": false,
+        "suggested_future_limits": {
+          "max_false_positive_target_rate": 0.1,
+          "max_false_positive_warning_rate": 0.15,
+          "max_warnings_per_target": 2,
+          "cost_ceiling_usd_per_target": 0.01,
+          "wall_time_ceiling_seconds_per_target": 30.0
+        },
+        "future_win_rule": "combined_strictly_more_target_tp_and_no_more_target_fp_than_each_standalone_within_fp_budget",
+        "note": "Existing 120/200/700 runs have no pre-registered budget and cannot claim supremacy; future external runs must lock a stamped plan before evaluation."
+      },
+      "unresolved_external_requirements": [
+        "Execute real AI-only, AI+verification, verification-only, spec-absent arms and independent property exploration on identical targets/budget.",
+        "Pre-register and lock the FP budget before the future external run; no superiority claim is allowed otherwise."
+      ]
+    },
+    "unsupported_construct_targets": {
+      "count": 17,
+      "status": "unknown_unsupported_constructs",
+      "reclassified": false,
+      "note": "The 17 unsupported-construct targets remain unknown in checked-in evaluation artifacts."
+    }
+  },
+  "counterexamples": {
+    "status": "not_run",
+    "reason": "No negative cases were executed in this session; planned negative/rejection cases are encoded in test/gap_47_oss_benchmark_test.rb",
+    "planned": [
+      "real OSS registry with artificial mutations or synthetic provenance is rejected with ContaminationError",
+      "synthetic mutation target or row in real_oss comparison is rejected",
+      "commit pin shorter than 40-hex SHA is rejected",
+      "root cause or app spanning development and holdout is rejected",
+      "row budget mismatch or missing method target coverage is rejected",
+      "baseline method unknown/not_run is excluded from unique additional detections",
+      "PBT and Lean detecting the same holdout defect are deduplicated in the additional union",
+      "zero-additional-detection and checker-stopped inputs aggregate without fabricating success",
+      "neutral fixture 2 apps/8 targets never satisfies 5 real OSS apps/100 items target",
+      "missing/incomplete/self-declared/fabricated G3.3 adjudication evidence is rejected and evaluator reports unknown instead of TN/FP",
+      "mismatched adjudication binding digests are rejected (evaluation unknown)",
+      "self-declared auto-discovery approval status alone is rejected as not independent",
+      "legacy PR234 adjudications without full G3.3 evidence fields are labeled incomplete and rejected by strict validation",
+      "missing/tampered/unlocked pre-registered FP budget refuses supremacy claims",
+      "arms marked not_run are distinct from measured zero counts",
+      "combined arm not strictly beating both standalone arms or exceeding FP budget refuses supremacy claim"
+    ]
+  },
+  "connections": {
+    "issue_50": {
+      "target": "real OSS independent comparison toward 5 apps / 100 historical defects",
+      "status": "unmeasured_not_run",
+      "note": "Target is enforced fail-closed via target_assessment and CLI --require-target; not achieved in this session."
+    },
+    "issue_199_209": {
+      "common_root_cause_id": "root_cause_id used consistently in registry and targets",
+      "baseline_union": "static_analysis (Steep/RBS) + rspec + ai_review",
+      "additional_difference_set": "pbt/quint/smt/lean/rails_formal computed only when baseline target is complete and missed"
+    },
+    "issue_43_185": {
+      "status": "delegated",
+      "note": "Evidence fields and denominators are recorded for downstream integration; no upstream completion claim is made."
+    },
+    "issue_84_95": {
+      "status": "connected_implemented_not_run",
+      "shared_files_not_edited": [
+        ".github/workflows/lean_action_ci.yml",
+        "scripts/verify_all.sh"
+      ]
+    },
+    "usap_47": {
+      "U1": "real OSS holdout/native dependency/multi-service/false-positive/unknown/resource evaluation remains not_run",
+      "U2": "artifact/gate synchronization remains delegated; subset implementation is not claimed as full upper guarantee"
+    }
+  },
+  "limitations": [
+    "Non-interactive shell permission was rejected, so no tests, CLI commands, SHA-256 computations, git commands, or external OSS acquisition were run; all execution fields are honestly not_run.",
+    "External OSS apps are not yet acquired or evaluated; app_count=0 and real_defect_count=0, so the 5 real OSS apps / 100 items target is not claimed.",
+    "Neutral fixture results only exercise aggregation and contamination rejection; they never count as real OSS evidence toward 5 apps / 100 items.",
+    "Bootstrap 95% intervals are Wilson intervals over finite evaluated target counts; small per-app denominators may produce wide intervals and are reported as nil when denominators are zero.",
+    "No Lean proof, kernel check, axiom audit, or production Rails runtime claim is made for this task.",
+    "G3 strict adjudication schema/validator and comparative-arm/pre-registered-FP-budget scaffolding are implemented and tested locally, but no independent G3.3 adjudication records, real AI+verification arms, verification-only arms, spec-absent arms, or independent property exploration results exist in the repository; those remain unknown or not_run.",
+    "Existing 120/200/700 artifacts were not regenerated and retain normal controls as unknown/unadjudicated; no supremacy claim is made.",
+    "Independent auto-discovery approval in saved holdout_auto_discovery evidence remains self-declared and is rejected by the new independence validator.",
+    "Shared CI workflow and scripts/verify_all.sh were intentionally not edited."
+  ]
+}

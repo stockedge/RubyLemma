@@ -1,0 +1,50 @@
+name = "lean_ruby"
+version = "0.1.0"
+defaultTargets = ["LeanRuby", "Examples", "ImportedExamples", "ML50", "lean_ruby", "lean_oracle"]
+testDriver = "lean_oracle"
+
+# Lake does not track `include_str` files, so LeanRuby.Emit.Runtime would keep the old runtime text
+# after an edit of lean_runtime.rb. `needs` (not `extraDepTargets`, whose input_file trace is
+# dropped) mixes the file hash into every LeanRuby module trace, so an edit rebuilds the library.
+[[input_file]]
+name = "lean_runtime_rb"
+path = "LeanRuby/Emit/lean_runtime.rb"
+
+[[lean_lib]]
+name = "LeanRuby"
+needs = ["lean_runtime_rb"]
+
+[[lean_lib]]
+name = "Examples"
+
+[[lean_lib]]
+name = "Rails"
+
+[[lean_lib]]
+name = "ML50"
+srcDir = "formal"
+
+# Lean generated from Ruby by `lean_ruby import-ruby`, with the hand-written proofs about it.
+[[lean_lib]]
+name = "ImportedExamples"
+
+# The public ruby-lean execution semantics are vendored as a source snapshot
+# from stockedge/ruby-lean's codex/lean-4.36.0 branch. This package contains
+# only generic language and runtime sources, not application repositories.
+# Keeping this path dependency local makes the semantic bridge reproducible
+# without mutating lakefile.toml during builds.
+[[require]]
+name = "rubylean"
+path = "vendor/ruby-lean/ruby-lean"
+
+[[lean_lib]]
+name = "RubyLeanBridge"
+roots = ["RubyLeanBridge"]
+
+[[lean_exe]]
+name = "lean_ruby"
+root = "Main"
+
+[[lean_exe]]
+name = "lean_oracle"
+root = "test.lean_oracle"

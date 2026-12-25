@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/proof_carrying.json",
+  "artifact_sha256": "0b0829d39dcdcbfdf683ec9fa3c34c8fdcb4bdfbd3777f213b17c725b1c0a476",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/proof_carrying.json",
+    "artifact_sha256": "0b0829d39dcdcbfdf683ec9fa3c34c8fdcb4bdfbd3777f213b17c725b1c0a476",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/proof_carrying_test.rb",
+    "commit": "9c68d839dbc314a8bd2d7f5efa16850222170aa1",
+    "exit_code": 0,
+    "input": "test/proof_carrying_test.rb",
+    "input_sha256": "4352ee793dba3a9861d824c0a8f2164d4876d45601337e125360bb84615fdf60",
+    "dependencies": {
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b",
+      "rails_formal/assurance/theorem_evidence.json": "2d5a1aed08cf0c9bd09a94441defcf3523dd93f20b3cb6d960ea92cef17679ca",
+      "tools/extract_theorem_evidence.lean": "8c75d6c11e5ed1e92b04457b95095ae2c237237dc43e4a59bccb858286ba9421",
+      "tools/extract_theorem_evidence.rb": "c32bc777dbce31139fb04e1a30bbe0dbec18a27546f2f78e472a09aa44da4e6f"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 30,
+      "assertions": 357,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "BQuv1t55KjLf192JnqH3Cl/NvuzleWvqztdY0eCKJHrdDdSKC+RgeP8LS4bMExKy09qtPGVyfE1qWVEP2cy9Bw=="
+}

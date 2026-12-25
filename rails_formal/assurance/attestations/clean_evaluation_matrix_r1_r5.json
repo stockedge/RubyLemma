@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json",
+  "artifact_sha256": "5ef19372fad710f20ffdf79d124967cc475354372d9b9b701f00edc87b2a2f8f",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json",
+    "artifact_sha256": "5ef19372fad710f20ffdf79d124967cc475354372d9b9b701f00edc87b2a2f8f",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/evaluation_matrix_r1_r5_test.rb",
+    "commit": "ab4113c3b6b4347c24e7f1a8ac863fd89c9414b5",
+    "exit_code": 0,
+    "input": "test/evaluation_matrix_r1_r5_test.rb",
+    "input_sha256": "b0da521ce491d8fe4ddb31a5a0bdc4deacc830b83e06ff8952fd0e14b65708ad",
+    "dependencies": {
+      "lib/rails_formal/evaluation_matrix.rb": "991ece64c2aaa6f4ced0ceba1276fc6286bde91646673ac1ff3448b8105ae23e",
+      "test/support/evaluation_fixture.rb": "04972d2a5766f739e4600808f8c00e6e4119195f31616189eda62d3719f70114",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "lakefile.toml": "95c7108becd28578c7b8e7a218458584b053ac1ccd39f30ac9dd9e723f72104a"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 10,
+      "assertions": 103,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "OS6NqfQEQm+ytUU0zF3QeTIGvtjL6Rnlb0wchqTQv6WG3hDBCpun08NoA35rXgF/RsXADvojSh0Y6B0lkObhBw=="
+}

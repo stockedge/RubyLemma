@@ -1,0 +1,9 @@
+> [1/3] Checking whether the inductive invariant '__updr_obligation_candidate' holds in the initial state(s) defined by 'init'...
+> [2/3] Checking whether 'step' preserves the inductive invariant '__updr_obligation_candidate'...
+> [3/3] Checking whether the inductive invariant '__updr_obligation_candidate' implies 'mutually_exclusive'...
+An example execution:
+
+[State 0] { aborted: true, active: true, committed: true }
+
+[violation] Found an issue (16380ms).
+error: mutually_exclusive fails in a state where the inductive invariant holds

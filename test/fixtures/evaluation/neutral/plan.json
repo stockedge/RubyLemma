@@ -1,0 +1,644 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_neutral_execution_plan",
+  "note": "Holdout vectors are independent of the seeded PBT generator. Mutants are textual variants used only to measure detection sensitivity; they are not production defects.",
+  "apps": [
+    {
+      "id": "neutral-authorization",
+      "category": "authorization",
+      "path": "test/fixtures/evaluation/neutral/authorization.rb",
+      "module": "NeutralAuthorization",
+      "method": "decide",
+      "keyword": true,
+      "holdout_provenance": "Hand-authored independent holdout vectors covering archived, role, department, and action boundaries.",
+      "holdout": [
+        {
+          "id": "auth-1",
+          "args": [
+            ":admin",
+            "hr",
+            "hr",
+            false,
+            ":read"
+          ],
+          "expected": true
+        },
+        {
+          "id": "auth-2",
+          "args": [
+            ":admin",
+            "hr",
+            "eng",
+            true,
+            ":approve"
+          ],
+          "expected": false
+        },
+        {
+          "id": "auth-3",
+          "args": [
+            ":manager",
+            "hr",
+            "hr",
+            false,
+            ":read"
+          ],
+          "expected": true
+        },
+        {
+          "id": "auth-4",
+          "args": [
+            ":manager",
+            "hr",
+            "eng",
+            false,
+            ":read"
+          ],
+          "expected": false
+        },
+        {
+          "id": "auth-5",
+          "args": [
+            ":member",
+            "hr",
+            "hr",
+            false,
+            ":read"
+          ],
+          "expected": true
+        },
+        {
+          "id": "auth-6",
+          "args": [
+            ":member",
+            "hr",
+            "hr",
+            false,
+            ":approve"
+          ],
+          "expected": false
+        },
+        {
+          "id": "auth-7",
+          "args": [
+            ":guest",
+            "hr",
+            "hr",
+            false,
+            ":read"
+          ],
+          "expected": false
+        },
+        {
+          "id": "auth-8",
+          "args": [
+            ":admin",
+            "hr",
+            "eng",
+            true,
+            ":read"
+          ],
+          "expected": true
+        }
+      ],
+      "mutants": [
+        {
+          "id": "auth-m1",
+          "find": "return false if archived && action != :read",
+          "replace": "return false if archived && action == :read"
+        },
+        {
+          "id": "auth-m2",
+          "find": "when :member then own_department == resource_department && action == :read",
+          "replace": "when :member then own_department == resource_department && (action == :read || action == :delete)"
+        },
+        {
+          "id": "auth-m3",
+          "find": "when :manager then own_department == resource_department",
+          "replace": "when :manager then true"
+        }
+      ],
+      "z3_app": "authorization",
+      "lean_theorems": [
+        "NeutralEval.admin_can_read",
+        "NeutralEval.archived_non_read_is_denied",
+        "NeutralEval.member_cannot_approve"
+      ]
+    },
+    {
+      "id": "neutral-calculation",
+      "category": "calculation",
+      "path": "test/fixtures/evaluation/neutral/calculation.rb",
+      "module": "NeutralCalculation",
+      "method": "prorate",
+      "keyword": false,
+      "holdout_provenance": "Hand-authored independent boundary vectors for zero, full, partial, and empty periods.",
+      "holdout": [
+        {
+          "id": "calc-1",
+          "args": [
+            1000,
+            1,
+            3
+          ],
+          "expected": 333
+        },
+        {
+          "id": "calc-2",
+          "args": [
+            1000,
+            3,
+            3
+          ],
+          "expected": 1000
+        },
+        {
+          "id": "calc-3",
+          "args": [
+            1000,
+            0,
+            3
+          ],
+          "expected": 0
+        },
+        {
+          "id": "calc-4",
+          "args": [
+            0,
+            2,
+            5
+          ],
+          "expected": 0
+        },
+        {
+          "id": "calc-5",
+          "args": [
+            7,
+            2,
+            7
+          ],
+          "expected": 2
+        },
+        {
+          "id": "calc-6",
+          "args": [
+            100,
+            50,
+            100
+          ],
+          "expected": 50
+        }
+      ],
+      "mutants": [
+        {
+          "id": "calc-m1",
+          "find": "(total_cents * used_days) / period_days",
+          "replace": "(total_cents * used_days) * period_days"
+        },
+        {
+          "id": "calc-m2",
+          "find": "used_days > period_days",
+          "replace": "used_days >= period_days"
+        },
+        {
+          "id": "calc-m3",
+          "find": "total_cents - prorate(total_cents, used_days, period_days)",
+          "replace": "total_cents - prorate(total_cents, used_days, period_days) + 1"
+        }
+      ],
+      "z3_app": "calculation",
+      "lean_theorems": [
+        "NeutralEval.prorate_le_total"
+      ]
+    },
+    {
+      "id": "neutral-approval",
+      "category": "approval",
+      "path": "test/fixtures/evaluation/neutral/approval.rb",
+      "module": "NeutralApproval",
+      "method": "approve?",
+      "keyword": true,
+      "holdout_provenance": "Hand-authored independent approval vectors with separate requester, approver, block, and limit boundaries.",
+      "holdout": [
+        {
+          "id": "appr-1",
+          "args": [
+            1,
+            2,
+            100,
+            100,
+            false
+          ],
+          "expected": true
+        },
+        {
+          "id": "appr-2",
+          "args": [
+            1,
+            1,
+            100,
+            100,
+            false
+          ],
+          "expected": false
+        },
+        {
+          "id": "appr-3",
+          "args": [
+            1,
+            2,
+            100,
+            100,
+            true
+          ],
+          "expected": false
+        },
+        {
+          "id": "appr-4",
+          "args": [
+            1,
+            2,
+            101,
+            100,
+            false
+          ],
+          "expected": false
+        },
+        {
+          "id": "appr-5",
+          "args": [
+            1,
+            2,
+            0,
+            0,
+            false
+          ],
+          "expected": true
+        },
+        {
+          "id": "appr-6",
+          "args": [
+            3,
+            2,
+            50,
+            49,
+            false
+          ],
+          "expected": false
+        }
+      ],
+      "mutants": [
+        {
+          "id": "appr-m1",
+          "find": "return false if blocked",
+          "replace": "return true if blocked"
+        },
+        {
+          "id": "appr-m2",
+          "find": "requester_id == approver_id",
+          "replace": "requester_id != approver_id"
+        },
+        {
+          "id": "appr-m3",
+          "find": "amount_cents <= limit_cents",
+          "replace": "amount_cents < limit_cents"
+        }
+      ],
+      "z3_app": "approval",
+      "lean_theorems": [
+        "NeutralEval.blocked_is_denied",
+        "NeutralEval.self_approval_is_denied",
+        "NeutralEval.approved_within_limit"
+      ]
+    },
+    {
+      "id": "neutral-sync",
+      "category": "sync",
+      "path": "test/fixtures/evaluation/neutral/sync.rb",
+      "module": "NeutralSync",
+      "method": "resolve",
+      "keyword": false,
+      "normalize": "resolution",
+      "holdout_provenance": "Hand-authored independent version-order vectors including same, remote-newer, stale local, and conflict outcomes.",
+      "holdout": [
+        {
+          "id": "sync-1",
+          "args": [
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              20
+            ],
+            0
+          ],
+          "expected": [
+            "in_sync",
+            10,
+            1
+          ]
+        },
+        {
+          "id": "sync-2",
+          "args": [
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              20
+            ],
+            0
+          ],
+          "expected": [
+            "remote_wins",
+            20,
+            2
+          ]
+        },
+        {
+          "id": "sync-3",
+          "args": [
+            [
+              2,
+              10
+            ],
+            [
+              1,
+              20
+            ],
+            3
+          ],
+          "expected": [
+            "local_wins",
+            10,
+            2
+          ]
+        },
+        {
+          "id": "sync-4",
+          "args": [
+            [
+              2,
+              10
+            ],
+            [
+              1,
+              20
+            ],
+            1
+          ],
+          "expected": [
+            "conflict",
+            null,
+            2
+          ]
+        },
+        {
+          "id": "sync-5",
+          "args": [
+            [
+              0,
+              5
+            ],
+            [
+              3,
+              9
+            ],
+            0
+          ],
+          "expected": [
+            "remote_wins",
+            9,
+            3
+          ]
+        },
+        {
+          "id": "sync-6",
+          "args": [
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            4
+          ],
+          "expected": [
+            "in_sync",
+            8,
+            4
+          ]
+        }
+      ],
+      "mutants": [
+        {
+          "id": "sync-m1",
+          "find": "Resolution.new(status: :remote_wins, value: remote.fetch(:value), version: remote.fetch(:version))",
+          "replace": "Resolution.new(status: :remote_wins, value: local.fetch(:value), version: remote.fetch(:version))"
+        },
+        {
+          "id": "sync-m2",
+          "find": "elsif remote.fetch(:version) < base_version",
+          "replace": "elsif remote.fetch(:version) <= base_version"
+        },
+        {
+          "id": "sync-m3",
+          "find": "Resolution.new(status: :conflict, value: nil, version: local.fetch(:version))",
+          "replace": "Resolution.new(status: :conflict, value: local.fetch(:value), version: local.fetch(:version))"
+        }
+      ],
+      "z3_app": "sync",
+      "lean_theorems": [
+        "NeutralEval.same_version_is_in_sync",
+        "NeutralEval.newer_remote_wins",
+        "NeutralEval.conflict_has_no_value"
+      ]
+    },
+    {
+      "id": "neutral-billing",
+      "category": "billing",
+      "path": "test/fixtures/evaluation/neutral/billing.rb",
+      "module": "NeutralBilling",
+      "method": "line_total_cents",
+      "keyword": true,
+      "holdout_provenance": "Hand-authored independent cent-level rounding, full-discount, and zero-price vectors.",
+      "holdout": [
+        {
+          "id": "bill-1",
+          "args": [
+            100,
+            2,
+            0
+          ],
+          "expected": 200
+        },
+        {
+          "id": "bill-2",
+          "args": [
+            100,
+            2,
+            10000
+          ],
+          "expected": 0
+        },
+        {
+          "id": "bill-3",
+          "args": [
+            100,
+            2,
+            2500
+          ],
+          "expected": 150
+        },
+        {
+          "id": "bill-4",
+          "args": [
+            999,
+            1,
+            3333
+          ],
+          "expected": 667
+        },
+        {
+          "id": "bill-5",
+          "args": [
+            0,
+            5,
+            5000
+          ],
+          "expected": 0
+        },
+        {
+          "id": "bill-6",
+          "args": [
+            12345,
+            7,
+            1234
+          ],
+          "expected": 75752
+        }
+      ],
+      "mutants": [
+        {
+          "id": "bill-m1",
+          "find": "gross - discount",
+          "replace": "gross + discount"
+        },
+        {
+          "id": "bill-m2",
+          "find": "(gross * discount_bps) / 10_000",
+          "replace": "(gross * discount_bps) / 1_000"
+        },
+        {
+          "id": "bill-m3",
+          "find": "discount_bps.between?(0, 10_000)",
+          "replace": "discount_bps.between?(0, 5_000)"
+        }
+      ],
+      "z3_app": "billing",
+      "lean_theorems": [
+        "NeutralEval.discount_leaves_nonnegative_total",
+        "NeutralEval.total_plus_discount"
+      ]
+    },
+    {
+      "id": "neutral-concurrency",
+      "category": "concurrency",
+      "path": "test/fixtures/evaluation/neutral/concurrency.rb",
+      "module": "NeutralConcurrency",
+      "method": "commit?",
+      "keyword": true,
+      "holdout_provenance": "Hand-authored independent optimistic-version and seat-capacity boundary vectors.",
+      "holdout": [
+        {
+          "id": "conc-1",
+          "args": [
+            3,
+            3,
+            5,
+            3
+          ],
+          "expected": true
+        },
+        {
+          "id": "conc-2",
+          "args": [
+            3,
+            2,
+            5,
+            3
+          ],
+          "expected": false
+        },
+        {
+          "id": "conc-3",
+          "args": [
+            3,
+            3,
+            5,
+            6
+          ],
+          "expected": false
+        },
+        {
+          "id": "conc-4",
+          "args": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected": true
+        },
+        {
+          "id": "conc-5",
+          "args": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "expected": true
+        },
+        {
+          "id": "conc-6",
+          "args": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "expected": false
+        }
+      ],
+      "mutants": [
+        {
+          "id": "conc-m1",
+          "find": "return false unless current_version == expected_version",
+          "replace": "return false if current_version == expected_version"
+        },
+        {
+          "id": "conc-m2",
+          "find": "requested <= seats_left",
+          "replace": "requested < seats_left"
+        },
+        {
+          "id": "conc-m3",
+          "find": "return false if requested.negative?",
+          "replace": "return true if requested.negative?"
+        }
+      ],
+      "z3_app": "concurrency",
+      "lean_theorems": [
+        "NeutralEval.version_mismatch_is_rejected",
+        "NeutralEval.accepted_request_fits"
+      ]
+    }
+  ]
+}

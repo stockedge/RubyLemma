@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-authorization",
+  "application_revision": "neutral-fixture-v1",
+  "method": "model",
+  "mode": "without_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "z3",
+    "version": null
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--app",
+    "neutral-authorization",
+    "--method",
+    "model",
+    "--mode",
+    "without_translation"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/authorization.rb",
+    "path": "test/fixtures/evaluation/neutral/authorization.rb",
+    "sha256": "48a9558a92cb576551cfe97cdd26c4f38a5728ffff38982aa5cce16d0f69f7c8"
+  },
+  "holdout": {
+    "id": "neutral-authorization-holdout",
+    "sha256": "6081f96cd8355c580247513e43e8a1a32349f8d082a3dd39144f6312e40a2afc"
+  },
+  "mutants": [
+    "auth-m1",
+    "auth-m2",
+    "auth-m3"
+  ],
+  "runs": [],
+  "result_sha256": "9ac9d14f860c5ad85716331f5fb79510bb27c2c4878e7b030d61b84e21e6674f"
+}

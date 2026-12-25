@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "issue": 15,
+  "target_subset": {
+    "state": "LeanRuby.Effect.State over TransactionState Rails.ApplicationWorld.State",
+    "return": "TargetResult.ok with a Level 1 Core value",
+    "exception": "TargetResult.err; a transaction rolls back before the exception leaves the block",
+    "ordered_effects": "LeanRuby.Effect.Event list, appended in execution order",
+    "fuel": "evalTargetStmt consumes one step per read/exec/transaction boundary; outOfFuel is a separate outcome"
+  },
+  "prism_extraction": {
+    "artifact": "rails_example/formal/extracted_target_ast.json",
+    "tool": "tools/generate_effect_target_lean.rb",
+    "extractor": "lib/rails_formal/effect_target_extractor.rb",
+    "source": "rails_example/app/controllers/rails_leave_requests_controller.rb",
+    "source_sha256": "10e37f537cbd3ae1f1c7c6b2a73800e7d2322a91cff161b2cb2d8541d5f3ee75",
+    "generated_lean": "Rails/ExtractedEffectTarget.lean",
+    "bridge_module": "Rails.EffectTargetBridge",
+    "bridge_theorems": [
+      "Rails.EffectTargetBridge.extractedCreateTarget_eq_targetCreateProgram",
+      "Rails.EffectTargetBridge.extractedApproveTarget_eq_targetApproveProgram",
+      "Rails.EffectTargetBridge.extractedCreateTarget_runs_as_target",
+      "Rails.EffectTargetBridge.extractedApproveTarget_runs_as_target"
+    ],
+    "scope": "Bounded create/approve shape: ordered reads, transaction, insert/update/audit writes, authorization/replay/balance guards, status returns, and unchanged target fuel semantics."
+  },
+  "runtime_evidence": {
+    "artifact": "rails_example/test/effect_boundary_probe.rb",
+    "provenance": "live_rails_sqlite",
+    "status": "passed",
+    "scope": "before_action, rescue_from, input validation, association scoping/restrict, transaction rollback, savepoint rollback, after_commit, and the unmodeled job boundary"
+  },
+  "boundaries": [
+    {
+      "kind": "callback",
+      "construct": "before_action :authenticate_example_user!",
+      "classification": "modeled_at_controller_boundary",
+      "lean_binding": "Rails.EffectBridge.railsAuthCore_sound",
+      "runtime_observation": "before_action_unauthorized",
+      "note": "Authentication is represented by the actor id check in the effect program; Rails callback ordering itself is not in the target subset."
+    },
+    {
+      "kind": "callback",
+      "construct": "rescue_from ActiveRecord::RecordNotFound / IdempotencyConflictError",
+      "classification": "modeled_as_response_classification",
+      "lean_binding": "Rails.EffectBridge.railsApproveEffectProgram_refines_concreteSystem",
+      "runtime_observation": "rescue_from_record_not_found",
+      "note": "The 404/409 response branches are abstracted; arbitrary rescue handlers are outside the subset."
+    },
+    {
+      "kind": "callback",
+      "construct": "after_commit / after_rollback",
+      "classification": "modeled_abstractly",
+      "lean_binding": "Rails.TransactionSemantics.after_commit_outer_only_after_savepoint_rollback",
+      "runtime_observation": "after_commit_commit_only",
+      "note": "Callbacks are names fired exactly once on outermost commit; their Ruby bodies and job enqueueing are not modeled."
+    },
+    {
+      "kind": "validation",
+      "construct": "StrictNat.parse / REQUEST_KEY_PATTERN",
+      "classification": "modeled_pure_guard",
+      "lean_binding": "Rails.RelationalSqlRefinement.execSqlStmt_preserves_dbValid",
+      "runtime_observation": "validation_requested_days",
+      "note": "Input validation is a pure guard; the DB constraint check is separate and enforced by execSqlStmt."
+    },
+    {
+      "kind": "validation",
+      "construct": "ActiveRecord model validations",
+      "classification": "unmodeled_fail_closed",
+      "blocker": "model validation callbacks are not lowered; only the explicit checks in the controller and the DB constraints are modeled",
+      "runtime_observation": "validation_idempotency_key",
+      "note": "ModelValidation is proved insufficient to enforce PK/FK/unique constraints (modelValidation_does_not_enforce_primary_key)."
+    },
+    {
+      "kind": "association",
+      "construct": "has_many :leave_request_records / belongs_to :employee",
+      "classification": "modeled_as_query_subset",
+      "lean_binding": "Rails.RelationalSqlRefinement.activeRecordQuery_lowering_preserves_result",
+      "runtime_observation": "association_scoping_and_restrict",
+      "note": "Only filter/join/exists/count over the two tables is admitted; arbitrary association extensions and N+1 behavior are not."
+    },
+    {
+      "kind": "association",
+      "construct": "dependent: :restrict_with_exception",
+      "classification": "unmodeled_fail_closed",
+      "blocker": "cascade/restrict delete semantics are not in the target SQL subset",
+      "runtime_observation": "association_scoping_and_restrict"
+    },
+    {
+      "kind": "transaction",
+      "construct": "EmployeeRecord.transaction / owner.lock! / request.lock!",
+      "classification": "modeled_abstractly",
+      "lean_binding": "Rails.RelationalSqlRefinement.lockedConcurrent_refines_sequential",
+      "runtime_observation": "transaction_rollback_on_injected_failure",
+      "additional_runtime_observation": "row_lock_blocks_second",
+      "note": "Row-lock serialization is proved for the two-worker abstract protocol; PostgreSQL lock-manager behavior is checked by the external probe (see concurrency_evidence.json), not inferred from SQLite."
+    },
+    {
+      "kind": "transaction",
+      "construct": "savepoint / nested transaction / rollback",
+      "classification": "modeled_abstractly",
+      "lean_binding": "Rails.TransactionSemantics.savepoint_rollback_keeps_outer_writes",
+      "runtime_observation": "savepoint_rollback_keeps_outer_write",
+      "note": "Nested transaction(requires_new: true) is modeled as a savepoint."
+    },
+    {
+      "kind": "transaction",
+      "construct": "exception inside EmployeeRecord.transaction",
+      "classification": "modeled_abstractly",
+      "lean_binding": "Rails.TransactionSemantics.unrescued_exception_rollback_publishes_nothing",
+      "runtime_observation": "transaction_rollback_on_injected_failure",
+      "note": "An injected audit failure rolls back the approval and leaves leave_used unchanged."
+    },
+    {
+      "kind": "job",
+      "construct": "enqueueJob",
+      "classification": "unmodeled_fail_closed",
+      "blocker": "strictTransactionHandler rejects httpGet, readClock, and enqueueJob without mutating the store",
+      "runtime_observation": "job_enqueue_unmodeled"
+    }
+  ]
+}

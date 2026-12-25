@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_equivalence_claim",
+  "property": "neutral_business_total",
+  "target_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "spec": {
+    "module": "Examples.NeutralBusiness",
+    "source": "Examples/NeutralBusiness.lean",
+    "sha256": "ae0a081b21405631560d84bffc6b973e2076d82a6ad2a887fe8bdb933576533a",
+    "function": "Examples.NeutralBusiness.specTotal"
+  },
+  "implementation": {
+    "module": "Examples.NeutralBusiness",
+    "source": "Examples/NeutralBusiness.lean",
+    "sha256": "ae0a081b21405631560d84bffc6b973e2076d82a6ad2a887fe8bdb933576533a",
+    "function": "Examples.NeutralBusiness.implTotal",
+    "ast": {
+      "format": "lean_named_definitions",
+      "function": "Examples.NeutralBusiness.implTotal"
+    }
+  },
+  "theorem": {
+    "name": "Examples.NeutralBusiness.specTotal_eq_implTotal",
+    "module": "Examples.NeutralBusiness",
+    "source": "Examples/NeutralBusiness.lean",
+    "sha256": "ae0a081b21405631560d84bffc6b973e2076d82a6ad2a887fe8bdb933576533a"
+  },
+  "semantics": {
+    "kind": "total_function_equality",
+    "version": 1,
+    "observation_scope": "all_inputs",
+    "binder": "o",
+    "allowed_inputs": {
+      "kind": "all_values_of_type",
+      "type": "Examples.NeutralBusiness.Order"
+    },
+    "observations": [
+      {
+        "name": "net_total",
+        "spec_function": "Examples.NeutralBusiness.specTotal",
+        "implementation_function": "Examples.NeutralBusiness.implTotal",
+        "result_type": "Nat"
+      }
+    ],
+    "assumptions": []
+  },
+  "kernel": {
+    "mode": "embedded_source"
+  }
+}

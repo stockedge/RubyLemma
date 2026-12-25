@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_ml50_criterion_contracts",
+  "authored_at": "2026-12-13",
+  "authored_by": "ML50-07 foundation",
+  "source": "Independent ML50 contracts; the evidence ledger binds their SHA-256 and cannot change them silently.",
+  "languages": {
+    "ruby": {
+      "runtime": "ruby",
+      "supported_directions": [
+        "source_to_model",
+        "model_to_source"
+      ]
+    },
+    "python": {
+      "runtime": "python",
+      "supported_directions": [
+        "source_to_model",
+        "model_to_source"
+      ]
+    },
+    "go": {
+      "runtime": "go",
+      "supported_directions": [
+        "source_to_model",
+        "model_to_source"
+      ]
+    },
+    "typescript": {
+      "runtime": "typescript",
+      "supported_directions": [
+        "source_to_model",
+        "model_to_source"
+      ]
+    }
+  },
+  "criteria": {
+    "ML50.RUBY.S2M.C1": {
+      "language": "ruby",
+      "direction": "source_to_model",
+      "property": "ruby.import_soundness",
+      "proposition": "Every ruby source accepted by the ML50 adapter has a versioned IR term whose observable results match the source runtime on the declared subset.",
+      "proposition_sha256": "e374e0d92ed0c3ba22fabeec92919bc041fe4fe9e493239cec130042e3d553a2",
+      "required_evidence": [
+        "proof",
+        "test"
+      ],
+      "expected_theorems": [
+        {
+          "name": "ML50.IntegerImport.ruby_sound",
+          "lean_module": "ML50.IntegerImport",
+          "lean_type_sha256": "b7dcadbf0d036a8668074f187b66c8893d56100d05444c278686232a1e47dc52",
+          "proposition_sha256": "e374e0d92ed0c3ba22fabeec92919bc041fe4fe9e493239cec130042e3d553a2",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ],
+      "required_inputs": [
+        "ml50/examples/ruby/policy.rb"
+      ],
+      "required_tcb": [
+        "lean4"
+      ],
+      "allow_conditional": false,
+      "approved_by": "ML50-07 foundation contract review",
+      "approval": "ML50-07 contract v1"
+    },
+    "ML50.RUBY.M2S.C1": {
+      "language": "ruby",
+      "direction": "model_to_source",
+      "property": "ruby.emit_refinement",
+      "proposition": "Every ML50 IR term emitted as ruby source refines the source-model observation on the declared subset, with native differential evidence.",
+      "proposition_sha256": "b8197cb0b98fa967aca8562d88f528da180861300a8918d833b9297162f4cbc7",
+      "required_evidence": [
+        "test",
+        "native_differential"
+      ],
+      "expected_theorems": [],
+      "required_inputs": [
+        "ml50/examples/ruby/model.ir.json"
+      ],
+      "required_tcb": [
+        "lean4"
+      ],
+      "allow_conditional": false,
+      "approved_by": "ML50-07 foundation contract review",
+      "approval": "ML50-07 contract v1"
+    },
+    "ML50.PYTHON.S2M.C1": {
+      "language": "python",
+      "direction": "source_to_model",
+      "property": "python.import_soundness",
+      "proposition": "Every python source accepted by the ML50 adapter has a versioned IR term whose observable results match the source runtime on the declared subset.",
+      "proposition_sha256": "9214953e44639789b74aff4284e271a1472d8c3fc646424c4bbab738b6e9dd91",
+      "required_evidence": [
+        "proof",
+        "test"
+      ],
+      "expected_theorems": [
+        {
+          "name": "ML50.IntegerImport.python_sound",
+          "lean_module": "ML50.IntegerImport",
+          "lean_type_sha256": "c5b89c8fe0cc4a73946145c8d8ad0fa1e98bd72d44ce13c31aa1b97dde172fdb",
+          "proposition_sha256": "9214953e44639789b74aff4284e271a1472d8c3fc646424c4bbab738b6e9dd91",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ],
+      "required_inputs": [
+        "ml50/examples/python/policy.py"
+      ],
+      "required_tcb": [
+        "lean4"
+      ],
+      "allow_conditional": false,
+      "approved_by": "ML50-07 foundation contract review",
+      "approval": "ML50-07 contract v1"
+    },
+    "ML50.PYTHON.M2S.C1": {
+      "language": "python",
+      "direction": "model_to_source",
+      "property": "python.emit_refinement",
+      "proposition": "Every ML50 IR term emitted as python source refines the source-model observation on the declared subset, with native differential evidence.",
+      "proposition_sha256": "665a1a3d4ba934f466d33c11c78ed49a5165ee0f9fbca5c6f1bc752bd2ec38c6",
+      "required_evidence": [
+        "test",
+        "native_differential"
+      ],
+      "expected_theorems": [],
+      "required_inputs": [
+        "ml50/examples/python/model.ir.json"
+      ],
+      "required_tcb": [
+        "lean4"
+      ],
+      "allow_conditional": false,
+      "approved_by": "ML50-07 foundation contract review",
+      "approval": "ML50-07 contract v1"
+    },
+    "ML50.GO.S2M.C1": {
+      "language": "go",
+      "direction": "source_to_model",
+      "property": "go.import_soundness",
+      "proposition": "Every go source accepted by the ML50 adapter has a versioned IR term whose observable results match the source runtime on the declared subset.",
+      "proposition_sha256": "8ecf1f16b2704e65e5912385f5db24cb77b21bb86667065fb60a3a6fac9fafb3",
+      "required_evidence": [
+        "proof",
+        "test"
+      ],
+      "expected_theorems": [
+        {
+          "name": "ML50.IntegerImport.go_sound",
+          "lean_module": "ML50.IntegerImport",
+          "lean_type_sha256": "5e3c593d950401f533d1e03b985fcabc710da7fee1441a3e57e8ae7ebf6bd561",
+          "proposition_sha256": "8ecf1f16b2704e65e5912385f5db24cb77b21bb86667065fb60a3a6fac9fafb3",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ],
+      "required_inputs": [
+        "ml50/examples/go/policy.go"
+      ],
+      "required_tcb": [
+        "lean4"
+      ],
+      "allow_conditional": false,
+      "approved_by": "ML50-07 foundation contract review",
+      "approval": "ML50-07 contract v1"
+    },
+    "ML50.GO.M2S.C1": {
+      "language": "go",
+      "direction": "model_to_source",
+      "property": "go.emit_refinement",
+      "proposition": "Every ML50 IR term emitted as go source refines the source-model observation on the declared subset, with native differential evidence.",
+      "proposition_sha256": "d9debdfc013ae5323e7b4b2bcad2c70330c38cd80f008aa542e6dd033c08dede",
+      "required_evidence": [
+        "test",
+        "native_differential"
+      ],
+      "expected_theorems": [],
+      "required_inputs": [
+        "ml50/examples/go/model.ir.json"
+      ],
+      "required_tcb": [
+        "lean4"
+      ],
+      "allow_conditional": false,
+      "approved_by": "ML50-07 foundation contract review",
+      "approval": "ML50-07 contract v1"
+    },
+    "ML50.TYPESCRIPT.S2M.C1": {
+      "language": "typescript",
+      "direction": "source_to_model",
+      "property": "typescript.import_soundness",
+      "proposition": "Every typescript source accepted by the ML50 adapter has a versioned IR term whose observable results match the source runtime on the declared subset.",
+      "proposition_sha256": "79474d15647925633cbd97479267feb519b1794d2e5589c41601a384f9258354",
+      "required_evidence": [
+        "proof",
+        "test"
+      ],
+      "expected_theorems": [
+        {
+          "name": "ML50.IntegerImport.typescript_sound",
+          "lean_module": "ML50.IntegerImport",
+          "lean_type_sha256": "a38af771a11a16ca98b325fa1c6c510fe3770054fa49d6836ec1b95b4e36b8ac",
+          "proposition_sha256": "79474d15647925633cbd97479267feb519b1794d2e5589c41601a384f9258354",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ],
+      "required_inputs": [
+        "ml50/examples/typescript/policy.ts"
+      ],
+      "required_tcb": [
+        "lean4"
+      ],
+      "allow_conditional": false,
+      "approved_by": "ML50-07 foundation contract review",
+      "approval": "ML50-07 contract v1"
+    },
+    "ML50.TYPESCRIPT.M2S.C1": {
+      "language": "typescript",
+      "direction": "model_to_source",
+      "property": "typescript.emit_refinement",
+      "proposition": "Every ML50 IR term emitted as typescript source refines the source-model observation on the declared subset, with native differential evidence.",
+      "proposition_sha256": "27e5da3d2e9c5b9aeae045293954a90a2a54be20478005fea97e8aacbda1004c",
+      "required_evidence": [
+        "test",
+        "native_differential"
+      ],
+      "expected_theorems": [],
+      "required_inputs": [
+        "ml50/examples/typescript/model.ir.json"
+      ],
+      "required_tcb": [
+        "lean4"
+      ],
+      "allow_conditional": false,
+      "approved_by": "ML50-07 foundation contract review",
+      "approval": "ML50-07 contract v1"
+    }
+  }
+}

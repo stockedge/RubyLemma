@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/g_gate_matrix_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/g_gate_matrix_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-12T15:02:46Z",
+  "finished_at": "2026-12-12T15:03:53Z",
+  "duration_seconds": 66.942,
+  "commit": "d06525792dda91a170003526fe9e9d9d4d1cf9d6",
+  "dirty_worktree": true,
+  "worktree": {
+    "before": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/attestations/clean_g_gate_matrix.json",
+        "M rails_formal/assurance/attestations/clean_pbt_strengthened.json",
+        "M rails_formal/assurance/attestations/clean_verification_portfolio.json",
+        "M rails_formal/assurance/attestations/g4_review_34.json",
+        "M rails_formal/assurance/attestations/g_gate_matrix.json",
+        "M rails_formal/assurance/attestations/g_gate_sync.json",
+        "M rails_formal/assurance/criterion_contracts.json",
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/clean/g_gate_matrix.json",
+        "M rails_formal/assurance/runs/clean/pbt_strengthened.json",
+        "M rails_formal/assurance/runs/clean/verification_portfolio.json",
+        "M rails_formal/assurance/runs/local/g4_review_34.json",
+        "M rails_formal/assurance/runs/local/g_gate_matrix.json",
+        "M rails_formal/assurance/runs/local/g_gate_sync.json",
+        "rails_formal/assurance/runs/local/g_gate_matrix.next.json",
+        "tmp_bootstrap_g1.rb",
+        "tmp_bootstrap_g3matrix.rb",
+        "tmp_fix_30g3.rb",
+        "tmp_rebind_34g4.rb",
+        "tmp_rebind_g5_g4.rb"
+      ]
+    },
+    "after": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/attestations/clean_g_gate_matrix.json",
+        "M rails_formal/assurance/attestations/clean_pbt_strengthened.json",
+        "M rails_formal/assurance/attestations/clean_verification_portfolio.json",
+        "M rails_formal/assurance/attestations/g4_review_34.json",
+        "M rails_formal/assurance/attestations/g_gate_matrix.json",
+        "M rails_formal/assurance/attestations/g_gate_sync.json",
+        "M rails_formal/assurance/criterion_contracts.json",
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/clean/g_gate_matrix.json",
+        "M rails_formal/assurance/runs/clean/pbt_strengthened.json",
+        "M rails_formal/assurance/runs/clean/verification_portfolio.json",
+        "M rails_formal/assurance/runs/local/g4_review_34.json",
+        "M rails_formal/assurance/runs/local/g_gate_matrix.json",
+        "M rails_formal/assurance/runs/local/g_gate_sync.json",
+        "rails_formal/assurance/runs/local/g_gate_matrix.next.json",
+        "tmp_bootstrap_g1.rb",
+        "tmp_bootstrap_g3matrix.rb",
+        "tmp_fix_30g3.rb",
+        "tmp_rebind_34g4.rb",
+        "tmp_rebind_g5_g4.rb"
+      ]
+    }
+  },
+  "input": "test/g_gate_matrix_test.rb",
+  "input_sha256": "4b738f206c7c3086850947395bdd0803b85a5ebda2ca0a0a95fb4918491b76f2",
+  "dependencies": {
+    "tools/assurance_gate_matrix.rb": "3a91a5b0acf5d44eda69d2c246d415aa5dd28edf4f06a18ce4ef575ae42b5896",
+    "lib/rails_formal/assurance.rb": "eb5f029165d26c50e583bb1bd7b23d0560f2b093960ee08f4561e198be350d40",
+    "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+  },
+  "stdout_sha256": "71336608a26012d0ffb9e3b39a33706e5124473a43adae4d83645a571dba0fa7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 43738\n\n# Running:\n\n...........\n\nFinished in 66.409094s, 0.1656 runs/s, 41.3347 assertions/s.\n\n11 runs, 2745 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 11,
+    "assertions": 2745,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "tool_versions": {
+    "ruby": "3.4.13",
+    "lean": "4.36.0",
+    "z3": "4.13.0",
+    "quint": "0.35.0",
+    "kani": "0.68.0",
+    "cbmc": "6.11.0",
+    "veil": "0.35.0"
+  },
+  "environment": {
+    "QUINT_BIN": "C:\\Users\\issei\\orca\\lean-ruby-transpiler\\tools\\quint\\node_modules\\.bin\\quint.cmd",
+    "QUINT_CLI_WSL": "/home/issei/lean-ruby-verify/tools/quint/node_modules/.bin/quint",
+    "VEIL_WSL_PATH": "/home/issei/.elan/bin:/home/issei/tools/node/bin:/home/issei/lean-ruby-verify/tools/quint/node_modules/.bin:/usr/local/bin:/usr/bin:/bin",
+    "VEIL_WSL_HOME": "/home/issei",
+    "Z3_BIN": "C:\\Users\\issei\\tools\\z3\\z3-4.13.0-x64-win\\bin\\z3.exe"
+  }
+}

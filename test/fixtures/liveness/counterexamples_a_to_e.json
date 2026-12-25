@@ -1,0 +1,97 @@
+{
+  "abstractions": {
+    "fairness": { "definition": "Declared per property (none, weak, or strong)." },
+    "time": { "definition": "Logical steps only; no wall-clock deadlines." },
+    "retry": { "definition": "Explicit retry state transitions in the finite graph." },
+    "job_queue": { "definition": "Single job finite abstraction." },
+    "external_failure": { "definition": "Explicit failure/deadlock transitions." }
+  },
+  "counterexample_a": {
+    "states": [
+      { "id": "pending", "values": { "status": "pending" } },
+      { "id": "done", "values": { "status": "done" } },
+      { "id": "retry", "values": { "status": "retry" } }
+    ],
+    "initial": "pending",
+    "transitions": [
+      { "id": "t_done", "action": "complete", "from": "pending", "to": "done", "guard": "true" },
+      { "id": "t_retry", "action": "retry", "from": "pending", "to": "retry", "guard": "true" },
+      { "id": "t_loop", "action": "retry_loop", "from": "retry", "to": "retry", "guard": "true" },
+      { "id": "t_stay", "action": "stay_done", "from": "done", "to": "done", "guard": "true" }
+    ],
+    "properties": [
+      { "id": "ef_done", "kind": "ef", "target": "done" },
+      { "id": "af_done", "kind": "af", "target": "done", "fairness": "none" },
+      { "id": "eventually_done", "kind": "eventually", "target": "done", "fairness": "none" }
+    ]
+  },
+  "counterexample_b": {
+    "states": [
+      { "id": "pending", "values": { "status": "pending" } },
+      { "id": "done", "values": { "status": "done" } },
+      { "id": "retry", "values": { "status": "retry" } }
+    ],
+    "initial": "pending",
+    "transitions": [
+      { "id": "t_done", "action": "complete", "from": "pending", "to": "done", "guard": "true" },
+      { "id": "t_retry", "action": "retry", "from": "pending", "to": "retry", "guard": "true" },
+      { "id": "t_loop", "action": "retry_loop", "from": "retry", "to": "retry", "guard": "true" },
+      { "id": "t_stay", "action": "stay_done", "from": "done", "to": "done", "guard": "true" }
+    ],
+    "properties": [
+      { "id": "pending_to_done", "kind": "leads_to", "from": "pending", "to": "done", "fairness": "none" }
+    ]
+  },
+  "counterexample_c": {
+    "states": [
+      { "id": "pending", "values": { "safe": true } },
+      { "id": "bad", "values": { "safe": false } },
+      { "id": "done", "values": { "safe": true } }
+    ],
+    "initial": "pending",
+    "transitions": [
+      { "id": "t_bad_unbound", "action": "corrupt", "from": "pending", "to": "bad", "guard": "unbound_flag == true" },
+      { "id": "t_done", "action": "complete", "from": "pending", "to": "done", "guard": "true" },
+      { "id": "t_stay", "action": "stay", "from": "done", "to": "done", "guard": "true" }
+    ],
+    "properties": [
+      { "id": "always_safe", "kind": "safety", "predicate": "safe == true" }
+    ]
+  },
+  "counterexample_d": {
+    "states": [
+      { "id": "a", "values": { "step": 1 } },
+      { "id": "b", "values": { "step": 2 } },
+      { "id": "done", "values": { "step": 3 } }
+    ],
+    "initial": "a",
+    "transitions": [
+      { "id": "e_ab_unfair", "action": "unfair_step", "from": "a", "to": "b", "guard": "true", "fair": false },
+      { "id": "e_ab_fair", "action": "fair_step", "from": "a", "to": "b", "guard": "true", "fair": true },
+      { "id": "e_ba_closing", "action": "closing_fair", "from": "b", "to": "a", "guard": "true", "fair": true },
+      { "id": "e_bdone", "action": "finish", "from": "b", "to": "done", "guard": "true", "fair": false },
+      { "id": "e_stay", "action": "stay", "from": "done", "to": "done", "guard": "true" }
+    ],
+    "properties": [
+      { "id": "af_done_strong", "kind": "af", "target": "done", "fairness": "strong" }
+    ]
+  },
+  "counterexample_e": {
+    "states": [
+      { "id": "pending", "values": { "status": "pending" } },
+      { "id": "deadlock", "values": { "status": "stuck" } },
+      { "id": "done", "values": { "status": "done" } }
+    ],
+    "initial": "pending",
+    "transitions": [
+      { "id": "t_deadlock", "action": "stall", "from": "pending", "to": "deadlock", "guard": "true" },
+      { "id": "t_done", "action": "complete", "from": "pending", "to": "done", "guard": "true" },
+      { "id": "t_stay", "action": "stay", "from": "done", "to": "done", "guard": "true" }
+    ],
+    "properties": [
+      { "id": "ef_done", "kind": "ef", "target": "done" },
+      { "id": "af_done", "kind": "af", "target": "done", "fairness": "strong" },
+      { "id": "eventually_done", "kind": "eventually", "target": "done", "fairness": "strong" }
+    ]
+  }
+}

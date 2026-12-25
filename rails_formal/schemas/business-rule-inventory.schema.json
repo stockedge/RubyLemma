@@ -1,0 +1,342 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/business-rule-inventory-v1.schema.json",
+  "title": "Rails Formal business rule inventory",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "tool",
+    "mode",
+    "status",
+    "repository",
+    "catalog",
+    "scan",
+    "rules",
+    "sites",
+    "dependencies",
+    "analysis",
+    "governance",
+    "evidence_extraction",
+    "effect_target_extraction",
+    "input_manifest_sha256",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_business_rule_inventory" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "ruby_version", "prism_version", "llm_used", "target_ruby_executed", "duration_seconds"],
+      "properties": {
+        "name": { "const": "rails_formal_business_rule_inventory" },
+        "version": { "type": "string", "minLength": 1 },
+        "ruby_version": { "type": "string", "minLength": 1 },
+        "prism_version": { "type": "string", "minLength": 1 },
+        "llm_used": { "const": false },
+        "target_ruby_executed": { "const": false },
+        "duration_seconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "mode": { "const": "static_read_only" },
+    "status": { "enum": ["complete", "complete_with_unconfirmed", "incomplete"] },
+    "repository": {
+      "type": "object",
+      "required": ["name", "git_repository", "commit", "dirty", "dirty_state"],
+      "properties": {
+        "name": { "type": "string" },
+        "git_repository": { "type": "boolean" },
+        "commit": { "type": ["string", "null"] },
+        "dirty": { "type": ["boolean", "null"] },
+        "dirty_state": { "enum": ["clean", "dirty", "unversioned"] }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "required": ["catalog_version", "sha256", "rule_ids", "missing_required_kinds"],
+      "properties": {
+        "catalog_version": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/definitions/digest" },
+        "rule_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "missing_required_kinds": { "type": "array", "items": { "enum": ["authorization", "calculation", "approval"] } }
+      }
+    },
+    "scan": {
+      "type": "object",
+      "required": ["categories", "denominators", "display"],
+      "properties": {
+        "categories": {
+          "type": "object",
+          "required": ["route", "controller", "model", "policy", "service", "callback", "sql", "test"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["files"],
+            "properties": {
+              "files": { "type": "array", "items": { "$ref": "#/definitions/file" } }
+            }
+          }
+        },
+        "denominators": {
+          "type": "object",
+          "required": ["files", "sites"],
+          "properties": {
+            "files": {
+              "type": "object",
+              "required": ["total", "analyzed", "unparsed", "unsupported", "balanced", "categories"],
+              "properties": {
+                "total": { "type": "integer", "minimum": 0 },
+                "analyzed": { "type": "integer", "minimum": 0 },
+                "unparsed": { "type": "integer", "minimum": 0 },
+                "unsupported": { "type": "integer", "minimum": 0 },
+                "balanced": { "const": true },
+                "categories": { "type": "object" }
+              }
+            },
+            "sites": {
+              "type": "object",
+              "required": ["total", "by_category", "by_rule", "balanced", "by_status"],
+              "properties": {
+                "total": { "type": "integer", "minimum": 0 },
+                "by_category": { "type": "object" },
+                "by_rule": { "type": "object" },
+                "balanced": { "const": true },
+                "by_status": { "type": "object" }
+              }
+            }
+          }
+        },
+        "display": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/rule" }
+    },
+    "sites": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/site" }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "status"],
+        "properties": {
+          "from_site_id": { "type": ["string", "null"] },
+          "from_rule_id": { "type": ["string", "null"] },
+          "kind": { "type": "string", "minLength": 1 },
+          "target": { "type": "string" },
+          "target_path": { "type": ["string", "null"] },
+          "target_line": { "type": ["integer", "null"] },
+          "target_rule_ids": { "type": "array", "items": { "type": "string" } },
+          "status": { "type": "string", "minLength": 1 },
+          "basis": { "type": "string" }
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "required": ["duplicates", "contradictions", "unconfirmed", "misidentifications", "dynamic_calls", "unresolved_references"],
+      "properties": {
+        "duplicates": { "type": "array", "items": { "type": "object" } },
+        "contradictions": { "type": "array", "items": { "type": "object" } },
+        "unconfirmed": { "type": "array", "items": { "type": "object" } },
+        "misidentifications": { "type": "array", "items": { "type": "object" } },
+        "dynamic_calls": { "type": "array", "items": { "type": "object" } },
+        "unresolved_references": { "type": "array", "items": { "type": "object" } },
+        "reused_modules": { "type": "object" }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": ["normative_specification", "spec_registry", "domain_synthesis"],
+      "properties": {
+        "normative_specification": {
+          "type": "object",
+          "required": ["status", "llm_used", "llm_summary_is_normative", "descriptive_only", "reason"],
+          "properties": {
+            "status": { "const": "not_established" },
+            "llm_used": { "const": false },
+            "llm_summary_is_normative": { "const": false },
+            "descriptive_only": { "const": true },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        },
+        "spec_registry": {
+          "type": "object",
+          "required": ["reused_module", "status", "problems", "descriptive_version", "normative_version", "approval_required"],
+          "properties": {
+            "reused_module": { "const": "RailsFormal::SpecViews::SpecificationRegistry" },
+            "status": { "type": "string", "minLength": 1 },
+            "problems": { "type": "array", "items": { "type": "string" } },
+            "descriptive_version": { "type": "array" },
+            "normative_version": { "type": "array" },
+            "approval_required": { "type": "array" },
+            "entries": { "type": "array" },
+            "rules": { "type": "array", "items": { "type": "string" } },
+            "limitations": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "domain_synthesis": { "type": "object" }
+      }
+    },
+    "evidence_extraction": {
+      "type": "object",
+      "required": ["reused_module", "extractor_version", "source_count", "evidence_count", "assertion_count", "coverage_status_counts", "linked_evidence_ids_by_rule"],
+      "properties": {
+        "reused_module": { "const": "RailsFormal::EvidenceExtractor" },
+        "extractor_version": { "type": ["string", "null"] },
+        "extraction_error": { "type": ["string", "null"] },
+        "source_count": { "type": "integer", "minimum": 0 },
+        "evidence_count": { "type": "integer", "minimum": 0 },
+        "assertion_count": { "type": "integer", "minimum": 0 },
+        "coverage_status_counts": { "type": "object" },
+        "linked_evidence_ids_by_rule": { "type": "object" }
+      }
+    },
+    "effect_target_extraction": {
+      "type": "object",
+      "required": ["status", "reused_module"],
+      "properties": {
+        "status": { "enum": ["extracted", "unsupported", "not_applicable"] },
+        "reused_module": { "type": "string", "minLength": 1 },
+        "source": { "type": "object" },
+        "class": { "type": "string" },
+        "callbacks": { "type": "array" },
+        "operations": { "type": "object" },
+        "limitations": { "type": "array" },
+        "reason": { "type": "string" }
+      }
+    },
+    "input_manifest_sha256": { "$ref": "#/definitions/digest" },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "definitions": {
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "relative_path": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "required": ["path", "line", "column", "end_line", "end_column", "sha256", "snippet"],
+      "properties": {
+        "path": { "$ref": "#/definitions/relative_path" },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 0 },
+        "end_line": { "type": "integer", "minimum": 1 },
+        "end_column": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/definitions/digest" },
+        "snippet": { "type": "string" }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": ["path", "category", "sha256", "bytes", "line_count", "status", "parser"],
+      "properties": {
+        "path": { "$ref": "#/definitions/relative_path" },
+        "category": { "enum": ["route", "controller", "model", "policy", "service", "callback", "sql", "test"] },
+        "sha256": { "$ref": "#/definitions/digest" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "line_count": { "type": "integer", "minimum": 0 },
+        "status": { "enum": ["analyzed", "unparsed", "unsupported"] },
+        "parser": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string" }
+      }
+    },
+    "site": {
+      "type": "object",
+      "required": ["site_id", "rule_id", "rule_kind", "category", "construct", "source", "file_category", "enclosing", "symbol", "status", "identification", "state", "effects"],
+      "properties": {
+        "site_id": { "type": "string", "pattern": "^site-[0-9]{5}$" },
+        "rule_id": { "type": "string", "minLength": 1 },
+        "rule_kind": { "enum": ["authorization", "calculation", "approval", "other"] },
+        "category": { "enum": ["route", "controller", "model", "policy", "service", "callback", "sql", "test"] },
+        "construct": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/definitions/source" },
+        "file_category": { "enum": ["route", "controller", "model", "policy", "service", "callback", "sql", "test"] },
+        "enclosing": {
+          "type": "object",
+          "properties": {
+            "class": { "type": ["string", "null"] },
+            "method": { "type": ["string", "null"] },
+            "symbol": { "type": ["string", "null"] }
+          }
+        },
+        "symbol": { "type": "string" },
+        "status": { "enum": ["confirmed_static", "unconfirmed", "dynamic_unresolved"] },
+        "identification": {
+          "type": "object",
+          "required": ["method", "confidence", "basis", "warnings", "misidentification_risk"],
+          "properties": {
+            "method": { "type": "string", "minLength": 1 },
+            "confidence": { "enum": ["high", "medium", "low"] },
+            "basis": { "type": "array", "items": { "type": "string" } },
+            "warnings": { "type": "array", "items": { "type": "string" } },
+            "misidentification_risk": { "type": "boolean" }
+          }
+        },
+        "state": {
+          "type": "object",
+          "required": ["reads", "writes"],
+          "properties": {
+            "reads": { "type": "array", "items": { "type": "string" } },
+            "writes": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "effects": { "type": "array", "items": { "type": "object" } },
+        "body_span": {
+          "type": "object",
+          "properties": {
+            "start_line": { "type": "integer", "minimum": 1 },
+            "end_line": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "evidence_ids": { "type": "array", "items": { "type": "string" } },
+        "dependencies": { "type": "array", "items": { "type": "object" } },
+        "test_role": { "type": "string" },
+        "test_example": { "type": "string" },
+        "semantic_status": { "type": "string" }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["id", "kind", "title", "description", "normative_status", "site_count", "scattered", "categories", "files", "source_spans", "state", "effects", "dependencies", "unresolved_dynamic_calls", "unconfirmed", "misidentifications", "domain_projection"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["authorization", "calculation", "approval", "other"] },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "normative_status": { "const": "not_established" },
+        "site_count": { "type": "integer", "minimum": 0 },
+        "scattered": { "type": "boolean" },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "source_spans": { "type": "array", "items": { "type": "object" } },
+        "state": {
+          "type": "object",
+          "required": ["reads", "writes"],
+          "properties": {
+            "reads": { "type": "array", "items": { "type": "object" } },
+            "writes": { "type": "array", "items": { "type": "object" } }
+          }
+        },
+        "effects": { "type": "array", "items": { "type": "object" } },
+        "dependencies": { "type": "array", "items": { "type": "object" } },
+        "unresolved_dynamic_calls": { "type": "array", "items": { "type": "object" } },
+        "unconfirmed": { "type": "array", "items": { "type": "object" } },
+        "misidentifications": { "type": "array", "items": { "type": "object" } },
+        "domain_projection": {
+          "type": "object",
+          "required": ["reused_module", "vocabulary_status", "eligible", "excluded", "fields"],
+          "properties": {
+            "reused_module": { "const": "RailsFormal::DomainSynthesis::DomainSemanticLayer" },
+            "vocabulary_status": { "type": "object" },
+            "eligible": { "type": "array", "items": { "type": "string" } },
+            "excluded": { "type": "array", "items": { "type": "object" } },
+            "fields": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

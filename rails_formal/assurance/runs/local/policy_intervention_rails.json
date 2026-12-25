@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "ruby -w test/policy_intervention_rails_test.rb",
+  "argv": [
+    "ruby",
+    "-w",
+    "test/policy_intervention_rails_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-10T14:49:32Z",
+  "finished_at": "2026-12-10T14:50:17Z",
+  "duration_seconds": 45.408,
+  "commit": "a19ec04c70357be7d97696f270efc44159bc439c",
+  "dirty_worktree": true,
+  "worktree": {
+    "before": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/local/concurrency_rails.json",
+        "M rails_formal/assurance/runs/local/domain_synthesis.json",
+        "M rails_formal/assurance/runs/local/effect_target_rails.json",
+        "M rails_formal/assurance/runs/local/observation_probe_rails.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_proposer.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_synthesis.json",
+        "M rails_formal/assurance/runs/local/policy_witness_concretizer_rails.json",
+        "M rails_formal/assurance/runs/local/semantic_diff.json",
+        "M rails_formal/assurance/runs/local/spec_views.json",
+        "M rails_formal/assurance/runs/local/sql_differential_rails.json",
+        "M rails_formal/assurance/runs/local/temporal_quint.json"
+      ]
+    },
+    "after": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/local/concurrency_rails.json",
+        "M rails_formal/assurance/runs/local/domain_synthesis.json",
+        "M rails_formal/assurance/runs/local/effect_target_rails.json",
+        "M rails_formal/assurance/runs/local/observation_probe_rails.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_proposer.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_synthesis.json",
+        "M rails_formal/assurance/runs/local/policy_witness_concretizer_rails.json",
+        "M rails_formal/assurance/runs/local/semantic_diff.json",
+        "M rails_formal/assurance/runs/local/spec_views.json",
+        "M rails_formal/assurance/runs/local/sql_differential_rails.json",
+        "M rails_formal/assurance/runs/local/temporal_quint.json"
+      ]
+    }
+  },
+  "input": "test/policy_intervention_rails_test.rb",
+  "input_sha256": "34324e0552955f0210ca9826b96d53f005e6f2c170445d46c5b4f7467dfdac57",
+  "dependencies": {
+    "lib/rails_formal/policy_intervention_plan.rb": "b8ee14d9d5c67594e41170d88e4d8f6c2d06f94001a1db8c14ab8e1e3a429ffc",
+    "lib/rails_formal/policy_intervention_analysis.rb": "9b576762038007691dcac7fb994cded2981899d5675f4433d4b56b7e3d808b4a",
+    "test/support/rails_leave_policy_probe_client.rb": "ea2868183c3885f3f5d377d7af1bb33ed2f6761b39ca7449dee869fb4dce8869",
+    "lib/rails_formal/policy_intervention_catalog.rb": "8a470055b83434ff5195d6c4fc262fd4bfbb9cdfee874e239c6bb0b6c5dcc82b",
+    "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+    "lib/rails_formal/policy_feature_tier.rb": "6322a8d62e966b7350039d4a85bffe2dbd409fe9c7ca107aace131615bdfdccb"
+  },
+  "stdout_sha256": "6fa612be920c4315bfbc1da88da1628f49092c309bbbc2ca9686b6ff6e28089b",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 53515\n\n# Running:\n\n..\n\nFinished in 44.572439s, 0.0449 runs/s, 0.4936 assertions/s.\n\n2 runs, 22 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 2,
+    "assertions": 22,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "QUINT_BIN": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-assurance-review/tools/quint/node_modules/.bin/quint.cmd",
+    "Z3_BIN": "C:HOME/tools/z3/z3-4.13.0-x64-win/bin/z3.exe",
+    "BUNDLE_GEMFILE": "rails_example/Gemfile",
+    "RUBYLIB": "C:/Ruby34-x64/lib/ruby/gems/3.4.0/gems/sqlite3-2.6.0/lib"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evd18_runner_evidence",
+  "origin": "independent_runner",
+  "issue_id": 10,
+  "work_ids": [
+    "GAP.10.1",
+    "GAP.10.2"
+  ],
+  "run_id": "run-20261216T084820Z-500bc564",
+  "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+  "environment": {
+    "label": "clean_checkout_1",
+    "ruby_version": "4.0.10",
+    "ruby_platform": "x64-mingw-ucrt"
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "rails_formal_evd18_execution_plan",
+    "issue_id": 10,
+    "work_ids": [
+      "GAP.10.1",
+      "GAP.10.2"
+    ],
+    "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+    "source_files": [
+      "lib/rails_formal/gap_10_bidir_bounds.rb",
+      "test/gap_10_bidir_bounds_test.rb",
+      "tools/gap_10_bidir_bounds.rb"
+    ],
+    "commands": [
+      {
+        "id": "gap_10_test",
+        "kind": "minitest",
+        "required": true,
+        "argv": [
+          "C:/Ruby40-x64/bin/ruby.exe",
+          "-w",
+          "test/gap_10_bidir_bounds_test.rb"
+        ],
+        "timeout_seconds": 180.0,
+        "env": {}
+      }
+    ],
+    "unmet_external_requirements": [
+      {
+        "id": "lean_roundtrip_proof_execution",
+        "owner_issue": 10,
+        "missing_dependency": "Full bidirectional Lean kernel theorem for all compiler paths",
+        "unblock_condition": "Prove and kernel-check full round-trip observational equivalence without promoting unexecuted proofs"
+      }
+    ],
+    "review_status": "not_run",
+    "plan_sha256": "0f928e68d0a9f040627b74d7789a3241bc4a0bb9327b42c040836f611b86fa82"
+  },
+  "status": "verified_tests_only_unmet_external_requirements",
+  "reason": "all_required_commands_passed_but_external_requirements_unmet",
+  "unit_tests_passed": true,
+  "unmet_external_requirements": [
+    {
+      "id": "lean_roundtrip_proof_execution",
+      "owner_issue": 10,
+      "missing_dependency": "Full bidirectional Lean kernel theorem for all compiler paths",
+      "unblock_condition": "Prove and kernel-check full round-trip observational equivalence without promoting unexecuted proofs"
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_10_bidir_bounds.rb": "5297e5af2538e495a75b235a2d5e9c3b12c1d81b948d32f431f63a35aede4c1e",
+    "test/gap_10_bidir_bounds_test.rb": "7bbc57fb046fc001ddf40aa1b59b055436e52281958480c5af16ee1d3576b5d5",
+    "tools/gap_10_bidir_bounds.rb": "bf979f39be3a6f7cb033763dacce3e518bf1dce2a7b1d1152bab771e332e5785"
+  },
+  "commands": [
+    {
+      "id": "gap_10_test",
+      "kind": "minitest",
+      "required": true,
+      "argv": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "-w",
+        "test/gap_10_bidir_bounds_test.rb"
+      ],
+      "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+      "started_at": "2026-12-16T08:48:20.213Z",
+      "finished_at": "2026-12-16T08:48:21.483Z",
+      "duration_seconds": 1.2702,
+      "execution_status": "completed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout_log": "run-20261216T084820Z-500bc564_a1_gap_10_test.stdout.log",
+      "stderr_log": "run-20261216T084820Z-500bc564_a1_gap_10_test.stderr.log",
+      "stdout_sha256": "f52e05edbe0345f5b5271a3e8c8f8de1d903c8d0d4fd3e1af17c892af66dca7e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "metrics": {
+        "metric_type": "minitest",
+        "parsed": true,
+        "runs": 10,
+        "assertions": 460,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "outcome": "passed"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "runs": 10,
+    "assertions": 460,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "run-20261216T084820Z-500bc564",
+      "recorded_at": "2026-12-16T08:48:21.493Z",
+      "status": "verified_tests_only_unmet_external_requirements",
+      "reason": "all_required_commands_passed_but_external_requirements_unmet",
+      "commands": [
+        {
+          "id": "gap_10_test",
+          "kind": "minitest",
+          "required": true,
+          "argv": [
+            "C:/Ruby40-x64/bin/ruby.exe",
+            "-w",
+            "test/gap_10_bidir_bounds_test.rb"
+          ],
+          "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+          "started_at": "2026-12-16T08:48:20.213Z",
+          "finished_at": "2026-12-16T08:48:21.483Z",
+          "duration_seconds": 1.2702,
+          "execution_status": "completed",
+          "exit_code": 0,
+          "signal": null,
+          "error": null,
+          "stdout_log": "run-20261216T084820Z-500bc564_a1_gap_10_test.stdout.log",
+          "stderr_log": "run-20261216T084820Z-500bc564_a1_gap_10_test.stderr.log",
+          "stdout_sha256": "f52e05edbe0345f5b5271a3e8c8f8de1d903c8d0d4fd3e1af17c892af66dca7e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "metrics": {
+            "metric_type": "minitest",
+            "parsed": true,
+            "runs": 10,
+            "assertions": 460,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  },
+  "signature": {
+    "algorithm": "HMAC-SHA256",
+    "key_id": "evd18-independent-runner-local-v1",
+    "origin": "independent_runner",
+    "payload_sha256": "1bc9bdc336c58acae5e08d02674c81b3b3c93e180dd98ae00cfc2933f228bdc2",
+    "hmac_sha256": "be19cea036cf3d5dd3639bb9a62fe6ab044ce4db86a6087a50b1c24a00aa669f"
+  }
+}

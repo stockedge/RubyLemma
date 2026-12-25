@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruby-lemma.dev/schema/contract_graph.schema.json",
+  "title": "RubyLemma typed contract graph",
+  "description": "A versioned contract graph whose edge implications are regenerated and checked by Lean from the contract formal AST.",
+  "type": "object",
+  "required": ["schema_version", "kind", "root_id", "formal_context", "contracts", "edges"],
+  "properties": {
+    "schema_version": { "const": 2 },
+    "kind": { "const": "rails_formal_contract_graph" },
+    "root_id": { "type": "string", "minLength": 1 },
+    "formal_context": {
+      "type": "object",
+      "required": ["variables"],
+      "properties": {
+        "variables": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z][A-Za-z0-9_]*$" },
+          "additionalProperties": { "enum": ["Int", "Prop", "Bool", "String"] }
+        }
+      },
+      "additionalProperties": false
+    },
+    "contracts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/contract" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    }
+  },
+  "$defs": {
+    "term": {
+      "oneOf": [
+        { "type": "object", "required": ["int"], "properties": { "int": { "type": "integer" } }, "additionalProperties": false },
+        { "type": "object", "required": ["var"], "properties": { "var": { "type": "string", "pattern": "^[a-z][A-Za-z0-9_]*$" } }, "additionalProperties": false },
+        { "type": "object", "required": ["bool"], "properties": { "bool": { "type": "boolean" } }, "additionalProperties": false },
+        { "type": "object", "required": ["bool_value"], "properties": { "bool_value": { "type": "boolean" } }, "additionalProperties": false },
+        { "type": "object", "required": ["str"], "properties": { "str": { "type": "string" } }, "additionalProperties": false },
+        { "type": "object", "required": ["not"], "properties": { "not": { "$ref": "#/$defs/term" } }, "additionalProperties": false },
+        {
+          "type": "object",
+          "required": ["op", "arg"],
+          "properties": { "op": { "const": "not" }, "arg": { "$ref": "#/$defs/term" } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["op", "arg"],
+          "properties": { "op": { "const": "str_length" }, "arg": { "$ref": "#/$defs/term" } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["op", "left", "right"],
+          "properties": {
+            "op": { "const": "or" },
+            "left": { "$ref": "#/$defs/term" },
+            "right": { "$ref": "#/$defs/term" }
+          },
+          "additionalProperties": false
+        },
+        { "$ref": "#/$defs/binary" }
+      ]
+    },
+    "binary": {
+      "oneOf": [
+        { "type": "object", "required": ["add"], "properties": { "add": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["sub"], "properties": { "sub": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["mul"], "properties": { "mul": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["div"], "properties": { "div": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["eq"], "properties": { "eq": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["ne"], "properties": { "ne": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["lt"], "properties": { "lt": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["le"], "properties": { "le": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["gt"], "properties": { "gt": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["ge"], "properties": { "ge": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["and"], "properties": { "and": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["or"], "properties": { "or": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["implies"], "properties": { "implies": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["starts_with"], "properties": { "starts_with": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["ends_with"], "properties": { "ends_with": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false },
+        { "type": "object", "required": ["contains"], "properties": { "contains": { "$ref": "#/$defs/termPair" } }, "additionalProperties": false }
+      ]
+    },
+    "termPair": {
+      "type": "array",
+      "prefixItems": [{ "$ref": "#/$defs/term" }, { "$ref": "#/$defs/term" }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "formalContract": {
+      "type": "object",
+      "required": ["precondition", "guarantee", "conclusion"],
+      "properties": {
+        "precondition": { "$ref": "#/$defs/term" },
+        "guarantee": { "$ref": "#/$defs/term" },
+        "conclusion": { "$ref": "#/$defs/term" }
+      },
+      "additionalProperties": false
+    },
+    "contract": {
+      "type": "object",
+      "required": ["id", "version", "precondition", "guarantee", "conclusion", "formal", "db_changes", "external_side_effects"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "precondition": { "type": "string", "minLength": 1 },
+        "guarantee": { "type": "string", "minLength": 1 },
+        "conclusion": { "type": "string", "minLength": 1 },
+        "formal": { "$ref": "#/$defs/formalContract" },
+        "db_changes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "external_side_effects": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "approval": {},
+        "proof": {},
+        "execution": {},
+        "evidence_binding": {
+          "type": "object",
+          "required": ["evidence_path", "evidence_sha256", "framework"],
+          "properties": {
+            "evidence_path": { "type": "string", "minLength": 1 },
+            "evidence_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "framework": { "enum": ["rspec", "minitest", "model_replay"] },
+            "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "source_root": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "edge": {
+      "type": "object",
+      "required": ["parent", "child", "child_contract_sha256", "unresolved_dependencies"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "parent": { "type": "string", "minLength": 1 },
+        "child": { "type": "string", "minLength": 1 },
+        "child_contract_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "unresolved_dependencies": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "parent_precondition_implies_child_requirement": {},
+        "child_guarantee_implies_parent_conclusion": {}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

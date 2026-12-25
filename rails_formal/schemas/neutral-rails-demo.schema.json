@@ -1,0 +1,185 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/neutral-rails-demo-v1.schema.json",
+  "title": "Rails Formal neutral Rails demonstration report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "issue",
+    "task",
+    "feature",
+    "status",
+    "proof_status",
+    "proved_specifications",
+    "explicit_execution_allow",
+    "expectations",
+    "targets",
+    "spec_map",
+    "unknowns",
+    "counterexamples",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_neutral_rails_demo" },
+    "issue": { "const": "#198" },
+    "task": { "const": "W-RF01.3" },
+    "feature": { "const": "RF01.C2" },
+    "status": {
+      "enum": ["passed", "counterexample_found", "blocked", "failed", "timeout", "error"]
+    },
+    "proof_status": { "const": "not_proved" },
+    "proved_specifications": { "type": "array", "maxItems": 0 },
+    "explicit_execution_allow": { "type": "boolean" },
+    "expectations": {
+      "type": "object",
+      "required": ["path", "sha256", "selected_path_ids"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/definitions/digest" },
+        "selected_path_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/target" }
+    },
+    "spec_map": {
+      "type": "object",
+      "required": ["status", "proof_status", "unverified_requirements", "unknowns"],
+      "properties": {
+        "status": { "enum": ["complete", "failed", "not_run"] },
+        "proof_status": { "const": "not_proved" },
+        "unverified_requirements": { "type": "array" },
+        "unknowns": { "type": "array" }
+      }
+    },
+    "unknowns": { "type": "array" },
+    "counterexamples": { "type": "array" },
+    "rule_evidence": {
+      "type": "object",
+      "required": ["status", "query", "artifacts", "issue_links"],
+      "properties": {
+        "status": { "type": "string" },
+        "query": { "type": "object" },
+        "artifacts": {
+          "type": "object",
+          "required": ["query_json", "markdown"],
+          "properties": {
+            "query_json": { "$ref": "#/definitions/digestArtifact" },
+            "markdown": { "$ref": "#/definitions/digestArtifact" }
+          }
+        },
+        "issue_links": { "type": "array", "items": { "type": "string" } },
+        "affects_report_status": { "type": "boolean" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["proved_specifications", "rule"],
+      "properties": {
+        "proved_specifications": { "type": "array", "maxItems": 0 },
+        "rule": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "definitions": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "digestArtifact": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/definitions/digest" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "target",
+        "status",
+        "repository",
+        "inventory",
+        "unknowns",
+        "execution",
+        "artifacts",
+        "path_count",
+        "matched_path_count",
+        "paths"
+      ],
+      "properties": {
+        "target": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["passed", "failed", "timeout"] },
+        "repository": { "type": "object" },
+        "inventory": { "type": "object" },
+        "unknowns": { "type": "array" },
+        "execution": {
+          "type": "object",
+          "required": ["status", "explicit_execution_allow", "isolation"],
+          "properties": {
+            "status": { "enum": ["passed", "failed", "timeout"] },
+            "explicit_execution_allow": { "type": "boolean" },
+            "isolation": {
+              "type": "object",
+              "required": [
+                "isolated_copy",
+                "target_checkout_read_only",
+                "original_checkout_modified",
+                "database",
+                "network"
+              ]
+            }
+          }
+        },
+        "artifacts": { "type": "object" },
+        "path_count": { "type": "integer", "minimum": 0 },
+        "matched_path_count": { "type": "integer", "minimum": 0 },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "category",
+              "description",
+              "expected",
+              "observed",
+              "matches_expected",
+              "mismatches",
+              "source_spans",
+              "execution_status"
+            ],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "category": { "enum": ["allow", "deny", "side_effect", "exception"] },
+              "expected": { "type": "object" },
+              "observed": { "type": "object" },
+              "matches_expected": { "type": "boolean" },
+              "mismatches": { "type": "array" },
+              "source_spans": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["role", "symbol", "path", "status"],
+                  "properties": {
+                    "path": { "type": "string", "minLength": 1 },
+                    "status": { "enum": ["resolved", "unresolved"] }
+                  }
+                }
+              },
+              "execution_status": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

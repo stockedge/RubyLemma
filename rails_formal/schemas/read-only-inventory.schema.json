@@ -1,0 +1,162 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/read-only-inventory-v1.schema.json",
+  "title": "Rails Formal static read-only repository inventory",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "mode",
+    "tool",
+    "repository",
+    "safety",
+    "inventory",
+    "denominators",
+    "input_manifest_sha256",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_read_only_inventory" },
+    "status": { "enum": ["complete"] },
+    "mode": { "const": "static_read_only" },
+    "timeout_seconds": { "type": "integer", "minimum": 1 },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "tool_versions"],
+      "properties": {
+        "name": { "const": "rails_formal_read_only_inventory" },
+        "version": { "type": "string", "minLength": 1 },
+        "tool_versions": { "type": "object" }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "required": ["name", "git_repository", "commit_status", "dirty_state", "dirty_entry_count", "dirty_entries"],
+      "properties": {
+        "name": { "type": "string" },
+        "git_repository": { "type": "boolean" },
+        "commit": { "type": ["string", "null"] },
+        "commit_status": { "enum": ["resolved", "unversioned"] },
+        "dirty": { "type": ["boolean", "null"] },
+        "dirty_state": { "enum": ["clean", "dirty", "unversioned"] },
+        "dirty_entry_count": { "type": "integer", "minimum": 0 },
+        "dirty_entries": { "type": "array" },
+        "revision_requested": { "type": ["string", "null"] },
+        "revision_verified": { "type": ["boolean", "null"] }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "required": [
+        "static_read_only",
+        "target_ruby_executed",
+        "target_process_executions",
+        "network_connections",
+        "production_connections",
+        "external_llm_calls",
+        "symlink_policy",
+        "root_escape_policy",
+        "secret_policy"
+      ],
+      "properties": {
+        "static_read_only": { "const": true },
+        "target_ruby_executed": { "const": false },
+        "target_process_executions": { "const": 0 },
+        "network_connections": { "const": 0 },
+        "production_connections": { "const": 0 },
+        "external_llm_calls": { "const": 0 },
+        "symlink_policy": { "const": "reject_all" },
+        "root_escape_policy": { "const": "reject" },
+        "secret_policy": { "const": "reject" }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "required": ["categories", "out_of_scope"],
+      "properties": {
+        "categories": {
+          "type": "object",
+          "required": [
+            "route", "model", "policy", "service", "job", "callback", "schema",
+            "migration", "spec", "lockfile", "rbs", "config", "controller"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["files", "declarations"],
+            "properties": {
+              "files": { "type": "array", "items": { "$ref": "#/definitions/fileEntry" } },
+              "declarations": { "type": "array", "items": { "$ref": "#/definitions/declarationEntry" } }
+            }
+          }
+        },
+        "out_of_scope": { "type": "array", "items": { "$ref": "#/definitions/fileEntry" } }
+      }
+    },
+    "denominators": {
+      "type": "object",
+      "required": ["files", "declarations", "display"],
+      "properties": {
+        "files": {
+          "type": "object",
+          "required": ["total", "analyzed", "unparsed", "dynamic", "out_of_scope", "balanced", "categories"],
+          "properties": {
+            "total": { "type": "integer", "minimum": 0 },
+            "analyzed": { "type": "integer", "minimum": 0 },
+            "unparsed": { "type": "integer", "minimum": 0 },
+            "dynamic": { "type": "integer", "minimum": 0 },
+            "out_of_scope": { "type": "integer", "minimum": 0 },
+            "balanced": { "const": true },
+            "categories": { "type": "object" }
+          }
+        },
+        "declarations": {
+          "type": "object",
+          "required": ["total", "analyzed", "unparsed", "dynamic", "balanced", "categories"],
+          "properties": {
+            "total": { "type": "integer", "minimum": 0 },
+            "analyzed": { "type": "integer", "minimum": 0 },
+            "unparsed": { "type": "integer", "minimum": 0 },
+            "dynamic": { "type": "integer", "minimum": 0 },
+            "balanced": { "const": true },
+            "categories": { "type": "object" }
+          }
+        },
+        "display": { "type": "string", "minLength": 1 }
+      }
+    },
+    "input_manifest_sha256": { "$ref": "#/definitions/digest" },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "definitions": {
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "fileEntry": {
+      "type": "object",
+      "required": ["path", "category", "status", "bytes"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["analyzed", "unparsed", "dynamic", "out_of_scope"] },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/definitions/digest" },
+        "line_count": { "type": "integer", "minimum": 0 },
+        "parser": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    },
+    "declarationEntry": {
+      "type": "object",
+      "required": ["category", "kind", "path", "line", "status"],
+      "properties": {
+        "category": { "enum": ["route", "callback"] },
+        "kind": { "enum": ["route_declaration", "callback_declaration"] },
+        "path": { "type": "string", "minLength": 1 },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 0 },
+        "status": { "enum": ["analyzed", "unparsed", "dynamic"] },
+        "source_sha256": { "$ref": "#/definitions/digest" }
+      }
+    }
+  }
+}

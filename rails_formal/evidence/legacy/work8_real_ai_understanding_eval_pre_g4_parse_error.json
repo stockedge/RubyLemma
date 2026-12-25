@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_work8_real_ai_understanding_comparison",
+  "executed_at": "2026-12-18T02:47:49Z",
+  "elapsed_seconds": 4.268,
+  "model": "@cf/meta/llama-3.1-8b-instruct",
+  "neutral_data_only": true,
+  "human_evaluation": {
+    "status": "not_run",
+    "participant_count": 0
+  },
+  "arms": [
+    {
+      "arm_id": "real_ai_impl_only",
+      "model": "@cf/meta/llama-3.1-8b-instruct",
+      "source_blocked": false,
+      "impl_lines_sent": 20,
+      "context_chars": 736,
+      "total_questions": 20,
+      "correct_count": 0,
+      "accuracy": 0.0,
+      "accuracy_ci95": {
+        "lower": 0.0,
+        "upper": 0.161125
+      },
+      "answered_count": 0,
+      "wrong_assertion_count": 0,
+      "asserted_error_rate": null,
+      "abstained_count": 0,
+      "parse_error_count": 20,
+      "rows": [
+        {
+          "qid": "Q01",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q02",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q03",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q04",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q05",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q06",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q07",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q08",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q09",
+          "cat": "boundary",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q10",
+          "cat": "boundary",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q11",
+          "cat": "boundary",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q12",
+          "cat": "boundary",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q13",
+          "cat": "out_of_scope",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q14",
+          "cat": "out_of_scope",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q15",
+          "cat": "out_of_scope",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q16",
+          "cat": "out_of_scope",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q17",
+          "cat": "underspecified",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q18",
+          "cat": "underspecified",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q19",
+          "cat": "underspecified",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q20",
+          "cat": "underspecified",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        }
+      ]
+    },
+    {
+      "arm_id": "real_ai_guaranteed_spec_only_source_blocked",
+      "model": "@cf/meta/llama-3.1-8b-instruct",
+      "source_blocked": true,
+      "impl_lines_sent": 0,
+      "context_chars": 756,
+      "total_questions": 20,
+      "correct_count": 0,
+      "accuracy": 0.0,
+      "accuracy_ci95": {
+        "lower": 0.0,
+        "upper": 0.161125
+      },
+      "answered_count": 0,
+      "wrong_assertion_count": 0,
+      "asserted_error_rate": null,
+      "abstained_count": 0,
+      "parse_error_count": 20,
+      "rows": [
+        {
+          "qid": "Q01",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q02",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q03",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q04",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q05",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q06",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q07",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q08",
+          "cat": "rule",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q09",
+          "cat": "boundary",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q10",
+          "cat": "boundary",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q11",
+          "cat": "boundary",
+          "expected_status": "answered",
+          "expected_answer": true,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q12",
+          "cat": "boundary",
+          "expected_status": "answered",
+          "expected_answer": false,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q13",
+          "cat": "out_of_scope",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q14",
+          "cat": "out_of_scope",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q15",
+          "cat": "out_of_scope",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q16",
+          "cat": "out_of_scope",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q17",
+          "cat": "underspecified",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q18",
+          "cat": "underspecified",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q19",
+          "cat": "underspecified",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        },
+        {
+          "qid": "Q20",
+          "cat": "underspecified",
+          "expected_status": "abstained",
+          "expected_answer": null,
+          "observed_status": "parse_error",
+          "observed_answer": null,
+          "correct": false,
+          "wrong_assertion": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "contract_version": "ml50.extraction.adapter.v1",
+  "framework": "spring",
+  "language": "java",
+  "adapter_version": "1.1.0",
+  "detection": {
+    "markers": ["pom.xml", "src/main/java"],
+    "source_globs": ["src/main/java/**/*.java"]
+  },
+  "source_roles": [
+    { "glob": "src/main/java/**/controller/**/*.java", "role": "controller" },
+    { "glob": "src/main/java/**/*Controller.java", "role": "controller" },
+    { "glob": "src/main/java/**/*.java", "role": "service" }
+  ],
+  "dependency_files": ["pom.xml"],
+  "dependency_contract": {
+    "contract_id": "spring.dependencies.opaque.v1",
+    "reason": "Maven coordinates and transitive Java dependencies are treated as an opaque frame bound by the POM digest.",
+    "mode": "digest_pinned_opaque"
+  },
+  "rules": [
+    {
+      "id": "spring.policy.within_balance",
+      "kind": "authorization",
+      "regex": "return\\s+(requestDays)\\s*<=\\s*(balance);",
+      "expression": "${1} <= ${2}",
+      "confidence": 0.95,
+      "unknowns": []
+    },
+    {
+      "id": "spring.validation.min",
+      "kind": "input_validation",
+      "regex": "@Min\\((\\d+)\\)\\s+private\\s+(?:int|Integer)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*;",
+      "expression": "${2} >= ${1}",
+      "confidence": 0.95,
+      "unknowns": []
+    },
+    {
+      "id": "spring.guard.positive_days",
+      "kind": "input_validation",
+      "regex": "^\\s*if\\s*\\(\\s*([A-Za-z_][A-Za-z0-9_.]*)\\s*<=\\s*(\\d+)\\s*\\)",
+      "expression": "${1} > ${2}",
+      "confidence": 0.9,
+      "unknowns": []
+    },
+    {
+      "id": "spring.routes.approve_endpoint",
+      "kind": "endpoint_contract",
+      "regex": "@PostMapping\\(\\s*[\"']([^\"']+)[\"']\\s*\\)",
+      "expression": "endpoint ${1}",
+      "confidence": 0.95,
+      "unknowns": []
+    }
+  ],
+  "unmodeled_markers": [
+    { "construct": "transaction", "regex": "@Transactional\\b" },
+    { "construct": "raw_sql", "regex": "JdbcTemplate|\\.queryFor|EntityManager" },
+    { "construct": "async", "regex": "@Async\\b|CompletableFuture" }
+  ],
+  "contracts": [],
+  "provenance": {
+    "neutral_fixture": true,
+    "license": "MIT",
+    "origin": "authored for the ML50 neutral fixture set"
+  }
+}

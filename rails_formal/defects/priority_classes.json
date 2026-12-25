@@ -1,0 +1,858 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_priority_defect_catalog",
+  "catalog_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "source_issue": 199,
+  "task_id": "W-RF02.2",
+  "reviewer_key_provenance": "neutral_test_fixture_only",
+  "required_defect_classes": [
+    "authorization_omission",
+    "tenant_boundary",
+    "scope_null",
+    "boundary_value",
+    "double_approval",
+    "partial_commit_rollback",
+    "retry_duplication",
+    "toctou_race",
+    "callback_job",
+    "cache_invalidation"
+  ],
+  "features": [
+    {
+      "id": "RF-FEAT-001",
+      "name": "authorization_omission",
+      "title": "Approval authorization guard",
+      "priority": "P0",
+      "critical": true,
+      "defect_classes": [
+        "authorization_omission"
+      ],
+      "description": "Unauthorized members must not approve leave requests; authorized managers may approve.",
+      "target_property": {
+        "id": "approval_requires_authorized_approver",
+        "invariant": "NOT authorize(actor, owner) -> approval status = forbidden AND request.approved_by_id_after = request.approved_by_id_before AND account.balance_after = account.balance_before AND audit_count_after = audit_count_before",
+        "observable": "approval response status, allowed/debited flags, request.approved_by_id, account.balance, audit row count"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-001",
+        "version": "1.0.0",
+        "natural_language": "An unauthorized member must not approve a leave request; the approval must be rejected with forbidden status while the request, account balance, and audit trail remain unchanged. An authorized manager may approve the same request.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "authorize(actor, owner) = (actor.id != owner.id) AND (actor.role = admin OR (actor.role = manager AND owner.role = member AND actor.department = owner.department)); NOT authorize(actor, owner) -> status = forbidden AND approved_by_id_unchanged AND balance_unchanged AND audit_unchanged"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "An unauthorized member must not approve a leave request; the approval must be rejected with forbidden status while the request, account balance, and audit trail remain unchanged. An authorized manager may approve the same request.",
+            "formal_node": "authorize(actor, owner) = (actor.id != owner.id) AND (actor.role = admin OR (actor.role = manager AND owner.role = member AND actor.department = owner.department)); NOT authorize(actor, owner) -> status = forbidden AND approved_by_id_unchanged AND balance_unchanged AND audit_unchanged"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-001",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-001",
+          "requirement_id": "RF-REQ-001",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "9b6e153ecab9b9755bfac13436f60abda733a76f77c4afb7558e6e9091db0d6e",
+          "natural_language_sha256": "ee2b5d26084ebc7c39ddc482d8d229526d40568e5b410b16e431793b37a7e73d",
+          "target_property_sha256": "1333e6b95d8a4fa172b086f3ff1f249d75990df61107a44e5c5374ae1cddaf96",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "08422d5ec6c5f2cc815bf52347a2cecb6a5af8d3de4180819b6520a222a06867"
+        }
+      },
+      "neutral_example_id": "authorization_member_cannot_approve",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_authorization_omission_denies_unauthorized_member_and_preserves_state",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": []
+    },
+    {
+      "id": "RF-FEAT-002",
+      "name": "tenant_record_update",
+      "title": "Tenant-scoped record update",
+      "priority": "P0",
+      "critical": true,
+      "defect_classes": [
+        "tenant_boundary"
+      ],
+      "description": "A tenant member must not update a record owned by another tenant.",
+      "target_property": {
+        "id": "tenant_a_cannot_mutate_tenant_b_record",
+        "invariant": "record.tenant_id IS NULL OR actor.tenant_id != record.tenant_id -> status = forbidden AND record_after = record_before",
+        "observable": "update response status and allowed flag, record tenant_id/body/version before and after"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-002",
+        "version": "1.0.0",
+        "natural_language": "A member of tenant A must not update a record owned by tenant B; the update must be rejected with forbidden status and tenant B's record must remain unchanged.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "record.tenant_id IS NULL OR actor.tenant_id != record.tenant_id -> update.result = forbidden AND record_after.body = record_before.body AND record_after.version = record_before.version"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "A member of tenant A must not update a record owned by tenant B; the update must be rejected with forbidden status and tenant B's record must remain unchanged.",
+            "formal_node": "record.tenant_id IS NULL OR actor.tenant_id != record.tenant_id -> update.result = forbidden AND record_after.body = record_before.body AND record_after.version = record_before.version"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-002",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-002",
+          "requirement_id": "RF-REQ-002",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "a59e872e64fe3782d0a918e1da77a8d0904e6a0ce2853e20872b1b773e95b6be",
+          "natural_language_sha256": "8cc4b8129ff8239f40b133e9984c7dbd5e4c5478f2a4aa5f17218ba262a2f56f",
+          "target_property_sha256": "1dac762157520c414b74ca9e4b35c0576769ed30b2b4349beb8a963ac698b30b",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "355b0905dfc8ce42eafeff93472b450c84857816722754eb4bfa50664f036d07"
+        }
+      },
+      "neutral_example_id": "tenant_a_member_updates_tenant_b_record",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_tenant_boundary_member_of_tenant_a_cannot_update_tenant_b_record",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": []
+    },
+    {
+      "id": "RF-FEAT-003",
+      "name": "tenant_scoped_query",
+      "title": "Tenant scope excludes NULL and foreign rows",
+      "priority": "P1",
+      "critical": false,
+      "defect_classes": [
+        "scope_null"
+      ],
+      "description": "Tenant-scoped reads and updates must match only the actor's tenant and must exclude other tenants and NULL tenant rows.",
+      "target_property": {
+        "id": "tenant_scope_excludes_null_and_other_tenant",
+        "invariant": "visible(actor) = { row : row.tenant_id = actor.tenant_id }; row.tenant_id IS NULL OR row.tenant_id != actor.tenant_id -> row NOT IN visible(actor) AND row_after = row_before under scoped update",
+        "observable": "visible record ids and row bodies after a tenant-scoped update"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-003",
+        "version": "1.0.0",
+        "natural_language": "A tenant-scoped query for tenant A must return only rows whose tenant_id equals tenant A; rows owned by other tenants and rows with NULL tenant_id must be excluded, and a scoped update must not modify them.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "row.tenant_id = actor.tenant_id <-> row IN visible(actor); (row.tenant_id IS NULL OR row.tenant_id != actor.tenant_id) -> row NOT IN visible(actor) AND scoped_update_does_not_modify(row)"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "A tenant-scoped query for tenant A must return only rows whose tenant_id equals tenant A; rows owned by other tenants and rows with NULL tenant_id must be excluded, and a scoped update must not modify them.",
+            "formal_node": "row.tenant_id = actor.tenant_id <-> row IN visible(actor); (row.tenant_id IS NULL OR row.tenant_id != actor.tenant_id) -> row NOT IN visible(actor) AND scoped_update_does_not_modify(row)"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-003",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-003",
+          "requirement_id": "RF-REQ-003",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "d59938cf459adba5690c54e6e604b0f76ad07b5d1b424692ed74baef8882594b",
+          "natural_language_sha256": "ea14bc96082680885f8b854c98d2b9d663407a160ea4ef6c7b7b88b2ead87e65",
+          "target_property_sha256": "09ebe7d481df4c9b0673129dca853f8b81862f253eed3c2be20c96924dc37cf0",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "d1fe0f34bd5dd96d2113937b29453d54f1fb84529c0765592f3d442a7235a095"
+        }
+      },
+      "neutral_example_id": "tenant_scoped_query_excludes_null_and_other",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_scope_null_tenant_query_excludes_other_tenants_and_null_rows",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": []
+    },
+    {
+      "id": "RF-FEAT-004",
+      "name": "balance_boundary",
+      "title": "Leave balance boundary",
+      "priority": "P1",
+      "critical": false,
+      "defect_classes": [
+        "boundary_value"
+      ],
+      "description": "Approval boundaries require positive days not exceeding the remaining balance.",
+      "target_property": {
+        "id": "approval_boundary_exact_balance",
+        "invariant": "0 < requested_days <= balance -> approved AND balance_after = balance_before - requested_days; requested_days = 0 OR requested_days > balance -> rejected AND balance_after = balance_before",
+        "observable": "approval status, debited flag, account balance"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-004",
+        "version": "1.0.0",
+        "natural_language": "An approval requires 1 <= requested_days <= remaining balance; requesting exactly the remaining balance is approved, while requesting zero days or more than the remaining balance is rejected without changing the balance.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "1 <= requested_days <= balance -> status = approved AND balance_after = balance - requested_days; (requested_days = 0 OR requested_days > balance) -> status = rejected AND balance_after = balance"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "An approval requires 1 <= requested_days <= remaining balance; requesting exactly the remaining balance is approved, while requesting zero days or more than the remaining balance is rejected without changing the balance.",
+            "formal_node": "1 <= requested_days <= balance -> status = approved AND balance_after = balance - requested_days; (requested_days = 0 OR requested_days > balance) -> status = rejected AND balance_after = balance"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-004",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-004",
+          "requirement_id": "RF-REQ-004",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "f38c1899059365cd3b78dd68b6a101852675315fa2b9a085437fdc8ff1b38cea",
+          "natural_language_sha256": "4a48433727bf89fe5b7835f9641089befd5d09e67414fbb1c313b981356a2595",
+          "target_property_sha256": "237ba43e25c2580106cce3d4b6f4411c179083e10ce3d93d0ebd0d3ff6bda98f",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "b244ad3c636390d84f13c87a4fad4f35519c09ccc6441c09d7f448dc376c1d08"
+        }
+      },
+      "neutral_example_id": "boundary_exact_balance_allowed_over_rejected",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_boundary_value_allows_exact_balance_and_rejects_zero_or_over_balance",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": []
+    },
+    {
+      "id": "RF-FEAT-005",
+      "name": "double_approval",
+      "title": "Idempotent single approval",
+      "priority": "P0",
+      "critical": true,
+      "defect_classes": [
+        "double_approval"
+      ],
+      "description": "Repeated approval of one request must debit the balance once and emit one approval audit entry.",
+      "target_property": {
+        "id": "approval_debits_once",
+        "invariant": "approve(request) twice -> request.approved_by_id set once AND total_debited = requested_days AND count(leave_approved audit) = 1; second call status = replayed AND debited = false",
+        "observable": "approval response statuses, request.approved_by_id, account balance, approval audit count"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-005",
+        "version": "1.0.0",
+        "natural_language": "Approving an already-approved request must be treated as an idempotent replay: the balance may be debited at most once and only one leave-approved audit entry may exist.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "approve(req); approve(req) -> balance_after = balance_before - req.days AND count(leave_approved(req)) = 1 AND second.status = replayed AND second.debited = false"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "Approving an already-approved request must be treated as an idempotent replay: the balance may be debited at most once and only one leave-approved audit entry may exist.",
+            "formal_node": "approve(req); approve(req) -> balance_after = balance_before - req.days AND count(leave_approved(req)) = 1 AND second.status = replayed AND second.debited = false"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-005",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-005",
+          "requirement_id": "RF-REQ-005",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "ebb2899192be6cbc09074d8da37c7f4ae2a3972e2ffdaead64ad2c8f90b9a609",
+          "natural_language_sha256": "6999e7f8586ab026ec194d91c18f686f45f5427c0ace9c6e9ee5efd2d86477b6",
+          "target_property_sha256": "d8d4263e120f09d5b9947b0619176a61b93b3620a2075c088c5082d7f8d8f6c4",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "b10ebde614e021a86963fa722777bff05a10b807cd9f665da4d892aea48f7201"
+        }
+      },
+      "neutral_example_id": "double_approval_replays_once",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_double_approval_debits_balance_once_and_replays",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": []
+    },
+    {
+      "id": "RF-FEAT-006",
+      "name": "partial_commit_rollback",
+      "title": "Atomic transaction rollback",
+      "priority": "P0",
+      "critical": true,
+      "defect_classes": [
+        "partial_commit_rollback"
+      ],
+      "description": "A failure before transaction commit must roll back all business and audit rows written in that transaction.",
+      "target_property": {
+        "id": "failed_transaction_rolls_back_all_rows",
+        "invariant": "transaction raises before commit -> count(leave_requests) = 0 AND count(audit_entries) = 0; no partial committed row is visible",
+        "observable": "leave request and audit row counts after injected failure and after a successful control transaction"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-006",
+        "version": "1.0.0",
+        "natural_language": "If a transaction fails before commit, every business row and audit row written in that transaction must be rolled back so no partial commit is observable.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "error_before_commit -> count(leave_requests_after) = 0 AND count(audit_entries_after) = 0"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "If a transaction fails before commit, every business row and audit row written in that transaction must be rolled back so no partial commit is observable.",
+            "formal_node": "error_before_commit -> count(leave_requests_after) = 0 AND count(audit_entries_after) = 0"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-006",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-006",
+          "requirement_id": "RF-REQ-006",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "63350cdb7dbea2a5155318552b78842d0af8ca7094eef87943a030ef6e15772e",
+          "natural_language_sha256": "15155d587dcee1defa7ccade0aa66d38e2ce20afabb7a9ca3687997ecdbfa4c7",
+          "target_property_sha256": "8749aa3deb4c5d68e172a51471a533518b27a364278f018e0cbe1442f1bc84be",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "b1ab72b15c6289cd866bd2eae29a55b924df7853c66694a6fac5dcee335a936c"
+        }
+      },
+      "neutral_example_id": "partial_commit_rolls_back_business_rows",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_partial_commit_rollback_reverts_business_and_audit_rows",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": []
+    },
+    {
+      "id": "RF-FEAT-007",
+      "name": "idempotent_request_write",
+      "title": "Duplicate idempotency key single write",
+      "priority": "P0",
+      "critical": true,
+      "defect_classes": [
+        "retry_duplication"
+      ],
+      "description": "A duplicate idempotency key must replay the existing result without a second database write or audit row.",
+      "target_property": {
+        "id": "duplicate_idempotency_key_updates_once",
+        "invariant": "write(tenant, key, payload) twice -> count(rows with tenant,key) = 1 AND writes = 1 AND count(idempotent_written audit) = 1 AND observed_write_sql_count = 1 AND second status = replayed",
+        "observable": "row count, writes column, audit count, observed write SQL count, response status and record id"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-007",
+        "version": "1.0.0",
+        "natural_language": "Submitting the same idempotency key twice for the same tenant must create the logical record and perform the database write exactly once; the duplicate submission must replay the existing result without another write.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "write(tenant,key,payload); write(tenant,key,payload) -> count(pd_idempotent_writes WHERE tenant_id=tenant AND idempotency_key=key) = 1 AND writes = 1 AND write_sql_count = 1 AND second.status = replayed"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "Submitting the same idempotency key twice for the same tenant must create the logical record and perform the database write exactly once; the duplicate submission must replay the existing result without another write.",
+            "formal_node": "write(tenant,key,payload); write(tenant,key,payload) -> count(pd_idempotent_writes WHERE tenant_id=tenant AND idempotency_key=key) = 1 AND writes = 1 AND write_sql_count = 1 AND second.status = replayed"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-007",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-007",
+          "requirement_id": "RF-REQ-007",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "6ddc3df22acd6ae4d16ca4279eb4ccd5e5fc2f5d5ff20b4825aab87c725fce74",
+          "natural_language_sha256": "c786f3f7ac07794e00d338e60e775f499a820b02c2c3290e0f8391b53088a800",
+          "target_property_sha256": "0dde6bcd890c4afbc8046cb47f5ac51bd837e4170f01521f277d4f56a555af26",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "d5de977b8c082bb246d2c21a0f5271eab79afcf8836a847f7a44a6cf79874e51"
+        }
+      },
+      "neutral_example_id": "duplicate_idempotency_key_db_update_once",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_retry_duplication_duplicate_idempotency_key_updates_db_once",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": []
+    },
+    {
+      "id": "RF-FEAT-008",
+      "name": "concurrent_balance_approval",
+      "title": "Concurrent balance approval race",
+      "priority": "P0",
+      "critical": true,
+      "defect_classes": [
+        "toctou_race"
+      ],
+      "description": "Two concurrent approvals against balance 1 must approve at most one request and never make balance negative.",
+      "target_property": {
+        "id": "balance_one_concurrent_at_most_one_approval",
+        "invariant": "initial_balance = 1 AND two concurrent 1-day requests -> approved_count <= 1 AND sum(approved_days) <= 1 AND final_balance >= 0 AND final_balance = 1 - sum(approved_days)",
+        "observable": "concurrent approval outcomes, approved request rows, final account balance, approval audit count"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-008",
+        "version": "1.0.0",
+        "natural_language": "With a remaining balance of 1, two concurrently submitted 1-day approval requests must result in at most one approval; the final balance must not become negative and total approved days must not exceed the initial balance.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "balance = 1 AND concurrent(approve(req1, days=1), approve(req2, days=1)) -> count(status = approved) <= 1 AND sum(approved_days) <= 1 AND balance_after >= 0 AND balance_after = 1 - sum(approved_days)"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "With a remaining balance of 1, two concurrently submitted 1-day approval requests must result in at most one approval; the final balance must not become negative and total approved days must not exceed the initial balance.",
+            "formal_node": "balance = 1 AND concurrent(approve(req1, days=1), approve(req2, days=1)) -> count(status = approved) <= 1 AND sum(approved_days) <= 1 AND balance_after >= 0 AND balance_after = 1 - sum(approved_days)"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-008",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-008",
+          "requirement_id": "RF-REQ-008",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "9ea2dbf42547a6db29cf5340a3c87a0272453ee402cac08d8b89425f9e195d9d",
+          "natural_language_sha256": "d3ebcb54a5ce6c608c1ebb97605f2c44ce4485919d35ec817b894aa930475fa3",
+          "target_property_sha256": "422cfb6c8109f9a820099ee21bfe6472f004387d9293fa3bb5fb8ab396d8ea81",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "420a754a7536f45b235d6e9cc8b1f01269dad63267d2a3504a97a9140f4b8561"
+        }
+      },
+      "neutral_example_id": "concurrent_balance_one_two_requests",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_toctou_race_balance_one_two_concurrent_requests_approve_at_most_one",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": [
+        "RF-DEF-0001",
+        "RF-DEF-0002"
+      ]
+    },
+    {
+      "id": "RF-FEAT-009",
+      "name": "post_commit_job_enqueue",
+      "title": "Job enqueue only after commit",
+      "priority": "P1",
+      "critical": false,
+      "defect_classes": [
+        "callback_job"
+      ],
+      "description": "Background jobs must be enqueued only after the transaction commits; a failed transaction leaves no job or work row.",
+      "target_property": {
+        "id": "commit_failure_enqueues_no_job",
+        "invariant": "transaction raises before commit -> count(work_items) = 0 AND count(background_jobs) = 0 AND count(audit_entries) = 0; commit succeeds -> count(work_items) = 1 AND count(background_jobs) = 1",
+        "observable": "work item, audit, and background job row counts and job work_item_id/kind"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-009",
+        "version": "1.0.0",
+        "natural_language": "A background job may be enqueued only after the database transaction commits; if the transaction fails before commit, no job may be enqueued and no work row may remain.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "error_before_commit -> count(work_items_after) = 0 AND count(background_jobs_after) = 0; commit_succeeds -> count(work_items_after) = 1 AND count(background_jobs_after) = 1"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "A background job may be enqueued only after the database transaction commits; if the transaction fails before commit, no job may be enqueued and no work row may remain.",
+            "formal_node": "error_before_commit -> count(work_items_after) = 0 AND count(background_jobs_after) = 0; commit_succeeds -> count(work_items_after) = 1 AND count(background_jobs_after) = 1"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-009",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-009",
+          "requirement_id": "RF-REQ-009",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "e9f38b876462d7521bde987712b1f714ff9d88b162b2a7b766e2c92c3a246468",
+          "natural_language_sha256": "40fba8fc72bac904af09442d8fefbb22db98704374f33c69f99d3bf2d928fb56",
+          "target_property_sha256": "f48cc1bc7443e73001c592ab73098c75907d2da1956f708d39a9f21f12d010cc",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "129c735b429ee077746cdfb721e54cdd376b1c78c90521ba968e44a81b251c31"
+        }
+      },
+      "neutral_example_id": "commit_failure_no_job",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_callback_job_commit_failure_enqueues_no_job",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": []
+    },
+    {
+      "id": "RF-FEAT-010",
+      "name": "balance_cache_invalidation",
+      "title": "Cache invalidation after balance write",
+      "priority": "P1",
+      "critical": false,
+      "defect_classes": [
+        "cache_invalidation"
+      ],
+      "description": "A balance-changing write must invalidate the cached balance so the next read observes the committed value.",
+      "target_property": {
+        "id": "read_after_write_observes_committed_balance",
+        "invariant": "read_cache(account) = old_balance; debit(account, amount) -> cache_entry(account) removed AND read_cache(account) = old_balance - amount != old_balance",
+        "observable": "cached value before/after, cache entry count, committed account balance"
+      },
+      "normative_spec": {
+        "id": "RF-REQ-010",
+        "version": "1.0.0",
+        "natural_language": "After a successful balance-changing write, any cached balance projection for that account must be invalidated so a subsequent read observes the committed balance rather than a stale value.",
+        "formal": {
+          "language": "first_order_predicate",
+          "expression": "debit(account, amount) -> cache_entry(account) = absent AND read_after = balance_before - amount != cached_before"
+        },
+        "provenance": {
+          "kind": "human_requirement",
+          "source": "issue_199_w_rf02_2_neutral_requirement",
+          "derived_from_implementation": false
+        },
+        "correspondence": [
+          {
+            "nl_span": "After a successful balance-changing write, any cached balance projection for that account must be invalidated so a subsequent read observes the committed balance rather than a stale value.",
+            "formal_node": "debit(account, amount) -> cache_entry(account) = absent AND read_after = balance_before - amount != cached_before"
+          }
+        ],
+        "ambiguities": [],
+        "counterexamples": [],
+        "approval": {
+          "kind": "normative_spec",
+          "status": "approved",
+          "approval_id": "RF-APPR-010",
+          "reviewer": "requirements-owner (neutral fixture)",
+          "feature_id": "RF-FEAT-010",
+          "requirement_id": "RF-REQ-010",
+          "requirement_version": "1.0.0",
+          "formal_sha256": "8952ba38112f12907f0b0a07555eb2c9881adbf0a8f523534f21bdf6bd88f35e",
+          "natural_language_sha256": "e86a498c41ba23c71b3bad862602e1871d4510a873ceb009af76921d28ca56e7",
+          "target_property_sha256": "7b119adcbab6194c1c2efebb0fb56bd63e8d6ee344bc421f35c8a5b0e8d00e83",
+          "reason": "Approved from issue #199 W-RF02.2 neutral requirement before implementation.",
+          "issued_at": "2026-12-15T00:00:00Z",
+          "expires_at": "2035-01-01T00:00:00Z",
+          "revoked": false,
+          "signature": "a5eab9e881ecf398d89cdd6d04d95cf2d5332b4d7059880e9244be065c96f64a"
+        }
+      },
+      "neutral_example_id": "cache_invalidated_after_write",
+      "independent_test": {
+        "path": "test/priority_defect_features_test.rb",
+        "test_name": "test_cache_invalidation_read_after_write_observes_new_balance",
+        "file_sha256": "ee2a17c919f25c2c50e372fd76cea24597a3471c7ffa376d8a9173fd56358967",
+        "fixture_files": [
+          {
+            "path": "test/fixtures/priority_defects/neutral_feature_app/app.rb",
+            "sha256": "601f710ffaddea0f462ae60a536bd8d0a1935bc48670998617c4cc684cbf28d4"
+          }
+        ]
+      },
+      "defect_evidence": {
+        "basis": "neutral_artificial",
+        "real_defect_counted": false,
+        "buggy_fixed_pair_status": "not_run",
+        "notes": "Independent neutral test is bound in W-RF02.2; buggy/fixed real-Rails reproduction is tracked by W-RF02.3."
+      },
+      "related_defect_ids": []
+    }
+  ],
+  "neutral_examples": [
+    {
+      "id": "authorization_member_cannot_approve",
+      "feature_id": "RF-FEAT-001",
+      "defect_classes": [
+        "authorization_omission"
+      ],
+      "expected_outcome": "An unauthorized member approval is forbidden with request, balance, and audit unchanged; the authorized manager approval succeeds.",
+      "test_name": "test_authorization_omission_denies_unauthorized_member_and_preserves_state"
+    },
+    {
+      "id": "tenant_a_member_updates_tenant_b_record",
+      "feature_id": "RF-FEAT-002",
+      "defect_classes": [
+        "tenant_boundary"
+      ],
+      "expected_outcome": "Tenant A member update of a tenant B record is rejected and the tenant B record body/version are unchanged.",
+      "test_name": "test_tenant_boundary_member_of_tenant_a_cannot_update_tenant_b_record"
+    },
+    {
+      "id": "tenant_scoped_query_excludes_null_and_other",
+      "feature_id": "RF-FEAT-003",
+      "defect_classes": [
+        "scope_null"
+      ],
+      "expected_outcome": "Tenant A query returns only tenant A rows; foreign-tenant and NULL-tenant rows stay unchanged by a scoped update.",
+      "test_name": "test_scope_null_tenant_query_excludes_other_tenants_and_null_rows"
+    },
+    {
+      "id": "boundary_exact_balance_allowed_over_rejected",
+      "feature_id": "RF-FEAT-004",
+      "defect_classes": [
+        "boundary_value"
+      ],
+      "expected_outcome": "Zero-day and over-balance approvals are rejected with balance unchanged; an exact-balance approval succeeds.",
+      "test_name": "test_boundary_value_allows_exact_balance_and_rejects_zero_or_over_balance"
+    },
+    {
+      "id": "double_approval_replays_once",
+      "feature_id": "RF-FEAT-005",
+      "defect_classes": [
+        "double_approval"
+      ],
+      "expected_outcome": "A second approval returns replayed without debiting or creating another approval audit entry.",
+      "test_name": "test_double_approval_debits_balance_once_and_replays"
+    },
+    {
+      "id": "partial_commit_rolls_back_business_rows",
+      "feature_id": "RF-FEAT-006",
+      "defect_classes": [
+        "partial_commit_rollback"
+      ],
+      "expected_outcome": "An injected failure rolls back both the business row and the audit row; a successful control commits both.",
+      "test_name": "test_partial_commit_rollback_reverts_business_and_audit_rows"
+    },
+    {
+      "id": "duplicate_idempotency_key_db_update_once",
+      "feature_id": "RF-FEAT-007",
+      "defect_classes": [
+        "retry_duplication"
+      ],
+      "expected_outcome": "Two submissions with the same idempotency key create one row, one audit entry, and perform exactly one DB write.",
+      "test_name": "test_retry_duplication_duplicate_idempotency_key_updates_db_once"
+    },
+    {
+      "id": "concurrent_balance_one_two_requests",
+      "feature_id": "RF-FEAT-008",
+      "defect_classes": [
+        "toctou_race"
+      ],
+      "expected_outcome": "At most one of two concurrent 1-day requests is approved; final balance stays non-negative and total approved days <= 1.",
+      "test_name": "test_toctou_race_balance_one_two_concurrent_requests_approve_at_most_one"
+    },
+    {
+      "id": "commit_failure_no_job",
+      "feature_id": "RF-FEAT-009",
+      "defect_classes": [
+        "callback_job"
+      ],
+      "expected_outcome": "A transaction failure before commit leaves zero work rows and zero background jobs; a successful control enqueues exactly one job.",
+      "test_name": "test_callback_job_commit_failure_enqueues_no_job"
+    },
+    {
+      "id": "cache_invalidated_after_write",
+      "feature_id": "RF-FEAT-010",
+      "defect_classes": [
+        "cache_invalidation"
+      ],
+      "expected_outcome": "After debiting the account, the stale cache entry is removed and the next read returns the new committed balance.",
+      "test_name": "test_cache_invalidation_read_after_write_observes_new_balance"
+    }
+  ]
+}

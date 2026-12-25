@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-14",
+  "issues": [
+    34,
+    54,
+    63
+  ],
+  "checkout": "c9ddd3579e130a1df0dc1fd9bdb2f3b838460ef2",
+  "generator": "3e538547ceb49e922eaaf9e83fdb7fd71226654e",
+  "closure_verified": false,
+  "negative_controls": {
+    "revision": "6ab6190",
+    "command": "ruby test/pbt_strengthened_test.rb --seed 3454 -n '/slow_final|partial_constraint/'",
+    "failures": 2,
+    "observed": [
+      "Partial constraint exceptions were counted as ordinary discards and a passing child exit.",
+      "A final replay past the deadline was marked reproduced with no incomplete status."
+    ]
+  },
+  "suite": {
+    "platform": "Windows x64 UCRT, Ruby 4.0.10, Quint CLI, Lean 4.36.0, Z3 5.1.0, cvc5 1.5.0",
+    "command": "ruby -w -Itest -e 'require \"pbt_strengthened_test\";require \"pbt_exception_swap_test\";require \"verification_portfolio_test\"' -- --seed 3454",
+    "runs": 86,
+    "assertions": 1116,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "matrix": {
+    "ruby": [
+      "3.2.11",
+      "3.3.14",
+      "3.4.13",
+      "4.0.10"
+    ],
+    "generate": "ruby tools/verification_portfolio.rb pbt --contract test/fixtures/pbt/<name>_contract.json --output <temporary.rb>",
+    "compare": "SHA256 of generated file against test/fixtures/pbt/generated_<name>_test.rb in the same Windows checkout",
+    "execute": "ruby -w test/fixtures/pbt/generated_<name>_test.rb",
+    "all_digests_matched": true,
+    "per_runtime": [
+      {
+        "name": "leave_balance",
+        "seed": 20261208,
+        "tested": 152,
+        "rejected": 148,
+        "constraint_errors": 0
+      },
+      {
+        "name": "leave_authorization",
+        "seed": 20261208,
+        "tested": 250,
+        "rejected": 0,
+        "constraint_errors": 0
+      },
+      {
+        "name": "edge_domain",
+        "seed": 20261210,
+        "tested": 120,
+        "rejected": 0,
+        "constraint_errors": 0
+      }
+    ],
+    "note": "RubyInstaller 3.2 emitted a circular require warning under -w. All three fixtures passed, also rerun without -w."
+  },
+  "limits": "The deadline detects overrun after target return. It does not preempt a non-returning target. This local matrix is not independent review or hosted CI."
+}

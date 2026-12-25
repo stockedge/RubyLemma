@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "project": "RubyLean Verified Compiler & Runtime",
+  "confidentiality_policy": {
+    "public_repository_rule": "Customer and confidential repositories are treated strictly as independent out-of-tree private evaluation targets. Public compiler sources, fixtures, manifests, default reports, and documentation MUST NOT include confidential source code, symbols, paths, or raw diagnostics.",
+    "privacy_safe_reporting": [
+      "scripts/conversion_report.sh --summary-only",
+      "scripts/conversion_report.sh --summary-only --by-root --redact-root-labels --diagnostic-families --json",
+      "scripts/rubycore_coverage.sh --summary-only --by-root --redact-root-labels --diagnostic-families --json"
+    ]
+  },
+  "compiler_levels": {
+    "level_1": {
+      "name": "Pure Ruby <-> Lean Core Subset (import-ruby / compileProg)",
+      "cli_commands": ["transpile", "report", "import-ruby", "compile-ruby --level 1"],
+      "supported_subset": [
+        "First-order pure module/class methods with explicit RBS signatures",
+        "Integer, Bool, String, Date (exact AJD rationals), Option (T?), symbol-union enums, RBS record structures, Array[Row] input relations",
+        "Pure local variables, if/elsif/unless/ternary, case/when, early return guards, &&/||/!, + - *, comparisons, ==, abs, positive-literal / and %",
+        "Non-recursive inter-method calls"
+      ],
+      "rejected_or_fail_closed": [
+        "Missing --rbs signatures",
+        "Variable divisors in / or % (Ruby floor vs Lean Euclidean / ZeroDivisionError mismatch)",
+        "Unsupported Ruby syntax, loops, recursion, exceptions, implicit receiver mutations, keyword/optional initializers",
+        "Fin / Subtype / Array / Float / Char / higher-order functions (transpile skips or rejects)"
+      ],
+      "proved_in_lean": {
+        "lean_modules": [
+          "LeanRuby.CoreToRuby.Proofs",
+          "LeanRuby.RubyImport.LiftProofs",
+          "RubyLeanBridge",
+          "RubyLeanBridge.ScalarBool"
+        ],
+        "key_theorems": [
+          "LeanRuby.CoreToRuby.compileExpr_sound",
+          "LeanRuby.CoreToRuby.compileProg_sound",
+          "LeanRuby.CoreToRuby.evalCore_fuel_mono",
+          "LeanRuby.CoreToRuby.evalRuby_fuel_mono",
+          "LeanRuby.RubyImport.imported_sound",
+          "RubyLeanBridge.intExpr_three_semantics",
+          "RubyLeanBridge.intBinaryChain_three_semantics",
+          "RubyLeanBridge.intNegChain_three_semantics",
+          "RubyLeanBridge.ScalarBool.bridgeTerm_three_semantics",
+          "RubyLeanBridge.ScalarBool.embedPureCore?_three_semantics"
+        ]
+      },
+      "unproved_boundaries": [
+        "Ruby Prism/RBS parser script (scripts/parse_ruby.rb) and Lean-to-Ruby emitter (LeanRuby/Emit/*) are trusted/tested, not kernel-proved",
+        "evalRuby matches CRuby runtime semantics across resource limits/encodings/stack depth via differential tests only",
+        "Prop fields in Lean structures are erased at Ruby boundaries unless explicitly guarded"
+      ]
+    },
+    "level_2": {
+      "name": "Typed Effects & Rails Workflow Subset (import-ruby-effects / Effect.Program / Rails.*)",
+      "cli_commands": ["import-ruby-effects", "compile-ruby --level 2"],
+      "supported_subset": [
+        "Straight-line LeanRuby::Effects.db_read / http_get calls with RBS signatures (import-ruby-effects)",
+        "Program.coreCall embedding pure Level 1 CoreToRuby calls without altering state or trace",
+        "Transactional Effect.Program operations (beginTransaction, databaseRead, databaseExecute, commitTransaction, rollbackTransaction, raise) under strictTransactionHandler",
+        "Finite LeaveApproval / ApplicationWorld / Quint / EffectBridge create, approve, deny, and rollback-abort paths"
+      ],
+      "rejected_or_fail_closed": [
+        "strictTransactionHandler fails closed on httpGet, readClock, enqueueJob, nested beginTransaction, and writes/commits/rollbacks outside an active transaction",
+        "import-ruby-effects rejects arbitrary Ruby methods, mutations, loops, or missing RBS signatures"
+      ],
+      "proved_in_lean": {
+        "lean_modules": [
+          "LeanRuby.Effect.IR",
+          "LeanRuby.Effect.Transaction",
+          "LeanRuby.Effect.TransactionalHandler",
+          "LeanRuby.Effect.RailsTrace",
+          "Rails.ScenarioIR",
+          "Rails.LeaveApprovalRefinement",
+          "Rails.EffectBridge",
+          "Rails.ImportedLeaveSqlEffects",
+          "Rails.RelationalSqlRefinement",
+          "Rails.AbstractionContract",
+          "Rails.RSpecMatcherSemantics",
+          "Rails.SpecEntailment",
+          "Rails.GemContract",
+          "Rails.ProofComposition"
+        ],
+        "key_theorems": [
+          "LeanRuby.Effect.coreCall_preserves_evaluation",
+          "LeanRuby.Effect.run_strictTransactionHandler_returned_safe",
+          "LeanRuby.Effect.run_rollbackAndRaiseProgram_restores_snapshot",
+          "Rails.ScenarioIR.lowerScenarioState_refines_checkedScenarioTrace",
+          "Rails.LeaveApprovalRefinement.railsConcreteRefinesQuint",
+          "Rails.EffectBridge.railsAuthCore_sound",
+          "Rails.EffectBridge.railsPolicyCore_sound",
+          "Rails.EffectBridge.railsCreateEffectProgram_refines_concreteSystem",
+          "Rails.EffectBridge.railsApproveEffectProgram_refines_concreteSystem",
+          "Rails.EffectBridge.railsAbortRollback_restores_world_and_stutters",
+          "Rails.EffectBridge.rails_effect_external_boundary_isolated",
+          "Rails.RelationalSqlRefinement.execSqlStmt_preserves_dbValid",
+          "Rails.RelationalSqlRefinement.strictSqlTransaction_preserves_dbValid",
+          "Rails.RelationalSqlRefinement.relationalSql_refines_multiEntitySpec",
+          "Rails.RelationalSqlRefinement.relationalSql_preserves_db_and_within_balance",
+          "Rails.RelationalSqlRefinement.leaveSqlWorkflow_request_eligible_eval",
+          "Rails.RelationalSqlRefinement.imported_create_request_tx_refines_db",
+          "Rails.RelationalSqlRefinement.imported_approve_request_tx_refines_db",
+          "Rails.RelationalSqlRefinement.lockedConcurrent_refines_sequential",
+          "Rails.RelationalSqlRefinement.lockedConcurrent_preserves_within_balance",
+          "Rails.RelationalSqlRefinement.unlocked_toctou_race_exists",
+          "Rails.AbstractionContract.coarse_overapproximates_concrete",
+          "Rails.AbstractionContract.refined_overapproximates_concrete_of_contract",
+          "Rails.AbstractionContract.cegar_refinement_preserves_soundness",
+          "Rails.AbstractionContract.nativeAuth_concrete_safe_under_contract",
+          "Rails.AbstractionContract.unproved_contract_caps_at_S3",
+          "Rails.AbstractionContract.unmodeled_effects_caps_at_S2",
+          "Rails.RSpecMatcherSemantics.compile_isSome_iff_supported",
+          "Rails.RSpecMatcherSemantics.compile_sound",
+          "Rails.RSpecMatcherSemantics.supported_compile_preserves_semantics",
+          "Rails.RSpecMatcherSemantics.compileScenario_sound",
+          "Rails.RSpecMatcherSemantics.scenarioExpectation_compile_preserves_semantics",
+          "Rails.SpecEntailment.checkSuite_iff_entails",
+          "Rails.SpecEntailment.firstViolation?_refutes",
+          "Rails.SpecEntailment.verifiedGeneralization_preserves_invariant_all_reachable",
+          "Rails.SpecEntailment.withdraw_entails_examples",
+          "Rails.SpecEntailment.withdraw_non_negative_all_reachable",
+          "Rails.SpecEntailment.buggyWithdraw_refuted",
+          "Rails.GemContract.gemContract_weakForwardSimulation",
+          "Rails.GemContract.gemContract_trace_inclusion",
+          "Rails.GemContract.gemContract_transfers_safety",
+          "Rails.GemContract.pairGem_satisfies_pairContract",
+          "Rails.GemContract.leaveApprovalWithJson_compositional_soundness",
+          "Rails.GemContract.violated_contract_breaks_safety_exists",
+          "Rails.ProofComposition.limitedSubset_trace_composition",
+          "Rails.ProofComposition.createProgram_end_to_end_safety",
+          "Rails.ProofComposition.approveProgram_end_to_end_safety"
+        ]
+      },
+      "unproved_boundaries": [
+        "External HTTP calls, wall-clock reads, background jobs, random/time sources, ActiveRecord callbacks, and arbitrary unmodeled SQL syntax remain unmodeled and fail closed in strictTransactionHandler / relationalSqlAdapter",
+        "Concurrent serialization refinement is proved for the modeled two-worker row-lock protocol (lockedConcurrent_refines_sequential vs unlocked_toctou_race_exists), not for native OS threads or PostgreSQL/MySQL/SQLite C-engine locking internals",
+        "Full CRuby/Rails/ActiveRecord controller runtime outside the imported Level 1/Level 2 programs relies on replay and differential tests rather than kernel proofs",
+        "The end-to-end composition theorem covers the finite Effect.Program/ConcreteState/Quint-shaped subset only; it is not a whole-program Ruby/Lean/Rails equivalence claim"
+      ]
+    },
+    "level_3": {
+      "name": "Dynamic RubyCore Reference Semantics & TypeSoundness Checker (import-ruby-dynamic / vendor/ruby-lean)",
+      "cli_commands": ["import-ruby-dynamic", "compile-ruby --level 3"],
+      "supported_subset": [
+        "General single-file Ruby accepted by vendor/ruby-lean's Prism desugarer (export-json) and RubyCore JSON-to-Expr decoder (rubycore --lean-term)",
+        "Sorbet-annotated Ruby fragment accepted by vendor/ruby-lean's validateD static soundness checker (TypeSoundness)"
+      ],
+      "rejected_or_fail_closed": [
+        "Unsupported Ruby syntax declines explicitly with exit code 3 (desugarer) or exit code 4 (export-json)",
+        "CRuby < 4.0 is rejected upfront before invoking the Level 3 desugarer",
+        "Backticks, dynamic eval of strings, non-UTF-8 literals, unsupported Prism nodes, C extensions, and unmodeled stdlib/IO remain rejected or out of scope"
+      ],
+      "proved_in_lean": {
+        "lean_modules": [
+          "Books.Metatheory.Machine.Adequacy",
+          "Books.Metatheory.Reachability.TypeSafety",
+          "Books.Metatheory.Reachability.SorbetSafety",
+          "Books.Metatheory.Heap.AncestorsGrow",
+          "Books.TypeSoundness.Soundness"
+        ],
+        "key_theorems": [
+          "RubyCore.Proof.Step.adequacy",
+          "RubyCore.Proof.invariant_sound",
+          "RubyCore.Proof.sorbet_invariant_sound",
+          "RubyCore.Proof.saturatedB_sound",
+          "Checker.Soundness.Typed.validateD_safe_run"
+        ],
+        "audit_scripts": [
+          "vendor/ruby-lean/books/Books/Metatheory/scripts/check-metatheory.sh",
+          "vendor/ruby-lean/books/Books/TypeSoundness/scripts/check-soundness.sh"
+        ]
+      },
+      "unproved_boundaries": [
+        "Level 3 import-ruby-dynamic embeds target semantics into RubyCore.Booted.heap rather than claiming source-to-Level-1 equivalence",
+        "Prism desugarer, Sorbet signature reader, and derivation emitter are untrusted frontends; validateD checks derivations without trusting the emitter, while full CRuby conformance outside tested suites remains differential evidence"
+      ]
+    }
+  },
+  "layer_boundaries": {
+    "evidence": {
+      "role": "Collect observed facts, commands, and hashes without interpreting them as a proof.",
+      "trust": "untrusted",
+      "inputs": ["neutral fixtures", "RSpec/vector observations", "tool logs"],
+      "outputs": ["digest-pinned evidence records"],
+      "handoff": "Evidence is cited by the formal-spec row; it is never promoted to a theorem.",
+      "artifacts": [
+        "FORMAL_BOUNDARIES.json",
+        "test/fixtures/evaluation/neutral_apps.json"
+      ]
+    },
+    "common_ir": {
+      "role": "Shared Lean IR and scenario/effect IR exchanged by the verifier, compiler, and replay tools.",
+      "trust": "tested",
+      "inputs": ["Level 1 CoreToRuby AST", "Level 2 Effect.Program", "Rails ScenarioIR"],
+      "outputs": ["typed IR nodes", "transaction traces"],
+      "handoff": "The IR is the only compiler input; printer/desugarer output is untrusted until decoded.",
+      "artifacts": [
+        "LeanRuby/Effect/IR.lean",
+        "Rails/ScenarioIR.lean"
+      ]
+    },
+    "formal_spec": {
+      "role": "Reduced machine-checkable business property for the bounded subset.",
+      "trust": "proved",
+      "inputs": ["neutral business rule", "imported/generated Lean definitions"],
+      "outputs": ["named Lean theorems", "assumption ledger"],
+      "handoff": "Only properties with a declared theorem enter a composition chain.",
+      "artifacts": [
+        "Examples/Authorization.lean",
+        "ImportedExamples/PaidLeaveProofs.lean",
+        "Rails/ProofComposition.lean",
+        "test/fixtures/evaluation/bidirectional/policy_features.json"
+      ]
+    },
+    "verification": {
+      "role": "Lean kernel, axiom gate, model checker, and differential/PBT runners.",
+      "trust": "proved",
+      "inputs": ["theorem declarations", "imported Lean", "reduced spec vectors"],
+      "outputs": ["kernel build result", "axiom closure", "counterexamples", "vector agreements"],
+      "handoff": "A kernel build is not a runtime test; a model check is not an implementation proof.",
+      "artifacts": [
+        "test/verify_proofs.lean",
+        "test/fixtures/evaluation/bidirectional/paid_leave.json"
+      ]
+    },
+    "compiler": {
+      "role": "Ruby-to-IR frontend and IR-to-Ruby emitter, including their trusted/tested edges.",
+      "trust": "tested",
+      "inputs": ["Ruby source + RBS", "Lean modules"],
+      "outputs": ["ImportedExamples/*.lean", "rails_example/app/verified/*.rb"],
+      "handoff": "The core-to-Ruby AST step is proved; printer, desugarer, and runtime guards are tested-only boundaries.",
+      "artifacts": [
+        "LeanRuby/CoreToRuby/Compile.lean",
+        "LeanRuby/Emit/Program.lean",
+        "scripts/parse_ruby.rb"
+      ]
+    },
+    "implementation_replay": {
+      "role": "Execute the generated or native implementation at the Rails/Ruby boundary.",
+      "trust": "tested",
+      "inputs": ["generated Ruby", "Rails callers", "boundary vectors"],
+      "outputs": ["runtime decisions", "precondition violations"],
+      "handoff": "Replay evidence is differential and can refute, not prove, arbitrary Ruby/Rails behavior.",
+      "artifacts": [
+        "rails_example/app/verified/authorization.rb",
+        "test/fixtures/pbt/leave_authorization.rb"
+      ]
+    },
+    "comprehension": {
+      "role": "What a human or agent can read, review, and explain; deliberately external where unmeasured.",
+      "trust": "unverifiable",
+      "inputs": ["generated source", "reports", "review questions"],
+      "outputs": ["review findings", "comprehension study results"],
+      "handoff": "No comprehension claim is inferred from code size or artifact count.",
+      "artifacts": [
+        "RAILS_FORMAL_EXTENDED_EVALUATION.md",
+        "test/fixtures/spec_views/comprehension_study.json"
+      ]
+    }
+  },
+  "composition_chains": {
+    "authorization_lean_to_rails": {
+      "scope": "Bounded document/leave authorization over the modeled Role/Action/Resource/LeaveParty values; not controllers, ActiveRecord, or arbitrary Ruby.",
+      "claim": {
+        "id": "authorization-no-member-approval",
+        "property": "A member cannot approve, an admin can read, and a manager can approve only a same-department live resource within the approval limit.",
+        "boundary": "Finite ADT inputs; canonical UTF-8 department ids and non-negative Nat employee ids are caller preconditions."
+      },
+      "segments": [
+        {
+          "id": "reduced-spec-to-core",
+          "from": "formal_spec",
+          "to": "authorization_core",
+          "theorem": "Examples.Authorization.member_cannot_approve",
+          "evidence": ["Examples/Authorization.lean"],
+          "assumptions": [
+            { "kind": "proved", "text": "The Lean build checks the theorem in Examples/Authorization.lean." }
+          ]
+        },
+        {
+          "id": "core-to-ruby-ast",
+          "from": "authorization_core",
+          "to": "ruby_ast",
+          "theorem": "LeanRuby.CoreToRuby.compileProg_sound",
+          "evidence": ["LeanRuby/CoreToRuby/Proofs.lean"],
+          "assumptions": [
+            { "kind": "tested", "text": "The IR-to-Ruby printer and emitter are syntax/differential tested, not kernel-proved." },
+            { "kind": "tested", "text": "scripts/sync_verified.sh regenerates rails_example/app/verified and CI diffs it for drift." }
+          ]
+        },
+        {
+          "id": "ruby-ast-to-rails-boundary",
+          "from": "ruby_ast",
+          "to": "rails_boundary",
+          "theorem": null,
+          "evidence": ["rails_example/app/verified/authorization.rb"],
+          "assumptions": [
+            { "kind": "tested", "text": "LeanRuntime Data guards and Nat/String/Bool checks are boundary-tested, not proved." },
+            { "kind": "contract", "text": "Callers must canonicalize department ids exactly once and pass Lean Nat values; the generated guard rejects violations." }
+          ]
+        },
+        {
+          "id": "rails-boundary-replay",
+          "from": "rails_boundary",
+          "to": "implementation_observation",
+          "theorem": null,
+          "evidence": ["test/fixtures/pbt/leave_authorization.rb"],
+          "assumptions": [
+            { "kind": "tested", "text": "PBT and Rails replay observe the generated implementation on recorded vectors." }
+          ]
+        }
+      ]
+    },
+    "paid_leave_ruby_import": {
+      "scope": "Pure paid-leave calculation imported from Ruby; the Ruby parser/frontend and the absence of a runtime equivalence proof remain boundaries.",
+      "claim": {
+        "id": "paid-leave-calculation-safety",
+        "property": "Remaining leave is non-negative and at most total; carryover is at most the cap and unused days; a permitted request does not exceed the remaining balance.",
+        "boundary": "Imported Int semantics and the recorded input vectors; CRuby integer/encoding behavior outside the importer is not proved."
+      },
+      "segments": [
+        {
+          "id": "ruby-to-lean-import",
+          "from": "ruby_source",
+          "to": "imported_lean",
+          "theorem": "LeanRuby.RubyImport.imported_sound",
+          "evidence": ["LeanRuby/RubyImport/LiftProofs.lean", "ImportedExamples/PaidLeave.lean"],
+          "assumptions": [
+            { "kind": "tested", "text": "The Prism/RBS parser emits the IR and is tested by import_ruby_test.rb, not proved." }
+          ]
+        },
+        {
+          "id": "imported-lean-safety",
+          "from": "imported_lean",
+          "to": "formal_spec",
+          "theorem": "PaidLeave.can_request_within_balance",
+          "evidence": ["ImportedExamples/PaidLeaveProofs.lean"],
+          "assumptions": [
+            { "kind": "proved", "text": "The Lean build checks the imported definitions and the business-safety theorems." }
+          ]
+        },
+        {
+          "id": "ruby-runtime-boundary",
+          "from": "formal_spec",
+          "to": "implementation_observation",
+          "theorem": null,
+          "evidence": ["test/fixtures/evaluation/bidirectional/paid_leave.json"],
+          "assumptions": [
+            { "kind": "tested", "text": "The reduced spec vectors execute the original Ruby and, where applicable, the generated Ruby." },
+            { "kind": "unverifiable", "text": "Arbitrary CRuby values, encodings, and resource limits outside the importer subset are not modeled." }
+          ]
+        }
+      ]
+    },
+    "leave_sql_refinement_contract": {
+      "scope": "The modeled two-worker row-lock/SQL workflow in Rails.RelationalSqlRefinement, not a PostgreSQL/MySQL/SQLite engine proof.",
+      "claim": {
+        "id": "leave-sql-refinement",
+        "property": "The modeled SQL workflow preserves the database invariant and the leave balance bound; the unlocked variant has a TOCTOU counterexample.",
+        "boundary": "One modeled lock protocol and SQL adapter; engine internals, isolation levels, and arbitrary SQL stay contractual."
+      },
+      "segments": [
+        {
+          "id": "sql-workflow-refines-db-spec",
+          "from": "sql_workflow",
+          "to": "db_spec",
+          "theorem": "Rails.RelationalSqlRefinement.relationalSql_preserves_db_and_within_balance",
+          "evidence": ["Rails/RelationalSqlRefinement.lean"],
+          "assumptions": [
+            { "kind": "tested", "text": "The imported SQL effects are produced by the tested importer adapter." }
+          ]
+        },
+        {
+          "id": "db-engine-contract",
+          "from": "db_spec",
+          "to": "production_database",
+          "theorem": null,
+          "evidence": ["rails_example/formal/refinement.json"],
+          "assumptions": [
+            { "kind": "contract", "text": "The database engine provides the modeled row-lock serialization and the schema's unique/foreign-key constraints." },
+            { "kind": "unverifiable", "text": "Database internals, isolation configuration, and unmodeled SQL syntax are outside the refinement proof." }
+          ]
+        }
+      ]
+    }
+  },
+  "unified_verification_gates": {
+    "proof_audit": "scripts/audit_proofs.sh",
+    "full_ci_gate": "scripts/verify_all.sh",
+    "conversion_reporter": "scripts/conversion_report.sh",
+    "refinement_contract": "rails_example/formal/refinement.json",
+    "proof_composition_manifest": "rails_formal/proof_composition.json",
+    "proof_composition_doc": "rails_formal/PROOF_COMPOSITION.md"
+  }
+}

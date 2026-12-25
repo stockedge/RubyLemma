@@ -1,0 +1,39 @@
+{
+  "issue": 49,
+  "closure_verified": false,
+  "date": "2026-12-14",
+  "checkout": "6af6d5da547e73ba8328bd27dd3dc3244d22d3bf",
+  "environment": "Windows x64 Ruby 3.4.13, Lean 4.36.0, LEAN_NUM_THREADS=1, pg 1.7.1, Active Record 8.0.5.2, isolated WSL Ubuntu PostgreSQL 18.7 on tmpfs, loopback SCRAM, RAILS_FORMAL_POSTGRES_DSN provided",
+  "before": [
+    "The manifest had two stale SHA256 pins for proof_target_binding.json and EffectBridge.lean.",
+    "After refreshing these pins, the configured PostgreSQL replay failed as its six-query assertion omitted text_keys_preserve_type."
+  ],
+  "checks": [
+    {
+      "command": "ruby scripts/update_dual_path_spec_pins.rb --check",
+      "status": "current"
+    },
+    {
+      "command": "ruby scripts/update_proof_composition_manifest.rb --check",
+      "theorems": 23,
+      "witnesses": 8,
+      "output_sha256": "dce084aecf367516960e9ccadff78e34a08ea563b72e6a4260b1eff9e1a73711"
+    },
+    {
+      "command": "ruby -w test/proof_composition_test.rb --seed 19133 --verbose",
+      "runs": 20,
+      "assertions": 295,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "postgres_queries": 7,
+      "constraint_sqlstates": [
+        "23505",
+        "23505",
+        "23503"
+      ],
+      "public_tables_after_run": 0
+    }
+  ],
+  "scope": "Fresh execution of the two paths for the limited create/approve specification and local Rails and SQL comparisons. No whole-program or independent review claim."
+}

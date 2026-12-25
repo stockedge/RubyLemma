@@ -1,0 +1,43 @@
+import ML50.ObjC
+
+open ML50.ExtendedIR.ObjC
+
+def delta : Int := -- LOWERED
+theorem source_matches : delta = 1 := by rfl
+#print axioms source_matches
+#print axioms nil_message
+#print axioms dispatch_override
+#print axioms saturates
+#print axioms width_guard
+#print axioms no_signed_overflow
+#print axioms weak_zeroing
+#print axioms no_double_release
+#print axioms one_release
+#check source_matches
+#check nil_message
+#check dispatch_override
+#check saturates
+#check width_guard
+#check no_signed_overflow
+#check weak_zeroing
+#check no_double_release
+#check one_release
+
+def renderObservation (k : Receiver) (x : Int) : String :=
+  match observe k x with
+  | none => "invalid"
+  | some o => s!"{o.result} {o.calls} {o.liveInside.toNat} {o.released} {o.weakCleared.toNat}"
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit delta source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [tag,x] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid ObjC input")
+    match tag with
+    | "0" => IO.println (renderObservation .absent x.toInt!)
+    | "1" => IO.println (renderObservation .base x.toInt!)
+    | "2" => IO.println (renderObservation .premium x.toInt!)
+    | _ => IO.println "invalid"

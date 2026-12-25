@@ -1,0 +1,34 @@
+{
+  "domains": {
+    "within_balance": { "used": [0, 1], "total": [1] },
+    "approver_allowed": { "role": ["admin", "member"] },
+    "no_self_approval": { "actor_id": [1, 2], "owner_id": [1, 2] },
+    "approve": { "role": ["admin", "member"], "used": [0, 1], "requested": [0, 1] }
+  },
+  "dependencies": [
+    { "id": "Rails.LeaveApprovalRefinement", "path": "Rails/LeaveApprovalRefinement.lean", "verified": false },
+    { "id": "quint_model", "path": "rails_example/quint/rails_core.qnt", "verified": true }
+  ],
+  "assumptions": {
+    "old": ["annual total is nonnegative", "actor and owner are distinct"],
+    "new": ["annual total is nonnegative", "actor may equal owner"]
+  },
+  "replay": {
+    "performed": true,
+    "status": "reproduced",
+    "provenance": "live_execution",
+    "implementation_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "model_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "trace_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "command": ["ruby", "test/fixtures/replay_probe.rb"],
+    "diffs": [
+      {
+        "action": "approve",
+        "change": "allow_to_deny",
+        "environment": { "role": "admin" },
+        "expected": true,
+        "actual": false
+      }
+    ]
+  }
+}

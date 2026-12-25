@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/toolchain_compatibility_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/toolchain_compatibility_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-10T15:56:58Z",
+  "finished_at": "2026-12-10T15:56:58Z",
+  "duration_seconds": 0.308,
+  "commit": "9c68d839dbc314a8bd2d7f5efa16850222170aa1",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/toolchain_compatibility_test.rb",
+  "input_sha256": "91fbd86855df11700f1cf64328c786695eca1d6661708358f301d0a121d42d11",
+  "dependencies": {
+    "tools/toolchain_compatibility.json": "ae26866c81fd295c62973a48499ef62edc6591cac0cf3cf96f3cd7676c1b2d97",
+    ".github/workflows/lean_action_ci.yml": "591b6cec2db92e06621e382b231ed4d763dac4ae10c712741ecb324ba0da6eb4",
+    "rails_example/Gemfile.lock": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6",
+    "tools/quint/package.json": "3933a81b61b0503a695c3e6a9264ba0a8d9fb5d3154a46e83d4d4a6f755226ca",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "stdout_sha256": "d8356e95cd2e28f0f12ecc73a98daf7e9e01f097ea45fb905e6746d9da23d95a",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 18957\n\n# Running:\n\n........\n\nFinished in 0.059375s, 134.7380 runs/s, 1246.3263 assertions/s.\n\n8 runs, 74 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 8,
+    "assertions": 74,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "QUINT_BIN": "C:HOME/orca/lean-ruby-transpiler/tools/quint/node_modules/.bin/quint.cmd",
+    "Z3_BIN": "C:HOME/tools/z3/z3-4.13.0-x64-win/bin/z3.exe",
+    "BUNDLE_GEMFILE": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-assurance-final/rails_example/Gemfile",
+    "RAILS_REPLAY_RUBY_BIN": "C:/Ruby34-x64/bin/ruby.exe",
+    "RUBY4_BIN": "C:/Ruby40-x64/bin/ruby.exe",
+    "RUBYLIB": "C:/Ruby34-x64/lib/ruby/gems/3.4.0/gems/sqlite3-2.6.0/lib"
+  }
+}

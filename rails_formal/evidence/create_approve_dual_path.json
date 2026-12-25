@@ -1,0 +1,1331 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_create_approve_dual_path_evidence",
+  "issue": 49,
+  "criterion": "R4",
+  "spec": {
+    "path": "rails_formal/create_approve_spec.json",
+    "sha256": "6f05981e2f572832b466402f1624e2014799f9dc8db862449b96fd26fb3e3d02",
+    "document_sha256": "a14190c27f9072c33b489abdada3f31247bda8dbcfce77d9591beec0014490e7",
+    "spec_id": "neutral-create-approve-decision-spec",
+    "property_ids": [
+      "create-fits",
+      "approve-within-total",
+      "remaining-bounded"
+    ],
+    "property_theorems": [
+      "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard",
+      "Examples.PaidLeave.approved_never_exceeds_total",
+      "Examples.PaidLeave.remainingLeave_le_total"
+    ],
+    "input_domain_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b"
+  },
+  "manifest": {
+    "path": "rails_formal/proof_composition.json",
+    "status": "bounded_with_contracts",
+    "claim_id": "leave-approval-effect-program-safety",
+    "boundary_output": {
+      "status": "explicit",
+      "contract_count": 7,
+      "unverifiable_count": 3,
+      "fail_closed_count": 1,
+      "precondition_count": 1,
+      "tested_count": 3,
+      "unsupported_count": 8,
+      "comprehension_status": "not_measured",
+      "dependency_gate": "fail_closed",
+      "theorem_binding_count": 23,
+      "input_domain_witness_count": 8,
+      "proof_origin": "LeanRuby.Effect.Program executed by strictTransactionHandler",
+      "real_ruby_correspondence": "tested_replay",
+      "compiler_free_status": "tested_differential",
+      "compiler_free_is_proof": false,
+      "whole_program_equivalence": false
+    },
+    "dependency_gate": "fail_closed",
+    "proof_origin": "LeanRuby.Effect.Program executed by strictTransactionHandler",
+    "real_ruby_correspondence": {
+      "kind": "tested_replay",
+      "theorem": null,
+      "source": null,
+      "boundary": "real-ruby-lowering",
+      "evidence": "rails_example/test/replay_rails_scenario.rb"
+    },
+    "compiler_free_is_proof": false
+  },
+  "proof_chain": {
+    "theorems": {
+      "Rails.ProofComposition.createProgram_end_to_end_safety": {
+        "statement_sha256": "19fded05e226bc40414e8d2d0f9c5cb0dbbdf35352587027f983207d5f3a83a4",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source": "Rails/ProofComposition.lean",
+        "input_domain_witnesses": 1
+      },
+      "Rails.ProofComposition.approveProgram_end_to_end_safety": {
+        "statement_sha256": "a625cbf32a39c88f50e4ef19690e1b8a0f48b74a61e820a5b808aca1900183dc",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source": "Rails/ProofComposition.lean",
+        "input_domain_witnesses": 1
+      },
+      "Rails.ProofComposition.limitedSubset_trace_composition": {
+        "statement_sha256": "755922c2753db9f7dc8eba849ac822413bc5e4976ea3c6bfcb8adf19830703b6",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source": "Rails/ProofComposition.lean",
+        "input_domain_witnesses": 1
+      }
+    },
+    "conditional_assumptions": [
+      {
+        "kind": "tested",
+        "status": "tested",
+        "owner": "ruby-effect-source-to-typed-effect-program",
+        "text": "The Prism/RBS Level 2 effect importer is tested against the checked-in Ruby source and signatures; it is not kernel proved.",
+        "boundary": "ruby-frontend"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "create-effect-program-to-concrete-transition",
+        "text": "The caller supplies 0 < requestDays.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "create-effect-program-to-concrete-transition",
+        "text": "The caller supplies createConsistent requestId requestDays key s.world: a replay names the same payload and a fresh key uses an unused request id.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "create-effect-program-to-concrete-transition",
+        "text": "The finite policy (maxCarryover 5, minTenure 6, allowNegative false), actor/request finite world, and modeled statement alphabet are fixed by the adapter.",
+        "boundary": "finite-adapter-policy"
+      },
+      {
+        "kind": "tested",
+        "status": "tested",
+        "owner": "create-effect-program-to-concrete-transition",
+        "text": "The controller/adapter correspondence is exercised by real Rails replay, not proved.",
+        "boundary": "rails-controller-replay"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "approve-effect-program-to-concrete-transition",
+        "text": "The actor is one of the finite admitted ids, actorId = 10 or actorId = 11.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "approve-effect-program-to-concrete-transition",
+        "text": "The request row exists in the finite world and is located by requestId.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "approve-effect-program-to-concrete-transition",
+        "text": "The finite approval policy and modeled statement alphabet are fixed by the adapter; actors 10 and 11 map to the finite manager and peer roles.",
+        "boundary": "finite-adapter-policy"
+      },
+      {
+        "kind": "tested",
+        "status": "tested",
+        "owner": "approve-effect-program-to-concrete-transition",
+        "text": "The controller/adapter correspondence is exercised by real Rails replay, not proved.",
+        "boundary": "rails-controller-replay"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "concrete-transition-to-quint",
+        "text": "The ConcreteState carries usedDays <= totalDays and every request row has positive requested days.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "concrete-transition-to-quint",
+        "text": "The Quint-shaped transition is the reduced specification, not a model of SQL engine, isolation, or concurrency semantics.",
+        "boundary": "reduced-spec-boundary"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "quint-to-approved-safety",
+        "text": "The input is a finite Executes execution of the admitted concrete system.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "quint-to-approved-safety",
+        "text": "The approved property is within-balance plus closed transaction-safe visible traces, not whole-program equivalence.",
+        "boundary": "reduced-spec-boundary"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "create-end-to-end",
+        "text": "0 < requestDays and createConsistent requestId requestDays key s.world.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "create-end-to-end",
+        "text": "The theorem covers the finite Effect.Program/ConcreteState subset and fixed adapter policy.",
+        "boundary": "finite-adapter-policy"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "approve-end-to-end",
+        "text": "The actor is 10 or 11 and the request row exists.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "approve-end-to-end",
+        "text": "The theorem covers the finite Effect.Program/ConcreteState subset and fixed adapter policy.",
+        "boundary": "finite-adapter-policy"
+      },
+      {
+        "kind": "tested",
+        "status": "tested",
+        "owner": "core-ast-to-ruby-emitter",
+        "text": "The IR-to-Ruby printer, naming, runtime guards, and sync_verified drift check are tested, not kernel proved.",
+        "boundary": "ruby-emitter"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "core-ast-to-ruby-emitter",
+        "text": "Generated Ruby requires the declared Ruby/runtime version and the generated LeanRuntime guards.",
+        "boundary": "ruby-runtime-contract"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "authorization-emitted-core-safety",
+        "text": "The authorization theorem is over the finite Role/Action/Resource/LeaveParty model; controller and database behavior remain outside.",
+        "boundary": "reduced-spec-boundary"
+      },
+      {
+        "kind": "tested",
+        "status": "tested",
+        "owner": "authorization-emitted-core-safety",
+        "text": "The authorization.rb generated artifact and its generated-vector headers are tested, not kernel proved.",
+        "boundary": "ruby-emitter"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "relational-sql-refinement-to-engine",
+        "text": "The production database provides the modeled row-lock, unique-key, and foreign-key behavior; the proof covers the modeled RelationalDb/SqlStmt subset.",
+        "boundary": "database-model-contract"
+      },
+      {
+        "kind": "unverifiable",
+        "status": "unverifiable",
+        "owner": "relational-sql-refinement-to-engine",
+        "text": "PostgreSQL/MySQL/SQLite engine internals, isolation configuration, arbitrary SQL, and concurrent schedules are outside the Lean model.",
+        "boundary": "database-engine"
+      },
+      {
+        "kind": "unverifiable",
+        "status": "unverifiable",
+        "owner": "runtime-gem-boundary",
+        "text": "Arbitrary Ruby dynamic dispatch, metaprogramming, exceptions, Rails callbacks/validations/associations, Gem internals, and native FFI are outside the kernel theorem.",
+        "boundary": "ruby-mri"
+      },
+      {
+        "kind": "fail_closed",
+        "status": "fail_closed",
+        "owner": "runtime-gem-boundary",
+        "text": "httpGet, readClock, enqueueJob, and out-of-transaction writes fail closed in strictTransactionHandler and have no target lowering.",
+        "boundary": "external-effects"
+      },
+      {
+        "kind": "unverifiable",
+        "status": "unverifiable",
+        "owner": "comprehension-boundary",
+        "text": "No completed human/agent comprehension study exists in this checkout; theorem and artifact counts are not comprehension evidence.",
+        "boundary": "comprehension"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "create-program-safety",
+        "text": "The caller supplies 0 < requestDays and a createConsistent key/id payload.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "tested",
+        "status": "tested",
+        "owner": "create-program-safety",
+        "text": "Real Rails replay exercises the create/idempotency/over-balance branches; it is differential evidence.",
+        "boundary": "rails-controller-replay"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "create-program-safety",
+        "text": "The database engine and ActiveRecord persistence behavior remain contractual outside the finite model.",
+        "boundary": "database-model-contract"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "approve-program-safety",
+        "text": "The actor is 10 or 11 and the request row exists.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "tested",
+        "status": "tested",
+        "owner": "approve-program-safety",
+        "text": "Real Rails replay exercises manager approval, peer denial, and idempotent retry; it is differential evidence.",
+        "boundary": "rails-controller-replay"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "approve-program-safety",
+        "text": "The database engine and ActiveRecord persistence behavior remain contractual outside the finite model.",
+        "boundary": "database-model-contract"
+      },
+      {
+        "kind": "precondition",
+        "status": "caller_obligation",
+        "owner": "finite-trace-composition",
+        "text": "The input is a finite Executes execution with ConcreteState invariants established by its constructors.",
+        "boundary": "caller-preconditions"
+      },
+      {
+        "kind": "contract",
+        "status": "contract",
+        "owner": "finite-trace-composition",
+        "text": "The approved property is the reduced within-balance and closed-trace property, not whole-program equivalence.",
+        "boundary": "reduced-spec-boundary"
+      }
+    ],
+    "assumption_closure": {
+      "status": "closed_over_declared_boundaries",
+      "orphan_ids": [],
+      "open_count": 34,
+      "discharged_count": 0,
+      "boundary_count": 15
+    }
+  },
+  "dual_path": {
+    "schema_version": 1,
+    "kind": "rails_formal_dual_path_evaluation",
+    "spec_id": "neutral-create-approve-decision-spec",
+    "spec": {
+      "path": "rails_formal/create_approve_spec.json",
+      "sha256": "a14190c27f9072c33b489abdada3f31247bda8dbcfce77d9591beec0014490e7",
+      "file_sha256": "6f05981e2f572832b466402f1624e2014799f9dc8db862449b96fd26fb3e3d02",
+      "spec_id": "neutral-create-approve-decision-spec",
+      "property_ids": [
+        "create-fits",
+        "approve-within-total",
+        "remaining-bounded"
+      ],
+      "property_theorems": [
+        "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard",
+        "Examples.PaidLeave.approved_never_exceeds_total",
+        "Examples.PaidLeave.remainingLeave_le_total"
+      ],
+      "input_domain_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b"
+    },
+    "run_id": "b7f6ea1c-cdcb-4c92-9058-26906237fef4",
+    "claim": {
+      "id": "create-approve-finite-policy-decisions",
+      "property": "For the limited create/approve flow, a positive request that fits the owner balance is accepted without consuming leave on create, a fitting approval consumes exactly the requested days, and a replayed approval consumes nothing again.",
+      "scope": "Finite balance decisions for an already authorized owner/manager in the fixed policy subset. This is not the full controller, ActiveRecord, SQL, or arbitrary Ruby behavior."
+    },
+    "paths": {
+      "compiler_free": {
+        "id": "compiler_free",
+        "role": "independent hand-written Ruby reference for the same finite create/approve decision",
+        "boundary": "No Lean and no generated code; decisions are computed directly from the reduced spec.",
+        "artifact": {
+          "path": "rails_formal/create_approve_reference.rb",
+          "exists": true,
+          "sha256": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+          "sha256_lf": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+          "pin": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+          "stale": false
+        },
+        "harness": {
+          "path": "rails_formal/harness_create_approve_reference.rb",
+          "exists": true,
+          "sha256": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+          "sha256_lf": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+          "pin": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+          "stale": false
+        },
+        "theorem_links": {
+          "required": [],
+          "missing": [],
+          "header_linked": true
+        },
+        "status": "ok",
+        "results": [
+          {
+            "id": "create-fits",
+            "value": [
+              201,
+              0
+            ]
+          },
+          {
+            "id": "create-over-balance",
+            "value": [
+              422,
+              0
+            ]
+          },
+          {
+            "id": "create-zero-days",
+            "value": [
+              422,
+              0
+            ]
+          },
+          {
+            "id": "approve-fits",
+            "value": [
+              200,
+              3
+            ]
+          },
+          {
+            "id": "approve-over-balance",
+            "value": [
+              422,
+              0
+            ]
+          },
+          {
+            "id": "approve-idempotent-retry",
+            "value": [
+              200,
+              0
+            ]
+          }
+        ],
+        "command": [
+          "ruby.exe",
+          "-w",
+          "rails_formal/harness_create_approve_reference.rb",
+          "rails_formal/create_approve_reference.rb",
+          "<tmp>/vectors.json"
+        ],
+        "exit_status": 0,
+        "stdout_sha256": "440a488324e8afe8c54abdfae132efef82f3b9f82b6967ebe0c6494b64af0bea",
+        "stderr_sha256": "c916e9fc2395c4a6c53a904f4003936a4e5a64e5a0fdfc3a375f729bbb79d0c8",
+        "error": null,
+        "execution": {
+          "kind": "rails_formal_path_execution_attestation",
+          "run_id": "b7f6ea1c-cdcb-4c92-9058-26906237fef4/compiler_free",
+          "path_id": "compiler_free",
+          "spec": {
+            "path": "rails_formal/create_approve_spec.json",
+            "spec_id": "neutral-create-approve-decision-spec",
+            "sha256": "a14190c27f9072c33b489abdada3f31247bda8dbcfce77d9591beec0014490e7",
+            "file_sha256": "6f05981e2f572832b466402f1624e2014799f9dc8db862449b96fd26fb3e3d02",
+            "property_ids": [
+              "create-fits",
+              "approve-within-total",
+              "remaining-bounded"
+            ],
+            "property_theorems": [
+              "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard",
+              "Examples.PaidLeave.approved_never_exceeds_total",
+              "Examples.PaidLeave.remainingLeave_le_total"
+            ]
+          },
+          "input_domain": {
+            "full_vectors_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b",
+            "vectors_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b",
+            "vector_ids": [
+              "create-fits",
+              "create-over-balance",
+              "create-zero-days",
+              "approve-fits",
+              "approve-over-balance",
+              "approve-idempotent-retry"
+            ],
+            "precondition_ids": []
+          },
+          "implementation": {
+            "path": "rails_formal/create_approve_reference.rb",
+            "declared_sha256": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+            "sha256": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+            "exists": true
+          },
+          "harness": {
+            "path": "rails_formal/harness_create_approve_reference.rb",
+            "declared_sha256": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+            "sha256": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+            "exists": true
+          },
+          "dependencies": {
+            "ruby": "3.4.13",
+            "ruby_platform": "x64-mingw-ucrt",
+            "lean_toolchain": "leanprover/lean4:v4.36.0",
+            "generated_runtime_version": "3"
+          },
+          "repository": {
+            "commit": "3a1ce935f19e397547a0a5ee35d6452b032a6160",
+            "dirty": true
+          },
+          "command": [
+            "ruby.exe",
+            "-w",
+            "rails_formal/harness_create_approve_reference.rb",
+            "rails_formal/create_approve_reference.rb",
+            "<tmp>/vectors.json"
+          ],
+          "started_at": "2026-12-11T16:18:31.119948Z",
+          "finished_at": "2026-12-11T16:18:31.679848Z",
+          "exit_status": 0,
+          "path_status": "ok",
+          "lean_check": {
+            "status": "passed",
+            "sha256": "a530f6e579197b8501af2eb37e3ecc185a434ed4d7711fad660275e514ec8b9c",
+            "vectors_proved": 0
+          },
+          "results_sha256": "21b0828b60767443e755a3041f9217004523063063ce47ddd6fcdee49c82e04a",
+          "stdout_sha256": "440a488324e8afe8c54abdfae132efef82f3b9f82b6967ebe0c6494b64af0bea",
+          "stderr_sha256": "c916e9fc2395c4a6c53a904f4003936a4e5a64e5a0fdfc3a375f729bbb79d0c8",
+          "output_sha256": "b98fdf875adcd7a0d5ba38b62ef716667e7013a38660d8a4ba27ae86dadbc4a7"
+        }
+      },
+      "compiler_backed": {
+        "id": "compiler_backed",
+        "role": "Lean-authored paid-leave policy core emitted to Ruby and used by the limited create/approve adapter",
+        "boundary": "Generated Ruby plus LeanRuntime guards; controller, ActiveRecord, database, and arbitrary Ruby remain outside.",
+        "artifact": {
+          "path": "rails_example/app/verified/paid_leave.rb",
+          "exists": true,
+          "sha256": "9991dba2038642b5ab95b37977a64d784060052be9a6c00949cae7379800f527",
+          "sha256_lf": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+          "pin": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+          "stale": false
+        },
+        "harness": {
+          "path": "rails_formal/harness_create_approve_generated.rb",
+          "exists": true,
+          "sha256": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+          "sha256_lf": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+          "pin": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+          "stale": false
+        },
+        "theorem_links": {
+          "required": [
+            "Examples.PaidLeave.remainingLeave_le_total",
+            "Examples.PaidLeave.remainingLeave_zero_when_exceeded",
+            "Examples.PaidLeave.carryoverDays_le_cap",
+            "Examples.PaidLeave.carryoverDays_le_unused",
+            "Examples.PaidLeave.approved_never_exceeds_total",
+            "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard"
+          ],
+          "missing": [],
+          "unlisted_in_generated_header": [],
+          "lean_source": "Examples/PaidLeave.lean",
+          "header_linked": true
+        },
+        "status": "ok",
+        "results": [
+          {
+            "id": "create-fits",
+            "value": [
+              201,
+              0
+            ]
+          },
+          {
+            "id": "create-over-balance",
+            "value": [
+              422,
+              0
+            ]
+          },
+          {
+            "id": "create-zero-days",
+            "value": [
+              422,
+              0
+            ]
+          },
+          {
+            "id": "approve-fits",
+            "value": [
+              200,
+              3
+            ]
+          },
+          {
+            "id": "approve-over-balance",
+            "value": [
+              422,
+              0
+            ]
+          },
+          {
+            "id": "approve-idempotent-retry",
+            "value": [
+              200,
+              0
+            ]
+          }
+        ],
+        "command": [
+          "ruby.exe",
+          "-w",
+          "rails_formal/harness_create_approve_generated.rb",
+          "rails_example/app/verified/paid_leave.rb",
+          "<tmp>/vectors.json"
+        ],
+        "exit_status": 0,
+        "stdout_sha256": "440a488324e8afe8c54abdfae132efef82f3b9f82b6967ebe0c6494b64af0bea",
+        "stderr_sha256": "c916e9fc2395c4a6c53a904f4003936a4e5a64e5a0fdfc3a375f729bbb79d0c8",
+        "error": null,
+        "execution": {
+          "kind": "rails_formal_path_execution_attestation",
+          "run_id": "b7f6ea1c-cdcb-4c92-9058-26906237fef4/compiler_backed",
+          "path_id": "compiler_backed",
+          "spec": {
+            "path": "rails_formal/create_approve_spec.json",
+            "spec_id": "neutral-create-approve-decision-spec",
+            "sha256": "a14190c27f9072c33b489abdada3f31247bda8dbcfce77d9591beec0014490e7",
+            "file_sha256": "6f05981e2f572832b466402f1624e2014799f9dc8db862449b96fd26fb3e3d02",
+            "property_ids": [
+              "create-fits",
+              "approve-within-total",
+              "remaining-bounded"
+            ],
+            "property_theorems": [
+              "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard",
+              "Examples.PaidLeave.approved_never_exceeds_total",
+              "Examples.PaidLeave.remainingLeave_le_total"
+            ]
+          },
+          "input_domain": {
+            "full_vectors_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b",
+            "vectors_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b",
+            "vector_ids": [
+              "create-fits",
+              "create-over-balance",
+              "create-zero-days",
+              "approve-fits",
+              "approve-over-balance",
+              "approve-idempotent-retry"
+            ],
+            "precondition_ids": []
+          },
+          "implementation": {
+            "path": "rails_example/app/verified/paid_leave.rb",
+            "declared_sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+            "sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+            "exists": true
+          },
+          "harness": {
+            "path": "rails_formal/harness_create_approve_generated.rb",
+            "declared_sha256": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+            "sha256": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+            "exists": true
+          },
+          "dependencies": {
+            "ruby": "3.4.13",
+            "ruby_platform": "x64-mingw-ucrt",
+            "lean_toolchain": "leanprover/lean4:v4.36.0",
+            "generated_runtime_version": "3"
+          },
+          "repository": {
+            "commit": "3a1ce935f19e397547a0a5ee35d6452b032a6160",
+            "dirty": true
+          },
+          "command": [
+            "ruby.exe",
+            "-w",
+            "rails_formal/harness_create_approve_generated.rb",
+            "rails_example/app/verified/paid_leave.rb",
+            "<tmp>/vectors.json"
+          ],
+          "started_at": "2026-12-11T16:18:31.806819Z",
+          "finished_at": "2026-12-11T16:18:32.324508Z",
+          "exit_status": 0,
+          "path_status": "ok",
+          "lean_check": {
+            "status": "passed",
+            "sha256": "a530f6e579197b8501af2eb37e3ecc185a434ed4d7711fad660275e514ec8b9c",
+            "vectors_proved": 0
+          },
+          "results_sha256": "21b0828b60767443e755a3041f9217004523063063ce47ddd6fcdee49c82e04a",
+          "stdout_sha256": "440a488324e8afe8c54abdfae132efef82f3b9f82b6967ebe0c6494b64af0bea",
+          "stderr_sha256": "c916e9fc2395c4a6c53a904f4003936a4e5a64e5a0fdfc3a375f729bbb79d0c8",
+          "output_sha256": "b98fdf875adcd7a0d5ba38b62ef716667e7013a38660d8a4ba27ae86dadbc4a7"
+        }
+      }
+    },
+    "runtime": {
+      "status": "equivalent",
+      "vectors_checked": 6,
+      "preconditions_checked": 0,
+      "mismatches": [],
+      "precondition_failures": [],
+      "path_count": 2
+    },
+    "lean": {
+      "status": "passed",
+      "checks": [
+        {
+          "status": "passed",
+          "exit_status": 0,
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "PaidLeave.lean"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "first_error": null,
+          "file": "Examples/PaidLeave.lean",
+          "sha256": "557920fd866420b5534045b33ee52d534abd3fb48eb0657c9c289a6f1b037527"
+        }
+      ],
+      "vectors_proved": 0,
+      "files_checked": 1
+    },
+    "guarantee_scope": {
+      "transformations": [
+        {
+          "id": "core-to-ruby-ast",
+          "status": "proved",
+          "theorem": "LeanRuby.CoreToRuby.compileProg_sound",
+          "scope": "Core AST to Ruby AST only; the printer and generated-artifact sync are tested."
+        },
+        {
+          "id": "generated-artifact-sync",
+          "status": "tested",
+          "scope": "scripts/sync_verified.sh and the CI drift check connect Examples/PaidLeave.lean to rails_example/app/verified/paid_leave.rb."
+        }
+      ],
+      "runtime": [
+        {
+          "id": "lean-runtime-guards",
+          "status": "tested",
+          "scope": "LeanRuntime guards reject wrong types and negative Nat values at the generated boundary."
+        },
+        {
+          "id": "ruby-version",
+          "status": "contract",
+          "scope": "Generated code requires Ruby >= 3.2 and LeanRuntime RUNTIME_VERSION == 3."
+        }
+      ],
+      "dependency_contracts": [
+        {
+          "id": "authorized-caller",
+          "status": "contract",
+          "scope": "The create/approve decision vectors are for an already authorized owner/manager; authorization is covered by the separate authorization reduced spec."
+        },
+        {
+          "id": "controller-and-database",
+          "status": "unverifiable",
+          "scope": "Rails controllers, ActiveRecord persistence, and database engines are outside the modeled decision core."
+        }
+      ],
+      "unsupported": [
+        "arbitrary Ruby dynamic dispatch and metaprogramming",
+        "Rails controllers, callbacks, validations, and ActiveRecord persistence",
+        "database engines, SQL, and concurrent transactions"
+      ],
+      "unproved_count": 5
+    },
+    "comparison": {
+      "comprehension": {
+        "status": "not_measured",
+        "note": "Human/agent comprehension remains external."
+      },
+      "assurance_strength": [
+        {
+          "approach": "compiler_free",
+          "level": "S2",
+          "basis": "Independent Ruby reference executed on recorded decision vectors."
+        },
+        {
+          "approach": "compiler_backed",
+          "level": "S3",
+          "basis": "Kernel-checked Lean policy core emitted to Ruby, with tested printer/runtime and explicit contracts."
+        }
+      ],
+      "defect_detection": {
+        "compiler_free": {
+          "status": "not_measured",
+          "basis": "Recorded vectors can refute values but do not enumerate all cases."
+        },
+        "compiler_backed": {
+          "status": "not_measured",
+          "basis": "The Lean core supports general refutation within the model; a mutation study remains external."
+        }
+      },
+      "note": "Comprehension and human review stay external unless a measured study is supplied; the report never infers them from code size."
+    },
+    "status": "verified_bounded",
+    "dependencies": {
+      "ruby": "3.4.13",
+      "ruby_platform": "x64-mingw-ucrt",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "generated_runtime_version": "3"
+    },
+    "repository": {
+      "commit": "3a1ce935f19e397547a0a5ee35d6452b032a6160",
+      "dirty": true
+    },
+    "limitations": [
+      "Equivalence is claimed only over the recorded vectors and the reduced spec, not over arbitrary Ruby or arbitrary inputs.",
+      "A runtime match is differential evidence; only the Lean result is kernel-checked, and only within the imported/generated subset.",
+      "Generated code depends on the printer/runtime guards; those remain tested or contract boundaries and are listed in guarantee_scope.",
+      "Unsupported Ruby, Gem, DB, and OS behavior is not silently promoted to proved."
+    ]
+  },
+  "same_specification": {
+    "status": "same_spec_verified",
+    "spec_path": "rails_formal/create_approve_spec.json",
+    "spec_id": "neutral-create-approve-decision-spec",
+    "spec_sha256": "6f05981e2f572832b466402f1624e2014799f9dc8db862449b96fd26fb3e3d02",
+    "spec_document_sha256": "a14190c27f9072c33b489abdada3f31247bda8dbcfce77d9591beec0014490e7",
+    "property_ids": [
+      "create-fits",
+      "approve-within-total",
+      "remaining-bounded"
+    ],
+    "property_theorems": [
+      "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard",
+      "Examples.PaidLeave.approved_never_exceeds_total",
+      "Examples.PaidLeave.remainingLeave_le_total"
+    ],
+    "input_domain_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b",
+    "paths": [
+      "compiler_free",
+      "compiler_backed"
+    ],
+    "mode": "trusted_reexecution",
+    "runtime": {
+      "status": "equivalent",
+      "vectors_checked": 6,
+      "preconditions_checked": 0,
+      "mismatches": [],
+      "precondition_failures": [],
+      "path_count": 2
+    },
+    "lean": {
+      "status": "passed",
+      "checks": [
+        {
+          "status": "passed",
+          "exit_status": 0,
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "PaidLeave.lean"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "first_error": null,
+          "file": "Examples/PaidLeave.lean",
+          "sha256": "557920fd866420b5534045b33ee52d534abd3fb48eb0657c9c289a6f1b037527"
+        }
+      ],
+      "vectors_proved": 0,
+      "files_checked": 1
+    },
+    "dependencies": {
+      "ruby": "3.4.13",
+      "ruby_platform": "x64-mingw-ucrt",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "generated_runtime_version": "3"
+    },
+    "repository": {
+      "commit": "3a1ce935f19e397547a0a5ee35d6452b032a6160",
+      "dirty": true
+    },
+    "attestations": {
+      "compiler_free": {
+        "run_id": "b7f6ea1c-cdcb-4c92-9058-26906237fef4/compiler_free",
+        "results_sha256": "21b0828b60767443e755a3041f9217004523063063ce47ddd6fcdee49c82e04a",
+        "output_sha256": "b98fdf875adcd7a0d5ba38b62ef716667e7013a38660d8a4ba27ae86dadbc4a7",
+        "command": [
+          "ruby.exe",
+          "-w",
+          "rails_formal/harness_create_approve_reference.rb",
+          "rails_formal/create_approve_reference.rb",
+          "<tmp>/vectors.json"
+        ],
+        "implementation_sha256": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+        "harness_sha256": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+        "signature": "not_present"
+      },
+      "compiler_backed": {
+        "run_id": "b7f6ea1c-cdcb-4c92-9058-26906237fef4/compiler_backed",
+        "results_sha256": "21b0828b60767443e755a3041f9217004523063063ce47ddd6fcdee49c82e04a",
+        "output_sha256": "b98fdf875adcd7a0d5ba38b62ef716667e7013a38660d8a4ba27ae86dadbc4a7",
+        "command": [
+          "ruby.exe",
+          "-w",
+          "rails_formal/harness_create_approve_generated.rb",
+          "rails_example/app/verified/paid_leave.rb",
+          "<tmp>/vectors.json"
+        ],
+        "implementation_sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+        "harness_sha256": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+        "signature": "not_present"
+      }
+    },
+    "compiler_free": {
+      "id": "compiler_free",
+      "role": "independent hand-written Ruby reference for the same finite create/approve decision",
+      "boundary": "No Lean and no generated code; decisions are computed directly from the reduced spec.",
+      "artifact": {
+        "path": "rails_formal/create_approve_reference.rb",
+        "exists": true,
+        "sha256": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+        "sha256_lf": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+        "pin": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+        "stale": false
+      },
+      "harness": {
+        "path": "rails_formal/harness_create_approve_reference.rb",
+        "exists": true,
+        "sha256": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+        "sha256_lf": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+        "pin": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+        "stale": false
+      },
+      "theorem_links": {
+        "required": [],
+        "missing": [],
+        "header_linked": true
+      },
+      "status": "ok",
+      "results": [
+        {
+          "id": "create-fits",
+          "value": [
+            201,
+            0
+          ]
+        },
+        {
+          "id": "create-over-balance",
+          "value": [
+            422,
+            0
+          ]
+        },
+        {
+          "id": "create-zero-days",
+          "value": [
+            422,
+            0
+          ]
+        },
+        {
+          "id": "approve-fits",
+          "value": [
+            200,
+            3
+          ]
+        },
+        {
+          "id": "approve-over-balance",
+          "value": [
+            422,
+            0
+          ]
+        },
+        {
+          "id": "approve-idempotent-retry",
+          "value": [
+            200,
+            0
+          ]
+        }
+      ],
+      "command": [
+        "ruby.exe",
+        "-w",
+        "rails_formal/harness_create_approve_reference.rb",
+        "rails_formal/create_approve_reference.rb",
+        "<tmp>/vectors.json"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "440a488324e8afe8c54abdfae132efef82f3b9f82b6967ebe0c6494b64af0bea",
+      "stderr_sha256": "c916e9fc2395c4a6c53a904f4003936a4e5a64e5a0fdfc3a375f729bbb79d0c8",
+      "error": null,
+      "execution": {
+        "kind": "rails_formal_path_execution_attestation",
+        "run_id": "b7f6ea1c-cdcb-4c92-9058-26906237fef4/compiler_free",
+        "path_id": "compiler_free",
+        "spec": {
+          "path": "rails_formal/create_approve_spec.json",
+          "spec_id": "neutral-create-approve-decision-spec",
+          "sha256": "a14190c27f9072c33b489abdada3f31247bda8dbcfce77d9591beec0014490e7",
+          "file_sha256": "6f05981e2f572832b466402f1624e2014799f9dc8db862449b96fd26fb3e3d02",
+          "property_ids": [
+            "create-fits",
+            "approve-within-total",
+            "remaining-bounded"
+          ],
+          "property_theorems": [
+            "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard",
+            "Examples.PaidLeave.approved_never_exceeds_total",
+            "Examples.PaidLeave.remainingLeave_le_total"
+          ]
+        },
+        "input_domain": {
+          "full_vectors_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b",
+          "vectors_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b",
+          "vector_ids": [
+            "create-fits",
+            "create-over-balance",
+            "create-zero-days",
+            "approve-fits",
+            "approve-over-balance",
+            "approve-idempotent-retry"
+          ],
+          "precondition_ids": []
+        },
+        "implementation": {
+          "path": "rails_formal/create_approve_reference.rb",
+          "declared_sha256": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+          "sha256": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+          "exists": true
+        },
+        "harness": {
+          "path": "rails_formal/harness_create_approve_reference.rb",
+          "declared_sha256": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+          "sha256": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+          "exists": true
+        },
+        "dependencies": {
+          "ruby": "3.4.13",
+          "ruby_platform": "x64-mingw-ucrt",
+          "lean_toolchain": "leanprover/lean4:v4.36.0",
+          "generated_runtime_version": "3"
+        },
+        "repository": {
+          "commit": "3a1ce935f19e397547a0a5ee35d6452b032a6160",
+          "dirty": true
+        },
+        "command": [
+          "ruby.exe",
+          "-w",
+          "rails_formal/harness_create_approve_reference.rb",
+          "rails_formal/create_approve_reference.rb",
+          "<tmp>/vectors.json"
+        ],
+        "started_at": "2026-12-11T16:18:31.119948Z",
+        "finished_at": "2026-12-11T16:18:31.679848Z",
+        "exit_status": 0,
+        "path_status": "ok",
+        "lean_check": {
+          "status": "passed",
+          "sha256": "a530f6e579197b8501af2eb37e3ecc185a434ed4d7711fad660275e514ec8b9c",
+          "vectors_proved": 0
+        },
+        "results_sha256": "21b0828b60767443e755a3041f9217004523063063ce47ddd6fcdee49c82e04a",
+        "stdout_sha256": "440a488324e8afe8c54abdfae132efef82f3b9f82b6967ebe0c6494b64af0bea",
+        "stderr_sha256": "c916e9fc2395c4a6c53a904f4003936a4e5a64e5a0fdfc3a375f729bbb79d0c8",
+        "output_sha256": "b98fdf875adcd7a0d5ba38b62ef716667e7013a38660d8a4ba27ae86dadbc4a7"
+      }
+    },
+    "compiler_backed": {
+      "id": "compiler_backed",
+      "role": "Lean-authored paid-leave policy core emitted to Ruby and used by the limited create/approve adapter",
+      "boundary": "Generated Ruby plus LeanRuntime guards; controller, ActiveRecord, database, and arbitrary Ruby remain outside.",
+      "artifact": {
+        "path": "rails_example/app/verified/paid_leave.rb",
+        "exists": true,
+        "sha256": "9991dba2038642b5ab95b37977a64d784060052be9a6c00949cae7379800f527",
+        "sha256_lf": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+        "pin": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+        "stale": false
+      },
+      "harness": {
+        "path": "rails_formal/harness_create_approve_generated.rb",
+        "exists": true,
+        "sha256": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+        "sha256_lf": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+        "pin": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+        "stale": false
+      },
+      "theorem_links": {
+        "required": [
+          "Examples.PaidLeave.remainingLeave_le_total",
+          "Examples.PaidLeave.remainingLeave_zero_when_exceeded",
+          "Examples.PaidLeave.carryoverDays_le_cap",
+          "Examples.PaidLeave.carryoverDays_le_unused",
+          "Examples.PaidLeave.approved_never_exceeds_total",
+          "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard"
+        ],
+        "missing": [],
+        "unlisted_in_generated_header": [],
+        "lean_source": "Examples/PaidLeave.lean",
+        "header_linked": true
+      },
+      "status": "ok",
+      "results": [
+        {
+          "id": "create-fits",
+          "value": [
+            201,
+            0
+          ]
+        },
+        {
+          "id": "create-over-balance",
+          "value": [
+            422,
+            0
+          ]
+        },
+        {
+          "id": "create-zero-days",
+          "value": [
+            422,
+            0
+          ]
+        },
+        {
+          "id": "approve-fits",
+          "value": [
+            200,
+            3
+          ]
+        },
+        {
+          "id": "approve-over-balance",
+          "value": [
+            422,
+            0
+          ]
+        },
+        {
+          "id": "approve-idempotent-retry",
+          "value": [
+            200,
+            0
+          ]
+        }
+      ],
+      "command": [
+        "ruby.exe",
+        "-w",
+        "rails_formal/harness_create_approve_generated.rb",
+        "rails_example/app/verified/paid_leave.rb",
+        "<tmp>/vectors.json"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "440a488324e8afe8c54abdfae132efef82f3b9f82b6967ebe0c6494b64af0bea",
+      "stderr_sha256": "c916e9fc2395c4a6c53a904f4003936a4e5a64e5a0fdfc3a375f729bbb79d0c8",
+      "error": null,
+      "execution": {
+        "kind": "rails_formal_path_execution_attestation",
+        "run_id": "b7f6ea1c-cdcb-4c92-9058-26906237fef4/compiler_backed",
+        "path_id": "compiler_backed",
+        "spec": {
+          "path": "rails_formal/create_approve_spec.json",
+          "spec_id": "neutral-create-approve-decision-spec",
+          "sha256": "a14190c27f9072c33b489abdada3f31247bda8dbcfce77d9591beec0014490e7",
+          "file_sha256": "6f05981e2f572832b466402f1624e2014799f9dc8db862449b96fd26fb3e3d02",
+          "property_ids": [
+            "create-fits",
+            "approve-within-total",
+            "remaining-bounded"
+          ],
+          "property_theorems": [
+            "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard",
+            "Examples.PaidLeave.approved_never_exceeds_total",
+            "Examples.PaidLeave.remainingLeave_le_total"
+          ]
+        },
+        "input_domain": {
+          "full_vectors_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b",
+          "vectors_sha256": "9eb0c89bb1d1b87e46ffa21a304c92a1f94ae82a7c92a5d4025dd2e3f547686b",
+          "vector_ids": [
+            "create-fits",
+            "create-over-balance",
+            "create-zero-days",
+            "approve-fits",
+            "approve-over-balance",
+            "approve-idempotent-retry"
+          ],
+          "precondition_ids": []
+        },
+        "implementation": {
+          "path": "rails_example/app/verified/paid_leave.rb",
+          "declared_sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+          "sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+          "exists": true
+        },
+        "harness": {
+          "path": "rails_formal/harness_create_approve_generated.rb",
+          "declared_sha256": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+          "sha256": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+          "exists": true
+        },
+        "dependencies": {
+          "ruby": "3.4.13",
+          "ruby_platform": "x64-mingw-ucrt",
+          "lean_toolchain": "leanprover/lean4:v4.36.0",
+          "generated_runtime_version": "3"
+        },
+        "repository": {
+          "commit": "3a1ce935f19e397547a0a5ee35d6452b032a6160",
+          "dirty": true
+        },
+        "command": [
+          "ruby.exe",
+          "-w",
+          "rails_formal/harness_create_approve_generated.rb",
+          "rails_example/app/verified/paid_leave.rb",
+          "<tmp>/vectors.json"
+        ],
+        "started_at": "2026-12-11T16:18:31.806819Z",
+        "finished_at": "2026-12-11T16:18:32.324508Z",
+        "exit_status": 0,
+        "path_status": "ok",
+        "lean_check": {
+          "status": "passed",
+          "sha256": "a530f6e579197b8501af2eb37e3ecc185a434ed4d7711fad660275e514ec8b9c",
+          "vectors_proved": 0
+        },
+        "results_sha256": "21b0828b60767443e755a3041f9217004523063063ce47ddd6fcdee49c82e04a",
+        "stdout_sha256": "440a488324e8afe8c54abdfae132efef82f3b9f82b6967ebe0c6494b64af0bea",
+        "stderr_sha256": "c916e9fc2395c4a6c53a904f4003936a4e5a64e5a0fdfc3a375f729bbb79d0c8",
+        "output_sha256": "b98fdf875adcd7a0d5ba38b62ef716667e7013a38660d8a4ba27ae86dadbc4a7"
+      }
+    }
+  },
+  "rails_replay": {
+    "command": [
+      "C:/Ruby34-x64/bin/ruby.exe",
+      "-rbundler/setup",
+      "rails_example/test/replay_rails_scenario.rb",
+      "--actions",
+      "[{\"type\":\"create_request\",\"actor_id\":1,\"employee_id\":1,\"request_id\":1,\"days\":3,\"idempotency_key\":\"create-approve-evidence\",\"expected_status\":201,\"expected_used\":0,\"expected_effects\":[\"employee_read\",\"transaction_begin\",\"employee_read\",\"request_read\",\"request_insert\",\"audit_insert\",\"transaction_commit\"]},{\"type\":\"approve\",\"actor_id\":10,\"request_id\":1,\"days\":3,\"expected_status\":200,\"expected_used\":3}]",
+      "--total",
+      "10"
+    ],
+    "exit_status": 0,
+    "status": "passed",
+    "stdout_sha256": "333eeb93f490565d554e4a64cf533e4615187997d99518b4e9ac3980a91a907b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_head": "D, [2026-12-12T01:18:40.316306 #30420] DEBUG -- :   \u001b[1m\u001b[35m (24.0ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE IF NOT EXISTS \"employees\" (\"id\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \"name\" varchar NOT NULL, \"role_kind\" varchar NOT NULL, \"department\" varchar NOT NULL, \"tenure_months\" integer NOT NULL, \"annual_leave_total\" integer NOT NULL, \"leave_used\" integer DEFAULT 0 NOT NULL, \"created_at\" datetime(6) NOT NULL, \"updated_at\" datetime(6) NOT NULL)\u001b[0m\nD, [2026-12-12T01:18:40.317858 #30420] DEBUG -- :   \u001b[1m\u001b[35m (0.4ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE IF NOT EXISTS \"leave_requests\" (\"id\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \"employee_id\" integer NOT NULL, \"requested_days\" integer NOT NULL, \"request_key\" varchar, \"approved_by_id\" integer, \"remaining_after\" integer, \"leave_used_after\" integer, \"created_at\" datetime(6) NOT NULL, \"updated_at\" datetime(6) NOT NULL, CONSTRAINT \"fk_rails_1554fc19c3\"\nFOREIGN KEY (\"employee_id\")\n  REFERENCES \"employees\" (\"id\")\n)\u001b[0m\nD, [2026-12-12T01:18:40.318396 #30420] DEBUG -- :   \u001b[1m\u001b[35m (0.2ms)\u001b[0m  \u001b[1m\u001b[35mCREATE INDEX IF NOT EXISTS \"index_leave_requests_on_employee_id\" ON \"leave_requests\" (\"employee_id\")\u001b[0m\nD, [2026-12-12T01:18:40.318867 #30420] DEBUG -- :   \u001b[1m\u001b[35m (0.2ms)\u001b[0m  \u001b[1m\u001b[35mCREATE UNIQUE INDEX IF NOT EXISTS \"idx_leave_requests_idempotency\" ON \"leave_requests\" (\"employee_id\", \"request_key\") WHERE request_key IS NOT NULL\u001b[0m\nD, [2026-12-12T01:18:40.319761 #30420] DEBUG -- :   \u001b[1m\u001b[35m (0.2ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE IF NOT EXISTS \"leave_audit_logs\" (\"id\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \"event\" varchar NOT NULL, \"actor_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"request_id\" integer, \"detail\" varchar, \"created_at\" datetime(6) NOT NULL, \"updated_at\" datetime(6) NOT NULL)\u001b[0m\n",
+    "stderr_head": "",
+    "stdout_tail": "I, [2026-12-12T01:18:40.685892 #30420]  INFO -- : Completed 200 OK in 8ms (Views: 0.2ms | ActiveRecord: 1.5ms (7 queries, 0 cached) | GC: 0.0ms)\nD, [2026-12-12T01:18:40.687006 #30420] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (0.2ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\n{\"step\":2,\"operation\":\"approve\",\"status\":200,\"used\":3,\"request_id\":1,\"replayed\":false,\"effects\":[\"request_read\",\"employee_read\",\"transaction_begin\",\"employee_read\",\"request_read\",\"employee_update\",\"request_update\",\"audit_insert\",\"transaction_commit\"]}\nD, [2026-12-12T01:18:40.687803 #30420] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-12T01:18:40.688229 #30420] DEBUG -- :   \u001b[1m\u001b[36mLeaveRequestRecord Load (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_requests\".* FROM \"leave_requests\" ORDER BY \"leave_requests\".\"id\" ASC\u001b[0m\nD, [2026-12-12T01:18:40.688566 #30420] DEBUG -- :   \u001b[1m\u001b[36mLeaveAuditRecord Pluck (0.0ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_audit_logs\".\"event\" FROM \"leave_audit_logs\" ORDER BY \"leave_audit_logs\".\"id\" ASC\u001b[0m\nD, [2026-12-12T01:18:40.688837 #30420] DEBUG -- :   \u001b[1m\u001b[36mLeaveAuditRecord Pluck (0.0ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_audit_logs\".\"event\" FROM \"leave_audit_logs\" ORDER BY \"leave_audit_logs\".\"id\" ASC\u001b[0m\n{\"result\":\"rails_replayed\",\"steps\":2,\"last_status\":200,\"used\":3,\"audit_events\":[\"leave_requested\",\"leave_approved\"],\"runtime_observations\":[{\"operation\":\"create_request\",\"status\":201,\"used\":0,\"request_rows\":[{\"id\":1,\"employee_id\":1,\"requested_days\":3,\"request_key\":\"create-approve-evidence\",\"approved_by_id\":null}],\"approved_request_ids\":[],\"audit_events\":[\"leave_requested\"],\"effects\":[\"employee_read\",\"transaction_begin\",\"employee_read\",\"request_read\",\"request_insert\",\"audit_insert\",\"transaction_commit\"],\"transaction_open\":false},{\"operation\":\"approve\",\"status\":200,\"used\":3,\"request_rows\":[{\"id\":1,\"employee_id\":1,\"requested_days\":3,\"request_key\":\"create-approve-evidence\",\"approved_by_id\":10}],\"approved_request_ids\":[1],\"audit_events\":[\"leave_requested\",\"leave_approved\"],\"effects\":[\"request_read\",\"employee_read\",\"transaction_begin\",\"employee_read\",\"request_read\",\"employee_update\",\"request_update\",\"audit_insert\",\"transaction_commit\"],\"transaction_open\":false}]}\n",
+    "stderr_tail": "",
+    "kind": "real_rails_replay",
+    "boundary": "router + RailsLeaveRequestsController + ActiveRecord/SQLite",
+    "actions": [
+      {
+        "type": "create_request",
+        "actor_id": 1,
+        "employee_id": 1,
+        "request_id": 1,
+        "days": 3,
+        "idempotency_key": "create-approve-evidence",
+        "expected_status": 201,
+        "expected_used": 0,
+        "expected_effects": [
+          "employee_read",
+          "transaction_begin",
+          "employee_read",
+          "request_read",
+          "request_insert",
+          "audit_insert",
+          "transaction_commit"
+        ]
+      },
+      {
+        "type": "approve",
+        "actor_id": 10,
+        "request_id": 1,
+        "days": 3,
+        "expected_status": 200,
+        "expected_used": 3
+      }
+    ]
+  },
+  "commands": {
+    "manifest_check": [
+      "lake",
+      "env",
+      "lean",
+      "composition_check.lean"
+    ],
+    "dual_paths": {
+      "compiler_free": [
+        "ruby.exe",
+        "-w",
+        "rails_formal/harness_create_approve_reference.rb",
+        "rails_formal/create_approve_reference.rb",
+        "<tmp>/vectors.json"
+      ],
+      "compiler_backed": [
+        "ruby.exe",
+        "-w",
+        "rails_formal/harness_create_approve_generated.rb",
+        "rails_example/app/verified/paid_leave.rb",
+        "<tmp>/vectors.json"
+      ]
+    }
+  },
+  "tools": {
+    "ruby": "3.4.13",
+    "ruby_platform": "x64-mingw-ucrt",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "generated_runtime_version": "3"
+  },
+  "generation_context": {
+    "commit": "3a1ce935f19e397547a0a5ee35d6452b032a6160",
+    "dirty": true,
+    "note": "This evidence was generated before the final integration commit. Regenerate it at the integration commit with ruby scripts/write_create_approve_evidence.rb; the verifier rejects stale commits."
+  },
+  "trust_boundary": {
+    "compiler_free": "Differential execution only; never presented as proved.",
+    "compiler_backed": "Kernel-checked Lean policy core plus tested printer/runtime and explicit caller contracts.",
+    "proof_origin": "LeanRuby.Effect.Program. Its correspondence to the real Rails controller/database is tested replay plus contract, not a kernel theorem.",
+    "rails_replay": "passed",
+    "unresolved_dependencies": [
+      "7",
+      "19",
+      "21",
+      "44",
+      "53"
+    ]
+  }
+}

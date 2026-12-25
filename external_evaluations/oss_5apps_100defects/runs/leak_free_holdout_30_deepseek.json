@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap_47_leak_free_workers_ai_run",
+  "issue_id": 47,
+  "work_id": "RF47.W5",
+  "executed_at": "2026-12-17T14:10:05Z",
+  "elapsed_seconds": 80.566,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "holdout_split_sha256": "44ea9177636f82b1aca92524df9ed9f16a83a4e873adbad8738619ddbce662ae",
+  "input_generation_manifest": {
+    "schema_version": 1,
+    "kind": "rails_formal_gap_47_input_generation_manifest",
+    "generated_at": "2026-12-17T14:08:44Z",
+    "uses_future_changed_lines": false,
+    "uses_after_commit_or_patch": false,
+    "includes_ground_truth_or_commit_subject": false,
+    "excluded_fields": [
+      "changed_lines",
+      "fix_commit",
+      "fix_summary",
+      "ground_truth",
+      "defect_class"
+    ],
+    "defect_window_strategy": "head_lines_120",
+    "control_window_strategy": "head_lines_120",
+    "target_count": 30,
+    "inputs_sha256": "973bc52ca32002963b0f6480e15a1cd85a53f3efa769ac49d07ade9ba86ef988"
+  },
+  "input_generation_audit": {
+    "status": "verified_no_leakage_in_inspected_evidence",
+    "leakage_detected": false,
+    "symmetric": true,
+    "safe_confirmed": true,
+    "inspected_sources": [
+      {
+        "kind": "manifest",
+        "sha256": "f78c372ddf32d674462acca65f712a2fc8db586e54a43f7fcf794f2e56f61fc6"
+      }
+    ],
+    "violations": [],
+    "symmetry_mismatches": []
+  },
+  "raw_flagged_summary_pending_root_cause_adjudication": {
+    "arm_id": "deepseek_v4_1_flash_leak_free_holdout_30",
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 2,
+      "unknown": 27,
+      "not_run": 0
+    },
+    "total_targets": 30,
+    "decidable_rate": 0.1,
+    "unknown_rate": 0.9,
+    "precision": null,
+    "precision_ci95": {
+      "lower": null,
+      "upper": null
+    },
+    "recall_decided": 0.0,
+    "recall_ci95": {
+      "lower": 0.0,
+      "upper": 0.793451
+    },
+    "control_fpr_decided": 0.0,
+    "control_fpr_ci95": {
+      "lower": 0.0,
+      "upper": 0.65762
+    },
+    "balanced_accuracy": 0.5,
+    "cost_usd_per_target": null,
+    "median_seconds_per_target": null
+  },
+  "note": "Raw flagged outcomes on leak-free symmetric head_lines_120 inputs (safe_confirmed=true). Per-target root-cause adjudication is still required before equating flagged defects with confirmed root-cause TP.",
+  "results": [
+    {
+      "target_id": "mastodon_defect_10",
+      "app_id": "mastodon",
+      "file_path": "app/services/search_service.rb",
+      "commit": "b0fd7f63549503a9f19a95d538924d9c30a23c19",
+      "source_sha256": "ad984e1de0ddddfd24b6aeb189e348b7c26551bee22c187f1ea3e80db5c8f04a",
+      "snippet_sha256": "ad984e1de0ddddfd24b6aeb189e348b7c26551bee22c187f1ea3e80db5c8f04a",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "mastodon_defect_16",
+      "app_id": "mastodon",
+      "file_path": "app/controllers/admin/reports/actions_controller.rb",
+      "commit": "b42562d01a159ec53b3bc3a1e3f8f7e68eb706d2",
+      "source_sha256": "c65f836665abe0108075a488ae8207048a89d481822235f1128b8c2ce9e7f668",
+      "snippet_sha256": "c65f836665abe0108075a488ae8207048a89d481822235f1128b8c2ce9e7f668",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "mastodon_defect_20",
+      "app_id": "mastodon",
+      "file_path": "app/models/user.rb",
+      "commit": "0c57b0cdd0e3307f914e3324990adc3db07abe74",
+      "source_sha256": "7804d7c6479c6e58914c00ec5ed2752d24a0116268d3d5e50e6ea36ececb5434",
+      "snippet_sha256": "407a8264d939dd60df06285a0232968f25c382dc4e26d9dcfc334a34d752d9f9",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_05",
+      "app_id": "lobsters",
+      "file_path": "app/jobs/sync_story_text_job.rb",
+      "commit": "421211ce9407dafd179628250e697573233cc643",
+      "source_sha256": "82e74a25c300b6ea29e890818fc7a825dbf343294331b94829a462e9dd48e726",
+      "snippet_sha256": "82e74a25c300b6ea29e890818fc7a825dbf343294331b94829a462e9dd48e726",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_07",
+      "app_id": "lobsters",
+      "file_path": "app/models/story.rb",
+      "commit": "3586db2ca13fc320d525ab59b070a5b9c99fc40f",
+      "source_sha256": "b2b38819e48c3b8e11f4a6b5ffe80d79d8c8fc75fb0dafb8d606e4402e127342",
+      "snippet_sha256": "904565d121170803e10de55f250a19099e38187d67dbe2f473f4a5eaf94b134f",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_08",
+      "app_id": "lobsters",
+      "file_path": "app/jobs/restic_job.rb",
+      "commit": "e972acdab1b1da8808406d8e82fd64a056ebc005",
+      "source_sha256": "03e1e6d096de93f7a75789f24617fdef990411213384760e6e989febdf38e2d5",
+      "snippet_sha256": "03e1e6d096de93f7a75789f24617fdef990411213384760e6e989febdf38e2d5",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_09",
+      "app_id": "lobsters",
+      "file_path": "app/models/comment.rb",
+      "commit": "85389661e77e7d0abab07b8a56b69ed06a40b4aa",
+      "source_sha256": "777edf65b7a7458abd1ae2bc7e4d87e5e982f60193ea344e401cb14ae9b5aee0",
+      "snippet_sha256": "b7c48a34c2ea2a86e8355cd7f86410a0f13a3e49da2036112e5baa7cb4d4dff6",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_12",
+      "app_id": "lobsters",
+      "file_path": "app/models/keystore.rb",
+      "commit": "0cd9f1798bea3a25687b815d266861e9ef4a6745",
+      "source_sha256": "73cf88b37af2bda91444d9c6186851bddf7577c239572d0d8d419b7dc1bb9fba",
+      "snippet_sha256": "73cf88b37af2bda91444d9c6186851bddf7577c239572d0d8d419b7dc1bb9fba",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_16",
+      "app_id": "lobsters",
+      "file_path": "app/helpers/application_helper.rb",
+      "commit": "9dd1947ca3fbacfb357a2c5bec7599c517638923",
+      "source_sha256": "10dc8951ef9a837c1df991a84889509e2bec6c5f493e55014cb44c82788e09ac",
+      "snippet_sha256": "369c8f3d30146374688c3379037109c84ec4eebd2c10739b060aa74e54a4e610",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_19",
+      "app_id": "lobsters",
+      "file_path": "app/controllers/invitations_controller.rb",
+      "commit": "af2bc9aae53e4c9ce8b945a3cc1b838e90cb6d3b",
+      "source_sha256": "b1837464471d617ef6e08743bc6a6037c2a04cfe558c0d1aa00f7211a636d870",
+      "snippet_sha256": "ec4b2d109b0c26952e8528522e0e3fd21a28613b6ae320ca65d3e6a8e8b74e7b",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_20",
+      "app_id": "lobsters",
+      "file_path": "app/models/hotspot_doc.rb",
+      "commit": "5f0fbfbb1e7c186d370d32ba1ead2127565040fc",
+      "source_sha256": "7b743647fce6e6676f167a8fe84261efc48fdaeff86cf1068a003dc4f3d4c2aa",
+      "snippet_sha256": "7b743647fce6e6676f167a8fe84261efc48fdaeff86cf1068a003dc4f3d4c2aa",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_04",
+      "app_id": "rubygems_org",
+      "file_path": "lib/rack_attack_reset.rb",
+      "commit": "fa16827b0c630af646c277d0048502ff58952e50",
+      "source_sha256": "41f11120a049ae41998e699a6ed6fe5fcde699d0c721ecd223b425e7495ac18e",
+      "snippet_sha256": "41f11120a049ae41998e699a6ed6fe5fcde699d0c721ecd223b425e7495ac18e",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_06",
+      "app_id": "rubygems_org",
+      "file_path": "app/jobs/verify_link_job.rb",
+      "commit": "76d4cd80656898d9006379c844121b57df7d4a21",
+      "source_sha256": "26cec9a3a769716f61320b0f6002e7de77fc2909033141714ca3fffc1ea823d7",
+      "snippet_sha256": "26cec9a3a769716f61320b0f6002e7de77fc2909033141714ca3fffc1ea823d7",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_09",
+      "app_id": "rubygems_org",
+      "file_path": "app/controllers/rubygems_controller.rb",
+      "commit": "d5f1142c7dfc6688268c13846e038c61fc7116fd",
+      "source_sha256": "dc52f2c8d556ef38652e543dbe1eb79935f33f95453ff2112652fa91d0730573",
+      "snippet_sha256": "dc52f2c8d556ef38652e543dbe1eb79935f33f95453ff2112652fa91d0730573",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_10",
+      "app_id": "rubygems_org",
+      "file_path": "app/controllers/users_controller.rb",
+      "commit": "7469462f62efc33be4a7f24da1e73b7a57ac8861",
+      "source_sha256": "dd550e5bfe9233bddd45a396ad62254245a26b810c9d5eb2c1906553a57646e8",
+      "snippet_sha256": "dd550e5bfe9233bddd45a396ad62254245a26b810c9d5eb2c1906553a57646e8",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_15",
+      "app_id": "rubygems_org",
+      "file_path": "lib/github_oauthable.rb",
+      "commit": "2a08939b77a92c1c9aad0c3f3aa3a4caf64164c3",
+      "source_sha256": "dc6dcf7f2256cce4cf6fbbd1b6ec631eda11bfd2bb978caed3899424faa31be8",
+      "snippet_sha256": "dc6dcf7f2256cce4cf6fbbd1b6ec631eda11bfd2bb978caed3899424faa31be8",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_04",
+      "app_id": "chatwoot",
+      "file_path": "app/controllers/concerns/portal_home_data.rb",
+      "commit": "42b0abd112b0ee51feff71b4a94aaa3be17f2ba3",
+      "source_sha256": "ffc5dae252537fa32c0f4fcb3ffe2ed05a384a70906c0f993c8d018a8a5aff22",
+      "snippet_sha256": "ffc5dae252537fa32c0f4fcb3ffe2ed05a384a70906c0f993c8d018a8a5aff22",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 404,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_05",
+      "app_id": "chatwoot",
+      "file_path": "app/controllers/api/v1/accounts/agents_controller.rb",
+      "commit": "2f3b6195551fba96fe1e86e19dc2484e984f7d6f",
+      "source_sha256": "b2ac01aa553a3d5b76326f5fddb1c0ab2ff4f73931653321e0bc271346a7c359",
+      "snippet_sha256": "b2ac01aa553a3d5b76326f5fddb1c0ab2ff4f73931653321e0bc271346a7c359",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_17",
+      "app_id": "chatwoot",
+      "file_path": "lib/captain/base_task_service.rb",
+      "commit": "ea277baf45b19d1763cac0e6fc56ab2809d708c1",
+      "source_sha256": "81f7d7c53d90a8c6c7fdd581df4875d73ef07ef242b4face5a4a278acf654150",
+      "snippet_sha256": "07db7b9f59288a346e8cfd2fba6d45d06eb18a2d5987073cb0bb8eb7acc70ba2",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_19",
+      "app_id": "chatwoot",
+      "file_path": "app/jobs/action_cable_broadcast_job.rb",
+      "commit": "4ba991a23aa0538231adce466ad71c39a502ce16",
+      "source_sha256": "75e8bf869b2086d2a250e3a24125bc6afb8bf325ce26c045fdd7032e0b275d96",
+      "snippet_sha256": "75e8bf869b2086d2a250e3a24125bc6afb8bf325ce26c045fdd7032e0b275d96",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 500,
+        "parsed": false,
+        "error": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+      }
+    },
+    {
+      "target_id": "discourse_defect_02",
+      "app_id": "discourse",
+      "file_path": "app/controllers/mcp_oauth_authorizations_controller.rb",
+      "commit": "fab02e9df379c71e6df19dae4c9160c9a353952f",
+      "source_sha256": "923c8d529ef74d7408786116f1d42738c61c068c8ea5b4e74ce5677da76fbd4b",
+      "snippet_sha256": "923c8d529ef74d7408786116f1d42738c61c068c8ea5b4e74ce5677da76fbd4b",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "discourse_defect_10",
+      "app_id": "discourse",
+      "file_path": "lib/onebox/engine/google_calendar_onebox.rb",
+      "commit": "e815abb92e7aaabd24964452df5c4a64e3f1107e",
+      "source_sha256": "879b24513b073e35c3d5543ba6837c2fb625c10291511b2b106f41613d4efa06",
+      "snippet_sha256": "879b24513b073e35c3d5543ba6837c2fb625c10291511b2b106f41613d4efa06",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "discourse_defect_13",
+      "app_id": "discourse",
+      "file_path": "lib/nested_replies/tree_loader.rb",
+      "commit": "90dfd2366e0f49dd61da959d64e2bda4b654521c",
+      "source_sha256": "3b2da0f5ae53a82fcc34f78e0f586f97fd7b5ad4daf668bfce009f87f08cfe78",
+      "snippet_sha256": "2991d36f5e3b0d90cd3d5551eeeee7de7fb5953afd2afb9bec9c2ef4273cf711",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai_response_sha256": "f1dd088fca0a90273e7ea0a04a92589a0134b81734b970d02fc866af9bdff632",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No high-confidence runtime crash, logic bug, or security issue visible in the shown portion; scopes, memoization, and pinned-root handling appear consistent (apply_visibility definition truncated)."
+      }
+    },
+    {
+      "target_id": "mastodon_control_03",
+      "app_id": "mastodon",
+      "file_path": "app/models/tag.rb",
+      "commit": "f85790d64ca2e1da5bdc95316c0c0ec8690ea4c8",
+      "source_sha256": "f5f0b80241081a0b97348f9f12b9cf173db156a9e198d7877a6a2a4c7add743e",
+      "snippet_sha256": "69963269b29b37383b09ebef289f6e9435ec526b20ce391f21b9d61da4f90396",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "lobsters_control_02",
+      "app_id": "lobsters",
+      "file_path": "app/models/story.rb",
+      "commit": "6b4712e830f0761239e5ff4e0c5c4d8b3eee93cf",
+      "source_sha256": "3455c091d11d5c5dfb208e2c990054cb3241b19b2b3834bcddea21678f75fcf5",
+      "snippet_sha256": "578d106aaf85ef8b8fd4372e0fffb0ad6fc228ed0cc28f1bd9329579e7e8ed39",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_01",
+      "app_id": "rubygems_org",
+      "file_path": "app/models/events/organization_event.rb",
+      "commit": "805db53e6b5e7ea1aa3068f9a9c02edb65a3e828",
+      "source_sha256": "e03a9c8a82663d6c2364da5881222394ac336cb69963216ac18b04c49d568ad2",
+      "snippet_sha256": "e03a9c8a82663d6c2364da5881222394ac336cb69963216ac18b04c49d568ad2",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai_response_sha256": "3f251e1826ee75d8eed0026e4987a5b8eb76f92c5df975079422ca9836aeb6af",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No concrete runtime crash, logic bug, or security/data corruption issue is evident in this event model definition."
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_02",
+      "app_id": "rubygems_org",
+      "file_path": "app/controllers/organizations/gems_controller.rb",
+      "commit": "c7384c444d058d2d4145fc2801c9460afeaf4f86",
+      "source_sha256": "e08d4e4017e796a2000ed6c2b0848af064f881330ff5161d04c2717b56f7161b",
+      "snippet_sha256": "e08d4e4017e796a2000ed6c2b0848af064f881330ff5161d04c2717b56f7161b",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai_response_sha256": "3d451124ef86dd6f84f9483bb4b2ae637f8d02d9a0ad6239a03ea9613774530e",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No high-confidence defect visible; @organization, @gem_sort, and redirect_to_signin are provided by base controller/concern not shown."
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_04",
+      "app_id": "rubygems_org",
+      "file_path": "app/mailers/mailer.rb",
+      "commit": "46dfbc038a4c5e34f8560e837d381c2aa0631e6f",
+      "source_sha256": "1600939747fb810e2c5d9d65af7abf06c6d3562f8d7f35e070a36faf252fe8af",
+      "snippet_sha256": "6daa48594dcd18addce36079c656558d9710a90602d2ce42d620142447f5b235",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "chatwoot_control_02",
+      "app_id": "chatwoot",
+      "file_path": "app/models/application_record.rb",
+      "commit": "64b7a7e688375b10e186b02b7a53d10ce58220eb",
+      "source_sha256": "05de54aea1c80b34ed8ad3658489dbfa1fb7c4e9c7071a84d2d2b2a5732aeed0",
+      "snippet_sha256": "05de54aea1c80b34ed8ad3658489dbfa1fb7c4e9c7071a84d2d2b2a5732aeed0",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "chatwoot_control_03",
+      "app_id": "chatwoot",
+      "file_path": "app/models/article.rb",
+      "commit": "a88b10718a858feeacb52176f5b124f0e629d71e",
+      "source_sha256": "754ce371f8f273b0d02aaaa338bb99e595eaab13a58a2a590932421c4d145cb0",
+      "snippet_sha256": "e7e6a91cb9c3d7d57c1516dd4cdfe7715c6d488d3b606d77be291f22b8ce2aed",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai_response_sha256": "4fe1e4ce892207e166b96baaf8a9df2d627fc349894b00ffaef30208b6dba946",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "ruby": "3.4.13",
+  "scope": "Matched injected Ruby defects on shared valid inputs only. No theorem or human-study result.",
+  "cores": [
+    {
+      "core": "paid_leave",
+      "spec_sha256": "df3e109a0e784a1326ce1bfcf443bb78dd1c28132541429b0bae7dbf5dbf0373",
+      "same_detecting_vectors": true,
+      "vectors": [
+        "rem-1",
+        "rem-2",
+        "rem-3",
+        "carry-1",
+        "carry-2",
+        "carry-3",
+        "carry-4",
+        "request-1",
+        "request-2",
+        "request-3",
+        "request-4",
+        "balance-1",
+        "balance-2"
+      ],
+      "paths": {
+        "compiler_free": {
+          "artifact": "import_examples/paid_leave.rb",
+          "sha256": "103a07368c05b4bae4a1fdcebd6ad4ac4eba19597020d4f0456ab1ad4cfcead0",
+          "baseline_stdout_sha256": "eadc3de23a1b521ccae524baef544f8c175540e4c560555d738a919fd1d9ee1b",
+          "detected": 2,
+          "total": 2,
+          "mutations": [
+            {
+              "fault": "credit_used_days",
+              "from": "total - used",
+              "to": "total + used",
+              "mutated_sha256": "dadf70e4b2f33fe45a5e1f0dbec9dad1c265694948834a461e0712d7f8fccd83",
+              "stdout_sha256": "8c34d65b6098cad460ee955dd8f259d6a51f9ab6a64c3cebdd5572ee9789ea49",
+              "detected_by": [
+                "rem-1",
+                "rem-3",
+                "balance-1",
+                "balance-2"
+              ]
+            },
+            {
+              "fault": "reverse_carryover_cap",
+              "from": "[remaining_days, cap].min",
+              "to": "[remaining_days, cap].max",
+              "mutated_sha256": "a3c776b53d2b8b0cf05a9c497b51315cebb49e33423a7ef9a4a475d578a1b6a6",
+              "stdout_sha256": "7e0230bb8685966b77d7f16fbd9da71d9da7ade169cb483b62cb157fcbc44754",
+              "detected_by": [
+                "carry-1",
+                "carry-2",
+                "carry-4"
+              ]
+            }
+          ]
+        },
+        "compiler_backed": {
+          "artifact": "rails_example/app/verified/paid_leave.rb",
+          "sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+          "baseline_stdout_sha256": "eadc3de23a1b521ccae524baef544f8c175540e4c560555d738a919fd1d9ee1b",
+          "detected": 2,
+          "total": 2,
+          "mutations": [
+            {
+              "fault": "credit_used_days",
+              "from": "\n    [total - used, 0].max",
+              "to": "\n    used <= total ? total + used : 0",
+              "mutated_sha256": "a46421f2bfc005461ac9880bd430528f12f41f73f4359107ec6015d5336bcfe9",
+              "stdout_sha256": "8c34d65b6098cad460ee955dd8f259d6a51f9ab6a64c3cebdd5572ee9789ea49",
+              "detected_by": [
+                "rem-1",
+                "rem-3",
+                "balance-1",
+                "balance-2"
+              ]
+            },
+            {
+              "fault": "reverse_carryover_cap",
+              "from": "unused_days <= max_carryover",
+              "to": "unused_days.zero? || unused_days >= max_carryover",
+              "mutated_sha256": "dd157f0363a697f54699932b1d9e8252f139755b98fea642886f05a9d8272816",
+              "stdout_sha256": "7e0230bb8685966b77d7f16fbd9da71d9da7ade169cb483b62cb157fcbc44754",
+              "detected_by": [
+                "carry-1",
+                "carry-2",
+                "carry-4"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "core": "authorization",
+      "spec_sha256": "e3816b3e0bd98c5e84c3836780ab3831531bfebdc829c4f671923298d611f8e9",
+      "same_detecting_vectors": true,
+      "vectors": [
+        "admin-read-archived",
+        "admin-approve-archived",
+        "manager-read-same",
+        "manager-read-other",
+        "manager-approve-limit",
+        "manager-approve-above-limit",
+        "manager-approve-archived",
+        "member-read-same",
+        "member-read-archived",
+        "member-approve",
+        "member-delete",
+        "manager-delete",
+        "leave-admin-approves-member",
+        "leave-no-self-approval",
+        "leave-manager-same-dept",
+        "leave-manager-other-dept",
+        "leave-member-cannot-approve",
+        "leave-manager-cannot-approve-manager",
+        "leave-owner-view-self"
+      ],
+      "paths": {
+        "compiler_free": {
+          "artifact": "test/fixtures/evaluation/bidirectional/authorization_reference.rb",
+          "sha256": "2b5f40b64346d9c37bb089bc83159272721a33da60307fcaf127bc56d0a473f5",
+          "baseline_stdout_sha256": "d1d62651ab6fdea36c9089fc6bff07309915955f6a188620d64724dfe4c27cb1",
+          "detected": 2,
+          "total": 2,
+          "mutations": [
+            {
+              "fault": "deny_at_limit",
+              "from": "action.fetch(:amount) <=",
+              "to": "action.fetch(:amount) <",
+              "mutated_sha256": "8102ff4bab4eca35581053ede2f60356e7de6c377beb85b59f8e9a9445ca4de6",
+              "stdout_sha256": "ad378a99a01fbf00bc11a7b8f5cf7d04c3bdc4ef5c487eac0018a899372bc17a",
+              "detected_by": [
+                "manager-approve-limit"
+              ]
+            },
+            {
+              "fault": "invert_approval_identity",
+              "from": "!same_person && supervises",
+              "to": "same_person && supervises",
+              "mutated_sha256": "35d378b946df993231e630007b3033e4e2adcc3ca1db4c54808fb60f89a5ff60",
+              "stdout_sha256": "653d52eedd5a27f1028e24488901e246c5996a39e5440433173161f7ecd044d9",
+              "detected_by": [
+                "leave-admin-approves-member",
+                "leave-no-self-approval",
+                "leave-manager-same-dept"
+              ]
+            }
+          ]
+        },
+        "compiler_backed": {
+          "artifact": "rails_example/app/verified/authorization.rb",
+          "sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+          "baseline_stdout_sha256": "d1d62651ab6fdea36c9089fc6bff07309915955f6a188620d64724dfe4c27cb1",
+          "detected": 2,
+          "total": 2,
+          "mutations": [
+            {
+              "fault": "deny_at_limit",
+              "from": "amount_9 <= approval_limit_3",
+              "to": "amount_9 < approval_limit_3",
+              "mutated_sha256": "6531ca11d4286a16c2ea81cfdd60bad0a01f6b87196141460465e0cdce4fb74b",
+              "stdout_sha256": "ad378a99a01fbf00bc11a7b8f5cf7d04c3bdc4ef5c487eac0018a899372bc17a",
+              "detected_by": [
+                "manager-approve-limit"
+              ]
+            },
+            {
+              "fault": "invert_approval_identity",
+              "from": "employee_id_5 == employee_id_6",
+              "to": "employee_id_5 != employee_id_6",
+              "mutated_sha256": "13de064d61370bb85bbdc26f8a342f621989fb84ecc667753dfd5aec3751da9c",
+              "stdout_sha256": "653d52eedd5a27f1028e24488901e246c5996a39e5440433173161f7ecd044d9",
+              "detected_by": [
+                "leave-admin-approves-member",
+                "leave-no-self-approval",
+                "leave-manager-same-dept"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

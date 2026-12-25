@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "kind": "axon04_independent_expectations",
+  "id": "axon04-neutral-candidate-exchange-expectations",
+  "version": "1.0.0",
+  "fixed_before_spec_generation": true,
+  "origin": {
+    "kind": "independent_normative_requirement",
+    "requirement_path": "test/fixtures/axon04/neutral_candidate_exchange/REQUIREMENTS.md",
+    "requirement_version": "1.0.0",
+    "generator_id": "manual-independent-expectation-v1",
+    "derived_from": [
+      "normative_requirement"
+    ],
+    "fixed_at": "2026-12-15T00:00:00Z"
+  },
+  "checker_files": {
+    "lib/rails_formal/policy_certificate.rb": "3f5fb6ffe6104978af6fadddfa4a338d892d27febbdad07e95ec8e6ea0621a7b",
+    "Rails/PolicyCertificate.lean": "b7aedf4d3f7b493fa8dc10dcaa8495a1891357cebdd2889b4bbcbc14f311d288",
+    "Rails/PolicyExpression.lean": "3d1697818d9621aa55a256ce92df332d9f146eae2a5e639087e53de24b9ddeb3",
+    "Rails/PolicyExpressionTyping.lean": "0cd08b0b84394fd4862bdc0f5e01ba723c7d8eb8865a917cce25d17523b4d08e",
+    "Rails/PolicyTranslation.lean": "486f3b2b8ed826bb245d2e3f90489d16757dca5931aba0640e8b2c0c1d9c0577"
+  },
+  "accepted_candidate_digests": {
+    "same_candidate_positive": "14340b4d13f6d3cddee2238ace42324212a1216786109bd3494fbd6420a17b0a",
+    "recovery_bad_then_good": "bbe9bceb3146297a89a78aa9e0be31f5da64bc7033d1b75b36475fb4957453f4"
+  },
+  "counterexamples": {
+    "rejected_and_to_or": {
+      "assignment": {
+        "a": false,
+        "b": true
+      },
+      "input_value": false,
+      "output_value": true
+    }
+  },
+  "scenarios": {
+    "same_candidate_positive": {
+      "recorded-lightweight": {
+        "status": "accepted",
+        "exit_code": 0,
+        "reason": "checker_accepted",
+        "attempts": 1,
+        "outcomes": [
+          "accepted"
+        ],
+        "failure_reasons": [],
+        "accepted_candidate_sha256": "14340b4d13f6d3cddee2238ace42324212a1216786109bd3494fbd6420a17b0a",
+        "provider_kind": "lightweight_llm",
+        "execution_modes": [
+          "recorded_offline"
+        ],
+        "real_model_execution": false,
+        "offline_reproduction": true,
+        "total_cost_units": 2,
+        "total_elapsed_ms": 40,
+        "candidate_acceptance_rate": 1.0
+      },
+      "recorded-high-end": {
+        "status": "accepted",
+        "exit_code": 0,
+        "reason": "checker_accepted",
+        "attempts": 1,
+        "outcomes": [
+          "accepted"
+        ],
+        "failure_reasons": [],
+        "accepted_candidate_sha256": "14340b4d13f6d3cddee2238ace42324212a1216786109bd3494fbd6420a17b0a",
+        "provider_kind": "high_end_llm",
+        "execution_modes": [
+          "recorded_offline"
+        ],
+        "real_model_execution": false,
+        "offline_reproduction": true,
+        "total_cost_units": 9,
+        "total_elapsed_ms": 120,
+        "candidate_acceptance_rate": 1.0
+      },
+      "deterministic-policy-transformer": {
+        "status": "accepted",
+        "exit_code": 0,
+        "reason": "checker_accepted",
+        "attempts": 1,
+        "outcomes": [
+          "accepted"
+        ],
+        "failure_reasons": [],
+        "accepted_candidate_sha256": "14340b4d13f6d3cddee2238ace42324212a1216786109bd3494fbd6420a17b0a",
+        "provider_kind": "deterministic_transformer",
+        "execution_modes": [
+          "local_deterministic"
+        ],
+        "real_model_execution": false,
+        "offline_reproduction": true,
+        "total_cost_units": 0,
+        "total_elapsed_ms": null,
+        "candidate_acceptance_rate": 1.0
+      }
+    },
+    "recovery_bad_then_good": {
+      "recorded-lightweight": {
+        "status": "accepted",
+        "exit_code": 0,
+        "reason": "checker_accepted",
+        "attempts": 2,
+        "outcomes": [
+          "candidate_rejected",
+          "accepted"
+        ],
+        "failure_reasons": [
+          "output_binding_mismatch"
+        ],
+        "failure_counterexamples": {
+          "1": {
+            "assignment": {
+              "a": false,
+              "b": true
+            },
+            "input_value": false,
+            "output_value": true
+          }
+        },
+        "accepted_candidate_sha256": "bbe9bceb3146297a89a78aa9e0be31f5da64bc7033d1b75b36475fb4957453f4",
+        "provider_kind": "lightweight_llm",
+        "execution_modes": [
+          "recorded_offline"
+        ],
+        "real_model_execution": false,
+        "offline_reproduction": true,
+        "total_cost_units": 7,
+        "total_elapsed_ms": 110,
+        "candidate_acceptance_rate": 0.5
+      },
+      "recorded-high-end": {
+        "status": "accepted",
+        "exit_code": 0,
+        "reason": "checker_accepted",
+        "attempts": 2,
+        "outcomes": [
+          "generator_failure",
+          "accepted"
+        ],
+        "failure_reasons": [
+          "model_unavailable"
+        ],
+        "accepted_candidate_sha256": "bbe9bceb3146297a89a78aa9e0be31f5da64bc7033d1b75b36475fb4957453f4",
+        "provider_kind": "high_end_llm",
+        "execution_modes": [
+          "recorded_offline"
+        ],
+        "real_model_execution": false,
+        "offline_reproduction": true,
+        "total_cost_units": 10,
+        "total_elapsed_ms": 180,
+        "candidate_acceptance_rate": 0.5
+      }
+    },
+    "all_rejected": {
+      "recorded-lightweight": {
+        "status": "rejected",
+        "exit_code": 1,
+        "reason": "max_attempts_reached",
+        "attempts": 2,
+        "outcomes": [
+          "candidate_rejected",
+          "candidate_rejected"
+        ],
+        "failure_reasons": [
+          "output_binding_mismatch",
+          "input_binding_mismatch"
+        ],
+        "failure_counterexamples": {
+          "1": {
+            "assignment": {
+              "a": false,
+              "b": true
+            },
+            "input_value": false,
+            "output_value": true
+          }
+        },
+        "accepted_candidate_sha256": null,
+        "provider_kind": "lightweight_llm",
+        "execution_modes": [
+          "recorded_offline"
+        ],
+        "real_model_execution": false,
+        "offline_reproduction": true,
+        "total_cost_units": 2,
+        "total_elapsed_ms": 20,
+        "candidate_acceptance_rate": 0.0
+      }
+    },
+    "attempt_limit_stops_before_recovery": {
+      "recorded-lightweight": {
+        "status": "rejected",
+        "exit_code": 1,
+        "reason": "max_attempts_reached",
+        "attempts": 1,
+        "outcomes": [
+          "candidate_rejected"
+        ],
+        "failure_reasons": [
+          "output_binding_mismatch"
+        ],
+        "accepted_candidate_sha256": null,
+        "provider_kind": "lightweight_llm",
+        "execution_modes": [
+          "recorded_offline"
+        ],
+        "real_model_execution": false,
+        "offline_reproduction": true,
+        "total_cost_units": 1,
+        "total_elapsed_ms": 10,
+        "candidate_acceptance_rate": 0.0
+      }
+    },
+    "cost_limit_stops_before_recovery": {
+      "recorded-lightweight": {
+        "status": "rejected",
+        "exit_code": 1,
+        "reason": "max_cost_units_reached",
+        "attempts": 1,
+        "outcomes": [
+          "candidate_rejected"
+        ],
+        "failure_reasons": [
+          "output_binding_mismatch"
+        ],
+        "accepted_candidate_sha256": null,
+        "provider_kind": "lightweight_llm",
+        "execution_modes": [
+          "recorded_offline"
+        ],
+        "real_model_execution": false,
+        "offline_reproduction": true,
+        "total_cost_units": 7,
+        "total_elapsed_ms": 10,
+        "candidate_acceptance_rate": 0.0
+      }
+    },
+    "time_limit_stops_before_recovery": {
+      "recorded-lightweight": {
+        "status": "rejected",
+        "exit_code": 1,
+        "reason": "max_elapsed_ms_reached",
+        "attempts": 1,
+        "outcomes": [
+          "candidate_rejected"
+        ],
+        "failure_reasons": [
+          "output_binding_mismatch"
+        ],
+        "accepted_candidate_sha256": null,
+        "provider_kind": "lightweight_llm",
+        "execution_modes": [
+          "recorded_offline"
+        ],
+        "real_model_execution": false,
+        "offline_reproduction": true,
+        "total_cost_units": 1,
+        "total_elapsed_ms": 120,
+        "candidate_acceptance_rate": 0.0
+      }
+    }
+  }
+}

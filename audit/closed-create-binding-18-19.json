@@ -1,0 +1,30 @@
+{
+  "issues": [
+    18,
+    19
+  ],
+  "checkout": "ba490210c2b95cdc17b6bbc998463cc5d7c1fda7",
+  "date": "2026-12-14",
+  "closure_verified": false,
+  "environment": "Windows Ruby 3.4 frozen rails_example/Gemfile, LEAN_NUM_THREADS=1, RAILS_FORMAL_POSTGRES_DSN unset",
+  "command": "ruby -rbundler/setup -Itest -e 'require \"rails_formal_test\"; require \"evidence_audit_test\"' -- -n '/proof_target_binding|concurrency_|refinement_contract|effect_target_generation|sqlite_relational/' --seed 59644",
+  "runs_count": 7,
+  "assertions": 178,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "postgresql": {
+    "status": "blocked_external",
+    "unit": "Simulated blocker polling, timeout and recovery plus missing DSN handling. No server execution of the new wait or observed isolation checks.",
+    "change": "a503245f8bd57a7f591ecbbc2a11a4a1cc0e5d5c"
+  },
+  "lean": {
+    "passed": [
+      "lake env lean Rails/EffectBridge.lean",
+      "ruby tools/generate_effect_target_lean.rb --check",
+      "Direct elaboration with manifest-derived binding and rejection of a different well-formed hash"
+    ],
+    "limitations": "Uses prebuilt imports. Artifact equality does not establish extractor correctness. The conditional theorem targets the application-world model.",
+    "contract": "Static digest checks passed before lake build. ruby tools/check_refinement_contract.rb failed on ENOSPC reading Lake traces."
+  }
+}

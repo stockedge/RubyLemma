@@ -1,0 +1,439 @@
+{
+  "schema_version": "ml50.adapter-evidence/1",
+  "issue": 105,
+  "sdk_version": "1.0.0",
+  "ir_schema_version": "ml50.ir/1",
+  "protocol_version": 1,
+  "base_commit": "4de1b00f630beb2ca0c4238f88e1418a2a529e6f",
+  "working_tree_dirty": false,
+  "generated_at": "2026-12-13T16:13:35Z",
+  "seed": 20261213,
+  "toolchain": {
+    "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+    "clang": [
+      "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "Target: x86_64-pc-linux-gnu",
+      "Thread model: posix"
+    ],
+    "rustc": [
+      "rustc 1.96.1 (31fca3adb 2026-06-26)",
+      "binary: rustc",
+      "commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd",
+      "commit-date: 2026-06-26",
+      "host: x86_64-pc-windows-gnu",
+      "release: 1.96.1",
+      "LLVM version: 22.1.2"
+    ],
+    "z3": [
+      "Z3 version 4.13.3 - 64 bit"
+    ]
+  },
+  "criteria": {
+    "105.C1": "tool selection and trust boundary",
+    "105.C2": "bound source, IR and solver query",
+    "105.C3": "propagate non-decisions",
+    "105.C4": "independent C and Rust pipelines"
+  },
+  "cases": [
+    {
+      "id": "c-positive",
+      "language": "c",
+      "kind": "positive",
+      "source_path": "test/fixtures/ml50/external/score.c",
+      "fixture_sha256": "62d3af4cd4eb2b3d82bd29db3d23046fe5c1fb3880bc02149ad3bd59994b73a7",
+      "criteria": [
+        "105.C1",
+        "105.C2",
+        "105.C3",
+        "105.C4"
+      ],
+      "matched": true,
+      "adapter_status": "available",
+      "source": "_Static_assert(sizeof(unsigned) * __CHAR_BIT__ == 32, \"requires 32-bit unsigned\");\nunsigned score(unsigned x, unsigned y) {\n    return (x * 13u + y) ^ 37u;\n}\n",
+      "llvm": "; ModuleID = '.lake/external10520261214-3692-uz8m1l/score.c'\nsource_filename = \".lake/external10520261214-3692-uz8m1l/score.c\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-pc-linux-gnu\"\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable\ndefine dso_local noundef i32 @score(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 {\n  %3 = mul i32 %0, 13\n  %4 = add i32 %3, %1\n  %5 = xor i32 %4, 37\n  ret i32 %5\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"min-legal-vector-width\"=\"0\" \"no-trapping-math\"=\"true\" \"stack-protector-buffer-size\"=\"8\" \"target-cpu\"=\"x86-64\" \"target-features\"=\"+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87\" \"tune-cpu\"=\"generic\" }\n\n!llvm.module.flags = !{!0, !1, !2, !3}\n!llvm.ident = !{!4}\n\n!0 = !{i32 1, !\"wchar_size\", i32 4}\n!1 = !{i32 8, !\"PIC Level\", i32 2}\n!2 = !{i32 7, !\"PIE Level\", i32 2}\n!3 = !{i32 7, !\"uwtable\", i32 2}\n!4 = !{!\"Ubuntu clang version 21.1.8 (6ubuntu1)\"}\n",
+      "smt2": "(set-logic QF_BV)\n(declare-const x (_ BitVec 32))\n(declare-const y (_ BitVec 32))\n(define-fun v2 () (_ BitVec 32) (bvmul x (_ bv13 32)))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 y))\n(define-fun v4 () (_ BitVec 32) (bvxor v3 (_ bv37 32)))\n(assert (distinct v4 (bvxor (bvadd (bvmul x (_ bv13 32)) y) (_ bv37 32))))\n(check-sat)\n",
+      "sha256": {
+        "source": "62d3af4cd4eb2b3d82bd29db3d23046fe5c1fb3880bc02149ad3bd59994b73a7",
+        "llvm": "fc2d5615ea619f428a62a87ceaf675505af3913281d4b38e326b0ff7008edd4b",
+        "smt2": "21e3fca5b866651abe091b09904af7727408f57d67963d52e7dc219ca06a28b3"
+      },
+      "checker": "equivalent",
+      "stdout": "unsat\n",
+      "outcome": "ok",
+      "commands": [
+        {
+          "argv": [
+            "wsl.exe",
+            "-e",
+            "env",
+            "LD_LIBRARY_PATH=$ML50_WSL_LLVM/lib/x86_64-linux-gnu",
+            "$ML50_WSL_LLVM/lib/llvm-21/bin/clang",
+            "-std=c17",
+            "-S",
+            "-emit-llvm",
+            "-O1",
+            "$TMP/score.c",
+            "-o",
+            "$TMP/c-positive.ll"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "signal": null,
+          "spawned": true,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "wsl.exe",
+            "-e",
+            "z3",
+            "-smt2",
+            "$TMP/query.smt2"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "signal": null,
+          "spawned": true,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "5c17dfcc2a8f1f30d9e96df6a9825a5030ade046d560332c19de74d93d591a18",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "c-negative",
+      "language": "c",
+      "kind": "negative",
+      "source_path": "test/fixtures/ml50/external/score.c",
+      "fixture_sha256": "62d3af4cd4eb2b3d82bd29db3d23046fe5c1fb3880bc02149ad3bd59994b73a7",
+      "criteria": [
+        "105.C1",
+        "105.C2",
+        "105.C3",
+        "105.C4"
+      ],
+      "matched": true,
+      "adapter_status": "available",
+      "source": "_Static_assert(sizeof(unsigned) * __CHAR_BIT__ == 32, \"requires 32-bit unsigned\");\nunsigned score(unsigned x, unsigned y) {\n    return (x * 13u + y) ^ 38u;\n}\n",
+      "llvm": "; ModuleID = '.lake/external10520261214-3692-uz8m1l/score.c'\nsource_filename = \".lake/external10520261214-3692-uz8m1l/score.c\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-pc-linux-gnu\"\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable\ndefine dso_local noundef i32 @score(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 {\n  %3 = mul i32 %0, 13\n  %4 = add i32 %3, %1\n  %5 = xor i32 %4, 38\n  ret i32 %5\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"min-legal-vector-width\"=\"0\" \"no-trapping-math\"=\"true\" \"stack-protector-buffer-size\"=\"8\" \"target-cpu\"=\"x86-64\" \"target-features\"=\"+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87\" \"tune-cpu\"=\"generic\" }\n\n!llvm.module.flags = !{!0, !1, !2, !3}\n!llvm.ident = !{!4}\n\n!0 = !{i32 1, !\"wchar_size\", i32 4}\n!1 = !{i32 8, !\"PIC Level\", i32 2}\n!2 = !{i32 7, !\"PIE Level\", i32 2}\n!3 = !{i32 7, !\"uwtable\", i32 2}\n!4 = !{!\"Ubuntu clang version 21.1.8 (6ubuntu1)\"}\n",
+      "smt2": "(set-logic QF_BV)\n(declare-const x (_ BitVec 32))\n(declare-const y (_ BitVec 32))\n(define-fun v2 () (_ BitVec 32) (bvmul x (_ bv13 32)))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 y))\n(define-fun v4 () (_ BitVec 32) (bvxor v3 (_ bv38 32)))\n(assert (distinct v4 (bvxor (bvadd (bvmul x (_ bv13 32)) y) (_ bv37 32))))\n(check-sat)\n",
+      "sha256": {
+        "source": "a8da7fad73be5eccbd8f7c498bd2dc1b2e469988039dfed59f836cf7fe5d3f3a",
+        "llvm": "89b71e72b148187c404295e4a811d6737eb8fb9d8f4a894f0a99cfa45cfebf7d",
+        "smt2": "d65139e248cfb42557e00da5122427710735c8a3a4b54e92783c822d7085a429"
+      },
+      "checker": "counterexample",
+      "stdout": "sat\n",
+      "outcome": "counterexample",
+      "commands": [
+        {
+          "argv": [
+            "wsl.exe",
+            "-e",
+            "env",
+            "LD_LIBRARY_PATH=$ML50_WSL_LLVM/lib/x86_64-linux-gnu",
+            "$ML50_WSL_LLVM/lib/llvm-21/bin/clang",
+            "-std=c17",
+            "-S",
+            "-emit-llvm",
+            "-O1",
+            "$TMP/score.c",
+            "-o",
+            "$TMP/c-negative.ll"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "signal": null,
+          "spawned": true,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "wsl.exe",
+            "-e",
+            "z3",
+            "-smt2",
+            "$TMP/query.smt2"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "signal": null,
+          "spawned": true,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "rust-positive",
+      "language": "rust",
+      "kind": "positive",
+      "source_path": "test/fixtures/ml50/external/score.rs",
+      "fixture_sha256": "8057a986c375e8914f5ad794e6465c77ffdaa383edad2a24a2368298bf279d1e",
+      "criteria": [
+        "105.C1",
+        "105.C2",
+        "105.C3",
+        "105.C4"
+      ],
+      "matched": true,
+      "adapter_status": "available",
+      "source": "#[no_mangle]\npub extern \"C\" fn score(x: u32, y: u32) -> u32 {\n    x.wrapping_mul(13).wrapping_add(y) ^ 37\n}\n",
+      "llvm": "; ModuleID = 'score.542a8204df144577-cgu.0'\nsource_filename = \"score.542a8204df144577-cgu.0\"\ntarget datalayout = \"e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-pc-windows-gnu\"\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable\ndefine noundef i32 @score(i32 noundef %x, i32 noundef %y) unnamed_addr #0 {\nstart:\n  %_4 = mul i32 %x, 13\n  %_3 = add i32 %_4, %y\n  %_0 = xor i32 %_3, 37\n  ret i32 %_0\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"x86-64\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf\" }\n\n!llvm.module.flags = !{!0}\n!llvm.ident = !{!1}\n\n!0 = !{i32 8, !\"PIC Level\", i32 2}\n!1 = !{!\"rustc version 1.96.1 (31fca3adb 2026-06-26)\"}\n",
+      "smt2": "(set-logic QF_BV)\n(declare-const x (_ BitVec 32))\n(declare-const y (_ BitVec 32))\n(define-fun v2 () (_ BitVec 32) (bvmul x (_ bv13 32)))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 y))\n(define-fun v4 () (_ BitVec 32) (bvxor v3 (_ bv37 32)))\n(assert (distinct v4 (bvxor (bvadd (bvmul x (_ bv13 32)) y) (_ bv37 32))))\n(check-sat)\n",
+      "sha256": {
+        "source": "8057a986c375e8914f5ad794e6465c77ffdaa383edad2a24a2368298bf279d1e",
+        "llvm": "22009ea15162ba80bbb86847f9ef50a59dc3d65f64ad0557f0595b2d9b55ae3b",
+        "smt2": "21e3fca5b866651abe091b09904af7727408f57d67963d52e7dc219ca06a28b3"
+      },
+      "checker": "equivalent",
+      "stdout": "unsat\n",
+      "outcome": "ok",
+      "commands": [
+        {
+          "argv": [
+            "rustc",
+            "-O",
+            "--crate-type=lib",
+            "--emit=llvm-ir",
+            "$TMP/score.rs",
+            "-o",
+            "$TMP/rust-positive.ll"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "signal": null,
+          "spawned": true,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "wsl.exe",
+            "-e",
+            "z3",
+            "-smt2",
+            "$TMP/query.smt2"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "signal": null,
+          "spawned": true,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "5c17dfcc2a8f1f30d9e96df6a9825a5030ade046d560332c19de74d93d591a18",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "rust-negative",
+      "language": "rust",
+      "kind": "negative",
+      "source_path": "test/fixtures/ml50/external/score.rs",
+      "fixture_sha256": "8057a986c375e8914f5ad794e6465c77ffdaa383edad2a24a2368298bf279d1e",
+      "criteria": [
+        "105.C1",
+        "105.C2",
+        "105.C3",
+        "105.C4"
+      ],
+      "matched": true,
+      "adapter_status": "available",
+      "source": "#[no_mangle]\npub extern \"C\" fn score(x: u32, y: u32) -> u32 {\n    x.wrapping_mul(13).wrapping_add(y) ^ 38\n}\n",
+      "llvm": "; ModuleID = 'score.542a8204df144577-cgu.0'\nsource_filename = \"score.542a8204df144577-cgu.0\"\ntarget datalayout = \"e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-pc-windows-gnu\"\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable\ndefine noundef i32 @score(i32 noundef %x, i32 noundef %y) unnamed_addr #0 {\nstart:\n  %_4 = mul i32 %x, 13\n  %_3 = add i32 %_4, %y\n  %_0 = xor i32 %_3, 38\n  ret i32 %_0\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable \"target-cpu\"=\"x86-64\" \"target-features\"=\"+cx16,+sse,+sse2,+sse3,+sahf\" }\n\n!llvm.module.flags = !{!0}\n!llvm.ident = !{!1}\n\n!0 = !{i32 8, !\"PIC Level\", i32 2}\n!1 = !{!\"rustc version 1.96.1 (31fca3adb 2026-06-26)\"}\n",
+      "smt2": "(set-logic QF_BV)\n(declare-const x (_ BitVec 32))\n(declare-const y (_ BitVec 32))\n(define-fun v2 () (_ BitVec 32) (bvmul x (_ bv13 32)))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 y))\n(define-fun v4 () (_ BitVec 32) (bvxor v3 (_ bv38 32)))\n(assert (distinct v4 (bvxor (bvadd (bvmul x (_ bv13 32)) y) (_ bv37 32))))\n(check-sat)\n",
+      "sha256": {
+        "source": "6e78f5870945f8ac44b1d5ccdf7bb18b35edd6c8fe6306b8f502793fbf811a3a",
+        "llvm": "583cd1b409c9e66efadaf8c559d793a574e94fa11b45b508bd43a8163f54cf5b",
+        "smt2": "d65139e248cfb42557e00da5122427710735c8a3a4b54e92783c822d7085a429"
+      },
+      "checker": "counterexample",
+      "stdout": "sat\n",
+      "outcome": "counterexample",
+      "commands": [
+        {
+          "argv": [
+            "rustc",
+            "-O",
+            "--crate-type=lib",
+            "--emit=llvm-ir",
+            "$TMP/score.rs",
+            "-o",
+            "$TMP/rust-negative.ll"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "signal": null,
+          "spawned": true,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "wsl.exe",
+            "-e",
+            "z3",
+            "-smt2",
+            "$TMP/query.smt2"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "signal": null,
+          "spawned": true,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_sha256": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "matched": 4,
+    "failed": [],
+    "outcomes": {
+      "counterexample": 2,
+      "ok": 2
+    },
+    "available_languages": [
+      "c",
+      "rust"
+    ],
+    "executed_languages": [
+      "c",
+      "rust"
+    ],
+    "blocked_languages": [],
+    "all_matched": true
+  },
+  "version_log": [
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH=$ML50_WSL_LLVM/lib/x86_64-linux-gnu",
+        "$ML50_WSL_LLVM/lib/llvm-21/bin/clang",
+        "--version"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "signal": null,
+      "spawned": true,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "stdout_sha256": "9c192f0f5e212249ca166df835ed5780c9a9dcc28b5eb7c20c6b0f92d741c8a6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "signal": null,
+      "spawned": true,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "stdout_sha256": "c8f5eeb9d50159a0ec69f7c75be5bc83975ceb221ae0509f46f0438878096f8d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "z3",
+        "-version"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "signal": null,
+      "spawned": true,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "stdout_sha256": "83a4e37a6e73b423f422a89463ac246254924114f077f4edc22680e0acbafa67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    }
+  ],
+  "files": {
+    "tools/ml50_external.rb": "af489f4224869e3d46f50edf9c951b14717dd64c6266047f9516b51b9434a633",
+    "lib/ml50/external_checker.rb": "990850f509e409a5f37ef000e9814b630f05e5741e9068a10e48e7e74bc63fc9",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "lib/ml50/sdk/evidence.rb": "e80397ee90adb1b7f5de63893539ec609770b55de9dfc63ae1553c24f5285a15",
+    "test/ml50_external_test.rb": "8d64d2e082cc1fb3f9557bbe4c1199c7409ebfe11f425edae8f20487639df3fa",
+    "ml50/adr-105.md": "e620072fa1116ff06d289eb14e9ac25b2b28732faaa9c0b9358c719db3e80ee7",
+    ".github/workflows/ml50-profiles.yml": "2e4ef53dadd2aaae86da82b5faa16ead3e540378e0d95bebe7083d334cabc841"
+  },
+  "trusted": [
+    "Clang",
+    "rustc",
+    "LLVM",
+    "Ruby",
+    "SSA_translator",
+    "Z3"
+  ],
+  "excluded": [
+    "proof_certificate",
+    "general_LLVM",
+    "FFI_callers",
+    "native_machine_code",
+    "memory",
+    "concurrency"
+  ],
+  "contract": "extern C score(u32 x,u32 y) -> u32; ((13*x+y) modulo 2^32) XOR 37; pure, total",
+  "solver_scope": "all 2^64 input pairs, QF_BV",
+  "clean_replay": {
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_numeric_test.rb",
+      "test/ml50_functional_test.rb",
+      "test/ml50_synchronous_test.rb",
+      "test/ml50_roundtrip_test.rb",
+      "test/ml50_native_batch_test.rb",
+      "test/ml50_external_test.rb",
+      "test/ml50_sdk_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 105\n\n# Running:\n\n.....................................................................................................................................\n\nFinished in 61.469713s, 2.1637 runs/s, 63.6248 assertions/s.\n\n133 runs, 3911 assertions, 0 failures, 0 errors, 0 skips",
+    "packages": {
+      "clang-21_1%3a21.1.8-6ubuntu1_amd64.deb": "792701d9c82e5f237879cc0bda552d8a127ea24b0c7d520e815aff14bd314b03",
+      "libclang-cpp21_1%3a21.1.8-6ubuntu1_amd64.deb": "53687c45a0a4d9eac7dc1f70b2c098a9b4994f2c12d66518b26fc7f7a09bba49"
+    }
+  }
+}

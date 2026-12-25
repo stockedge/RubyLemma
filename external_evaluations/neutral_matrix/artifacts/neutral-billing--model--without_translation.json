@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-billing",
+  "application_revision": "neutral-fixture-v1",
+  "method": "model",
+  "mode": "without_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "z3",
+    "version": null
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--app",
+    "neutral-billing",
+    "--method",
+    "model",
+    "--mode",
+    "without_translation"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/billing.rb",
+    "path": "test/fixtures/evaluation/neutral/billing.rb",
+    "sha256": "749bb78d0a40df151a463c57b35dde71019cf06e3bf29ec59c59f85f2e3bd732"
+  },
+  "holdout": {
+    "id": "neutral-billing-holdout",
+    "sha256": "1f8eaf36d122d0f68d408e88d13a3d9a80c41c7a4505b19564018de34cbe7c90"
+  },
+  "mutants": [
+    "bill-m1",
+    "bill-m2",
+    "bill-m3"
+  ],
+  "runs": [],
+  "result_sha256": "0c6220bc2d4f27854c5e7e56cee728b856c4083eef1a940ba3aa47de0bb22d13"
+}

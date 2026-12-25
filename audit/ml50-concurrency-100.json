@@ -1,0 +1,2268 @@
+{
+  "columns": [
+    "schedules",
+    "race",
+    "lost_update",
+    "deadlock"
+  ],
+  "counts": {
+    "plain": [
+      6,
+      6,
+      4,
+      0
+    ],
+    "splitSC": [
+      6,
+      0,
+      4,
+      0
+    ],
+    "fetchAddSC": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "ordered": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "inverted": [
+      6,
+      0,
+      0,
+      2
+    ]
+  },
+  "traces": [
+    {
+      "profile": "plain",
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          null,
+          null,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          null,
+          null,
+          true,
+          false
+        ]
+      ],
+      "safety": {
+        "race": true,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "plain",
+      "schedule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          null,
+          null,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          true,
+          false
+        ]
+      ],
+      "safety": {
+        "race": true,
+        "lost_update": true
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "plain",
+      "schedule": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          true,
+          false
+        ]
+      ],
+      "safety": {
+        "race": true,
+        "lost_update": true
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "plain",
+      "schedule": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          null,
+          null,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          true,
+          false
+        ]
+      ],
+      "safety": {
+        "race": true,
+        "lost_update": true
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "plain",
+      "schedule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          true,
+          false
+        ]
+      ],
+      "safety": {
+        "race": true,
+        "lost_update": true
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "plain",
+      "schedule": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          null,
+          null,
+          true,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          null,
+          null,
+          true,
+          false
+        ]
+      ],
+      "safety": {
+        "race": true,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "splitSC",
+      "schedule": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "splitSC",
+      "schedule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": true
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "splitSC",
+      "schedule": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": true
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "splitSC",
+      "schedule": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": true
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "splitSC",
+      "schedule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": true
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "splitSC",
+      "schedule": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "states": [
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "fetchAddSC",
+      "schedule": [
+        0,
+        1
+      ],
+      "states": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "fetchAddSC",
+      "schedule": [
+        1,
+        0
+      ],
+      "states": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "ordered",
+      "schedule": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "states": [
+        [
+          6,
+          6,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          5,
+          6,
+          0,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          3,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          2,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          1,
+          6,
+          1,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          5,
+          1,
+          0,
+          0,
+          1,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          4,
+          1,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          3,
+          1,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          1,
+          1,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "ordered",
+      "schedule": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "states": [
+        [
+          6,
+          6,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          6,
+          5,
+          0,
+          0,
+          0,
+          1,
+          null,
+          false,
+          false
+        ],
+        [
+          6,
+          4,
+          0,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          3,
+          0,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          2,
+          1,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          1,
+          1,
+          0,
+          0,
+          1,
+          null,
+          false,
+          false
+        ],
+        [
+          6,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          3,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "inverted",
+      "schedule": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "states": [
+        [
+          6,
+          6,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          5,
+          6,
+          0,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          3,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          2,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          1,
+          6,
+          1,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          5,
+          1,
+          0,
+          0,
+          null,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          4,
+          1,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          3,
+          1,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          1,
+          null,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "inverted",
+      "schedule": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "states": [
+        [
+          6,
+          6,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          5,
+          6,
+          0,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          3,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          2,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          1,
+          6,
+          1,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          1,
+          5,
+          1,
+          0,
+          0,
+          0,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          5,
+          1,
+          0,
+          0,
+          null,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          4,
+          1,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          3,
+          1,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          1,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          1,
+          null,
+          1,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "inverted",
+      "schedule": [
+        0,
+        1
+      ],
+      "states": [
+        [
+          6,
+          6,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          5,
+          6,
+          0,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          5,
+          5,
+          0,
+          0,
+          0,
+          0,
+          1,
+          false,
+          true
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "deadlock"
+    },
+    {
+      "profile": "inverted",
+      "schedule": [
+        1,
+        0
+      ],
+      "states": [
+        [
+          6,
+          6,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          6,
+          5,
+          0,
+          0,
+          0,
+          null,
+          1,
+          false,
+          false
+        ],
+        [
+          5,
+          5,
+          0,
+          0,
+          0,
+          0,
+          1,
+          false,
+          true
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "deadlock"
+    },
+    {
+      "profile": "inverted",
+      "schedule": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "states": [
+        [
+          6,
+          6,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          6,
+          5,
+          0,
+          0,
+          0,
+          null,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          4,
+          0,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          3,
+          0,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          2,
+          1,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          1,
+          1,
+          0,
+          0,
+          null,
+          1,
+          false,
+          false
+        ],
+        [
+          5,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          false,
+          false
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          3,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    },
+    {
+      "profile": "inverted",
+      "schedule": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "states": [
+        [
+          6,
+          6,
+          0,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          6,
+          5,
+          0,
+          0,
+          0,
+          null,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          4,
+          0,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          3,
+          0,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          2,
+          1,
+          0,
+          0,
+          1,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          1,
+          1,
+          0,
+          0,
+          null,
+          1,
+          false,
+          false
+        ],
+        [
+          6,
+          0,
+          1,
+          0,
+          0,
+          null,
+          null,
+          false,
+          false
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          3,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          false,
+          false
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          0,
+          0,
+          null,
+          false,
+          false
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          null,
+          null,
+          false,
+          false
+        ]
+      ],
+      "safety": {
+        "race": false,
+        "lost_update": false
+      },
+      "progress": "finished"
+    }
+  ],
+  "commit": "61952640d205b7f9833a071d5d5c42fa8e64a5da",
+  "criteria": [
+    "100.C1",
+    "100.C2",
+    "100.C3",
+    "100.C4"
+  ],
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3b3b9456b089904cd2593f8a30b664317310ab7ff79538917c0863fe60e083c5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "ML50.Concurrency"
+      ],
+      "exit": 0,
+      "stdout_sha256": "d145fa45ec3efb70328de3c634c752e2478b8d3015a3282986af9b22996ee2cf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "tools/ml50_concurrency.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "cfa4feab873e239933dddecec6e40a423987e4bd7b447706bff039e2d6afeec9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "profiles": {
+    "plain": {
+      "order": "program only",
+      "atomic": "none",
+      "locks": []
+    },
+    "splitSC": {
+      "order": "seq_cst",
+      "atomic": "load and store separately",
+      "locks": []
+    },
+    "fetchAddSC": {
+      "order": "seq_cst",
+      "atomic": "read-modify-write",
+      "locks": []
+    },
+    "ordered": {
+      "order": "acquire/release",
+      "atomic": "mutex",
+      "locks": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "inverted": {
+      "order": "acquire/release",
+      "atomic": "mutex",
+      "locks": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "threads": 2,
+  "increments_per_worker": 1,
+  "bounds": {
+    "plain": 4,
+    "splitSC": 4,
+    "fetchAddSC": 2,
+    "ordered": 12,
+    "inverted": 12
+  },
+  "scheduler": "exhaustive enabled transitions, no stuttering or fairness assumption",
+  "safety": "unordered conflicting plain accesses and incorrect completed counter",
+  "progress": "maximal finite traces only, no unbounded starvation claim",
+  "snapshot": [
+    "remaining0",
+    "remaining1",
+    "counter",
+    "local0",
+    "local1",
+    "lock0",
+    "lock1",
+    "race",
+    "deadlock"
+  ],
+  "inputs_sha256": "f176ad8fd8a7d5e1e7ac70f49424fc6d9b353dcffbf920287684c996066d7bf0",
+  "axioms": [
+    "'ML50.Concurrency.progress_rank' depends on axioms: [propext, Quot.sound]",
+    "'ML50.Concurrency.opposite_cycle' depends on axioms: [propext]",
+    "'ML50.Concurrency.lost_update' depends on axioms: [propext]",
+    "'ML50.Concurrency.conflict_before_finish' depends on axioms: [propext]",
+    "'ML50.Concurrency.sc_increment' does not depend on any axioms",
+    "'ML50.Concurrency.atomic_safe' depends on axioms: [propext]",
+    "'ML50.Concurrency.ordered_safe' depends on axioms: [propext]"
+  ],
+  "statements": {
+    "progress_rank": "ML50.Concurrency.progress_rank (s s' : Machine) (t : Bool) (ok : step s t = some s') : remaining s = remaining s' + 1",
+    "opposite_cycle": "ML50.Concurrency.opposite_cycle : Option.map deadlocked (run (initial Mode.inverted) [false, true]) = some true",
+    "lost_update": "ML50.Concurrency.lost_update :\n  Option.map Machine.counter (run (initial Mode.splitSC) [false, true, false, true]) = some 1",
+    "conflict_before_finish": "ML50.Concurrency.conflict_before_finish :\n  Option.map (race Mode.plain) (run (initial Mode.plain) [true, false, true]) = some true",
+    "sc_increment": "ML50.Concurrency.sc_increment (s : Machine) (t : Bool) :\n  Option.map Machine.counter (perform s t Op.increment) = some (s.counter + 1)",
+    "atomic_safe": "ML50.Concurrency.atomic_safe : allFinish Mode.fetchAddSC (initial Mode.fetchAddSC) 2 = true",
+    "ordered_safe": "ML50.Concurrency.ordered_safe : allFinish Mode.ordered (initial Mode.ordered) 12 = true"
+  },
+  "files": {
+    "formal/ML50/Concurrency.lean": "1b1a4d2d7b6dfb8b4ffa3e1878e9b0068e8139ce471f1ddffaf38e9416d3528e",
+    "tools/ml50_concurrency.lean": "6935fb09cd92c2f61aa94b2427a786ea8bbb08b90d629e9ea0886f04afb88096",
+    "lib/ml50/concurrency.rb": "001aac2bd36c393dc0d490f014ef05e1ab91512c2e2381847b5b80a99077cc2e",
+    "tools/ml50_concurrency.rb": "97e1a9a85ca9240311f57d848d391624383fd04f9261de6089efcacda46e1f6f",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "test/ml50_concurrency_test.rb": "b992d3952d2ff76fd11634b15befc4e800f0061d8b932d1f0fd343bedcc1247e",
+    ".github/workflows/ml50-profiles.yml": "6d248bd9316a83f80934108bc96b0f21471351c8fa64967491d937b2d49cae6a"
+  },
+  "trusted": [
+    "Lean.kernel",
+    "Lean.runtime",
+    "Ruby",
+    "Thread",
+    "Queue",
+    "Mutex"
+  ],
+  "excluded": [
+    "weak_memory",
+    "compiler_reordering",
+    "native_data_race",
+    "arbitrary_programs",
+    "OS_fairness",
+    "infinite_traces"
+  ],
+  "clean_replay": {
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 100\n\n# Running:\n\n.................................................................\n\nFinished in 15.831581s, 4.1057 runs/s, 51.7952 assertions/s.\n\n65 runs, 820 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

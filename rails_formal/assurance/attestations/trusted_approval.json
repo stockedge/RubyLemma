@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/trusted_approval.json",
+  "artifact_sha256": "6ea0782e2653600c914c44bf90d2906ef905dbd2be79544037bb8770cde3fc18",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/trusted_approval.json",
+    "artifact_sha256": "6ea0782e2653600c914c44bf90d2906ef905dbd2be79544037bb8770cde3fc18",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-11T12:24:10Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/trusted_approval_test.rb",
+    "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+    "exit_code": 0,
+    "input": "test/trusted_approval_test.rb",
+    "input_sha256": "0cd4d7d7059cb1297b1e58536bf575c9333a501115bc38495d925fc0705c28cb",
+    "dependencies": {
+      "lib/rails_formal/trusted_approval.rb": "6ce432b056062f753e4dd788ccc8e0915305ae7bc55c6efcba85aa742c9dc953",
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 3,
+      "assertions": 8,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "91LSCfdVaZmL64OtHkdiIY3QENWu6Y4YMPSlIuhhKnk94hJT+LFYhOqnLcCSW4YWLwCCa+/F6dwE2vZGOWviAQ=="
+}

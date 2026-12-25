@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/semantic_diff.json",
+  "artifact_sha256": "43e77479e5c0dee294189c98c94885780096c1a87517b827489cb1e6ec301a13",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/semantic_diff.json",
+    "artifact_sha256": "43e77479e5c0dee294189c98c94885780096c1a87517b827489cb1e6ec301a13",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/semantic_diff_test.rb",
+    "commit": "70fa8a04af2593a9e927ef5d6862db34fa3d40fd",
+    "exit_code": 0,
+    "input": "test/semantic_diff_test.rb",
+    "input_sha256": "b23e67d7d3ffd623f9db65182515b2a30460f0edf42da7dd76be9c644c1d08f3",
+    "dependencies": {
+      "lib/rails_formal/semantic_diff.rb": "f092f57911a8e28b77fae3ef9d8ef792ec1d15995dd8a0778a43b496c5920c6f",
+      "test/fixtures/spec_views/hoare_leave.json": "0468d3b1da7208555dd214774aa9f1863e8ae2f512fdefd463e9608e9e22a796",
+      "test/fixtures/spec_views/pr_review.json": "455167711f3bf41a76decc8faf0696972e299dde9027d16dc5ad1f2f2d74b9a1",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 42,
+      "assertions": 182,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "i6PcWx0MefBEqAam2TOSsD/QNRCnA9OVquDqoZ2ATCR71bwbQsCSJggKhoUo5iBpzOYwyzy1XaMjnQ5MS6egBA=="
+}

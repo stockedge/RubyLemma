@@ -1,0 +1,240 @@
+{
+  "issue": 89,
+  "criteria": [
+    "#89.C1",
+    "#89.C2",
+    "#89.C3",
+    "#89.C4"
+  ],
+  "status": "all_four_languages_verified_local_replay",
+  "signed": false,
+  "local_replay": true,
+  "commit": "995b3085e644b385dc342d8cd1c97b8a5c6a6598",
+  "generated_at": "2026-12-14T09:08:20Z",
+  "environment": "Windows x64 local host with cached .lake Go 1.22.12 toolchain",
+  "seed": 89,
+  "tools": {
+    "ruby": "3.4.13",
+    "python": "3.12.10",
+    "go": "1.22.12",
+    "node": "24.18.0"
+  },
+  "adapters_sha256": {
+    "adapters/ml50/ruby/adapter.rb": "1ba33b15c402b10a6cb08018c15b117eef991970d95969148f98186309686c83",
+    "adapters/ml50/python/adapter.py": "c03241d42d912988918bc0440f08772cdd5a79a5539e44daddcf25046c279488",
+    "adapters/ml50/go/adapter.go": "f28867716e01fb63eb3ec3a1063c78f634f8464bc4412cad2852b3a88e20465e",
+    "adapters/ml50/typescript/adapter.js": "a49681085b025719ef32423c391de7a40bdebf4b72aa057b10f1b2985a12139d"
+  },
+  "language_runs": {
+    "ruby": {
+      "source": "test/fixtures/ml50/positive/arith.rb",
+      "source_sha256": "96930065c68483bab161e8c95a46276e3c5c6df5e957541c37c2bf51c73f84fc",
+      "exit_code": 0,
+      "outcome": "ok",
+      "success": true,
+      "failure": false,
+      "timed_out": false,
+      "adapter_id": "ml50-ruby",
+      "profile": "ruby-subset/1",
+      "schema_version": "ml50.ir/1",
+      "protocol_version": 1,
+      "lir_schema_version": "ml50.lir/1",
+      "execution_value": 7,
+      "node_count": 12,
+      "all_nodes_have_span_type_symbol_hash": true,
+      "request_sha256": "ebeab747165663ecd243cd6222a2b26fe67822cd0d83ff0e1185407492d0438e",
+      "response_sha256": "645288e9071b1b796e2bdde478cc6fc67dc897ec4c648ff8042669859ccf8973"
+    },
+    "python": {
+      "source": "test/fixtures/ml50/positive/arith.py",
+      "source_sha256": "f0f6b10dda5a25c59a82e234931cba79122c8afcab99b4dd47a371ea35cba00b",
+      "exit_code": 0,
+      "outcome": "ok",
+      "success": true,
+      "failure": false,
+      "timed_out": false,
+      "adapter_id": "ml50-python",
+      "profile": "python-subset/1",
+      "schema_version": "ml50.ir/1",
+      "protocol_version": 1,
+      "lir_schema_version": "ml50.lir/1",
+      "execution_value": 7,
+      "node_count": 12,
+      "all_nodes_have_span_type_symbol_hash": true,
+      "request_sha256": "b8d9b7dbb63ab465a68c90e616fb96b5f28ad2fcbf73baae09e26be65acc6cba",
+      "response_sha256": "219b5679f91af02f44379258c1684fbf5e26dbdef701f0b3d21fb0c8a9a55d4a"
+    },
+    "go": {
+      "source": "test/fixtures/ml50/positive/arith.go",
+      "source_sha256": "08b956f721b2de3ba5ac1cc01f0fffc28caf37d5182ca05218c49fc6341540f8",
+      "exit_code": 0,
+      "outcome": "ok",
+      "success": true,
+      "failure": false,
+      "timed_out": false,
+      "adapter_id": "ml50-go",
+      "profile": "go-int64/1",
+      "schema_version": "ml50.ir/1",
+      "protocol_version": 1,
+      "lir_schema_version": "ml50.lir/1",
+      "execution_value": 7,
+      "node_count": 12,
+      "all_nodes_have_span_type_symbol_hash": true,
+      "request_sha256": "aae61e5a563657e108e42ec48c3dc52f976fc156f70dac4d289a1863ffd3cf27",
+      "response_sha256": "3142b301e4021bdef821e8b9b10b208f91800f6c3e21151fdf1bb8ec614d8d77"
+    },
+    "typescript": {
+      "source": "test/fixtures/ml50/positive/arith.ts",
+      "source_sha256": "b05904d04572ba88d30c72580f0b294cbd345c5f055397c75674d1c5309de12e",
+      "exit_code": 0,
+      "outcome": "ok",
+      "success": true,
+      "failure": false,
+      "timed_out": false,
+      "adapter_id": "ml50-typescript",
+      "profile": "typescript-subset/1",
+      "schema_version": "ml50.ir/1",
+      "protocol_version": 1,
+      "lir_schema_version": "ml50.lir/1",
+      "execution_value": 7,
+      "node_count": 12,
+      "all_nodes_have_span_type_symbol_hash": true,
+      "request_sha256": "434fcbfe4cd2b27e5c81b9c5d59a6a000bdcf9c33aa46720f1e319bf5751d3a2",
+      "response_sha256": "9c6aaebec82f1aa64312d6b2e9c151d64693d632950fd996cde9e9e6fd297484"
+    }
+  },
+  "fail_closed_validation_c2": {
+    "valid_one": {
+      "fixture": "test/fixtures/ml50/valid/one.json",
+      "fixture_sha256": "6a901ce604d4b4c66b0b20339123731830611ec8d453ee28eeb73d26016fb36e",
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "matched": true,
+      "valid": true,
+      "error_codes": []
+    },
+    "unknown_node": {
+      "fixture": "test/fixtures/ml50/invalid/unknown_node.json",
+      "fixture_sha256": "2967627b63f16524cd0bd4c5d069fdb34e19f39009ad7663180657bfef02c4cd",
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "matched": true,
+      "valid": false,
+      "error_codes": [
+        "E_UNKNOWN_NODE"
+      ]
+    },
+    "unknown_version": {
+      "fixture": "test/fixtures/ml50/invalid/unknown_version.json",
+      "fixture_sha256": "3901d5ab7270f8073db15ceb11b104b250074deab2b634d544a1380dd63280ed",
+      "expected_exit_code": 3,
+      "exit_code": 3,
+      "matched": true,
+      "valid": false,
+      "error_codes": [
+        "E_UNSUPPORTED_SCHEMA_VERSION"
+      ]
+    },
+    "missing_span": {
+      "fixture": "test/fixtures/ml50/invalid/missing_span.json",
+      "fixture_sha256": "327838b4cde35ef8fafe872cad0f0c1c4f6bf8b33151bd5513d968b64d09bb8f",
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "matched": true,
+      "valid": false,
+      "error_codes": [
+        "E_MISSING_SPAN",
+        "E_NODE_HASH_INPUT"
+      ]
+    },
+    "missing_type": {
+      "fixture": "test/fixtures/ml50/invalid/missing_type.json",
+      "fixture_sha256": "fa56b34bf9e1f5d2b2ab299c91bad43fc0c702d9564c82a65322d078b13537dd",
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "matched": true,
+      "valid": false,
+      "error_codes": [
+        "E_MISSING_TYPE",
+        "E_NODE_HASH_INPUT"
+      ]
+    },
+    "missing_symbol": {
+      "fixture": "test/fixtures/ml50/invalid/missing_symbol.json",
+      "fixture_sha256": "54d3019da77be099ba1d09f3baf051dd7a426deb572211fd6aad39072a41abfd",
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "matched": true,
+      "valid": false,
+      "error_codes": [
+        "E_MISSING_SYMBOL",
+        "E_NODE_HASH_INPUT"
+      ]
+    },
+    "missing_hash": {
+      "fixture": "test/fixtures/ml50/invalid/missing_hash.json",
+      "fixture_sha256": "64c52808b46a1253c620c010c103a243b3e58c99ebd214ae76b5a3befa52b03a",
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "matched": true,
+      "valid": false,
+      "error_codes": [
+        "E_MISSING_HASH"
+      ]
+    }
+  },
+  "timeout_distinction": {
+    "case_id": "negative_timeout",
+    "outcome": "timeout",
+    "exit_code": 124,
+    "timed_out": true,
+    "success": false,
+    "failure": false,
+    "matched": true
+  },
+  "selftest_summary": {
+    "total": 26,
+    "matched": 26,
+    "failed": [],
+    "outcomes": {
+      "config_error": 1,
+      "crash": 1,
+      "invalid_response": 12,
+      "ok": 4,
+      "protocol_error": 1,
+      "rejected": 3,
+      "timeout": 1,
+      "unsupported": 2,
+      "unsupported_version": 1
+    },
+    "available_languages": [
+      "go",
+      "python",
+      "ruby",
+      "typescript"
+    ],
+    "executed_languages": [
+      "go",
+      "python",
+      "ruby",
+      "typescript"
+    ],
+    "blocked_languages": [],
+    "all_matched": true
+  },
+  "sdk_test_suite": {
+    "command": "ML50_GO=.lake/go140/go/bin/go.exe ruby test/ml50_sdk_test.rb --seed 89",
+    "runs": 41,
+    "assertions": 648,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "exit_code": 0
+  },
+  "limitations": [
+    "Local unsigned replay (signed: false, local_replay: true); no hosted CI signature",
+    "Adapters cover their documented subset profiles (ruby-subset/1, python-subset/1, go-int64/1, typescript-subset/1)",
+    "TypeScript adapter uses checked-in Node subset parser without invoking external tsc",
+    "Process isolation uses scrubbed environment and direct argv spawn without OS containerization"
+  ]
+}

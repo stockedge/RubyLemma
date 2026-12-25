@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-billing",
+  "application_revision": "neutral-fixture-v1",
+  "method": "theorem",
+  "mode": "with_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "lean",
+    "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--seed",
+    "20261208",
+    "--seed",
+    "20261209",
+    "--output",
+    "external_evaluations/neutral_matrix"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/billing.rb",
+    "path": "test/fixtures/evaluation/neutral/billing.rb",
+    "sha256": "749bb78d0a40df151a463c57b35dde71019cf06e3bf29ec59c59f85f2e3bd732"
+  },
+  "holdout": {
+    "id": "neutral-billing-holdout",
+    "sha256": "5c7aef159204dc6ed895f712a52c2e39c03a49dd3b56689a9489e9072ea15766"
+  },
+  "mutants": [
+    "bill-m1",
+    "bill-m2",
+    "bill-m3"
+  ],
+  "runs": [
+    {
+      "seed": 20261208,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    },
+    {
+      "seed": 20261209,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    }
+  ],
+  "result_sha256": "fd911e5cbbfcf102b64ff3d4662d11014e7e917e93e1c12f9c56ece581d6f045"
+}

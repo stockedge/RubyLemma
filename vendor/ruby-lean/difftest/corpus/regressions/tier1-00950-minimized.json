@@ -1,0 +1,10 @@
+{
+  "status": "fixed",
+  "filed_by": "difftest campaign (automatic); sidecar added by hand in N41",
+  "arm": "tier1",
+  "case_id": "tier1-00950",
+  "first_reconciled": "2026-08-14 (be53647), lean SUT",
+  "observed_then": "sut_unsupported",
+  "diff_then": "out of Lean fragment: puts: impure to_s, to_ary dispatch, or deep nesting",
+  "note": "Was `open`-but-gated: the SUT refused it with `puts: impure to_s, to_ary dispatch, or deep nesting`, because `Kernel#puts` asks each argument for `to_ary` and a builtin cannot dispatch one. **L133 closed that gate** \u2014 `toAryDefer?` now routes such an argument to the prelude `__puts_slow`, which converts through `__check_array_type` \u2014 and the case agrees. It is the second half of the pair with `tier1.5-01643-minimized.rb`: the same missing rule, seen at a different site."
+}

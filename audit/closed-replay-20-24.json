@@ -1,0 +1,36 @@
+{
+  "status": "partial_local",
+  "runs": [
+    {
+      "issue": 24,
+      "revision": "8db78e5da2f2f4bdade29a4990f77fdf6b503e3a",
+      "environment": "Windows, Ruby 3.4.13, frozen rails_example/Gemfile, Bundler 2.4.19, Z3 4.15.4",
+      "command": "BUNDLE_GEMFILE=rails_example/Gemfile RAILS_WITNESS_EVIDENCE=rails-witness.json bundle exec ruby -Itest -e 'require \"policy_witness_concretizer_rails_test\"; require \"policy_intervention_rails_test\"' -- --verbose",
+      "tests": 5,
+      "assertions": 111,
+      "artifact": "audit/rails-witness-24.json",
+      "finding": "Four observed approvals/denials produced a rule without admin. Z3 distinguished the unseen role extension. Rails allowed a different-department admin. The resynthesized rule fit all five rows and the serialized trace replayed in a fresh process.",
+      "limits": "Finite fixture. Schema adapter plans constructions; Rails uses ActiveRecord. No general proof of model completeness or hosted CI result."
+    },
+    {
+      "issue": 24,
+      "revision": "8db78e5da2f2f4bdade29a4990f77fdf6b503e3a",
+      "command": "ruby -Itest -e 'require \"synthesis_closed_loop_test\";require \"policy_witness_concretizer_test\"'",
+      "tests": 32,
+      "assertions": 157,
+      "finding": "Reproduced and fixed nil solver output becoming equivalence and bare executor claims becoming unrealizability proofs."
+    },
+    {
+      "issue": 20,
+      "revision": "c9d1d33dbdeb8f0d25bf218c2c670a157aa2623a",
+      "command": "ruby -Itest -e 'require \"dependency_registry_test\"; require \"native_evidence_reexecution_test\"' -- --verbose",
+      "tests": 55,
+      "assertions": 469,
+      "finding": "An external API missing from expected_versions previously registered successfully. Now missing pins, ambiguous names, conflicting versions and duplicate IDs fail closed.",
+      "limits": "Registry checks do not establish remote service behavior or validate the semantics of arbitrary evidence references."
+    }
+  ],
+  "failures": 0,
+  "errors": 0,
+  "skips": 0
+}

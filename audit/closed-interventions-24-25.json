@@ -1,0 +1,42 @@
+{
+  "issues": [
+    24,
+    25
+  ],
+  "revision": "364678eca16928ac67731dfecedee6cef6fbd1d3",
+  "status": "partial_local",
+  "environment": "Windows Ruby 3.4.13, Bundler 2.4.19, BUNDLE_GEMFILE=rails_example/Gemfile, frozen bundle. Standalone synthesis test uses Ruby 4.0.10 with Z3_BIN pointing to Z3 4.15.4.",
+  "runs": [
+    [
+      "bundle exec ruby -Itest -e 'Dir[\"test/policy_intervention*_test.rb\"].sort.each { |f| require_relative f }'",
+      41,
+      156
+    ],
+    [
+      "bundle exec ruby -Itest -e 'Dir[\"test/{policy_witness_concretizer*,transition_rails}_test.rb\"].sort.each { |f| require_relative f }'",
+      30,
+      124
+    ],
+    [
+      "ruby test/synthesis_closed_loop_test.rb",
+      3,
+      49
+    ]
+  ],
+  "columns": [
+    "command",
+    "tests",
+    "assertions"
+  ],
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "findings": [
+    "#25 previously identified causal effects with isolation set to a string. Reproduced before patch. Missing validity, invalid isolation, unobserved scenarios, single/multi intervention errors, duplicate scenario IDs now covered.",
+    "#24 real Z3 neutral synthesis and Rails SQLite replay tested separately."
+  ],
+  "remaining": [
+    "No combined real Rails solver-to-resynthesis proof from these runs. Verify discovery and persisted regression independently.",
+    "Isolation labels alone cannot establish that an arbitrary external execution actually isolated its effects."
+  ]
+}

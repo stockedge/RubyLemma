@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_work8_end_to_end_demo",
+  "executed_at": "2026-12-19T06:53:59Z",
+  "source_opened_for_spec_only_answers": false,
+  "scope_labels": {
+    "internal_neutral_fixture_only": true,
+    "saved_candidate_replay": true,
+    "real_ai_inference": false,
+    "external_api_keys_required": false,
+    "external_network_required": false,
+    "general_human_debt_reduction_claim": false,
+    "measured": false,
+    "measured_line_reduction": false,
+    "human_evaluation": "not_run",
+    "external_unseen_rails_apps_evaluated": 0,
+    "note": "Saved-candidate replay on an internal neutral fixture only; no real AI inference, no external API key, and no general human understanding-debt reduction claim."
+  },
+  "decision_table": {
+    "schema_version": 1,
+    "spec_id": "SPEC-NEUTRAL-AMOUNT-01",
+    "formula": "0 <= amount && amount <= 100000",
+    "unit": "JPY",
+    "rows": [
+      {
+        "action": "reject",
+        "condition": "amount < 0",
+        "label": "reject_below_min",
+        "result": false,
+        "row_id": "R1"
+      },
+      {
+        "action": "approve",
+        "condition": "0 <= amount <= 100000",
+        "label": "approve_within_limit",
+        "result": true,
+        "row_id": "R2"
+      },
+      {
+        "action": "reject",
+        "condition": "amount > 100000",
+        "label": "reject_above_max",
+        "result": false,
+        "row_id": "R3"
+      }
+    ],
+    "markdown_table": "| Row | Condition (JPY) | Result | Label |\n|---|---|---|---|\n| R1 | `amount < 0` | `false` | reject_below_min |\n| R2 | `0 <= amount <= 100000` | `true` | approve_within_limit |\n| R3 | `amount > 100000` | `false` | reject_above_max |\n",
+    "human_short_text": "SPEC-NEUTRAL-AMOUNT-01 v1.0.0: when amount is Integer JPY then approved:boolean. Decision rows: R1 [amount < 0] -> false (reject_below_min); R2 [0 <= amount <= 100000] -> true (approve_within_limit); R3 [amount > 100000] -> false (reject_above_max). State transitions: pending_review --apply_interval_rule--> approved; pending_review --apply_interval_rule--> rejected. DB changes: none; external side effects: none. Exceptions: non_integer_amount_rejected_outside_typed_domain. Underspecified regions: none declared. Approval: approved; proof: proved; execution: observed.",
+    "human_short_text_ja": "SPEC-NEUTRAL-AMOUNT-01 v1.0.0 は \"amount is Integer JPY\" のとき approved を定める。承認状態はapproved、証明はprovedの範囲。",
+    "state_transition": {
+      "transitions": [
+        {
+          "effects": [
+            "none"
+          ],
+          "event": "apply_interval_rule",
+          "from": "pending_review",
+          "guard": "approved == true",
+          "id": "T1",
+          "to": "approved"
+        },
+        {
+          "effects": [
+            "none"
+          ],
+          "event": "apply_interval_rule",
+          "from": "pending_review",
+          "guard": "approved == false",
+          "id": "T2",
+          "to": "rejected"
+        }
+      ],
+      "transition_count": 2,
+      "markdown": "| ID | From | Event | Guard | To | Effects |\n|---|---|---|---|---|---|\n| T1 | pending_review | apply_interval_rule | `approved == true` | approved | none |\n| T2 | pending_review | apply_interval_rule | `approved == false` | rejected | none |\n",
+      "mermaid": "stateDiagram-v2\n  pending_review --> approved: apply_interval_rule [approved == true]\n  pending_review --> rejected: apply_interval_rule [approved == false]\n"
+    },
+    "machine_json": {
+      "schema_version": 1,
+      "kind": "rails_formal_unified_spec",
+      "spec_id": "SPEC-NEUTRAL-AMOUNT-01",
+      "version": "1.0.0",
+      "provenance": {
+        "bounds": {
+          "max_inclusive": 100000,
+          "min_inclusive": 0
+        },
+        "formula": "0 <= amount && amount <= 100000",
+        "kind": "declarative_interval_spec"
+      },
+      "applicability": {
+        "input_domain": {
+          "amount": {
+            "type": "integer",
+            "unit": "JPY"
+          }
+        },
+        "precondition": "amount is Integer JPY"
+      },
+      "exceptions": [
+        "non_integer_amount_rejected_outside_typed_domain"
+      ],
+      "inputs": {
+        "amount": {
+          "max_inclusive": 100000,
+          "min_inclusive": 0,
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "outputs": {
+        "approved": {
+          "meaning": "true within inclusive approval interval",
+          "type": "boolean"
+        }
+      },
+      "db_changes": [],
+      "external_side_effects": [],
+      "underspecified_regions": [],
+      "approval": {
+        "kind": "typed_interval_spec",
+        "scope": "declared_decimal_integer_interval",
+        "status": "approved"
+      },
+      "proof": {
+        "scope": [
+          "closed interval 0 <= amount <= 100000"
+        ],
+        "status": "proved",
+        "theorems": [
+          "Rails.TestSubsumption.closedInterval_certificate"
+        ]
+      },
+      "execution": {
+        "scope": [
+          "finite boundary probes against CRuby interval rule"
+        ],
+        "status": "observed"
+      },
+      "decision_rows": [
+        {
+          "action": "reject",
+          "condition": "amount < 0",
+          "label": "reject_below_min",
+          "result": false,
+          "row_id": "R1"
+        },
+        {
+          "action": "approve",
+          "condition": "0 <= amount <= 100000",
+          "label": "approve_within_limit",
+          "result": true,
+          "row_id": "R2"
+        },
+        {
+          "action": "reject",
+          "condition": "amount > 100000",
+          "label": "reject_above_max",
+          "result": false,
+          "row_id": "R3"
+        }
+      ],
+      "state_transitions": [
+        {
+          "effects": [
+            "none"
+          ],
+          "event": "apply_interval_rule",
+          "from": "pending_review",
+          "guard": "approved == true",
+          "id": "T1",
+          "to": "approved"
+        },
+        {
+          "effects": [
+            "none"
+          ],
+          "event": "apply_interval_rule",
+          "from": "pending_review",
+          "guard": "approved == false",
+          "id": "T2",
+          "to": "rejected"
+        }
+      ],
+      "unit": "JPY"
+    },
+    "unified_spec": {
+      "schema_version": 1,
+      "kind": "rails_formal_unified_spec",
+      "spec_id": "SPEC-NEUTRAL-AMOUNT-01",
+      "version": "1.0.0",
+      "provenance": {
+        "bounds": {
+          "max_inclusive": 100000,
+          "min_inclusive": 0
+        },
+        "formula": "0 <= amount && amount <= 100000",
+        "kind": "declarative_interval_spec"
+      },
+      "applicability": {
+        "input_domain": {
+          "amount": {
+            "type": "integer",
+            "unit": "JPY"
+          }
+        },
+        "precondition": "amount is Integer JPY"
+      },
+      "exceptions": [
+        "non_integer_amount_rejected_outside_typed_domain"
+      ],
+      "inputs": {
+        "amount": {
+          "max_inclusive": 100000,
+          "min_inclusive": 0,
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "outputs": {
+        "approved": {
+          "meaning": "true within inclusive approval interval",
+          "type": "boolean"
+        }
+      },
+      "db_changes": [],
+      "external_side_effects": [],
+      "underspecified_regions": [],
+      "approval": {
+        "kind": "typed_interval_spec",
+        "scope": "declared_decimal_integer_interval",
+        "status": "approved"
+      },
+      "proof": {
+        "scope": [
+          "closed interval 0 <= amount <= 100000"
+        ],
+        "status": "proved",
+        "theorems": [
+          "Rails.TestSubsumption.closedInterval_certificate"
+        ]
+      },
+      "execution": {
+        "scope": [
+          "finite boundary probes against CRuby interval rule"
+        ],
+        "status": "observed"
+      },
+      "decision_rows": [
+        {
+          "action": "reject",
+          "condition": "amount < 0",
+          "label": "reject_below_min",
+          "result": false,
+          "row_id": "R1"
+        },
+        {
+          "action": "approve",
+          "condition": "0 <= amount <= 100000",
+          "label": "approve_within_limit",
+          "result": true,
+          "row_id": "R2"
+        },
+        {
+          "action": "reject",
+          "condition": "amount > 100000",
+          "label": "reject_above_max",
+          "result": false,
+          "row_id": "R3"
+        }
+      ],
+      "state_transitions": [
+        {
+          "effects": [
+            "none"
+          ],
+          "event": "apply_interval_rule",
+          "from": "pending_review",
+          "guard": "approved == true",
+          "id": "T1",
+          "to": "approved"
+        },
+        {
+          "effects": [
+            "none"
+          ],
+          "event": "apply_interval_rule",
+          "from": "pending_review",
+          "guard": "approved == false",
+          "id": "T2",
+          "to": "rejected"
+        }
+      ],
+      "unit": "JPY"
+    },
+    "unified_render": {
+      "schema_version": 1,
+      "kind": "rails_formal_unified_spec_render",
+      "spec_id": "SPEC-NEUTRAL-AMOUNT-01",
+      "spec_version": "1.0.0",
+      "input_spec_sha256": "254292726149d23f5cb22bad396d7117f2654f278b0a1cf6d7f1a53074609974",
+      "human_short_text": "SPEC-NEUTRAL-AMOUNT-01 v1.0.0: when amount is Integer JPY then approved:boolean. Decision rows: R1 [amount < 0] -> false (reject_below_min); R2 [0 <= amount <= 100000] -> true (approve_within_limit); R3 [amount > 100000] -> false (reject_above_max). State transitions: pending_review --apply_interval_rule--> approved; pending_review --apply_interval_rule--> rejected. DB changes: none; external side effects: none. Exceptions: non_integer_amount_rejected_outside_typed_domain. Underspecified regions: none declared. Approval: approved; proof: proved; execution: observed.",
+      "human_short_text_ja": "SPEC-NEUTRAL-AMOUNT-01 v1.0.0 は \"amount is Integer JPY\" のとき approved を定める。承認状態はapproved、証明はprovedの範囲。",
+      "decision_table": {
+        "rows": [
+          {
+            "action": "reject",
+            "condition": "amount < 0",
+            "label": "reject_below_min",
+            "result": false,
+            "row_id": "R1"
+          },
+          {
+            "action": "approve",
+            "condition": "0 <= amount <= 100000",
+            "label": "approve_within_limit",
+            "result": true,
+            "row_id": "R2"
+          },
+          {
+            "action": "reject",
+            "condition": "amount > 100000",
+            "label": "reject_above_max",
+            "result": false,
+            "row_id": "R3"
+          }
+        ],
+        "row_count": 3,
+        "markdown": "| Row | Condition (JPY) | Result | Label |\n|---|---|---|---|\n| R1 | `amount < 0` | `false` | reject_below_min |\n| R2 | `0 <= amount <= 100000` | `true` | approve_within_limit |\n| R3 | `amount > 100000` | `false` | reject_above_max |\n"
+      },
+      "state_transition": {
+        "transitions": [
+          {
+            "effects": [
+              "none"
+            ],
+            "event": "apply_interval_rule",
+            "from": "pending_review",
+            "guard": "approved == true",
+            "id": "T1",
+            "to": "approved"
+          },
+          {
+            "effects": [
+              "none"
+            ],
+            "event": "apply_interval_rule",
+            "from": "pending_review",
+            "guard": "approved == false",
+            "id": "T2",
+            "to": "rejected"
+          }
+        ],
+        "transition_count": 2,
+        "markdown": "| ID | From | Event | Guard | To | Effects |\n|---|---|---|---|---|---|\n| T1 | pending_review | apply_interval_rule | `approved == true` | approved | none |\n| T2 | pending_review | apply_interval_rule | `approved == false` | rejected | none |\n",
+        "mermaid": "stateDiagram-v2\n  pending_review --> approved: apply_interval_rule [approved == true]\n  pending_review --> rejected: apply_interval_rule [approved == false]\n"
+      },
+      "machine_json": {
+        "schema_version": 1,
+        "kind": "rails_formal_unified_spec",
+        "spec_id": "SPEC-NEUTRAL-AMOUNT-01",
+        "version": "1.0.0",
+        "provenance": {
+          "bounds": {
+            "max_inclusive": 100000,
+            "min_inclusive": 0
+          },
+          "formula": "0 <= amount && amount <= 100000",
+          "kind": "declarative_interval_spec"
+        },
+        "applicability": {
+          "input_domain": {
+            "amount": {
+              "type": "integer",
+              "unit": "JPY"
+            }
+          },
+          "precondition": "amount is Integer JPY"
+        },
+        "exceptions": [
+          "non_integer_amount_rejected_outside_typed_domain"
+        ],
+        "inputs": {
+          "amount": {
+            "max_inclusive": 100000,
+            "min_inclusive": 0,
+            "type": "integer",
+            "unit": "JPY"
+          }
+        },
+        "outputs": {
+          "approved": {
+            "meaning": "true within inclusive approval interval",
+            "type": "boolean"
+          }
+        },
+        "db_changes": [],
+        "external_side_effects": [],
+        "underspecified_regions": [],
+        "approval": {
+          "kind": "typed_interval_spec",
+          "scope": "declared_decimal_integer_interval",
+          "status": "approved"
+        },
+        "proof": {
+          "scope": [
+            "closed interval 0 <= amount <= 100000"
+          ],
+          "status": "proved",
+          "theorems": [
+            "Rails.TestSubsumption.closedInterval_certificate"
+          ]
+        },
+        "execution": {
+          "scope": [
+            "finite boundary probes against CRuby interval rule"
+          ],
+          "status": "observed"
+        },
+        "decision_rows": [
+          {
+            "action": "reject",
+            "condition": "amount < 0",
+            "label": "reject_below_min",
+            "result": false,
+            "row_id": "R1"
+          },
+          {
+            "action": "approve",
+            "condition": "0 <= amount <= 100000",
+            "label": "approve_within_limit",
+            "result": true,
+            "row_id": "R2"
+          },
+          {
+            "action": "reject",
+            "condition": "amount > 100000",
+            "label": "reject_above_max",
+            "result": false,
+            "row_id": "R3"
+          }
+        ],
+        "state_transitions": [
+          {
+            "effects": [
+              "none"
+            ],
+            "event": "apply_interval_rule",
+            "from": "pending_review",
+            "guard": "approved == true",
+            "id": "T1",
+            "to": "approved"
+          },
+          {
+            "effects": [
+              "none"
+            ],
+            "event": "apply_interval_rule",
+            "from": "pending_review",
+            "guard": "approved == false",
+            "id": "T2",
+            "to": "rejected"
+          }
+        ],
+        "unit": "JPY"
+      },
+      "render_sha256": "38f58d6114446b049d4c2ab957433e06b47d0be562b8db52d88e7502745e4711"
+    },
+    "unified_spec_schema_version": 1,
+    "render_sha256": "06811b6ac3a1d2fde8d9f10d704e035602904227b3580f47b36faa7cbd4cd47b"
+  },
+  "steps": {
+    "q1_guaranteed_approval_50000": {
+      "schema_version": 1,
+      "kind": "rails_formal_spec_answerability_decision",
+      "status": "answerable_from_spec",
+      "status_label_ja": "仕様から回答可",
+      "answer": true,
+      "guarantee_scope": [
+        "approval_decision"
+      ],
+      "evidence": [
+        "Rails.TestSubsumption.closedInterval_certificate",
+        "Rails.ImplSpecCorrespondence.impl_spec_bidirectional_equiv"
+      ],
+      "out_of_scope": [
+        "notification_count",
+        "email_delivery"
+      ],
+      "minimal_check_needed": "None within declared scope.",
+      "assumptions": [],
+      "tcb": [
+        "Prism AST extractor",
+        "CRuby runtime"
+      ]
+    },
+    "q2_out_of_scope_notification_refused": {
+      "schema_version": 1,
+      "kind": "rails_formal_spec_answerability_decision",
+      "status": "unsupported",
+      "status_label_ja": "未対応",
+      "answer": null,
+      "guarantee_scope": [
+        "approval_decision"
+      ],
+      "evidence": [
+        "Rails.TestSubsumption.closedInterval_certificate",
+        "Rails.ImplSpecCorrespondence.impl_spec_bidirectional_equiv"
+      ],
+      "out_of_scope": [
+        "notification_count",
+        "email_delivery"
+      ],
+      "minimal_check_needed": "Observed target `notification_count` is outside guaranteed scope; inspect its dedicated implementation/spec."
+    },
+    "q3_pr_diff_at_100000": {
+      "schema_version": 1,
+      "kind": "rails_formal_spec_answerability_decision",
+      "status": "answerable_from_spec",
+      "status_label_ja": "仕様から回答可",
+      "answer": {
+        "base": true,
+        "head": false,
+        "changed": true
+      },
+      "guarantee_scope": [
+        "approval_decision"
+      ],
+      "evidence": [
+        "Rails.TestSubsumption.closedInterval_certificate",
+        "Rails.ImplSpecCorrespondence.impl_spec_bidirectional_equiv"
+      ],
+      "out_of_scope": [
+        "notification_count",
+        "email_delivery"
+      ],
+      "minimal_check_needed": "None within declared TCB."
+    },
+    "q4_underspecified_discount_101_10": {
+      "schema_version": 1,
+      "kind": "rails_formal_spec_answerability_decision",
+      "status": "underspecified",
+      "status_label_ja": "未規定",
+      "answer": null,
+      "guarantee_scope": [
+        "discounted_price"
+      ],
+      "evidence": [
+        "Rails.UnderspecifiedSemantics.discount_candidates_not_equivalent"
+      ],
+      "out_of_scope": [],
+      "minimal_check_needed": "Surviving candidates disagree on {\"price\" => 101, \"rate\" => 10}: discount_A_floor_after=90 vs discount_B_floor_discount=91.",
+      "distinguishing_example": {
+        "input": {
+          "price": 101,
+          "rate": 10
+        },
+        "candidate_outputs": [
+          {
+            "candidate_id": "discount_A_floor_after",
+            "output": 90
+          },
+          {
+            "candidate_id": "discount_B_floor_discount",
+            "output": 91
+          }
+        ]
+      },
+      "clarification_prompt_ja": "101円を10%引きにした結果は90円と91円のどちらか。端数はどの段階で処理するか"
+    },
+    "q5_after_impl_mutation_stale": {
+      "schema_version": 1,
+      "kind": "rails_formal_spec_answerability_decision",
+      "status": "evidence_stale",
+      "status_label_ja": "証拠失効",
+      "answer": null,
+      "guarantee_scope": [],
+      "evidence": [
+        "Rails.TestSubsumption.closedInterval_certificate",
+        "Rails.ImplSpecCorrespondence.impl_spec_bidirectional_equiv"
+      ],
+      "out_of_scope": [
+        "notification_count",
+        "email_delivery"
+      ],
+      "minimal_check_needed": "Re-verify changed artifacts: source_sha256",
+      "stale_artifacts": [
+        "source_sha256"
+      ]
+    },
+    "q5_reverification_diagnosis": "impl_violates_approved_spec",
+    "q5_reverification_counterexample_input": 100000
+  }
+}

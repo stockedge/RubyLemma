@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "contract_version": "ml50.extraction.adapter.v1",
+  "framework": "rails",
+  "language": "ruby",
+  "adapter_version": "1.1.0",
+  "detection": {
+    "markers": ["Gemfile.lock", "config/routes.rb"],
+    "source_globs": [
+      "app/models/**/*.rb",
+      "app/controllers/**/*.rb",
+      "app/policies/**/*.rb",
+      "config/routes.rb"
+    ]
+  },
+  "source_roles": [
+    { "glob": "app/models/**/*.rb", "role": "model" },
+    { "glob": "app/controllers/**/*.rb", "role": "controller" },
+    { "glob": "app/policies/**/*.rb", "role": "service" },
+    { "glob": "config/routes.rb", "role": "route" }
+  ],
+  "dependency_files": ["Gemfile.lock"],
+  "dependency_contract": {
+    "contract_id": "rails.dependencies.opaque.v1",
+    "reason": "Gem versions and native extensions are treated as an opaque dependency frame bound by the lockfile digest; their internal semantics are not modeled.",
+    "mode": "digest_pinned_opaque"
+  },
+  "rules": [
+    {
+      "id": "rails.routes.index",
+      "kind": "endpoint_contract",
+      "regex": "resources\\s+:([a-z_]+),\\s*only:\\s*\\[:index\\]",
+      "expression": "endpoint /${1}",
+      "confidence": 0.95,
+      "unknowns": []
+    },
+    {
+      "id": "rails.validation.cap",
+      "kind": "input_validation",
+      "regex": "validates\\s+:([a-z_]+),\\s*numericality:.*less_than_or_equal_to:\\s*(\\d+)",
+      "expression": "${1} <= ${2}",
+      "confidence": 0.95,
+      "unknowns": []
+    },
+    {
+      "id": "rails.validation.numericality_greater_than",
+      "kind": "input_validation",
+      "regex": "validates\\s+:([a-z_][a-z0-9_]*)\\s*,\\s*numericality:\\s*\\{[^}]*greater_than:\\s*([0-9]+)",
+      "expression": "${1} > ${2}",
+      "confidence": 0.95,
+      "unknowns": []
+    },
+    {
+      "id": "rails.policy.within_balance",
+      "kind": "authorization",
+      "regex": "([a-z_][a-z0-9_]*)\\s*<=\\s*([a-z_][a-z0-9_]*)",
+      "expression": "${1} <= ${2}",
+      "confidence": 0.9,
+      "unknowns": []
+    },
+    {
+      "id": "rails.routes.approve_endpoint",
+      "kind": "endpoint_contract",
+      "regex": "post\\s+[\"']([^\"']+)[\"']",
+      "expression": "endpoint ${1}",
+      "confidence": 0.95,
+      "unknowns": []
+    }
+  ],
+  "unmodeled_markers": [
+    { "construct": "callback", "regex": "\\bbefore_(save|create|update|destroy)\\b" },
+    { "construct": "raw_sql", "regex": "\\b(?:connection\\.execute|exec_query|find_by_sql)\\b" },
+    { "construct": "background_job", "regex": "\\b(?:perform_later|deliver_later)\\b" }
+  ],
+  "contracts": [],
+  "provenance": {
+    "neutral_fixture": true,
+    "license": "MIT",
+    "origin": "authored for the ML50 neutral fixture set"
+  }
+}

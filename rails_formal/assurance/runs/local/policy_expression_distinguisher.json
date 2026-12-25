@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:/Ruby34-x64/bin/ruby.exe -w test/policy_expression_distinguisher_test.rb",
+  "argv": [
+    "C:/Ruby34-x64/bin/ruby.exe",
+    "-w",
+    "test/policy_expression_distinguisher_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-11T12:27:41Z",
+  "finished_at": "2026-12-11T12:27:43Z",
+  "duration_seconds": 1.221,
+  "commit": "540c5e4776f9997a5faccc4227fbd3805c3e4a04",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/policy_expression_distinguisher_test.rb",
+  "input_sha256": "c6683c82b6bbf03eba6786a155d5950bc2c622c3dd45fa6ca714bf3f43050f94",
+  "dependencies": {
+    "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+    "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6"
+  },
+  "stdout_sha256": "63dc1a1d88244e91c89d0e2b7907204fb413277e86b45c48b8e5a54ec71b794a",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 28506\n\n# Running:\n\n...............\n\nFinished in 0.657095s, 22.8278 runs/s, 48.6992 assertions/s.\n\n15 runs, 32 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 15,
+    "assertions": 32,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "QUINT_BIN": "C:\\Users\\issei\\orca\\lean-ruby-transpiler\\tools\\quint\\node_modules\\.bin\\quint.cmd",
+    "Z3_BIN": "C:\\Users\\issei\\tools\\z3\\z3-4.13.0-x64-win\\bin\\z3.exe",
+    "BUNDLE_GEMFILE": "C:\\Users\\issei\\orca\\workspaces\\lean-ruby-transpiler\\agent-assurance-final2\\rails_example\\Gemfile",
+    "RUBYLIB": "C:\\Ruby34-x64\\lib\\ruby\\gems\\3.4.0\\gems\\sqlite3-2.6.0\\lib"
+  }
+}

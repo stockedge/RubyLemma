@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/mutation-evidence-v1.schema.json",
+  "title": "Rails Formal RF38.W3 mutation evidence",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "reason",
+    "issue_id",
+    "criterion_id",
+    "task_id",
+    "feature_id",
+    "language",
+    "profile",
+    "commit",
+    "commands",
+    "tool_versions",
+    "input_artifact_hashes",
+    "output_artifact_hashes",
+    "proof_name_and_type",
+    "axioms",
+    "assumptions",
+    "TCB",
+    "test_counts",
+    "native_observations",
+    "counterexamples",
+    "incremental",
+    "connections"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_mutation_evidence" },
+    "status": { "enum": ["valid", "incomplete", "rejected"] },
+    "reason": { "type": "string" },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "gaps": { "type": "array", "items": { "type": "string" } },
+    "issue_id": { "const": 38 },
+    "criterion_id": { "const": "RF.38.C1" },
+    "task_id": { "const": "RF38.W3" },
+    "feature_id": { "const": "RF.38.C1" },
+    "language": { "type": "string", "minLength": 1 },
+    "profile": { "type": "string", "minLength": 1 },
+    "commit": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer" },
+    "accepted_detection": { "type": "boolean" },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role"],
+        "properties": {
+          "role": { "type": "string", "minLength": 1 },
+          "command": { "type": "array" },
+          "exit_status": { "type": ["integer", "null"] },
+          "stdout_sha256": { "$ref": "#/definitions/digest_or_null" },
+          "stderr_sha256": { "$ref": "#/definitions/digest_or_null" }
+        }
+      }
+    },
+    "tool_versions": {
+      "type": "object",
+      "required": ["ruby"],
+      "additionalProperties": { "type": "string" }
+    },
+    "input_artifact_hashes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/digest_or_null" }
+    },
+    "output_artifact_hashes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/digest_or_null" }
+    },
+    "proof_name_and_type": { "type": "object" },
+    "axioms": { "type": "array" },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "TCB": { "type": "array", "items": { "type": "object" } },
+    "unmodeled": { "type": "array", "items": { "type": "string" } },
+    "test_counts": {
+      "type": "object",
+      "required": ["mutation_executions", "detected"],
+      "properties": {
+        "mutation_executions": { "type": "integer", "minimum": 0 },
+        "detected": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "native_observations": {
+      "type": "object",
+      "required": ["probe", "baselines", "methods"]
+    },
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "method", "mutant_id", "digest", "minimality"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "method": { "type": "string", "minLength": 1 },
+          "mutant_id": { "type": "string", "minLength": 1 },
+          "digest": { "$ref": "#/definitions/digest" },
+          "minimality": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "detection_matrix": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "type": "string" }
+      }
+    },
+    "incremental": {
+      "type": "object",
+      "required": ["accepted", "baseline", "denominators", "killed_by_method", "unique_by_method", "by_cohort"],
+      "properties": {
+        "accepted": { "type": "boolean" },
+        "baseline": { "const": "normal" },
+        "denominators": { "type": "object" }
+      }
+    },
+    "connections": {
+      "type": "object",
+      "required": ["issue_38", "issue_84", "issue_95", "issue_199", "issue_47"],
+      "properties": {
+        "issue_38": { "type": "object" },
+        "issue_84": { "type": "object" },
+        "issue_95": { "type": "object" },
+        "issue_199": { "type": "object" },
+        "issue_47": { "type": "object" }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  },
+  "definitions": {
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "digest_or_null": {
+      "oneOf": [
+        { "$ref": "#/definitions/digest" },
+        { "type": "null" }
+      ]
+    }
+  }
+}

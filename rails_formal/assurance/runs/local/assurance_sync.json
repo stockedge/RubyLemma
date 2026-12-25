@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/assurance_sync_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/assurance_sync_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-12T05:25:36Z",
+  "finished_at": "2026-12-12T05:25:41Z",
+  "duration_seconds": 5.378,
+  "commit": "7b98a55a206ba1ce8773c748c5622b3852dce8a7",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/assurance_sync_test.rb",
+  "input_sha256": "9c2f860e146e6a40beb2185955473d483fd15d9e079108923f12ec2c9b0f563f",
+  "dependencies": {
+    "lib/rails_formal/assurance_sync.rb": "6f4db5e37416fc0c7be80b5d87bb6700b46244d1a25d9cc47881abb88963b310"
+  },
+  "stdout_sha256": "1de8fc309bc00b0cfdd43e99282e4983a2658d713dc368dea85d6d5be3444d0c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 18388\n\n# Running:\n\n..................................\n\nFinished in 4.819008s, 7.0554 runs/s, 38.8047 assertions/s.\n\n34 runs, 187 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 34,
+    "assertions": 187,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "tool_versions": {
+    "ruby": "3.4.13",
+    "lean": "4.36.0"
+  },
+  "environment": {}
+}

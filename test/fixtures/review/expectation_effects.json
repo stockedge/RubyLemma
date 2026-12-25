@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_independent_expectation",
+  "id": "leave_effects",
+  "approval": {
+    "status": "accepted",
+    "reviewer": "neutral-fixture-review",
+    "reason": "reviewed against leave_policy.md",
+    "subject_sha256": "f6d6ced3793b0e6725291460b56c163f1590891d04e666335c5fbc2fd1164b66"
+  },
+  "source": {
+    "id": "leave-policy-requirement",
+    "kind": "independent_spec"
+  },
+  "provenance": {
+    "files": [
+      "test/fixtures/review/leave_policy.md"
+    ],
+    "derived_from": [
+      "leave-policy-requirement"
+    ]
+  },
+  "comparisons": [
+    "value",
+    "type",
+    "ordered_effect"
+  ],
+  "expectation": {
+    "value": [
+      "request_read",
+      "employee_read",
+      "request_update",
+      "audit_insert",
+      "transaction_commit"
+    ],
+    "type": "Array",
+    "effects": [
+      "request_read",
+      "employee_read",
+      "request_update",
+      "audit_insert",
+      "transaction_commit"
+    ]
+  }
+}

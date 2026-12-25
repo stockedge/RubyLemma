@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/policy_expression_translation_validation.json",
+  "artifact_sha256": "8ad2276e8e37ae19ec1ad527766adcabfed990402d6824dda7c6d5e60b9c96f9",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/policy_expression_translation_validation.json",
+    "artifact_sha256": "8ad2276e8e37ae19ec1ad527766adcabfed990402d6824dda7c6d5e60b9c96f9",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/policy_expression_translation_validation_test.rb",
+    "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+    "exit_code": 0,
+    "input": "test/policy_expression_translation_validation_test.rb",
+    "input_sha256": "ab5691f918616f662771ad46d7e2813686368737f4c0fb001afd44633baa882b",
+    "dependencies": {
+      "Rails/PolicyExpression.lean": "3d1697818d9621aa55a256ce92df332d9f146eae2a5e639087e53de24b9ddeb3",
+      "Rails/PolicyExpressionTyping.lean": "0cd08b0b84394fd4862bdc0f5e01ba723c7d8eb8865a917cce25d17523b4d08e",
+      "Rails/PolicyTranslation.lean": "486f3b2b8ed826bb245d2e3f90489d16757dca5931aba0640e8b2c0c1d9c0577",
+      "LeanRuby/CoreToRuby/RoundTrip.lean": "6b2ead1553a30d9ac38c59e182a3d0f4d2f38110f45180c6deca88b04b2340ab",
+      "LeanRuby/RubyImport/LiftProofs.lean": "12b02d5b46118fc129e29949463883e05324fb1127fdef88155fed3e868d2b94",
+      "tools/policy_expression_backends.rb": "c21e9121fab14765ba84bb792aaf65fd0fe2e33e576619a09604ffa8acb5d8b7",
+      "lib/rails_formal/policy_expression_backends.rb": "73da098eb52a744da28f5910a1794090a989e1e77c2c6979197d1bc9094d7ac7",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_expression_typing.rb": "a36b2a0572002de5a08e243c8aa21f20753457a16e12bf5904b02e276f4fd100"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 13,
+      "assertions": 100,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "7vrzGTFGHXcfECjjzJ2ojodep9fjfL+o4EHRGFnaxuhEiU+4X7KK/y+8MFLtjKYCJBnaBXS/6hJk0wvCk69EAA=="
+}

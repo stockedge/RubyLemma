@@ -1,0 +1,11 @@
+import ML50.Tcsh
+open ML50.ExtendedIR.Tcsh
+
+def cases154 (t : Int) : IO Unit := do
+  for a in [false,true] do
+    for b in [false,true] do
+      for c in [false,true] do
+        for target in [ML50.ExtendedIR.Tcsh.Name.base,.space,.hidden,.literalStar,.note,.extra,.absent] do
+          for n in ([-100000,-1,0,1,2,3,4,5,10,100000] : List Int) do
+            let r := run (names a b c) target n t
+            IO.println s!"{render target} {r.count} {r.status} {r.score}|{r.exitCode}"

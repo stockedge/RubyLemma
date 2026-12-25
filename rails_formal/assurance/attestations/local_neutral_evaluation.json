@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/neutral_evaluation.json",
+  "artifact_sha256": "d736d0a7e7bf50e7565612bad418564e960f7ed61f5fd63328ede93d2b52d754",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/neutral_evaluation.json",
+    "artifact_sha256": "d736d0a7e7bf50e7565612bad418564e960f7ed61f5fd63328ede93d2b52d754",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:/Ruby40-x64/bin/ruby.exe -w test/neutral_evaluation_test.rb",
+    "commit": "ab4113c3b6b4347c24e7f1a8ac863fd89c9414b5",
+    "exit_code": 0,
+    "input": "test/neutral_evaluation_test.rb",
+    "input_sha256": "8ed1288977da6f008ab78132aa8f7f77390206c2e5870aabb6f4a88d41a928c2",
+    "dependencies": {
+      "tools/evaluate_neutral_matrix.rb": "4cbb3199a5d236ee81e320d8d0dc064549776df0039040e229ccfb78a2236435",
+      "lib/rails_formal/evaluation_matrix.rb": "991ece64c2aaa6f4ced0ceba1276fc6286bde91646673ac1ff3448b8105ae23e",
+      "external_evaluations/neutral_matrix/matrix.json": "94c758361684e92f5042914cf04918d24744ca0cf9fb75f3a69157077697a040",
+      "test/fixtures/evaluation/neutral/plan.json": "65e5a8068e6e20f6af07ea14a5d4721a16c6356c15c24c2883cefdd308123e83",
+      "test/fixtures/evaluation/neutral/harness.rb": "ee15b1d1ae61b038b5f28fd8705d63148c00c01bce94f0e575dda2b9d81ede05",
+      "test/fixtures/evaluation/neutral/check_model.py": "275d3d301630755f94c1636afc8e8a8600caab0c1968d62f3de35693a73c4004",
+      "test/fixtures/evaluation/neutral/NeutralTheorems.lean": "77dfc664608de5ec8fc7cedcd98a9db1eb8a8d0f2a2e96068e409b271e3c434d"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 2,
+      "assertions": 23,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "9EC0hJRO6/JTNgoEtL2mVpoiOh60obt8fDAmHhxEOCeJ2mOeJ5RpNsW4/UhjyDBjxWUgtEVOw/vxxratYm1EAw=="
+}

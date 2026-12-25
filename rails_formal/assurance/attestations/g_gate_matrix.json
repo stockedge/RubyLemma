@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/clean/g_gate_matrix.json",
+  "artifact_sha256": "da28dad912484bbba7dcea53044c635a1a154548b47a84893cd0c411d538ab0a",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/clean/g_gate_matrix.json",
+    "artifact_sha256": "da28dad912484bbba7dcea53044c635a1a154548b47a84893cd0c411d538ab0a",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/g_gate_matrix_test.rb",
+    "commit": "d06525792dda91a170003526fe9e9d9d4d1cf9d6",
+    "exit_code": 0,
+    "input": "test/g_gate_matrix_test.rb",
+    "input_sha256": "4b738f206c7c3086850947395bdd0803b85a5ebda2ca0a0a95fb4918491b76f2",
+    "dependencies": {
+      "tools/assurance_gate_matrix.rb": "3a91a5b0acf5d44eda69d2c246d415aa5dd28edf4f06a18ce4ef575ae42b5896",
+      "lib/rails_formal/assurance.rb": "eb5f029165d26c50e583bb1bd7b23d0560f2b093960ee08f4561e198be350d40",
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 11,
+      "assertions": 2745,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "Z8Xnvomu6V1InJY+SMfRUVDcxCHgnpgHghRTBrttKoGUCxOXbWOMYz5AZg8l3qjQ2/RCPcRlPork+yWWDUHCDQ=="
+}

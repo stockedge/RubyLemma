@@ -1,0 +1,66 @@
+{"kind":"SourceFile","depth":0,"type":null,"binding":null,"token":null}
+{"kind":"FunctionDeclaration","depth":1,"type":null,"binding":null,"token":null}
+{"kind":"ExportKeyword","depth":2,"type":null,"binding":null,"token":"export"}
+{"kind":"Identifier","depth":2,"type":"(active: boolean, id: number | bigint | null | undefined, expected: number | bigint, cost: bigint | \"\" | \" \" | \"0\" | \"01\" | \"2\" | \"-5\" | \"1.5\" | null | undefined, quota: bigint) => string","binding":"authorize","token":"authorize"}
+{"kind":"Parameter","depth":2,"type":"boolean","binding":null,"token":null}
+{"kind":"Identifier","depth":3,"type":"boolean","binding":"active","token":"active"}
+{"kind":"Parameter","depth":2,"type":"number | bigint | null | undefined","binding":null,"token":null}
+{"kind":"Identifier","depth":3,"type":"number | bigint | null | undefined","binding":"id","token":"id"}
+{"kind":"Parameter","depth":2,"type":"number | bigint","binding":null,"token":null}
+{"kind":"Identifier","depth":3,"type":"number | bigint","binding":"expected","token":"expected"}
+{"kind":"Parameter","depth":2,"type":"bigint | \"\" | \" \" | \"0\" | \"01\" | \"2\" | \"-5\" | \"1.5\" | null | undefined","binding":null,"token":null}
+{"kind":"Identifier","depth":3,"type":"bigint | \"\" | \" \" | \"0\" | \"01\" | \"2\" | \"-5\" | \"1.5\" | null | undefined","binding":"cost","token":"cost"}
+{"kind":"Parameter","depth":2,"type":"bigint","binding":null,"token":null}
+{"kind":"Identifier","depth":3,"type":"bigint","binding":"quota","token":"quota"}
+{"kind":"Block","depth":2,"type":null,"binding":null,"token":null}
+{"kind":"IfStatement","depth":3,"type":null,"binding":null,"token":null}
+{"kind":"BinaryExpression","depth":4,"type":"boolean","binding":null,"token":null}
+{"kind":"Identifier","depth":5,"type":"number | bigint | null | undefined","binding":"id","token":"id"}
+{"kind":"EqualsEqualsEqualsToken","depth":5,"type":null,"binding":null,"token":"==="}
+{"kind":"Identifier","depth":5,"type":"undefined","binding":"undefined","token":"undefined"}
+{"kind":"ReturnStatement","depth":4,"type":null,"binding":null,"token":null}
+{"kind":"StringLiteral","depth":5,"type":"\"missing\"","binding":null,"token":"\"missing\""}
+{"kind":"IfStatement","depth":3,"type":null,"binding":null,"token":null}
+{"kind":"BinaryExpression","depth":4,"type":"boolean","binding":null,"token":null}
+{"kind":"Identifier","depth":5,"type":"number | bigint | null","binding":"id","token":"id"}
+{"kind":"EqualsEqualsEqualsToken","depth":5,"type":null,"binding":null,"token":"==="}
+{"kind":"NullKeyword","depth":5,"type":"null","binding":null,"token":"null"}
+{"kind":"ReturnStatement","depth":4,"type":null,"binding":null,"token":null}
+{"kind":"StringLiteral","depth":5,"type":"\"revoked\"","binding":null,"token":"\"revoked\""}
+{"kind":"ReturnStatement","depth":3,"type":null,"binding":null,"token":null}
+{"kind":"ConditionalExpression","depth":4,"type":"\"allow\" | \"deny\"","binding":null,"token":null}
+{"kind":"BinaryExpression","depth":5,"type":"boolean","binding":null,"token":null}
+{"kind":"BinaryExpression","depth":6,"type":"boolean","binding":null,"token":null}
+{"kind":"BinaryExpression","depth":7,"type":"boolean","binding":null,"token":null}
+{"kind":"BinaryExpression","depth":8,"type":"boolean","binding":null,"token":null}
+{"kind":"Identifier","depth":9,"type":"boolean","binding":"active","token":"active"}
+{"kind":"AmpersandAmpersandToken","depth":9,"type":null,"binding":null,"token":"&&"}
+{"kind":"BinaryExpression","depth":9,"type":"boolean","binding":null,"token":null}
+{"kind":"Identifier","depth":10,"type":"number | bigint","binding":"id","token":"id"}
+{"kind":"EqualsEqualsEqualsToken","depth":10,"type":null,"binding":null,"token":"==="}
+{"kind":"Identifier","depth":10,"type":"number | bigint","binding":"expected","token":"expected"}
+{"kind":"AmpersandAmpersandToken","depth":8,"type":null,"binding":null,"token":"&&"}
+{"kind":"PrefixUnaryExpression","depth":8,"type":"boolean","binding":null,"token":null}
+{"kind":"PrefixUnaryExpression","depth":9,"type":"boolean","binding":null,"token":null}
+{"kind":"Identifier","depth":10,"type":"bigint | \"\" | \" \" | \"0\" | \"01\" | \"2\" | \"-5\" | \"1.5\" | null | undefined","binding":"cost","token":"cost"}
+{"kind":"AmpersandAmpersandToken","depth":7,"type":null,"binding":null,"token":"&&"}
+{"kind":"BinaryExpression","depth":7,"type":"boolean","binding":null,"token":null}
+{"kind":"CallExpression","depth":8,"type":"bigint","binding":null,"token":null}
+{"kind":"Identifier","depth":9,"type":"BigIntConstructor","binding":"BigInt","token":"BigInt"}
+{"kind":"Identifier","depth":9,"type":"bigint | \" \" | \"0\" | \"01\" | \"2\" | \"-5\" | \"1.5\"","binding":"cost","token":"cost"}
+{"kind":"GreaterThanEqualsToken","depth":8,"type":null,"binding":null,"token":">="}
+{"kind":"BigIntLiteral","depth":8,"type":"0n","binding":null,"token":"0n"}
+{"kind":"AmpersandAmpersandToken","depth":6,"type":null,"binding":null,"token":"&&"}
+{"kind":"BinaryExpression","depth":6,"type":"boolean","binding":null,"token":null}
+{"kind":"BinaryExpression","depth":7,"type":"bigint","binding":null,"token":null}
+{"kind":"Identifier","depth":8,"type":"bigint","binding":"quota","token":"quota"}
+{"kind":"MinusToken","depth":8,"type":null,"binding":null,"token":"-"}
+{"kind":"CallExpression","depth":8,"type":"bigint","binding":null,"token":null}
+{"kind":"Identifier","depth":9,"type":"BigIntConstructor","binding":"BigInt","token":"BigInt"}
+{"kind":"Identifier","depth":9,"type":"bigint | \" \" | \"0\" | \"01\" | \"2\" | \"-5\" | \"1.5\"","binding":"cost","token":"cost"}
+{"kind":"GreaterThanEqualsToken","depth":7,"type":null,"binding":null,"token":">="}
+{"kind":"BigIntLiteral","depth":7,"type":"0n","binding":null,"token":"0n"}
+{"kind":"QuestionToken","depth":5,"type":null,"binding":null,"token":"?"}
+{"kind":"StringLiteral","depth":5,"type":"\"allow\"","binding":null,"token":"\"allow\""}
+{"kind":"ColonToken","depth":5,"type":null,"binding":null,"token":":"}
+{"kind":"StringLiteral","depth":5,"type":"\"deny\"","binding":null,"token":"\"deny\""}

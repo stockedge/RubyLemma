@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "kind": "axon05_verification_comparison_raw",
+  "issue_id": 209,
+  "task_id": "AXON-05",
+  "feature_id": "AXON-05",
+  "criteria": [
+    "AXON-05.C1",
+    "AXON-05.C2",
+    "AXON-05.C3",
+    "AXON-05.C4",
+    "AXON-05.G1",
+    "GAP.209.1",
+    "GAP.209.2"
+  ],
+  "provenance": {
+    "kind": "neutral_reference_fixture",
+    "execution_status": "not_run",
+    "note": "Neutral reference input for CLI and module tests. It is not an executed measurement and must not be cited as executed evidence."
+  },
+  "commit": "172791849b604a178c9e4a368dfab46976028bab",
+  "input": {
+    "id": "neutral-approval",
+    "path": "test/fixtures/evaluation/neutral/approval.rb",
+    "sha256": "c053775ec0f4ba3edea42c1ac73083d6efe80e6f12182e3d5ffc69719846cb22"
+  },
+  "budget": {
+    "wall_seconds": 120,
+    "max_cost_usd": 5.0,
+    "pbt_trials": 100,
+    "seeds": [209, 210]
+  },
+  "seed": 209,
+  "seeds": [209, 210],
+  "repetitions": 2,
+  "environment": {
+    "status": "declared_for_neutral_reference_fixture",
+    "ruby": "4.0.10",
+    "lean": "4.36.0",
+    "quint": "0.35.0",
+    "platform": "neutral-fixture",
+    "execution_status": "not_run"
+  },
+  "pricing": {
+    "currency": "USD",
+    "price_date": "2026-12-15",
+    "source": "neutral reference pricing for fixture tests",
+    "llm": {
+      "input_per_million": 0.30,
+      "output_per_million": 2.50
+    }
+  },
+  "method_order": [
+    "rspec",
+    "pbt",
+    "differential",
+    "quint",
+    "lean",
+    "proof_carrying_checker"
+  ],
+  "records": [
+    {
+      "id": "real-osem-registration-limit-toctou",
+      "cohort": "published_real_defect",
+      "ground_truth": "defective",
+      "source": {
+        "kind": "public_oss",
+        "repository": "openSUSE/osem",
+        "revision": "88e51877fd10fe6c5c6818ecfaac07b315ec88de",
+        "path": "app/models/registration.rb",
+        "defect_id": "RF-DEF-0002"
+      },
+      "methods": {
+        "rspec": {
+          "status": "missed",
+          "elapsed_ms": [30, 34],
+          "llm_usage": "unmeasured",
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "pbt": {
+          "status": "detected",
+          "elapsed_ms": [80, 95],
+          "llm_usage": { "input_tokens": 1200, "output_tokens": 300 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "differential": {
+          "status": "detected",
+          "elapsed_ms": 65,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "quint": {
+          "status": "detected",
+          "elapsed_ms": 140,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "lean": {
+          "status": "detected",
+          "elapsed_ms": 320,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 10
+        },
+        "proof_carrying_checker": {
+          "status": "detected",
+          "elapsed_ms": 95,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": "unmeasured",
+          "proof_repair_minutes_after_spec_change": 0
+        }
+      }
+    },
+    {
+      "id": "mutant-appr-m1-blocked-inversion",
+      "cohort": "artificial_mutant",
+      "ground_truth": "defective",
+      "source": {
+        "kind": "neutral_artificial_mutant",
+        "path": "test/fixtures/evaluation/neutral/approval.rb",
+        "issue_47_mutant_id": "appr-m1",
+        "from": "return false if blocked",
+        "to": "return true if blocked"
+      },
+      "methods": {
+        "rspec": {
+          "status": "detected",
+          "elapsed_ms": [25, 29],
+          "llm_usage": "unmeasured",
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "pbt": {
+          "status": "detected",
+          "elapsed_ms": [70, 84],
+          "llm_usage": { "input_tokens": 1200, "output_tokens": 300 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "differential": {
+          "status": "detected",
+          "elapsed_ms": 55,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "quint": {
+          "status": "missed",
+          "elapsed_ms": 110,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "lean": {
+          "status": "missed",
+          "elapsed_ms": 280,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 10
+        },
+        "proof_carrying_checker": {
+          "status": "detected",
+          "elapsed_ms": 88,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": "unmeasured",
+          "proof_repair_minutes_after_spec_change": 0
+        }
+      }
+    },
+    {
+      "id": "mutant-appr-m2-self-approval",
+      "cohort": "artificial_mutant",
+      "ground_truth": "defective",
+      "source": {
+        "kind": "neutral_artificial_mutant",
+        "path": "test/fixtures/evaluation/neutral/approval.rb",
+        "issue_47_mutant_id": "appr-m2",
+        "from": "requester_id == approver_id",
+        "to": "requester_id != approver_id"
+      },
+      "methods": {
+        "rspec": {
+          "status": "missed",
+          "elapsed_ms": [27, 31],
+          "llm_usage": "unmeasured",
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "pbt": {
+          "status": "detected",
+          "elapsed_ms": [75, 90],
+          "llm_usage": { "input_tokens": 1200, "output_tokens": 300 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "differential": {
+          "status": "detected",
+          "elapsed_ms": 58,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "quint": {
+          "status": "detected",
+          "elapsed_ms": 125,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "lean": {
+          "status": "detected",
+          "elapsed_ms": 300,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 10
+        },
+        "proof_carrying_checker": {
+          "status": "detected",
+          "elapsed_ms": 91,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": "unmeasured",
+          "proof_repair_minutes_after_spec_change": 0
+        }
+      }
+    },
+    {
+      "id": "mutant-appr-m3-boundary-lt",
+      "cohort": "artificial_mutant",
+      "ground_truth": "defective",
+      "source": {
+        "kind": "neutral_artificial_mutant",
+        "path": "test/fixtures/evaluation/neutral/approval.rb",
+        "issue_47_mutant_id": "appr-m3",
+        "from": "amount_cents <= limit_cents",
+        "to": "amount_cents < limit_cents"
+      },
+      "methods": {
+        "rspec": {
+          "status": "missed",
+          "elapsed_ms": [26, 30],
+          "llm_usage": "unmeasured",
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "pbt": {
+          "status": "missed",
+          "elapsed_ms": [72, 88],
+          "llm_usage": { "input_tokens": 1200, "output_tokens": 300 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "differential": {
+          "status": "detected",
+          "elapsed_ms": 60,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "quint": {
+          "status": "detected",
+          "elapsed_ms": 118,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "lean": {
+          "status": "detected",
+          "elapsed_ms": 295,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 10
+        },
+        "proof_carrying_checker": {
+          "status": "missed",
+          "elapsed_ms": 89,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": "unmeasured",
+          "proof_repair_minutes_after_spec_change": 0
+        }
+      }
+    },
+    {
+      "id": "mutant-appr-m4-proof-only",
+      "cohort": "artificial_mutant",
+      "ground_truth": "defective",
+      "source": {
+        "kind": "neutral_artificial_mutant",
+        "path": "test/fixtures/evaluation/neutral/approval.rb",
+        "issue_47_mutant_id": "appr-m4-proof-only",
+        "from": "normalized approval predicate",
+        "to": "proof-checkable predicate rewrite"
+      },
+      "methods": {
+        "rspec": {
+          "status": "missed",
+          "elapsed_ms": [29, 33],
+          "llm_usage": "unmeasured",
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "pbt": {
+          "status": "unknown",
+          "reason": "generator budget exhausted",
+          "elapsed_ms": [90, 110],
+          "llm_usage": { "input_tokens": 1200, "output_tokens": 300 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "differential": {
+          "status": "missed",
+          "elapsed_ms": 62,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "quint": {
+          "status": "not_applicable",
+          "reason": "no state transition in this predicate rewrite",
+          "elapsed_ms": 0,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "lean": {
+          "status": "not_run",
+          "reason": "proof step not executed in reference fixture",
+          "elapsed_ms": "unmeasured",
+          "llm_usage": "unmeasured",
+          "manual_minutes": "unmeasured",
+          "proof_repair_minutes_after_spec_change": "unmeasured"
+        },
+        "proof_carrying_checker": {
+          "status": "detected",
+          "elapsed_ms": 92,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": "unmeasured",
+          "proof_repair_minutes_after_spec_change": 0
+        }
+      }
+    },
+    {
+      "id": "clean-control-approval",
+      "cohort": "artificial_mutant",
+      "ground_truth": "clean",
+      "source": {
+        "kind": "neutral_clean_control",
+        "path": "test/fixtures/evaluation/neutral/approval.rb"
+      },
+      "methods": {
+        "rspec": {
+          "status": "missed",
+          "elapsed_ms": [24, 28],
+          "llm_usage": "unmeasured",
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "pbt": {
+          "status": "false_positive",
+          "reason": "unconstrained generator produced invalid domain input",
+          "elapsed_ms": [78, 93],
+          "llm_usage": { "input_tokens": 1200, "output_tokens": 300 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "differential": {
+          "status": "missed",
+          "elapsed_ms": 57,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "quint": {
+          "status": "missed",
+          "elapsed_ms": 115,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 0
+        },
+        "lean": {
+          "status": "missed",
+          "elapsed_ms": 290,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": 0,
+          "proof_repair_minutes_after_spec_change": 10
+        },
+        "proof_carrying_checker": {
+          "status": "missed",
+          "elapsed_ms": 87,
+          "llm_usage": { "input_tokens": 0, "output_tokens": 0 },
+          "manual_minutes": "unmeasured",
+          "proof_repair_minutes_after_spec_change": 0
+        }
+      }
+    }
+  ]
+}

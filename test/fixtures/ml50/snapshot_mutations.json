@@ -1,0 +1,75 @@
+{
+  "duplicate_id": [
+    { "op": "set", "path": ["languages", 1, "ml50_id"], "value": "ML50-L01" }
+  ],
+  "duplicate_issue": [
+    { "op": "set", "path": ["languages", 1, "issue"], "value": 110 }
+  ],
+  "duplicate_name": [
+    { "op": "set", "path": ["languages", 1, "tiobe_name"], "value": "Python" }
+  ],
+  "rank_gap": [
+    { "op": "set", "path": ["languages", 49, "tiobe_rank"], "value": 49 }
+  ],
+  "month_mismatch": [
+    { "op": "set", "path": ["languages", 0, "snapshot_month"], "value": "2026-12" }
+  ],
+  "missing_dialect": [
+    { "op": "delete", "path": ["languages", 0, "dialect"] }
+  ],
+  "confirmed_august": [
+    { "op": "set", "path": ["status"], "value": "confirmed" },
+    { "op": "set", "path": ["target_confirmation", "confirmed"], "value": true },
+    { "op": "set", "path": ["target_confirmation", "confirmed_at"], "value": "2026-12-13T00:00:00Z" },
+    { "op": "set", "path": ["target_confirmation", "approval_issue"], "value": 85 }
+  ],
+  "unapproved_substitution": [
+    { "op": "set", "path": ["languages", 49, "tiobe_name"], "value": "Solidity" }
+  ],
+  "approved_substitution": [
+    { "op": "set", "path": ["languages", 49, "tiobe_name"], "value": "Solidity" },
+    {
+      "op": "append",
+      "path": ["substitutions"],
+      "value": {
+        "rank": 50,
+        "from": "(Visual) FoxPro",
+        "to": "Solidity",
+        "reason": "Test fixture: an explicitly approved December substitution.",
+        "approval": {
+          "status": "approved",
+          "issue": 85,
+          "approved_by": "stockedge",
+          "approved_at": "2026-12-30",
+          "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/85"
+        }
+      }
+    }
+  ],
+  "orphan_substitution": [
+    {
+      "op": "append",
+      "path": ["substitutions"],
+      "value": {
+        "rank": 50,
+        "from": "(Visual) FoxPro",
+        "to": "Solidity",
+        "reason": "Test fixture: no matching snapshot row.",
+        "approval": {
+          "status": "approved",
+          "issue": 85,
+          "approved_by": "stockedge",
+          "approved_at": "2026-12-30",
+          "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/85"
+        }
+      }
+    }
+  ],
+  "december_applied_without_approval": [
+    { "op": "set", "path": ["status"], "value": "unapproved" },
+    { "op": "set", "path": ["applied"], "value": true }
+  ],
+  "december_month_mismatch": [
+    { "op": "set", "path": ["observed_month"], "value": "2026-11" }
+  ]
+}

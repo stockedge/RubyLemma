@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "artifact": "ml50/registry/dashboard.json",
+  "command": "ruby tools/ml50_conformance.rb suite --dashboard ml50/registry/dashboard.json",
+  "seed": 20261213,
+  "base_domain": {
+    "unit": [
+      0,
+      2,
+      10,
+      101
+    ],
+    "qty": [
+      0,
+      3,
+      5,
+      51
+    ]
+  },
+  "additional_boundary_domain": {
+    "unit": [100, 99, 101, -1, 0],
+    "qty": [50, 49, 51, -1, 0]
+  },
+  "trial_method": "Union of the two Cartesian products gives 37 fixed rows. Each language then runs 100 seeded input pairs with unit in [-128,128] and qty in [-64,64].",
+  "scope": "One integer conditional fixture per modeled profile. Each runtime executes the original expression, the emitted expression, multiplication changed to addition and the first <= changed to <. Each reduced witness is rerun in a fresh process.",
+  "provenance": "Windows with native Go 1.22.12 and Perl 5.42.2. See audit/ml50-conformance-91.json for per-language tool versions, program hashes and replay commands.",
+  "limitations": [
+    "VBScript (WSH) uses checked 32-bit CLng Long arithmetic and accepts the FeeIf/And integer fee expression only.",
+    "Assembly language (x86-64 NASM + GCC) uses 64-bit signed two's-complement arithmetic with truncating idiv and accepts the parenthesized integer fee expression only.",
+    "Fortran 2018 uses 32-bit int32 arithmetic and accepts the merge integer fee expression only; zero division and signed overflow are guard checks only.",
+    "Lua 5.4.8 uses 64-bit signed integer arithmetic with wraparound and accepts the parenthesized integer fee expression only.",
+    "Scala 3.3.6 targets JVM 21 and accepts the parenthesized Int fee expression only.",
+    "Kotlin 2.2.21 targets JVM 21 and accepts the parenthesized Int fee expression only.",
+    "Visual Basic 16.9 uses checked Integer arithmetic on .NET 8. Only the parenthesized If/AndAlso fee expression is supported here.",
+    "Perl uses 64-bit use integer and only the parenthesized unit and qty fee expression. General scalar coercion and truthiness are outside the model.",
+    "No signed CI attestation",
+    "No proof of equivalence to Lean",
+    "No claim of general language conformance",
+    "The SQL fixture uses SQLite",
+    "Node runs the TypeScript fixture without a standalone TypeScript typecheck",
+    "Native execution requires trusted fixture inputs"
+  ],
+  "semantic_probes": {
+    "command": "ruby tools/ml50_profile_probe.rb",
+    "profiles": [
+      "assembly_x86_64",
+      "c_17",
+      "cpp_20",
+      "csharp_12",
+      "dotnet_vb_16_9",
+      "fortran_2018",
+      "go_1_22",
+      "java_21",
+      "javascript_es2024",
+      "kotlin_2_2_21",
+      "lua_5_4_8",
+      "perl_5_42_integer",
+      "python_3_12",
+      "ruby_4",
+      "rust_1",
+      "scala_3_3_6",
+      "sqlite_3",
+      "typescript_5",
+      "vbscript_wsh"
+    ],
+    "cases": [
+      "negative dividend",
+      "negative divisor",
+      "zero divisor",
+      "profile integer boundary plus one, INT64_MAX for unbounded and MAX_SAFE_INTEGER for Number",
+      "null literal",
+      "short circuit with observable RHS access",
+      "Unicode literal"
+    ],
+    "unverified": [
+      "C/C++/Fortran zero division and signed overflow are guard checks only",
+      "Primitive theorem and version audit",
+      "General operator semantics outside the fixtures"
+    ],
+    "migration": "The SQL fixture uses sqlite_3. Rerun from source to migrate sql_ansi packets. JavaScript and TypeScript use binary64 division, outside the Lean integer model."
+  }
+}

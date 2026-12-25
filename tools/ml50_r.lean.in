@@ -1,0 +1,45 @@
+import ML50.RVector
+open ML50.ExtendedIR.RVector
+
+def lowered : List Field := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms overflow_iff
+#print axioms add_value
+#print axioms propagate_na
+#print axioms recycle_period
+#print axioms recycle_size
+#print axioms warns_iff
+#print axioms one_based
+#print axioms beyond_end
+#print axioms missing_iff
+#print axioms sum_step
+#check source_matches
+#check overflow_iff
+#check add_value
+#check propagate_na
+#check recycle_period
+#check recycle_size
+#check warns_iff
+#check one_based
+#check beyond_end
+#check missing_iff
+#check sum_step
+
+def cells (s : String) : List Cell :=
+  if s == "-" then [] else (s.splitOn ",").map fun a => if a == "_" then none else some a.toInt!
+
+def kinds (s : String) : List RealKind :=
+  if s == "-" then [] else (s.splitOn ",").map fun a =>
+    if a == "_" then .na else if a == "NaN" then .nan else .finite
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [x,y,k,z] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid R input")
+    let out := observe lowered (cells x) (cells y) k.toNat! (kinds z)
+    IO.println (String.intercalate " " (out.map fun a => (a.map toString).getD "_"))

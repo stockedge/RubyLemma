@@ -1,0 +1,835 @@
+{
+  "commit": "ceb4795d4c1dbc84935dba4f2cffd2ab8675b57d",
+  "criteria": [
+    "102.C1",
+    "102.C2",
+    "102.C3"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b2427ba596e1bae368f3d50f4ceae99484f054ca1e1742fc7e9c4c9c25460de4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "node",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "sh",
+        "-c",
+        "base=$1; shift; export LD_LIBRARY_PATH=$base/lib/x86_64-linux-gnu; exec \"$base/lib/swi-prolog/bin/x86_64-linux/swipl\" --home=\"$base/lib/swi-prolog\" \"$@\"",
+        "swipl",
+        "$ML50_WSL_SWI",
+        "-q",
+        "-f",
+        "none",
+        "-g",
+        "current_prolog_flag(version_data,V),writeln(V)",
+        "-t",
+        "halt"
+      ],
+      "exit": 0,
+      "stdout_sha256": "50ae7a91bf8cf3b45de16c014d3e174f0d935dd74cb1af4f668d2dbc7dba52ec",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "ML50.Functional"
+      ],
+      "exit": 0,
+      "stdout_sha256": "7f25d7a6317790fe90c86ac548e28478fd8a9f73fa471945ae7bcbd77047b15f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "tools/ml50_functional.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "8a48b72ea69b03c0d1407509b905b70f7a3cdbda39f73fbc5f759cbf5ad9f057",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "node",
+        "$TMP/generated.js"
+      ],
+      "exit": 0,
+      "stdout_sha256": "052915591cdcd9610420dd2aebe8124478f19d3b4145a64b032e884c2eb69321",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "sh",
+        "-c",
+        "base=$1; shift; export LD_LIBRARY_PATH=$base/lib/x86_64-linux-gnu; exec \"$base/lib/swi-prolog/bin/x86_64-linux/swipl\" --home=\"$base/lib/swi-prolog\" \"$@\"",
+        "swipl",
+        "$ML50_WSL_SWI",
+        "-q",
+        "-f",
+        "none",
+        "-s",
+        "test/fixtures/ml50/functional/paths.pl",
+        "-g",
+        "main",
+        "-t",
+        "halt"
+      ],
+      "exit": 0,
+      "stdout_sha256": "a6fad5f3c6c731e3ced293eae9917c1f4cb6827ad897d1719cb0ef8b2e3c20aa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "versions": {
+    "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "node": "v24.18.0",
+    "prolog": "swi(9,2,9,[])",
+    "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+  },
+  "enumeration": "all triples of ordered edges on three nodes and each start node; fixed functional suite",
+  "generated_sha256": "a6bc5defc0c746b6b4af8ff2020dac22809c0b075ca285faec41b76eaed5ebc1",
+  "js": [
+    [
+      "capture_0_0",
+      "strict",
+      "0",
+      0
+    ],
+    [
+      "capture_0_0",
+      "name",
+      "0",
+      0
+    ],
+    [
+      "capture_0_0",
+      "need",
+      "0",
+      0
+    ],
+    [
+      "capture_0_1",
+      "strict",
+      "0",
+      0
+    ],
+    [
+      "capture_0_1",
+      "name",
+      "0",
+      0
+    ],
+    [
+      "capture_0_1",
+      "need",
+      "0",
+      0
+    ],
+    [
+      "capture_0_2",
+      "strict",
+      "0",
+      0
+    ],
+    [
+      "capture_0_2",
+      "name",
+      "0",
+      0
+    ],
+    [
+      "capture_0_2",
+      "need",
+      "0",
+      0
+    ],
+    [
+      "capture_0_3",
+      "strict",
+      "0",
+      0
+    ],
+    [
+      "capture_0_3",
+      "name",
+      "0",
+      0
+    ],
+    [
+      "capture_0_3",
+      "need",
+      "0",
+      0
+    ],
+    [
+      "capture_0_4",
+      "strict",
+      "0",
+      0
+    ],
+    [
+      "capture_0_4",
+      "name",
+      "0",
+      0
+    ],
+    [
+      "capture_0_4",
+      "need",
+      "0",
+      0
+    ],
+    [
+      "capture_1_0",
+      "strict",
+      "1",
+      0
+    ],
+    [
+      "capture_1_0",
+      "name",
+      "1",
+      0
+    ],
+    [
+      "capture_1_0",
+      "need",
+      "1",
+      0
+    ],
+    [
+      "capture_1_1",
+      "strict",
+      "1",
+      0
+    ],
+    [
+      "capture_1_1",
+      "name",
+      "1",
+      0
+    ],
+    [
+      "capture_1_1",
+      "need",
+      "1",
+      0
+    ],
+    [
+      "capture_1_2",
+      "strict",
+      "1",
+      0
+    ],
+    [
+      "capture_1_2",
+      "name",
+      "1",
+      0
+    ],
+    [
+      "capture_1_2",
+      "need",
+      "1",
+      0
+    ],
+    [
+      "capture_1_3",
+      "strict",
+      "1",
+      0
+    ],
+    [
+      "capture_1_3",
+      "name",
+      "1",
+      0
+    ],
+    [
+      "capture_1_3",
+      "need",
+      "1",
+      0
+    ],
+    [
+      "capture_1_4",
+      "strict",
+      "1",
+      0
+    ],
+    [
+      "capture_1_4",
+      "name",
+      "1",
+      0
+    ],
+    [
+      "capture_1_4",
+      "need",
+      "1",
+      0
+    ],
+    [
+      "capture_2_0",
+      "strict",
+      "2",
+      0
+    ],
+    [
+      "capture_2_0",
+      "name",
+      "2",
+      0
+    ],
+    [
+      "capture_2_0",
+      "need",
+      "2",
+      0
+    ],
+    [
+      "capture_2_1",
+      "strict",
+      "2",
+      0
+    ],
+    [
+      "capture_2_1",
+      "name",
+      "2",
+      0
+    ],
+    [
+      "capture_2_1",
+      "need",
+      "2",
+      0
+    ],
+    [
+      "capture_2_2",
+      "strict",
+      "2",
+      0
+    ],
+    [
+      "capture_2_2",
+      "name",
+      "2",
+      0
+    ],
+    [
+      "capture_2_2",
+      "need",
+      "2",
+      0
+    ],
+    [
+      "capture_2_3",
+      "strict",
+      "2",
+      0
+    ],
+    [
+      "capture_2_3",
+      "name",
+      "2",
+      0
+    ],
+    [
+      "capture_2_3",
+      "need",
+      "2",
+      0
+    ],
+    [
+      "capture_2_4",
+      "strict",
+      "2",
+      0
+    ],
+    [
+      "capture_2_4",
+      "name",
+      "2",
+      0
+    ],
+    [
+      "capture_2_4",
+      "need",
+      "2",
+      0
+    ],
+    [
+      "capture_3_0",
+      "strict",
+      "3",
+      0
+    ],
+    [
+      "capture_3_0",
+      "name",
+      "3",
+      0
+    ],
+    [
+      "capture_3_0",
+      "need",
+      "3",
+      0
+    ],
+    [
+      "capture_3_1",
+      "strict",
+      "3",
+      0
+    ],
+    [
+      "capture_3_1",
+      "name",
+      "3",
+      0
+    ],
+    [
+      "capture_3_1",
+      "need",
+      "3",
+      0
+    ],
+    [
+      "capture_3_2",
+      "strict",
+      "3",
+      0
+    ],
+    [
+      "capture_3_2",
+      "name",
+      "3",
+      0
+    ],
+    [
+      "capture_3_2",
+      "need",
+      "3",
+      0
+    ],
+    [
+      "capture_3_3",
+      "strict",
+      "3",
+      0
+    ],
+    [
+      "capture_3_3",
+      "name",
+      "3",
+      0
+    ],
+    [
+      "capture_3_3",
+      "need",
+      "3",
+      0
+    ],
+    [
+      "capture_3_4",
+      "strict",
+      "3",
+      0
+    ],
+    [
+      "capture_3_4",
+      "name",
+      "3",
+      0
+    ],
+    [
+      "capture_3_4",
+      "need",
+      "3",
+      0
+    ],
+    [
+      "capture_4_0",
+      "strict",
+      "4",
+      0
+    ],
+    [
+      "capture_4_0",
+      "name",
+      "4",
+      0
+    ],
+    [
+      "capture_4_0",
+      "need",
+      "4",
+      0
+    ],
+    [
+      "capture_4_1",
+      "strict",
+      "4",
+      0
+    ],
+    [
+      "capture_4_1",
+      "name",
+      "4",
+      0
+    ],
+    [
+      "capture_4_1",
+      "need",
+      "4",
+      0
+    ],
+    [
+      "capture_4_2",
+      "strict",
+      "4",
+      0
+    ],
+    [
+      "capture_4_2",
+      "name",
+      "4",
+      0
+    ],
+    [
+      "capture_4_2",
+      "need",
+      "4",
+      0
+    ],
+    [
+      "capture_4_3",
+      "strict",
+      "4",
+      0
+    ],
+    [
+      "capture_4_3",
+      "name",
+      "4",
+      0
+    ],
+    [
+      "capture_4_3",
+      "need",
+      "4",
+      0
+    ],
+    [
+      "capture_4_4",
+      "strict",
+      "4",
+      0
+    ],
+    [
+      "capture_4_4",
+      "name",
+      "4",
+      0
+    ],
+    [
+      "capture_4_4",
+      "need",
+      "4",
+      0
+    ],
+    [
+      "unused_loop",
+      "strict",
+      "loop",
+      0
+    ],
+    [
+      "unused_loop",
+      "name",
+      "7",
+      0
+    ],
+    [
+      "unused_loop",
+      "need",
+      "7",
+      0
+    ],
+    [
+      "unused_fail",
+      "strict",
+      "forced",
+      0
+    ],
+    [
+      "unused_fail",
+      "name",
+      "7",
+      0
+    ],
+    [
+      "unused_fail",
+      "need",
+      "7",
+      0
+    ],
+    [
+      "forced",
+      "strict",
+      "forced",
+      0
+    ],
+    [
+      "forced",
+      "name",
+      "forced",
+      0
+    ],
+    [
+      "forced",
+      "need",
+      "forced",
+      0
+    ],
+    [
+      "higher_ignore",
+      "strict",
+      "forced",
+      1
+    ],
+    [
+      "higher_ignore",
+      "name",
+      "42",
+      0
+    ],
+    [
+      "higher_ignore",
+      "need",
+      "42",
+      0
+    ],
+    [
+      "higher_twice",
+      "strict",
+      "42",
+      1
+    ],
+    [
+      "higher_twice",
+      "name",
+      "42",
+      2
+    ],
+    [
+      "higher_twice",
+      "need",
+      "42",
+      1
+    ],
+    [
+      "higher_unused",
+      "strict",
+      "42",
+      1
+    ],
+    [
+      "higher_unused",
+      "name",
+      "42",
+      0
+    ],
+    [
+      "higher_unused",
+      "need",
+      "42",
+      0
+    ]
+  ],
+  "logic": {
+    "queries": 2187,
+    "counts": {
+      "duplicates": 273,
+      "empty": 888,
+      "order": 237
+    },
+    "examples": {
+      "duplicates": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        0,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "order": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        0,
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "fuel": 64,
+  "axioms": [
+    "'ML50.Functional.loop_exhausts' depends on axioms: [propext]",
+    "'ML50.Functional.eager_demands' depends on axioms: [propext]",
+    "'ML50.Functional.lazy_ignores' depends on axioms: [propext]",
+    "'ML50.Functional.lexical_eager' depends on axioms: [propext]",
+    "'ML50.Functional.lexical_lazy' depends on axioms: [propext]",
+    "'ML50.Functional.insert_membership' depends on axioms: [propext]",
+    "'ML50.Functional.answers_membership' depends on axioms: [propext]",
+    "'ML50.Functional.order_observable' does not depend on any axioms",
+    "'ML50.Functional.same_answers' does not depend on any axioms",
+    "'ML50.Functional.repeated_solution' does not depend on any axioms",
+    "'ML50.Functional.reject_open' depends on axioms: [propext]"
+  ],
+  "statements": {
+    "loop_exhausts": "ML50.Functional.loop_exhausts (s : Strategy) (n : Nat) (env : List Value) :\n  eval s n env loop = Except.error Fault.exhausted",
+    "eager_demands": "ML50.Functional.eager_demands (n : Nat) : eval Strategy.eager (n + 4) [] (ignoreArg loop) = Except.error Fault.exhausted",
+    "lazy_ignores": "ML50.Functional.lazy_ignores (arg : Term) : eval Strategy.byName 8 [] (ignoreArg arg) = Except.ok (Value.num 7)",
+    "lexical_eager": "ML50.Functional.lexical_eager (x y : Nat) : eval Strategy.eager 16 [] (capture x y) = Except.ok (Value.num x)",
+    "lexical_lazy": "ML50.Functional.lexical_lazy (x y : Nat) : eval Strategy.byName 16 [] (capture x y) = Except.ok (Value.num x)",
+    "insert_membership": "ML50.Functional.insert_membership (x n : Nat) (xs : List Nat) : x ∈ insertAnswer n xs ↔ x = n ∨ x ∈ xs",
+    "answers_membership": "ML50.Functional.answers_membership (x : Nat) (xs : List Nat) : x ∈ answers xs ↔ x ∈ xs",
+    "order_observable": "ML50.Functional.order_observable : paths [(0, 1), (1, 2), (1, 1)] 0 ≠ paths [(0, 1), (1, 1), (1, 2)] 0",
+    "same_answers": "ML50.Functional.same_answers : answers (paths [(0, 1), (1, 2), (1, 1)] 0) = answers (paths [(0, 1), (1, 1), (1, 2)] 0)",
+    "repeated_solution": "ML50.Functional.repeated_solution : paths [(0, 1), (1, 2), (1, 2)] 0 = [2, 2]",
+    "reject_open": "ML50.Functional.reject_open (m : Target) (d i : Nat) (h : d ≤ i) : emit m d (var i) = none"
+  },
+  "trusted": [
+    "Lean.kernel",
+    "Lean.runtime",
+    "Node",
+    "SWI-Prolog",
+    "Ruby"
+  ],
+  "files": {
+    "formal/ML50/Functional.lean": "216a4416b030cb2754a1853858e03a6c768052bc0ff829424bcf4e6e0d660c95",
+    "tools/ml50_functional.lean": "c53e9c4bfd1109175f8dd81131c7d41f0de46a135795797090e2ff92acb3bd9f",
+    "tools/ml50_functional.rb": "f5862c4805b1daee87caf0b5497d2d6ad08c8e39a94da0b6759d275842c82199",
+    "test/fixtures/ml50/functional/paths.pl": "1fe1ef5b02840f2fa5639ce7a1861f0161b4c53537a47c31fa753c5ec9b177cd",
+    "test/fixtures/ml50/functional/harness.js": "b17bc02d2ba62c9e8eda77964204951ee516c461906b9c5b05fa96eac23499c9",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "test/ml50_functional_test.rb": "86a1a0ecfbbb61c9972afed1bb8201307347d607c13efde64604b8f41a9e15e3",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    ".github/workflows/ml50-profiles.yml": "f8e609aa40a755637369cc5260bf6e95c5a57a3f7a4b7c84dac2f10e98674cf7"
+  },
+  "assumptions": [
+    "closed_terms",
+    "safe_naturals",
+    "pure_results",
+    "explicit_tick_instrumentation",
+    "symbolic_loop_marker"
+  ],
+  "excluded": [
+    "general_termination",
+    "recursive_Prolog",
+    "arbitrary_unification",
+    "cut",
+    "effects",
+    "universal_codegen_proof"
+  ],
+  "clean_replay": {
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_numeric_test.rb",
+      "test/ml50_functional_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 102\n\n# Running:\n\n.....................................................................\n\nFinished in 21.560123s, 3.2004 runs/s, 40.7233 assertions/s.\n\n69 runs, 878 assertions, 0 failures, 0 errors, 0 skips",
+    "packages": {
+      "swi-prolog-core_9.2.9+dfsg-1.1build1_amd64.deb": "f0bca591d13b2a651038ab5b2a8b979e7878ac2696bed080764809c9505c093d"
+    }
+  }
+}

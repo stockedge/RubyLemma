@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_comparative_arm_evaluation",
+  "evaluated_at": "2026-12-18T10:56:43Z",
+  "arm_count": 8,
+  "arms": [
+    {
+      "arm_id": "generic_prism_semantic_leak_free_all_120",
+      "counts": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 70,
+        "tn": 0,
+        "unknown": 33,
+        "not_run": 0
+      },
+      "total_targets": 120,
+      "decidable_rate": 0.725,
+      "unknown_rate": 0.275,
+      "precision": 1.0,
+      "precision_ci95": {
+        "lower": 0.815682,
+        "upper": 1.0
+      },
+      "recall_decided": 0.195402,
+      "recall_ci95": {
+        "lower": 0.125734,
+        "upper": 0.290832
+      },
+      "control_fpr_decided": null,
+      "control_fpr_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "balanced_accuracy": null,
+      "cost_usd_per_target": 0.0,
+      "median_seconds_per_target": null
+    },
+    {
+      "arm_id": "generic_prism_semantic_leak_free_holdout_30",
+      "counts": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 42,
+        "tn": 0,
+        "unknown": 18,
+        "not_run": 0
+      },
+      "total_targets": 72,
+      "decidable_rate": 0.75,
+      "unknown_rate": 0.25,
+      "precision": 1.0,
+      "precision_ci95": {
+        "lower": 0.757506,
+        "upper": 1.0
+      },
+      "recall_decided": 0.222222,
+      "recall_ci95": {
+        "lower": 0.131954,
+        "upper": 0.349387
+      },
+      "control_fpr_decided": null,
+      "control_fpr_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "balanced_accuracy": null,
+      "cost_usd_per_target": 0.0,
+      "median_seconds_per_target": null
+    },
+    {
+      "arm_id": "rails_formal_legacy_deterministic_120",
+      "counts": {
+        "tp": 9,
+        "fp": 2,
+        "fn": 91,
+        "tn": 18,
+        "unknown": 0,
+        "not_run": 0
+      },
+      "total_targets": 120,
+      "decidable_rate": 1.0,
+      "unknown_rate": 0.0,
+      "precision": 0.818182,
+      "precision_ci95": {
+        "lower": 0.523019,
+        "upper": 0.948632
+      },
+      "recall_decided": 0.09,
+      "recall_ci95": {
+        "lower": 0.048073,
+        "upper": 0.162262
+      },
+      "control_fpr_decided": 0.1,
+      "control_fpr_ci95": {
+        "lower": 0.027866,
+        "upper": 0.301034
+      },
+      "balanced_accuracy": 0.495,
+      "cost_usd_per_target": 0.0,
+      "median_seconds_per_target": null
+    },
+    {
+      "arm_id": "deepseek_pr234_strict_root_cause_120_with_leakage_caveat",
+      "counts": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 87,
+        "tn": 11,
+        "unknown": 11,
+        "not_run": 0
+      },
+      "total_targets": 120,
+      "decidable_rate": 0.908333,
+      "unknown_rate": 0.091667,
+      "precision": 0.727273,
+      "precision_ci95": {
+        "lower": 0.434355,
+        "upper": 0.902539
+      },
+      "recall_decided": 0.084211,
+      "recall_ci95": {
+        "lower": 0.043288,
+        "upper": 0.157452
+      },
+      "control_fpr_decided": 0.214286,
+      "control_fpr_ci95": {
+        "lower": 0.075714,
+        "upper": 0.475892
+      },
+      "balanced_accuracy": 0.434963,
+      "cost_usd_per_target": 0.001,
+      "median_seconds_per_target": null
+    },
+    {
+      "arm_id": "rspec_baseline_120",
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "unknown": 0,
+        "not_run": 120
+      },
+      "total_targets": 120,
+      "decidable_rate": 0.0,
+      "unknown_rate": 0.0,
+      "precision": null,
+      "precision_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "recall_decided": null,
+      "recall_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "control_fpr_decided": null,
+      "control_fpr_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "balanced_accuracy": null,
+      "cost_usd_per_target": null,
+      "median_seconds_per_target": null
+    },
+    {
+      "arm_id": "smt_arm_120",
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "unknown": 0,
+        "not_run": 120
+      },
+      "total_targets": 120,
+      "decidable_rate": 0.0,
+      "unknown_rate": 0.0,
+      "precision": null,
+      "precision_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "recall_decided": null,
+      "recall_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "control_fpr_decided": null,
+      "control_fpr_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "balanced_accuracy": null,
+      "cost_usd_per_target": null,
+      "median_seconds_per_target": null
+    },
+    {
+      "arm_id": "quint_arm_120",
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "unknown": 0,
+        "not_run": 120
+      },
+      "total_targets": 120,
+      "decidable_rate": 0.0,
+      "unknown_rate": 0.0,
+      "precision": null,
+      "precision_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "recall_decided": null,
+      "recall_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "control_fpr_decided": null,
+      "control_fpr_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "balanced_accuracy": null,
+      "cost_usd_per_target": null,
+      "median_seconds_per_target": null
+    },
+    {
+      "arm_id": "lean_arm_120",
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "unknown": 0,
+        "not_run": 120
+      },
+      "total_targets": 120,
+      "decidable_rate": 0.0,
+      "unknown_rate": 0.0,
+      "precision": null,
+      "precision_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "recall_decided": null,
+      "recall_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "control_fpr_decided": null,
+      "control_fpr_ci95": {
+        "lower": null,
+        "upper": null
+      },
+      "balanced_accuracy": null,
+      "cost_usd_per_target": null,
+      "median_seconds_per_target": null
+    }
+  ],
+  "issue_id": 47,
+  "work_id": "RF47.W3",
+  "caveats": [
+    "generic_prism_semantic_* arms report static SuspectedDefect candidates without per-target root-cause adjudication; they are NOT ConfirmedDefect counts.",
+    "deepseek_pr234_strict_root_cause_120_with_leakage_caveat had input_generation_audit=leakage_detected (changed_lines windowing) and 30 unrelated warnings excluded from TP.",
+    "rspec_baseline_120, smt_arm_120, quint_arm_120, and lean_arm_120 are honestly reported as not_run (120/120)."
+  ]
+}

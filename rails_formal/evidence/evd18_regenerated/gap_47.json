@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evd18_runner_evidence",
+  "origin": "independent_runner",
+  "issue_id": 47,
+  "work_ids": [
+    "GAP.47.1",
+    "GAP.47.2",
+    "GAP.47.3"
+  ],
+  "run_id": "run-20261216T084957Z-9c0461e8",
+  "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+  "environment": {
+    "label": "clean_checkout_1",
+    "ruby_version": "4.0.10",
+    "ruby_platform": "x64-mingw-ucrt"
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "rails_formal_evd18_execution_plan",
+    "issue_id": 47,
+    "work_ids": [
+      "GAP.47.1",
+      "GAP.47.2",
+      "GAP.47.3"
+    ],
+    "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+    "source_files": [
+      "lib/rails_formal/gap_47_oss_benchmark.rb",
+      "test/gap_47_oss_benchmark_test.rb",
+      "tools/gap_47_oss_benchmark.rb"
+    ],
+    "commands": [
+      {
+        "id": "gap_47_test",
+        "kind": "minitest",
+        "required": true,
+        "argv": [
+          "C:/Ruby40-x64/bin/ruby.exe",
+          "-w",
+          "test/gap_47_oss_benchmark_test.rb"
+        ],
+        "timeout_seconds": 180.0,
+        "env": {}
+      }
+    ],
+    "unmet_external_requirements": [
+      {
+        "id": "real_oss_5apps_100defects",
+        "owner_issue": 47,
+        "missing_dependency": "5 external OSS Rails apps & 100 historical real defects",
+        "unblock_condition": "Pin and evaluate 5 external OSS Rails repositories with >= 100 real defects"
+      }
+    ],
+    "review_status": "not_run",
+    "plan_sha256": "9e8bb5faf251ef0005c240303c788059b26e6295d85da9b3a6e0870a74ef905c"
+  },
+  "status": "verified_tests_only_unmet_external_requirements",
+  "reason": "all_required_commands_passed_but_external_requirements_unmet",
+  "unit_tests_passed": true,
+  "unmet_external_requirements": [
+    {
+      "id": "real_oss_5apps_100defects",
+      "owner_issue": 47,
+      "missing_dependency": "5 external OSS Rails apps & 100 historical real defects",
+      "unblock_condition": "Pin and evaluate 5 external OSS Rails repositories with >= 100 real defects"
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_47_oss_benchmark.rb": "9fe94838eb9e0449d383cc7eb7a14214fcc11495ad22c11d3800f9f12013847b",
+    "test/gap_47_oss_benchmark_test.rb": "ff1c0dfec4c8a4f2f6b524455151fb617a1e00f6a9a6928bda3a3a46ab3685ee",
+    "tools/gap_47_oss_benchmark.rb": "11a28054e5726758405f041d9e2b28bb75437cee394a3d7792d4ee018a015dec"
+  },
+  "commands": [
+    {
+      "id": "gap_47_test",
+      "kind": "minitest",
+      "required": true,
+      "argv": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "-w",
+        "test/gap_47_oss_benchmark_test.rb"
+      ],
+      "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+      "started_at": "2026-12-16T08:49:57.727Z",
+      "finished_at": "2026-12-16T08:49:59.281Z",
+      "duration_seconds": 1.5545,
+      "execution_status": "completed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout_log": "run-20261216T084957Z-9c0461e8_a1_gap_47_test.stdout.log",
+      "stderr_log": "run-20261216T084957Z-9c0461e8_a1_gap_47_test.stderr.log",
+      "stdout_sha256": "5856e4d3806060ef19da8f16d2dc78e7148a840533cb948a0b9775f0bb814d1a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "metrics": {
+        "metric_type": "minitest",
+        "parsed": true,
+        "runs": 7,
+        "assertions": 247,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "outcome": "passed"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "runs": 7,
+    "assertions": 247,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "run-20261216T084957Z-9c0461e8",
+      "recorded_at": "2026-12-16T08:49:59.288Z",
+      "status": "verified_tests_only_unmet_external_requirements",
+      "reason": "all_required_commands_passed_but_external_requirements_unmet",
+      "commands": [
+        {
+          "id": "gap_47_test",
+          "kind": "minitest",
+          "required": true,
+          "argv": [
+            "C:/Ruby40-x64/bin/ruby.exe",
+            "-w",
+            "test/gap_47_oss_benchmark_test.rb"
+          ],
+          "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+          "started_at": "2026-12-16T08:49:57.727Z",
+          "finished_at": "2026-12-16T08:49:59.281Z",
+          "duration_seconds": 1.5545,
+          "execution_status": "completed",
+          "exit_code": 0,
+          "signal": null,
+          "error": null,
+          "stdout_log": "run-20261216T084957Z-9c0461e8_a1_gap_47_test.stdout.log",
+          "stderr_log": "run-20261216T084957Z-9c0461e8_a1_gap_47_test.stderr.log",
+          "stdout_sha256": "5856e4d3806060ef19da8f16d2dc78e7148a840533cb948a0b9775f0bb814d1a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "metrics": {
+            "metric_type": "minitest",
+            "parsed": true,
+            "runs": 7,
+            "assertions": 247,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  },
+  "signature": {
+    "algorithm": "HMAC-SHA256",
+    "key_id": "evd18-independent-runner-local-v1",
+    "origin": "independent_runner",
+    "payload_sha256": "d93e4833a446a42f4225805a10f3dfba0d1489412216804daee392259b81ac7b",
+    "hmac_sha256": "9cadb0697f449bdffa4dc108809fd122db0b1c0715ae88b37b252ba208a3dd89"
+  }
+}

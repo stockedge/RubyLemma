@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/evaluation_and_architecture.json",
+  "artifact_sha256": "94e662ecb3aa8485eaea9131d7a78a48ffebaaa46430f381b30bd0aa30860888",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/evaluation_and_architecture.json",
+    "artifact_sha256": "94e662ecb3aa8485eaea9131d7a78a48ffebaaa46430f381b30bd0aa30860888",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "ruby -w test/evaluation_and_architecture_test.rb",
+    "commit": "ab4113c3b6b4347c24e7f1a8ac863fd89c9414b5",
+    "exit_code": 0,
+    "input": "test/evaluation_and_architecture_test.rb",
+    "input_sha256": "d18457ef7889d7f2cba7056dff07040039c7ebf93ca6e50ef9a7d3a773fbe354",
+    "dependencies": {
+      "tools/architecture.rb": "a178b489a85eac758fc36288ce8b2367faf721d935bb8cc85dca52a611527ead",
+      "lib/rails_formal/architecture.rb": "dfaa5f2d36f11efb6037a5d7f55bee1f28df7cd1d0ec3ae02b07b287a625e3e5",
+      "lib/rails_formal/evaluation_matrix.rb": "991ece64c2aaa6f4ced0ceba1276fc6286bde91646673ac1ff3448b8105ae23e",
+      "FORMAL_BOUNDARIES.json": "ca5103b7643fb432c133684af9856290cd01e2b8eea0dd9da5b3ca3b82bdd699",
+      "test/fixtures/evaluation/bidirectional/paid_leave.json": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+      "test/fixtures/evaluation/bidirectional/authorization.json": "b576be909139a90b7410d95bf9194818ea3051f4630870ed52bc71e7660a44b7",
+      "test/fixtures/evaluation/neutral_apps.json": "032711ba20edac6eb9df32204947c1d865a5c903d20844c7dbc9145869261989",
+      "rails_example/test/action_pack_test.rb": "38248a23b28aa55488ef05f67b66bbedca1712a984c249728d7e4e0fc4560b80",
+      "test/support/evaluation_fixture.rb": "04972d2a5766f739e4600808f8c00e6e4119195f31616189eda62d3719f70114",
+      "lib/rails_formal/stable_digest.rb": "4770d9c405ac9263d3cb05a2bcba034afa73cb2e9a62a0c41dd95eb2bed0aaf4"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 25,
+      "assertions": 161,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "+VUmePf9uWmKxI61Rjto7OkoD/J+vIivpuTLlvkSygCttzppOK530pied1ZpPBDJz86ecIfbFeU/9AzOr2LLBw=="
+}

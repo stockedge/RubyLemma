@@ -1,0 +1,378 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/evidence-connection-v1.schema.json",
+  "title": "Rails Formal evidence connection report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "issue",
+    "task",
+    "feature",
+    "criteria",
+    "evidence_criteria",
+    "related_issues",
+    "bindings",
+    "status",
+    "connection_status",
+    "extraction_completeness_status",
+    "proof_status",
+    "engine_version",
+    "tool_versions",
+    "repository",
+    "expectations",
+    "timeout_seconds",
+    "execution",
+    "inputs",
+    "artifacts",
+    "source_files",
+    "independent_inventory",
+    "chain",
+    "helper_resolution",
+    "denominators",
+    "observations",
+    "audit",
+    "consumer",
+    "proof",
+    "assumptions",
+    "limitations",
+    "issues"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_evidence_connection" },
+    "issue": { "const": "#13" },
+    "task": { "const": "RF13.W3" },
+    "feature": { "const": "RF.13.C1" },
+    "criteria": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 4,
+      "uniqueItems": true
+    },
+    "evidence_criteria": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 5,
+      "uniqueItems": true
+    },
+    "related_issues": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^#[0-9]+$" },
+      "minItems": 3,
+      "uniqueItems": true
+    },
+    "bindings": { "type": "object" },
+    "status": { "enum": ["valid", "invalid"] },
+    "connection_status": { "enum": ["verified", "unverified"] },
+    "extraction_completeness_status": {
+      "enum": ["complete", "partial", "incomplete", "invalid"]
+    },
+    "proof_status": { "const": "not_proved" },
+    "engine_version": { "type": "string", "minLength": 1 },
+    "tool_versions": {
+      "type": "object",
+      "required": ["ruby", "prism", "git", "extractor", "evidence_connection"],
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "repository": {
+      "type": "object",
+      "required": ["name", "commit", "commit_verification"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string" },
+        "commit_verification": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "expectations": {
+      "type": "object",
+      "required": [
+        "path", "kind", "issue", "task", "feature", "sha256", "scope",
+        "expected_file_count", "chain_role_count", "edge_count", "helper_reference_count"
+      ],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "kind": { "const": "rails_formal_evidence_connection_expectations" },
+        "issue": { "const": "#13" },
+        "task": { "const": "RF13.W3" },
+        "feature": { "const": "RF.13.C1" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "scope": { "type": "object" },
+        "expected_file_count": { "type": "integer", "minimum": 1 },
+        "chain_role_count": { "type": "integer", "minimum": 1 },
+        "edge_count": { "type": "integer", "minimum": 1 },
+        "helper_reference_count": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "timeout_seconds": { "type": "integer", "minimum": 1 },
+    "execution": {
+      "type": "object",
+      "required": ["command", "exit_code", "started_at", "finished_at", "duration_ms"],
+      "properties": {
+        "command": { "type": "array", "items": { "type": "string" } },
+        "exit_code": { "type": "integer" },
+        "started_at": { "type": "string", "minLength": 1 },
+        "finished_at": { "type": "string", "minLength": 1 },
+        "duration_ms": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["expectations_sha256", "expected_files_sha256", "source_manifest_sha256", "files"],
+      "properties": {
+        "expectations_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "expected_files_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "source_manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "sha256": {
+                "oneOf": [
+                  { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                  { "type": "null" }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["evidence"],
+      "properties": {
+        "evidence": {
+          "type": "object",
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "source_files": {
+      "type": "object",
+      "required": ["expected", "inventory", "missing_expected", "added", "hash_mismatches", "unauthorized_exclusions"],
+      "properties": {
+        "expected": { "type": "array", "items": { "type": "string" } },
+        "inventory": { "type": "array", "items": { "type": "string" } },
+        "missing_expected": { "type": "array", "items": { "type": "string" } },
+        "added": { "type": "array", "items": { "type": "string" } },
+        "hash_mismatches": { "type": "array", "items": { "type": "string" } },
+        "unauthorized_exclusions": { "type": "array" }
+      },
+      "additionalProperties": true
+    },
+    "independent_inventory": {
+      "type": "object",
+      "required": ["origin", "file_count", "excluded_files", "unauthorized_exclusions"],
+      "additionalProperties": true
+    },
+    "chain": {
+      "type": "object",
+      "required": ["roles", "edges"],
+      "properties": {
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "role", "symbol", "path", "expected", "span", "status", "evidence_id", "evidence_kind", "reason"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "role": { "type": "string", "minLength": 1 },
+              "symbol": { "type": "string", "minLength": 1 },
+              "path": { "type": "string", "minLength": 1 },
+              "expected": { "type": "object" },
+              "span": {
+                "oneOf": [
+                  { "type": "object" },
+                  { "type": "null" }
+                ]
+              },
+              "status": { "enum": ["resolved", "unresolved"] },
+              "evidence_id": { "type": ["string", "null"] },
+              "evidence_kind": { "type": ["string", "null"] },
+              "reason": { "type": ["string", "null"] }
+            },
+            "additionalProperties": true
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "from", "to", "relation", "status", "reason", "evidence"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "from": { "type": "string", "minLength": 1 },
+              "to": { "type": "string", "minLength": 1 },
+              "relation": { "enum": ["route_target", "source_reference", "model_table"] },
+              "status": { "enum": ["verified", "unverified"] },
+              "reason": { "type": ["string", "null"] },
+              "evidence": { "type": "object" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "helper_resolution": {
+      "type": "object",
+      "required": ["references", "resolved_helpers", "unresolved_helpers"],
+      "properties": {
+        "references": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id", "status", "caller_span", "helper_module_span", "helper_method_span",
+              "helper_module", "helper_method", "helper_module_evidence_id",
+              "helper_method_evidence_id", "semantic_status", "coverage_status",
+              "coverage_disposition", "reason"
+            ],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["resolved", "unresolved"] },
+              "semantic_status": {
+                "enum": ["extracted_not_proven", "uninterpreted_or_unsupported"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "resolved_helpers": { "type": "integer", "minimum": 0 },
+        "unresolved_helpers": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "denominators": {
+      "type": "object",
+      "required": [
+        "expected_file_denominator",
+        "independent_file_denominator",
+        "submitted_file_count",
+        "missing_expected_files",
+        "missing_files",
+        "added_files",
+        "hash_mismatches",
+        "unauthorized_exclusions",
+        "expected_chain_roles",
+        "resolved_chain_roles",
+        "unresolved_chain_roles",
+        "expected_edges",
+        "verified_edges",
+        "unverified_edges",
+        "expected_helper_references",
+        "resolved_helpers",
+        "unresolved_helpers",
+        "helpers_with_uninterpreted_semantics",
+        "independent_assertion_denominator",
+        "extracted_assertions",
+        "missing_assertions",
+        "misattributed_assertions",
+        "unsupported_assertions",
+        "dynamic_unknown_assertions",
+        "fragment_mismatches",
+        "runtime_observations",
+        "runtime_observation_present",
+        "sources",
+        "coverage_supported",
+        "coverage_partial",
+        "coverage_unsupported",
+        "coverage_failed_closed",
+        "coverage_not_scanned",
+        "unscanned_files",
+        "uninterpreted_constructs",
+        "unsupported_constructs",
+        "target_code_sources",
+        "target_code_lines",
+        "target_code_scanned_lines",
+        "target_code_unscanned_lines",
+        "assertions_with_expected",
+        "assertions_with_actual",
+        "assertions_preserved_on_failure",
+        "assertions_marked_unsupported"
+      ],
+      "properties": {
+        "runtime_observation_present": { "type": "boolean" }
+      },
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "integer", "minimum": 0 },
+          { "type": "boolean" }
+        ]
+      }
+    },
+    "observations": {
+      "type": "object",
+      "required": [
+        "mode", "evidence_bundle_origin", "evidence_count", "evidence_by_kind",
+        "coverage_by_status", "chain_resolved_roles", "edges_verified",
+        "helpers_resolved", "native_runtime_executed", "runtime_observation_present",
+        "extracted_assertions", "independent_assertions"
+      ],
+      "properties": {
+        "mode": { "const": "static_evidence_inspection" },
+        "evidence_bundle_origin": { "enum": ["fresh_extraction", "provided_evidence_bundle"] },
+        "native_runtime_executed": { "const": false }
+      },
+      "additionalProperties": true
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "status", "completeness_status", "issues", "denominators", "source_classes",
+        "independent_verification_status", "commit_verification", "assertion_inventory_count"
+      ],
+      "additionalProperties": true
+    },
+    "consumer": {
+      "type": "object",
+      "required": ["issue", "task", "feature", "provides", "denominators", "source_spans", "unresolved_helpers"],
+      "properties": {
+        "issue": { "const": "#198" },
+        "task": { "const": "W-RF01.3" },
+        "feature": { "const": "RF01.C2" },
+        "provides": { "type": "string", "minLength": 1 },
+        "denominators": { "type": "object" },
+        "source_spans": { "type": "array" },
+        "unresolved_helpers": { "type": "array" }
+      },
+      "additionalProperties": true
+    },
+    "proof": {
+      "type": "object",
+      "required": ["proof_status", "theorems", "formal_specification", "assumptions", "tcb", "unmet"],
+      "properties": {
+        "proof_status": { "const": "not_proved" },
+        "theorems": { "type": "array", "maxItems": 0 },
+        "formal_specification": { "type": "string", "minLength": 1 },
+        "assumptions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "tcb": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "unmet": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+      },
+      "additionalProperties": false
+    },
+    "assumptions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+    "issues": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "additionalProperties": false
+}

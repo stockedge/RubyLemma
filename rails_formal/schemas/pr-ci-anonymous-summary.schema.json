@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/pr-ci-anonymous-summary-v1.schema.json",
+  "title": "Rails Formal PR verification anonymous aggregate summary",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "issue",
+    "task",
+    "feature",
+    "tool",
+    "status",
+    "classification",
+    "merge_safe",
+    "gate_decision",
+    "proof_status",
+    "analysis_complete",
+    "permission_change_observed",
+    "state_or_effect_change_observed",
+    "dependency_change",
+    "all_required_gates_passed",
+    "unverified_dependencies_present",
+    "counts",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_pr_ci_anonymous_summary" },
+    "issue": { "const": "#198" },
+    "task": { "const": "W-RF01.4" },
+    "feature": { "const": "RF01.C3" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "rails_formal_pr_ci" },
+        "version": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "status": { "enum": ["passed", "review_required", "blocked"] },
+    "classification": { "enum": ["safe_change", "unintended_change", "analysis_incomplete", "dependency_change"] },
+    "merge_safe": { "type": "boolean" },
+    "gate_decision": {
+      "enum": [
+        "merge_safe",
+        "blocked_missing_required_gate",
+        "blocked_failed_required_gate",
+        "blocked_unverified_dependencies",
+        "review_required_analysis_incomplete",
+        "review_required_semantic_change",
+        "review_required_dependency_change"
+      ]
+    },
+    "proof_status": { "const": "not_proved" },
+    "analysis_complete": { "type": "boolean" },
+    "permission_change_observed": { "type": "boolean" },
+    "state_or_effect_change_observed": { "type": "boolean" },
+    "dependency_change": { "type": "boolean" },
+    "all_required_gates_passed": { "type": "boolean" },
+    "unverified_dependencies_present": { "type": "boolean" },
+    "counts": {
+      "type": "object",
+      "required": [
+        "changed_files", "added_files", "removed_files", "modified_files",
+        "changed_source_files", "changed_out_of_scope_files", "changed_lockfiles",
+        "affected_properties", "changed_property_count", "permission_changes",
+        "allow_to_deny", "deny_to_allow", "state_changes", "effect_changes",
+        "verified_dependencies", "unverified_dependencies", "analysis_blockers",
+        "reproduction_commands", "required_gates", "passed_required_gates",
+        "failed_required_gates"
+      ],
+      "properties": {
+        "changed_files": { "$ref": "#/definitions/count" },
+        "added_files": { "$ref": "#/definitions/count" },
+        "removed_files": { "$ref": "#/definitions/count" },
+        "modified_files": { "$ref": "#/definitions/count" },
+        "changed_source_files": { "$ref": "#/definitions/count" },
+        "changed_out_of_scope_files": { "$ref": "#/definitions/count" },
+        "changed_lockfiles": { "$ref": "#/definitions/count" },
+        "affected_properties": { "$ref": "#/definitions/count" },
+        "changed_property_count": { "$ref": "#/definitions/count" },
+        "permission_changes": { "$ref": "#/definitions/count" },
+        "allow_to_deny": { "$ref": "#/definitions/count" },
+        "deny_to_allow": { "$ref": "#/definitions/count" },
+        "state_changes": { "$ref": "#/definitions/count" },
+        "effect_changes": { "$ref": "#/definitions/count" },
+        "verified_dependencies": { "$ref": "#/definitions/count" },
+        "unverified_dependencies": { "$ref": "#/definitions/count" },
+        "analysis_blockers": { "$ref": "#/definitions/count" },
+        "reproduction_commands": { "$ref": "#/definitions/count" },
+        "required_gates": { "$ref": "#/definitions/count" },
+        "passed_required_gates": { "$ref": "#/definitions/count" },
+        "failed_required_gates": { "$ref": "#/definitions/count" }
+      },
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "definitions": {
+    "count": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

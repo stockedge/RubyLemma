@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_phase1_corpus_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.4",
+  "case_id": "chatwoot_defect_09",
+  "reproduction_category": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "executed_at": "2026-12-17T00:52:14Z",
+  "classification": "ConfirmedDefect",
+  "conditions": {
+    "has_independent_spec": true,
+    "source_authenticity_verified": true,
+    "non_empty_search_space": true,
+    "before_violates_spec": true,
+    "after_resolves_same_counterexample": true,
+    "before_normal_control_passes": true,
+    "after_normal_control_passes": true,
+    "generated_regression_fails_before_passes_after": true
+  },
+  "specification": {
+    "spec_id": "SPEC-CHATWOOT-INBOX-09",
+    "statement": "When Email channel validation fails during inbox update, controller must render 422 and MUST NOT proceed to reauthorize_and_update_channel / mutate the persisted channel.",
+    "target": "Api::V1::Accounts::InboxesController#update"
+  },
+  "upstream_provenance": {
+    "repository": "chatwoot/chatwoot",
+    "file_path": "app/controllers/api/v1/accounts/inboxes_controller.rb",
+    "before_commit": "5d0f055461e08c93288042c9d2dd9a655913d181",
+    "after_commit": "c0f82f30413af1e0f8bcb34034a81457fbd0b2a0",
+    "license_spdx_verified": "MIT",
+    "checks": {
+      "before_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/chatwoot_defect_09/upstream/inboxes_controller_before.rb",
+        "expected_sha256": "bbd9c68d0126c5b1e2f805b5894fe082e102dc208005ae997f1269ab14c44363",
+        "actual_sha256": "bbd9c68d0126c5b1e2f805b5894fe082e102dc208005ae997f1269ab14c44363",
+        "expected_git_blob_sha": "0add3106ab007f559132c0e243309ca231f61fe8",
+        "actual_git_blob_sha": "0add3106ab007f559132c0e243309ca231f61fe8"
+      },
+      "after_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/chatwoot_defect_09/upstream/inboxes_controller_after.rb",
+        "expected_sha256": "cbf62031aaf7ab12acf6e3bdb196a290a10d8703e384bb87cd29c53fddf50e42",
+        "actual_sha256": "cbf62031aaf7ab12acf6e3bdb196a290a10d8703e384bb87cd29c53fddf50e42",
+        "expected_git_blob_sha": "42c7de228f7237c7c5d422aaa89bd0320e03c4e0",
+        "actual_git_blob_sha": "42c7de228f7237c7c5d422aaa89bd0320e03c4e0"
+      }
+    }
+  },
+  "counterexample_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-17T00:52:02Z",
+    "search_space": {
+      "domain": {
+        "type": "record",
+        "fields": {
+          "inbox_type": {
+            "type": "enum",
+            "values": [
+              "Email",
+              "WebWidget"
+            ]
+          },
+          "email_valid": {
+            "type": "bool"
+          }
+        }
+      },
+      "seed": 20261217,
+      "boundary_count": 4,
+      "random_trial_count": 2,
+      "unique_inputs_tested": 4
+    },
+    "passed_count": 1,
+    "failure_count": 3,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": {
+        "inbox_type": "Email",
+        "email_valid": false
+      },
+      "initial_size_score": 5,
+      "minimized_input": {
+        "inbox_type": "Email",
+        "email_valid": false
+      },
+      "minimized_size_score": 5,
+      "shrink_steps": 0,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": {
+        "channel_updated": true,
+        "rendered_status": "unprocessable_entity"
+      },
+      "expected": {
+        "channel_updated": false,
+        "rendered_status": "unprocessable_entity"
+      }
+    },
+    "counterexample_sha256": "f74b3d75bb93854a918febffb9b6c3bb22ba8aed1a661a5963229e7df4158fcf"
+  },
+  "after_fix_verification": {
+    "observed": {
+      "ok": true,
+      "observed": {
+        "channel_updated": false,
+        "rendered_status": "unprocessable_entity"
+      }
+    },
+    "resolved": true
+  },
+  "normal_control": {
+    "input": {
+      "inbox_type": "Email",
+      "email_valid": true
+    },
+    "expected": {
+      "channel_updated": true,
+      "rendered_status": null
+    },
+    "before_passed": true,
+    "after_passed": true
+  },
+  "generated_regression_verification": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_regression_verification",
+    "generated_test_sha256": "a4fb52fb6528776f4f887636380c154f3b418172a1addf65a4844214780ff847",
+    "before_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/chatwoot_defect_09/upstream/inboxes_controller_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "d6cc0a66a43f7087849f798fca49a54e21dcb20c08db5afbf9308a2609131c7e",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "after_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/chatwoot_defect_09/upstream/inboxes_controller_after.rb",
+      "exit_code": 0,
+      "passed": true,
+      "stdout_sha256": "cb302ae53ad20d1c7376aa78b9bc2c166b894e7dfda8670b448d7e9cea029519",
+      "stdout_summary": "1 runs, 1 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "fails_before_and_passes_after": true
+  },
+  "assurance_boundary": {
+    "execution_level": "isolated_harness_loading_verbatim_upstream_source",
+    "full_upstream_rails_app_boot": false
+  }
+}

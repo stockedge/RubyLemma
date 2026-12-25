@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evd18_runner_evidence",
+  "origin": "independent_runner",
+  "issue_id": 45,
+  "work_ids": [
+    "GAP.45.1",
+    "GAP.45.2"
+  ],
+  "run_id": "run-20261216T084823Z-ad97dfe6",
+  "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+  "environment": {
+    "label": "clean_checkout_1",
+    "ruby_version": "4.0.10",
+    "ruby_platform": "x64-mingw-ucrt"
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "rails_formal_evd18_execution_plan",
+    "issue_id": 45,
+    "work_ids": [
+      "GAP.45.1",
+      "GAP.45.2"
+    ],
+    "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+    "source_files": [
+      "lib/rails_formal/gap_45_diff_perf.rb",
+      "test/gap_45_diff_perf_test.rb",
+      "tools/gap_45_diff_perf.rb"
+    ],
+    "commands": [
+      {
+        "id": "gap_45_test",
+        "kind": "minitest",
+        "required": true,
+        "argv": [
+          "C:/Ruby40-x64/bin/ruby.exe",
+          "-w",
+          "test/gap_45_diff_perf_test.rb"
+        ],
+        "timeout_seconds": 240.0,
+        "env": {}
+      }
+    ],
+    "unmet_external_requirements": [
+      {
+        "id": "hosted_runner_perf_benchmark",
+        "owner_issue": 45,
+        "missing_dependency": "Hosted CI runner benchmark execution",
+        "unblock_condition": "Measure 20-iteration warm PR p95 on hosted runner without conflating unit tests with hosted perf"
+      }
+    ],
+    "review_status": "not_run",
+    "plan_sha256": "f9e636823d05706c487e115db7fc9e3744d3c534e34e69b70d760962f5dc7e9a"
+  },
+  "status": "verified_tests_only_unmet_external_requirements",
+  "reason": "all_required_commands_passed_but_external_requirements_unmet",
+  "unit_tests_passed": true,
+  "unmet_external_requirements": [
+    {
+      "id": "hosted_runner_perf_benchmark",
+      "owner_issue": 45,
+      "missing_dependency": "Hosted CI runner benchmark execution",
+      "unblock_condition": "Measure 20-iteration warm PR p95 on hosted runner without conflating unit tests with hosted perf"
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_45_diff_perf.rb": "2bb004284615cd77c953edc960334061af62ef15bd85a7c4392ea2c64bfe6cf6",
+    "test/gap_45_diff_perf_test.rb": "b9a9298872e15b059acbdc37d08930e5fa78b08a6d8c6b3f8db2a75868fc7256",
+    "tools/gap_45_diff_perf.rb": "67ff384aa41dd2e3699aaec0e99a312701ad991f5244ea1bad36cfbef449d888"
+  },
+  "commands": [
+    {
+      "id": "gap_45_test",
+      "kind": "minitest",
+      "required": true,
+      "argv": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "-w",
+        "test/gap_45_diff_perf_test.rb"
+      ],
+      "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+      "started_at": "2026-12-16T08:48:23.351Z",
+      "finished_at": "2026-12-16T08:49:57.693Z",
+      "duration_seconds": 94.3421,
+      "execution_status": "completed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout_log": "run-20261216T084823Z-ad97dfe6_a1_gap_45_test.stdout.log",
+      "stderr_log": "run-20261216T084823Z-ad97dfe6_a1_gap_45_test.stderr.log",
+      "stdout_sha256": "5a76f071b539c37dbdfbdafeaa00f144265c1829b0ac254a425eaebf1c26d723",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "metrics": {
+        "metric_type": "minitest",
+        "parsed": true,
+        "runs": 6,
+        "assertions": 1820,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "outcome": "passed"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "runs": 6,
+    "assertions": 1820,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "run-20261216T084823Z-ad97dfe6",
+      "recorded_at": "2026-12-16T08:49:57.699Z",
+      "status": "verified_tests_only_unmet_external_requirements",
+      "reason": "all_required_commands_passed_but_external_requirements_unmet",
+      "commands": [
+        {
+          "id": "gap_45_test",
+          "kind": "minitest",
+          "required": true,
+          "argv": [
+            "C:/Ruby40-x64/bin/ruby.exe",
+            "-w",
+            "test/gap_45_diff_perf_test.rb"
+          ],
+          "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+          "started_at": "2026-12-16T08:48:23.351Z",
+          "finished_at": "2026-12-16T08:49:57.693Z",
+          "duration_seconds": 94.3421,
+          "execution_status": "completed",
+          "exit_code": 0,
+          "signal": null,
+          "error": null,
+          "stdout_log": "run-20261216T084823Z-ad97dfe6_a1_gap_45_test.stdout.log",
+          "stderr_log": "run-20261216T084823Z-ad97dfe6_a1_gap_45_test.stderr.log",
+          "stdout_sha256": "5a76f071b539c37dbdfbdafeaa00f144265c1829b0ac254a425eaebf1c26d723",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "metrics": {
+            "metric_type": "minitest",
+            "parsed": true,
+            "runs": 6,
+            "assertions": 1820,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  },
+  "signature": {
+    "algorithm": "HMAC-SHA256",
+    "key_id": "evd18-independent-runner-local-v1",
+    "origin": "independent_runner",
+    "payload_sha256": "513f6b773a703aaa756db8017de086905bfc769de7bc47f81ab900cb11fb2768",
+    "hmac_sha256": "0932295c62978630e93936ee1b1a63987bee2cd2753cd7508bbcb412140e06ee"
+  }
+}

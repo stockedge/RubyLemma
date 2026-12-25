@@ -1,0 +1,331 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_property_registry",
+  "application": "neutral_sample_leave_app",
+  "properties": [
+    {
+      "id": "crud_request_create",
+      "description": "Creating a request persists the submitted fields and returns the new row.",
+      "risks": { "crud": "low" },
+      "methods": { "normal_test": "passed" },
+      "method_evidence": {
+        "normal_test": {
+          "method_kind": "normal_test",
+          "property_id": "crud_request_create",
+          "execution_id": "exec-crud-normal-1",
+          "path": "test/fixtures/pbt/leave_balance.rb",
+          "artifact_sha256": "bfb428cad57db083b14d4b9ceecce7dafc7e19c67e59938c2ed8cc73ec9f3af0",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_crud_request_create",
+          "test_name": "test_crud_request_create",
+          "runs": 1,
+          "assertions": 3,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "result": "passed"
+        }
+      },
+      "out_of_scope": ["pbt", "model_check", "theorem", "contract_test", "differential"]
+    },
+    {
+      "id": "calculation_leave_balance",
+      "description": "The remaining balance is total minus approved usage and never negative.",
+      "risks": { "computation": "high" },
+      "methods": {
+        "normal_test": "passed",
+        "theorem": "passed"
+      },
+      "method_evidence": {
+        "normal_test": {
+          "method_kind": "normal_test",
+          "property_id": "calculation_leave_balance",
+          "execution_id": "exec-calc-normal-1",
+          "path": "test/fixtures/pbt/leave_balance.rb",
+          "artifact_sha256": "bfb428cad57db083b14d4b9ceecce7dafc7e19c67e59938c2ed8cc73ec9f3af0",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_calculation_leave_balance",
+          "test_name": "test_calculation_leave_balance",
+          "runs": 1,
+          "assertions": 4,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "result": "passed"
+        },
+        "theorem": {
+          "method_kind": "theorem",
+          "property_id": "calculation_leave_balance",
+          "execution_id": "exec-calc-thm-1",
+          "path": "Rails/LeaveApproval.lean",
+          "artifact_sha256": "e48ce2b2278d2e655133184610ecf95f800696f3ad43cb9ef805d49a7d67ef9b",
+          "command": "lake env lean test/verify_proofs.lean",
+          "theorem_name": "Rails.LeaveApproval.leave_balance_nonnegative",
+          "statement": "used <= total -> total - used >= 0",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "lean_verified": true,
+          "result": "passed"
+        }
+      },
+      "out_of_scope": ["contract_test"]
+    },
+    {
+      "id": "authorization_manager_approval",
+      "description": "Only a manager in the same department may approve; nobody approves their own request.",
+      "risks": { "authorization": "high", "approval": "high" },
+      "methods": {
+        "normal_test": "passed",
+        "pbt": "passed",
+        "model_check": "passed"
+      },
+      "method_evidence": {
+        "normal_test": {
+          "method_kind": "normal_test",
+          "property_id": "authorization_manager_approval",
+          "execution_id": "exec-auth-normal-1",
+          "path": "test/fixtures/pbt/leave_balance.rb",
+          "artifact_sha256": "bfb428cad57db083b14d4b9ceecce7dafc7e19c67e59938c2ed8cc73ec9f3af0",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_authorization_manager_approval",
+          "test_name": "test_authorization_manager_approval",
+          "runs": 1,
+          "assertions": 5,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "result": "passed"
+        },
+        "pbt": {
+          "method_kind": "pbt",
+          "property_id": "authorization_manager_approval",
+          "execution_id": "exec-auth-pbt-1",
+          "path": "test/fixtures/pbt/generated_leave_authorization_test.rb",
+          "artifact_sha256": "8909e8b04b891ef2369fc9ccef83f0cd0acdf2b4fd451976b64a8d4015118182",
+          "command": "ruby -w test/fixtures/pbt/generated_leave_authorization_test.rb",
+          "trials": 200,
+          "accepted": 180,
+          "failures": 0,
+          "seed": 42,
+          "result": "passed"
+        },
+        "model_check": {
+          "method_kind": "model_check",
+          "property_id": "authorization_manager_approval",
+          "execution_id": "exec-auth-mc-1",
+          "path": "test/fixtures/quint/counterexample_minimizer.qnt",
+          "artifact_sha256": "7c276864ed38d16bb82768a11172237a36fe03a6eea32ca88112c7beb2bbc4f2",
+          "model_sha256": "7c276864ed38d16bb82768a11172237a36fe03a6eea32ca88112c7beb2bbc4f2",
+          "property_name": "manager_same_department_inv",
+          "states_explored": 128,
+          "execution_status": "completed",
+          "scope": "exhaustive",
+          "command": "quint verify rails_example/quint/rails_core.qnt --invariant=manager_same_department_inv",
+          "result": "passed"
+        }
+      },
+      "allowed_gaps": ["theorem"],
+      "gap_rationale": ["the theorem statement is still an assumption in the independent specification review"]
+    },
+    {
+      "id": "isolation_department_scope",
+      "description": "A user cannot observe requests from another department.",
+      "risks": { "isolation": "high" },
+      "methods": {
+        "normal_test": "passed"
+      },
+      "method_evidence": {
+        "normal_test": {
+          "method_kind": "normal_test",
+          "property_id": "isolation_department_scope",
+          "execution_id": "exec-iso-normal-1",
+          "path": "test/fixtures/pbt/leave_balance.rb",
+          "artifact_sha256": "bfb428cad57db083b14d4b9ceecce7dafc7e19c67e59938c2ed8cc73ec9f3af0",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_isolation_department_scope",
+          "test_name": "test_isolation_department_scope",
+          "runs": 1,
+          "assertions": 3,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "result": "passed"
+        }
+      },
+      "out_of_scope": ["theorem", "contract_test", "differential"]
+    },
+    {
+      "id": "approval_replay_idempotent",
+      "description": "Replaying an approval with the same key does not consume the balance twice.",
+      "risks": { "approval": "high" },
+      "methods": {
+        "normal_test": "passed",
+        "pbt": "passed",
+        "model_check": "passed"
+      },
+      "method_evidence": {
+        "normal_test": {
+          "method_kind": "normal_test",
+          "property_id": "approval_replay_idempotent",
+          "execution_id": "exec-replay-normal-1",
+          "path": "test/fixtures/pbt/leave_balance.rb",
+          "artifact_sha256": "bfb428cad57db083b14d4b9ceecce7dafc7e19c67e59938c2ed8cc73ec9f3af0",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_approval_replay_idempotent",
+          "test_name": "test_approval_replay_idempotent",
+          "runs": 1,
+          "assertions": 4,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "result": "passed"
+        },
+        "pbt": {
+          "method_kind": "pbt",
+          "property_id": "approval_replay_idempotent",
+          "execution_id": "exec-replay-pbt-1",
+          "path": "test/fixtures/pbt/generated_leave_balance_test.rb",
+          "artifact_sha256": "1ebf9bb5748e8ebe868b7c95512c8f50730ab3662769dd982b3c3308a3c6c6db",
+          "command": "ruby -w test/fixtures/pbt/generated_leave_balance_test.rb",
+          "trials": 200,
+          "accepted": 195,
+          "failures": 0,
+          "seed": 7,
+          "result": "passed"
+        },
+        "model_check": {
+          "method_kind": "model_check",
+          "property_id": "approval_replay_idempotent",
+          "execution_id": "exec-replay-mc-1",
+          "path": "test/fixtures/quint/counterexample_minimizer.qnt",
+          "artifact_sha256": "7c276864ed38d16bb82768a11172237a36fe03a6eea32ca88112c7beb2bbc4f2",
+          "model_sha256": "7c276864ed38d16bb82768a11172237a36fe03a6eea32ca88112c7beb2bbc4f2",
+          "property_name": "replay_idempotent_inv",
+          "states_explored": 64,
+          "execution_status": "completed",
+          "scope": "exhaustive",
+          "command": "quint verify rails_example/quint/rails_core.qnt --invariant=replay_idempotent_inv",
+          "result": "passed"
+        }
+      },
+      "out_of_scope": ["theorem", "contract_test", "differential"]
+    },
+    {
+      "id": "synchronization_retry_duplicate",
+      "description": "A duplicate delivery after a retry is recognized by its idempotency key.",
+      "risks": { "synchronization": "high" },
+      "methods": {
+        "normal_test": "passed",
+        "model_check": "passed"
+      },
+      "method_evidence": {
+        "normal_test": {
+          "method_kind": "normal_test",
+          "property_id": "synchronization_retry_duplicate",
+          "execution_id": "exec-sync-normal-1",
+          "path": "test/fixtures/pbt/leave_balance.rb",
+          "artifact_sha256": "bfb428cad57db083b14d4b9ceecce7dafc7e19c67e59938c2ed8cc73ec9f3af0",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_synchronization_retry_duplicate",
+          "test_name": "test_synchronization_retry_duplicate",
+          "runs": 1,
+          "assertions": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "result": "passed"
+        },
+        "model_check": {
+          "method_kind": "model_check",
+          "property_id": "synchronization_retry_duplicate",
+          "execution_id": "exec-sync-mc-1",
+          "path": "test/fixtures/quint/counterexample_minimizer.qnt",
+          "artifact_sha256": "7c276864ed38d16bb82768a11172237a36fe03a6eea32ca88112c7beb2bbc4f2",
+          "model_sha256": "7c276864ed38d16bb82768a11172237a36fe03a6eea32ca88112c7beb2bbc4f2",
+          "property_name": "retry_duplicate_inv",
+          "states_explored": 32,
+          "execution_status": "completed",
+          "scope": "bounded",
+          "command": "quint verify rails_example/quint/rails_core.qnt --invariant=retry_duplicate_inv",
+          "result": "passed"
+        }
+      },
+      "out_of_scope": ["pbt", "theorem", "contract_test", "differential"]
+    },
+    {
+      "id": "concurrency_double_approval",
+      "description": "Two concurrent approvals cannot both consume the same balance.",
+      "risks": { "concurrency": "high", "isolation": "high" },
+      "methods": {
+        "normal_test": "passed"
+      },
+      "method_evidence": {
+        "normal_test": {
+          "method_kind": "normal_test",
+          "property_id": "concurrency_double_approval",
+          "execution_id": "exec-conc-normal-1",
+          "path": "test/fixtures/pbt/leave_balance.rb",
+          "artifact_sha256": "bfb428cad57db083b14d4b9ceecce7dafc7e19c67e59938c2ed8cc73ec9f3af0",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_concurrency_double_approval",
+          "test_name": "test_concurrency_double_approval",
+          "runs": 1,
+          "assertions": 3,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "result": "passed"
+        }
+      },
+      "allowed_gaps": ["model_check"],
+      "gap_rationale": ["the neutral fixture records the concurrency model as an external assumption"],
+      "out_of_scope": ["pbt", "theorem", "contract_test", "differential"]
+    },
+    {
+      "id": "dependency_strict_nat_boundary",
+      "description": "The strict natural-number dependency rejects negatives, non-digits, and values above the maximum.",
+      "risks": { "dependency_boundary": "high" },
+      "methods": {
+        "normal_test": "passed",
+        "contract_test": "passed",
+        "differential": "passed"
+      },
+      "method_evidence": {
+        "normal_test": {
+          "method_kind": "normal_test",
+          "property_id": "dependency_strict_nat_boundary",
+          "execution_id": "exec-dep-normal-1",
+          "path": "test/fixtures/pbt/leave_balance.rb",
+          "artifact_sha256": "bfb428cad57db083b14d4b9ceecce7dafc7e19c67e59938c2ed8cc73ec9f3af0",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_dependency_strict_nat_boundary",
+          "test_name": "test_dependency_strict_nat_boundary",
+          "runs": 1,
+          "assertions": 6,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "result": "passed"
+        },
+        "contract_test": {
+          "method_kind": "contract_test",
+          "property_id": "dependency_strict_nat_boundary",
+          "execution_id": "exec-dep-contract-1",
+          "path": "test/fixtures/pbt/leave_balance_contract.json",
+          "artifact_sha256": "28276a2d4a9ff325efc308441a512a2d7a69f3b0562005ad3f074e98ecb91441",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_dependency_contract",
+          "cases_executed": 12,
+          "failures": 0,
+          "result": "passed"
+        },
+        "differential": {
+          "method_kind": "differential",
+          "property_id": "dependency_strict_nat_boundary",
+          "execution_id": "exec-dep-diff-1",
+          "path": "test/fixtures/pbt/leave_balance_contract.json",
+          "artifact_sha256": "28276a2d4a9ff325efc308441a512a2d7a69f3b0562005ad3f074e98ecb91441",
+          "command": "ruby -w test/verification_portfolio_test.rb -n test_dependency_differential",
+          "cases_executed": 50,
+          "disagreements": 0,
+          "failures": 0,
+          "result": "passed"
+        }
+      },
+      "out_of_scope": ["pbt", "theorem", "model_check"]
+    }
+  ],
+  "limitations": [
+    "This is a neutral sample application registry for the verification planner, not a claim about a production application."
+  ]
+}

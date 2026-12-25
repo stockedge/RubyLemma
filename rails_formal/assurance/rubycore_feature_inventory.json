@@ -1,0 +1,696 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_rubycore_feature_inventory",
+  "source_snapshot": "vendor/ruby-lean/SOURCE_SNAPSHOT.json",
+  "axes": [
+    "grammar",
+    "semantics",
+    "proof",
+    "measured"
+  ],
+  "denominator": {
+    "unit": "feature",
+    "feature_count": 27,
+    "axes_per_feature": 4,
+    "unsupported_boundary_count": 10,
+    "candidate_feature_count": 37,
+    "note": "File-level decoder coverage is not used as the denominator. Supported features and explicitly fail-closed unsupported boundaries are counted separately; every axis has an explicit status."
+  },
+  "resource_limits": {
+    "timeout_seconds": 20,
+    "fuel": 1000000,
+    "note": "A timeout or fuel exhaustion blocks the feature and is never counted as matched."
+  },
+  "features": [
+    {
+      "id": "local_variables_and_assignment",
+      "grammar": [
+        "LocalVariableWriteNode",
+        "LocalVariableOperatorWriteNode",
+        "LocalVariableReadNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Machine"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/local_variables.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_local_variables.rb"
+      ]
+    },
+    {
+      "id": "conditionals_and_booleans",
+      "grammar": [
+        "IfNode",
+        "UnlessNode",
+        "AndNode",
+        "OrNode",
+        "TrueNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/conditionals.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_conditionals.rb"
+      ]
+    },
+    {
+      "id": "method_dispatch",
+      "grammar": [
+        "CallNode",
+        "DefNode",
+        "SelfNode",
+        "ClassNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/dispatch.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_dispatch.rb"
+      ]
+    },
+    {
+      "id": "blocks",
+      "grammar": [
+        "BlockNode",
+        "BlockArgumentNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.BlockPass",
+        "RubyCore.Interp.Dispatch"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/blocks.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_blocks.rb"
+      ]
+    },
+    {
+      "id": "keyword_arguments",
+      "grammar": [
+        "KeywordHashNode",
+        "AssocNode",
+        "RequiredKeywordParameterNode",
+        "DefNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Support"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/keyword_args.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_keyword_args.rb"
+      ]
+    },
+    {
+      "id": "exceptions",
+      "grammar": [
+        "BeginNode",
+        "RescueNode",
+        "CallNode",
+        "LocalVariableTargetNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Interp.Construct"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/exceptions.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_exceptions.rb"
+      ]
+    },
+    {
+      "id": "mutable_state",
+      "grammar": [
+        "InstanceVariableWriteNode",
+        "InstanceVariableReadNode",
+        "InstanceVariableOperatorWriteNode",
+        "BlockNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Heap",
+        "RubyCore.Interp.Mutation"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/mutable_state.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_mutable_state.rb"
+      ]
+    },
+    {
+      "id": "inheritance_and_super",
+      "grammar": [
+        "ClassNode",
+        "ForwardingSuperNode",
+        "DefNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Kont"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/inheritance.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_inheritance.rb"
+      ]
+    },
+    {
+      "id": "strings_unicode_and_collections",
+      "grammar": [
+        "StringNode",
+        "ArrayNode",
+        "HashNode",
+        "AssocNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Strings",
+        "RubyCore.Builtins.Collections",
+        "RubyCore.Generated.Unicode"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/strings_collections.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_strings_collections.rb"
+      ]
+    },
+    {
+      "id": "dynamic_dispatch_and_send",
+      "grammar": [
+        "CallNode",
+        "SymbolNode",
+        "DefNode",
+        "InterpolatedStringNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Send",
+        "RubyCore.Interp.Dispatch"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/dynamic_dispatch.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_dynamic_dispatch.rb"
+      ]
+    },
+    {
+      "id": "method_missing",
+      "grammar": [
+        "DefNode",
+        "RestParameterNode",
+        "InterpolatedStringNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Support"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/method_missing.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_method_missing.rb"
+      ]
+    },
+    {
+      "id": "blocks_yield_and_block_given",
+      "grammar": [
+        "YieldNode",
+        "BlockNode",
+        "IfNode",
+        "ElseNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.BlockPass",
+        "RubyCore.Interp.Kont"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/blocks_yield.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_blocks_yield.rb"
+      ]
+    },
+    {
+      "id": "procs_and_lambdas",
+      "grammar": [
+        "LambdaNode",
+        "BlockArgumentNode",
+        "BlockNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Objects",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/procs_lambdas.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_procs_lambdas.rb"
+      ]
+    },
+    {
+      "id": "keyword_defaults_and_splat",
+      "grammar": [
+        "OptionalKeywordParameterNode",
+        "KeywordRestParameterNode",
+        "KeywordHashNode",
+        "AssocNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Dispatch",
+        "RubyCore.Interp.Support"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/keyword_defaults_splat.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_keyword_defaults_splat.rb"
+      ]
+    },
+    {
+      "id": "exception_ensure_and_retry",
+      "grammar": [
+        "BeginNode",
+        "RescueNode",
+        "EnsureNode",
+        "RetryNode",
+        "IfNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Interp.Construct"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/exception_retry_ensure.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_exception_retry_ensure.rb"
+      ]
+    },
+    {
+      "id": "custom_exception_classes",
+      "grammar": [
+        "ClassNode",
+        "BeginNode",
+        "RescueNode",
+        "ElseNode",
+        "EnsureNode",
+        "LocalVariableTargetNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Objects",
+        "RubyCore.Interp.Construct"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/custom_exceptions.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_custom_exceptions.rb"
+      ]
+    },
+    {
+      "id": "collection_mutation",
+      "grammar": [
+        "ArrayNode",
+        "HashNode",
+        "AssocNode",
+        "CallNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Collections",
+        "RubyCore.Interp.Mutation"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/collection_mutation.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_collection_mutation.rb"
+      ]
+    },
+    {
+      "id": "modules_and_mixins",
+      "grammar": [
+        "ModuleNode",
+        "ClassNode",
+        "CallNode",
+        "DefNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Modules",
+        "RubyCore.Interp.Dispatch"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/modules_and_mixins.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_modules.rb"
+      ]
+    },
+    {
+      "id": "nested_classes_and_constants",
+      "grammar": [
+        "ClassNode",
+        "ConstantWriteNode",
+        "ConstantPathNode",
+        "ConstantReadNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Construct",
+        "RubyCore.Builtins.Modules"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/nested_classes_constants.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_nested_classes_constants.rb"
+      ]
+    },
+    {
+      "id": "attribute_accessors_and_visibility",
+      "grammar": [
+        "ClassNode",
+        "CallNode",
+        "CallOperatorWriteNode",
+        "InstanceVariableOperatorWriteNode",
+        "DefNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Objects",
+        "RubyCore.Interp.Mutation"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/attribute_accessors_visibility.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_attribute_accessors_visibility.rb"
+      ]
+    },
+    {
+      "id": "comparable_protocol",
+      "grammar": [
+        "ClassNode",
+        "CallNode",
+        "DefNode",
+        "ConstantReadNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Objects",
+        "RubyCore.Builtins.Numerics"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/comparable_protocol.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_comparable_protocol.rb"
+      ]
+    },
+    {
+      "id": "case_when",
+      "grammar": [
+        "CaseNode",
+        "WhenNode",
+        "ElseNode",
+        "ConstantReadNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/case_when.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_case_when.rb"
+      ]
+    },
+    {
+      "id": "integer_division_and_modulo",
+      "grammar": [
+        "CallNode",
+        "ArrayNode",
+        "IntegerNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Numerics",
+        "RubyCore.Interp.Send"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/integer_division_modulo.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_integer_division_modulo.rb"
+      ]
+    },
+    {
+      "id": "multiple_assignment",
+      "grammar": [
+        "MultiWriteNode",
+        "LocalVariableTargetNode",
+        "ArrayNode"
+      ],
+      "semantics": [
+        "RubyCore.Interp.Kont",
+        "RubyCore.Machine"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/multiple_assignment.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_multiple_assignment.rb"
+      ]
+    },
+    {
+      "id": "string_interpolation",
+      "grammar": [
+        "InterpolatedStringNode",
+        "EmbeddedStatementsNode",
+        "CallNode",
+        "StringNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Strings",
+        "RubyCore.Generated.Unicode"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/string_interpolation.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_string_interpolation.rb"
+      ]
+    },
+    {
+      "id": "enumerable_chains",
+      "grammar": [
+        "BlockNode",
+        "BlockParametersNode",
+        "CallNode",
+        "ArrayNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Collections",
+        "RubyCore.Interp.BlockPass"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/enumerable_chains.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/negative_enumerable_chains.rb"
+      ]
+    },
+    {
+      "id": "modeled_stdlib_require",
+      "grammar": [
+        "CallNode",
+        "ConstantReadNode",
+        "ArrayNode",
+        "StringNode"
+      ],
+      "semantics": [
+        "RubyCore.Builtins.Modules",
+        "RubyCore.Interp.Require"
+      ],
+      "proof": "unproved_against_mri",
+      "proof_evidence": [],
+      "measured": "fixture_present",
+      "fixtures": [
+        "test/fixtures/rubycore/features/modeled_stdlib_require.rb"
+      ],
+      "negative_fixtures": [
+        "test/fixtures/rubycore/features/unsupported_require.rb"
+      ]
+    }
+  ],
+  "unsupported_boundaries": [
+    {
+      "id": "eval_of_string",
+      "reason": "RubyCore rejects runtime string evaluation; the rejected program is accepted by CRuby.",
+      "fixture": "test/fixtures/rubycore/boundaries/eval_of_string.rb",
+      "expected_cruby": "accepted"
+    },
+    {
+      "id": "backtick_process",
+      "reason": "RubyCore rejects backtick command execution; CRuby spawns a process.",
+      "fixture": "test/fixtures/rubycore/boundaries/backtick_process.rb",
+      "expected_cruby": "accepted"
+    },
+    {
+      "id": "threads",
+      "reason": "RubyCore has no Thread model; CRuby executes the thread.",
+      "fixture": "test/fixtures/rubycore/boundaries/threads.rb",
+      "expected_cruby": "accepted"
+    },
+    {
+      "id": "fibers",
+      "reason": "RubyCore has no Fiber model; CRuby resumes the fiber.",
+      "fixture": "test/fixtures/rubycore/boundaries/fibers.rb",
+      "expected_cruby": "accepted"
+    },
+    {
+      "id": "clock_reads",
+      "reason": "RubyCore rejects wall-clock reads; CRuby returns the current time.",
+      "fixture": "test/fixtures/rubycore/boundaries/clock_reads.rb",
+      "expected_cruby": "accepted"
+    },
+    {
+      "id": "randomness",
+      "reason": "RubyCore rejects srand/rand; CRuby produces seeded pseudo-random output.",
+      "fixture": "test/fixtures/rubycore/boundaries/randomness.rb",
+      "expected_cruby": "accepted"
+    },
+    {
+      "id": "filesystem_io",
+      "reason": "RubyCore gates File.read through its empty VFS; CRuby reads the checkout.",
+      "fixture": "test/fixtures/rubycore/boundaries/filesystem_io.rb",
+      "expected_cruby": "accepted"
+    },
+    {
+      "id": "process_control",
+      "reason": "RubyCore rejects exit; CRuby terminates with status 0.",
+      "fixture": "test/fixtures/rubycore/boundaries/process_control.rb",
+      "expected_cruby": "accepted"
+    },
+    {
+      "id": "native_marshalling",
+      "reason": "RubyCore has no Marshal model; CRuby serializes the value.",
+      "fixture": "test/fixtures/rubycore/boundaries/native_marshalling.rb",
+      "expected_cruby": "accepted"
+    },
+    {
+      "id": "require_unmodeled_library",
+      "reason": "RubyCore rejects requires of unmodeled gems such as socket; CRuby loads them.",
+      "fixture": "test/fixtures/rubycore/boundaries/require_unmodeled_library.rb",
+      "expected_cruby": "accepted"
+    }
+  ],
+  "proof_boundary": {
+    "integer_bridge": {
+      "module": "RubyLeanBridge.ScalarBool",
+      "status": "proved_restricted_subset",
+      "note": "Arithmetic/ScalarBool bridge theorems do not cover arbitrary Ruby syntax or MRI dispatch."
+    },
+    "general_cesk": "unproved_against_mri",
+    "note": "The proof axis records the strongest checked claim per feature. A dynamic feature is unproved against MRI even when its fixture matches CRuby."
+  }
+}

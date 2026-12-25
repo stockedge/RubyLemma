@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-authorization",
+  "application_revision": "neutral-fixture-v1",
+  "method": "model",
+  "mode": "with_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "z3",
+    "version": "z3 5.1.0"
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--seed",
+    "20261208",
+    "--seed",
+    "20261209",
+    "--output",
+    "external_evaluations/neutral_matrix"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/authorization.rb",
+    "path": "test/fixtures/evaluation/neutral/authorization.rb",
+    "sha256": "48a9558a92cb576551cfe97cdd26c4f38a5728ffff38982aa5cce16d0f69f7c8"
+  },
+  "holdout": {
+    "id": "neutral-authorization-holdout",
+    "sha256": "f38ecbfd35f0494e83660ee99cbf869a69898f82e77b234011613bffa1784882"
+  },
+  "mutants": [
+    "auth-m1",
+    "auth-m2",
+    "auth-m3"
+  ],
+  "runs": [
+    {
+      "seed": 20261208,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "05eb88baa60f4d31f01565e63d2b34752e98a6d35185524b084e0f17f4aaa659",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    },
+    {
+      "seed": 20261209,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "05eb88baa60f4d31f01565e63d2b34752e98a6d35185524b084e0f17f4aaa659",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    }
+  ],
+  "result_sha256": "04122622d6119f0d774ba899c793ea7f5aa97051c5acfb0bb72c7fdca9a26abc"
+}

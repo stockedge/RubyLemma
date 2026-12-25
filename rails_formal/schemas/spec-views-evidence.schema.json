@@ -1,0 +1,236 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "title": "RailsFormal specification views evidence report (Issue #39 RF39.W3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "issue_id",
+    "task_id",
+    "feature_id",
+    "criteria",
+    "related_issues",
+    "status",
+    "reason",
+    "generated_at",
+    "repository",
+    "tool_versions",
+    "bindings",
+    "inputs",
+    "artifacts",
+    "canonical_json",
+    "independent_expectations_check",
+    "observations",
+    "execution",
+    "proof",
+    "criterion_status",
+    "limitations",
+    "issues"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_spec_views_evidence" },
+    "issue_id": { "const": 39 },
+    "task_id": { "const": "RF39.W3" },
+    "feature_id": { "const": "RF.39.C1" },
+    "criteria": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "related_issues": { "type": "array", "items": { "type": "string", "pattern": "^#[0-9]+$" } },
+    "status": { "enum": ["valid", "invalid", "not_executed"] },
+    "reason": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "repository": {
+      "type": "object",
+      "required": ["commit", "commit_verification", "working_tree_dirty"],
+      "properties": {
+        "commit": { "type": ["string", "null"] },
+        "commit_verification": {
+          "type": "object",
+          "required": ["status", "method"],
+          "properties": { "status": { "enum": ["valid", "invalid"] }, "method": { "type": "string" } }
+        },
+        "working_tree_dirty": { "type": "boolean" },
+        "dirty_path_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "tool_versions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    },
+    "bindings": {
+      "type": "object",
+      "required": ["targets", "independent_expectations", "related_issues", "criteria"],
+      "properties": {
+        "targets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "exists", "sha256"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "exists": { "type": "boolean" },
+                "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+              }
+            }
+          }
+        },
+        "independent_expectations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "path", "sha256", "generated_by_implementation"],
+            "properties": {
+              "id": { "type": "string" },
+              "path": { "type": "string" },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "origin": { "type": "string" },
+              "generated_by_implementation": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["artifacts", "input_artifact_hashes"],
+      "properties": {
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["path", "sha256", "bytes"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "bytes": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["output_artifacts", "output_artifact_hashes"],
+      "properties": {
+        "output_artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["role", "name", "path", "sha256", "bytes"],
+            "properties": {
+              "role": { "type": "string" },
+              "name": { "type": "string" },
+              "path": { "type": "string" },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "bytes": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "canonical_json": {
+      "type": "object",
+      "required": ["status", "canonical_json_sha256", "deterministic_rerender", "checks"],
+      "properties": {
+        "status": { "enum": ["passed", "failed"] },
+        "canonical_json_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "deterministic_rerender": { "type": "boolean" },
+        "checks": { "type": "array" }
+      }
+    },
+    "independent_expectations_check": {
+      "type": "object",
+      "required": ["status", "checks", "mismatches", "empty_domains"],
+      "properties": {
+        "status": { "enum": ["passed", "failed"] },
+        "checks": { "type": "array" },
+        "mismatches": { "type": "array", "items": { "type": "string" } },
+        "empty_domains": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "required": [
+        "permission_question_count",
+        "permission_action_count",
+        "permission_actor_count",
+        "permission_outcome_counts",
+        "transition_question_count",
+        "transition_answer_counts",
+        "all_answers_have_source",
+        "empty_domains",
+        "self_declared_promotions"
+      ],
+      "properties": {
+        "permission_question_count": { "type": "integer", "minimum": 1 },
+        "permission_action_count": { "type": "integer", "minimum": 1 },
+        "permission_actor_count": { "type": "integer", "minimum": 1 },
+        "permission_outcome_counts": { "type": "object" },
+        "transition_question_count": { "type": "integer", "minimum": 1 },
+        "transition_answer_counts": { "type": "object" },
+        "all_answers_have_source": { "type": "boolean" },
+        "empty_domains": { "type": "array", "maxItems": 0 },
+        "self_declared_promotions": { "type": "array", "maxItems": 0 }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": ["mode", "all_executed", "all_passed", "commands", "status"],
+      "properties": {
+        "mode": { "enum": ["executed", "not_run"] },
+        "all_executed": { "type": "boolean" },
+        "all_passed": { "type": "boolean" },
+        "status": { "enum": ["passed", "failed", "not_executed"] },
+        "commands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "command", "exit_code", "status", "stdout_sha256", "stderr_sha256"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "command": { "type": "array", "items": { "type": "string" } },
+              "exit_code": { "type": ["integer", "null"] },
+              "status": { "enum": ["passed", "failed", "not_run", "timeout", "unknown"] },
+              "timed_out": { "type": "boolean" },
+              "timeout_seconds": { "type": ["integer", "null"], "minimum": 1 },
+              "stdout_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+              "stderr_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+              "test_summary": {
+                "type": ["object", "null"],
+                "properties": {
+                  "runs": { "type": "integer", "minimum": 0 },
+                  "assertions": { "type": "integer", "minimum": 0 },
+                  "failures": { "type": "integer", "minimum": 0 },
+                  "errors": { "type": "integer", "minimum": 0 },
+                  "skips": { "type": "integer", "minimum": 0 }
+                },
+                "required": ["runs", "assertions", "failures", "errors", "skips"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "proof": {
+      "type": "object",
+      "required": ["proof_status", "theorems", "assumptions", "tcb", "unmet"],
+      "properties": {
+        "proof_status": { "enum": ["not_proved"] },
+        "theorems": { "type": "array" },
+        "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "tcb": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "unmet": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "criterion_status": { "type": "object" },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "issues": { "type": "array", "items": { "type": "string" } }
+  }
+}

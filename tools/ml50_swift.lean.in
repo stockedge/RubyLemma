@@ -1,0 +1,38 @@
+import ML50.Swift
+open ML50.ExtendedIR.Swift
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms trap_iff
+#print axioms no_trap
+#print axioms wrap_bounds
+#print axioms copy_and_share
+#print axioms frame
+#print axioms role_difference
+#print axioms nil_exit
+#check source_matches
+#check trap_iff
+#check no_trap
+#check wrap_bounds
+#check copy_and_share
+#check frame
+#check role_difference
+#check nil_exit
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [k,x,y] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid Swift input")
+    let role ← match k with
+      | "0" => pure (none : Option Role)
+      | "1" => pure (some Role.member)
+      | "2" => pure (some Role.reviewer)
+      | _ => throw (IO.userError "invalid role")
+    let a := x.toInt!
+    let b := y.toInt!
+    IO.println (decideRequest lowered role a b ++ " " ++ ((add a b).map toString).getD "trap")

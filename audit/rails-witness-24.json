@@ -1,0 +1,135 @@
+{
+  "candidates": {
+    "policy": "LeavePolicy",
+    "predicate": "approve?",
+    "pair": "unseen role",
+    "left": "(same_department and (actor_role == \"manager\"))",
+    "right": "((same_department and (actor_role == \"manager\"))) or (actor_role == \"admin\" and not(same_actor) and not(same_department))"
+  },
+  "observations": [
+    {
+      "values": {
+        "actor_role": "\"manager\"",
+        "same_department": "true",
+        "same_actor": "false",
+        "allowed": "true",
+        "requested_days": "2",
+        "leave_used": "2",
+        "annual_leave_total": "10"
+      },
+      "result": true,
+      "example": "obs-manager-same"
+    },
+    {
+      "values": {
+        "actor_role": "\"manager\"",
+        "same_department": "false",
+        "same_actor": "false",
+        "allowed": "false",
+        "requested_days": "2",
+        "leave_used": "0",
+        "annual_leave_total": "10"
+      },
+      "result": false,
+      "example": "obs-manager-other"
+    },
+    {
+      "values": {
+        "actor_role": "\"member\"",
+        "same_department": "true",
+        "same_actor": "false",
+        "allowed": "false",
+        "requested_days": "2",
+        "leave_used": "0",
+        "annual_leave_total": "10"
+      },
+      "result": false,
+      "example": "obs-member-same"
+    },
+    {
+      "values": {
+        "actor_role": "\"member\"",
+        "same_department": "true",
+        "same_actor": "true",
+        "allowed": "false",
+        "requested_days": "2",
+        "leave_used": "0",
+        "annual_leave_total": "10"
+      },
+      "result": false,
+      "example": "obs-self-member"
+    },
+    {
+      "values": {
+        "actor_role": "\"admin\"",
+        "same_department": "false",
+        "same_actor": "false",
+        "allowed": "true",
+        "requested_days": "2",
+        "leave_used": "2",
+        "annual_leave_total": "10"
+      },
+      "result": true
+    }
+  ],
+  "regression": {
+    "schema_version": 2,
+    "kind": "rails_formal_witness_regression",
+    "policy": "LeavePolicy",
+    "predicate": "approve?",
+    "pair": "unseen role",
+    "witness": {
+      "same_department": false,
+      "actor_role": "<value not seen in observations>",
+      "same_actor": false
+    },
+    "row_values": {
+      "actor_role": "\"admin\"",
+      "same_department": "false",
+      "same_actor": "false",
+      "allowed": "true",
+      "requested_days": "2",
+      "leave_used": "2",
+      "annual_leave_total": "10"
+    },
+    "expected_result": true,
+    "new_observation": true,
+    "implementation_digest": null,
+    "trace": {
+      "same_actor": false,
+      "same_department": false,
+      "id": "generated-gap",
+      "action": "approve",
+      "actor_role": "admin"
+    },
+    "digests": {
+      "smt_script_sha256": "22453294c05567d598edcbfcf0f5e1c1670effe9414fdeee39993bf2efdd5833",
+      "witness_sha256": "69af21e2f96b749b7b09fa9bd33c1ff96165c942f6f7be31ca98a797ee1d7e35",
+      "row_values_sha256": "9ab17e41b1c50c8c1923fefd522eaa0683399192f2b1dd732de0635ee1beef51",
+      "implementation_sha256": null,
+      "trace_sha256": "c696215814b1d5b78ef11c4581b5b7c1e3611384fb7214d38cec910889a9fff3"
+    },
+    "signature": "5efeb19e8f164e786b00e71c6b13a8d9b44e2ff6b4f944a0b5aca39cc96abda2"
+  },
+  "resynthesis": {
+    "status": "synthesized",
+    "expression": "((actor_role == \"admin\") or (same_department and (actor_role == \"manager\")))",
+    "candidates": [
+      "((actor_role == \"admin\") or (same_department and (actor_role == \"manager\")))"
+    ],
+    "size": 9
+  },
+  "replay": {
+    "values": {
+      "actor_role": "\"admin\"",
+      "same_department": "false",
+      "same_actor": "false",
+      "allowed": "true",
+      "requested_days": "2",
+      "leave_used": "2",
+      "annual_leave_total": "10"
+    },
+    "result": true,
+    "example": "generated-gap"
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/priority-defect-catalog-v1.schema.json",
+  "title": "Rails Formal priority defect class and independent test catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "catalog_version",
+    "updated_at",
+    "source_issue",
+    "task_id",
+    "reviewer_key_provenance",
+    "required_defect_classes",
+    "features",
+    "neutral_examples"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_priority_defect_catalog" },
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "updated_at": { "$ref": "#/definitions/nonempty" },
+    "source_issue": { "const": 199 },
+    "task_id": { "const": "W-RF02.2" },
+    "reviewer_key_provenance": {
+      "enum": ["neutral_test_fixture_only"]
+    },
+    "required_defect_classes": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/defect_class" }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 10,
+      "items": { "$ref": "#/definitions/feature" }
+    },
+    "neutral_examples": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/definitions/neutral_example" }
+    }
+  },
+  "definitions": {
+    "nonempty": { "type": "string", "minLength": 1 },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\][^\\\\]*$"
+    },
+    "defect_class": {
+      "enum": [
+        "authorization_omission",
+        "tenant_boundary",
+        "scope_null",
+        "boundary_value",
+        "double_approval",
+        "partial_commit_rollback",
+        "retry_duplication",
+        "toctou_race",
+        "callback_job",
+        "cache_invalidation"
+      ]
+    },
+    "fixture_file": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/definitions/relative_path" },
+        "sha256": { "$ref": "#/definitions/digest" }
+      },
+      "additionalProperties": false
+    },
+    "formal": {
+      "type": "object",
+      "required": ["language", "expression"],
+      "properties": {
+        "language": { "$ref": "#/definitions/nonempty" },
+        "expression": { "$ref": "#/definitions/nonempty" }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["kind", "source", "derived_from_implementation"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "human_requirement",
+            "stakeholder_requirement",
+            "regulatory_requirement"
+          ]
+        },
+        "source": { "$ref": "#/definitions/nonempty" },
+        "derived_from_implementation": { "const": false }
+      },
+      "additionalProperties": false
+    },
+    "correspondence": {
+      "type": "object",
+      "required": ["nl_span", "formal_node"],
+      "properties": {
+        "nl_span": { "$ref": "#/definitions/nonempty" },
+        "formal_node": { "$ref": "#/definitions/nonempty" }
+      },
+      "additionalProperties": false
+    },
+    "ambiguity": {
+      "type": "object",
+      "required": ["text", "resolution"],
+      "properties": {
+        "text": { "$ref": "#/definitions/nonempty" },
+        "resolution": { "$ref": "#/definitions/nonempty" }
+      },
+      "additionalProperties": false
+    },
+    "counterexample": {
+      "type": "object",
+      "required": ["description", "status"],
+      "properties": {
+        "description": { "$ref": "#/definitions/nonempty" },
+        "status": { "enum": ["resolved", "open"] }
+      },
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "kind",
+        "status",
+        "approval_id",
+        "reviewer",
+        "feature_id",
+        "requirement_id",
+        "requirement_version",
+        "formal_sha256",
+        "natural_language_sha256",
+        "target_property_sha256",
+        "reason",
+        "issued_at",
+        "expires_at",
+        "revoked",
+        "signature"
+      ],
+      "properties": {
+        "kind": { "const": "normative_spec" },
+        "status": { "const": "approved" },
+        "approval_id": { "$ref": "#/definitions/nonempty" },
+        "reviewer": { "$ref": "#/definitions/nonempty" },
+        "feature_id": { "type": "string", "pattern": "^RF-FEAT-[0-9]{3}$" },
+        "requirement_id": { "type": "string", "pattern": "^RF-REQ-[0-9]{3}$" },
+        "requirement_version": { "$ref": "#/definitions/nonempty" },
+        "formal_sha256": { "$ref": "#/definitions/digest" },
+        "natural_language_sha256": { "$ref": "#/definitions/digest" },
+        "target_property_sha256": { "$ref": "#/definitions/digest" },
+        "reason": { "$ref": "#/definitions/nonempty" },
+        "issued_at": { "$ref": "#/definitions/nonempty" },
+        "expires_at": { "$ref": "#/definitions/nonempty" },
+        "revoked": { "type": "boolean" },
+        "signature": { "$ref": "#/definitions/digest" }
+      },
+      "additionalProperties": false
+    },
+    "normative_spec": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "natural_language",
+        "formal",
+        "provenance",
+        "correspondence",
+        "ambiguities",
+        "counterexamples",
+        "approval"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^RF-REQ-[0-9]{3}$" },
+        "version": { "$ref": "#/definitions/nonempty" },
+        "natural_language": { "$ref": "#/definitions/nonempty" },
+        "formal": { "$ref": "#/definitions/formal" },
+        "provenance": { "$ref": "#/definitions/provenance" },
+        "correspondence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/correspondence" }
+        },
+        "ambiguities": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/ambiguity" }
+        },
+        "counterexamples": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/counterexample" }
+        },
+        "approval": { "$ref": "#/definitions/approval" }
+      },
+      "additionalProperties": false
+    },
+    "target_property": {
+      "type": "object",
+      "required": ["id", "invariant", "observable"],
+      "properties": {
+        "id": { "$ref": "#/definitions/nonempty" },
+        "invariant": { "$ref": "#/definitions/nonempty" },
+        "observable": { "$ref": "#/definitions/nonempty" }
+      },
+      "additionalProperties": false
+    },
+    "independent_test": {
+      "type": "object",
+      "required": ["path", "test_name", "file_sha256", "fixture_files"],
+      "properties": {
+        "path": { "$ref": "#/definitions/relative_path" },
+        "test_name": {
+          "type": "string",
+          "pattern": "^test_[a-z0-9_]+$"
+        },
+        "file_sha256": { "$ref": "#/definitions/digest" },
+        "fixture_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/fixture_file" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "defect_evidence": {
+      "type": "object",
+      "required": [
+        "basis",
+        "real_defect_counted",
+        "buggy_fixed_pair_status",
+        "notes"
+      ],
+      "properties": {
+        "basis": { "const": "neutral_artificial" },
+        "real_defect_counted": { "const": false },
+        "buggy_fixed_pair_status": {
+          "enum": ["not_run", "executed"]
+        },
+        "notes": { "$ref": "#/definitions/nonempty" }
+      },
+      "additionalProperties": false
+    },
+    "feature": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "title",
+        "priority",
+        "critical",
+        "defect_classes",
+        "description",
+        "target_property",
+        "normative_spec",
+        "neutral_example_id",
+        "independent_test",
+        "defect_evidence",
+        "related_defect_ids"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^RF-FEAT-[0-9]{3}$" },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "title": { "$ref": "#/definitions/nonempty" },
+        "priority": { "enum": ["P0", "P1"] },
+        "critical": { "type": "boolean" },
+        "defect_classes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/defect_class" }
+        },
+        "description": { "$ref": "#/definitions/nonempty" },
+        "target_property": { "$ref": "#/definitions/target_property" },
+        "normative_spec": { "$ref": "#/definitions/normative_spec" },
+        "neutral_example_id": { "$ref": "#/definitions/nonempty" },
+        "independent_test": { "$ref": "#/definitions/independent_test" },
+        "defect_evidence": { "$ref": "#/definitions/defect_evidence" },
+        "related_defect_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^RF-DEF-[0-9]{4}$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "neutral_example": {
+      "type": "object",
+      "required": [
+        "id",
+        "feature_id",
+        "defect_classes",
+        "expected_outcome",
+        "test_name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "feature_id": { "type": "string", "pattern": "^RF-FEAT-[0-9]{3}$" },
+        "defect_classes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/defect_class" }
+        },
+        "expected_outcome": { "$ref": "#/definitions/nonempty" },
+        "test_name": {
+          "type": "string",
+          "pattern": "^test_[a-z0-9_]+$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

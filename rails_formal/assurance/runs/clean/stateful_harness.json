@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/stateful_harness_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/stateful_harness_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-12T03:57:13Z",
+  "finished_at": "2026-12-12T03:57:14Z",
+  "duration_seconds": 0.719,
+  "commit": "56af99e43c2b85c53cbc719e997aa06738968571",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/stateful_harness_test.rb",
+  "input_sha256": "872d6d1ef71339f229cf2a5b327ce9ec15cd8184ea095bbfc6b5190a539d6b72",
+  "dependencies": {
+    "lib/rails_formal/stateful_harness.rb": "cb52875630fda19a516d6297dcd104a9fc892e9baf0ea5f08ee2b176bf9f6dda"
+  },
+  "stdout_sha256": "8fb4c0f18eb46ac156090027b87799aa15864248f1a76e5bcc82392b50d7f5fb",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 34268\n\n# Running:\n\n......................\n\nFinished in 0.208965s, 105.2810 runs/s, 626.9007 assertions/s.\n\n22 runs, 131 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 22,
+    "assertions": 131,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "tool_versions": {
+    "ruby": "3.4.13",
+    "lean": "4.36.0"
+  },
+  "environment": {
+    "BUNDLE_GEMFILE": "C:\\Users\\issei\\AppData\\Local\\Temp\\opencode\\g-gates-x0b\\rails_example\\Gemfile",
+    "RUBYLIB": "C:\\Ruby34-x64\\lib\\ruby\\gems\\3.4.0\\gems\\sqlite3-2.6.0\\lib",
+    "RAILS_FORMAL_POSTGRES_DSN": "[REDACTED]"
+  }
+}

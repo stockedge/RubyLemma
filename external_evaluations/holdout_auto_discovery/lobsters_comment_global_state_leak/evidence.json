@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_holdout_unknown_auto_discovery",
+  "issue_id": 199,
+  "work_id": "W-RF02.6",
+  "reproduction_category": "unknown_auto_discovery_from_prelocked_holdout",
+  "counted_as_unknown_auto_discovery": true,
+  "executed_at": "2026-12-17T03:48:51Z",
+  "classification": "ConfirmedDefect",
+  "classification_reason": "independently_normative_spec_violation_reproduced_in_real_runtime",
+  "upstream_provenance": {
+    "repository": "lobsters/lobsters",
+    "file_path": "app/models/comment.rb",
+    "holdout_target_id": "lobsters_defect_09",
+    "commit": "85389661e77e7d0abab07b8a56b69ed06a40b4aa",
+    "license_spdx_verified": "BSD-3-Clause",
+    "license_file_git_blob_sha": "1e864e13e9746645e92860f455f12c363460fb8a",
+    "license_file_sha256": "78ccbc4bf0878a34c891b49020e83f3501e98ac3c96146faf39f6de0cbb36752",
+    "source": {
+      "file": "upstream/comment_before.rb",
+      "git_blob_sha": "3bc64b206b41b6c2c7fdeffc00bccb9b497ea3df",
+      "sha256": "777edf65b7a7458abd1ae2bc7e4d87e5e982f60193ea344e401cb14ae9b5aee0"
+    }
+  },
+  "source_authenticity_verified": true,
+  "specification": {
+    "specification_id": "SPEC-RAILS-GLOBAL-STATE-INVARIANT-01",
+    "source": "explicit_business_spec",
+    "source_revision": "rails-activerecord-global-class-attribute-safety-v1",
+    "precondition": "Comment.record_timestamps == true before invoking Comment#undelete_for_user",
+    "postcondition": "Comment.record_timestamps MUST be restored to true even if save! raises an exception",
+    "invariant": "Class-level ActiveRecord configuration must not leak disabled state across requests on exception",
+    "observable_effects": [
+      "Comment.record_timestamps",
+      "DB persistence"
+    ],
+    "assumptions": [
+      "isolated ActiveRecord/SQLite harness loading verbatim upstream comment_before.rb"
+    ],
+    "approval_status": "independently_approved",
+    "confidence": 1.0,
+    "provenance": {
+      "origin": "independent_rails_runtime_invariant"
+    }
+  },
+  "autonomous_static_discovery": {
+    "check_id": "global_state_mutation_without_ensure",
+    "match_count": 2,
+    "findings": [
+      {
+        "check_id": "global_state_mutation_without_ensure",
+        "classification": "SuspectedDefect",
+        "file_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/holdout_auto_discovery/lobsters_comment_global_state_leak/upstream/comment_before.rb",
+        "line": 177,
+        "method": "regenerate_markdown",
+        "excerpt": "Comment.record_timestamps = false",
+        "detail": "Class/global attribute `Comment.record_timestamps=` is mutated and restored without an `ensure` block across potentially raising calls."
+      },
+      {
+        "check_id": "global_state_mutation_without_ensure",
+        "classification": "SuspectedDefect",
+        "file_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/holdout_auto_discovery/lobsters_comment_global_state_leak/upstream/comment_before.rb",
+        "line": 571,
+        "method": "undelete_for_user",
+        "excerpt": "Comment.record_timestamps = false",
+        "detail": "Class/global attribute `Comment.record_timestamps=` is mutated and restored without an `ensure` block across potentially raising calls."
+      }
+    ]
+  },
+  "counterexample_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-17T03:48:45Z",
+    "search_space": {
+      "domain": {
+        "type": "record",
+        "fields": {
+          "save_raises": {
+            "type": "bool"
+          }
+        }
+      },
+      "seed": 20261217,
+      "boundary_count": 2,
+      "random_trial_count": 2,
+      "unique_inputs_tested": 2
+    },
+    "passed_count": 1,
+    "failure_count": 1,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": {
+        "save_raises": true
+      },
+      "initial_size_score": 1,
+      "minimized_input": {
+        "save_raises": true
+      },
+      "minimized_size_score": 1,
+      "shrink_steps": 1,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": {
+        "raised": "ActiveRecord::StatementInvalid",
+        "record_timestamps_after": false
+      },
+      "expected": {
+        "raised": "ActiveRecord::StatementInvalid",
+        "record_timestamps_after": true
+      }
+    },
+    "counterexample_sha256": "4b16c9c22243c92fcdd054817947ec189dd202b68d2cd52e37ad39c459317d5f"
+  },
+  "normal_control": {
+    "input": {
+      "save_raises": false
+    },
+    "passed": true,
+    "observed": {
+      "raised": null,
+      "record_timestamps_after": true
+    }
+  },
+  "generated_regression_run_on_upstream_source": {
+    "generated_test_sha256": "34092b5aaedfcdb1dd8b5bbda8b380b5c2b11039509d0d48214f889d1f69a03b",
+    "run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/holdout_auto_discovery/lobsters_comment_global_state_leak/upstream/comment_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "6ab511d3d438b8b45968fa00ee7aac698e4b41cced4e98a8d42c3cf9c736d86a",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "reproduces_failure_in_separate_process": true
+  },
+  "assurance_boundary": {
+    "upstream_fix_commit_exists": false,
+    "note": "This is a newly discovered defect in pre-locked holdout commit 85389661e7 (distinct from its historical RCTE commit fca31f66). No synthetic after_commit is fabricated."
+  }
+}

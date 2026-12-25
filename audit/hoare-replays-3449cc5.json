@@ -1,0 +1,157 @@
+{
+  "issue": 30,
+  "closure_verified": false,
+  "scope": "Unsigned local replays with runner environment paths omitted. Includes synthetic JSONL observations for evidence separation.",
+  "runs": [
+    {
+      "schema_version": 1,
+      "kind": "rails_formal_run_evidence",
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/semantic_diff_test.rb",
+      "argv": [
+        "C:/Ruby34-x64/bin/ruby.exe",
+        "-w",
+        "test/semantic_diff_test.rb"
+      ],
+      "result": "passed",
+      "exit_code": 0,
+      "started_at": "2026-12-14T05:31:17Z",
+      "finished_at": "2026-12-14T05:31:18Z",
+      "duration_seconds": 0.991,
+      "commit": "3449cc5d2b97a6b7b4c01389b3e0f36499e46934",
+      "dirty_worktree": false,
+      "inputs_unchanged": true,
+      "worktree": {
+        "before": {
+          "clean": true,
+          "paths": []
+        },
+        "after": {
+          "clean": true,
+          "paths": []
+        }
+      },
+      "input": "test/semantic_diff_test.rb",
+      "input_sha256": "b23e67d7d3ffd623f9db65182515b2a30460f0edf42da7dd76be9c644c1d08f3",
+      "dependencies": {
+        "lib/rails_formal/semantic_diff.rb": "b3dac833ccf2efa048a859a23d1fe0c360ca5c17a78ecf0828962417101c9104",
+        "test/fixtures/spec_views/hoare_leave.json": "d4ad5673d17f3bf8f1d8d84bef70ac89b3442c708bfc3b7b44c1329e0841ae48",
+        "test/fixtures/spec_views/pr_review.json": "455167711f3bf41a76decc8faf0696972e299dde9027d16dc5ad1f2f2d74b9a1",
+        "lib/rails_formal/policy_expression.rb": "fd270750076716cf7a4da2e6461546a0bc26e0af81637c2bddcbd98475e8e66e",
+        "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+        "tools/spec_views.rb": "582d3fd06436d9ae16bfa475f6cfb83d519e9fb0c7070500b41e7fddc616f8ea",
+        "tools/assurance_run.rb": "327d833fe87072634c2920d35fd99ca9be8636d5fe861b52eb6fbf49c7c7bdd2",
+        "tools/assurance_gate_matrix.rb": "bdfbd19cdb769e2beb0ed7e101b0b06c33d38cb8026f669f2a06eb7e78030cb6",
+        "lib/rails_formal/verification_portfolio.rb": "b13b2516c0b76d0b1e517c23c50472c1275fcfcc5ad577525e72e731c5a52428",
+        "lib/rails_formal/spec_views.rb": "b6578e914cf586b8f36c5acba89d9c2269224e98b77dbe47da89399d07dd3b7a",
+        "test/fixtures/spec_views/train_observations.jsonl": "fd4e2b7c23655a112068698f385a11daf138eaf98be9a39ae3fbe2f19f40b431",
+        "test/fixtures/spec_views/eval_observations.jsonl": "aed2caa28a45005d62507e3300c115878773ce93cbbad63a954745945eee2242",
+        "test/fixtures/spec_views/hoare/train.jsonl": "e4f49fc850291b1043c5804485a1ea6bdb67037429a424fa5f7e79fa586d946f",
+        "test/fixtures/spec_views/hoare/eval.jsonl": "bb157861a164e35cdde9d726b0af9ce2765a8f530c35d9e45732b94ee65e9557"
+      },
+      "stdout_sha256": "f60e4389d6e9e26276994b632c85cacd9f051bb5627a80e4b2249366230a059c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "Run options: --seed 42848\n\n# Running:\n\n..........................................\n\nFinished in 0.539043s, 77.9159 runs/s, 337.6355 assertions/s.\n\n42 runs, 182 assertions, 0 failures, 0 errors, 0 skips\n",
+      "stderr_tail": "",
+      "structured_result": {
+        "status": "passed",
+        "runs": 42,
+        "assertions": 182,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "toolchain": {
+        "ruby": "3.4.13",
+        "platform": "x64-mingw-ucrt",
+        "lean": "leanprover/lean4:v4.36.0"
+      },
+      "tool_versions": {
+        "z3": "4.13.0"
+      },
+      "probed_tool_versions": {
+        "z3": "4.13.0"
+      }
+    },
+    {
+      "schema_version": 1,
+      "kind": "rails_formal_run_evidence",
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/hoare_obligations_r1_r5_test.rb",
+      "argv": [
+        "C:/Ruby34-x64/bin/ruby.exe",
+        "-w",
+        "test/hoare_obligations_r1_r5_test.rb"
+      ],
+      "result": "passed",
+      "exit_code": 0,
+      "started_at": "2026-12-14T05:31:21Z",
+      "finished_at": "2026-12-14T05:31:33Z",
+      "duration_seconds": 11.527,
+      "commit": "3449cc5d2b97a6b7b4c01389b3e0f36499e46934",
+      "dirty_worktree": false,
+      "inputs_unchanged": true,
+      "worktree": {
+        "before": {
+          "clean": true,
+          "paths": []
+        },
+        "after": {
+          "clean": true,
+          "paths": []
+        }
+      },
+      "input": "test/hoare_obligations_r1_r5_test.rb",
+      "input_sha256": "4ad69c0b9564245497d18da4f6e4e858dbd2a39a6392451744ea6893a6215006",
+      "dependencies": {
+        "test/fixtures/spec_views/hoare/counterexample_a.json": "c121402a9fd003a88df740f7504c2b2429b68aa90ad9a22c6b9aeeb12ebf555b",
+        "test/fixtures/spec_views/hoare/counterexample_b.json": "a48c4bfbfb15bd7a8a0cec8fd984eeb335592e718c26d08a830e094671d9cbdd",
+        "test/fixtures/spec_views/hoare/counterexample_c.json": "d3c85693f9b0e62784842309f0d1fa17390a0cb31f84954d70a0a22d5e8ad507",
+        "test/fixtures/spec_views/hoare/initial_out_of_domain.json": "d7cc412687f0ab61d7440055b136c9200670606910e794fd79653c9b093835e0",
+        "test/fixtures/spec_views/hoare/nondeterministic_violation.json": "cfabb5476a900d915a31c8f8ad3bab2aadcf48c26f4e76c25d9ee04392c8f54f",
+        "test/fixtures/spec_views/hoare/unevaluable_guard.json": "cbd27a3b3622e2bc57c48bf39c88ca4bf4df3ad52aa60854e39a98ffe6eeae0e",
+        "lib/rails_formal/semantic_diff.rb": "b3dac833ccf2efa048a859a23d1fe0c360ca5c17a78ecf0828962417101c9104",
+        "lib/rails_formal/hoare_oracle.rb": "7863c48a5a8104c2a0cceedf85800a5d7927cc8ac61d0e4f1badd649170c7879",
+        "lib/rails_formal/policy_expression.rb": "fd270750076716cf7a4da2e6461546a0bc26e0af81637c2bddcbd98475e8e66e",
+        "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+        "tools/extract_theorem_evidence.rb": "c32bc777dbce31139fb04e1a30bbe0dbec18a27546f2f78e472a09aa44da4e6f",
+        "Rails/FiniteExplorer.lean": "1b94412c2f471d1d0f106a95af71d3d338c809c1c59fc2c30c5012d87d2453bf",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "lakefile.toml": "82770dee40fd5317d0cc1ab8422e58674f7d439f8641b3179a4e3c7adfa395bd",
+        "tools/spec_views.rb": "582d3fd06436d9ae16bfa475f6cfb83d519e9fb0c7070500b41e7fddc616f8ea",
+        "tools/assurance_run.rb": "327d833fe87072634c2920d35fd99ca9be8636d5fe861b52eb6fbf49c7c7bdd2",
+        "tools/assurance_gate_matrix.rb": "bdfbd19cdb769e2beb0ed7e101b0b06c33d38cb8026f669f2a06eb7e78030cb6",
+        "lib/rails_formal/verification_portfolio.rb": "b13b2516c0b76d0b1e517c23c50472c1275fcfcc5ad577525e72e731c5a52428",
+        "lib/rails_formal/spec_views.rb": "b6578e914cf586b8f36c5acba89d9c2269224e98b77dbe47da89399d07dd3b7a",
+        "test/fixtures/spec_views/hoare_leave.json": "d4ad5673d17f3bf8f1d8d84bef70ac89b3442c708bfc3b7b44c1329e0841ae48",
+        "test/fixtures/spec_views/train_observations.jsonl": "fd4e2b7c23655a112068698f385a11daf138eaf98be9a39ae3fbe2f19f40b431",
+        "test/fixtures/spec_views/eval_observations.jsonl": "aed2caa28a45005d62507e3300c115878773ce93cbbad63a954745945eee2242",
+        "test/fixtures/spec_views/hoare/train.jsonl": "e4f49fc850291b1043c5804485a1ea6bdb67037429a424fa5f7e79fa586d946f",
+        "test/fixtures/spec_views/hoare/eval.jsonl": "bb157861a164e35cdde9d726b0af9ce2765a8f530c35d9e45732b94ee65e9557"
+      },
+      "stdout_sha256": "bca9929692f506e3f81855786d0f4c68e7958b9ca7aa76dd0322f7dec7588b05",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "Run options: --seed 9630\n\n# Running:\n\n...................\n\nFinished in 11.275896s, 1.6850 runs/s, 14.4556 assertions/s.\n\n19 runs, 163 assertions, 0 failures, 0 errors, 0 skips\n",
+      "stderr_tail": "",
+      "structured_result": {
+        "status": "passed",
+        "runs": 19,
+        "assertions": 163,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "toolchain": {
+        "ruby": "3.4.13",
+        "platform": "x64-mingw-ucrt",
+        "lean": "leanprover/lean4:v4.36.0"
+      },
+      "tool_versions": {
+        "z3": "4.13.0"
+      },
+      "probed_tool_versions": {
+        "z3": "4.13.0"
+      }
+    }
+  ]
+}

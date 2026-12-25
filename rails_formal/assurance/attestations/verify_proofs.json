@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/verify_proofs.json",
+  "artifact_sha256": "a489ecb41cc049fc78270acd2b35fff3457021cb439f58e01553e568becaeefe",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/verify_proofs.json",
+    "artifact_sha256": "a489ecb41cc049fc78270acd2b35fff3457021cb439f58e01553e568becaeefe",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "lake env lean test/verify_proofs.lean",
+    "commit": "ab4113c3b6b4347c24e7f1a8ac863fd89c9414b5",
+    "exit_code": 0,
+    "input": "test/verify_proofs.lean",
+    "input_sha256": "1d6084ab3d576dd8b99f46a51bcd82d8ee816098a71a18383546373ea54bcbe2",
+    "dependencies": {
+      "Rails/PolicyExpression.lean": "3d1697818d9621aa55a256ce92df332d9f146eae2a5e639087e53de24b9ddeb3",
+      "Rails/PolicyExpressionTyping.lean": "0cd08b0b84394fd4862bdc0f5e01ba723c7d8eb8865a917cce25d17523b4d08e",
+      "test/audit_generated_lean_proofs.rb": "d392d66b1b094e1f369ca64b02049d8833f96d70400e5259d6126472e56faa62",
+      "scripts/audit_proofs.sh": "945bf8b294b93d36c2cd60e8b6bf5f7a15abf13290909b5369001653a2706aca",
+      "lakefile.toml": "95c7108becd28578c7b8e7a218458584b053ac1ccd39f30ac9dd9e723f72104a",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "Rails/FiniteExplorer.lean": "1b94412c2f471d1d0f106a95af71d3d338c809c1c59fc2c30c5012d87d2453bf",
+      "ML50.lean": "cc08e13813e3dc1a24b30ac119924bcaf1329a30d4543156eef87cc79023905f",
+      "ml50/Core.lean": "1d93dd041ba4bd7e9a7aa4119c1c136b2011dac05d3403ce394369cbd8ff7107",
+      "ml50/Proofs.lean": "7e6ba6b740af430b747161cd01ca07ef468942a3d557b090f71f4dc2b6663d2b"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": null,
+      "assertions": null,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "exit_code"
+    }
+  },
+  "signature": "435y81JndD8FfX8A6sd28TsMd9j1xxhwkv/ndzU9V3pMv2uIKBEmTmi+NGmoYDqXOQIJbWIt07aoOH1LZPfFCA=="
+}

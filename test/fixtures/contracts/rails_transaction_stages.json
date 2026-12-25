@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "issue": 17,
+  "quint_model": "rails_example/quint/transaction_stages.qnt",
+  "lean_module": "Rails.TransactionSemantics",
+  "lean_theorems": [
+    "Rails.TransactionSemantics.rescue_restores_snapshot_and_discards_inner_callbacks",
+    "Rails.TransactionSemantics.unrescued_exception_rejects_commit",
+    "Rails.TransactionSemantics.unrescued_exception_rollback_publishes_nothing",
+    "Rails.TransactionSemantics.writes_after_raise_are_skipped",
+    "Rails.TransactionSemantics.retry_after_failed_stage_matches_single_commit",
+    "Rails.TransactionSemantics.lost_acknowledgement_is_unknown",
+    "Rails.TransactionSemantics.acknowledged_commit_is_committed",
+    "Rails.TransactionSemantics.driver_error_is_unknown"
+  ],
+  "stages": ["Fresh", "Stage1", "Committed", "RolledBack", "Unknown"],
+  "outcomes": {
+    "success": "Committed with published = 1",
+    "failure": "RolledBack with published = 0",
+    "partial": "The transactional Quint model has no partial constructor. A live autocommit plan that publishes stage 1 only is classified partially_committed by the failure-injection probe, never as committed.",
+    "unknown": "Unknown with published = 0; never classified as committed"
+  },
+  "external_status": {
+    "quint": {
+      "status": "passed",
+      "version": "0.35.0",
+      "model": "rails_example/quint/transaction_stages.qnt",
+      "model_sha256": "7ba20aef4fe3f984dec701cd2da4cdac55c4b6189f68864fbdb6cabec146724e",
+      "typecheck": {
+        "command": "quint typecheck rails_example/quint/transaction_stages.qnt",
+        "status": "passed"
+      },
+      "verify": {
+        "command": "quint verify rails_example/quint/transaction_stages.qnt --max-steps=8",
+        "status": "passed",
+        "outcome": "NoError",
+        "invariants": ["no_partial_commit", "unknown_is_not_committed"],
+        "note": "Apalache checked all reachable states up to 8 steps; a longer bound is future work."
+      }
+    },
+    "failure_injection": {
+      "status": "tested",
+      "artifact": "rails_example/test/transaction_failure_probe.rb",
+      "backends": ["sqlite", "postgresql"],
+      "classifications": ["committed", "rolled_back", "partially_committed", "unknown"],
+      "cross_backend_inference": false,
+      "note": "Both backends are reported separately; SQLite success is not used as PostgreSQL evidence."
+    }
+  }
+}

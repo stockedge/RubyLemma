@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/clean/replay_quint_trace.json",
+  "artifact_sha256": "d6b0e9f6292a5f2aef337eae83575f3bd7b2e01625d527c368422d0bb7b402b4",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/clean/replay_quint_trace.json",
+    "artifact_sha256": "d6b0e9f6292a5f2aef337eae83575f3bd7b2e01625d527c368422d0bb7b402b4",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/replay_quint_trace_test.rb",
+    "commit": "56af99e43c2b85c53cbc719e997aa06738968571",
+    "exit_code": 0,
+    "input": "test/replay_quint_trace_test.rb",
+    "input_sha256": "06d3fc616198695f646e5d5630320e9ec9254827b617c741a3ecdcf6344ef99f",
+    "dependencies": {
+      "lib/rails_formal/spec_views.rb": "b6578e914cf586b8f36c5acba89d9c2269224e98b77dbe47da89399d07dd3b7a",
+      "lib/rails_formal/replay_evidence.rb": "d1aa723b06c34c0222bf7d36fe9e08908c7842826b3c8d29ef689615d19198ff",
+      "lib/rails_formal/semantic_diff.rb": "f092f57911a8e28b77fae3ef9d8ef792ec1d15995dd8a0778a43b496c5920c6f",
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b",
+      "lib/rails_formal/trusted_approval.rb": "6ce432b056062f753e4dd788ccc8e0915305ae7bc55c6efcba85aa742c9dc953",
+      "lib/rails_formal/rails_itf_plan.rb": "bf76097068f5119308dbf1c39bc58ddd35b0765ca87c707907c9cbe42776f131",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 9,
+      "assertions": 133,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "he6Bfmad3ugfcWrQejvZuvAx0jn/1wuH5mwXxZm5aUtpo/FBDQ94rXl3RSDaI1Lf1PUcU/xW0j2ESjyjrkeMCw=="
+}

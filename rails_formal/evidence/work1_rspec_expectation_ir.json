@@ -1,0 +1,759 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_rspec_expectation_ir",
+  "framework": "rspec",
+  "issue_id": 200,
+  "work_id": "W-RF03.1",
+  "extracted_at": "2026-12-19T03:17:57Z",
+  "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+  "spec_path": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+  "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+  "target": {
+    "class": "NeutralAmountApprovalRule",
+    "method": "approvable?"
+  },
+  "spec_execution_status": "executed",
+  "counts": {
+    "total_examples": 4,
+    "total_expectations": 7,
+    "static_candidates": 7,
+    "runtime_confirmed": 7,
+    "success": 5,
+    "extracted": 6,
+    "unsupported_matcher": 1,
+    "ambiguous_correspondence": 0,
+    "passed": 6,
+    "failed": 0,
+    "error": 0,
+    "pending": 1,
+    "skipped": 0,
+    "not_reached": 0,
+    "unknown": 0
+  },
+  "runtime_probe": {
+    "command": "bundle exec rspec --format json -r <observer> amount_approval_rule_spec.rb",
+    "exit_code": 0,
+    "rspec_summary": {
+      "duration": 0.009436,
+      "example_count": 4,
+      "failure_count": 0,
+      "pending_count": 1,
+      "errors_outside_of_examples_count": 0
+    },
+    "observer_complete": true,
+    "trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+    "stderr_first_line": ""
+  },
+  "examples": [
+    {
+      "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]",
+      "status": "passed",
+      "observation_complete": true,
+      "static_expectation_count": 3,
+      "observed_expectation_call_count": 3,
+      "exception_class": null,
+      "exception": null,
+      "pending_message": null,
+      "skipped_declared": false
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L12:ex2",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:2]",
+      "status": "passed",
+      "observation_complete": true,
+      "static_expectation_count": 2,
+      "observed_expectation_call_count": 2,
+      "exception_class": null,
+      "exception": null,
+      "pending_message": null,
+      "skipped_declared": false
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L17:ex3",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:3]",
+      "status": "pending",
+      "observation_complete": true,
+      "static_expectation_count": 1,
+      "observed_expectation_call_count": 1,
+      "exception_class": null,
+      "exception": null,
+      "pending_message": "multi-currency conversion not specified yet",
+      "skipped_declared": false
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L22:ex4",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:4]",
+      "status": "passed",
+      "observation_complete": true,
+      "static_expectation_count": 1,
+      "observed_expectation_call_count": 1,
+      "exception_class": null,
+      "exception": null,
+      "pending_message": null,
+      "skipped_declared": false
+    }
+  ],
+  "observation_capabilities": {
+    "same_process_sequential": true,
+    "conditional_reachability": true,
+    "loops_multiple_iterations": true,
+    "failure_abort_not_reached": true,
+    "aggregate_failures": true,
+    "pending_and_skip_distinguished": true,
+    "custom_matcher_execution_observed": true,
+    "retry": "unsupported_explicitly_unknown",
+    "parallel_processes": "per_process_observation_only_not_merged",
+    "multi_thread_expectations_within_one_example": "unsupported_explicitly_unknown",
+    "abrupt_process_termination": "missing_observer_output_is_unknown"
+  },
+  "assurance_note": "Work 1 extracts and reconciles RSpec expectations only. It does NOT claim full specification extraction or implementation proof.",
+  "expectations": [
+    {
+      "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]",
+      "example_description": "approves non-negative integer amounts up to 100_000 JPY",
+      "expectation_id": "amount_approval_rule_spec.rb:L6:ex1:exp1",
+      "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+      "source_location": {
+        "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 7,
+        "start_offset": 186,
+        "end_offset": 246
+      },
+      "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+      "runtime_trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          0
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(0)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": true,
+      "observed_exception": null,
+      "observation_status": "observed",
+      "runtime_match_status": "matched",
+      "runtime_evidence": [
+        {
+          "execution_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]:amount_approval_rule_spec.rb:L6:ex1:exp1:call1",
+          "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]",
+          "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+          "expectation_id": "amount_approval_rule_spec.rb:L6:ex1:exp1",
+          "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+          "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+          "trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+          "call_site": {
+            "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+            "line": 7
+          },
+          "syntax_node": {
+            "id": "amount_approval_rule_spec.rb:L6:ex1:exp1",
+            "location": {
+              "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+              "line": 7,
+              "start_offset": 186,
+              "end_offset": 246
+            }
+          },
+          "attempt": 1,
+          "iteration": 1,
+          "sample": {
+            "args": [
+              0
+            ],
+            "expected": true
+          },
+          "verb": "to",
+          "matcher_class": "RSpec::Matchers::BuiltIn::Eq",
+          "target_serializable": true,
+          "observed_value": true,
+          "returned": true,
+          "aggregated_failure": false,
+          "outcome": "passed",
+          "exception": null
+        }
+      ],
+      "unmatched_runtime_expectation_calls": 0,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]",
+      "example_description": "approves non-negative integer amounts up to 100_000 JPY",
+      "expectation_id": "amount_approval_rule_spec.rb:L6:ex1:exp2",
+      "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+      "source_location": {
+        "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 8,
+        "start_offset": 251,
+        "end_offset": 316
+      },
+      "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+      "runtime_trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          50000
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(50_000)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": true,
+      "observed_exception": null,
+      "observation_status": "observed",
+      "runtime_match_status": "matched",
+      "runtime_evidence": [
+        {
+          "execution_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]:amount_approval_rule_spec.rb:L6:ex1:exp2:call1",
+          "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]",
+          "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+          "expectation_id": "amount_approval_rule_spec.rb:L6:ex1:exp2",
+          "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+          "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+          "trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+          "call_site": {
+            "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+            "line": 8
+          },
+          "syntax_node": {
+            "id": "amount_approval_rule_spec.rb:L6:ex1:exp2",
+            "location": {
+              "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+              "line": 8,
+              "start_offset": 251,
+              "end_offset": 316
+            }
+          },
+          "attempt": 1,
+          "iteration": 1,
+          "sample": {
+            "args": [
+              50000
+            ],
+            "expected": true
+          },
+          "verb": "to",
+          "matcher_class": "RSpec::Matchers::BuiltIn::Eq",
+          "target_serializable": true,
+          "observed_value": true,
+          "returned": true,
+          "aggregated_failure": false,
+          "outcome": "passed",
+          "exception": null
+        }
+      ],
+      "unmatched_runtime_expectation_calls": 0,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]",
+      "example_description": "approves non-negative integer amounts up to 100_000 JPY",
+      "expectation_id": "amount_approval_rule_spec.rb:L6:ex1:exp3",
+      "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+      "source_location": {
+        "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 9,
+        "start_offset": 321,
+        "end_offset": 387
+      },
+      "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+      "runtime_trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          100000
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(100_000)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": true,
+      "observed_exception": null,
+      "observation_status": "observed",
+      "runtime_match_status": "matched",
+      "runtime_evidence": [
+        {
+          "execution_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]:amount_approval_rule_spec.rb:L6:ex1:exp3:call1",
+          "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:1]",
+          "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+          "expectation_id": "amount_approval_rule_spec.rb:L6:ex1:exp3",
+          "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+          "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+          "trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+          "call_site": {
+            "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+            "line": 9
+          },
+          "syntax_node": {
+            "id": "amount_approval_rule_spec.rb:L6:ex1:exp3",
+            "location": {
+              "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+              "line": 9,
+              "start_offset": 321,
+              "end_offset": 387
+            }
+          },
+          "attempt": 1,
+          "iteration": 1,
+          "sample": {
+            "args": [
+              100000
+            ],
+            "expected": true
+          },
+          "verb": "to",
+          "matcher_class": "RSpec::Matchers::BuiltIn::Eq",
+          "target_serializable": true,
+          "observed_value": true,
+          "returned": true,
+          "aggregated_failure": false,
+          "outcome": "passed",
+          "exception": null
+        }
+      ],
+      "unmatched_runtime_expectation_calls": 0,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L12:ex2",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:2]",
+      "example_description": "rejects amounts exceeding 100_000 JPY and negative amounts",
+      "expectation_id": "amount_approval_rule_spec.rb:L12:ex2:exp1",
+      "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+      "source_location": {
+        "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 13,
+        "start_offset": 468,
+        "end_offset": 535
+      },
+      "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+      "runtime_trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          100001
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(100_001)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": false,
+      "observed_value": false,
+      "observed_exception": null,
+      "observation_status": "observed",
+      "runtime_match_status": "matched",
+      "runtime_evidence": [
+        {
+          "execution_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:2]:amount_approval_rule_spec.rb:L12:ex2:exp1:call1",
+          "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:2]",
+          "example_id": "amount_approval_rule_spec.rb:L12:ex2",
+          "expectation_id": "amount_approval_rule_spec.rb:L12:ex2:exp1",
+          "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+          "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+          "trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+          "call_site": {
+            "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+            "line": 13
+          },
+          "syntax_node": {
+            "id": "amount_approval_rule_spec.rb:L12:ex2:exp1",
+            "location": {
+              "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+              "line": 13,
+              "start_offset": 468,
+              "end_offset": 535
+            }
+          },
+          "attempt": 1,
+          "iteration": 1,
+          "sample": {
+            "args": [
+              100001
+            ],
+            "expected": false
+          },
+          "verb": "to",
+          "matcher_class": "RSpec::Matchers::BuiltIn::Eq",
+          "target_serializable": true,
+          "observed_value": false,
+          "returned": true,
+          "aggregated_failure": false,
+          "outcome": "passed",
+          "exception": null
+        }
+      ],
+      "unmatched_runtime_expectation_calls": 0,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L12:ex2",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:2]",
+      "example_description": "rejects amounts exceeding 100_000 JPY and negative amounts",
+      "expectation_id": "amount_approval_rule_spec.rb:L12:ex2:exp2",
+      "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+      "source_location": {
+        "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 14,
+        "start_offset": 540,
+        "end_offset": 605
+      },
+      "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+      "runtime_trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          -1
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(-1)"
+      },
+      "matcher": {
+        "polarity": "not_to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": false,
+      "observed_exception": null,
+      "observation_status": "observed",
+      "runtime_match_status": "matched",
+      "runtime_evidence": [
+        {
+          "execution_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:2]:amount_approval_rule_spec.rb:L12:ex2:exp2:call1",
+          "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:2]",
+          "example_id": "amount_approval_rule_spec.rb:L12:ex2",
+          "expectation_id": "amount_approval_rule_spec.rb:L12:ex2:exp2",
+          "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+          "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+          "trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+          "call_site": {
+            "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+            "line": 14
+          },
+          "syntax_node": {
+            "id": "amount_approval_rule_spec.rb:L12:ex2:exp2",
+            "location": {
+              "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+              "line": 14,
+              "start_offset": 540,
+              "end_offset": 605
+            }
+          },
+          "attempt": 1,
+          "iteration": 1,
+          "sample": {
+            "args": [
+              -1
+            ],
+            "expected": true
+          },
+          "verb": "not_to",
+          "matcher_class": "RSpec::Matchers::BuiltIn::Eq",
+          "target_serializable": true,
+          "observed_value": false,
+          "returned": true,
+          "aggregated_failure": false,
+          "outcome": "passed",
+          "exception": null
+        }
+      ],
+      "unmatched_runtime_expectation_calls": 0,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L17:ex3",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:3]",
+      "example_description": "handles pending future currency rule",
+      "expectation_id": "amount_approval_rule_spec.rb:L17:ex3:exp1",
+      "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+      "source_location": {
+        "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 19,
+        "start_offset": 722,
+        "end_offset": 788
+      },
+      "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+      "runtime_trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          200000
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(200_000)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": false,
+      "observed_exception": "RSpec::Expectations::ExpectationNotMetError: ",
+      "observation_status": "observed",
+      "runtime_match_status": "matched",
+      "runtime_evidence": [
+        {
+          "execution_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:3]:amount_approval_rule_spec.rb:L17:ex3:exp1:call1",
+          "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:3]",
+          "example_id": "amount_approval_rule_spec.rb:L17:ex3",
+          "expectation_id": "amount_approval_rule_spec.rb:L17:ex3:exp1",
+          "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+          "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+          "trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+          "call_site": {
+            "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+            "line": 19
+          },
+          "syntax_node": {
+            "id": "amount_approval_rule_spec.rb:L17:ex3:exp1",
+            "location": {
+              "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+              "line": 19,
+              "start_offset": 722,
+              "end_offset": 788
+            }
+          },
+          "attempt": 1,
+          "iteration": 1,
+          "sample": {
+            "args": [
+              200000
+            ],
+            "expected": true
+          },
+          "verb": "to",
+          "matcher_class": "RSpec::Matchers::BuiltIn::Eq",
+          "target_serializable": true,
+          "observed_value": false,
+          "returned": null,
+          "aggregated_failure": false,
+          "outcome": "failed",
+          "exception": "RSpec::Expectations::ExpectationNotMetError: "
+        }
+      ],
+      "unmatched_runtime_expectation_calls": 0,
+      "observation_differs_from_expectation": true,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "pending",
+      "hypothesis_only": true,
+      "unsupported_reason": "multi-currency conversion not specified yet"
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L22:ex4",
+      "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:4]",
+      "example_description": "contains an unsupported matcher outside initial equality scope",
+      "expectation_id": "amount_approval_rule_spec.rb:L22:ex4:exp1",
+      "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+      "source_location": {
+        "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 23,
+        "start_offset": 873,
+        "end_offset": 962
+      },
+      "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+      "runtime_trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          1000
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(1_000)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "satisfy",
+        "supported": false
+      },
+      "expected_value": null,
+      "observed_value": true,
+      "observed_exception": null,
+      "observation_status": "observed",
+      "runtime_match_status": "matched",
+      "runtime_evidence": [
+        {
+          "execution_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:4]:amount_approval_rule_spec.rb:L22:ex4:exp1:call1",
+          "runtime_example_id": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb[1:4]",
+          "example_id": "amount_approval_rule_spec.rb:L22:ex4",
+          "expectation_id": "amount_approval_rule_spec.rb:L22:ex4:exp1",
+          "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+          "source_digest": "5e16aac5bfa307f5b3a53891fcecd59d25553ddd93b076da0b7afeefe2dd1c17",
+          "trace_digest": "454e93b2d0f24de53280496d69f1228eb828f6ab3a633c3a08ae6c37b4e695c5",
+          "call_site": {
+            "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+            "line": 23
+          },
+          "syntax_node": {
+            "id": "amount_approval_rule_spec.rb:L22:ex4:exp1",
+            "location": {
+              "file": "test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+              "line": 23,
+              "start_offset": 873,
+              "end_offset": 962
+            }
+          },
+          "attempt": 1,
+          "iteration": 1,
+          "sample": null,
+          "verb": "to",
+          "matcher_class": "RSpec::Matchers::BuiltIn::Satisfy",
+          "target_serializable": true,
+          "observed_value": true,
+          "returned": true,
+          "aggregated_failure": false,
+          "outcome": "passed",
+          "exception": null
+        }
+      ],
+      "unmatched_runtime_expectation_calls": 0,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "unsupported_matcher",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": "matcher `satisfy` is outside Work 1 initial equality scope (eq/be/eql)"
+    }
+  ]
+}

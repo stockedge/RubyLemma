@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kind": "rf41_w3_independent_expectations",
+  "note": "Hand-authored neutral expectations for RF41.W3 one-rule evidence and change-impact query/display. Written independently from lib/rails_formal/evidence_graph_query.rb and the evidence binding implementation.",
+  "related_issues": ["#41", "#84", "#95", "#198", "#43"],
+  "provenance_path": "test/fixtures/rule_evidence_graph/rf41_w3/provenance.json",
+  "reviewer_keys_path": "test/fixtures/rule_evidence_graph/rf41_w3/reviewer_keys.json",
+  "now": "2026-12-15T00:00:00Z",
+  "expected_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "rule_id": "BR1",
+  "expected_rule": {
+    "id": "business_rule:BR1",
+    "kind": "business_rule",
+    "local_id": "BR1",
+    "statement": "used leave must not exceed annual total",
+    "version": "1.5.0",
+    "path": "test/fixtures/rule_evidence_graph/business_rule.md",
+    "approval_status": "verified_approved",
+    "approved": true,
+    "intent_kind": "approved",
+    "approver": "review-board",
+    "status": "present",
+    "verification_status": "present_unattested",
+    "commit_status": "matched"
+  },
+  "expected_source_span": {
+    "node_id": "code:C1",
+    "path": "test/fixtures/rule_evidence_graph/implementation.rb",
+    "start_line": 4,
+    "end_line": 6,
+    "expected_sha256": "cf4c4a4d1a8f2c44f7022eeba58dc571f4a47a713d7e73df80a0ac2a76bd8727",
+    "expected_status": "present"
+  },
+  "expected_supporting_node_ids": [
+    "approved_spec:AS1",
+    "code:C1",
+    "counterexample:X1",
+    "lean:L1",
+    "quint:Q1",
+    "rspec:RS1"
+  ],
+  "expected_dependency_node_ids": [
+    "assumption:A1",
+    "dependency:DEP1"
+  ],
+  "expected_trace_node_ids": [
+    "approved_spec:AS1",
+    "assumption:A1",
+    "business_rule:BR1",
+    "code:C1",
+    "counterexample:X1",
+    "dependency:DEP1",
+    "lean:L1",
+    "quint:Q1",
+    "rspec:RS1"
+  ],
+  "expected_evidence_kinds": [
+    "approved_spec",
+    "assumption",
+    "business_rule",
+    "code",
+    "counterexample",
+    "dependency",
+    "lean",
+    "quint",
+    "rspec"
+  ],
+  "expected_edge_tuples": [
+    ["business_rule:BR1", "dependency:DEP1", "business_rule_dependency"],
+    ["business_rule:BR1", "assumption:A1", "business_rule_assumption_id"],
+    ["approved_spec:AS1", "business_rule:BR1", "approved_spec_rule_id"],
+    ["code:C1", "approved_spec:AS1", "code_spec_id"],
+    ["rspec:RS1", "approved_spec:AS1", "rspec_spec_id"],
+    ["rspec:RS1", "code:C1", "rspec_code_id"],
+    ["rspec:RS1", "assumption:A1", "rspec_assumption_id"],
+    ["quint:Q1", "approved_spec:AS1", "quint_spec_id"],
+    ["quint:Q1", "assumption:A1", "quint_assumption_id"],
+    ["quint:Q1", "dependency:DEP1", "quint_dependency_id"],
+    ["lean:L1", "approved_spec:AS1", "lean_spec_id"],
+    ["lean:L1", "assumption:A1", "lean_assumption_id"],
+    ["counterexample:X1", "business_rule:BR1", "counterexample_rule_id"],
+    ["counterexample:X1", "approved_spec:AS1", "counterexample_spec_id"]
+  ],
+  "expected_support_status_counts": {
+    "declared_only": 14
+  },
+  "expected_verified_support_count": 0,
+  "expected_unproven_link_count": 14,
+  "expected_approved_information": [
+    "approved_spec:AS1",
+    "business_rule:BR1"
+  ],
+  "expected_inferred_hypotheses": [],
+  "expected_unverified_approvals": [],
+  "expected_unresolved_contradictions": [],
+  "expected_assumption_node_ids": ["assumption:A1"],
+  "expected_dependency_node_ids_for_assumptions": ["dependency:DEP1"],
+  "expected_change_impact": {
+    "changed_path": "test/fixtures/rule_evidence_graph/implementation.rb",
+    "expected_directly_affected_nodes": ["code:C1"],
+    "expected_affected_nodes": [
+      "approved_spec:AS1",
+      "assumption:A1",
+      "business_rule:BR1",
+      "code:C1",
+      "counterexample:X1",
+      "dependency:DEP1",
+      "lean:L1",
+      "quint:Q1",
+      "rspec:RS1"
+    ],
+    "expected_affected_rules": ["business_rule:BR1"],
+    "expected_affects_queried_rule": true,
+    "expected_status": "complete_for_declared_graph",
+    "expected_check_ids": [
+      "check:approved_spec:AS1",
+      "check:assumption:A1",
+      "check:business_rule:BR1",
+      "check:code:C1",
+      "check:counterexample:X1",
+      "check:dependency:DEP1",
+      "check:lean:L1",
+      "check:quint:Q1",
+      "check:rspec:RS1"
+    ],
+    "expected_unmapped_paths": [],
+    "unmapped_path": "test/fixtures/rule_evidence_graph/unmapped_dependency.txt",
+    "expected_unmapped_status": "partial_unmapped_changes"
+  },
+  "expected_negative": {
+    "unknown_rule": "BR404",
+    "type_mismatch_rule": "lean:L1",
+    "unsafe_changed_path": "../outside.rb",
+    "drift": {
+      "expected_graph_status": "needs_review",
+      "expected_query_status": "needs_review",
+      "expected_drift_node": "code:C1",
+      "expected_code_status": "drift",
+      "expected_code_verification_status": "unverified"
+    },
+    "self_declared": {
+      "expected_graph_status": "needs_review",
+      "expected_query_status": "needs_review",
+      "expected_unverified_approval": "approved_spec:AS1",
+      "forbidden_approved_information": "approved_spec:AS1"
+    },
+    "cyclic": {
+      "expected_graph_status": "invalid",
+      "expected_query_status": "invalid",
+      "expected_cycle_contains": "business_rule:BR1"
+    },
+    "contradiction": {
+      "expected_graph_status": "invalid",
+      "expected_query_status": "invalid",
+      "expected_count": 1,
+      "description": "open counterexample contradicts the proof"
+    }
+  },
+  "expected_markdown_markers": [
+    "# Rule evidence trace: business_rule:BR1",
+    "## Approved information vs hypotheses",
+    "## Supporting evidence",
+    "## Declared links",
+    "## Assumptions and dependencies",
+    "## Unresolved contradictions and gaps",
+    "## Change impact",
+    "## Boundaries",
+    "declared_only",
+    "review-board",
+    "#198",
+    "#43",
+    "#84",
+    "#95"
+  ],
+  "expected_observations": {
+    "node_count": 9,
+    "edge_count": 14,
+    "declared_only_count": 14,
+    "verified_support_count": 0,
+    "approved_information_count": 2,
+    "inferred_hypothesis_count": 0,
+    "unresolved_contradiction_count": 0,
+    "affected_node_count": 9,
+    "check_count": 9,
+    "all_query_node_hashes_match_files": true,
+    "all_edges_declared_only_not_verified": true,
+    "markdown_has_issue_links": true
+  }
+}

@@ -1,0 +1,51 @@
+import ML50.Kotlin
+open ML50.ExtendedIR.Kotlin
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms null_short_circuit
+#print axioms only_null
+#print axioms int_range
+#print axioms admin_access
+#print axioms guest_denied
+#print axioms reader_policy
+#print axioms reader_access
+#print axioms admin_wrap
+#print axioms guest_wrap
+#print axioms reorder_reader
+#check source_matches
+#check null_short_circuit
+#check only_null
+#check int_range
+#check admin_access
+#check guest_denied
+#check reader_policy
+#check reader_access
+#check admin_wrap
+#check guest_wrap
+#check reorder_reader
+
+def roleOf : String → Option (Option Role)
+  | "null" => some none
+  | "off" => some (some (.reader false))
+  | "on" => some (some (.reader true))
+  | "admin" => some (some .admin)
+  | "guest" => some (some .guest)
+  | _ => none
+
+def render (s : String) : String := Id.run do
+  let [tag,raw] := s.splitOn " " | return "invalid"
+  let some r := roleOf tag | return "invalid"
+  let some n := raw.toInt? | return "invalid"
+  if n < -2147483648 || n > 2147483647 then return "invalid"
+  let some (v,ok) := decideRole lowered r n | return "missing"
+  return s!"{v} {ok}"
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    IO.println (render line.trimAscii.toString)

@@ -1,0 +1,33 @@
+# Keep executable scripts and checked-in text artifacts LF so a clean Linux
+# checkout runs the same bytes that were reviewed on Windows/macOS.
+.gitattributes text eol=lf
+*.sh text eol=lf
+*.rb text eol=lf
+*.py text eol=lf
+*.lean text eol=lf
+*.qnt text eol=lf
+*.smt2 text eol=lf
+*.rs text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.policy text eol=lf
+lean-toolchain text eol=lf
+test/fixtures/ml50/oracles/*.pl text eol=lf
+test/fixtures/ml50/oracles/*.vb text eol=lf
+test/fixtures/ml50/oracles/*.kt text eol=lf
+adapters/ml50/kotlin/packages.sha256 text eol=lf
+adapters/ml50/scala/packages.sha256 text eol=lf
+test/fixtures/ml50/oracles/*.scala text eol=lf
+scripts/ml50_scala_deps.sh text eol=lf
+*.neutral text eol=lf
+*.lock text eol=lf
+*.json text eol=lf
+test/fixtures/spec_views/**/*.jsonl text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.rbs text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.log text eol=lf
+*.txt text eol=lf
+*.options text eol=lf

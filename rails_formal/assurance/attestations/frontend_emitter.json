@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/frontend_emitter.json",
+  "artifact_sha256": "bc3ae8861d515df71c4ec5a08420eddac1b5204e99161276db525a533b4bd250",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/frontend_emitter.json",
+    "artifact_sha256": "bc3ae8861d515df71c4ec5a08420eddac1b5204e99161276db525a533b4bd250",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/frontend_emitter_validation_test.rb",
+    "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+    "exit_code": 0,
+    "input": "test/frontend_emitter_validation_test.rb",
+    "input_sha256": "2de57e4f33495655237ba750eff380913db70be4507ea03e12eb9f3147d2b109",
+    "dependencies": {
+      "rails_formal/assurance/refinement_erasure_contract.json": "122c517413de9d4405c690b41673ad246a04d25b0c6e1e9467beb82b1450a27e",
+      "test/fixtures/evaluation/bidirectional/paid_leave.json": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+      "LeanRuby/CoreToRuby/RoundTrip.lean": "6b2ead1553a30d9ac38c59e182a3d0f4d2f38110f45180c6deca88b04b2340ab",
+      "LeanRuby/RubyImport/LiftProofs.lean": "12b02d5b46118fc129e29949463883e05324fb1127fdef88155fed3e868d2b94",
+      "tools/frontend_emitter.rb": "d23655659d31ecd882a40bb76b9e859159cd73bb0a08c969948688249a62b56b",
+      "lib/rails_formal/frontend_emitter_validation.rb": "4b93c5f771e68ce8a76b51adc71fa1fead464960ab2af88d482ea062a5600c6c"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 19,
+      "assertions": 153,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "819rkmolllJuyES0iNhK0hWCeU2jAQF1vBRi7R+jfyMrfDs0Mwnt6RlflkJ6GkXzAFyBEHKYS8j1jPXZeLx3CA=="
+}

@@ -1,0 +1,425 @@
+/-
+The step function.
+
+`stepFn : Machine → StepResult` is one transition of the machine. `run fuel`
+applies it until the program finishes, raises, is declined, or runs out of
+fuel, and reports which.
+
+This file is the case split on the control. The parts are in `Interp/`:
+dispatch, sends, continuations and unwinding, reflection, construction and
+copying, enumerators, `require`. The helpers are not mutually recursive: each
+performs exactly one transition.
+
+`books/Books/Metatheory/Machine/` defines an inductive relation `Step` for the
+control core and proves that it and `stepFn` agree.
+
+A construct the model does not cover yields `.unsupported` with a reason,
+never a guessed value.
+-/
+import RubyCore.Interp.Kont
+
+namespace RubyCore
+
+namespace Interp
+
+/-- `defined?(e)` (Semantics 03 §6). The operand is **not** evaluated — the
+    answer comes from the shape of `e` plus a heap/frame lookup — except a send's
+    receiver and a cpath's base, which CRuby does evaluate (under a guard that
+    turns any raise into nil). Strings are CRuby's exact spellings [V]. -/
+def evalDefined (m : Machine) (e : Expr) : StepResult :=
+  let str : String → StepResult := fun s =>
+    let (v, m) := Builtins.allocStr m s
+    .next (withCtl m (.value v))
+  let nilR : StepResult := .next (withCtl m (.value .nil))
+  let strIf : Bool → String → StepResult := fun b s => if b then str s else nilR
+  match e with
+  | .nil => str "nil"
+  | .tru => str "true"
+  | .fls => str "false"
+  | .self' => str "self"
+  | .var .lvar _ =>
+    -- Always "local-variable" — and this is *exact*, not an approximation: the
+    -- desugarer only emits a `var local` node for a name the parser knows to be a
+    -- local in this scope (an unknown bare name becomes a vcall `send`), which is
+    -- precisely CRuby's static rule. So `y = 1 if false; defined?(y)` answers
+    -- "local-variable" even though no binding exists at runtime [V].
+    str "local-variable"
+  | .var .ivar x =>
+    let has := match m.currentFrame.self with
+      | .ref o => (m.heap.get o).ivars.any (·.1 == x)
+      | _ => false
+    strIf has "instance-variable"
+  | .var .gvar x =>
+    if loaderGlobal x then str "global-variable" else
+    let has :=
+      if x == "$!" then m.currentExc.isSome
+      -- `$~` is *always* "global-variable", match or not — unlike its views, where
+      -- `defined?($1)` with no match is nil [V]. It used to answer from
+      -- `globals`, which happened to agree only because any match attempt put the
+      -- key there; frame-local storage has no such key to consult.
+      else if x == "$~" then true
+      else match matchGlobal m x with
+        -- a match global is "defined" exactly when the last match filled it [V]
+        | some (v, _) => match v with | .nil => false | _ => true
+        | none => m.globals.any (·.1 == x)
+    strIf has "global-variable"
+  | .var .cvar x =>
+    let scope := (cvarScope m).getD Boot.objectId
+    strIf (cvarLookupIn m.heap scope x).isSome "class variable"
+  | .const n =>
+    match lexicalConstant m n with
+    | some _ => str "constant"
+    | none =>
+      -- same fidelity split as a constant *read*: a constant CRuby has but we
+      -- don't model must not answer nil.
+      if (crubyToplevelConstants.contains n || crubyStdlibConstants.contains n || m.currentFrame.cref.any (fun c => unmodeledNamespaceConstant m c n)) then .unsupported s!"defined?(unmodeled constant {n})"
+      else nilR
+  | .cpath (some base) name =>
+    -- the base *is* evaluated (`defined?(A::B)` runs `A`), under the guard
+    let k := Kont.definedCpathK name :: Kont.definedGuardK :: m.kont
+    let m := { m with ctl := Ctl.eval base, kont := k }
+    .next m
+  | .cpath none name =>
+    match constLookup m.heap name with
+    | some _ => str "constant"
+    | none =>
+      if (crubyToplevelConstants.contains name || crubyStdlibConstants.contains name || unmodeledFeatureRoot m name) then
+        .unsupported s!"defined?(unmodeled constant {name})"
+      else nilR
+  | .send none mname _ _ | .vcall mname =>
+    -- implicit self: method existence only; args are never evaluated [V].
+    -- `defined?(foo)` on a vcall answers "method" too when it resolves — the
+    -- local-variable case never reaches here (the desugarer emits `var`).
+    match definedMethod? m m.currentFrame.self mname with
+    | some b => strIf b "method"
+    | none => .unsupported s!"defined?(unmodeled method {mname})"
+  | .send (some recv) mname _ _ =>
+    let k := Kont.definedRecvK mname :: Kont.definedGuardK :: m.kont
+    let m := { m with ctl := Ctl.eval recv, kont := k }
+    .next m
+  | .yield' _ => strIf m.currentFrame.blk.isSome "yield"
+  | .super' .. | .zsuper .. =>
+    -- would `super` find a method? (no call, Semantics 02 §2) [V]
+    let f := m.frames.getD (methodFrameOf m) default
+    if f.meth == "" then nilR
+    else
+      let scope := f.superScope.getD (classOf m.heap f.self)
+      let after := ((ancestors m.heap scope).dropWhile (· != f.methodOwner.getD f.defmod)).drop 1
+      match methodEntryInChain m.heap after f.meth with
+      | some (_, md) => strIf (!md.undefined) "super"
+      | none =>
+        if (crubyShadow m.heap after f.meth).isSome then
+          .unsupported s!"defined?(super) of unmodeled method {f.meth}"
+        else nilR
+  | .vasgn .. | .casgn .. | .cpathAsgn .. => str "assignment"
+  | _ => str "expression"
+
+/-- Evaluate one expression head. -/
+def evalExpr (m : Machine) (e : Expr) : StepResult :=
+  match e with
+  | .int n => .next (withCtl m (.value (.int n)))
+  | .flt x => .next (withCtl m (.value (.flt (Float.ofBits x))))
+  | .rat n d site =>
+    match m.numericLiterals.find? (·.1 == site) with
+    | some (_, v) => .next (withCtl m (.value v))
+    | none =>
+      let (v, h) := m.heap.allocRational n d
+      let m := { m with heap := h, numericLiterals := (site, v) :: m.numericLiterals }
+      .next (withCtl m (.value v))
+  | .imag component site =>
+    match m.numericLiterals.find? (·.1 == site) with
+    | some (_, v) => .next (withCtl m (.value v))
+    | none =>
+      let operand? : Option (Value × Heap) := match component with
+        | .int n => some (.int n, m.heap)
+        | .flt bits => some (.flt (Float.ofBits bits), m.heap)
+        | .rat n d _ => some (m.heap.allocRational n d)
+        | _ => none
+      match operand? with
+      | none => .unsupported "nonliteral imaginary component"
+      | some (i, h) =>
+        let (v, h) := h.allocComplex (.int 0) i
+        let m := { m with heap := h, numericLiterals := (site, v) :: m.numericLiterals }
+        .next (withCtl m (.value v))
+  | .str s =>
+    -- string literals allocate a fresh unfrozen String [V]
+    let (v, m) := Builtins.allocStr m s
+    .next (withCtl m (.value v))
+  | .sym s => .next (withCtl m (.value (.sym s)))
+  | .tru => .next (withCtl m (.value (.bool true)))
+  | .fls => .next (withCtl m (.value (.bool false)))
+  | .nil => .next (withCtl m (.value .nil))
+  | .self' => .next (withCtl m (.value m.currentFrame.self))
+  | .var kind x =>
+    match kind with
+    | .lvar => .next (withCtl m (.value (m.getLocal x)))
+    | .gvar =>
+      if loaderGlobal x then .unsupported "loader global paths and mutation are not modeled" else
+      match matchGlobal m x with
+      | some (v, m) => .next (withCtl m (.value v))
+      | none => .next (withCtl m (.value (m.getGlobal x)))
+    | .ivar =>
+      match m.currentFrame.self with
+      | .ref o =>
+        let v := ((m.heap.get o).ivars.find? (·.1 == x)).map (·.2) |>.getD .nil
+        .next (withCtl m (.value v))
+      | _ => .next (withCtl m (.value .nil))  -- unset ivar on immediate self → nil
+    | .cvar =>
+      match cvarScope m with
+      | none => .next (raiseErr m Boot.runtimeErrorId "class variable access from toplevel")
+      | some scope =>
+        match cvarLookupIn m.heap scope x with
+        | some v => .next (withCtl m (.value v))
+        | none =>
+          .next (raiseErr m Boot.nameErrorId
+            s!"uninitialized class variable {x} in {className m.heap scope}")
+  | .vasgn kind x rhs =>
+    if kind == .gvar && loaderGlobal x then .unsupported "assignment to loader global" else
+    .next (withKont m (.eval rhs) (.asgnK kind x))
+  | .const n =>
+    -- Semantics 03 §4: lexical phase (each cref scope's OWN consts, innermost
+    -- first), then inheritance phase (ancestors of the innermost class/defmod).
+    match lexicalConstant m n with
+    | some v => .next (withCtl m (.value v))
+    | none =>
+      -- same fidelity split as methods: a constant CRuby has but we don't
+      -- model gates as Unsupported; a genuine miss is a real NameError
+      if (crubyToplevelConstants.contains n || crubyStdlibConstants.contains n || m.currentFrame.cref.any (fun c => unmodeledNamespaceConstant m c n)) then
+        .unsupported s!"unmodeled constant {n}"
+      else
+        -- CRuby qualifies the miss with the **innermost cref**, not the bare
+        -- name: inside `module A; class B` a missing `Foo` is
+        -- `uninitialized constant A::B::Foo` [V]. Toplevel (cref empty or
+        -- Object) keeps the bare form.
+        let pre := match m.currentFrame.cref with
+          | c :: _ => if c == Boot.objectId then "" else className m.heap c ++ "::"
+          | [] => ""
+        .next (raiseErr m Boot.nameErrorId s!"uninitialized constant {pre}{n}")
+  | .casgn n rhs => .next (withKont m (.eval rhs) (.casgnK n))
+  | .cpath base name =>
+    match base with
+    | none =>
+      -- `::name` — absolute toplevel (Object namespace)
+      match constLookup m.heap name with
+      | some v => .next (withCtl m (.value v))
+      | none =>
+        if (crubyToplevelConstants.contains name || crubyStdlibConstants.contains name || unmodeledFeatureRoot m name) then .unsupported s!"unmodeled constant {name}"
+        else .next (raiseErr m Boot.nameErrorId s!"uninitialized constant {name}")
+    | some baseExpr => .next (withKont m (.eval baseExpr) (.cpathK name))
+  | .cpathAsgn base name rhs =>
+    -- eval order: base then rhs [V]. `::name = rhs` sets on Object.
+    match base with
+    | none => .next (withKont m (.eval rhs) (.cpathAsgnValK name Boot.objectId))
+    | some baseExpr => .next (withKont m (.eval baseExpr) (.cpathAsgnK name rhs))
+  -- **J52 — the regexp literal, one step.** In CRuby a regexp *literal* is
+  -- compiled at parse time — it consults no constant at runtime — so `.regexpLit`
+  -- steps directly to the constructed object (one allocation, the same payload
+  -- the `Regexp.new` builtin makes). A bad pattern gates exactly where the
+  -- builtin gates (`Rx.parse`). The exporter emits this head for the literal
+  -- desugar shape `::Regexp.new("src", opts)`; a runtime-built
+  -- `Regexp.new(expr, …)` still takes the generic send path.
+  | .regexpLit src opts =>
+    match Rx.parse src opts with
+    | .error e => .unsupported e
+    | .ok _ =>
+      let (o, h) := m.heap.alloc
+        { klass := Boot.regexpId, payload := .regexp src opts }
+      .next (withCtl { m with heap := h } (.value (.ref o)))
+  | .send recv mname args blk =>
+    let pblk : PendingBlk := match blk with
+      | none => .none
+      | some (.block ps ls body) => .lit ps ls body
+      | some (.blockpass (some e)) => .passExpr e
+      | some (.blockpass none) => .passAnon
+      | some _ => .none  -- desugar guarantees blk ∈ {block, blockpass}; unreachable
+    match recv with
+    | some r =>
+      -- a *literal* `self.m` may call private methods (Ruby 2.7+), while any other
+      -- receiver may not — so the site kind is decided here, syntactically [V].
+      let site : SendSite := match r with | .self' => .selfRecv | _ => .explicit
+      .next (withKont m (.eval r) (.recvK mname args pblk site))
+    | none =>
+      -- **J33: `define_method(:name) { … }` composes to one step.** The literal
+      -- symbol's evaluation is pure (no heap effect), so the three-step route
+      -- (push argsK / deliver the symbol / dispatch) and this direct dispatch
+      -- have byte-identical observable behaviour — only the step count differs.
+      -- Composing it is what makes the construct's *semantic-claim obligation*
+      -- provable: the invariant need not cover the intermediate `argsK` state,
+      -- whose `KontOkJ` constructor demands a declared row `define_method`
+      -- cannot have. Scrutinize `pblk` first so block-less sends (the syntactic
+      -- fragment) reduce past this match with `mname`/`args` still symbolic.
+      match pblk with
+      | .lit ps ls body =>
+        match mname, args with
+        | "define_method", [.sym nm] =>
+          finishSend m m.currentFrame.self .implicit "define_method" [.sym nm]
+            (.lit ps ls body)
+        | mname, args =>
+          startArgs m m.currentFrame.self .implicit mname [] args (.lit ps ls body)
+      | pblk => startArgs m m.currentFrame.self .implicit mname [] args pblk
+  -- A vcall is an implicit-self, zero-arg, block-less send; only the miss
+  -- message differs, and that is carried by the `.vcall` site.
+  | .vcall mname => startArgs m m.currentFrame.self .vcall mname [] [] .none
+  | .block .. => .stuck "bare block node outside send"
+  | .kwargs .. => .stuck "bare kwargs node outside call position"
+  | .fwd => .stuck "bare fwd (...) node outside call position"
+  | .yield' args => startYield m [] args
+  | .blockpass .. => .stuck "bare blockpass node outside send"
+  | .if' c t e => .next (withKont m (.eval c) (.ifK t e))
+  | .while' c body => .next (withKont m (.eval c) (.whileCondK c body))
+  | .dowhile body cond =>
+    -- run body once, then behave as `while cond`: `whileBodyK` already
+    -- sequences "after body → eval cond (whileCondK) → loop", and `unwind`
+    -- already routes break/next through it [V].
+    .next (withKont m (.eval body) (.whileBodyK cond body))
+  | .for' targets coll body multiple =>
+    .next (withKont m (.eval coll) (.forStartK targets body (multiple || targets.length > 1)))
+  | .def' name params body =>
+    let defmod := m.currentFrame.defmod
+    if let some receiver := frozenMethodReceiver? m.heap defmod then raiseFrozen m receiver else
+    let md : MethodDef :=
+      { params, body, owner := defmod, definee := some defmod, cref := m.currentFrame.cref,
+        fromPrelude := m.preludeMode || m.currentFrame.libraryOrigin,
+        -- `private`/`protected` with no arguments set the default for the rest of
+        -- the definition scope (Semantics 02 §5). Top level starts private and
+        -- honors an explicit public change; ordinary blocks share that context.
+        -- Initialization names are normalized by the mutation protocol.
+        visibility := m.currentDefinitionFrame.defVis }
+    runMethodEdits m [.define defmod name md] (.sym name)
+  | .defined e => evalDefined m e
+  | .undef names =>
+    runMethodEdits m (names.map fun name => .remove m.currentFrame.defmod name true) .nil
+  | .alias' name original =>
+    runMethodEdits m [.aliasMethod m.currentFrame.defmod name original] .nil
+  | .array elems => continueArray m [] elems
+  | .hash pairs =>
+    match pairs with
+    | [] =>
+      let (v, m) := Builtins.allocHsh m #[]
+      .next (withCtl m (.value v))
+    | (kE, vE) :: rest =>
+      .next (withKont m (.eval kE) (.hshKeyK [] vE rest))
+  | .hashParts parts => startHashParts m [] parts
+  | .splat _ => .unsupported "splat outside call/array position"
+  | .ret e =>
+    -- only meaningful inside a method (the desugar gates toplevel return)
+    match e with
+    | some e => .next (withKont m (.eval e) (.jumpValK .retK))
+    | none => doReturn m .nil
+  | .brk e =>
+    match e with
+    | some e => .next (withKont m (.eval e) (.jumpValK .brkK))
+    | none => .next (withCtl m (.jump (.brkJ .nil)))
+  | .nxt e =>
+    match e with
+    | some e => .next (withKont m (.eval e) (.jumpValK .nxtK))
+    | none => .next (withCtl m (.jump (.nxtJ .nil)))
+  | .retry' => .next (withCtl m (.jump .retryJ))
+  | .redo' => .next (withCtl m (.jump .redoJ))
+  | .begin' body rescues els ens =>
+    -- gate rescue targets we can't bind yet
+    if rescues.any (fun (_, ref, _) => match ref with
+        | some (.cvar, _) => true | _ => false) then
+      .unsupported "class-variable rescue target"
+    else
+      let node : BeginNode := { body, rescues, els, ens }
+      .next (withKont m (.eval body) (.beginBodyK node))
+  | .class' name sup body =>
+    match sup with
+    | some supExpr => .next (withKont m (.eval supExpr) (.classDefK name body))
+    | none => enterClassBody m name false none body
+  | .module' name body => enterClassBody m name true none body
+  | .scopedClass base name body =>
+    match base with
+    | some baseExpr => .next (withKont m (.eval baseExpr) (.scopedClassDefK name false body))
+    | none => enterScopedClassBody m Boot.objectId name false body
+  | .scopedClassSuper base name sup body =>
+    match base with
+    | some baseExpr => .next (withKont m (.eval baseExpr) (.scopedClassBaseSuperK name sup body))
+    | none => .next (withKont m (.eval sup) (.scopedClassSuperK Boot.objectId name body))
+  | .scopedModule base name body =>
+    match base with
+    | some baseExpr => .next (withKont m (.eval baseExpr) (.scopedClassDefK name true body))
+    | none => enterScopedClassBody m Boot.objectId name true body
+  | .sclass obj body => .next (withKont m (.eval obj) (.sclassK body))
+  | .defs recv name params body =>
+    match recv with
+    | .self' =>
+      -- **J47: `def self.name` composes to one step** (the J33 precedent). The
+      -- receiver eval is a pure `currentFrame.self` read (no heap effect), so
+      -- the two-step route (push `defsK` / deliver `self` / install) and this
+      -- direct install have byte-identical observable behaviour — only the
+      -- step count differs. Composing it is what makes the construct's
+      -- *semantic-claim obligation* provable: the invariant need not cover the
+      -- intermediate `defsK` state, whose `KontOkJ` constructor does not exist.
+      -- The body below is `applyKont`'s `defsK` arm verbatim at `v := self`.
+      match m.currentFrame.self with
+      | .ref o =>
+        let (e, m) := eigenclassOf m o
+        let md : MethodDef :=
+          { params, body, owner := e, definee := some m.currentFrame.defmod, cref := m.currentFrame.cref,
+            fromPrelude := m.preludeMode || m.currentFrame.libraryOrigin }
+        runMethodEdits m [.define e name md] (.sym name)
+      | _ => .unsupported "singleton def on an immediate"
+    | recv => .next (withKont m (.eval recv) (.defsK name params body))
+  | .super' args blk =>
+    -- explicit `super(args)`; forward the method's block unless a literal one
+    -- is given here (block-pass on super is beyond L2b)
+    match blk with
+    | none => startSuperArgs m [] args (methodBlk m)
+    | some (.block ps ls body) =>
+      let (v, m) := reifyCallBlock m ps ls body false
+      startSuperArgs m [] args (some v)
+    | some _ => .unsupported "super with a block-pass / anonymous block"
+  | .zsuper blk =>
+    -- bare `super`: forward the current param values + the method's block
+    match blk with
+    | none =>
+      match zsuperArgs m with
+      | some (args, kw) => doSuper m args (methodBlk m) kw
+      | none =>
+        -- A `define_method` body has no formal parameter list to forward from;
+        -- CRuby raises rather than guessing [V].
+        let f := m.frames.getD (methodFrameOf m) default
+        if f.runFromDM then
+          .next (raiseErr m Boot.runtimeErrorId
+            "implicit argument passing of super from method defined by define_method() is not supported. Specify all arguments explicitly.")
+        else .unsupported "zsuper param reconstruction (unsupported param shape)"
+    | some _ => .unsupported "zsuper with an explicit block"
+  | .seq es =>
+    match es with
+    | [] => .next (withCtl m (.value .nil))
+    | [e] => .next (withCtl m (.eval e))
+    | e :: rest => .next (withKont m (.eval e) (.seqK rest))
+
+/-- One small step. -/
+def stepFn (m : Machine) : StepResult :=
+  match m.ctl with
+  | .eval e => evalExpr m e
+  | .value v => applyKont m v
+  | .jump j => unwind m j
+  | .send recv site name args blk kw => invokeQueued m recv site name args blk kw
+
+inductive RunResult where
+  | value (v : Value) (m : Machine)
+  | uncaught (exc : Value) (m : Machine)
+  | unsupported (reason : String) (m : Machine)
+  | outOfFuel (m : Machine)
+  | stuck (msg : String) (m : Machine)
+
+/-- Iterate `stepFn` under fuel. `outOfFuel` is distinguished from `stuck`
+    from day one (sketch §5: keep co-divergence checking possible). -/
+def run (fuel : Nat) (m : Machine) : RunResult :=
+  match fuel with
+  | 0 => .outOfFuel m
+  | fuel + 1 =>
+    match stepFn m with
+    | .next m' => run fuel m'
+    | .done v m' => .value v m'
+    | .uncaught exc m' => .uncaught exc m'
+    | .unsupported r => .unsupported r m
+    | .stuck msg => .stuck msg m
+
+end Interp
+
+end RubyCore

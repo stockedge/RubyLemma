@@ -1,0 +1,125 @@
+{
+  "checkout": "221813702987caed1331cca21e42300f4afba254",
+  "issues": [
+    8,
+    31
+  ],
+  "closure_verified": false,
+  "scope": "Unsigned local reruns of commands referenced by closed issue evidence. Criterion links describe historical usage only.",
+  "runs": [
+    {
+      "input": "test/import_ruby_test.rb",
+      "input_sha256": "0f142d719223cbd68385e8e954ea9a0c7ad90eda4346efaa2c777d999c9cacdf",
+      "dependencies": {
+        "ImportedExamples/Arithmetic.lean": "71a150363dbbd0be663646b3cf05fba00738fd94d480bac1bac3fd27eaff8cf0",
+        "lake-manifest.json": "13537aef70e75416cc14b0a976dde1f9a6351a2e738f93980161409ed5245d71",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "vendor/ruby-lean/GENERATED_ARTIFACTS.json": "5e99a806c0308e23fe2d52c140529688701af7b4fc2091f5c49987c6f1575128"
+      },
+      "argv": [
+        "C:/Ruby34-x64/bin/ruby.exe",
+        "-w",
+        "test/import_ruby_test.rb"
+      ],
+      "toolchain": {
+        "ruby": "3.4.13",
+        "platform": "x64-mingw-ucrt",
+        "lean": "leanprover/lean4:v4.36.0"
+      },
+      "started_at": "2026-12-14T05:10:15Z",
+      "finished_at": "2026-12-14T05:14:21Z",
+      "stdout_sha256": "ce608a7f329afcabb5eb68d22d33d0439311b6944fbfb9039d821889168c7e88",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "source": "ruby_lean_differential",
+        "runs": 1,
+        "assertions": 5038,
+        "vectors": 4793,
+        "seed": 20261130,
+        "skips": 0,
+        "failures": 0,
+        "errors": 0
+      },
+      "exit_code": 0,
+      "dirty_worktree": false,
+      "inputs_unchanged": true,
+      "references": [
+        {
+          "issue": 8,
+          "id": "E8-2",
+          "criteria": [
+            "8.C2",
+            "8.C4"
+          ]
+        }
+      ]
+    },
+    {
+      "input": "test/updr_veil_test.rb",
+      "input_sha256": "a723a5ec0fd24de550ffdeb66e3128b9002672ceafb8a97d966edb469c4644cd",
+      "dependencies": {
+        "lib/rails_formal/domain_synthesis.rb": "b712b7034fda53da701298523f1c31037397361f4ae0a2223c822559d8674dc6",
+        "lib/rails_formal/policy_expression.rb": "fd270750076716cf7a4da2e6461546a0bc26e0af81637c2bddcbd98475e8e66e",
+        "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+        "lib/rails_formal/policy_expression_synthesizer.rb": "ed0dcf54a437072df47b08858a5172a84aeaac8d32a69e17ec873c75c06c01c7",
+        "lib/rails_formal/policy_feature_tier.rb": "6322a8d62e966b7350039d4a85bffe2dbd409fe9c7ca107aace131615bdfdccb",
+        "lib/rails_formal/proof_carrying.rb": "b95901a50de62f03dd1d1caf8427ec9fc8ca48fe7751703563daaa78f10b443f",
+        "lib/rails_formal/rails_itf_plan.rb": "bf76097068f5119308dbf1c39bc58ddd35b0765ca87c707907c9cbe42776f131",
+        "lib/rails_formal/replay_evidence.rb": "d1aa723b06c34c0222bf7d36fe9e08908c7842826b3c8d29ef689615d19198ff",
+        "lib/rails_formal/semantic_diff.rb": "f607036d0e37bc58f1e7a141f238900ff8055ebd176fce8288297cefb73cdc8c",
+        "lib/rails_formal/spec_views.rb": "b6578e914cf586b8f36c5acba89d9c2269224e98b77dbe47da89399d07dd3b7a",
+        "lib/rails_formal/trusted_approval.rb": "6ce432b056062f753e4dd788ccc8e0915305ae7bc55c6efcba85aa742c9dc953",
+        "lib/rails_formal/verification_portfolio.rb": "b13b2516c0b76d0b1e517c23c50472c1275fcfcc5ad577525e72e731c5a52428"
+      },
+      "argv": [
+        "C:/Ruby34-x64/bin/ruby.exe",
+        "-w",
+        "test/updr_veil_test.rb"
+      ],
+      "toolchain": {
+        "ruby": "3.4.13",
+        "platform": "x64-mingw-ucrt",
+        "lean": "leanprover/lean4:v4.36.0"
+      },
+      "started_at": "2026-12-14T05:10:15Z",
+      "finished_at": "2026-12-14T05:13:05Z",
+      "stdout_sha256": "aa6b1ecd0b7ca830d8c7f9b7cc23c0ad78bd598802a856646bc9c1cb9b22d80f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 9,
+        "assertions": 121,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "exit_code": 0,
+      "dirty_worktree": false,
+      "inputs_unchanged": true,
+      "seed": 26497,
+      "references": [
+        {
+          "issue": 31,
+          "id": "E31-1",
+          "criteria": [
+            "31.C1",
+            "31.C2",
+            "31.C3",
+            "31.C4",
+            "31.R4",
+            "31.R5"
+          ]
+        },
+        {
+          "issue": 31,
+          "id": "E31-G3-updr-veil",
+          "criteria": [
+            "31.G3"
+          ]
+        }
+      ]
+    }
+  ]
+}

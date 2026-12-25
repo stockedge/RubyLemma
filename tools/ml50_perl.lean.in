@@ -1,0 +1,40 @@
+import ML50.Perl
+open ML50.ExtendedIR.Perl
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms undef_context
+#print axioms void_rejected
+#print axioms truth_iff
+#print axioms context_agreement
+#print axioms acceptance
+#print axioms padded_zero
+#print axioms partial_number
+#check source_matches
+#check undef_context
+#check void_rejected
+#check truth_iff
+#check context_agreement
+#check acceptance
+#check padded_zero
+#check partial_number
+
+def render (raw : Option String) (n : Int) : IO String := do
+  let .scalar v := validate lowered .scalar raw n | throw (IO.userError "scalar mismatch")
+  let .list xs := validate lowered .list raw n | throw (IO.userError "list mismatch")
+  let .voidError := validate lowered .void raw n | throw (IO.userError "void mismatch")
+  let single := (v.map fun b => toString b.toNat).getD "_"
+  let many := String.intercalate "," (xs.map fun b => toString b.toNat)
+  let w := (raw.any warning).toNat
+  return s!"{single}|{xs.length}|{many}|{w}|{w}|void"
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [s,n] := (line.dropEnd 1).toString.splitOn "|"
+      | throw (IO.userError "invalid Perl input")
+    IO.println (← render (if s == "_" then none else some s) n.toInt!)

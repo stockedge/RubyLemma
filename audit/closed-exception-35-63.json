@@ -1,0 +1,39 @@
+{
+  "issues": [
+    35,
+    63
+  ],
+  "commit": "bdd06800893f36551efc62530dd810232c9d0ffa",
+  "date": "2026-12-14",
+  "platform": "Windows x64",
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "solver": "Z3 5.1.0 x64 via Z3_BIN set to absolute executable path",
+  "command": "ruby -w -Itest -e 'require \"pbt_strengthened_test\";require \"pbt_exception_swap_test\";require \"verification_portfolio_test\";require \"stateful_harness_test\"' -- --seed 35925",
+  "results": {
+    "runs": 109,
+    "assertions": 1266,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "counterexamples": {
+    "35": "days=4 reduced to 1 despite a different ArgumentError. Corrected result 2. State reader errors now fail reset.",
+    "63": "n=20 reduced to 10 despite a different RuntimeError. Corrected result 11. A changed final exception is non-reproducible."
+  },
+  "limits": [
+    "Same class, message and source call chain cannot distinguish every failure.",
+    "Local tests only. Independent review and current assurance gates outstanding."
+  ],
+  "closure_verified": false,
+  "sha256_lf": {
+    "lib/rails_formal/verification_portfolio.rb": "f9b896e0ca34b5f53e6213f10eff82e6a063655f79e5ed75264e31713e860da7",
+    "lib/rails_formal/stateful_harness.rb": "f94e6ec5a8a4d9c166ef1623f1c101075192182033810cc29dbf5a0edc1a0d7e",
+    "test/pbt_strengthened_test.rb": "13506bb062ae473d2277ed4b44df5ec17db6fe3257dedf4626d2a8169551857a",
+    "test/pbt_exception_swap_test.rb": "4bc18e53d45cb128317cbc1947d2e76a8329c85035b2199eb9f155db7ce00cca",
+    "test/verification_portfolio_test.rb": "1bf1df4f0fc9c6c392e38998ee629f58ca4fb53e5049933687ee61693524a83d",
+    "test/stateful_harness_test.rb": "1a5008f4b79018e938f9b51dc17bd8c889bd19de3ae4020b1d42fc788c244d61",
+    "test/fixtures/pbt/generated_edge_domain_test.rb": "4a407cb94d54b574bf1732ef697e815fdc7a0cd6994134a62ec187d555ea6676",
+    "test/fixtures/pbt/generated_leave_authorization_test.rb": "37ea3737d386fb1e47dd405c06ba0ff89af75cac4fac3d23800df3a2fcbf0b8b",
+    "test/fixtures/pbt/generated_leave_balance_test.rb": "e0ce78dc4ea56c9f6e47709887e102731ae816c16f25c48eb1a2eaeb34e101b7"
+  }
+}

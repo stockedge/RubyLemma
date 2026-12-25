@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_real_postgresql_verification",
+  "environment": "cloudflare_sandbox_ubuntu_22_04",
+  "executed_at": "2026-12-16T13:03:30Z",
+  "postgresql_version": "PostgreSQL 14.25 (Ubuntu 14.25-0ubuntu0.22.04.2) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, 64-bit",
+  "pg_gem_version": "1.6.3",
+  "ruby_version": "3.0.2",
+  "transaction_matrix": {
+    "committed_present": true,
+    "rolled_back_absent": true,
+    "savepoint_outer_kept": true,
+    "savepoint_inner_rolled_back": true,
+    "observed_labels": [
+      "ok_commit",
+      "outer_kept"
+    ]
+  },
+  "concurrent_toctou_replay": {
+    "buggy_unlocked": {
+      "use_lock": false,
+      "workers": [
+        {
+          "worker": 0,
+          "ok": true
+        },
+        {
+          "worker": 1,
+          "ok": true
+        }
+      ],
+      "final_status": "approved",
+      "budget_cents": 15000,
+      "used_cents": 21000,
+      "budget_violated": true
+    },
+    "fixed_for_update": {
+      "use_lock": true,
+      "workers": [
+        {
+          "worker": 0,
+          "ok": true
+        },
+        {
+          "worker": 1,
+          "ok": false,
+          "error": "invalid_status_transition"
+        }
+      ],
+      "final_status": "approved",
+      "budget_cents": 15000,
+      "used_cents": 10500,
+      "budget_violated": false
+    }
+  },
+  "sql_three_valued_logic": {
+    "paid_count": 1,
+    "not_paid_count": 1,
+    "count_star": 3,
+    "count_non_null_amount": 2,
+    "inner_join_count": 2,
+    "left_join_count": 3
+  },
+  "all_assertions_passed": true
+}

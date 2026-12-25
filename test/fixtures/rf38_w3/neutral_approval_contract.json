@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "property": "rf38_neutral_approval_policy",
+  "target": {
+    "require": "./approval",
+    "module": "NeutralApproval",
+    "method": "approve?"
+  },
+  "seed": 38,
+  "trials": 120,
+  "min_tested": 60,
+  "arguments": [
+    { "name": "requester_id", "type": "integer", "min": 0, "max": 3 },
+    { "name": "approver_id", "type": "integer", "min": 0, "max": 3 },
+    { "name": "amount_cents", "type": "integer", "min": 0, "max": 10 },
+    { "name": "limit_cents", "type": "integer", "min": 0, "max": 10 },
+    { "name": "blocked", "type": "bool" }
+  ],
+  "preconditions": [],
+  "postconditions": [
+    "result == (!args[:blocked] && args[:requester_id] != args[:approver_id] && args[:amount_cents] <= args[:limit_cents])"
+  ]
+}

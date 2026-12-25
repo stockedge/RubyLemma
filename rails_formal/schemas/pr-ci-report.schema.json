@@ -1,0 +1,210 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/pr-ci-report-v1.schema.json",
+  "title": "Rails Formal PR verification local private report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "issue",
+    "task",
+    "feature",
+    "status",
+    "classification",
+    "merge_safe",
+    "gate_decision",
+    "proof_status",
+    "proved_specifications",
+    "tool",
+    "started_at",
+    "finished_at",
+    "timeout_seconds",
+    "base",
+    "head",
+    "checkout_policy",
+    "contract",
+    "changed_files",
+    "changed_file_counts",
+    "affected_properties",
+    "property_changes",
+    "permission_changes",
+    "state_changes",
+    "effect_changes",
+    "dependency_change",
+    "dependency_files_changed",
+    "changed_dependency_paths",
+    "dependencies",
+    "unverified_dependencies",
+    "analysis_blockers",
+    "gates",
+    "reproduction_commands",
+    "inventory",
+    "semantic_diff_pr_report",
+    "integrations",
+    "privacy",
+    "limitations",
+    "anonymous_summary_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_pr_ci_report" },
+    "issue": { "const": "#198" },
+    "task": { "const": "W-RF01.4" },
+    "feature": { "const": "RF01.C3" },
+    "status": { "enum": ["passed", "review_required", "blocked"] },
+    "classification": { "enum": ["safe_change", "unintended_change", "analysis_incomplete", "dependency_change"] },
+    "merge_safe": { "type": "boolean" },
+    "gate_decision": {
+      "enum": [
+        "merge_safe",
+        "blocked_missing_required_gate",
+        "blocked_failed_required_gate",
+        "blocked_unverified_dependencies",
+        "review_required_analysis_incomplete",
+        "review_required_semantic_change",
+        "review_required_dependency_change"
+      ]
+    },
+    "proof_status": { "const": "not_proved" },
+    "proved_specifications": { "type": "array", "maxItems": 0 },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "tool_versions"],
+      "properties": {
+        "name": { "const": "rails_formal_pr_ci" },
+        "version": { "type": "string", "minLength": 1 },
+        "tool_versions": { "type": "object" }
+      }
+    },
+    "started_at": { "type": "string", "minLength": 1 },
+    "finished_at": { "type": "string", "minLength": 1 },
+    "timeout_seconds": { "type": "integer", "minimum": 1 },
+    "base": { "$ref": "#/definitions/checkout" },
+    "head": { "$ref": "#/definitions/checkout" },
+    "checkout_policy": {
+      "type": "object",
+      "required": [
+        "independent_checkouts_required", "separate_checkout_directories",
+        "target_ruby_executed", "target_process_executions", "network_connections",
+        "production_connections", "external_llm_calls",
+        "workspace_outside_checkouts", "output_paths_outside_checkouts"
+      ]
+    },
+    "contract": {
+      "type": "object",
+      "required": ["path", "sha256_base", "sha256_head", "domains_sha256", "properties_sha256"]
+    },
+    "changed_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "change_type", "category"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "change_type": { "enum": ["added", "removed", "modified"] },
+          "category": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "changed_file_counts": { "type": "object" },
+    "affected_properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "mapping_status", "changed_paths", "semantic_status", "change_count"]
+      }
+    },
+    "property_changes": { "type": "array" },
+    "permission_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["property", "section", "change"]
+      }
+    },
+    "state_changes": { "type": "array" },
+    "effect_changes": { "type": "array" },
+    "dependency_change": { "type": "boolean" },
+    "dependency_files_changed": { "type": "array", "items": { "type": "string" } },
+    "changed_dependency_paths": { "type": "array", "items": { "type": "string" } },
+    "dependencies": { "type": "array" },
+    "unverified_dependencies": { "type": "array" },
+    "analysis_blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["side", "code", "message", "details"]
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "required_ids", "rows", "all_required_passed",
+        "missing_required_gate_ids", "unverified_required_gate_ids",
+        "failed_required_gate_ids"
+      ],
+      "properties": {
+        "required_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "source", "status", "reason", "evidence_verified"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "source": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["passed", "failed", "not_run", "unknown", "timeout", "skipped", "unverified", "missing"] },
+              "reason": { "type": "string", "minLength": 1 },
+              "evidence_verified": { "type": "boolean" }
+            }
+          }
+        },
+        "all_required_passed": { "type": "boolean" },
+        "missing_required_gate_ids": { "type": "array" },
+        "unverified_required_gate_ids": { "type": "array" },
+        "failed_required_gate_ids": { "type": "array" }
+      }
+    },
+    "reproduction_commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "purpose", "command"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "source": { "enum": ["generated", "input"] },
+          "purpose": { "type": "string", "minLength": 1 },
+          "command": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+            ]
+          }
+        }
+      }
+    },
+    "inventory": { "type": "object" },
+    "semantic_diff_pr_report": { "type": ["object", "null"] },
+    "integrations": { "type": "object" },
+    "privacy": { "type": "object" },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "anonymous_summary_sha256": { "$ref": "#/definitions/digest" }
+  },
+  "definitions": {
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "checkout": {
+      "type": "object",
+      "required": [
+        "root", "revision", "revision_requested", "revision_verified",
+        "git_repository", "commit_status", "dirty", "dirty_state",
+        "dirty_entry_count", "inventory_status", "inventory_error",
+        "denominators", "input_manifest_sha256"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

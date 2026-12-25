@@ -1,0 +1,298 @@
+{
+  "provenance": "live_rails_sqlite",
+  "seeds": 10,
+  "length": 10,
+  "total": 4,
+  "status": "agree",
+  "implementation_sha256": "ba32ad752d89d1296eba56aa2741ab459bd108252d578cbc15428ae5fa77b9fd",
+  "model_sha256": "cf4bc7cfe8fd52ad11cffb45247bbe127a7c4ac18ba5169c18c12846611a141c",
+  "operation_contract_sha256": "f19a9c478bfc5c38a38f8991622bf1d466432a63b33a5128179ead410a5fca43",
+  "projection_sha256": "fb1b616e749cfe637aad61fe2c3ff3d7971c99c11295a1b467c39a26653b3bb4",
+  "allowed_results": {
+    "create_request": [
+      "ok",
+      "rejected"
+    ],
+    "approve": [
+      "ok",
+      "rejected"
+    ]
+  },
+  "issue": 35,
+  "checkout": "f902b816526537d363c8dcd16e5818cd605e7a38",
+  "platform": "Windows x64 RubyInstaller 3.4.13 with frozen Rails bundle and Quint 0.35.0",
+  "commands": [
+    "ruby rails_example/test/run_stateful_pbt.rb --seeds 10 --length 10",
+    "ruby -w -Itest -e \"require %q[stateful_harness_test]; require %q[replay_quint_trace_test]\""
+  ],
+  "tests": {
+    "runs": 33,
+    "assertions": 287,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "observations": [
+    {
+      "seed": 0,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    },
+    {
+      "seed": 1,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    },
+    {
+      "seed": 2,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    },
+    {
+      "seed": 3,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    },
+    {
+      "seed": 4,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    },
+    {
+      "seed": 5,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    },
+    {
+      "seed": 6,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    },
+    {
+      "seed": 7,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    },
+    {
+      "seed": 8,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    },
+    {
+      "seed": 9,
+      "actions": 10,
+      "initial_state": {
+        "used": 0,
+        "total": 4,
+        "created": [],
+        "approved": [],
+        "last_status": null,
+        "audit_events": []
+      },
+      "enabledness": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": "agree",
+      "repeat_run_identical": true
+    }
+  ],
+  "limits": "The ITF test and deliberate wrong-expectation replay are separate integration cases. This finite SQLite replay does not establish PostgreSQL behavior or full model equivalence."
+}

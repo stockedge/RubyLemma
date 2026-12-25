@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-concurrency",
+  "application_revision": "neutral-fixture-v1",
+  "method": "normal",
+  "mode": "with_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "rubycore",
+    "version": "rubycore 0.01 (Lean 4.36.0)"
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--seed",
+    "20261208",
+    "--seed",
+    "20261209",
+    "--output",
+    "external_evaluations/neutral_matrix"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/concurrency.rb",
+    "path": "test/fixtures/evaluation/neutral/concurrency.rb",
+    "sha256": "9f46de2dfc607eb64b22d54bf47c001053ee097585e8276d8ebf1df4fa74e7ae"
+  },
+  "holdout": {
+    "id": "neutral-concurrency-holdout",
+    "sha256": "36032425f9e6a3e618dbe97331c5150f195ba74a6a9abf4c26240d94e341dabc"
+  },
+  "mutants": [
+    "conc-m1",
+    "conc-m2",
+    "conc-m3"
+  ],
+  "runs": [
+    {
+      "seed": 20261208,
+      "status": "passed",
+      "defects": [
+        "conc-m1",
+        "conc-m2"
+      ],
+      "mutants_killed": 2,
+      "mutants_total": 3,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": 1.0,
+      "extraction_accuracy": 1.0,
+      "failures": [],
+      "stdout_sha256": "e38401d8acd0f8f9839f14a6ce2d590c8c1a5682f104258860211ec853437e6b",
+      "mutant_results": [
+        {
+          "id": "conc-m1",
+          "outcome": "killed"
+        },
+        {
+          "id": "conc-m2",
+          "outcome": "killed"
+        },
+        {
+          "id": "conc-m3",
+          "outcome": "survived"
+        }
+      ],
+      "failure_results": [
+        {
+          "id": "conc-m1",
+          "passed": false
+        },
+        {
+          "id": "conc-m2",
+          "passed": false
+        }
+      ],
+      "exit_status": 0
+    },
+    {
+      "seed": 20261209,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": 1.0,
+      "extraction_accuracy": 1.0,
+      "failures": [],
+      "stdout_sha256": "e38401d8acd0f8f9839f14a6ce2d590c8c1a5682f104258860211ec853437e6b",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    }
+  ],
+  "result_sha256": "5154ecf258e2fbd93a0b76907c61addd09eb83429d241ceb1cdf5c859d45daa8"
+}

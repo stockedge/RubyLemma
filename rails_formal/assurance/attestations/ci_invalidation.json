@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/ci_invalidation.json",
+  "artifact_sha256": "2e43a06c65a406437484111bdb323cbba9d652c97d46b7cec7c396e690151148",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/ci_invalidation.json",
+    "artifact_sha256": "2e43a06c65a406437484111bdb323cbba9d652c97d46b7cec7c396e690151148",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-11T12:23:57Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/ci_invalidation_test.rb",
+    "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+    "exit_code": 0,
+    "input": "test/ci_invalidation_test.rb",
+    "input_sha256": "5d76bebd25ea8571686224f06eab5ab1c229affe4a0a6f9db34d03bfadf2536e",
+    "dependencies": {
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 8,
+      "assertions": 43,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "uq8T4UptQ1J2GXnQs4YMRrl+GVCl7k/woBYNGBbZev7/gBQCdf8wqmXwc7NrE+6+0neLft8Gv6WyzvRx2wggDg=="
+}

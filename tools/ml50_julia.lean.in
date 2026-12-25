@@ -1,0 +1,51 @@
+import ML50.Julia
+open ML50.ExtendedIR.Julia
+
+def narrow : Nat := -- LOWERED
+theorem source_matches : narrow = 32 := by rfl
+#print axioms source_matches
+#print axioms wrap_range
+#print axioms wrap_preserves
+#print axioms wrap_edges
+#print axioms missing_propagates
+#print axioms dispatch_distinct
+#print axioms broadcast_length
+#print axioms one_based
+#print axioms lookup_broadcast
+#check source_matches
+#check wrap_range
+#check wrap_preserves
+#check wrap_edges
+#check missing_propagates
+#check dispatch_distinct
+#check broadcast_length
+#check one_based
+#check lookup_broadcast
+
+def parseCell (s : String) : Option (Option Int) := do
+  if s == "M" then return none
+  let n ← s.toInt?
+  if valid64 n then return some n else none
+
+def render (v : Option Int) := (v.map toString).getD "M"
+
+def observe (fields : List String) : String := Id.run do
+  let width :: n :: k :: cells := fields | return "invalid"
+  let some arg := n.toInt? | return "invalid"
+  let some i := k.toInt? | return "invalid"
+  let some values := cells.mapM parseCell | return "invalid"
+  if width != "32" && width != "64" then return "invalid"
+  let d := if width == "32" then Delta.i32 arg else Delta.i64 arg
+  if !validDelta d || !valid64 i then return "invalid"
+  let adjusted := broadcast d values
+  match lookup adjusted i with
+  | none => return "BoundsError"
+  | some value => return String.intercalate "," (adjusted.map render) ++ "|" ++ render value
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit narrow source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    IO.println (observe (line.trimAscii.toString.splitOn " "))

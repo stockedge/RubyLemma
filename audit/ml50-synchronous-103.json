@@ -1,0 +1,246 @@
+{
+  "traces": 4096,
+  "cycles": 16384,
+  "distinct_transitions": 32,
+  "differences": {
+    "late_input": 5544,
+    "bypass_register": 2504,
+    "enable_over_reset": 3576,
+    "unsaturated_timer": 22
+  },
+  "witnesses": {
+    "late_input": {
+      "sequence": 3,
+      "cycle": 0,
+      "expected": 18,
+      "got": 0
+    },
+    "bypass_register": {
+      "sequence": 3,
+      "cycle": 0,
+      "expected": 18,
+      "got": 26
+    },
+    "enable_over_reset": {
+      "sequence": 7,
+      "cycle": 0,
+      "expected": 0,
+      "got": 18
+    },
+    "unsaturated_timer": {
+      "sequence": 219,
+      "cycle": 2,
+      "expected": 29,
+      "got": 30
+    }
+  },
+  "commit": "1e3ef3fce8ef540edf1582a7b7d5c563ce16767f",
+  "criteria": [
+    "103.C1",
+    "103.C2",
+    "103.C3",
+    "103.C4"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "7f7e103b5185da3734a443e335523c66df694a691701da07eecf94b1a9fc2fb8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "$ML50_WSL_IV/bin/iverilog",
+        "-B",
+        "$ML50_WSL_IV/lib/x86_64-linux-gnu/ivl",
+        "-V"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f9199cc8658f4afcec3edeb93f29f23bb2aebf66d3eeb217cdc728aaa692f946",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "$ML50_WSL_IV/bin/vvp",
+        "-M",
+        "$ML50_WSL_IV/lib/x86_64-linux-gnu/ivl",
+        "-V"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c9010a85df9399c2adb11b59115cdc285ea6f0a399802944367c3813c6772a42"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "ML50.Synchronous"
+      ],
+      "exit": 0,
+      "stdout_sha256": "7f25d7a6317790fe90c86ac548e28478fd8a9f73fa471945ae7bcbd77047b15f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "tools/ml50_synchronous.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6a0e195fcf736ee0b5ab6aeabf090e31b47e714968a5ea29970be63e30712591",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "$ML50_WSL_IV/bin/iverilog",
+        "-B",
+        "$ML50_WSL_IV/lib/x86_64-linux-gnu/ivl",
+        "-g2012",
+        "-s",
+        "bench",
+        "-o",
+        "$TMP/bench.vvp",
+        "test/fixtures/ml50/synchronous/scan.sv"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "$ML50_WSL_IV/bin/vvp",
+        "-M",
+        "$ML50_WSL_IV/lib/x86_64-linux-gnu/ivl",
+        "$TMP/bench.vvp"
+      ],
+      "exit": 0,
+      "stdout_sha256": "1bfae93faf14048ca0fbf4ae959cb43e0d1aa58f004415944bee5c506451cdbc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "versions": {
+    "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+    "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "compiler": "Icarus Verilog version 12.0 (stable) ()",
+    "simulator": "Icarus Verilog runtime version 12.0 (stable) ()"
+  },
+  "axioms": [
+    "'ML50.Synchronous.reset_priority' does not depend on any axioms",
+    "'ML50.Synchronous.disabled_holds' does not depend on any axioms",
+    "'ML50.Synchronous.pipeline' does not depend on any axioms",
+    "'ML50.Synchronous.late_ignored' does not depend on any axioms",
+    "'ML50.Synchronous.initial_valid' depends on axioms: [propext]",
+    "'ML50.Synchronous.output_held' depends on axioms: [propext]",
+    "'ML50.Synchronous.invariant' depends on axioms: [propext]",
+    "'ML50.Synchronous.scan_tick' depends on axioms: [propext]",
+    "'ML50.Synchronous.trace_valid' depends on axioms: [propext]",
+    "'ML50.Synchronous.closed' depends on axioms: [propext]",
+    "'ML50.Synchronous.reachable_subset' depends on axioms: [propext]"
+  ],
+  "statements": {
+    "reset_priority": "ML50.Synchronous.reset_priority (s : State) (en d : Bool) : tick s { reset := true, enable := en, data := d } = { }",
+    "disabled_holds": "ML50.Synchronous.disabled_holds (s : State) (d : Bool) : tick s { reset := false, enable := false, data := d } = s",
+    "pipeline": "ML50.Synchronous.pipeline (s : State) (d : Bool) :\n  (tick s { reset := false, enable := true, data := d }).second = s.first",
+    "late_ignored": "ML50.Synchronous.late_ignored (s : State) (i a b : Input) : scan s i a = scan s i b",
+    "initial_valid": "ML50.Synchronous.initial_valid : valid { }",
+    "output_held": "ML50.Synchronous.output_held (s : State) (i : Input) : (compute s i).lamp = s.lamp",
+    "invariant": "ML50.Synchronous.invariant (s : State) (i : Input) (h : valid s) : valid (tick s i)",
+    "scan_tick": "ML50.Synchronous.scan_tick (s : State) (i late : Input) (h : valid s) : (scan s i late).published = tick s i",
+    "trace_valid": "ML50.Synchronous.trace_valid (xs : List Input) (s : State) (h : valid s) : valid (List.foldl tick s xs)",
+    "closed": "ML50.Synchronous.closed (s : State) (i : Input) (h : s ∈ states) : tick s i ∈ states",
+    "reachable_subset": "ML50.Synchronous.reachable_subset (xs : List Input) (s : State) (h : s ∈ states) : List.foldl tick s xs ∈ states"
+  },
+  "files": {
+    "formal/ML50/Synchronous.lean": "892fac72020e656d0d8a5393c4f3cd908927abdf771c579bd10b1b720feb8f9d",
+    "tools/ml50_synchronous.lean": "5c3394d1ee8d29b850ed18aed4b4cab2b59aa47360ddcf9cba59ee8a3588ffc3",
+    "tools/ml50_synchronous.rb": "a675cd75042dd0029d919a672ed12bdae1da6b07f32025ea48427465b0b3580c",
+    "test/fixtures/ml50/synchronous/scan.sv": "96f8e5e245ae377ed8418b3fa21e6aa07401a6361392371a633a61b55246150e",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "test/ml50_synchronous_test.rb": "32e858853c5c2b073a66d51f665b47cdf2b32827380fbe13526b76cb1cac628e",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    ".github/workflows/ml50-profiles.yml": "a18b20aaa1a30fd5f0b9873593ef2867a9262de1da1204c9350a1f88d74b8ada"
+  },
+  "simulator_artifact_sha256": "29e5c3cfc1535074cd961fa06b78fc1bc48d25e31367caf74f63ef0a15a29e31",
+  "input_sha256": "a7e194de926ffc744a568cc97d613127e3e31c83f8527c259c54e5bb35de7b18",
+  "enumeration": "reset then all four-scan sequences of 3-bit inputs, low digit first, invert pins after sample",
+  "phase_ns": {
+    "sample": 1,
+    "invert": 2,
+    "compute": 3,
+    "publish": 5,
+    "observe": 6
+  },
+  "precision_ps": 1,
+  "assumptions": [
+    "binary_inputs",
+    "deterministic_single_writer",
+    "stable_at_edges",
+    "synchronous_reset",
+    "nonblocking_updates"
+  ],
+  "trusted": [
+    "Lean.kernel",
+    "Lean.runtime",
+    "Ruby",
+    "Icarus.Verilog",
+    "vvp"
+  ],
+  "excluded": [
+    "X_Z_logic",
+    "clock_domain_crossing",
+    "physical_timing",
+    "metastability",
+    "PLC_runtime",
+    "synthesis",
+    "hardware"
+  ],
+  "physical_hardware_validated": false,
+  "clean_replay": {
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_numeric_test.rb",
+      "test/ml50_functional_test.rb",
+      "test/ml50_synchronous_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 103\n\n# Running:\n\n........................................................................\n\nFinished in 27.659762s, 2.6031 runs/s, 32.8275 assertions/s.\n\n72 runs, 908 assertions, 0 failures, 0 errors, 0 skips",
+    "packages": {
+      "iverilog_12.0-3_amd64.deb": "b3fd8becbaae83492c26b458e89a66fe3c0ad6547ababad9adda35388c381606"
+    }
+  }
+}

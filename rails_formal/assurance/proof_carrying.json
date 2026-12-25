@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "workflow": "leave_approval",
+  "trust_base": [
+    "Lean kernel and standard axioms",
+    "Quint/Veil checker",
+    "Ruby interpreter and the generated authorization/paid-leave samples"
+  ],
+  "properties": [
+    {
+      "id": "leave_balance_preservation",
+      "descriptive_spec": "The extracted scenarios never observe used > total.",
+      "normative_spec": "An approved leave request must never make annual usage exceed the annual total.",
+      "assumptions": [
+        {
+          "kind": "db_enforced",
+          "text": "annual_leave_total and leave_used are nonnegative database columns",
+          "provenance": "rails_example/db/schema.rb"
+        },
+        {
+          "kind": "approval_required",
+          "text": "the normative requirement was approved by a human reviewer",
+          "provenance": "rails_formal/assurance/resolution.json"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "runtime",
+          "path": "rails_example/quint/rails_core.qnt",
+          "sha256": "9a476c21f9d854e4cdc86a9371de225413def00fc66e27ca8d8379320b1bf1a5",
+          "commit": "90fac5a1f5f9461f20c16b3cc12e71d42ed4ee22"
+        },
+        {
+          "kind": "generated_pbt",
+          "path": "test/fixtures/pbt/generated_leave_balance_test.rb",
+          "sha256": "1ebf9bb5748e8ebe868b7c95512c8f50730ab3662769dd982b3c3308a3c6c6db",
+          "commit": "57b93e014a8d1592dd6241ca8daec1ff732f4cfe"
+        }
+      ],
+      "contract": "test/fixtures/pbt/leave_balance_contract.json",
+      "proof": {
+        "kind": "lean",
+        "strength": "refinement",
+        "theorem": "Rails.LeaveApprovalRefinement.railsConcrete_preserves_within_balance",
+        "source": "Rails/LeaveApprovalRefinement.lean",
+        "source_sha256": "f7b170b5bca78a7e9e94e47656c03f76083a047611239dea0bbfd01d2d6123c6",
+        "proposition": "∀ (totalDays : Nat) {events : List (Rails.TraceRefinement.TraceEvent Rails.LeaveApprovalRefinement.VisibleEvent)}\n  {cBefore cAfter : Rails.LeaveApprovalRefinement.ConcreteState totalDays},\n  Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.concreteSystem totalDays) events cBefore cAfter →\n    cAfter.world.usedDays ≤ totalDays ∧\n      ∃ aAfter,\n        Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.quintSystem totalDays)\n            (Rails.TraceRefinement.visibleTrace events) cBefore.world aAfter ∧\n          cAfter.world = aAfter",
+        "proposition_sha256": "a18e65c514c5f38c77d16c02f41d57cf0ff225b50a360a9eaa1d4abc3b5c7cf1",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "extraction": {
+          "path": "rails_formal/assurance/theorem_evidence.json",
+          "sha256": "2076090883d2ce7e717a1f02ec10306ec48ede9c5bdabf83ce07ec3e8111cb3b"
+        },
+        "commit": "90fac5a1f5f9461f20c16b3cc12e71d42ed4ee22",
+        "binding": null,
+        "spec_sha256": "78cd7bc870ee7e285091038b9e6087b86faa05dac02a986784ceec24b6c578b3",
+        "implementation_sha256": "5a783b69156208b5880a8c77ee773ec442ac7088b0cf8514f5f58ad321276c61",
+        "contract_sha256": "28276a2d4a9ff325efc308441a512a2d7a69f3b0562005ad3f074e98ecb91441",
+        "toolchain_sha256": "1bc700b2d1177ac1b4c4a7105d8302372d1e48f5e1a3a8fdc44a6b85ada85b7a"
+      },
+      "implementation": {
+        "status": "not_run",
+        "files": [
+          "rails_example/app/models/leave_request.rb",
+          "rails_example/quint/rails_core.qnt",
+          "rails_example/test/replay_rails_scenario.rb"
+        ],
+        "replay": "rails_example/test/replay_rails_scenario.rb",
+        "boundary": "bounded Rails/SQLite scenarios; not arbitrary DBMS behavior"
+      },
+      "approval": {
+        "status": "approved",
+        "reviewer": "repository reviewer",
+        "reason": "Requirement is the documented leave policy; implementation evidence is bounded to the sample.",
+        "expires_at": "2027-12-31T00:00:00Z",
+        "commit": "90fac5a1f5f9461f20c16b3cc12e71d42ed4ee22",
+        "spec_sha256": "78cd7bc870ee7e285091038b9e6087b86faa05dac02a986784ceec24b6c578b3",
+        "implementation_sha256": "5a783b69156208b5880a8c77ee773ec442ac7088b0cf8514f5f58ad321276c61",
+        "contract_sha256": "28276a2d4a9ff325efc308441a512a2d7a69f3b0562005ad3f074e98ecb91441",
+        "toolchain_sha256": "1bc700b2d1177ac1b4c4a7105d8302372d1e48f5e1a3a8fdc44a6b85ada85b7a"
+      },
+      "binding": {
+        "commit": "90fac5a1f5f9461f20c16b3cc12e71d42ed4ee22"
+      },
+      "boundary": "Finite actor/request model and the admitted SQL subset; arbitrary Rails queries and DBMS isolation remain outside."
+    },
+    {
+      "id": "authorization_denial",
+      "descriptive_spec": "The sample returns 403 for a same-department member approval attempt.",
+      "normative_spec": "A non-manager member must not be able to approve another employee's request.",
+      "assumptions": [
+        {
+          "kind": "approval_required",
+          "text": "the policy was approved as the intended business rule",
+          "provenance": "rails_formal/assurance/resolution.json"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "runtime",
+          "path": "rails_example/spec/rails_leave_approval_spec.rb",
+          "sha256": "82ed49386478d6589db810fcdffc6db215535ad2f27092190d00397394924b4e",
+          "commit": "90fac5a1f5f9461f20c16b3cc12e71d42ed4ee22"
+        },
+        {
+          "kind": "generated_pbt",
+          "path": "test/fixtures/pbt/generated_leave_authorization_test.rb",
+          "sha256": "8909e8b04b891ef2369fc9ccef83f0cd0acdf2b4fd451976b64a8d4015118182",
+          "commit": "57b93e014a8d1592dd6241ca8daec1ff732f4cfe"
+        }
+      ],
+      "contract": "test/fixtures/pbt/leave_authorization_contract.json",
+      "proof": {
+        "kind": "lean",
+        "strength": "refinement",
+        "theorem": "Examples.Authorization.leave_member_cannot_approve",
+        "source": "Examples/Authorization.lean",
+        "source_sha256": "f63794fad92e1fe226ca79846ed9c6411dc455397ab62c8be72fbb6ffca48a11",
+        "proposition": "∀ (actorId : Nat) (dept : Examples.Authorization.DepartmentId) (owner : Examples.Authorization.LeaveParty),\n  Examples.Authorization.authorizeLeave { employeeId := actorId, role := Examples.Authorization.Role.member dept }\n      Examples.Authorization.LeaveAction.approve owner =\n    false",
+        "proposition_sha256": "360cd72b487c0c391d6e24da5e6085aee249cb605894ff1050b4556176ee96a8",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "extraction": {
+          "path": "rails_formal/assurance/theorem_evidence.json",
+          "sha256": "2076090883d2ce7e717a1f02ec10306ec48ede9c5bdabf83ce07ec3e8111cb3b"
+        },
+        "commit": "90fac5a1f5f9461f20c16b3cc12e71d42ed4ee22",
+        "binding": null,
+        "spec_sha256": "f2877435414355310221e60dde950cb8b614553a0cf1906a088d032689729205",
+        "implementation_sha256": "f15878b1483ff0601619cc1059c6cda4f1f064a421b9aeecc013db54191e8450",
+        "contract_sha256": "79f2a077531b99a4e6ba172e5a6ff84d278fb643228ef95ed96aa3cbc8cee148",
+        "toolchain_sha256": "1bc700b2d1177ac1b4c4a7105d8302372d1e48f5e1a3a8fdc44a6b85ada85b7a"
+      },
+      "implementation": {
+        "status": "not_run",
+        "files": [
+          "rails_example/app/controllers/rails_leave_requests_controller.rb",
+          "rails_example/app/models/leave_request.rb",
+          "rails_example/spec/rails_leave_approval_spec.rb"
+        ],
+        "replay": "rails_example/test/active_record_authorization_test.rb",
+        "boundary": "generated authorization function and bounded Rails request scenarios"
+      },
+      "approval": {
+        "status": "approved",
+        "reviewer": "repository reviewer",
+        "reason": "Authorization requirement is documented and independently tested.",
+        "expires_at": "2027-12-31T00:00:00Z",
+        "commit": "90fac5a1f5f9461f20c16b3cc12e71d42ed4ee22",
+        "spec_sha256": "f2877435414355310221e60dde950cb8b614553a0cf1906a088d032689729205",
+        "implementation_sha256": "f15878b1483ff0601619cc1059c6cda4f1f064a421b9aeecc013db54191e8450",
+        "contract_sha256": "79f2a077531b99a4e6ba172e5a6ff84d278fb643228ef95ed96aa3cbc8cee148",
+        "toolchain_sha256": "1bc700b2d1177ac1b4c4a7105d8302372d1e48f5e1a3a8fdc44a6b85ada85b7a"
+      },
+      "binding": {
+        "commit": "90fac5a1f5f9461f20c16b3cc12e71d42ed4ee22"
+      },
+      "boundary": "The result is for the generated authorization model and the finite sample, not arbitrary Rails policies."
+    }
+  ]
+}

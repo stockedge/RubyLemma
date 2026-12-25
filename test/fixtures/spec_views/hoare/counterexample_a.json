@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_hoare_model",
+  "variables": { "x": "int" },
+  "constants": {},
+  "domains": { "x": [0, 1] },
+  "initial": [{ "x": 0 }],
+  "state_predicates": { "unreachable_one": "x == 1" },
+  "operations": [
+    {
+      "id": "disabled_a",
+      "pre": "false",
+      "outcomes": [
+        { "id": "disabled_a_ok", "guard": "true", "updates": { "x": 1 } }
+      ],
+      "post": "x == 0"
+    },
+    {
+      "id": "unreachable_b",
+      "source": "unreachable_one",
+      "pre": "x == 1",
+      "outcomes": [
+        { "id": "unreachable_b_ok", "guard": "true", "updates": { "x": 1 } }
+      ],
+      "post": "x == 1"
+    }
+  ],
+  "evidence": [
+    { "id": "train-a", "role": "train", "path": "test/fixtures/spec_views/hoare/train.jsonl", "sha256": "e4f49fc850291b1043c5804485a1ea6bdb67037429a424fa5f7e79fa586d946f" },
+    { "id": "eval-a", "role": "eval", "path": "test/fixtures/spec_views/hoare/eval.jsonl", "sha256": "bb157861a164e35cdde9d726b0af9ce2765a8f530c35d9e45732b94ee65e9557" }
+  ],
+  "arguments": []
+}

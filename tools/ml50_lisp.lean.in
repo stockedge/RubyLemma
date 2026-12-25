@@ -1,0 +1,11 @@
+import ML50.CommonLisp
+open ML50.ExtendedIR.CommonLisp
+
+def cases149 (bound : Int) : IO Unit := do
+  let data : List Amount := [none,some (-(2^100)),some (-1),some 0,some 1,
+    some 9,some 10,some (2^100)]
+  let triples := data.flatMap fun x => data.flatMap fun y => data.map fun z => [x,y,z]
+  for r in [Role.nil,.zero,.member] do
+    for xs in [] :: triples do
+      let (p,n) := authorize r bound xs
+      IO.println s!"{if p then 1 else 0} {n}"

@@ -1,0 +1,6 @@
+module RubyDogfood
+  module Accounting
+    def self.fee: (Integer amount) -> Integer
+    def self.net: (Integer amount, bool approved, Integer fee) -> Integer
+  end
+end

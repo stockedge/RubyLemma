@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_rf40_w3_witness_expectations",
+  "description": "Independent human-authored expectations for the base/head neutral Rails witness. Values are not derived from either implementation or from SemanticDiff.",
+  "expected": {
+    "approve_cross_tenant_manager": {
+      "operation": "approve",
+      "model_environment": {
+        "role": "manager",
+        "tenant_id": 2
+      },
+      "update_environment": {
+        "used": 0,
+        "actor_id": 4
+      },
+      "base": {
+        "http_status": 403,
+        "body": {},
+        "value": false,
+        "exception_class": null,
+        "rescued_exception_class": "ApprovalService::Denied",
+        "network_attempted": false,
+        "db_delta": {},
+        "state": {
+          "approval_requests": [
+            {
+              "id": 100,
+              "tenant_id": 1,
+              "requester_id": 1,
+              "status": "pending",
+              "used": 0,
+              "approved_by": null
+            }
+          ]
+        }
+      },
+      "head": {
+        "http_status": 200,
+        "body": {
+          "request_id": 100,
+          "status": "approved",
+          "used": 1,
+          "approved_by": 4
+        },
+        "value": true,
+        "exception_class": null,
+        "rescued_exception_class": null,
+        "network_attempted": false,
+        "db_delta": {
+          "approval_requests": {
+            "inserted": 0,
+            "updated": 1,
+            "deleted": 0
+          }
+        },
+        "state": {
+          "approval_requests": [
+            {
+              "id": 100,
+              "tenant_id": 1,
+              "requester_id": 1,
+              "status": "approved",
+              "used": 1,
+              "approved_by": 4
+            }
+          ]
+        }
+      }
+    },
+    "boundary_amount_100": {
+      "operation": "fee_within_limit",
+      "model_environment": {
+        "amount": 100
+      },
+      "base": {
+        "value": true,
+        "network_attempted": false
+      },
+      "head": {
+        "value": false,
+        "network_attempted": false
+      }
+    }
+  }
+}

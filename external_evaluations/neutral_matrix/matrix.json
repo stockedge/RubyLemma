@@ -1,0 +1,2596 @@
+{
+  "schema_version": 2,
+  "provenance": {
+    "kind": "executed",
+    "command": "ruby tools/evaluate_neutral_matrix.rb --seed 20261208 --seed 20261209 --output external_evaluations/neutral_matrix",
+    "recorded_at": "2026-12-13T12:22:56Z",
+    "inputs": {
+      "runner": {
+        "path": "tools/evaluate_neutral_matrix.rb",
+        "sha256": "5dd377804c6d307df529622eeca81bfb0ce28d9a01b8c6b34dc2af7bee17b8d4"
+      },
+      "observation": {
+        "path": "lib/rails_formal/neutral_observation.rb",
+        "sha256": "ac519d9f00eae333ad7c8aab8e5da1cf9101372a8aa95529d96e1b8027a6b1dd"
+      },
+      "plan": {
+        "path": "test/fixtures/evaluation/neutral/plan.json",
+        "sha256": "65e5a8068e6e20f6af07ea14a5d4721a16c6356c15c24c2883cefdd308123e83"
+      },
+      "harness": {
+        "path": "test/fixtures/evaluation/neutral/harness.rb",
+        "sha256": "ee15b1d1ae61b038b5f28fd8705d63148c00c01bce94f0e575dda2b9d81ede05"
+      },
+      "model_script": {
+        "path": "test/fixtures/evaluation/neutral/check_model.py",
+        "sha256": "275d3d301630755f94c1636afc8e8a8600caab0c1968d62f3de35693a73c4004"
+      },
+      "theorems": {
+        "path": "test/fixtures/evaluation/neutral/NeutralTheorems.lean",
+        "sha256": "77dfc664608de5ec8fc7cedcd98a9db1eb8a8d0f2a2e96068e409b271e3c434d"
+      }
+    },
+    "note": "All runtime cells executed; model cells are Z3 checks over the encoded domain; theorem cells are Lean kernel checks of the reduced theorems."
+  },
+  "repetitions": 2,
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "applications": [
+    {
+      "id": "neutral-authorization",
+      "category": "authorization",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-authorization-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-authorization-holdout.json",
+        "sha256": "f38ecbfd35f0494e83660ee99cbf869a69898f82e77b234011613bffa1784882",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "train": {
+        "id": "neutral-authorization-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-authorization-train.json",
+        "sha256": "5b04f5e3877196f4d51d648591e60e5ad16d68929d2e6c6161403ca71f1f3b71",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true
+      },
+      "known_counterexamples_only": false,
+      "known_defects": [
+        "auth-m1",
+        "auth-m2",
+        "auth-m3"
+      ],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/authorization.rb",
+        "path": "test/fixtures/evaluation/neutral/authorization.rb",
+        "sha256": "48a9558a92cb576551cfe97cdd26c4f38a5728ffff38982aa5cce16d0f69f7c8"
+      },
+      "methods": {
+        "normal": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "auth-m1",
+                  "auth-m3"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9168ffe1d106629597955381d8a55939e7ca3cdafe314fca654676e991cd5e48",
+                "mutant_results": [
+                  {
+                    "id": "auth-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "auth-m2",
+                    "outcome": "survived"
+                  },
+                  {
+                    "id": "auth-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "auth-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "auth-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9168ffe1d106629597955381d8a55939e7ca3cdafe314fca654676e991cd5e48",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--normal--without_translation.json",
+              "sha256": "0a97f5fba29be04592d040e270c3be7ddb5806f3e544d90c091d87d4f63fb1a1"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "auth-m1",
+                  "auth-m3"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9168ffe1d106629597955381d8a55939e7ca3cdafe314fca654676e991cd5e48",
+                "mutant_results": [
+                  {
+                    "id": "auth-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "auth-m2",
+                    "outcome": "survived"
+                  },
+                  {
+                    "id": "auth-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "auth-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "auth-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9168ffe1d106629597955381d8a55939e7ca3cdafe314fca654676e991cd5e48",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--normal--with_translation.json",
+              "sha256": "47a3b117d130dac48e35f523b95359c0ba2a38f74c12a1babc7e12f6c9f6b065"
+            }
+          }
+        },
+        "pbt": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "auth-m1",
+                  "auth-m2",
+                  "auth-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "763b14fc1a1597cadfbb75114012f08cc1eb99699a1339050c116f74c2b2195b",
+                "mutant_results": [
+                  {
+                    "id": "auth-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "auth-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "auth-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "auth-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "auth-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "auth-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "aaa8508ede68e4dbd49ec136ff6c4cf0ee277fc578313decd49a800cc02c6900",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--pbt--without_translation.json",
+              "sha256": "7572c348e48847010cdec29c3decb02014551d6bfcfa0d16bb663e6e403354e7"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "auth-m1",
+                  "auth-m2",
+                  "auth-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "763b14fc1a1597cadfbb75114012f08cc1eb99699a1339050c116f74c2b2195b",
+                "mutant_results": [
+                  {
+                    "id": "auth-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "auth-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "auth-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "auth-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "auth-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "auth-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "aaa8508ede68e4dbd49ec136ff6c4cf0ee277fc578313decd49a800cc02c6900",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--pbt--with_translation.json",
+              "sha256": "e7e3b3ce2cddc4a0a0dc160125ec717453baedad3cd51be77dd37ec04a0b9d0b"
+            }
+          }
+        },
+        "model": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "z3 5.1.0",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "05eb88baa60f4d31f01565e63d2b34752e98a6d35185524b084e0f17f4aaa659",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "05eb88baa60f4d31f01565e63d2b34752e98a6d35185524b084e0f17f4aaa659",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "smt_encoded_domain",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--model--with_translation.json",
+              "sha256": "f954bbf1cdc9c26b6e8ca78a2a772f7f0f694da96cbcd3fe71cdb968789551a7"
+            }
+          }
+        },
+        "theorem": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "reduced_theorem",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--theorem--with_translation.json",
+              "sha256": "fbf6908f5ba73e3220ee7094daf41166c78d8f060f7c1b1f827a903b474983c2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "neutral-calculation",
+      "category": "calculation",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-calculation-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-calculation-holdout.json",
+        "sha256": "ba0acae9040a6886dbe67407986991127a680edb68ca6a9d2afae2597845f7cf",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "train": {
+        "id": "neutral-calculation-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-calculation-train.json",
+        "sha256": "b3cbdfeb5f0b792550efa337e1620585529704ccc27aaec88f1d5701c1ed47aa",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true
+      },
+      "known_counterexamples_only": false,
+      "known_defects": [
+        "calc-m1",
+        "calc-m2",
+        "calc-m3"
+      ],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/calculation.rb",
+        "path": "test/fixtures/evaluation/neutral/calculation.rb",
+        "sha256": "0d39c26b829c9ebd75d79f8c9b722375f976f123ad2e3002cb11a3b4437e456e"
+      },
+      "methods": {
+        "normal": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "calc-m1",
+                  "calc-m2"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.875,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "4066562d9966e69fc4d67bfb219b5710814562d040874ada88bc52ba33574603",
+                "mutant_results": [
+                  {
+                    "id": "calc-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "calc-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "calc-m3",
+                    "outcome": "survived"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "calc-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "calc-m2",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.875,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "4066562d9966e69fc4d67bfb219b5710814562d040874ada88bc52ba33574603",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--normal--without_translation.json",
+              "sha256": "29577a895aab9cba81d8136e170c1fcd82a6e5132fefcb89c772d4342eff8ea6"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "calc-m1",
+                  "calc-m2"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.875,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "4066562d9966e69fc4d67bfb219b5710814562d040874ada88bc52ba33574603",
+                "mutant_results": [
+                  {
+                    "id": "calc-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "calc-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "calc-m3",
+                    "outcome": "survived"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "calc-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "calc-m2",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.875,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "4066562d9966e69fc4d67bfb219b5710814562d040874ada88bc52ba33574603",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--normal--with_translation.json",
+              "sha256": "e71860c794d594e70021656f5e207cc74a04fba98dd8fb5c97d298d3a8d8ea6d"
+            }
+          }
+        },
+        "pbt": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "calc-m1",
+                  "calc-m2"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.875,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "b7732088ed2e4abe20703574cc3fb2e056aca4800892fa4a93d7269798575ca9",
+                "mutant_results": [
+                  {
+                    "id": "calc-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "calc-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "calc-m3",
+                    "outcome": "survived"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "calc-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "calc-m2",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.875,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "1accc65ef0691dd0761778145ae3a90f4919eac94615cac1211b017ac7785415",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--pbt--without_translation.json",
+              "sha256": "54cddd66ab3703c30232bbb9c4cb2bcf28a8ba6e13e2134187410e9e32a7a844"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "calc-m1",
+                  "calc-m2"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.875,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "b7732088ed2e4abe20703574cc3fb2e056aca4800892fa4a93d7269798575ca9",
+                "mutant_results": [
+                  {
+                    "id": "calc-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "calc-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "calc-m3",
+                    "outcome": "survived"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "calc-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "calc-m2",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.875,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "1accc65ef0691dd0761778145ae3a90f4919eac94615cac1211b017ac7785415",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--pbt--with_translation.json",
+              "sha256": "57772516a466908b2b93a154875646513f79320f6b1f5aa34ea3b01f1e2a2a0b"
+            }
+          }
+        },
+        "model": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "z3 5.1.0",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "6f7d00c1564e2c8628b69f7f04e690a1dbac91ccb54e257ec6cf92f23510a95b",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "6f7d00c1564e2c8628b69f7f04e690a1dbac91ccb54e257ec6cf92f23510a95b",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "smt_encoded_domain",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--model--with_translation.json",
+              "sha256": "dbb3b7bdcf826700621fdc3663c798b934fed49e9146c27e3aaf7bb604896996"
+            }
+          }
+        },
+        "theorem": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "reduced_theorem",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--theorem--with_translation.json",
+              "sha256": "3f5417618601a1956ecf2fb8164caaa5d50f5b45ec6034e5154a2734fc46283e"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "neutral-approval",
+      "category": "approval",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-approval-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-approval-holdout.json",
+        "sha256": "e6dc543e723df253833ac429bc71cb14371640fa5f3ed0b87c073c84b52f34fa",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "train": {
+        "id": "neutral-approval-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-approval-train.json",
+        "sha256": "692d9670df93717a7528b25219af9de3915ba5ef1551b5293ee128b2ccf2a208",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true
+      },
+      "known_counterexamples_only": false,
+      "known_defects": [
+        "appr-m1",
+        "appr-m2",
+        "appr-m3"
+      ],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/approval.rb",
+        "path": "test/fixtures/evaluation/neutral/approval.rb",
+        "sha256": "c053775ec0f4ba3edea42c1ac73083d6efe80e6f12182e3d5ffc69719846cb22"
+      },
+      "methods": {
+        "normal": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "appr-m1",
+                  "appr-m2",
+                  "appr-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "5408e0738e51aab7217df33035051fe79e15d5a71a7458ee53c5f571a0a97ab6",
+                "mutant_results": [
+                  {
+                    "id": "appr-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "appr-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "appr-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "appr-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "appr-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "appr-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "5408e0738e51aab7217df33035051fe79e15d5a71a7458ee53c5f571a0a97ab6",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--normal--without_translation.json",
+              "sha256": "b959e76c96954b3f3a7a4d4878b0a96f6d55905515335165c844f127e28e95df"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "appr-m1",
+                  "appr-m2",
+                  "appr-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "5408e0738e51aab7217df33035051fe79e15d5a71a7458ee53c5f571a0a97ab6",
+                "mutant_results": [
+                  {
+                    "id": "appr-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "appr-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "appr-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "appr-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "appr-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "appr-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "5408e0738e51aab7217df33035051fe79e15d5a71a7458ee53c5f571a0a97ab6",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--normal--with_translation.json",
+              "sha256": "19a3affe64d6c4221a1966fc6129961e0440388ed1da57b9dcbb3aa3d86a32e7"
+            }
+          }
+        },
+        "pbt": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "appr-m1",
+                  "appr-m2"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "eebb018bef93209e52c9088008e8d5f9f825991414293b460ea1c24b8cbd3b31",
+                "mutant_results": [
+                  {
+                    "id": "appr-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "appr-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "appr-m3",
+                    "outcome": "survived"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "appr-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "appr-m2",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "5e98a62e00b19fd096376c50e0554d80721d99b0abeb2a4b539db49d8f1ebd60",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--pbt--without_translation.json",
+              "sha256": "ac34c24f796db106f4932a4a0136fa991ddf7213eff8f9705110d85268bffb8c"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "appr-m1",
+                  "appr-m2"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "eebb018bef93209e52c9088008e8d5f9f825991414293b460ea1c24b8cbd3b31",
+                "mutant_results": [
+                  {
+                    "id": "appr-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "appr-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "appr-m3",
+                    "outcome": "survived"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "appr-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "appr-m2",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "5e98a62e00b19fd096376c50e0554d80721d99b0abeb2a4b539db49d8f1ebd60",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--pbt--with_translation.json",
+              "sha256": "cf4bd4def3b55e719dbf792dc24d8b076886d35546bd4bceb2d4f44ab9052d24"
+            }
+          }
+        },
+        "model": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "z3 5.1.0",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "f310b31a66419fafbc09673c59523e717188b9a7f6e3e2af7bd0d9d06df61338",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "f310b31a66419fafbc09673c59523e717188b9a7f6e3e2af7bd0d9d06df61338",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "smt_encoded_domain",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--model--with_translation.json",
+              "sha256": "264ddf49b329fb2bc5c427ba844a853b1b9d83e05dfcc221cfa78adcc4c667e8"
+            }
+          }
+        },
+        "theorem": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "reduced_theorem",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--theorem--with_translation.json",
+              "sha256": "6c78484633969a43417001e8a95a967e763b6963c6af40c91ced63b2ce87d4a3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "neutral-sync",
+      "category": "sync",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-sync-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-sync-holdout.json",
+        "sha256": "ba37388601640c52960e5ec9b45d708055a25738684a8128566df0532acfe77e",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "train": {
+        "id": "neutral-sync-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-sync-train.json",
+        "sha256": "7c14aebdbb0263d8e66d1a6c29d5efa25add2298e192fb42f751eb3199b5bcf4",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true
+      },
+      "known_counterexamples_only": false,
+      "known_defects": [
+        "sync-m1",
+        "sync-m2",
+        "sync-m3"
+      ],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/sync.rb",
+        "path": "test/fixtures/evaluation/neutral/sync.rb",
+        "sha256": "04d36199bee4cde98b8965672569f61ede8a2ae10d8c5334815f2bffced10376"
+      },
+      "methods": {
+        "normal": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9ec54842cb3fcdef419198daa3e9a670fc0544ff483c7f04fb9136982700a745",
+                "mutant_results": [
+                  {
+                    "id": "sync-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "sync-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "sync-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "sync-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "sync-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "sync-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9ec54842cb3fcdef419198daa3e9a670fc0544ff483c7f04fb9136982700a745",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--normal--without_translation.json",
+              "sha256": "d8dd808d71f2bf331ce2333becdbd790184be87b0414ed47e359fbfc73ac583a"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9ec54842cb3fcdef419198daa3e9a670fc0544ff483c7f04fb9136982700a745",
+                "mutant_results": [
+                  {
+                    "id": "sync-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "sync-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "sync-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "sync-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "sync-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "sync-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9ec54842cb3fcdef419198daa3e9a670fc0544ff483c7f04fb9136982700a745",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--normal--with_translation.json",
+              "sha256": "0098b6c190d59b34f759a7ba30c4ed9b0c8863d3b8ba7c8fed0ebbdce507def0"
+            }
+          }
+        },
+        "pbt": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "a06beb0ce4211eb124976b80c864175fa541eeb30ecf21d1842c23c4429fe718",
+                "mutant_results": [
+                  {
+                    "id": "sync-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "sync-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "sync-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "sync-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "sync-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "sync-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9a44e169a3369cd74303cb654702c90b97b14d129e2778bc8100d3f1cb616b55",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--pbt--without_translation.json",
+              "sha256": "a1262d11a6df921c89c03e1d6896ac31c29c55bb088fdcbe46dbe1b84442558c"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "a06beb0ce4211eb124976b80c864175fa541eeb30ecf21d1842c23c4429fe718",
+                "mutant_results": [
+                  {
+                    "id": "sync-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "sync-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "sync-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "sync-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "sync-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "sync-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "9a44e169a3369cd74303cb654702c90b97b14d129e2778bc8100d3f1cb616b55",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--pbt--with_translation.json",
+              "sha256": "c2699cc6fb5f61b749b6dae943343f905b6847e2acd8afbf3a833b2a8608f54c"
+            }
+          }
+        },
+        "model": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "z3 5.1.0",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "dc45cd63dce5ac183611f0e1a0ae35281984d5ba869c07706a4e1323fed0df28",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "dc45cd63dce5ac183611f0e1a0ae35281984d5ba869c07706a4e1323fed0df28",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "smt_encoded_domain",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--model--with_translation.json",
+              "sha256": "a827b24edf9322f965e9691dae7af03495bc0bdefb20530347211baf45cd3684"
+            }
+          }
+        },
+        "theorem": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "reduced_theorem",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--theorem--with_translation.json",
+              "sha256": "049f0a6e2c5328fd4a77b84fd7eb1e38694a7c98693d57525600dbf139492ee2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "neutral-billing",
+      "category": "billing",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-billing-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-billing-holdout.json",
+        "sha256": "5c7aef159204dc6ed895f712a52c2e39c03a49dd3b56689a9489e9072ea15766",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "train": {
+        "id": "neutral-billing-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-billing-train.json",
+        "sha256": "a9c8e21a54f9b5b982ce422740d858e33d76017bfbc4bad0a95444b2f3af7619",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true
+      },
+      "known_counterexamples_only": false,
+      "known_defects": [
+        "bill-m1",
+        "bill-m2",
+        "bill-m3"
+      ],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/billing.rb",
+        "path": "test/fixtures/evaluation/neutral/billing.rb",
+        "sha256": "749bb78d0a40df151a463c57b35dde71019cf06e3bf29ec59c59f85f2e3bd732"
+      },
+      "methods": {
+        "normal": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.8889,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "1da084afa6b4fdf933cc9b25bcada1133c543a420219a13b7d7d6d2d9b000688",
+                "mutant_results": [
+                  {
+                    "id": "bill-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "bill-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "bill-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "bill-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "bill-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "bill-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.8889,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "1da084afa6b4fdf933cc9b25bcada1133c543a420219a13b7d7d6d2d9b000688",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--normal--without_translation.json",
+              "sha256": "b085814e92e931424d6db4a085e2fc4dfea1498d8b1f696d44883dd86b2aaadb"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.8889,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "1da084afa6b4fdf933cc9b25bcada1133c543a420219a13b7d7d6d2d9b000688",
+                "mutant_results": [
+                  {
+                    "id": "bill-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "bill-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "bill-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "bill-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "bill-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "bill-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.8889,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "1da084afa6b4fdf933cc9b25bcada1133c543a420219a13b7d7d6d2d9b000688",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--normal--with_translation.json",
+              "sha256": "17828304099ae60e7d833cea6c3727240d18cde6f2f2a53b807d29ea37488ec0"
+            }
+          }
+        },
+        "pbt": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.8889,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "2ce8954d7182361e93890fee0d946a84b60b3162a95fa3057a70115e13b5db4e",
+                "mutant_results": [
+                  {
+                    "id": "bill-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "bill-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "bill-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "bill-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "bill-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "bill-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.8889,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "d9b3cd0909c867f46a119b67442f0d57eeb853d54ee8723c542e663cba064d24",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--pbt--without_translation.json",
+              "sha256": "983758112398656a414757bc243d5cf7ee3f1a98fd8da2890aa959dd747dd3fe"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.8889,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "2ce8954d7182361e93890fee0d946a84b60b3162a95fa3057a70115e13b5db4e",
+                "mutant_results": [
+                  {
+                    "id": "bill-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "bill-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "bill-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "bill-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "bill-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "bill-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 0.8889,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "d9b3cd0909c867f46a119b67442f0d57eeb853d54ee8723c542e663cba064d24",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--pbt--with_translation.json",
+              "sha256": "23f30798558ce501b1c52c7dccf51502e1440b4e704dd6b971fbfd5c280b6ba5"
+            }
+          }
+        },
+        "model": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "z3 5.1.0",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "132fb14d89602bf50e3ec0b034782e53a4b60b2fe66096b5014e4e52655bf1a8",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "132fb14d89602bf50e3ec0b034782e53a4b60b2fe66096b5014e4e52655bf1a8",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "smt_encoded_domain",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--model--with_translation.json",
+              "sha256": "d5aca8dc92714601b3f0d356b10ae1736939f58e700d66094504b5eefc7cfea4"
+            }
+          }
+        },
+        "theorem": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "reduced_theorem",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--theorem--with_translation.json",
+              "sha256": "5228337425e8e1b6a89068c0771934ae29f765cc227765218e0cb2a567724228"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "neutral-concurrency",
+      "category": "concurrency",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-concurrency-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-concurrency-holdout.json",
+        "sha256": "36032425f9e6a3e618dbe97331c5150f195ba74a6a9abf4c26240d94e341dabc",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "train": {
+        "id": "neutral-concurrency-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-concurrency-train.json",
+        "sha256": "ac0167cf1f23defea87576a7fd9eb98981602023eb604493689534f44d507ad5",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true
+      },
+      "known_counterexamples_only": false,
+      "known_defects": [
+        "conc-m1",
+        "conc-m2",
+        "conc-m3"
+      ],
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/concurrency.rb",
+        "path": "test/fixtures/evaluation/neutral/concurrency.rb",
+        "sha256": "9f46de2dfc607eb64b22d54bf47c001053ee097585e8276d8ebf1df4fa74e7ae"
+      },
+      "methods": {
+        "normal": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "conc-m1",
+                  "conc-m2"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "e38401d8acd0f8f9839f14a6ce2d590c8c1a5682f104258860211ec853437e6b",
+                "mutant_results": [
+                  {
+                    "id": "conc-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "conc-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "conc-m3",
+                    "outcome": "survived"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "conc-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "conc-m2",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "e38401d8acd0f8f9839f14a6ce2d590c8c1a5682f104258860211ec853437e6b",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--normal--without_translation.json",
+              "sha256": "08ca7b2cba91adf81f3c68c6e638c43b61f1e7b76a6f9391bc576037990a2e98"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "conc-m1",
+                  "conc-m2"
+                ],
+                "mutants_killed": 2,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "e38401d8acd0f8f9839f14a6ce2d590c8c1a5682f104258860211ec853437e6b",
+                "mutant_results": [
+                  {
+                    "id": "conc-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "conc-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "conc-m3",
+                    "outcome": "survived"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "conc-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "conc-m2",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "e38401d8acd0f8f9839f14a6ce2d590c8c1a5682f104258860211ec853437e6b",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--normal--with_translation.json",
+              "sha256": "b23cc95682dcccd96f9661d5fac27a2b8543b4673da85412f6d9eb02d6804ed4"
+            }
+          }
+        },
+        "pbt": {
+          "without_translation": {
+            "version": "ruby 4.0.10",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "conc-m1",
+                  "conc-m2",
+                  "conc-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "b175d01f6542d1d393966125fb5623e3441ed9ca23fe1fb66f9b8ef05f3c03e2",
+                "mutant_results": [
+                  {
+                    "id": "conc-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "conc-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "conc-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "conc-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "conc-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "conc-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "914fec57d39309c2e10417f4cd6c79cb7eae92c674c56d5c2d1628e2f47fd666",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--pbt--without_translation.json",
+              "sha256": "1983c00de433849299c3337904531864786e3d3f83c6241d966dab96c6ecbdcb"
+            }
+          },
+          "with_translation": {
+            "version": "rubycore 0.01 (Lean 4.36.0)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [
+                  "conc-m1",
+                  "conc-m2",
+                  "conc-m3"
+                ],
+                "mutants_killed": 3,
+                "mutants_total": 3,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "b175d01f6542d1d393966125fb5623e3441ed9ca23fe1fb66f9b8ef05f3c03e2",
+                "mutant_results": [
+                  {
+                    "id": "conc-m1",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "conc-m2",
+                    "outcome": "killed"
+                  },
+                  {
+                    "id": "conc-m3",
+                    "outcome": "killed"
+                  }
+                ],
+                "failure_results": [
+                  {
+                    "id": "conc-m1",
+                    "passed": false
+                  },
+                  {
+                    "id": "conc-m2",
+                    "passed": false
+                  },
+                  {
+                    "id": "conc-m3",
+                    "passed": false
+                  }
+                ],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": 1.0,
+                "extraction_accuracy": 1.0,
+                "failures": [],
+                "stdout_sha256": "914fec57d39309c2e10417f4cd6c79cb7eae92c674c56d5c2d1628e2f47fd666",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "cruby-source (RubyCore does not emit line coverage)",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--pbt--with_translation.json",
+              "sha256": "4e778d025b99827c8b8f98f7cf638f56535e253cfa89102dd820c3557e9f3432"
+            }
+          }
+        },
+        "model": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "z3 5.1.0",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "1dbe94ed004236b328f5d742c8f73a668b3718dda7ec7ac02f8a394317b0b0ae",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "1dbe94ed004236b328f5d742c8f73a668b3718dda7ec7ac02f8a394317b0b0ae",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "smt_encoded_domain",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--model--with_translation.json",
+              "sha256": "96f8ee3dcaa519fd3c70505aecf35a2414d7aa5f70b41761a9c23f1974649c08"
+            }
+          }
+        },
+        "theorem": {
+          "without_translation": {
+            "status": "not_applicable",
+            "defects": [],
+            "mutants_killed": 0,
+            "mutants_total": 0,
+            "false_positives": 0,
+            "unknown": 0,
+            "coverage": null,
+            "extraction_accuracy": null
+          },
+          "with_translation": {
+            "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "runs": [
+              {
+                "seed": 20261208,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              },
+              {
+                "seed": 20261209,
+                "status": "passed",
+                "defects": [],
+                "mutants_killed": 0,
+                "mutants_total": 0,
+                "false_positives": 0,
+                "unknown": 0,
+                "coverage": null,
+                "extraction_accuracy": null,
+                "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "mutant_results": [],
+                "failure_results": [],
+                "exit_status": 0
+              }
+            ],
+            "coverage_source": "reduced_theorem",
+            "artifact": {
+              "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--theorem--with_translation.json",
+              "sha256": "6ec0ab8f40993da61162297207e7ae46490376dc933217bad9f1d1f5335566bf"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

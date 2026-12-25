@@ -1,0 +1,12 @@
+{
+  "db": {"source": 12, "destination": 0},
+  "memory": {"completed": 0},
+  "jobs": ["receipt"],
+  "invariants": [[["source", "destination"], 12]],
+  "final": {"db": {"source": 7, "destination": 5}, "memory": {"completed": 2}},
+  "threads": [
+    [["begin"], ["db_add","source",-5], ["db_add","destination",5],
+     ["enqueue","receipt"], ["commit"], ["add","completed",1]],
+    [["once","receipt",["crash","retry","ok"]], ["once","receipt",["ok"]], ["add","completed",1]]
+  ]
+}

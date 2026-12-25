@@ -1,0 +1,1695 @@
+{
+  "issue": 90,
+  "criterion": "#90.C1",
+  "commit": "d2adaa1e8cbc71ec3470023373bca4f0df962fe3",
+  "command": "ruby tools/ml50_profile_probe.rb",
+  "seed": null,
+  "sampling": "fixed fixtures",
+  "status": "matched_with_guards",
+  "sha256": {
+    "lib/ml50/adapter_sdk.rb": "77f3879598da60636aedca865f7d075c18a1b82ad4c38d9cf6c496bf0a8c5bdf",
+    "lib/ml50/adapters.rb": "76756789f03605a3ff9d53511836ece0148e251f383ed1341d2f6c65481170fc",
+    "lib/ml50/profile_probe.rb": "d7584cdf360f98684c119950c168a1d2deb23c6a6dbab6a80ee7740d4a4354ac",
+    "tools/ml50_profile_probe.rb": "6859c47e0d49388f745fc75921d6bc9d0edda33f7f8d887ec9f7d04f945e3853",
+    "lib/ml50/kotlin_runtime.rb": "4e376b033436890eedb599cdc591213c38efec0e65eaabcabd57665796180bd0",
+    "adapters/ml50/kotlin/packages.sha256": "3a6dcf3eeeb9ca900d6dc0a9891c27faf13ff91b03fdc95c3c3a7c9fd4f14892",
+    "lib/ml50/jvm_runtime.rb": "5fd41e0ba0d812a4dec2513ba4672b801d38afd85f47aeed5e925d482f006594",
+    "adapters/ml50/scala/packages.sha256": "3354c038910d6098472f6e6c0566b3e0d109b824af8c9273d505a3c6c7021aa9"
+  },
+  "limitations": [
+    "Unsigned local observations. No theorem claim or evidence approval.",
+    "C17 and C++20 guard signed overflow and zero division without executing undefined operations.",
+    "Ruby and Python have unbounded integers. Their boundary input is INT64_MAX.",
+    "Number profiles probe MAX_SAFE_INTEGER. Infinity uses a string in the JSON transport.",
+    "SQLite 3 only. No general SQL dialect equivalence.",
+    "Null compares the host null representation. Unicode compares literal preservation.",
+    "Short circuit compares the observable evaluation count of the right operand.",
+    "The typed Lean integer fragment does not cover binary64 or SQLite REAL."
+  ],
+  "tcb": [
+    "Ruby model and process runner",
+    "local compilers, runtimes and standard libraries"
+  ],
+  "profiles": [
+    {
+      "profile": "assembly_x86_64",
+      "fixture": "assembly_x86_64.asm",
+      "sha256": "49af5491a604478546b5660fa35ec1447d3ccd4214455bfb829343348b88611b",
+      "commands": [
+        {
+          "command": [
+            "nasm",
+            "-v"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "5617825f2b14540b596dab826559d91ba449f1f0b018b990c85582d47fc18640",
+          "version": "NASM version 2.16.03 compiled on May 15 2026"
+        },
+        {
+          "command": [
+            "gcc",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "9eaa578e330ee4eed357f0a1474867ea6a92a5c0e2a2736d3cd6a645a8f0f1d3",
+          "version": "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+        },
+        {
+          "command": [
+            "nasm",
+            "-f",
+            "win64",
+            "<fixtures>/assembly_x86_64.asm",
+            "-o",
+            "<tmp>/oracle.obj"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "gcc",
+            "<tmp>/oracle.obj",
+            "-o",
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "b4f4eab88a07a2bf2fc9dc3d122ae79bfd137d44a42f18800255268b4ae17c94"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": -9223372036854775808,
+          "native": -9223372036854775808,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "c_17",
+      "fixture": "checked.c",
+      "sha256": "2113d0df630b42278a6fee1f14f7349511c5034cde8a1c47a22cac162d866ec1",
+      "commands": [
+        {
+          "command": [
+            "gcc",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "9eaa578e330ee4eed357f0a1474867ea6a92a5c0e2a2736d3cd6a645a8f0f1d3",
+          "version": "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+        },
+        {
+          "command": [
+            "gcc",
+            "-x",
+            "c",
+            "-std=c17",
+            "-fexec-charset=UTF-8",
+            "<fixtures>/checked.c",
+            "-o",
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "691257aa336b10a0ea1ae0fe7184a4fa37432298fe9404be8ca80d98b9c94cf2"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "undefined_division",
+          "match": true,
+          "guard_only": true
+        },
+        "max_plus_one": {
+          "model": "overflow_ub",
+          "native": "undefined_overflow",
+          "match": true,
+          "guard_only": true
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "cpp_20",
+      "fixture": "checked.c",
+      "sha256": "2113d0df630b42278a6fee1f14f7349511c5034cde8a1c47a22cac162d866ec1",
+      "commands": [
+        {
+          "command": [
+            "g++",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "f1b82566bd4c2aaaf60914cbb5f12181c8f5fe86f579f2413687c768c0990662",
+          "version": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+        },
+        {
+          "command": [
+            "g++",
+            "-x",
+            "c++",
+            "-std=c++20",
+            "-fexec-charset=UTF-8",
+            "<fixtures>/checked.c",
+            "-o",
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "691257aa336b10a0ea1ae0fe7184a4fa37432298fe9404be8ca80d98b9c94cf2"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "undefined_division",
+          "match": true,
+          "guard_only": true
+        },
+        "max_plus_one": {
+          "model": "overflow_ub",
+          "native": "undefined_overflow",
+          "match": true,
+          "guard_only": true
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "csharp_12",
+      "fixture": "csharp_12.cs",
+      "sha256": "3aa7f91406500468207e446f5b5e0fef8b786c48972219d8a50b73c26baf7d7d",
+      "commands": [
+        {
+          "command": [
+            "dotnet",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "d0193537c5fe44c1065f08f75d8ffdaf780e7d451d6fc76ec5792db3960f41cc",
+          "version": "8.0.424"
+        },
+        {
+          "command": [
+            "dotnet",
+            "build",
+            "<tmp>/Oracle.csproj",
+            "--nologo",
+            "-o",
+            "<tmp>/out"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "9c053f177aecb1f0d56a501479cd3e8fffa0e35de38528439be18a2337900b81"
+        },
+        {
+          "command": [
+            "dotnet",
+            "<tmp>/out/Oracle.dll"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "6d82f05194db76dd234e8202dafb08cb770a748070499dbad2904da1e980e6da"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": -2147483648,
+          "native": -2147483648,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "dotnet_vb_16_9",
+      "fixture": "dotnet_vb_16_9.vb",
+      "sha256": "56c1a41a2d93bae3906057e54aafbc96e04fe21cea586a7613f58c8b92480c07",
+      "commands": [
+        {
+          "command": [
+            "dotnet",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "d0193537c5fe44c1065f08f75d8ffdaf780e7d451d6fc76ec5792db3960f41cc",
+          "version": "8.0.424"
+        },
+        {
+          "command": [
+            "dotnet",
+            "build",
+            "<tmp>/Oracle.vbproj",
+            "--nologo",
+            "-o",
+            "<tmp>/out"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "b4a72e58281a7084b1436262d8ff47c515e6c076645a28ac5d2af8d7f05fd4a4"
+        },
+        {
+          "command": [
+            "dotnet",
+            "<tmp>/out/Oracle.dll"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "1de012f917c8fecc4edac385c2ef2913a8d314967ce4e8b2c266073c4d393328"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": "overflow_panic",
+          "native": "overflow_panic",
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "fortran_2018",
+      "fixture": "fortran_2018.f90",
+      "sha256": "e28c1e4348f106ecdf5bfc9c42878c7d62c6547876449d36827bc5deaac43aeb",
+      "commands": [
+        {
+          "command": [
+            "gfortran",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "8ea79cc5fe02d9dd4e6a248a4023df0bcd7e71cf21b8983d37f4f10ad272ed95",
+          "version": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+        },
+        {
+          "command": [
+            "gfortran",
+            "-std=f2018",
+            "<fixtures>/fortran_2018.f90",
+            "-o",
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "691257aa336b10a0ea1ae0fe7184a4fa37432298fe9404be8ca80d98b9c94cf2"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "undefined_division",
+          "match": true,
+          "guard_only": true
+        },
+        "max_plus_one": {
+          "model": "overflow_ub",
+          "native": "undefined_overflow",
+          "match": true,
+          "guard_only": true
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "go_1_22",
+      "fixture": "go_1_22.go",
+      "sha256": "fdce2387fea50b20ddb60863a0c58d32148fb1bad8227e76defdf1459d10367f",
+      "commands": [
+        {
+          "command": [
+            "go.exe",
+            "version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "4fb308497a88156242226abfa743bd3b2969fcf257ba90a730c4617777caf138",
+          "version": "go version go1.22.12 windows/amd64"
+        },
+        {
+          "command": [
+            "go.exe",
+            "run",
+            "<fixtures>/go_1_22.go"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "b436cdd3e913731b60f578e8ef96549d7677b6f9bee50b200daf2bf4e5c8c408"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": -9223372036854775808,
+          "native": -9223372036854775808,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "java_21",
+      "fixture": "JavaOracle.java",
+      "sha256": "f37510d134d2115cf5996ed24eee8c8bb53230812443177a58c741de15665aa1",
+      "commands": [
+        {
+          "command": [
+            "java",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "31c56f92082dd196281086e4714d9ad56668dc30ffc27699367ee081dfc3a5ae",
+          "version": "openjdk 21.0.12.1 2026-08-18 LTS"
+        },
+        {
+          "command": [
+            "java",
+            "-Dfile.encoding=UTF-8",
+            "<fixtures>/JavaOracle.java"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "3e8a14984d5c914669d86840bc480610ee434a6f548fd162dbdb86f3e99bc102"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": -2147483648,
+          "native": -2147483648,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "javascript_es2024",
+      "fixture": "javascript_es2024.mjs",
+      "sha256": "57cfeeba24baa8d01089193bb203c8b113134531b09d9be4fb0b661a11905a58",
+      "commands": [
+        {
+          "command": [
+            "node",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "8f9258d5e9da5443c42966a661aee09292b49d1c64e718dcc5f72976500bac48",
+          "version": "v24.18.0"
+        },
+        {
+          "command": [
+            "node",
+            "<fixtures>/javascript_es2024.mjs"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "87357b11041a9f8addcd566141fb8c7d9e84c0f04a538690c9c54b5be6683615"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1.5,
+          "native": -1.5,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1.5,
+          "native": -1.5,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "Infinity",
+          "native": "Infinity",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": 9007199254740992,
+          "native": 9007199254740992,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "kotlin_2_2_21",
+      "fixture": "KotlinOracle.kt",
+      "sha256": "7bad749015bf190b1f79636587535c09d205f024e880c2907b15c81f7110cf79",
+      "commands": [
+        {
+          "command": [
+            "java",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "31c56f92082dd196281086e4714d9ad56668dc30ffc27699367ee081dfc3a5ae",
+          "version": "openjdk 21.0.12.1 2026-08-18 LTS"
+        },
+        {
+          "command": [
+            "java",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-cp",
+            "<kotlin>/annotations-13.0.jar:<kotlin>/kotlin-compiler-embeddable-2.2.21.jar:<kotlin>/kotlin-daemon-embeddable-2.2.21.jar:<kotlin>/kotlin-reflect-1.6.10.jar:<kotlin>/kotlin-script-runtime-2.2.21.jar:<kotlin>/kotlin-stdlib-2.2.21.jar:<kotlin>/kotlinx-coroutines-core-jvm-1.8.0.jar",
+            "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+            "-no-stdlib",
+            "-no-reflect",
+            "-Werror",
+            "-jvm-target",
+            "21",
+            "-classpath",
+            "<kotlin>/kotlin-stdlib-2.2.21.jar",
+            "-d",
+            "<tmp>/classes",
+            "<fixtures>/KotlinOracle.kt"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "java",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-cp",
+            "<tmp>/classes:<kotlin>/kotlin-stdlib-2.2.21.jar",
+            "KotlinOracleKt"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "1d042534036a5710962437daef95cf6c647c1a6f45af95df6d0b8bdff6960192"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": -2147483648,
+          "native": -2147483648,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "lua_5_4_8",
+      "fixture": "lua_5_4_8.lua",
+      "sha256": "ead179008c98b6ad778dc7f8e53f089abb2fe6ac2a4e9adfe80486a2ea49eb9f",
+      "commands": [
+        {
+          "command": [
+            "lua.exe",
+            "-v"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "c63ccf10ffd184f660e1c5fb66f74f69607e2f287e72fd2fa7a7bb02ec8178b1",
+          "version": "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+        },
+        {
+          "command": [
+            "lua.exe",
+            "-E",
+            "<fixtures>/lua_5_4_8.lua"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "668e87eb9973fa5ebd17f7cd9024881be7813ecc936aca6b69df247dd5a8f585"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": -9223372036854775808,
+          "native": -9223372036854775808,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "perl_5_42_integer",
+      "fixture": "perl_5_42_integer.pl",
+      "sha256": "56a4418d506abe4f924d618242aea842a041ad36cec2e83ebc25cda7d12b1b72",
+      "commands": [
+        {
+          "command": [
+            "perl.exe",
+            "-e",
+            "print $^V"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "eac86dedb51972f891e1c3bf363807a459e53cbb61fe576405f1512d854c4c7a",
+          "version": "v5.42.2"
+        },
+        {
+          "command": [
+            "perl.exe",
+            "<fixtures>/perl_5_42_integer.pl"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e223dfa0c71846a9f3a7f216bb49b3251e01567df4bbe3937d3634b02df154ee"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": -9223372036854775808,
+          "native": -9223372036854775808,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "python_3_12",
+      "fixture": "python_3_12.py",
+      "sha256": "d9e34b0831a319e43fb0880714ce412fde82c95a9d60184fb0c21320a2ab74ca",
+      "commands": [
+        {
+          "command": [
+            "python.exe",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412",
+          "version": "Python 3.12.10"
+        },
+        {
+          "command": [
+            "python.exe",
+            "<fixtures>/python_3_12.py"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e2af67a3104dc116bd71cfad63a7bc769f0d2036e18b24260fd769635be6da85"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": 9223372036854775808,
+          "native": 9223372036854775808,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "ruby_4",
+      "fixture": "ruby_4.rb",
+      "sha256": "5b3f623da49c5d14e24c458a010192dbf2de417511ed5c5a2316cc67bcc3b663",
+      "commands": [
+        {
+          "command": [
+            "ruby.exe",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "6e97ccf1559f427b69b6a0af1ef1532449128a89e02cabaac0f331e7e0b9a371",
+          "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+        },
+        {
+          "command": [
+            "ruby.exe",
+            "<fixtures>/ruby_4.rb"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "d834ae7efa77b33a9a4ce5d5af2d040e439987d084bf41fb3581d9e5bca32df6"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": 9223372036854775808,
+          "native": 9223372036854775808,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "rust_1",
+      "fixture": "rust_1.rs",
+      "sha256": "bb03bc3dff26e3c47caf3cda1a52cdaec91ed3b68633c45863fd93091bcfa815",
+      "commands": [
+        {
+          "command": [
+            "rustc",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "2d65913be579a9932e833cc5a9ec9da203ac9b56868eee0f01b450c929001c40",
+          "version": "rustc 1.96.1 (31fca3adb 2026-06-26)"
+        },
+        {
+          "command": [
+            "rustc",
+            "-C",
+            "overflow-checks=yes",
+            "-C",
+            "panic=unwind",
+            "<fixtures>/rust_1.rs",
+            "-o",
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "<tmp>/oracle.exe"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "7b4e63a9302bd9db52b1a1730bca007656a3fde2bd3da7758e784602992758d8"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": "overflow_panic",
+          "native": "overflow_panic",
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "scala_3_3_6",
+      "fixture": "ScalaOracle.scala",
+      "sha256": "2b73257fb4c08468d3e8220d15a266c0f1828c51661cf8b1b73cc0c4a116fe64",
+      "commands": [
+        {
+          "command": [
+            "java",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "31c56f92082dd196281086e4714d9ad56668dc30ffc27699367ee081dfc3a5ae",
+          "version": "openjdk 21.0.12.1 2026-08-18 LTS"
+        },
+        {
+          "command": [
+            "java",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-cp",
+            "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+            "dotty.tools.dotc.Main",
+            "-Werror",
+            "-release",
+            "21",
+            "-classpath",
+            "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+            "-d",
+            "<tmp>/oracle.jar",
+            "<fixtures>/ScalaOracle.scala"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "java",
+            "-Dfile.encoding=UTF-8",
+            "-Dstdout.encoding=UTF-8",
+            "-cp",
+            "<tmp>/oracle.jar:<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+            "ScalaOracle"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "1d042534036a5710962437daef95cf6c647c1a6f45af95df6d0b8bdff6960192"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": -2147483648,
+          "native": -2147483648,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "sqlite_3",
+      "fixture": "sqlite.rb",
+      "sha256": "1dee7d078579ca935a6c7287b15c6437319dc2c4406cd354b6f80a811be02ec8",
+      "commands": [
+        {
+          "command": [
+            "ruby.exe",
+            "-rsqlite3",
+            "-e",
+            "puts SQLite3::SQLITE_VERSION"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "ac00bc246f381662294505074279244edd1d23f6e18455d7820852e6c5c37d8d",
+          "version": "3.54.1"
+        },
+        {
+          "command": [
+            "ruby.exe",
+            "<fixtures>/sqlite.rb"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "6b275fb0218d37a42b3899bdefe00faebb85f4784fbea42971315f82981fdb85"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": 9.223372036854776e+18,
+          "native": 9.223372036854776e+18,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            0,
+            0
+          ],
+          "native": [
+            0,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "typescript_5",
+      "fixture": "typescript_5.ts",
+      "sha256": "77ee3b22ef0d98e61ad62168236776ff30fb3b864c29a5d3a7075d27e65f5290",
+      "commands": [
+        {
+          "command": [
+            "node",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "8f9258d5e9da5443c42966a661aee09292b49d1c64e718dcc5f72976500bac48",
+          "version": "v24.18.0"
+        },
+        {
+          "command": [
+            "node",
+            "tsc.js",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "4c7ae79542506418b516a1a9f6e91321e9464f88a2130bfa070aca57929b2eb5",
+          "version": "Version 5.9.2"
+        },
+        {
+          "command": [
+            "node",
+            "tsc.js",
+            "--target",
+            "ES2022",
+            "--strict",
+            "--outDir",
+            "<tmp>",
+            "<fixtures>/typescript_5.ts"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "node",
+            "<tmp>/typescript_5.js"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "87357b11041a9f8addcd566141fb8c7d9e84c0f04a538690c9c54b5be6683615"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1.5,
+          "native": -1.5,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1.5,
+          "native": -1.5,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "Infinity",
+          "native": "Infinity",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": 9007199254740992,
+          "native": 9007199254740992,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    },
+    {
+      "profile": "vbscript_wsh",
+      "fixture": "vbscript_wsh.vbs",
+      "sha256": "ca1614e6797d9a7d4a9d01789b28d12a44bcd6099ff81ed347b9e937449ab8c4",
+      "commands": [
+        {
+          "command": [
+            "cscript",
+            "//?"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e75f33cdef6a56bfc858f62ab864599fb82e5dc468e0b4183290fd4ec5158524",
+          "version": "Microsoft (R) Windows Script Host Version 10.0"
+        },
+        {
+          "command": [
+            "cscript",
+            "//Nologo",
+            "<fixtures>/vbscript_wsh.vbs"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "4baf0a90107091ab7bed6d3cb6c3d62353d5ef5e1a85510208303f017c737e87"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": "overflow_panic",
+          "native": "overflow_panic",
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched"
+    }
+  ]
+}

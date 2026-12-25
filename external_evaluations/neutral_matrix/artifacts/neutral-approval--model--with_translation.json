@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-approval",
+  "application_revision": "neutral-fixture-v1",
+  "method": "model",
+  "mode": "with_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "z3",
+    "version": "z3 5.1.0"
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--seed",
+    "20261208",
+    "--seed",
+    "20261209",
+    "--output",
+    "external_evaluations/neutral_matrix"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/approval.rb",
+    "path": "test/fixtures/evaluation/neutral/approval.rb",
+    "sha256": "c053775ec0f4ba3edea42c1ac73083d6efe80e6f12182e3d5ffc69719846cb22"
+  },
+  "holdout": {
+    "id": "neutral-approval-holdout",
+    "sha256": "e6dc543e723df253833ac429bc71cb14371640fa5f3ed0b87c073c84b52f34fa"
+  },
+  "mutants": [
+    "appr-m1",
+    "appr-m2",
+    "appr-m3"
+  ],
+  "runs": [
+    {
+      "seed": 20261208,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "f310b31a66419fafbc09673c59523e717188b9a7f6e3e2af7bd0d9d06df61338",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    },
+    {
+      "seed": 20261209,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "f310b31a66419fafbc09673c59523e717188b9a7f6e3e2af7bd0d9d06df61338",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    }
+  ],
+  "result_sha256": "4c3f4d7a121a4ffcb3f9b4aa198097579b3a6bfafdd1cd1bb3d0b843dc61c2c5"
+}

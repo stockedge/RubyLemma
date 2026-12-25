@@ -1,0 +1,1545 @@
+{
+  "executed_at": "2026-12-16T14:44:23Z",
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "count": 120,
+  "results": [
+    {
+      "target_id": "mastodon_defect_01",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil_crash",
+        "reason": "remove_avatar/remove_header pass @account.user as log_action target, but remote accounts have no user (nil), causing a nil target in the audit log."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_02",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Snippet shows idiomatic Mastodon Tag model code; no clear authorization, nil, race, or validation bug is evident in the shown lines."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_03",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is idiomatic; safe_join escapes spoiler_text and poll guard is present."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_04",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown code is idiomatic Mastodon model code; no clear high-confidence bug in validations, scopes, or find_or_create_by_names race handling."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_05",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Authorization, update, and change-detection logic appear correct and idiomatic."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_06",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Logic is consistent: early return guards signed-in unmoved accounts and blank redirect paths, caching is only applied to anonymous users, and format handling is covered by the zip TLD override."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_07",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Visible code is clean; the only concern (options[:blurhash] being a non-Hash truthy value causing **TypeError) is speculative and depends on unseen callers."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_08",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear bug in the shown code; URI construction and sentinel parsing handle blank/empty inputs reasonably."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_09",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear high-confidence bug in the shown snippet; guard logic and compact/signature handling appear consistent with intended behavior."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_10",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil_handling",
+        "reason": "url_resource_results does not guard against ResolveURLService returning nil, producing a bogus nilclass key with [nil] instead of default_results."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_11",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil/type crash",
+        "reason": "mismatching_origin? calls haystack.casecmp(needle).zero? without guarding nil hosts; a supported-scheme URL with no host (or nil @uri host) raises NoMethodError."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_12",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "wrong_i18n_key",
+        "reason": "Line 39 rescues Mastodon::NotPermittedError but flashes the copy-pasted key 'admin.custom_emojis.not_permitted' instead of an ip_blocks key, so users see the wrong/missing error message."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_13",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "authorization_bypass",
+        "reason": "process_strike! authorizes only :warn? even when action is suspend/disable, allowing lower-privileged moderators to create non-warn strikes."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_14",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear bug in the shown code; param mutation and filter_params usage are consistent and idiomatic."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_15",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Nil-safe navigation and fallback handle missing params; no clear crash or authorization bug in shown code."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_16",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is idiomatic Mastodon admin controller; authorization, action dispatch, and params handling are consistent and guarded, with no clear high-confidence bug."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_17",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "exception_handling",
+        "reason": "The method-level rescue sits outside the URL fallback loop, so any exception raised by check_s3_listing! on the first URL (e.g., alias) aborts the loop and prevents trying the remaining URLs, defeatin"
+      }
+    },
+    {
+      "target_id": "mastodon_defect_18",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code appears idiomatic and correct; no clear high-confidence bug in the shown snippet."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_19",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The shown snippet handles JSON-LD compaction and error fallbacks consistently; no clear high-confidence bug is evident without additional context on original_json and input validation."
+      }
+    },
+    {
+      "target_id": "mastodon_defect_20",
+      "app_id": "mastodon",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "logic_error",
+        "reason": "saved_change_to_settings.first returns the OLD value (change array is [old, new]) and raises NoMethodError if settings didn't change; should use .last with a nil guard."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_01",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "authorization/visibility leak",
+        "reason": "JSON branch loads Comment.story_threads over all topic stories without the not_deleted(@user)/visibility filtering used in the HTML branch, potentially exposing comments from deleted or hidden stories"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_02",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "undefined_variable_crash",
+        "reason": "Line 147 references `user.banned_reason` but the found record is stored in `@found_user`; `user` is undefined and will raise NameError when a banned user attempts password reset."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_03",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear bug: the post-render raise is guarded by @homeabout which is never set, and caches_page :chat may reference an action defined elsewhere; nothing shown is a high-confidence defect."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_04",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "validation_regex_bug",
+        "reason": "Domain label rule requires at least 2 chars (first char + repeat(1,62)), so valid single-character labels like 'a.com' fail to parse."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_05",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Clean job; concurrency key and perform call are idiomatic with no evident bug."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_06",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "race_condition",
+        "reason": "sync! uses find_or_initialize_by(id:) followed by save! with no handling for RecordNotUnique, so concurrent syncs for the same story id can raise on insert."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_07",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear, high-confidence bug is evident in the shown snippet; the code appears idiomatic and guarded."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_08",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "lobsters_defect_09",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "exception_handling",
+        "reason": "Comment.record_timestamps = true is restored without an ensure block, so if save!(validate: false) raises (DB constraint or callback abort), timestamps remain disabled globally for all subsequent Comm"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_10",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear bug in the shown callbacks, validations, or helper methods; update_column usage in after_save is intentional to avoid recursion, and saved_change_to_attribute? is used correctly."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_11",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "type_comparison_error",
+        "reason": "`created_at <= 1.hour` compares a Time with an ActiveSupport::Duration, which raises ArgumentError; should be `created_at >= 1.hour.ago` (or `<= 1.hour.ago`)."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_12",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "sql_validation_bug",
+        "reason": "incremented_value_for accepts an `amount` argument but the upsert's on_duplicate SQL hardcodes `value = value + 1`, so increments by any amount other than 1 are silently wrong."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_13",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "lobsters_defect_14",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "logic_bug",
+        "reason": "Array#flatten does not expand an ActiveRecord::Relation (it lacks to_ary), so @merged_stories ends up containing the relation object rather than the merged story records."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_15",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "discarded_result_no_op",
+        "reason": "apply_current_vote assigns the CommentVoteHydrator result to a local variable and never uses it, so the current vote is never applied (and .filter on a relation also loads all notifications)."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_16",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil_handling_crash",
+        "reason": "find_index returns nil when no <a> child exists, but nil != 0 and nil != count-1 are both true, so the code proceeds to call .text/.content on parsed.children.first/last (nil if children is empty), ca"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_17",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "authorization_bypass",
+        "reason": "The `disown` action is referenced in the after_action but is missing from both `require_logged_in_user` and `require_logged_in_user_or_400` before_actions (and from `find_user_story`), so it can be in"
+      }
+    },
+    {
+      "target_id": "lobsters_defect_18",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The snippet is defensive (bare rescue around title parsing) and no concrete high-confidence bug is evident; nil @fetched_response is speculative without more context."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_19",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil/type crash",
+        "reason": "params[:email].delete_prefix raises NoMethodError (500) when the email param is missing/nil, instead of returning a validation error."
+      }
+    },
+    {
+      "target_id": "lobsters_defect_20",
+      "app_id": "lobsters",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "sql_error",
+        "reason": "expire! calls delete_all on a relation with joins(:comment); Rails' delete_all does not support joins and raises, so the batch deletion will fail at runtime."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_01",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "association_destroy_bug",
+        "reason": "Three overlapping has_many associations (memberships, unconfirmed_memberships, memberships_including_unconfirmed) all declare dependent: :destroy on the same Membership table, so destroying an Organiz"
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_02",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code appears idiomatic; expire! with bang raises on failure so the truthiness check correctly distinguishes found vs missing keys."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_03",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown snippet is idiomatic S3 event parsing; no clear bug evidenced in the visible code."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_04",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown code is incomplete and contains no clear bug; epoch-based counter and key deletion logic appear sound."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_05",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The shown MFA session initialization, cleanup, and rendering code is idiomatic and contains no clear, high-confidence bug."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_06",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "comparison_case_mismatch",
+        "reason": "Only the href is downcased while expected_href is compared as-is, so a valid link with uppercase characters in expected_href will fail verification."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_07",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "uniqueness/duplicate_records",
+        "reason": "users_for_rubygem joins ownerships without distinct, so users owning multiple selected rubygems are returned multiple times and sync_invites can create duplicate OrganizationInvite records for the sam"
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_08",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is idiomatic; redirect_to halts the before_action, and find_by! scoping is correct."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_09",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil_dereference",
+        "reason": "Guard checks @versions (public_versions) but then dereferences @latest_version.slug with no nil check; if @latest_version is nil (e.g., latest non-prerelease version yanked while other public versions"
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_10",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The snippet is idiomatic and clean; no clear high-confidence bug (authorization, nil crash, race, or state transition) is evidenced in the shown code."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_11",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_12",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear, high-confidence bug is evident in the shown snippet; authorization scoping and parameter handling appear intentional and incomplete context prevents flagging."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_13",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "uniqueness_bug",
+        "reason": "flipper_id interpolates handle directly, but handle can be nil (evidenced by the `handle || id` fallback above), so all nil-handle users collide on flipper_id \"user:\" and share feature-flag targeting."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_14",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil_handling",
+        "reason": "flipper_id interpolates handle without a fallback; when handle is nil (as line 175 explicitly allows), all such users get the same flipper_id 'user:', causing feature-flag collisions."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_15",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The shown snippet contains no clear, high-confidence bug; GraphQL error handling only logs, but no downstream misuse is visible to confirm a defect."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_16",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil_handling",
+        "reason": "If the GitHub ref extension (1.3.6.1.4.1.57264.1.14) is absent, `ref` is nil and the identity silently becomes `...@` instead of rejecting the cert, producing a malformed identity that should be expli"
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_17",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown code is idiomatic and truncated; no clear high-confidence bug is evident in the visible lines."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_18",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_19",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The shown logic is consistent: idempotent-push, existing-version, and case-change checks are ordered sensibly with no clear authorization, nil, or state-transition defect evident in the snippet."
+      }
+    },
+    {
+      "target_id": "rubygems_org_defect_20",
+      "app_id": "rubygems_org",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear high-confidence bug in the shown code; enum update_all, relation subqueries, and nil-guards appear correct."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_01",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Signature check halts via head :unauthorized, blank-secret skip is intentional and documented, and permit! is an acknowledged temporary TODO; no concrete bug in the shown code."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_02",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The shown methods are idiomatic and internally consistent; no clear authorization, nil, or validation bug is evident in this snippet."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_03",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "race_condition",
+        "reason": "mark_email_as_failed performs a non-atomic read-modify-write on Rails.cache, so concurrent workers can lose increments and the failure threshold may never be reached."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_04",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear bug in shown code; grouped relation with PK grouping and presence fallback are valid."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_05",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The visible code is idiomatic and account-scoped; no concrete authorization bypass, crash, or state bug is evident in the shown lines (the truncated middle section is not reviewable)."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_06",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": "{\"flagged\": false, \"defect_class\": \"none\", \"reason\": \"Code appears clean: state parsing guards against non-Hash JSON via '{' prefix, redirect_url and sso_account_id are validated against allowlist/reg"
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_07",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is idiomatic; Time.utc(year).all_year produces a valid UTC range and where clauses are standard, with no clear bug in the shown snippet."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_08",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil_dereference",
+        "reason": "fetch_hook uses find_by(app_id: 'slack') which returns nil when no hook exists, yet destroy (@hook.destroy!), update_message_mode (@hook.update!), and list_all_channels dereference @hook without a nil"
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_09",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "exception_handling_control_flow",
+        "reason": "In update_channel, validate_and_update_email_channel rescues and renders on error but its `and return` only exits that helper, so update_channel still proceeds to reauthorize_and_update_channel and up"
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_10",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear high-confidence bug in the shown snippet; retry budget, lock usage, and event routing appear consistent with the comments."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_11",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear high-confidence bug in the shown code; header merging and user lookup are guarded and idiomatic."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_12",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "encoding_conversion_error",
+        "reason": "encode_to_unicode calls str.encode(current_encoding, 'UTF-8') which reverses source/destination encodings; it should be str.encode('UTF-8', current_encoding) to convert to UTF-8."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_13",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear high-confidence bug in the shown snippet; nil-channel guard, lock serialization, and payload extraction appear intentional and consistent."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_14",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown code scopes conversation lookup to Current.account and the blank-id bypass is limited to rewrite/follow_up; no clear high-confidence bug is evident in the visible snippet."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_15",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown code is idiomatic; lock bypass for blank sender_id is documented as intentional for status-only webhooks, and retry budget exceeds lock TTL as intended."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_16",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "state_transition_bug",
+        "reason": "@pending_colwidths is set by any matching HTML node but only cleared when a table renders, so a colwidths comment followed by a non-table node leaks its widths onto a later table."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_17",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is idiomatic; nil guards and safe navigation are used appropriately, and no concrete bug is evident in the shown snippet."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_18",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "authorization_bypass",
+        "reason": "`head :unauthorized unless ...` renders a response but does not halt the before_action chain, so the webhook action still executes with an invalid signature; needs `return`/`and return`."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_19",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Only class setup and a frozen constant list are shown; no executable logic with a demonstrable bug is present."
+      }
+    },
+    {
+      "target_id": "chatwoot_defect_20",
+      "app_id": "chatwoot",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "string_substitution_injection",
+        "reason": "gsub with a string replacement interprets backreferences (e.g. \\1, \\&) in the user-captured value, so escaped input containing backslashes is mis-substituted; use the block form of gsub."
+      }
+    },
+    {
+      "target_id": "discourse_defect_01",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "nil_dereference",
+        "reason": "lines calls @json[\"content\"].split without guarding for nil; GitHub Gist API can omit/return nil content (e.g., truncated or binary files), causing NoMethodError."
+      }
+    },
+    {
+      "target_id": "discourse_defect_02",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown code is idiomatic; before_action ordering and PKCE validation look correct, and no concrete bug is evident in the visible portion."
+      }
+    },
+    {
+      "target_id": "discourse_defect_03",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "state_transition_bug",
+        "reason": "The `return super if !started?` guard causes the first request on a fresh (auto-starting) connection to bypass the deadline setup and BoundedBody wrapping entirely, since `started?` is false before Ne"
+      }
+    },
+    {
+      "target_id": "discourse_defect_04",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code appears idiomatic; nil-deref on incoming.first would require the unseen guard to permit a nil tags value, which is not evidenced here."
+      }
+    },
+    {
+      "target_id": "discourse_defect_05",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear high-confidence bug is evident in the shown code."
+      }
+    },
+    {
+      "target_id": "discourse_defect_06",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is idiomatic; before_action head halts chain, rate limiting and redaction look correct, and Excon errors are handled."
+      }
+    },
+    {
+      "target_id": "discourse_defect_07",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "type_coercion",
+        "reason": "params[:last_seen_at] is a raw string passed as `since:` to UserNotifications.digest without parsing to a Time, risking incorrect time comparison/timezone handling or a query error."
+      }
+    },
+    {
+      "target_id": "discourse_defect_08",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "missing_render",
+        "reason": "In the `no_second_factors_enabled?` branch, the `request.xhr?` path only sets a cookie and never renders/redirects, so an XHR request falls through with no response (Rails raises ActionView::MissingTe"
+      }
+    },
+    {
+      "target_id": "discourse_defect_09",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The SQL interpolation of params[:order] appears guarded by a whitelist (consistent with the allowed_fields check at line 273), and the remaining logic (admin-gated email filter, total computed pre-fil"
+      }
+    },
+    {
+      "target_id": "discourse_defect_10",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "url_construction",
+        "reason": "to_html unconditionally appends '&rm=minimal' after splitting on '&', producing a malformed URL (missing '?') when the source URL has no query string, and silently dropping all query params after the "
+      }
+    },
+    {
+      "target_id": "discourse_defect_11",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear high-confidence bug is evident in the shown code; the path construction and store methods appear consistent and idiomatic."
+      }
+    },
+    {
+      "target_id": "discourse_defect_12",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Visible code uses safe navigation and consistent error handling; no clear high-confidence bug in the shown snippet."
+      }
+    },
+    {
+      "target_id": "discourse_defect_13",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown fragment has no clear, high-confidence bug; the correlated EXISTS subquery and visibility scoping appear consistent and intentional."
+      }
+    },
+    {
+      "target_id": "discourse_defect_14",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Logic is consistent with the class intent; guards correctly exclude non-displayed, opted-in, and not-yet-stable changes before flagging stable/permanent opted-out changes."
+      }
+    },
+    {
+      "target_id": "discourse_defect_15",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is idiomatic; the unreachable fallback in the name assignment is dead code but not a concrete crash/security/state bug."
+      }
+    },
+    {
+      "target_id": "discourse_defect_16",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "authorization_bypass",
+        "reason": "The featured_link permission validation is guarded by `if: :featured_link`, so when featured_link is cleared to nil/blank the validation is skipped entirely, letting a user without can_edit_featured_l"
+      }
+    },
+    {
+      "target_id": "discourse_defect_17",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "detected",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "exception_handling",
+        "reason": "URI.parse(return_sso_url) on user-controlled decoded payload can raise URI::InvalidURIError without rescue, causing an unhandled exception."
+      }
+    },
+    {
+      "target_id": "discourse_defect_18",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown code is idiomatic and no clear bug is evident; snippet is truncated before any suspicious logic completes."
+      }
+    },
+    {
+      "target_id": "discourse_defect_19",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is idiomatic and shows no clear bug; params.require and array count are standard."
+      }
+    },
+    {
+      "target_id": "discourse_defect_20",
+      "app_id": "discourse",
+      "ground_truth": "defect",
+      "outcome": "missed",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Controller applies requires_login and ensure_admin before actions; no concrete bug visible in the shown code."
+      }
+    },
+    {
+      "target_id": "mastodon_control_01",
+      "app_id": "mastodon",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "mastodon_control_02",
+      "app_id": "mastodon",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown portion contains only schema annotations and constant definitions; no concrete bug is evident."
+      }
+    },
+    {
+      "target_id": "mastodon_control_03",
+      "app_id": "mastodon",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown code is idiomatic Mastodon Tag model; no clear bug in the visible scopes, validations, or regexes."
+      }
+    },
+    {
+      "target_id": "mastodon_control_04",
+      "app_id": "mastodon",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear, high-confidence bug in the shown code; authorization, playability, and framing checks are idiomatic and consistent."
+      }
+    },
+    {
+      "target_id": "lobsters_control_01",
+      "app_id": "lobsters",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": "{\"flagged\": true, \"defect_class\": \"http_status_error\", \"reason\": \"render json: {error: ..., status: 400} puts status in the JSON body instead of the HTTP response, so invalid parent comment returns HT"
+      }
+    },
+    {
+      "target_id": "lobsters_control_02",
+      "app_id": "lobsters",
+      "ground_truth": "normal",
+      "outcome": "false_positive",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "association_misconfiguration",
+        "reason": "has_many :suggested_tags uses source: :story through :suggested_taggings, which resolves to Story records instead of Tag records; source should be :tag."
+      }
+    },
+    {
+      "target_id": "lobsters_control_03",
+      "app_id": "lobsters",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "lobsters_control_04",
+      "app_id": "lobsters",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is idiomatic and clean; no concrete bug evident in the shown snippet."
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_01",
+      "app_id": "rubygems_org",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Clean event model definition with no evident authorization, nil, race, or validation bug in the shown code."
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_02",
+      "app_id": "rubygems_org",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear bug in the shown code; the signin skip appears intentional and the query/load_async usage is valid."
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_03",
+      "app_id": "rubygems_org",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear bug in the shown code; scopes, ordering, and authorization look correct."
+      }
+    },
+    {
+      "target_id": "rubygems_org_control_04",
+      "app_id": "rubygems_org",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "The shown mailer methods are idiomatic and contain no clear evidence of a bug; the file is truncated before confirmation_mail, so the nil-target skip behavior cannot be verified as defective."
+      }
+    },
+    {
+      "target_id": "chatwoot_control_01",
+      "app_id": "chatwoot",
+      "ground_truth": "normal",
+      "outcome": "false_positive",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "state_transition_bug",
+        "reason": "archive uses non-bang update and unconditionally returns head :ok, silently ignoring validation failure and leaving the portal unarchived while reporting success."
+      }
+    },
+    {
+      "target_id": "chatwoot_control_02",
+      "app_id": "chatwoot",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "chatwoot_control_03",
+      "app_id": "chatwoot",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Shown associations, validations, and callbacks are idiomatic and consistent with the schema; no concrete bug is evident in the provided code."
+      }
+    },
+    {
+      "target_id": "chatwoot_control_04",
+      "app_id": "chatwoot",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "Code is clean and idiomatic; authorization is properly scoped via visible_canned_responses, file validation handles non-array/invalid signed_ids, and no concrete bug is evident."
+      }
+    },
+    {
+      "target_id": "discourse_control_01",
+      "app_id": "discourse",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": ""
+      }
+    },
+    {
+      "target_id": "discourse_control_02",
+      "app_id": "discourse",
+      "ground_truth": "normal",
+      "outcome": "true_negative",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": false,
+        "defect_class": "none",
+        "reason": "No clear high-confidence bug in the shown code; ordering, filtering, and pagination logic appear consistent, and the uses_default optimization branch depends on normalized_key_filters behavior not sho"
+      }
+    },
+    {
+      "target_id": "discourse_control_03",
+      "app_id": "discourse",
+      "ground_truth": "normal",
+      "outcome": "unknown",
+      "ai": {
+        "http_status": 200,
+        "parsed": false,
+        "raw_excerpt": "{\"flagged\": true, \"defect_class\": \"type_crash\", \"reason\": \"JSON.parse(params.fetch(:additional_filters, {})) passes a Hash default when the param is absent, raising TypeError instead of parsing an emp"
+      }
+    },
+    {
+      "target_id": "discourse_control_04",
+      "app_id": "discourse",
+      "ground_truth": "normal",
+      "outcome": "false_positive",
+      "ai": {
+        "http_status": 200,
+        "parsed": true,
+        "flagged": true,
+        "defect_class": "pagination_off_by_one",
+        "reason": "has_more_roots is inferred from roots.size == ROOTS_PER_PAGE, so when the total root count is an exact multiple of the page size, the final page is misclassified as non-final and the final_page-only s"
+      }
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_defect_registry",
+  "registry_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "defects": [
+    {
+      "id": "RF-DEF-0001",
+      "counterexample_id": "16b480359f94a37e78a01d3a",
+      "title": "Neutral leave approval stale-read TOCTOU exceeds annual leave balance",
+      "classification": "synthetic_mutation",
+      "provenance": {
+        "kind": "neutral_artificial",
+        "repository": "lean-ruby-transpiler",
+        "revision": "4aa7f67548558a38f3960c951d0dd3944a67c1cb",
+        "fix_commit": null,
+        "pull_request": null,
+        "notes": "Neutral artificial defect in the rails_example/oracle fixture. This is not a real production defect and is excluded from real_defect counts."
+      },
+      "artifact": {
+        "path": "test/fixtures/counterexamples/16b480359f94a37e78a01d3a.json",
+        "sha256": "dee94da97dd35285c04816cb1452fbd1e9f566479670254396f504e16fc37cc6"
+      },
+      "buggy_revision": {
+        "kind": "local_oracle_mode",
+        "revision": "4aa7f67548558a38f3960c951d0dd3944a67c1cb",
+        "oracle_mode": "buggy",
+        "oracle_command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:leave_approval_stale_read_toctou"
+        ],
+        "oracle_sha256": "2f2ae7bbca3a093f3dceb3a1dce58cb95c1e501b87159e88ab8b0165bb1d93e4",
+        "description": "Buggy mode accepts a stale read_check and commits approvals without re-evaluating the leave balance under lock.",
+        "source_paths": [
+          "tools/rails_bug_replay_oracle.rb",
+          "rails_example/app/controllers/rails_leave_requests_controller.rb"
+        ]
+      },
+      "fixed_revision": {
+        "kind": "neutral_artificial",
+        "revision": "4aa7f67548558a38f3960c951d0dd3944a67c1cb",
+        "oracle_mode": "fixed",
+        "oracle_command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "fixed",
+          "--bug",
+          "bug:leave_approval_stale_read_toctou"
+        ],
+        "oracle_sha256": "2f2ae7bbca3a093f3dceb3a1dce58cb95c1e501b87159e88ab8b0165bb1d93e4",
+        "upstream_fix_commit": null,
+        "description": "Fixed mode locks the request and owner rows and re-evaluates the balance inside the transaction before updating leave_used."
+      },
+      "target_property": "bug:leave_approval_stale_read_toctou",
+      "expected_result": {
+        "invariant": "employees.leave_used <= employees.annual_leave_total for every employee",
+        "buggy_status": "violation",
+        "buggy_replay_status": "reproduced",
+        "failure_signature": "bug:leave_approval_stale_read_toctou",
+        "fixed_status": "not_reproduced"
+      },
+      "input": {
+        "trace_sha256": "2af1caffdf70ad5fe21649ae953ecb1a49155cb39083c2177baafad7198306b1",
+        "action_count": 6,
+        "db": {
+          "engine": "sqlite3",
+          "mode": "in_memory",
+          "description": "ActiveRecord 8.0.5.2 SQLite in-memory tables employees, leave_requests, leave_audit_logs seeded per oracle replay_leave_toctou."
+        },
+        "schedule": {
+          "kind": "interleaved_workers",
+          "description": "Two approval workers perform read_check before either commit_approve, then commit_approve worker 0 and worker 1 in that order."
+        }
+      },
+      "environment": {
+        "runtime": {
+          "name": "ruby",
+          "version": "3.4.13p195"
+        },
+        "bundler": {
+          "name": "bundler",
+          "version": "2.4.19"
+        },
+        "lockfile": {
+          "path": "rails_example/Gemfile.lock",
+          "sha256": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6"
+        },
+        "dependencies": [
+          {
+            "name": "rails",
+            "version": "8.0.5.2"
+          },
+          {
+            "name": "activerecord",
+            "version": "8.0.5.2"
+          },
+          {
+            "name": "sqlite3",
+            "version": "2.6.0"
+          }
+        ],
+        "database": {
+          "adapter": "sqlite3",
+          "mode": "in_memory"
+        }
+      },
+      "execution": {
+        "recorded_buggy_status": "reproduced",
+        "recorded_fixed_status": "not_reproduced",
+        "recorded_at": "2026-12-07T14:32:02Z",
+        "basis": "Promoted counterexample replay artifact and differential oracle metadata; re-executed only when the registry verifier is run with --execute."
+      },
+      "root_cause": "The buggy approval path evaluates the balance before transaction locking and then blindly increments leave_used from a stale snapshot, allowing two requests to consume the same remaining balance.",
+      "fix": {
+        "kind": "neutral_artificial_fix",
+        "description": "Lock the leave request and employee rows, re-check idempotency and re-evaluate the balance inside the transaction, then update leave_used only if still approved.",
+        "location": "tools/rails_bug_replay_oracle.rb:175-193 (fixed mode); rails_example/app/controllers/rails_leave_requests_controller.rb:55-76",
+        "commit": null
+      },
+      "regression": {
+        "status": "promoted",
+        "artifact_path": "test/fixtures/counterexamples/16b480359f94a37e78a01d3a.json",
+        "artifact_sha256": "dee94da97dd35285c04816cb1452fbd1e9f566479670254396f504e16fc37cc6",
+        "trace_sha256": "2af1caffdf70ad5fe21649ae953ecb1a49155cb39083c2177baafad7198306b1",
+        "reviewer": "rails-formal-maintainer",
+        "reason": "Real stale-read TOCTOU approval race derived from unlocked vs owner.lock! SQLite ActiveRecord differential replay (6+noise -> 6 1-minimal actions)"
+      }
+    },
+    {
+      "id": "RF-DEF-0002",
+      "counterexample_id": "96bf73fb36c7dd348afe6109",
+      "title": "openSUSE/osem registration limit TOCTOU exceeds conference limit",
+      "classification": "real_defect",
+      "provenance": {
+        "kind": "public_oss_source_revision",
+        "repository": "openSUSE/osem",
+        "revision": "88e51877fd10fe6c5c6818ecfaac07b315ec88de",
+        "file": "app/models/registration.rb",
+        "lines": "30,63-67",
+        "symbol": "Registration#registration_limit_not_exceed",
+        "fix_commit": null,
+        "pull_request": null,
+        "notes": "Real public source defect at the pinned upstream revision. No upstream fix PR/commit is asserted; fixed behavior is a local differential oracle probe."
+      },
+      "artifact": {
+        "path": "test/fixtures/counterexamples/96bf73fb36c7dd348afe6109.json",
+        "sha256": "4b1c890e25321e001eefc31399a9f74ac3153df0f82871c4434cdaf5c86e609e"
+      },
+      "buggy_revision": {
+        "kind": "public_oss_source",
+        "repository": "openSUSE/osem",
+        "revision": "88e51877fd10fe6c5c6818ecfaac07b315ec88de",
+        "file": "app/models/registration.rb",
+        "lines": "30,63-67",
+        "symbol": "Registration#registration_limit_not_exceed",
+        "oracle_mode": "buggy",
+        "oracle_command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "buggy",
+          "--bug",
+          "bug:osem_registration_limit_toctou"
+        ],
+        "oracle_sha256": "2f2ae7bbca3a093f3dceb3a1dce58cb95c1e501b87159e88ab8b0165bb1d93e4",
+        "description": "Mirrors pinned upstream Registration#registration_limit_not_exceed count validation performed before the transaction row lock."
+      },
+      "fixed_revision": {
+        "kind": "constructed_differential_fix",
+        "revision": "4aa7f67548558a38f3960c951d0dd3944a67c1cb",
+        "oracle_mode": "fixed",
+        "oracle_command": [
+          "ruby",
+          "tools/rails_bug_replay_oracle.rb",
+          "--mode",
+          "fixed",
+          "--bug",
+          "bug:osem_registration_limit_toctou"
+        ],
+        "oracle_sha256": "2f2ae7bbca3a093f3dceb3a1dce58cb95c1e501b87159e88ab8b0165bb1d93e4",
+        "upstream_fix_commit": null,
+        "description": "Local differential fixed mode locks the conference row and re-runs registration limit validation inside the transaction. This is not an upstream fix commit."
+      },
+      "target_property": "bug:osem_registration_limit_toctou",
+      "expected_result": {
+        "invariant": "registrations.count(conference_id) <= conference.registration_limit when registration_limit > 0",
+        "buggy_status": "violation",
+        "buggy_replay_status": "reproduced",
+        "failure_signature": "bug:osem_registration_limit_toctou",
+        "fixed_status": "not_reproduced"
+      },
+      "input": {
+        "trace_sha256": "34390ad210b8d87b7b768298a0070ff858cf894ce6be9bc429bfee6ae33f1046",
+        "action_count": 4,
+        "db": {
+          "engine": "sqlite3",
+          "mode": "in_memory",
+          "description": "ActiveRecord 8.0.5.2 SQLite in-memory tables conferences and registrations seeded per oracle replay_osem_registration_limit."
+        },
+        "schedule": {
+          "kind": "interleaved_workers",
+          "description": "Both workers call register_begin (validation) before either register_commit, then commit registrations for user 101 and user 102 in that order."
+        }
+      },
+      "environment": {
+        "runtime": {
+          "name": "ruby",
+          "version": "3.4.13p195"
+        },
+        "bundler": {
+          "name": "bundler",
+          "version": "2.4.19"
+        },
+        "lockfile": {
+          "path": "rails_example/Gemfile.lock",
+          "sha256": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6"
+        },
+        "dependencies": [
+          {
+            "name": "rails",
+            "version": "8.0.5.2"
+          },
+          {
+            "name": "activerecord",
+            "version": "8.0.5.2"
+          },
+          {
+            "name": "sqlite3",
+            "version": "2.6.0"
+          }
+        ],
+        "database": {
+          "adapter": "sqlite3",
+          "mode": "in_memory"
+        }
+      },
+      "execution": {
+        "recorded_buggy_status": "reproduced",
+        "recorded_fixed_status": "not_reproduced",
+        "recorded_at": "2026-12-07T14:32:59Z",
+        "basis": "Promoted counterexample replay artifact and differential oracle metadata; re-executed only when the registry verifier is run with --execute."
+      },
+      "root_cause": "Registration limit validation reads the current registration count before acquiring a conference row lock, so concurrent registrations can each observe a count below the limit and commit beyond it.",
+      "fix": {
+        "kind": "constructed_differential_fix",
+        "description": "Lock the conference row and re-run the registration limit validation inside the transaction before saving the registration.",
+        "location": "tools/rails_bug_replay_oracle.rb:302-311 (fixed mode)",
+        "commit": null
+      },
+      "regression": {
+        "status": "promoted",
+        "artifact_path": "test/fixtures/counterexamples/96bf73fb36c7dd348afe6109.json",
+        "artifact_sha256": "4b1c890e25321e001eefc31399a9f74ac3153df0f82871c4434cdaf5c86e609e",
+        "trace_sha256": "34390ad210b8d87b7b768298a0070ff858cf894ce6be9bc429bfee6ae33f1046",
+        "reviewer": "rails-formal-maintainer",
+        "reason": "Real openSUSE/osem Registration#registration_limit_not_exceed TOCTOU race minimized via action-ddmin (9 -> 4 1-minimal actions) with differential fixed Conference.lock verification"
+      }
+    }
+  ]
+}

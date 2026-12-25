@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_temporal_machine",
+  "workflow": "async_leave_job",
+  "abstractions": {
+    "fairness": {
+      "definition": "Strong fairness over start and succeed: if either action is enabled infinitely often it is taken infinitely often."
+    },
+    "time": {
+      "definition": "Logical steps only; no wall-clock or deadline claims."
+    },
+    "retry": {
+      "definition": "At most three retries before give_up; retries are a counter in the state."
+    },
+    "job_queue": {
+      "definition": "One queued job and one worker; queue length is not parameterized."
+    },
+    "external_failure": {
+      "definition": "The worker may fail transiently; recovery from dead requires an enabled external recovery action."
+    }
+  },
+  "states": [
+    { "id": "idle", "values": { "status": "idle", "retries": 0, "recovery_enabled": true } },
+    { "id": "queued", "values": { "status": "queued", "retries": 3, "recovery_enabled": true } },
+    { "id": "processing", "values": { "status": "processing", "retries": 0, "recovery_enabled": true } },
+    { "id": "done", "values": { "status": "done", "retries": 0, "recovery_enabled": true } },
+    { "id": "dead", "values": { "status": "dead", "retries": 3, "recovery_enabled": false } }
+  ],
+  "initial": "idle",
+  "transitions": [
+    { "id": "enqueue", "action": "enqueue", "from": "idle", "to": "queued", "guard": "true", "updates": { "status": "queued" } },
+    { "id": "start", "action": "start", "from": "queued", "to": "processing", "guard": "true", "fair": true, "updates": { "status": "processing" } },
+    { "id": "fail", "action": "fail", "from": "processing", "to": "queued", "guard": "true", "updates": { "status": "queued", "retries": "retries + 1" } },
+    { "id": "succeed", "action": "succeed", "from": "processing", "to": "done", "guard": "true", "fair": true, "updates": { "status": "done" } },
+    { "id": "give_up", "action": "give_up", "from": "queued", "to": "dead", "guard": "retries >= 3", "updates": { "status": "dead" } },
+    { "id": "recover", "action": "recover", "from": "dead", "to": "queued", "guard": "recovery_enabled", "fair": true, "updates": { "status": "queued", "retries": 0 } }
+  ],
+  "properties": [
+    {
+      "id": "job_completes",
+      "kind": "leads_to",
+      "from": "queued",
+      "to": "done",
+      "fairness": "strong"
+    },
+    {
+      "id": "failed_job_recovered",
+      "kind": "leads_to",
+      "from": "dead",
+      "to": "queued",
+      "fairness": "strong"
+    },
+    {
+      "id": "no_duplicate_completion",
+      "kind": "safety",
+      "predicate": "not (status == \"done\" and retries > 0)"
+    },
+    {
+      "id": "unsupported_temporal",
+      "kind": "until",
+      "left": "status == \"queued\"",
+      "right": "status == \"done\""
+    }
+  ],
+  "limits": {
+    "max_states": 32
+  }
+}

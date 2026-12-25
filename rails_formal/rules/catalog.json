@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_business_rule_catalog",
+  "catalog_version": "1.0.0",
+  "description": "Curated descriptive rule catalog for W-RF03.1 inventory scans. Rule titles/descriptions are descriptive labels only and are never normative specifications.",
+  "domains": {
+    "amount": [0, 199, 200, 201, 249, 250, 251],
+    "fee": [0, 1, 2, 3, 4, 5, 6],
+    "used": [0, 1, 2, 3, 4],
+    "requested": [0, 1, 2, 3, 4],
+    "days": [0, 1, 2, 3, 4],
+    "total": [0, 1, 2, 3, 4]
+  },
+  "rules": [
+    {
+      "id": "RF-RULE-AUTH-001",
+      "kind": "authorization",
+      "title": "Leave and payroll authorization",
+      "description": "Descriptive inventory label for authorization checks, role/department gates, and authentication callbacks. This label is not a normative requirement.",
+      "keywords": [
+        "authorize", "authorization", "authorized", "authorise", "permission",
+        "forbidden", "unauthorized", "authenticate", "authentication",
+        "role_kind", "department", "supervises", "role", "access_denied", "forbid", "denied"
+      ],
+      "call_patterns": [
+        "\\Aauthorize(?:_leave)?\\z",
+        "\\Aleave_authorized\\?\\z",
+        "\\Aleave_allowed\\?\\z",
+        "\\Arequire_authenticated_user!\\z",
+        "\\Aauthenticate_example_user!\\z",
+        "\\Asupervises\\z",
+        "\\Ato_verified_role\\z",
+        "\\Ato_verified_leave_party\\z",
+        "_impl_authorize"
+      ],
+      "callback_patterns": ["authenticate", "authorize", "require_authenticated"],
+      "constant_patterns": ["\\bAuthorization\\b", "\\bRole::(?:Admin|Manager|Member)\\b"],
+      "state_fields": ["role_kind", "department", "employee_id", "current_user", "actor_id", "owner", "role", "archived", "approval_limit"],
+      "effect_kinds": ["authorization_check", "authorization_response", "authentication_callback"]
+    },
+    {
+      "id": "RF-RULE-CALC-001",
+      "kind": "calculation",
+      "title": "Leave balance and payroll calculation",
+      "description": "Descriptive inventory label for balance/fee/tax/net arithmetic and typed calculation helpers. This label is not a normative requirement.",
+      "keywords": [
+        "calculate", "calculation", "remaining", "remaining_leave", "carryover",
+        "carryover_days", "evaluate_leave_request", "balance", "fee", "tax",
+        "tax_percent", "gross", "gross_pay", "tax_amount", "net_pay", "net",
+        "payroll", "overtime", "base_monthly", "deduction", "amount", "total",
+        "used", "days", "leave_used", "annual_leave_total", "requested_days"
+      ],
+      "call_patterns": [
+        "\\Aevaluate_leave_request\\z",
+        "\\Aremaining_leave\\z",
+        "\\Acarryover_days\\z",
+        "\\Acalculate_pay_slip\\z",
+        "\\Agross_salary\\z",
+        "\\Aovertime_pay\\z",
+        "\\Acalculate\\z",
+        "\\Acompute(?:_|\\z)",
+        "\\Acalculate_",
+        "\\Aremaining(?:_|\\z)",
+        "\\Acarryover(?:_|\\z)"
+      ],
+      "constant_patterns": ["\\bPaidLeave\\b", "\\bPayroll\\b", "\\bLeavePolicy\\b", "\\bPayrollInput\\b", "\\bPaySlip\\b", "\\bFee(?:Calculator|Service)\\b"],
+      "state_fields": [
+        "annual_leave_total", "leave_used", "requested_days", "leave_used_after",
+        "remaining_after", "tenure_months", "base_monthly", "overtime_hours",
+        "overtime_rate", "tax_percent", "deduction", "gross_pay", "tax_amount",
+        "net_pay", "amount", "fee", "net", "total", "used", "days",
+        "remaining_days", "carryover_days", "balance"
+      ],
+      "effect_kinds": ["calculation", "state_write", "db_write"]
+    },
+    {
+      "id": "RF-RULE-APPROVAL-001",
+      "kind": "approval",
+      "title": "Leave request approval and idempotency",
+      "description": "Descriptive inventory label for approval decisions, state transitions, idempotency replay, and audit effects. This label is not a normative requirement.",
+      "keywords": [
+        "approve", "approved", "approval", "approval_rejected", "mark_approved",
+        "idempotency", "idempotent", "replay", "request_key", "ensure_same_payload",
+        "leave_approved", "approved_by_id", "leave_decision", "transaction",
+        "audit", "remaining_after", "leave_used_after"
+      ],
+      "call_patterns": [
+        "\\Aapprove\\z",
+        "\\Aapproved\\?\\z",
+        "\\Aapproval",
+        "\\Amark_approved!?\\z",
+        "\\Aensure_same_payload!?\\z",
+        "\\Aleave_approved\\z",
+        "\\Aleave_approval_rejected\\z",
+        "\\Aevaluate_leave_request\\z"
+      ],
+      "constant_patterns": ["\\bLeaveDecision\\b", "\\bAlreadyApproved\\b", "\\bapproved_by_id\\b"],
+      "state_fields": [
+        "approved_by_id", "approved_at", "remaining_after", "leave_used_after",
+        "request_key", "idempotency_key", "requested_days", "leave_used",
+        "annual_leave_total", "status", "replay", "replayed"
+      ],
+      "effect_kinds": ["approval_transition", "transaction", "db_write", "audit_write"]
+    }
+  ]
+}

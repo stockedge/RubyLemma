@@ -1,0 +1,68 @@
+{
+  "issue": 143,
+  "commit": "58d22782ce93085b826f5730ba2800e86edf70a0",
+  "profile": "Lua",
+  "command": [
+    "ruby",
+    "tools/ml50_lua.rb"
+  ],
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "host": [
+    "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio",
+    "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+  ],
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "build": "Build completed successfully (15 jobs).\n",
+  "sha256": {
+    "formal/ML50/Lua.lean": "67744d6b52d2f09fe6d46dc7f037f36af1fa630f6997424e01dd5b5271087db4",
+    "tools/ml50_lua.rb": "d0061304e3deb5adfefa080d97ca2ae8e6fb50e4a66f4c758c65a77f0bfb89fc",
+    "tools/ml50_lua.lean.in": "fe8fae48fdd0c6f1008e2c343a60900852a911217c39eead1bea053118d2b4d2",
+    "tools/ml50_language_replay.rb": "db2be099c3d57499eef7ff02a2af423d6ad73002cfeae02aade10ebaeae32662",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lean-toolchain": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+    "lakefile.toml": "82770dee40fd5317d0cc1ab8422e58674f7d439f8641b3179a4e3c7adfa395bd",
+    "test/fixtures/ml50/lua143/main.lua": "1865c3baeb1bcd86d4dd8d5f2c9e5c32b4e23bbffdafff0ccd2b203f10e7f573",
+    "test/fixtures/ml50/lua143/rule.lua": "1317f28cfdb5da9eea31b07263e7dab74c8d1ff817b6a1b14fb66411c5121742"
+  },
+  "domain": 488,
+  "sampling": "exhaustive fixture domain",
+  "seed": null,
+  "output_sha256": "1b70842aae0457a4b0d504764a16761814570e84dc3559f59920c92c3663a0ed",
+  "log": [
+    "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio",
+    "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio",
+    "488 3555ee976b3b7fc6ed0c186e9a6b15d36011f24548711df5dec5490e23500500 1b70842aae0457a4b0d504764a16761814570e84dc3559f59920c92c3663a0ed",
+    "488 ff92350acd22486015e5f09dbdc064608c5962b30e2d52f592cfa398572a6298 1b70842aae0457a4b0d504764a16761814570e84dc3559f59920c92c3663a0ed",
+    "amount <= limit row 204 expected 3 true allowed -9223372036854775808 true observed 3 false below -9223372036854775808 false",
+    "enabled == nil row 123 expected 3 false disabled -9223372036854775808 false observed 3 true allowed -9223372036854775808 true",
+    "amount == false row 3 expected 3 false hole nil false observed 3 false wrongType nil false",
+    "type(amount) ~= \"number\" row 33 expected 3 false wrongType nil false observed 3 false disabled 0.0 false",
+    "\"hole\" row 2 expected 3 false hole nil false observed 2 false hole nil false",
+    "rawget(row, 5) row 3 expected 3 false hole nil false observed 3 false wrongType nil false"
+  ],
+  "axioms": [
+    "'ML50.ExtendedIR.Lua.truth_iff' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Lua.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Lua.missingSecond' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Lua.zeroEnabled' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Lua.noFloatCoercion' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.Lua.arity' does not depend on any axioms",
+    "'ML50.ExtendedIR.Lua.firstOnly' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "types": {
+    "truth_iff": "ML50.ExtendedIR.Lua.truth_iff (v : ML50.ExtendedIR.Lua.Value) :\n  ML50.ExtendedIR.Lua.truth v = true ↔ v ≠ ML50.ExtendedIR.Lua.Value.nil ∧ v ≠ ML50.ExtendedIR.Lua.Value.flag false",
+    "accepts_iff": "ML50.ExtendedIR.Lua.accepts_iff (r : ML50.ExtendedIR.Lua.Row) :\n  (ML50.ExtendedIR.Lua.decideRow r).fst = true ↔ ML50.ExtendedIR.Lua.accepts r",
+    "missingSecond": "ML50.ExtendedIR.Lua.missingSecond (e b : ML50.ExtendedIR.Lua.Value) :\n  ML50.ExtendedIR.Lua.decideRow { plain := true, enabled := e, amount := ML50.ExtendedIR.Lua.Value.nil, limit := b } =\n    (false, ML50.ExtendedIR.Lua.Verdict.hole, none)",
+    "zeroEnabled": "ML50.ExtendedIR.Lua.zeroEnabled : ML50.ExtendedIR.Lua.truth (ML50.ExtendedIR.Lua.Value.integer 0) = true",
+    "noFloatCoercion": "ML50.ExtendedIR.Lua.noFloatCoercion (e : ML50.ExtendedIR.Lua.Value) (b : Int64) :\n  ML50.ExtendedIR.Lua.decideRow\n      { plain := true, enabled := e, amount := ML50.ExtendedIR.Lua.Value.floating,\n        limit := ML50.ExtendedIR.Lua.Value.integer b } =\n    (false, ML50.ExtendedIR.Lua.Verdict.wrongType, none)",
+    "arity": "ML50.ExtendedIR.Lua.arity (x : ML50.ExtendedIR.Lua.Results) : (ML50.ExtendedIR.Lua.returns x).length = 3",
+    "firstOnly": "ML50.ExtendedIR.Lua.firstOnly (r : ML50.ExtendedIR.Lua.Row) :\n  (ML50.ExtendedIR.Lua.returns (ML50.ExtendedIR.Lua.decideRow r)).head? = some (ML50.ExtendedIR.Lua.Value.flag true) ↔\n    ML50.ExtendedIR.Lua.accepts r"
+  },
+  "scope": "Unsigned local comparison. No clean checkout, CI or closure attestation.",
+  "tcb": [
+    "Lean kernel",
+    "host runtimes",
+    "source gate",
+    "fixture and differential driver"
+  ]
+}

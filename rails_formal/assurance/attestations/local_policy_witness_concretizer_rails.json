@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/policy_witness_concretizer_rails.json",
+  "artifact_sha256": "cd8ad80a3032e92117e781f97f5910a48dde5fedf3bd42eb77e6a18c4022e179",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/policy_witness_concretizer_rails.json",
+    "artifact_sha256": "cd8ad80a3032e92117e781f97f5910a48dde5fedf3bd42eb77e6a18c4022e179",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "ruby -w test/policy_witness_concretizer_rails_test.rb",
+    "commit": "9c68d839dbc314a8bd2d7f5efa16850222170aa1",
+    "exit_code": 0,
+    "input": "test/policy_witness_concretizer_rails_test.rb",
+    "input_sha256": "d42df39c8ff3197e7a1695297f2193857b3c1a4f22cfd5c7a7e6c6b88406168a",
+    "dependencies": {
+      "lib/rails_formal/policy_witness_concretizer.rb": "26b210655e223505e5645b7cc1ee81c3953313a5c1b382cc83a96ee036b5353c",
+      "test/support/rails_leave_policy_probe_client.rb": "ea2868183c3885f3f5d377d7af1bb33ed2f6761b39ca7449dee869fb4dce8869",
+      "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+      "lib/rails_formal/policy_expression_synthesizer.rb": "6869f4daf60fe804e1c3c1da2eabeda9a082e19508662320fa62bb236bbf5feb",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_feature_tier.rb": "6322a8d62e966b7350039d4a85bffe2dbd409fe9c7ca107aace131615bdfdccb",
+      "tools/policy_observations_to_quint.rb": "a94d1ed2205236bbe1cbb95343c8b331eb4c5c2918c34144ea0fec8cd23b24fc"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 2,
+      "assertions": 17,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "aPaEDrlDVmijSIhfgoFoizt0kbXMUioNoiTMVX0+Klobqb+kgSuHhEr5PoQ5DC5TiOOuP/YM3IGIqCvRYT7hCw=="
+}

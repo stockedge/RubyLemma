@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "kind": "native_tool_run_certificate",
+  "tool": "kani",
+  "tool_version": "0.68.0",
+  "language": "rust",
+  "run_id": "run-kani-f3042b4f32ec",
+  "target_commit": "635cdb177190df00e7715093cebc5cdbb8fb6af8",
+  "command": [
+    "kani-driver",
+    "--output-format",
+    "terse",
+    "native_auth_kani_proof.rs"
+  ],
+  "build_flags": [
+    "--output-format",
+    "terse"
+  ],
+  "exit_status": 0,
+  "verification_outcome": "success",
+  "verification_result": "VERIFICATION:- SUCCESSFUL",
+  "source": {
+    "path": "test/fixtures/contracts/native_auth_stub.rs",
+    "sha256": "10ec2020527cb7b70f61c151634f65c9d3056ec27d7cc64bdca6d3b86f0a2ca9"
+  },
+  "harness": {
+    "path": "test/fixtures/contracts/native_evidence/native_auth_kani_proof.rs",
+    "sha256": "f57b131750fc17946a55c80de657f5c7bc4d394ed9d6e19647330e0bf49ea110"
+  },
+  "ffi_boundary_sha256": "30d2da7454cde03151a401a629855a7ef46c429624075528cd36cbd756c8436e",
+  "dependency": {
+    "id": "dep:native_auth_allowed",
+    "gem": "NativeAuth",
+    "gem_version": "1.2.3",
+    "platform": "x86_64-unknown-linux-gnu",
+    "operation": "NativeAuth.allowed?",
+    "contract_sha256": "2fbf8d663b0a1f82d24a582a228e2a089c388e13216346d5a613513b768ec7ca",
+    "ffi_boundary_sha256": "30d2da7454cde03151a401a629855a7ef46c429624075528cd36cbd756c8436e",
+    "source_sha256": "10ec2020527cb7b70f61c151634f65c9d3056ec27d7cc64bdca6d3b86f0a2ca9"
+  },
+  "output": {
+    "path": "test/fixtures/contracts/native_evidence/native_auth_kani_proof.txt",
+    "sha256": "6032b19a171761e67df222901df95ca00ec231e53ab6d4c74550a5933dded1aa",
+    "normalized_sha256": "47e9f1d8e21113a81456786c186800492bd55e229d7e140a5e08fd504f18ec99"
+  },
+  "properties": [
+    {
+      "id": "allowed_matches_inequality",
+      "obligation_id": "kani.inequality",
+      "proposition": "for every pair of u64 values (actor, applicant), allowed(actor, applicant) equals (actor != applicant)",
+      "status": "success",
+      "detail": "0 of 1 failed; VERIFICATION:- SUCCESSFUL"
+    },
+    {
+      "id": "no_self_approval",
+      "obligation_id": "kani.no_self_approval",
+      "proposition": "for every u64 id, allowed(id, id) is false",
+      "status": "success",
+      "detail": "0 of 1 failed; VERIFICATION:- SUCCESSFUL"
+    }
+  ],
+  "boundary_coverage": {
+    "argument_types": {
+      "status": "checked",
+      "obligations": [
+        "kani.no_self_approval"
+      ],
+      "reason": "Kani checks the u64 argument typing and the harness postcondition."
+    },
+    "return_type": {
+      "status": "checked",
+      "obligations": [
+        "kani.no_self_approval",
+        "kani.inequality"
+      ],
+      "reason": "Kani checks both Boolean postconditions."
+    },
+    "error_channel": {
+      "status": "not_applicable",
+      "reason": "The declared error_channel is none; the Rust function returns a bool."
+    },
+    "memory_ownership": {
+      "status": "not_applicable",
+      "reason": "u64 arguments are passed by value; no pointer or ownership crosses the boundary."
+    },
+    "side_effects": {
+      "status": "not_applicable",
+      "reason": "The stand-in is a pure Boolean predicate with no writes, I/O, or callbacks."
+    },
+    "callbacks": {
+      "status": "not_applicable",
+      "reason": "No callbacks are declared in the FFI boundary."
+    },
+    "symbols": {
+      "status": "checked",
+      "obligations": [
+        "kani.no_self_approval"
+      ],
+      "reason": "The harness calls the declared allowed symbol."
+    },
+    "thread_safety": {
+      "status": "not_applicable",
+      "reason": "The neutral fixture does not claim thread safety; concurrency is outside scope."
+    }
+  },
+  "unchecked": [
+    "error_channel",
+    "memory_ownership",
+    "side_effects",
+    "callbacks",
+    "thread_safety"
+  ],
+  "trust": {
+    "kind": "external_tool_not_kernel_checked",
+    "not_kernel_checked": true,
+    "assumption_id": "external_verifier_soundness",
+    "assumption": "The verifier result is external trust; the Lean kernel does not replay the CBMC/Kani proof."
+  },
+  "scope": "neutral_fixture",
+  "scope_description": "Neutral Rust fixture; not a production Gem proof.",
+  "assumptions": [
+    {
+      "id": "external_verifier_soundness",
+      "statement": "The named verifier's result is trusted as external evidence; the Lean kernel does not replay the verification proof."
+    },
+    {
+      "id": "ffi_harness_scope",
+      "statement": "The harness models the declared FFI boundary and the input ranges recorded in the certificate boundary_coverage."
+    },
+    {
+      "id": "pinned_tool_environment",
+      "statement": "The run used the tool version and runner environment recorded by the attestation."
+    }
+  ],
+  "axioms": []
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-billing",
+  "application_revision": "neutral-fixture-v1",
+  "method": "model",
+  "mode": "with_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "z3",
+    "version": "z3 5.1.0"
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--seed",
+    "20261208",
+    "--seed",
+    "20261209",
+    "--output",
+    "external_evaluations/neutral_matrix"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/billing.rb",
+    "path": "test/fixtures/evaluation/neutral/billing.rb",
+    "sha256": "749bb78d0a40df151a463c57b35dde71019cf06e3bf29ec59c59f85f2e3bd732"
+  },
+  "holdout": {
+    "id": "neutral-billing-holdout",
+    "sha256": "5c7aef159204dc6ed895f712a52c2e39c03a49dd3b56689a9489e9072ea15766"
+  },
+  "mutants": [
+    "bill-m1",
+    "bill-m2",
+    "bill-m3"
+  ],
+  "runs": [
+    {
+      "seed": 20261208,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "132fb14d89602bf50e3ec0b034782e53a4b60b2fe66096b5014e4e52655bf1a8",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    },
+    {
+      "seed": 20261209,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": null,
+      "extraction_accuracy": null,
+      "stdout_sha256": "132fb14d89602bf50e3ec0b034782e53a4b60b2fe66096b5014e4e52655bf1a8",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    }
+  ],
+  "result_sha256": "8f34cb9c57bb70028c016f0194cdc0dde5b06efc17fc5ccf82fcd51369ebb2dd"
+}

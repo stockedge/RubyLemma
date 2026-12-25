@@ -1,0 +1,1070 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_hosted_run",
+  "provider": "github_actions",
+  "repository": "stockedge/lean-ruby-transpiler",
+  "run_id": "48170712480",
+  "url": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48170712480",
+  "event": "pull_request",
+  "head_sha": "57eec5e4026ebe30b7b498c005098ab39f3782c2",
+  "manifest_commit": "b8bdd5d3a2b7b9ab897a55499f096ce84f14b488",
+  "conclusion": "success",
+  "observed_at": "2026-12-10T06:32:43Z",
+  "verification_manifest": {
+    "path": "rails_formal/assurance/runs/48170712480/verification-manifest.json",
+    "sha256": "912b6da299f45fa2ef883636a9ef22f09e491f5cbd3e7a35bd16a731b444c4a4",
+    "status": "passed",
+    "commit": "b8bdd5d3a2b7b9ab897a55499f096ce84f14b488",
+    "required_jobs": [
+      "publish-safety",
+      "rails-formal-end-to-end",
+      "veil-rails-proof",
+      "verify"
+    ],
+    "summary": {
+      "required_count": 4,
+      "passed_required_count": 4,
+      "blocker_count": 0,
+      "cache_issue_count": 0,
+      "message": "all 4 required jobs passed; see limitations for bounded claims"
+    }
+  },
+  "jobs": [
+    {
+      "name": "rails-formal-end-to-end",
+      "conclusion": "success",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48170712480/job/147847615714",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Quint and Prism",
+          "conclusion": "success"
+        },
+        {
+          "name": "Add Quint to PATH",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install and build Veil",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check counterexample regression fixtures",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run evidence, synthesis, proof-obligation, Rails replay, and report pipeline",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "veil-rails-proof",
+      "conclusion": "success",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48170712480/job/147847608595",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify vendored RubyCore source snapshot",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install RSpec parser dependency",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Quint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Add Quint to PATH",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install and build Veil",
+          "conclusion": "success"
+        },
+        {
+          "name": "Typecheck a representative RSpec-generated Rails model",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prove every RSpec-derived Rails state projection",
+          "conclusion": "success"
+        },
+        {
+          "name": "Typecheck the Rails verification model",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exhaustively check Rails model invariants",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit Rails model proofs in Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "publish-safety",
+      "conclusion": "success",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48170712480/job/147847609324",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test the publish safety checker and pre-push hook",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check the checked-out commit for confidential information",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "verification-manifest",
+      "conclusion": "success",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48170712480/job/147919301470",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Aggregate required job results",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish summary",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "verify (3.2)",
+      "conclusion": "success",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48170712480/job/147847609158",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify vendored RubyCore source snapshot",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Ruby importer dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Quint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Rails sample dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify and build pinned RubyCore snapshot",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test RubyCore coverage and generated-artifact snapshots",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test 3-level compiler, bridge differential, boundary manifest, and conversion report",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Audit proofs and axioms across all Lean targets",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Conversion range smoke report",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify theorem axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise Level 2 effect interpreter",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Rails effect traces match Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compare Rails request RSpec expectations with Lean application transitions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check fixture scenario lowering with Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check committed Ruby matches transpiler output",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload regenerated Ruby on drift",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check committed imported Lean matches importer output",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Ruby -> Lean import tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Ruby -> Level 2 effect import tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run differential, security & property test suite",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run controller/model sample tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test strict RSpec scenario extraction",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Quint ITF to Rails replay decoding",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Rails Formal extraction, provider contracts, and counterexample minimization",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test toolchain compatibility, assurance, and verification manifest",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test policy expressions, generated Lean proofs, and translation validation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test generated property tests and stateful/model-based harness",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check generated property tests are up to date",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test spec views, semantic diff, evidence audit, dependencies, and domain synthesis",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate and validate the verification plan, spec map, and evidence graph",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify RSpec scenarios through Quint and Ruby replay",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run the source RSpec scenarios against Rails",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Replay a Quint counterexample through Rails",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Simulate Quint model invariants",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run ActiveRecord Rails request tests",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check observed Rails rollback trace against Lean semantics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test ActiveRecord authorization and ID boundaries",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test Rails effect classification and transaction contract",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify Rails request effect support boundary",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run Action Pack request tests",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Collect failure diagnostics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload failure diagnostics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "verify (3.3)",
+      "conclusion": "success",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48170712480/job/147847609423",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify vendored RubyCore source snapshot",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Ruby importer dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Quint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Rails sample dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify and build pinned RubyCore snapshot",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test RubyCore coverage and generated-artifact snapshots",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test 3-level compiler, bridge differential, boundary manifest, and conversion report",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Audit proofs and axioms across all Lean targets",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Conversion range smoke report",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify theorem axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise Level 2 effect interpreter",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Rails effect traces match Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compare Rails request RSpec expectations with Lean application transitions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check fixture scenario lowering with Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check committed Ruby matches transpiler output",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload regenerated Ruby on drift",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check committed imported Lean matches importer output",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Ruby -> Lean import tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Ruby -> Level 2 effect import tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run differential, security & property test suite",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run controller/model sample tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test strict RSpec scenario extraction",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Quint ITF to Rails replay decoding",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Rails Formal extraction, provider contracts, and counterexample minimization",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test toolchain compatibility, assurance, and verification manifest",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test policy expressions, generated Lean proofs, and translation validation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test generated property tests and stateful/model-based harness",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check generated property tests are up to date",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test spec views, semantic diff, evidence audit, dependencies, and domain synthesis",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate and validate the verification plan, spec map, and evidence graph",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify RSpec scenarios through Quint and Ruby replay",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run the source RSpec scenarios against Rails",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Replay a Quint counterexample through Rails",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Simulate Quint model invariants",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run ActiveRecord Rails request tests",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check observed Rails rollback trace against Lean semantics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test ActiveRecord authorization and ID boundaries",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test Rails effect classification and transaction contract",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify Rails request effect support boundary",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run Action Pack request tests",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Collect failure diagnostics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload failure diagnostics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "verify (3.4)",
+      "conclusion": "success",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48170712480/job/147847609175",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify vendored RubyCore source snapshot",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Ruby importer dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Quint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Rails sample dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify and build pinned RubyCore snapshot",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test RubyCore coverage and generated-artifact snapshots",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test 3-level compiler, bridge differential, boundary manifest, and conversion report",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Audit proofs and axioms across all Lean targets",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Conversion range smoke report",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify theorem axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise Level 2 effect interpreter",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Rails effect traces match Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compare Rails request RSpec expectations with Lean application transitions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check fixture scenario lowering with Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check committed Ruby matches transpiler output",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload regenerated Ruby on drift",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check committed imported Lean matches importer output",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Ruby -> Lean import tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Ruby -> Level 2 effect import tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run differential, security & property test suite",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run controller/model sample tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test strict RSpec scenario extraction",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Quint ITF to Rails replay decoding",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Rails Formal extraction, provider contracts, and counterexample minimization",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test toolchain compatibility, assurance, and verification manifest",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test policy expressions, generated Lean proofs, and translation validation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test generated property tests and stateful/model-based harness",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check generated property tests are up to date",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test spec views, semantic diff, evidence audit, dependencies, and domain synthesis",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate and validate the verification plan, spec map, and evidence graph",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify RSpec scenarios through Quint and Ruby replay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run the source RSpec scenarios against Rails",
+          "conclusion": "success"
+        },
+        {
+          "name": "Replay a Quint counterexample through Rails",
+          "conclusion": "success"
+        },
+        {
+          "name": "Simulate Quint model invariants",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ActiveRecord Rails request tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check observed Rails rollback trace against Lean semantics",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test ActiveRecord authorization and ID boundaries",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Rails effect classification and transaction contract",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify Rails request effect support boundary",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Action Pack request tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Collect failure diagnostics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload failure diagnostics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "verify (4.0.10)",
+      "conclusion": "success",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48170712480/job/147847609430",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify vendored RubyCore source snapshot",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Ruby importer dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Quint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Rails sample dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify and build pinned RubyCore snapshot",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test RubyCore coverage and generated-artifact snapshots",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test 3-level compiler, bridge differential, boundary manifest, and conversion report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit proofs and axioms across all Lean targets",
+          "conclusion": "success"
+        },
+        {
+          "name": "Conversion range smoke report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify theorem axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise Level 2 effect interpreter",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Rails effect traces match Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compare Rails request RSpec expectations with Lean application transitions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check fixture scenario lowering with Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check committed Ruby matches transpiler output",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload regenerated Ruby on drift",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check committed imported Lean matches importer output",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Ruby -> Lean import tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Ruby -> Level 2 effect import tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run differential, security & property test suite",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run controller/model sample tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test strict RSpec scenario extraction",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Quint ITF to Rails replay decoding",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test Rails Formal extraction, provider contracts, and counterexample minimization",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test toolchain compatibility, assurance, and verification manifest",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test policy expressions, generated Lean proofs, and translation validation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test generated property tests and stateful/model-based harness",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check generated property tests are up to date",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test spec views, semantic diff, evidence audit, dependencies, and domain synthesis",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate and validate the verification plan, spec map, and evidence graph",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify RSpec scenarios through Quint and Ruby replay",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run the source RSpec scenarios against Rails",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Replay a Quint counterexample through Rails",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Simulate Quint model invariants",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run ActiveRecord Rails request tests",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check observed Rails rollback trace against Lean semantics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test ActiveRecord authorization and ID boundaries",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test Rails effect classification and transaction contract",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify Rails request effect support boundary",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run Action Pack request tests",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Collect failure diagnostics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload failure diagnostics",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

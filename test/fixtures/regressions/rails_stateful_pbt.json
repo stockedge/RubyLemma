@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_stateful_pbt_regression",
+  "provenance": "live_rails_sqlite",
+  "seed": 4,
+  "sequence": [
+    {
+      "type": "create_request",
+      "actor_id": 1,
+      "employee_id": 1,
+      "request_id": 1,
+      "days": 1,
+      "idempotency_key": "key-a"
+    },
+    {
+      "type": "approve",
+      "actor_id": 11,
+      "request_id": 1,
+      "days": 1
+    },
+    {
+      "type": "create_request",
+      "actor_id": 1,
+      "employee_id": 1,
+      "request_id": 2,
+      "days": 1,
+      "idempotency_key": "key-b"
+    },
+    {
+      "type": "approve",
+      "actor_id": 10,
+      "request_id": 2,
+      "days": 1
+    },
+    {
+      "type": "approve",
+      "actor_id": 10,
+      "request_id": 2,
+      "days": 1
+    }
+  ],
+  "sequence_sha256": "6f7d6e43938c6929e6e54e2725e337357671931170a37a70b0fe54f933d45818",
+  "implementation_sha256": "f0ca8702b91a7314f884c8c4c0f33dfe8d7e6ac320f6ed8c2657ff6034375af9",
+  "model_sha256": "25d31f7b1dc7d0d14c87b2b4b040ac236272afb076819317dee31883060df208",
+  "expected_status": "agree",
+  "recorded_status": "agree",
+  "controller_sha256": "10e37f537cbd3ae1f1c7c6b2a73800e7d2322a91cff161b2cb2d8541d5f3ee75",
+  "expected_http_statuses": [
+    201,
+    403,
+    201,
+    200,
+    200
+  ]
+}

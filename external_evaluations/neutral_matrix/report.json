@@ -1,0 +1,3341 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_evaluation_matrix",
+  "provenance": {
+    "kind": "executed",
+    "command": "ruby tools/evaluate_neutral_matrix.rb --seed 20261208 --seed 20261209 --output external_evaluations/neutral_matrix",
+    "recorded_at": "2026-12-13T12:22:56Z",
+    "inputs": {
+      "runner": {
+        "path": "tools/evaluate_neutral_matrix.rb",
+        "sha256": "5dd377804c6d307df529622eeca81bfb0ce28d9a01b8c6b34dc2af7bee17b8d4"
+      },
+      "observation": {
+        "path": "lib/rails_formal/neutral_observation.rb",
+        "sha256": "ac519d9f00eae333ad7c8aab8e5da1cf9101372a8aa95529d96e1b8027a6b1dd"
+      },
+      "plan": {
+        "path": "test/fixtures/evaluation/neutral/plan.json",
+        "sha256": "65e5a8068e6e20f6af07ea14a5d4721a16c6356c15c24c2883cefdd308123e83"
+      },
+      "harness": {
+        "path": "test/fixtures/evaluation/neutral/harness.rb",
+        "sha256": "ee15b1d1ae61b038b5f28fd8705d63148c00c01bce94f0e575dda2b9d81ede05"
+      },
+      "model_script": {
+        "path": "test/fixtures/evaluation/neutral/check_model.py",
+        "sha256": "275d3d301630755f94c1636afc8e8a8600caab0c1968d62f3de35693a73c4004"
+      },
+      "theorems": {
+        "path": "test/fixtures/evaluation/neutral/NeutralTheorems.lean",
+        "sha256": "77dfc664608de5ec8fc7cedcd98a9db1eb8a8d0f2a2e96068e409b271e3c434d"
+      }
+    },
+    "note": "All runtime cells executed; model cells are Z3 checks over the encoded domain; theorem cells are Lean kernel checks of the reduced theorems."
+  },
+  "applications": [
+    {
+      "id": "neutral-authorization",
+      "category": "authorization",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-authorization-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-authorization-holdout.json",
+        "sha256": "f38ecbfd35f0494e83660ee99cbf869a69898f82e77b234011613bffa1784882",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "holdout_binding": {
+        "id": "neutral-authorization-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-authorization-holdout.json",
+        "sha256": "f38ecbfd35f0494e83660ee99cbf869a69898f82e77b234011613bffa1784882",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true,
+        "ids": [
+          "auth-1",
+          "auth-2",
+          "auth-3",
+          "auth-4",
+          "auth-5",
+          "auth-6",
+          "auth-7",
+          "auth-8"
+        ],
+        "status": "verified",
+        "verified": true,
+        "train": {
+          "id": "neutral-authorization-train",
+          "kind": "independent_train",
+          "path": "external_evaluations/neutral_matrix/vectors/neutral-authorization-train.json",
+          "sha256": "5b04f5e3877196f4d51d648591e60e5ad16d68929d2e6c6161403ca71f1f3b71",
+          "revision": "neutral-fixture-v1",
+          "split": "train",
+          "independent": true,
+          "ids": [
+            "neutral-authorization-pbt-seed-20261208",
+            "neutral-authorization-pbt-seed-20261209"
+          ]
+        }
+      },
+      "train_binding": {
+        "id": "neutral-authorization-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-authorization-train.json",
+        "sha256": "5b04f5e3877196f4d51d648591e60e5ad16d68929d2e6c6161403ca71f1f3b71",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true,
+        "ids": [
+          "neutral-authorization-pbt-seed-20261208",
+          "neutral-authorization-pbt-seed-20261209"
+        ]
+      },
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/authorization.rb",
+        "pin_verified": true,
+        "path": "test/fixtures/evaluation/neutral/authorization.rb",
+        "sha256": "48a9558a92cb576551cfe97cdd26c4f38a5728ffff38982aa5cce16d0f69f7c8"
+      },
+      "methods": {
+        "normal": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "auth-m1",
+                "auth-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--normal--without_translation.json",
+                "sha256": "0a97f5fba29be04592d040e270c3be7ddb5806f3e544d90c091d87d4f63fb1a1"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--normal--without_translation.json",
+                "sha256": "0a97f5fba29be04592d040e270c3be7ddb5806f3e544d90c091d87d4f63fb1a1",
+                "result_sha256": "1e9571128d57b957005b6f3e8d9bfaa59a7d3f9df613934c05a6fa26bd45aedc",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "auth-m1",
+                  "auth-m2",
+                  "auth-m3"
+                ]
+              },
+              "mutant_ids": [
+                "auth-m1",
+                "auth-m2",
+                "auth-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "auth-m1",
+                "auth-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--normal--with_translation.json",
+                "sha256": "47a3b117d130dac48e35f523b95359c0ba2a38f74c12a1babc7e12f6c9f6b065"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--normal--with_translation.json",
+                "sha256": "47a3b117d130dac48e35f523b95359c0ba2a38f74c12a1babc7e12f6c9f6b065",
+                "result_sha256": "88afcbfe20aad3ee94f2db18949ad08da6512848c82c91516803245749d2b317",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "auth-m1",
+                  "auth-m2",
+                  "auth-m3"
+                ]
+              },
+              "mutant_ids": [
+                "auth-m1",
+                "auth-m2",
+                "auth-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "pbt": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "auth-m1",
+                "auth-m2",
+                "auth-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--pbt--without_translation.json",
+                "sha256": "7572c348e48847010cdec29c3decb02014551d6bfcfa0d16bb663e6e403354e7"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--pbt--without_translation.json",
+                "sha256": "7572c348e48847010cdec29c3decb02014551d6bfcfa0d16bb663e6e403354e7",
+                "result_sha256": "13e107b00a4de5b7f9c071eef68c037e73d1cd94b19945efcbf17d2320ee79e9",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "auth-m1",
+                  "auth-m2",
+                  "auth-m3"
+                ]
+              },
+              "mutant_ids": [
+                "auth-m1",
+                "auth-m2",
+                "auth-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "auth-m1",
+                "auth-m2",
+                "auth-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--pbt--with_translation.json",
+                "sha256": "e7e3b3ce2cddc4a0a0dc160125ec717453baedad3cd51be77dd37ec04a0b9d0b"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--pbt--with_translation.json",
+                "sha256": "e7e3b3ce2cddc4a0a0dc160125ec717453baedad3cd51be77dd37ec04a0b9d0b",
+                "result_sha256": "6a8ab2f60db9cc270579d985e517ec541746b193b1bf8c14b3db0e52e7e88b29",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "auth-m1",
+                  "auth-m2",
+                  "auth-m3"
+                ]
+              },
+              "mutant_ids": [
+                "auth-m1",
+                "auth-m2",
+                "auth-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "model": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "z3 5.1.0",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--model--with_translation.json",
+                "sha256": "f954bbf1cdc9c26b6e8ca78a2a772f7f0f694da96cbcd3fe71cdb968789551a7"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--model--with_translation.json",
+                "sha256": "f954bbf1cdc9c26b6e8ca78a2a772f7f0f694da96cbcd3fe71cdb968789551a7",
+                "result_sha256": "04122622d6119f0d774ba899c793ea7f5aa97051c5acfb0bb72c7fdca9a26abc",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "z3",
+                  "version": "z3 5.1.0"
+                },
+                "mutant_ids": [
+                  "auth-m1",
+                  "auth-m2",
+                  "auth-m3"
+                ]
+              },
+              "mutant_ids": [
+                "auth-m1",
+                "auth-m2",
+                "auth-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        },
+        "theorem": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--theorem--with_translation.json",
+                "sha256": "fbf6908f5ba73e3220ee7094daf41166c78d8f060f7c1b1f827a903b474983c2"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-authorization--theorem--with_translation.json",
+                "sha256": "fbf6908f5ba73e3220ee7094daf41166c78d8f060f7c1b1f827a903b474983c2",
+                "result_sha256": "5607f522a188f0520461922f2532dd4be023d5356e0e13cc9c306e099e0edc82",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "lean",
+                  "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                },
+                "mutant_ids": [
+                  "auth-m1",
+                  "auth-m2",
+                  "auth-m3"
+                ]
+              },
+              "mutant_ids": [
+                "auth-m1",
+                "auth-m2",
+                "auth-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        }
+      },
+      "incremental_defects": {
+        "normal": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "pbt": {
+          "without_translation": [
+            "auth-m2"
+          ],
+          "with_translation": [
+            "auth-m2"
+          ]
+        },
+        "model": {
+          "without_translation": null,
+          "with_translation": []
+        },
+        "theorem": {
+          "without_translation": null,
+          "with_translation": []
+        }
+      },
+      "comparison": {
+        "status": "comparable",
+        "baseline": "normal/without_translation",
+        "reason": null
+      },
+      "known_defects": [
+        "auth-m1",
+        "auth-m2",
+        "auth-m3"
+      ],
+      "novel_defect_count": 0,
+      "status": "valid"
+    },
+    {
+      "id": "neutral-calculation",
+      "category": "calculation",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-calculation-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-calculation-holdout.json",
+        "sha256": "ba0acae9040a6886dbe67407986991127a680edb68ca6a9d2afae2597845f7cf",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "holdout_binding": {
+        "id": "neutral-calculation-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-calculation-holdout.json",
+        "sha256": "ba0acae9040a6886dbe67407986991127a680edb68ca6a9d2afae2597845f7cf",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true,
+        "ids": [
+          "calc-1",
+          "calc-2",
+          "calc-3",
+          "calc-4",
+          "calc-5",
+          "calc-6"
+        ],
+        "status": "verified",
+        "verified": true,
+        "train": {
+          "id": "neutral-calculation-train",
+          "kind": "independent_train",
+          "path": "external_evaluations/neutral_matrix/vectors/neutral-calculation-train.json",
+          "sha256": "b3cbdfeb5f0b792550efa337e1620585529704ccc27aaec88f1d5701c1ed47aa",
+          "revision": "neutral-fixture-v1",
+          "split": "train",
+          "independent": true,
+          "ids": [
+            "neutral-calculation-pbt-seed-20261208",
+            "neutral-calculation-pbt-seed-20261209"
+          ]
+        }
+      },
+      "train_binding": {
+        "id": "neutral-calculation-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-calculation-train.json",
+        "sha256": "b3cbdfeb5f0b792550efa337e1620585529704ccc27aaec88f1d5701c1ed47aa",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true,
+        "ids": [
+          "neutral-calculation-pbt-seed-20261208",
+          "neutral-calculation-pbt-seed-20261209"
+        ]
+      },
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/calculation.rb",
+        "pin_verified": true,
+        "path": "test/fixtures/evaluation/neutral/calculation.rb",
+        "sha256": "0d39c26b829c9ebd75d79f8c9b722375f976f123ad2e3002cb11a3b4437e456e"
+      },
+      "methods": {
+        "normal": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "calc-m1",
+                "calc-m2"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 0.875,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--normal--without_translation.json",
+                "sha256": "29577a895aab9cba81d8136e170c1fcd82a6e5132fefcb89c772d4342eff8ea6"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--normal--without_translation.json",
+                "sha256": "29577a895aab9cba81d8136e170c1fcd82a6e5132fefcb89c772d4342eff8ea6",
+                "result_sha256": "574db0b890974b967987c97e05b710eb22193317e0df86cd3790fbb914ddbea3",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "calc-m1",
+                  "calc-m2",
+                  "calc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "calc-m1",
+                "calc-m2",
+                "calc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "calc-m1",
+                "calc-m2"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 0.875,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--normal--with_translation.json",
+                "sha256": "e71860c794d594e70021656f5e207cc74a04fba98dd8fb5c97d298d3a8d8ea6d"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--normal--with_translation.json",
+                "sha256": "e71860c794d594e70021656f5e207cc74a04fba98dd8fb5c97d298d3a8d8ea6d",
+                "result_sha256": "c3a76dbd5ec729a4ac499ee2144ff63df04d0a3e1c488c40efc889a201beec69",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "calc-m1",
+                  "calc-m2",
+                  "calc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "calc-m1",
+                "calc-m2",
+                "calc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "pbt": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "calc-m1",
+                "calc-m2"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 0.875,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--pbt--without_translation.json",
+                "sha256": "54cddd66ab3703c30232bbb9c4cb2bcf28a8ba6e13e2134187410e9e32a7a844"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--pbt--without_translation.json",
+                "sha256": "54cddd66ab3703c30232bbb9c4cb2bcf28a8ba6e13e2134187410e9e32a7a844",
+                "result_sha256": "29bb538f327de15eb7907b4fc7051e62df3e8816ef299962019ce160f9be0277",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "calc-m1",
+                  "calc-m2",
+                  "calc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "calc-m1",
+                "calc-m2",
+                "calc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "calc-m1",
+                "calc-m2"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 0.875,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--pbt--with_translation.json",
+                "sha256": "57772516a466908b2b93a154875646513f79320f6b1f5aa34ea3b01f1e2a2a0b"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--pbt--with_translation.json",
+                "sha256": "57772516a466908b2b93a154875646513f79320f6b1f5aa34ea3b01f1e2a2a0b",
+                "result_sha256": "02b2a823a12f168d36773225f2ab74776177ffe9f4069b8a526ffa4260bffe46",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "calc-m1",
+                  "calc-m2",
+                  "calc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "calc-m1",
+                "calc-m2",
+                "calc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "model": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "z3 5.1.0",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--model--with_translation.json",
+                "sha256": "dbb3b7bdcf826700621fdc3663c798b934fed49e9146c27e3aaf7bb604896996"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--model--with_translation.json",
+                "sha256": "dbb3b7bdcf826700621fdc3663c798b934fed49e9146c27e3aaf7bb604896996",
+                "result_sha256": "2fcd6e9481b8c9023d10c0a23b5aa47b92f4226eadac6e2e3f20c22b4fe3be6f",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "z3",
+                  "version": "z3 5.1.0"
+                },
+                "mutant_ids": [
+                  "calc-m1",
+                  "calc-m2",
+                  "calc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "calc-m1",
+                "calc-m2",
+                "calc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        },
+        "theorem": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--theorem--with_translation.json",
+                "sha256": "3f5417618601a1956ecf2fb8164caaa5d50f5b45ec6034e5154a2734fc46283e"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-calculation--theorem--with_translation.json",
+                "sha256": "3f5417618601a1956ecf2fb8164caaa5d50f5b45ec6034e5154a2734fc46283e",
+                "result_sha256": "102ab1aac31abbe3992591e52b9bd71a88c54278ebbb7223a996dcd04fd55909",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "lean",
+                  "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                },
+                "mutant_ids": [
+                  "calc-m1",
+                  "calc-m2",
+                  "calc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "calc-m1",
+                "calc-m2",
+                "calc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        }
+      },
+      "incremental_defects": {
+        "normal": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "pbt": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "model": {
+          "without_translation": null,
+          "with_translation": []
+        },
+        "theorem": {
+          "without_translation": null,
+          "with_translation": []
+        }
+      },
+      "comparison": {
+        "status": "comparable",
+        "baseline": "normal/without_translation",
+        "reason": null
+      },
+      "known_defects": [
+        "calc-m1",
+        "calc-m2",
+        "calc-m3"
+      ],
+      "novel_defect_count": 0,
+      "status": "valid"
+    },
+    {
+      "id": "neutral-approval",
+      "category": "approval",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-approval-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-approval-holdout.json",
+        "sha256": "e6dc543e723df253833ac429bc71cb14371640fa5f3ed0b87c073c84b52f34fa",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "holdout_binding": {
+        "id": "neutral-approval-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-approval-holdout.json",
+        "sha256": "e6dc543e723df253833ac429bc71cb14371640fa5f3ed0b87c073c84b52f34fa",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true,
+        "ids": [
+          "appr-1",
+          "appr-2",
+          "appr-3",
+          "appr-4",
+          "appr-5",
+          "appr-6"
+        ],
+        "status": "verified",
+        "verified": true,
+        "train": {
+          "id": "neutral-approval-train",
+          "kind": "independent_train",
+          "path": "external_evaluations/neutral_matrix/vectors/neutral-approval-train.json",
+          "sha256": "692d9670df93717a7528b25219af9de3915ba5ef1551b5293ee128b2ccf2a208",
+          "revision": "neutral-fixture-v1",
+          "split": "train",
+          "independent": true,
+          "ids": [
+            "neutral-approval-pbt-seed-20261208",
+            "neutral-approval-pbt-seed-20261209"
+          ]
+        }
+      },
+      "train_binding": {
+        "id": "neutral-approval-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-approval-train.json",
+        "sha256": "692d9670df93717a7528b25219af9de3915ba5ef1551b5293ee128b2ccf2a208",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true,
+        "ids": [
+          "neutral-approval-pbt-seed-20261208",
+          "neutral-approval-pbt-seed-20261209"
+        ]
+      },
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/approval.rb",
+        "pin_verified": true,
+        "path": "test/fixtures/evaluation/neutral/approval.rb",
+        "sha256": "c053775ec0f4ba3edea42c1ac73083d6efe80e6f12182e3d5ffc69719846cb22"
+      },
+      "methods": {
+        "normal": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "appr-m1",
+                "appr-m2",
+                "appr-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--normal--without_translation.json",
+                "sha256": "b959e76c96954b3f3a7a4d4878b0a96f6d55905515335165c844f127e28e95df"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--normal--without_translation.json",
+                "sha256": "b959e76c96954b3f3a7a4d4878b0a96f6d55905515335165c844f127e28e95df",
+                "result_sha256": "fab974b0706a40f6fbada3adac56f6024532f7fa6694bc76bf9e90040bdfdb4a",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "appr-m1",
+                  "appr-m2",
+                  "appr-m3"
+                ]
+              },
+              "mutant_ids": [
+                "appr-m1",
+                "appr-m2",
+                "appr-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "appr-m1",
+                "appr-m2",
+                "appr-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--normal--with_translation.json",
+                "sha256": "19a3affe64d6c4221a1966fc6129961e0440388ed1da57b9dcbb3aa3d86a32e7"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--normal--with_translation.json",
+                "sha256": "19a3affe64d6c4221a1966fc6129961e0440388ed1da57b9dcbb3aa3d86a32e7",
+                "result_sha256": "6f9c349775988ac0e5aa8f7ba1989964da1c3f3bc5c0800d82eede044249773a",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "appr-m1",
+                  "appr-m2",
+                  "appr-m3"
+                ]
+              },
+              "mutant_ids": [
+                "appr-m1",
+                "appr-m2",
+                "appr-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "pbt": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "appr-m1",
+                "appr-m2"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--pbt--without_translation.json",
+                "sha256": "ac34c24f796db106f4932a4a0136fa991ddf7213eff8f9705110d85268bffb8c"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--pbt--without_translation.json",
+                "sha256": "ac34c24f796db106f4932a4a0136fa991ddf7213eff8f9705110d85268bffb8c",
+                "result_sha256": "b7933e033353553487f09dd6a68cb7a9a2e9962ba6e93ee520ddf924de9d37dd",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "appr-m1",
+                  "appr-m2",
+                  "appr-m3"
+                ]
+              },
+              "mutant_ids": [
+                "appr-m1",
+                "appr-m2",
+                "appr-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "appr-m1",
+                "appr-m2"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--pbt--with_translation.json",
+                "sha256": "cf4bd4def3b55e719dbf792dc24d8b076886d35546bd4bceb2d4f44ab9052d24"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--pbt--with_translation.json",
+                "sha256": "cf4bd4def3b55e719dbf792dc24d8b076886d35546bd4bceb2d4f44ab9052d24",
+                "result_sha256": "948dd97fa08f6447ecbf2a96fa5e14d5b933a78f86be4d1c75c6a1380add4068",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "appr-m1",
+                  "appr-m2",
+                  "appr-m3"
+                ]
+              },
+              "mutant_ids": [
+                "appr-m1",
+                "appr-m2",
+                "appr-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "model": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "z3 5.1.0",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--model--with_translation.json",
+                "sha256": "264ddf49b329fb2bc5c427ba844a853b1b9d83e05dfcc221cfa78adcc4c667e8"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--model--with_translation.json",
+                "sha256": "264ddf49b329fb2bc5c427ba844a853b1b9d83e05dfcc221cfa78adcc4c667e8",
+                "result_sha256": "4c3f4d7a121a4ffcb3f9b4aa198097579b3a6bfafdd1cd1bb3d0b843dc61c2c5",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "z3",
+                  "version": "z3 5.1.0"
+                },
+                "mutant_ids": [
+                  "appr-m1",
+                  "appr-m2",
+                  "appr-m3"
+                ]
+              },
+              "mutant_ids": [
+                "appr-m1",
+                "appr-m2",
+                "appr-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        },
+        "theorem": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--theorem--with_translation.json",
+                "sha256": "6c78484633969a43417001e8a95a967e763b6963c6af40c91ced63b2ce87d4a3"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-approval--theorem--with_translation.json",
+                "sha256": "6c78484633969a43417001e8a95a967e763b6963c6af40c91ced63b2ce87d4a3",
+                "result_sha256": "836ce1c6a5dbe5a825d84e0104b20ef2116dd070e69940fa35299b0519ea817c",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "lean",
+                  "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                },
+                "mutant_ids": [
+                  "appr-m1",
+                  "appr-m2",
+                  "appr-m3"
+                ]
+              },
+              "mutant_ids": [
+                "appr-m1",
+                "appr-m2",
+                "appr-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        }
+      },
+      "incremental_defects": {
+        "normal": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "pbt": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "model": {
+          "without_translation": null,
+          "with_translation": []
+        },
+        "theorem": {
+          "without_translation": null,
+          "with_translation": []
+        }
+      },
+      "comparison": {
+        "status": "comparable",
+        "baseline": "normal/without_translation",
+        "reason": null
+      },
+      "known_defects": [
+        "appr-m1",
+        "appr-m2",
+        "appr-m3"
+      ],
+      "novel_defect_count": 0,
+      "status": "valid"
+    },
+    {
+      "id": "neutral-sync",
+      "category": "sync",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-sync-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-sync-holdout.json",
+        "sha256": "ba37388601640c52960e5ec9b45d708055a25738684a8128566df0532acfe77e",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "holdout_binding": {
+        "id": "neutral-sync-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-sync-holdout.json",
+        "sha256": "ba37388601640c52960e5ec9b45d708055a25738684a8128566df0532acfe77e",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true,
+        "ids": [
+          "sync-1",
+          "sync-2",
+          "sync-3",
+          "sync-4",
+          "sync-5",
+          "sync-6"
+        ],
+        "status": "verified",
+        "verified": true,
+        "train": {
+          "id": "neutral-sync-train",
+          "kind": "independent_train",
+          "path": "external_evaluations/neutral_matrix/vectors/neutral-sync-train.json",
+          "sha256": "7c14aebdbb0263d8e66d1a6c29d5efa25add2298e192fb42f751eb3199b5bcf4",
+          "revision": "neutral-fixture-v1",
+          "split": "train",
+          "independent": true,
+          "ids": [
+            "neutral-sync-pbt-seed-20261208",
+            "neutral-sync-pbt-seed-20261209"
+          ]
+        }
+      },
+      "train_binding": {
+        "id": "neutral-sync-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-sync-train.json",
+        "sha256": "7c14aebdbb0263d8e66d1a6c29d5efa25add2298e192fb42f751eb3199b5bcf4",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true,
+        "ids": [
+          "neutral-sync-pbt-seed-20261208",
+          "neutral-sync-pbt-seed-20261209"
+        ]
+      },
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/sync.rb",
+        "pin_verified": true,
+        "path": "test/fixtures/evaluation/neutral/sync.rb",
+        "sha256": "04d36199bee4cde98b8965672569f61ede8a2ae10d8c5334815f2bffced10376"
+      },
+      "methods": {
+        "normal": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--normal--without_translation.json",
+                "sha256": "d8dd808d71f2bf331ce2333becdbd790184be87b0414ed47e359fbfc73ac583a"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--normal--without_translation.json",
+                "sha256": "d8dd808d71f2bf331ce2333becdbd790184be87b0414ed47e359fbfc73ac583a",
+                "result_sha256": "54032f8a26eb22203b865271131bf8a3f216bb3db630d43fe42550f7bfea5d79",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ]
+              },
+              "mutant_ids": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--normal--with_translation.json",
+                "sha256": "0098b6c190d59b34f759a7ba30c4ed9b0c8863d3b8ba7c8fed0ebbdce507def0"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--normal--with_translation.json",
+                "sha256": "0098b6c190d59b34f759a7ba30c4ed9b0c8863d3b8ba7c8fed0ebbdce507def0",
+                "result_sha256": "28a1e54d80d2f349dd522b5b80688025901a816e3beedcf7d74f7ec3b96d9359",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ]
+              },
+              "mutant_ids": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "pbt": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--pbt--without_translation.json",
+                "sha256": "a1262d11a6df921c89c03e1d6896ac31c29c55bb088fdcbe46dbe1b84442558c"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--pbt--without_translation.json",
+                "sha256": "a1262d11a6df921c89c03e1d6896ac31c29c55bb088fdcbe46dbe1b84442558c",
+                "result_sha256": "438a8ad77e2422ffd958852c740d0e056331a9694fe50d58539436408d2e58e1",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ]
+              },
+              "mutant_ids": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--pbt--with_translation.json",
+                "sha256": "c2699cc6fb5f61b749b6dae943343f905b6847e2acd8afbf3a833b2a8608f54c"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--pbt--with_translation.json",
+                "sha256": "c2699cc6fb5f61b749b6dae943343f905b6847e2acd8afbf3a833b2a8608f54c",
+                "result_sha256": "1b8ef079f6247cb46c7cfca8bcda70cbb130326aa25cb783be218d1f0a16a880",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ]
+              },
+              "mutant_ids": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "model": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "z3 5.1.0",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--model--with_translation.json",
+                "sha256": "a827b24edf9322f965e9691dae7af03495bc0bdefb20530347211baf45cd3684"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--model--with_translation.json",
+                "sha256": "a827b24edf9322f965e9691dae7af03495bc0bdefb20530347211baf45cd3684",
+                "result_sha256": "4a835954b9cefaa4e5472f2eacd36d513b2bb99e3a5935bf3ac27db37fb43609",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "z3",
+                  "version": "z3 5.1.0"
+                },
+                "mutant_ids": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ]
+              },
+              "mutant_ids": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        },
+        "theorem": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--theorem--with_translation.json",
+                "sha256": "049f0a6e2c5328fd4a77b84fd7eb1e38694a7c98693d57525600dbf139492ee2"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-sync--theorem--with_translation.json",
+                "sha256": "049f0a6e2c5328fd4a77b84fd7eb1e38694a7c98693d57525600dbf139492ee2",
+                "result_sha256": "24f46c5e65b6a01555a40e8be5ff5531ad359f9830903abd90148254e6a89788",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "lean",
+                  "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                },
+                "mutant_ids": [
+                  "sync-m1",
+                  "sync-m2",
+                  "sync-m3"
+                ]
+              },
+              "mutant_ids": [
+                "sync-m1",
+                "sync-m2",
+                "sync-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        }
+      },
+      "incremental_defects": {
+        "normal": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "pbt": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "model": {
+          "without_translation": null,
+          "with_translation": []
+        },
+        "theorem": {
+          "without_translation": null,
+          "with_translation": []
+        }
+      },
+      "comparison": {
+        "status": "comparable",
+        "baseline": "normal/without_translation",
+        "reason": null
+      },
+      "known_defects": [
+        "sync-m1",
+        "sync-m2",
+        "sync-m3"
+      ],
+      "novel_defect_count": 0,
+      "status": "valid"
+    },
+    {
+      "id": "neutral-billing",
+      "category": "billing",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-billing-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-billing-holdout.json",
+        "sha256": "5c7aef159204dc6ed895f712a52c2e39c03a49dd3b56689a9489e9072ea15766",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "holdout_binding": {
+        "id": "neutral-billing-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-billing-holdout.json",
+        "sha256": "5c7aef159204dc6ed895f712a52c2e39c03a49dd3b56689a9489e9072ea15766",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true,
+        "ids": [
+          "bill-1",
+          "bill-2",
+          "bill-3",
+          "bill-4",
+          "bill-5",
+          "bill-6"
+        ],
+        "status": "verified",
+        "verified": true,
+        "train": {
+          "id": "neutral-billing-train",
+          "kind": "independent_train",
+          "path": "external_evaluations/neutral_matrix/vectors/neutral-billing-train.json",
+          "sha256": "a9c8e21a54f9b5b982ce422740d858e33d76017bfbc4bad0a95444b2f3af7619",
+          "revision": "neutral-fixture-v1",
+          "split": "train",
+          "independent": true,
+          "ids": [
+            "neutral-billing-pbt-seed-20261208",
+            "neutral-billing-pbt-seed-20261209"
+          ]
+        }
+      },
+      "train_binding": {
+        "id": "neutral-billing-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-billing-train.json",
+        "sha256": "a9c8e21a54f9b5b982ce422740d858e33d76017bfbc4bad0a95444b2f3af7619",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true,
+        "ids": [
+          "neutral-billing-pbt-seed-20261208",
+          "neutral-billing-pbt-seed-20261209"
+        ]
+      },
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/billing.rb",
+        "pin_verified": true,
+        "path": "test/fixtures/evaluation/neutral/billing.rb",
+        "sha256": "749bb78d0a40df151a463c57b35dde71019cf06e3bf29ec59c59f85f2e3bd732"
+      },
+      "methods": {
+        "normal": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 0.8889,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--normal--without_translation.json",
+                "sha256": "b085814e92e931424d6db4a085e2fc4dfea1498d8b1f696d44883dd86b2aaadb"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--normal--without_translation.json",
+                "sha256": "b085814e92e931424d6db4a085e2fc4dfea1498d8b1f696d44883dd86b2aaadb",
+                "result_sha256": "4714532747c84ab3087566eb5f0318bc42ff872c1c77b21b332d0581d4f4cff4",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ]
+              },
+              "mutant_ids": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 0.8889,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--normal--with_translation.json",
+                "sha256": "17828304099ae60e7d833cea6c3727240d18cde6f2f2a53b807d29ea37488ec0"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--normal--with_translation.json",
+                "sha256": "17828304099ae60e7d833cea6c3727240d18cde6f2f2a53b807d29ea37488ec0",
+                "result_sha256": "e5c1cb1063777544c1f56b91387d4c331aede654472e7af3a97c5b140c3f49fc",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ]
+              },
+              "mutant_ids": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "pbt": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 0.8889,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--pbt--without_translation.json",
+                "sha256": "983758112398656a414757bc243d5cf7ee3f1a98fd8da2890aa959dd747dd3fe"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--pbt--without_translation.json",
+                "sha256": "983758112398656a414757bc243d5cf7ee3f1a98fd8da2890aa959dd747dd3fe",
+                "result_sha256": "a22e9eb274f6174668081b5d4161cccf3c65c422c6150507e193503379382509",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ]
+              },
+              "mutant_ids": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 0.8889,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--pbt--with_translation.json",
+                "sha256": "23f30798558ce501b1c52c7dccf51502e1440b4e704dd6b971fbfd5c280b6ba5"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--pbt--with_translation.json",
+                "sha256": "23f30798558ce501b1c52c7dccf51502e1440b4e704dd6b971fbfd5c280b6ba5",
+                "result_sha256": "cb95c1ce3b29d0f6472ec2154aa149cacd44b2b548fd9fb8c10cf55d56552ea5",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ]
+              },
+              "mutant_ids": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "model": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "z3 5.1.0",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--model--with_translation.json",
+                "sha256": "d5aca8dc92714601b3f0d356b10ae1736939f58e700d66094504b5eefc7cfea4"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--model--with_translation.json",
+                "sha256": "d5aca8dc92714601b3f0d356b10ae1736939f58e700d66094504b5eefc7cfea4",
+                "result_sha256": "8f34cb9c57bb70028c016f0194cdc0dde5b06efc17fc5ccf82fcd51369ebb2dd",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "z3",
+                  "version": "z3 5.1.0"
+                },
+                "mutant_ids": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ]
+              },
+              "mutant_ids": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        },
+        "theorem": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--theorem--with_translation.json",
+                "sha256": "5228337425e8e1b6a89068c0771934ae29f765cc227765218e0cb2a567724228"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-billing--theorem--with_translation.json",
+                "sha256": "5228337425e8e1b6a89068c0771934ae29f765cc227765218e0cb2a567724228",
+                "result_sha256": "fd911e5cbbfcf102b64ff3d4662d11014e7e917e93e1c12f9c56ece581d6f045",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "lean",
+                  "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                },
+                "mutant_ids": [
+                  "bill-m1",
+                  "bill-m2",
+                  "bill-m3"
+                ]
+              },
+              "mutant_ids": [
+                "bill-m1",
+                "bill-m2",
+                "bill-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        }
+      },
+      "incremental_defects": {
+        "normal": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "pbt": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "model": {
+          "without_translation": null,
+          "with_translation": []
+        },
+        "theorem": {
+          "without_translation": null,
+          "with_translation": []
+        }
+      },
+      "comparison": {
+        "status": "comparable",
+        "baseline": "normal/without_translation",
+        "reason": null
+      },
+      "known_defects": [
+        "bill-m1",
+        "bill-m2",
+        "bill-m3"
+      ],
+      "novel_defect_count": 0,
+      "status": "valid"
+    },
+    {
+      "id": "neutral-concurrency",
+      "category": "concurrency",
+      "version": "neutral-fixture-v1",
+      "holdout": true,
+      "holdout_provenance": {
+        "id": "neutral-concurrency-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-concurrency-holdout.json",
+        "sha256": "36032425f9e6a3e618dbe97331c5150f195ba74a6a9abf4c26240d94e341dabc",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true
+      },
+      "holdout_binding": {
+        "id": "neutral-concurrency-holdout",
+        "kind": "independent_holdout",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-concurrency-holdout.json",
+        "sha256": "36032425f9e6a3e618dbe97331c5150f195ba74a6a9abf4c26240d94e341dabc",
+        "revision": "neutral-fixture-v1",
+        "split": "holdout",
+        "independent": true,
+        "ids": [
+          "conc-1",
+          "conc-2",
+          "conc-3",
+          "conc-4",
+          "conc-5",
+          "conc-6"
+        ],
+        "status": "verified",
+        "verified": true,
+        "train": {
+          "id": "neutral-concurrency-train",
+          "kind": "independent_train",
+          "path": "external_evaluations/neutral_matrix/vectors/neutral-concurrency-train.json",
+          "sha256": "ac0167cf1f23defea87576a7fd9eb98981602023eb604493689534f44d507ad5",
+          "revision": "neutral-fixture-v1",
+          "split": "train",
+          "independent": true,
+          "ids": [
+            "neutral-concurrency-pbt-seed-20261208",
+            "neutral-concurrency-pbt-seed-20261209"
+          ]
+        }
+      },
+      "train_binding": {
+        "id": "neutral-concurrency-train",
+        "kind": "independent_train",
+        "path": "external_evaluations/neutral_matrix/vectors/neutral-concurrency-train.json",
+        "sha256": "ac0167cf1f23defea87576a7fd9eb98981602023eb604493689534f44d507ad5",
+        "revision": "neutral-fixture-v1",
+        "split": "train",
+        "independent": true,
+        "ids": [
+          "neutral-concurrency-pbt-seed-20261208",
+          "neutral-concurrency-pbt-seed-20261209"
+        ]
+      },
+      "source": {
+        "kind": "neutral_fixture",
+        "name": "test/fixtures/evaluation/neutral/concurrency.rb",
+        "pin_verified": true,
+        "path": "test/fixtures/evaluation/neutral/concurrency.rb",
+        "sha256": "9f46de2dfc607eb64b22d54bf47c001053ee097585e8276d8ebf1df4fa74e7ae"
+      },
+      "methods": {
+        "normal": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "conc-m1",
+                "conc-m2"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--normal--without_translation.json",
+                "sha256": "08ca7b2cba91adf81f3c68c6e638c43b61f1e7b76a6f9391bc576037990a2e98"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--normal--without_translation.json",
+                "sha256": "08ca7b2cba91adf81f3c68c6e638c43b61f1e7b76a6f9391bc576037990a2e98",
+                "result_sha256": "29783acaee1b329bea817c9b8835eb24a67584c9df22b4256f8c815f4985c64e",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "conc-m1",
+                  "conc-m2",
+                  "conc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "conc-m1",
+                "conc-m2",
+                "conc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "conc-m1",
+                "conc-m2"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 2,
+              "mutants_total": 3,
+              "mutation_score": 0.6667,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--normal--with_translation.json",
+                "sha256": "b23cc95682dcccd96f9661d5fac27a2b8543b4673da85412f6d9eb02d6804ed4"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--normal--with_translation.json",
+                "sha256": "b23cc95682dcccd96f9661d5fac27a2b8543b4673da85412f6d9eb02d6804ed4",
+                "result_sha256": "5154ecf258e2fbd93a0b76907c61addd09eb83429d241ceb1cdf5c859d45daa8",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "conc-m1",
+                  "conc-m2",
+                  "conc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "conc-m1",
+                "conc-m2",
+                "conc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "pbt": {
+          "modes": {
+            "without_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "conc-m1",
+                "conc-m2",
+                "conc-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "ruby 4.0.10",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--pbt--without_translation.json",
+                "sha256": "1983c00de433849299c3337904531864786e3d3f83c6241d966dab96c6ecbdcb"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--pbt--without_translation.json",
+                "sha256": "1983c00de433849299c3337904531864786e3d3f83c6241d966dab96c6ecbdcb",
+                "result_sha256": "94a631131399ef0a6702597d0e51016ece850913b4320159dfbe135f4dda9802",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "ruby",
+                  "version": "ruby 4.0.10"
+                },
+                "mutant_ids": [
+                  "conc-m1",
+                  "conc-m2",
+                  "conc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "conc-m1",
+                "conc-m2",
+                "conc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [
+                "conc-m1",
+                "conc-m2",
+                "conc-m3"
+              ],
+              "novel_defects": [],
+              "mutants_killed": 3,
+              "mutants_total": 3,
+              "mutation_score": 1.0,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": 1.0,
+              "extraction_accuracy": 1.0,
+              "version": "rubycore 0.01 (Lean 4.36.0)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--pbt--with_translation.json",
+                "sha256": "4e778d025b99827c8b8f98f7cf638f56535e253cfa89102dd820c3557e9f3432"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--pbt--with_translation.json",
+                "sha256": "4e778d025b99827c8b8f98f7cf638f56535e253cfa89102dd820c3557e9f3432",
+                "result_sha256": "432b2019c9729ea3f8d7ff4c8c3b40047113d3209758b4b490ecc4baac01112e",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "rubycore",
+                  "version": "rubycore 0.01 (Lean 4.36.0)"
+                },
+                "mutant_ids": [
+                  "conc-m1",
+                  "conc-m2",
+                  "conc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "conc-m1",
+                "conc-m2",
+                "conc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 2,
+          "not_applicable_modes": 0
+        },
+        "model": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "z3 5.1.0",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--model--with_translation.json",
+                "sha256": "96f8ee3dcaa519fd3c70505aecf35a2414d7aa5f70b41761a9c23f1974649c08"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--model--with_translation.json",
+                "sha256": "96f8ee3dcaa519fd3c70505aecf35a2414d7aa5f70b41761a9c23f1974649c08",
+                "result_sha256": "39e8d358a8f9d55737be0598166fbcde6a9b4abfdc05c337e754383175364931",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "z3",
+                  "version": "z3 5.1.0"
+                },
+                "mutant_ids": [
+                  "conc-m1",
+                  "conc-m2",
+                  "conc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "conc-m1",
+                "conc-m2",
+                "conc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        },
+        "theorem": {
+          "modes": {
+            "without_translation": {
+              "status": "not_applicable",
+              "counted": false,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": null,
+              "seeds": [],
+              "artifact": null,
+              "artifact_binding": null,
+              "mutant_ids": null,
+              "runs_recorded": 0,
+              "runs_validated": 0
+            },
+            "with_translation": {
+              "status": "passed",
+              "counted": true,
+              "defects": [],
+              "novel_defects": [],
+              "mutants_killed": 0,
+              "mutants_total": 0,
+              "mutation_score": null,
+              "false_positives": 0,
+              "unknown": 0,
+              "coverage": null,
+              "extraction_accuracy": null,
+              "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+              "seeds": [
+                20261208,
+                20261209
+              ],
+              "artifact": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--theorem--with_translation.json",
+                "sha256": "6ec0ab8f40993da61162297207e7ae46490376dc933217bad9f1d1f5335566bf"
+              },
+              "artifact_binding": {
+                "path": "external_evaluations/neutral_matrix/artifacts/neutral-concurrency--theorem--with_translation.json",
+                "sha256": "6ec0ab8f40993da61162297207e7ae46490376dc933217bad9f1d1f5335566bf",
+                "result_sha256": "914824fb40ba2728e2f09485ffbf88d9d311d02e5cf3df4eb439d72aab9b7ba3",
+                "argv": [
+                  "ruby",
+                  "tools/evaluate_neutral_matrix.rb",
+                  "--seed",
+                  "20261208",
+                  "--seed",
+                  "20261209",
+                  "--output",
+                  "external_evaluations/neutral_matrix"
+                ],
+                "tool": {
+                  "name": "lean",
+                  "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                },
+                "mutant_ids": [
+                  "conc-m1",
+                  "conc-m2",
+                  "conc-m3"
+                ]
+              },
+              "mutant_ids": [
+                "conc-m1",
+                "conc-m2",
+                "conc-m3"
+              ],
+              "runs_recorded": 2,
+              "runs_validated": 2
+            }
+          },
+          "counted_modes": 1,
+          "not_applicable_modes": 1
+        }
+      },
+      "incremental_defects": {
+        "normal": {
+          "without_translation": [],
+          "with_translation": []
+        },
+        "pbt": {
+          "without_translation": [
+            "conc-m3"
+          ],
+          "with_translation": [
+            "conc-m3"
+          ]
+        },
+        "model": {
+          "without_translation": null,
+          "with_translation": []
+        },
+        "theorem": {
+          "without_translation": null,
+          "with_translation": []
+        }
+      },
+      "comparison": {
+        "status": "comparable",
+        "baseline": "normal/without_translation",
+        "reason": null
+      },
+      "known_defects": [
+        "conc-m1",
+        "conc-m2",
+        "conc-m3"
+      ],
+      "novel_defect_count": 0,
+      "status": "valid"
+    }
+  ],
+  "methods": [
+    "normal",
+    "pbt",
+    "model",
+    "theorem"
+  ],
+  "modes": [
+    "without_translation",
+    "with_translation"
+  ],
+  "categories": {
+    "required": [
+      "authorization",
+      "calculation",
+      "approval",
+      "sync",
+      "billing",
+      "concurrency"
+    ],
+    "present": [
+      "authorization",
+      "calculation",
+      "approval",
+      "sync",
+      "billing",
+      "concurrency"
+    ],
+    "missing": [],
+    "complete": true
+  },
+  "recorded": {
+    "repetitions": 2,
+    "seeds": [
+      20261208,
+      20261209
+    ],
+    "versions": [
+      "ruby 4.0.10",
+      "rubycore 0.01 (Lean 4.36.0)",
+      "z3 5.1.0",
+      "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    ],
+    "source_revisions": [
+      [
+        "neutral-authorization",
+        "48a9558a92cb576551cfe97cdd26c4f38a5728ffff38982aa5cce16d0f69f7c8",
+        "neutral_fixture"
+      ],
+      [
+        "neutral-calculation",
+        "0d39c26b829c9ebd75d79f8c9b722375f976f123ad2e3002cb11a3b4437e456e",
+        "neutral_fixture"
+      ],
+      [
+        "neutral-approval",
+        "c053775ec0f4ba3edea42c1ac73083d6efe80e6f12182e3d5ffc69719846cb22",
+        "neutral_fixture"
+      ],
+      [
+        "neutral-sync",
+        "04d36199bee4cde98b8965672569f61ede8a2ae10d8c5334815f2bffced10376",
+        "neutral_fixture"
+      ],
+      [
+        "neutral-billing",
+        "749bb78d0a40df151a463c57b35dde71019cf06e3bf29ec59c59f85f2e3bd732",
+        "neutral_fixture"
+      ],
+      [
+        "neutral-concurrency",
+        "9f46de2dfc607eb64b22d54bf47c001053ee097585e8276d8ebf1df4fa74e7ae",
+        "neutral_fixture"
+      ]
+    ]
+  },
+  "summary": {
+    "methods": {
+      "normal": {
+        "without_translation": {
+          "applications_counted": 6,
+          "runs_expected": 12,
+          "runs_validated": 12,
+          "defects": 15,
+          "novel_defects": 0,
+          "mutants_killed": 15,
+          "mutants_total": 18,
+          "false_positives": 0,
+          "unknown": 0,
+          "coverage_mean": 0.9606,
+          "extraction_accuracy_mean": 1.0,
+          "timeouts": 0,
+          "unsupported": 0,
+          "not_run": 0,
+          "not_applicable": 0,
+          "mutation_score": 0.8333
+        },
+        "with_translation": {
+          "applications_counted": 6,
+          "runs_expected": 12,
+          "runs_validated": 12,
+          "defects": 15,
+          "novel_defects": 0,
+          "mutants_killed": 15,
+          "mutants_total": 18,
+          "false_positives": 0,
+          "unknown": 0,
+          "coverage_mean": 0.9606,
+          "extraction_accuracy_mean": 1.0,
+          "timeouts": 0,
+          "unsupported": 0,
+          "not_run": 0,
+          "not_applicable": 0,
+          "mutation_score": 0.8333
+        }
+      },
+      "pbt": {
+        "without_translation": {
+          "applications_counted": 6,
+          "runs_expected": 12,
+          "runs_validated": 12,
+          "defects": 16,
+          "novel_defects": 0,
+          "mutants_killed": 16,
+          "mutants_total": 18,
+          "false_positives": 0,
+          "unknown": 0,
+          "coverage_mean": 0.9606,
+          "extraction_accuracy_mean": 1.0,
+          "timeouts": 0,
+          "unsupported": 0,
+          "not_run": 0,
+          "not_applicable": 0,
+          "mutation_score": 0.8889
+        },
+        "with_translation": {
+          "applications_counted": 6,
+          "runs_expected": 12,
+          "runs_validated": 12,
+          "defects": 16,
+          "novel_defects": 0,
+          "mutants_killed": 16,
+          "mutants_total": 18,
+          "false_positives": 0,
+          "unknown": 0,
+          "coverage_mean": 0.9606,
+          "extraction_accuracy_mean": 1.0,
+          "timeouts": 0,
+          "unsupported": 0,
+          "not_run": 0,
+          "not_applicable": 0,
+          "mutation_score": 0.8889
+        }
+      },
+      "model": {
+        "without_translation": {
+          "applications_counted": 0,
+          "runs_expected": 0,
+          "runs_validated": 0,
+          "defects": 0,
+          "novel_defects": 0,
+          "mutants_killed": 0,
+          "mutants_total": 0,
+          "false_positives": 0,
+          "unknown": 0,
+          "coverage_mean": null,
+          "extraction_accuracy_mean": null,
+          "timeouts": 0,
+          "unsupported": 0,
+          "not_run": 0,
+          "not_applicable": 6,
+          "mutation_score": null
+        },
+        "with_translation": {
+          "applications_counted": 6,
+          "runs_expected": 12,
+          "runs_validated": 12,
+          "defects": 0,
+          "novel_defects": 0,
+          "mutants_killed": 0,
+          "mutants_total": 0,
+          "false_positives": 0,
+          "unknown": 0,
+          "coverage_mean": null,
+          "extraction_accuracy_mean": null,
+          "timeouts": 0,
+          "unsupported": 0,
+          "not_run": 0,
+          "not_applicable": 0,
+          "mutation_score": null
+        }
+      },
+      "theorem": {
+        "without_translation": {
+          "applications_counted": 0,
+          "runs_expected": 0,
+          "runs_validated": 0,
+          "defects": 0,
+          "novel_defects": 0,
+          "mutants_killed": 0,
+          "mutants_total": 0,
+          "false_positives": 0,
+          "unknown": 0,
+          "coverage_mean": null,
+          "extraction_accuracy_mean": null,
+          "timeouts": 0,
+          "unsupported": 0,
+          "not_run": 0,
+          "not_applicable": 6,
+          "mutation_score": null
+        },
+        "with_translation": {
+          "applications_counted": 6,
+          "runs_expected": 12,
+          "runs_validated": 12,
+          "defects": 0,
+          "novel_defects": 0,
+          "mutants_killed": 0,
+          "mutants_total": 0,
+          "false_positives": 0,
+          "unknown": 0,
+          "coverage_mean": null,
+          "extraction_accuracy_mean": null,
+          "timeouts": 0,
+          "unsupported": 0,
+          "not_run": 0,
+          "not_applicable": 0,
+          "mutation_score": null
+        }
+      }
+    },
+    "translation_effect": {
+      "normal": {
+        "defect_delta": 0,
+        "novel_defect_delta": 0,
+        "mutation_score_delta": 0.0,
+        "coverage_delta": 0.0,
+        "extraction_accuracy_delta": 0.0,
+        "false_positive_delta": 0
+      },
+      "pbt": {
+        "defect_delta": 0,
+        "novel_defect_delta": 0,
+        "mutation_score_delta": 0.0,
+        "coverage_delta": 0.0,
+        "extraction_accuracy_delta": 0.0,
+        "false_positive_delta": 0
+      },
+      "model": {
+        "defect_delta": 0,
+        "novel_defect_delta": 0,
+        "mutation_score_delta": null,
+        "coverage_delta": null,
+        "extraction_accuracy_delta": null,
+        "false_positive_delta": 0
+      },
+      "theorem": {
+        "defect_delta": 0,
+        "novel_defect_delta": 0,
+        "mutation_score_delta": null,
+        "coverage_delta": null,
+        "extraction_accuracy_delta": null,
+        "false_positive_delta": 0
+      }
+    },
+    "detected_defects": [
+      "auth-m1",
+      "auth-m3",
+      "auth-m2",
+      "calc-m1",
+      "calc-m2",
+      "appr-m1",
+      "appr-m2",
+      "appr-m3",
+      "sync-m1",
+      "sync-m2",
+      "sync-m3",
+      "bill-m1",
+      "bill-m2",
+      "bill-m3",
+      "conc-m1",
+      "conc-m2",
+      "conc-m3"
+    ],
+    "unknown_total": 0,
+    "timeout_total": 0,
+    "false_positive_total": 0,
+    "denominators": {
+      "applications_total": 6,
+      "applications_counted": 6,
+      "cells_total": 48,
+      "cells_counted": 36
+    }
+  },
+  "denominators": {
+    "applications_total": 6,
+    "applications_valid": 6,
+    "applications_comparable": 6,
+    "cells_total": 48,
+    "cells_counted": 36,
+    "recorded_seeds": [
+      20261208,
+      20261209
+    ],
+    "expected_seed_runs_per_cell": 2,
+    "validated_artifacts": 36
+  },
+  "claims": {
+    "general_success": false,
+    "scope": "Only the recorded applications, holdouts, seeds, and tool versions in this report are described.",
+    "known_counterexample_only": true
+  },
+  "status": "valid",
+  "limitations": [
+    "A detected defect is attributed to the method that found it only on the recorded holdout and seed.",
+    "Timeout, unsupported, not-run, and unknown cells are never counted as detections or improvement.",
+    "Known counterexamples are separated from novel defects; a matrix containing only known defects cannot support a general success claim.",
+    "Injected mutants are known counterexamples: a matrix that detects only its own mutants never supports a field-defect or general-success claim.",
+    "Mutation score is killed/ran over the recorded mutants, not a mutation-testing adequacy proof for unrecorded operators.",
+    "Coverage and semantic extraction accuracy are the values recorded by the named tool version; this report does not recompute them.",
+    "An OSS revision pin is recorded but not cloned or executed by this report unless the application's artifacts were produced elsewhere and are present."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/native_evidence_reexecution_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/native_evidence_reexecution_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-12T03:50:03Z",
+  "finished_at": "2026-12-12T03:50:09Z",
+  "duration_seconds": 5.925,
+  "commit": "56af99e43c2b85c53cbc719e997aa06738968571",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/native_evidence_reexecution_test.rb",
+  "input_sha256": "1cf7183d4a21f4958c9292bc2223037868e918cf8a50a0a9b7d4bb08935ed0ee",
+  "dependencies": {
+    "lib/rails_formal/dependency_registry.rb": "0ed3f4ee7d04f428c671d11855f36767b9c3e0c17f4e512cdbaada01ac66da01",
+    "lib/rails_formal/native_contract.rb": "79d056a426a1ad233c11b5024974bcea0eab671b36ea62e4d60a53cbf7807881"
+  },
+  "stdout_sha256": "cc6d772b66a50ecde0dd6c82d726ae2a1b8ef57b480e15f8371b1ffcbe60bae4",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 40571\n\n# Running:\n\n..\n\nFinished in 4.775699s, 0.4188 runs/s, 3.5597 assertions/s.\n\n2 runs, 17 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 2,
+    "assertions": 17,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "tool_versions": {
+    "ruby": "3.4.13",
+    "lean": "4.36.0",
+    "kani": "0.68.0",
+    "cbmc": "6.11.0"
+  },
+  "environment": {}
+}

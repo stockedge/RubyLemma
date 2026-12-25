@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "axon03_independent_expectations",
+  "id": "axon03-neutral-rails-authorization-expectations",
+  "version": "1.0.0",
+  "language": "ruby",
+  "profile": "neutral_rails_tenant_authorization",
+  "fixed_before_spec_generation": true,
+  "origin": {
+    "kind": "independent_normative_requirement",
+    "requirement_path": "test/fixtures/axon03/neutral_rails_authorization/REQUIREMENTS.md",
+    "requirement_version": "1.0.0",
+    "generator_id": "manual-independent-expectation-v1",
+    "derived_from": ["normative_requirement"],
+    "fixed_at": "2026-12-15T00:00:00Z"
+  },
+  "required_observations": ["allowed", "db_writes"],
+  "cases": [
+    {
+      "id": "same_tenant_admin_allowed",
+      "input": {
+        "role": "admin",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-a"
+      },
+      "expected": {
+        "allowed": true,
+        "db_writes": 1
+      }
+    },
+    {
+      "id": "different_tenant_admin_denied",
+      "input": {
+        "role": "admin",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-b"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      }
+    },
+    {
+      "id": "regular_user_same_tenant_denied",
+      "input": {
+        "role": "member",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-a"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      }
+    },
+    {
+      "id": "regular_user_different_tenant_denied",
+      "input": {
+        "role": "member",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-b"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      }
+    }
+  ]
+}

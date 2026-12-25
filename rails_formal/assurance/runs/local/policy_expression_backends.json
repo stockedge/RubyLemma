@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:/Ruby34-x64/bin/ruby.exe -w test/policy_expression_backends_test.rb",
+  "argv": [
+    "C:/Ruby34-x64/bin/ruby.exe",
+    "-w",
+    "test/policy_expression_backends_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-11T12:03:00Z",
+  "finished_at": "2026-12-11T12:04:10Z",
+  "duration_seconds": 70.83,
+  "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/policy_expression_backends_test.rb",
+  "input_sha256": "1f6bb858d6741246254f8c2ee81c6c66f91112cc62d96651cf5b59c1dab757e7",
+  "dependencies": {
+    "lib/rails_formal/policy_expression_backends.rb": "73da098eb52a744da28f5910a1794090a989e1e77c2c6979197d1bc9094d7ac7",
+    "lib/rails_formal/policy_expression_lean_semantics.rb": "201b1c5fd4a157858694c218acb4c3795314091480126271e6790fe93f2da80b",
+    "tools/quint/package.json": "3933a81b61b0503a695c3e6a9264ba0a8d9fb5d3154a46e83d4d4a6f755226ca",
+    "tools/quint/package-lock.json": "5bed3e398ddde0a7259dac9c1681c97cada29499b9b3e38cadfb928c4fd32a84",
+    "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+    "lib/rails_formal/policy_expression_typing.rb": "a36b2a0572002de5a08e243c8aa21f20753457a16e12bf5904b02e276f4fd100"
+  },
+  "stdout_sha256": "a39c2c78fd00c653149a75e450c77cc87008a9296c5fc07b8e579c5ec55b2695",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 22138\n\n# Running:\n\n............................................................\n\nFinished in 70.180965s, 0.8549 runs/s, 7.4237 assertions/s.\n\n60 runs, 521 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 60,
+    "assertions": 521,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "QUINT_BIN": "C:\\Users\\issei\\orca\\lean-ruby-transpiler\\tools\\quint\\node_modules\\.bin\\quint.cmd",
+    "Z3_BIN": "C:\\Users\\issei\\tools\\z3\\z3-4.13.0-x64-win\\bin\\z3.exe",
+    "BUNDLE_GEMFILE": "C:\\Users\\issei\\orca\\workspaces\\lean-ruby-transpiler\\agent-assurance-final2\\rails_example\\Gemfile",
+    "RUBYLIB": "C:\\Ruby34-x64\\lib\\ruby\\gems\\3.4.0\\gems\\sqlite3-2.6.0\\lib"
+  }
+}

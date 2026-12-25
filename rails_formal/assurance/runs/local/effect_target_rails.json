@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "ruby -w test/rails_formal_test.rb -n /\\^test_effect_lowering_target_semantics_and_boundary_manifest\\$/",
+  "argv": [
+    "ruby",
+    "-w",
+    "test/rails_formal_test.rb",
+    "-n",
+    "/^test_effect_lowering_target_semantics_and_boundary_manifest$/"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-13T10:12:18Z",
+  "finished_at": "2026-12-13T10:14:13Z",
+  "duration_seconds": 115.116,
+  "commit": "9a90e329e7dabec55be8b0037c4ea938c19ced97",
+  "dirty_worktree": true,
+  "worktree": {
+    "before": {
+      "clean": false,
+      "paths": [
+        "M lib/rails_formal/ml50.rb",
+        "M rails_formal/assurance/runs/local/observation_probe_rails.json",
+        "M rails_formal/ml50/capability_matrix.json"
+      ]
+    },
+    "after": {
+      "clean": false,
+      "paths": [
+        "M lib/rails_formal/ml50.rb",
+        "M rails_formal/assurance/runs/local/observation_probe_rails.json",
+        "M rails_formal/ml50/capability_matrix.json"
+      ]
+    }
+  },
+  "input": "test/rails_formal_test.rb",
+  "input_sha256": "7ac44e0eb75ce6b42cf720e2d61b218b95be7f3e6459cf8f91fdf9dc71b02f0c",
+  "dependencies": {
+    "test/fixtures/contracts/rails_transaction_stages.json": "632e95cb6f3e2034010d31ccb904a756e90da4ff559aeffe89e4307c7a95fd25",
+    "rails_example/app/effects/lean_contract.json": "657e644f736fa658d5d7129d487bb6ed97a828ad3c709f4d5fe3c87b159e9c89",
+    "lib/rails_formal/evidence.rb": "9519ecfe01fc2585f4d7fe566e72ecf01731d619101d7ee2768ab7901c12923e",
+    "lib/rails_formal/governance.rb": "2edea8af823597c6c2c1251c271dbf284e2b24c3bc36223ce700b650de2b242c",
+    "lib/rails_formal/validation.rb": "f75e714c8f535051b1b4ecb2c089f3fbb669425b9271234e1cbce077848228dc",
+    "lib/rails_formal/openai_hypothesis_provider.rb": "d59e64e4764b3c9084e36cf57b144a6e953af0ab4f4c1de00627f9fbec50f83c",
+    "lib/rails_formal/gemini_hypothesis_provider.rb": "ff7e970e0306fbb3500dd257823764f3f545dfff17271c83816e237e43683110",
+    "lib/rails_formal/golden_set_evaluator.rb": "375b432098e5a69d5fe188504a9c2518442d013d6096cb12e64c6b332a4e4cbe",
+    "lib/rails_formal/semantic_preservation.rb": "14368ee7e97467baac9033fb2cd5f1aa93a3db5cb92f6ce2c57995df28eb0705",
+    "lib/rails_formal/hypothesis_checker.rb": "c709f3b3369f3a493ae0efd0fdc968c05084cb637a2de33b8b92bc3c24382318",
+    "tools/rails_formal.rb": "7735b79b567278d22b4a874dfc8129333097b97487d83745efabe66e8b133246",
+    "tools/rspec_to_quint.rb": "8da3bb9a82aa2fc14f399f8ddb56dbae5707b6d38a38cd18f5917652261a50f8",
+    "tools/rails_ruby_bin.rb": "277187d8cd945bbeb3f578f4687183d5dd3106c782e8c98cc0dc9b1d66522363",
+    "rails_example/app/effects/rails_effect_contract.rb": "2bd3316534ed644db1b2cc8af656caf1a261dfb211f32ec5ecfeb4b8ca87cbe3"
+  },
+  "stdout_sha256": "7db470b7d1d2d62733c4da86be5fb432fd24a405797aa648983fe768b2d08f47",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: -n \"/^test_effect_lowering_target_semantics_and_boundary_manifest$/\" --seed 26539\n\n# Running:\n\n.\n\nFinished in 113.746100s, 0.0088 runs/s, 0.8264 assertions/s.\n\n1 runs, 94 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 1,
+    "assertions": 94,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "tool_versions": {},
+  "environment": {
+    "QUINT_BIN": "C:HOME/orca/lean-ruby-transpiler/tools/quint/node_modules/.bin/quint.cmd",
+    "Z3_BIN": "C:HOME/tools/z3/z3-4.13.0-x64-win/bin/z3.exe",
+    "RAILS_FORMAL_POSTGRES_DSN": "postgres://postgres@172.28.64.166:55432/postgres"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "issue": 151,
+  "commit": "58d22782ce93085b826f5730ba2800e86edf70a0",
+  "profile": "VBScript",
+  "command": [
+    "ruby",
+    "tools/ml50_vbscript.rb",
+    "wsh"
+  ],
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "host": "cscript.exe 10.0.26100.9949\nvbscript.dll 10.0.26100.8457",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "build": "Build completed successfully (15 jobs).\n",
+  "sha256": {
+    "formal/ML50/VBScript.lean": "a6423626b4ce25100c8d5d86a47842e54dd9dbc0354089ff3ae66dda772a22c3",
+    "tools/ml50_vbscript.rb": "b2328f03cd2d5e0321601bca4bfd658fbd6efca0c97a58689bd1ec71bd6abb69",
+    "tools/ml50_vbscript.lean.in": "d9001f9821590f13d54e101977cbc0e1c44d8adf49c349b0f31824e031af071f",
+    "tools/ml50_language_replay.rb": "db2be099c3d57499eef7ff02a2af423d6ad73002cfeae02aade10ebaeae32662",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lean-toolchain": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+    "lakefile.toml": "82770dee40fd5317d0cc1ab8422e58674f7d439f8641b3179a4e3c7adfa395bd",
+    "test/fixtures/ml50/vbscript151/charge.vbs": "5e587cf6b1a82a8595fd29ee2b191a0d1fe3c627c1f8b2f3107610694ae1ab3d",
+    "test/fixtures/ml50/vbscript151/driver.vbs": "01feef8f33800da23fc211dcb65c6090720d3f8722d2a1caee3f175050d7699f"
+  },
+  "domain": 176,
+  "sampling": "exhaustive fixture domain",
+  "seed": null,
+  "output_sha256": "4c8fd1d590ccfa4caa505ffd80f6ea8d4252a42d8fa0bc46b6ccb04977f034c8",
+  "log": [
+    "wsh 200 491 494",
+    "334494be4334139cf2580e28db6a080b13eb28ce573b574b1ca30b23d7155c98 176 4c8fd1d590ccfa4caa505ffd80f6ea8d4252a42d8fa0bc46b6ccb04977f034c8",
+    "40ae66547747c3944dc03f6127c737182dc12e44a41dfff6edc40cfb4bef0439 176 4c8fd1d590ccfa4caa505ffd80f6ea8d4252a42d8fa0bc46b6ccb04977f034c8",
+    "ByRef balance 53 row 34 expected 11 ok -32768 2 observed 11 ok -32767 2",
+    "nextValue > 200 9 row 7 expected 0 ok 200 2 observed 0 limit 200 2",
+    "IsNull(item) 22 row 0 expected 0 ok -32768 2 observed 0 null -32768 2",
+    " + CLng(n) 96 row 33 expected 11 sum6 -32768 2 observed 11 ok -32767 2",
+    "failure = Err.Number 33 row 55 expected 8 input13 -32768 2 observed 8 ok -32768 2",
+    "CInt(CLng(balance) + CLng(n)) 98 row 0 expected 0 ok -32768 2 observed 0 ok -32768 3"
+  ],
+  "axioms": [
+    "'ML50.ExtendedIR.VBScript.noWrite' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.VBScript.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.VBScript.emptyVsNull' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.VBScript.resumeNext' does not depend on any axioms",
+    "'ML50.ExtendedIR.VBScript.overflowPriority' does not depend on any axioms"
+  ],
+  "types": {
+    "noWrite": "ML50.ExtendedIR.VBScript.noWrite (b s : Int) (x : ML50.ExtendedIR.VBScript.Variant)\n  (h : (ML50.ExtendedIR.VBScript.run b s x).fst ≠ ML50.ExtendedIR.VBScript.Status.ok) :\n  (ML50.ExtendedIR.VBScript.run b s x).snd = s",
+    "accepted": "ML50.ExtendedIR.VBScript.accepted (b s n t : Int) :\n  ML50.ExtendedIR.VBScript.commit b s n = (ML50.ExtendedIR.VBScript.Status.ok, t) ↔\n    t = s + n ∧ -32768 ≤ t ∧ t ≤ 32767 ∧ t ≤ b",
+    "emptyVsNull": "ML50.ExtendedIR.VBScript.emptyVsNull (b s : Int) :\n  (ML50.ExtendedIR.VBScript.run b s ML50.ExtendedIR.VBScript.Variant.empty).fst ≠\n    (ML50.ExtendedIR.VBScript.run b s ML50.ExtendedIR.VBScript.Variant.null).fst",
+    "resumeNext": "ML50.ExtendedIR.VBScript.resumeNext (b s : Int) :\n  ML50.ExtendedIR.VBScript.run b s ML50.ExtendedIR.VBScript.Variant.badText =\n    (ML50.ExtendedIR.VBScript.Status.input 13, s)",
+    "overflowPriority": "ML50.ExtendedIR.VBScript.overflowPriority :\n  ML50.ExtendedIR.VBScript.run 200 32767 (ML50.ExtendedIR.VBScript.Variant.small 1) =\n    (ML50.ExtendedIR.VBScript.Status.sumError 6, 32767)"
+  },
+  "scope": "Unsigned local comparison. No clean checkout, CI or closure attestation.",
+  "tcb": [
+    "Lean kernel",
+    "host runtimes",
+    "source gate",
+    "fixture and differential driver"
+  ]
+}

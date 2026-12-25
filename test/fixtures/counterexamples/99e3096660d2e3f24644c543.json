@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "classification": "TEST_CONFLICT",
+  "property": "used == 0",
+  "total_days": 4,
+  "seed": "2",
+  "model": {
+    "path": "test/fixtures/quint/leave_probe_used_zero.qnt",
+    "sha256": "a33d6987a01cbedc59eabf054e1fd4741b910ebd6a06ef01c1c86f982776d9f9"
+  },
+  "trace": {
+    "#meta": {
+      "format": "ITF",
+      "format-description": "https://apalache-mc.org/docs/adr/015adr-trace.html",
+      "source": "test/fixtures/quint/leave_probe_used_zero.qnt",
+      "status": "violation",
+      "description": "Created by Quint on Mon Dec 07 2026 14:28:46 GMT+0900 (Japan Standard Time)",
+      "timestamp": 1796621326575
+    },
+    "vars": [
+      "used",
+      "trace",
+      "operationHistory",
+      "lastStatus",
+      "usedHistory",
+      "requestRows",
+      "actorTrace",
+      "approved",
+      "requestKeyFirst",
+      "operationRequestHistory",
+      "actorHistory",
+      "requestKeySecond",
+      "approverFirst",
+      "dayTrace",
+      "operationActorHistory",
+      "requestHistory",
+      "approverSecond",
+      "effectTrace",
+      "statusHistory",
+      "transactionDepth",
+      "operationDayHistory"
+    ],
+    "states": [
+      {
+        "#meta": {
+          "index": 0
+        },
+        "actorHistory": [],
+        "actorTrace": [],
+        "approved": {
+          "#set": []
+        },
+        "approverFirst": {
+          "tag": "owner",
+          "value": {
+            "#tup": []
+          }
+        },
+        "approverSecond": {
+          "tag": "owner",
+          "value": {
+            "#tup": []
+          }
+        },
+        "dayTrace": [],
+        "effectTrace": [],
+        "lastStatus": {
+          "#bigint": "200"
+        },
+        "operationActorHistory": [],
+        "operationDayHistory": [],
+        "operationHistory": [],
+        "operationRequestHistory": [],
+        "requestHistory": [],
+        "requestKeyFirst": "",
+        "requestKeySecond": "",
+        "requestRows": {
+          "#set": []
+        },
+        "statusHistory": [],
+        "trace": [],
+        "transactionDepth": {
+          "#bigint": "0"
+        },
+        "used": {
+          "#bigint": "0"
+        },
+        "usedHistory": []
+      },
+      {
+        "#meta": {
+          "index": 1
+        },
+        "actorHistory": [],
+        "actorTrace": [],
+        "approved": {
+          "#set": []
+        },
+        "approverFirst": {
+          "tag": "owner",
+          "value": {
+            "#tup": []
+          }
+        },
+        "approverSecond": {
+          "tag": "owner",
+          "value": {
+            "#tup": []
+          }
+        },
+        "dayTrace": [],
+        "effectTrace": [
+          "employee_read",
+          "transaction_begin",
+          "employee_read",
+          "request_read",
+          "request_insert",
+          "audit_insert",
+          "transaction_commit"
+        ],
+        "lastStatus": {
+          "#bigint": "201"
+        },
+        "operationActorHistory": [
+          {
+            "tag": "owner",
+            "value": {
+              "#tup": []
+            }
+          }
+        ],
+        "operationDayHistory": [
+          {
+            "#bigint": "2"
+          }
+        ],
+        "operationHistory": [
+          "create_request"
+        ],
+        "operationRequestHistory": [
+          {
+            "tag": "first",
+            "value": {
+              "#tup": []
+            }
+          }
+        ],
+        "requestHistory": [],
+        "requestKeyFirst": "model-key-first",
+        "requestKeySecond": "",
+        "requestRows": {
+          "#set": [
+            {
+              "tag": "first",
+              "value": {
+                "#tup": []
+              }
+            }
+          ]
+        },
+        "statusHistory": [
+          {
+            "#bigint": "201"
+          }
+        ],
+        "trace": [],
+        "transactionDepth": {
+          "#bigint": "0"
+        },
+        "used": {
+          "#bigint": "0"
+        },
+        "usedHistory": [
+          {
+            "#bigint": "0"
+          }
+        ]
+      },
+      {
+        "#meta": {
+          "index": 2
+        },
+        "actorHistory": [
+          {
+            "tag": "manager",
+            "value": {
+              "#tup": []
+            }
+          }
+        ],
+        "actorTrace": [
+          {
+            "tag": "manager",
+            "value": {
+              "#tup": []
+            }
+          }
+        ],
+        "approved": {
+          "#set": [
+            {
+              "tag": "first",
+              "value": {
+                "#tup": []
+              }
+            }
+          ]
+        },
+        "approverFirst": {
+          "tag": "manager",
+          "value": {
+            "#tup": []
+          }
+        },
+        "approverSecond": {
+          "tag": "owner",
+          "value": {
+            "#tup": []
+          }
+        },
+        "dayTrace": [
+          {
+            "#bigint": "2"
+          }
+        ],
+        "effectTrace": [
+          "employee_read",
+          "transaction_begin",
+          "employee_read",
+          "request_read",
+          "request_insert",
+          "audit_insert",
+          "transaction_commit",
+          "request_read",
+          "employee_read",
+          "transaction_begin",
+          "employee_read",
+          "request_read",
+          "employee_update",
+          "request_update",
+          "audit_insert",
+          "transaction_commit"
+        ],
+        "lastStatus": {
+          "#bigint": "200"
+        },
+        "operationActorHistory": [
+          {
+            "tag": "owner",
+            "value": {
+              "#tup": []
+            }
+          },
+          {
+            "tag": "manager",
+            "value": {
+              "#tup": []
+            }
+          }
+        ],
+        "operationDayHistory": [
+          {
+            "#bigint": "2"
+          },
+          {
+            "#bigint": "2"
+          }
+        ],
+        "operationHistory": [
+          "create_request",
+          "approve"
+        ],
+        "operationRequestHistory": [
+          {
+            "tag": "first",
+            "value": {
+              "#tup": []
+            }
+          },
+          {
+            "tag": "first",
+            "value": {
+              "#tup": []
+            }
+          }
+        ],
+        "requestHistory": [
+          {
+            "tag": "first",
+            "value": {
+              "#tup": []
+            }
+          }
+        ],
+        "requestKeyFirst": "model-key-first",
+        "requestKeySecond": "",
+        "requestRows": {
+          "#set": [
+            {
+              "tag": "first",
+              "value": {
+                "#tup": []
+              }
+            }
+          ]
+        },
+        "statusHistory": [
+          {
+            "#bigint": "201"
+          },
+          {
+            "#bigint": "200"
+          }
+        ],
+        "trace": [
+          {
+            "tag": "first",
+            "value": {
+              "#tup": []
+            }
+          }
+        ],
+        "transactionDepth": {
+          "#bigint": "0"
+        },
+        "used": {
+          "#bigint": "2"
+        },
+        "usedHistory": [
+          {
+            "#bigint": "0"
+          },
+          {
+            "#bigint": "2"
+          }
+        ]
+      }
+    ]
+  },
+  "trace_sha256": "74b66d2feb6fc12ef222b624b236c2d617509545b86702e4ca52c7f4400c7f16",
+  "minimization": {
+    "status": "bounded_reduced",
+    "method": "Quint TypeScript bounded re-simulation",
+    "original_state_count": 4,
+    "retained_state_count": 3,
+    "original_transition_count": 3,
+    "retained_transition_count": 2,
+    "replay_required": true,
+    "search": {
+      "engine": "quint run --backend=typescript",
+      "seed": "2",
+      "max_samples": 50,
+      "attempts": [
+        {
+          "max_steps": 1,
+          "command": [
+            "tools/quint/node_modules/.bin/quint",
+            "run",
+            "test/fixtures/quint/leave_probe_used_zero.qnt",
+            "--backend=typescript",
+            "--invariant",
+            "used == 0",
+            "--max-steps",
+            "1",
+            "--max-samples",
+            "50",
+            "--seed",
+            "2",
+            "--out-itf",
+            "<tmpdir>/candidate-1-{seq}.itf.json"
+          ],
+          "exit_status": 0,
+          "stdout_sha256": "772317fb44b4653079a9c043f1c5319a1f8374b5787c4908260ff33ccf11b864",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "max_steps": 2,
+          "command": [
+            "tools/quint/node_modules/.bin/quint",
+            "run",
+            "test/fixtures/quint/leave_probe_used_zero.qnt",
+            "--backend=typescript",
+            "--invariant",
+            "used == 0",
+            "--max-steps",
+            "2",
+            "--max-samples",
+            "50",
+            "--seed",
+            "2",
+            "--out-itf",
+            "<tmpdir>/candidate-2-{seq}.itf.json"
+          ],
+          "exit_status": 1,
+          "stdout_sha256": "94c9a9bf39d580ac8c6faf98cd26b28e121d22e43c3643e4ed0fab3582f11e27",
+          "stderr_sha256": "493103dd2270fdc5b0b1614575cfa015216b7e4ed1f5b57eef9f877789242b9e"
+        }
+      ]
+    }
+  },
+  "replay": {
+    "status": "reproduced",
+    "command": [
+      "ruby",
+      "tools/replay_quint_trace.rb",
+      "--trace",
+      ".rails-formal/replay/99e3096660d2e3f24644c543.itf.json",
+      "--total",
+      "4"
+    ],
+    "exit_status": 0,
+    "started_at": "2026-12-07T05:28:47Z",
+    "trace_sha256": "74b66d2feb6fc12ef222b624b236c2d617509545b86702e4ca52c7f4400c7f16",
+    "finished_at": "2026-12-07T05:28:53Z",
+    "stdout": "D, [2026-12-07T14:28:52.493800 #73209] DEBUG -- :   \u001b[1m\u001b[35m (33.6ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE IF NOT EXISTS \"employees\" (\"id\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \"name\" varchar NOT NULL, \"role_kind\" varchar NOT NULL, \"department\" varchar NOT NULL, \"tenure_months\" integer NOT NULL, \"annual_leave_total\" integer NOT NULL, \"leave_used\" integer DEFAULT 0 NOT NULL, \"created_at\" datetime(6) NOT NULL, \"updated_at\" datetime(6) NOT NULL)\u001b[0m\nD, [2026-12-07T14:28:52.498009 #73209] DEBUG -- :   \u001b[1m\u001b[35m (1.5ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE IF NOT EXISTS \"leave_requests\" (\"id\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \"employee_id\" integer NOT NULL, \"requested_days\" integer NOT NULL, \"request_key\" varchar, \"approved_by_id\" integer, \"remaining_after\" integer, \"leave_used_after\" integer, \"created_at\" datetime(6) NOT NULL, \"updated_at\" datetime(6) NOT NULL, CONSTRAINT \"fk_rails_1554fc19c3\"\nFOREIGN KEY (\"employee_id\")\n  REFERENCES \"employees\" (\"id\")\n)\u001b[0m\nD, [2026-12-07T14:28:52.498323 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.1ms)\u001b[0m  \u001b[1m\u001b[35mCREATE INDEX IF NOT EXISTS \"index_leave_requests_on_employee_id\" ON \"leave_requests\" (\"employee_id\")\u001b[0m\nD, [2026-12-07T14:28:52.498565 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.1ms)\u001b[0m  \u001b[1m\u001b[35mCREATE UNIQUE INDEX IF NOT EXISTS \"idx_leave_requests_idempotency\" ON \"leave_requests\" (\"employee_id\", \"request_key\") WHERE request_key IS NOT NULL\u001b[0m\nD, [2026-12-07T14:28:52.498931 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.1ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE IF NOT EXISTS \"leave_audit_logs\" (\"id\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \"event\" varchar NOT NULL, \"actor_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"request_id\" integer, \"detail\" varchar, \"created_at\" datetime(6) NOT NULL, \"updated_at\" datetime(6) NOT NULL)\u001b[0m\nD, [2026-12-07T14:28:52.503149 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.2ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE \"schema_migrations\" (\"version\" varchar NOT NULL PRIMARY KEY)\u001b[0m\nD, [2026-12-07T14:28:52.506193 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.2ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE \"ar_internal_metadata\" (\"key\" varchar NOT NULL PRIMARY KEY, \"value\" varchar, \"created_at\" datetime(6) NOT NULL, \"updated_at\" datetime(6) NOT NULL)\u001b[0m\nD, [2026-12-07T14:28:52.508237 #73209] DEBUG -- :   \u001b[1m\u001b[36mActiveRecord::InternalMetadata Load (0.4ms)\u001b[0m  \u001b[1m\u001b[34mSELECT * FROM \"ar_internal_metadata\" WHERE \"ar_internal_metadata\".\"key\" = ? ORDER BY \"ar_internal_metadata\".\"key\" ASC LIMIT 1\u001b[0m  [[nil, \"environment\"]]\nD, [2026-12-07T14:28:52.508664 #73209] DEBUG -- :   \u001b[1m\u001b[36mActiveRecord::InternalMetadata Create (0.2ms)\u001b[0m  \u001b[1m\u001b[32mINSERT INTO \"ar_internal_metadata\" (\"key\", \"value\", \"created_at\", \"updated_at\") VALUES ('environment', 'test', '2026-12-07 05:28:52.508287', '2026-12-07 05:28:52.508289') RETURNING \"key\"\u001b[0m\nD, [2026-12-07T14:28:52.593490 #73209] DEBUG -- :   \u001b[1m\u001b[35m (2.3ms)\u001b[0m  \u001b[1m\u001b[35mDROP TABLE IF EXISTS \"leave_audit_logs\"\u001b[0m\nD, [2026-12-07T14:28:52.594713 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.3ms)\u001b[0m  \u001b[1m\u001b[35mDROP TABLE IF EXISTS \"leave_requests\"\u001b[0m\nD, [2026-12-07T14:28:52.601400 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.4ms)\u001b[0m  \u001b[1m\u001b[35mDROP TABLE IF EXISTS \"employees\"\u001b[0m\nD, [2026-12-07T14:28:52.613704 #73209] DEBUG -- :   \u001b[1m\u001b[35m (4.4ms)\u001b[0m  \u001b[1m\u001b[35mDROP TABLE IF EXISTS \"employees\"\u001b[0m\nD, [2026-12-07T14:28:52.614265 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.3ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE \"employees\" (\"id\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \"name\" varchar NOT NULL, \"role_kind\" varchar NOT NULL, \"department\" varchar NOT NULL, \"tenure_months\" integer NOT NULL, \"annual_leave_total\" integer NOT NULL, \"leave_used\" integer DEFAULT 0 NOT NULL)\u001b[0m\nD, [2026-12-07T14:28:52.615071 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.0ms)\u001b[0m  \u001b[1m\u001b[35mDROP TABLE IF EXISTS \"leave_requests\"\u001b[0m\nD, [2026-12-07T14:28:52.615340 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.2ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE \"leave_requests\" (\"id\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \"employee_id\" integer NOT NULL, \"requested_days\" integer NOT NULL, \"request_key\" varchar, \"approved_by_id\" integer, \"remaining_after\" integer, \"leave_used_after\" integer)\u001b[0m\nD, [2026-12-07T14:28:52.615525 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.1ms)\u001b[0m  \u001b[1m\u001b[35mCREATE INDEX \"index_leave_requests_on_employee_id\" ON \"leave_requests\" (\"employee_id\")\u001b[0m\nD, [2026-12-07T14:28:52.616235 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.6ms)\u001b[0m  \u001b[1m\u001b[35mCREATE UNIQUE INDEX \"idx_leave_requests_idempotency\" ON \"leave_requests\" (\"employee_id\", \"request_key\") WHERE request_key IS NOT NULL\u001b[0m\nD, [2026-12-07T14:28:52.617550 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.2ms)\u001b[0m  \u001b[1m\u001b[35mDROP TABLE IF EXISTS \"leave_audit_logs\"\u001b[0m\nD, [2026-12-07T14:28:52.617872 #73209] DEBUG -- :   \u001b[1m\u001b[35m (0.2ms)\u001b[0m  \u001b[1m\u001b[35mCREATE TABLE \"leave_audit_logs\" (\"id\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \"event\" varchar NOT NULL, \"actor_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"request_id\" integer, \"detail\" varchar)\u001b[0m\nD, [2026-12-07T14:28:52.619612 #73209] DEBUG -- :   \u001b[1m\u001b[36mActiveRecord::InternalMetadata Load (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT * FROM \"ar_internal_metadata\" WHERE \"ar_internal_metadata\".\"key\" = ? ORDER BY \"ar_internal_metadata\".\"key\" ASC LIMIT 1\u001b[0m  [[nil, \"environment\"]]\nD, [2026-12-07T14:28:52.655277 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (0.1ms)\u001b[0m  \u001b[1m\u001b[36mBEGIN immediate TRANSACTION\u001b[0m\nD, [2026-12-07T14:28:52.655628 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Create (0.4ms)\u001b[0m  \u001b[1m\u001b[32mINSERT INTO \"employees\" (\"id\", \"name\", \"role_kind\", \"department\", \"tenure_months\", \"annual_leave_total\", \"leave_used\") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING \"id\"\u001b[0m  [[\"id\", 1], [\"name\", \"Member\"], [\"role_kind\", \"member\"], [\"department\", \"eng\"], [\"tenure_months\", 12], [\"annual_leave_total\", 4], [\"leave_used\", 0]]\nD, [2026-12-07T14:28:52.657226 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (0.1ms)\u001b[0m  \u001b[1m\u001b[36mCOMMIT TRANSACTION\u001b[0m\nD, [2026-12-07T14:28:52.668369 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (2.6ms)\u001b[0m  \u001b[1m\u001b[36mBEGIN immediate TRANSACTION\u001b[0m\nD, [2026-12-07T14:28:52.673102 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Create (8.6ms)\u001b[0m  \u001b[1m\u001b[32mINSERT INTO \"employees\" (\"id\", \"name\", \"role_kind\", \"department\", \"tenure_months\", \"annual_leave_total\", \"leave_used\") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING \"id\"\u001b[0m  [[\"id\", 10], [\"name\", \"Manager\"], [\"role_kind\", \"manager\"], [\"department\", \"eng\"], [\"tenure_months\", 60], [\"annual_leave_total\", 20], [\"leave_used\", 0]]\nD, [2026-12-07T14:28:52.677718 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (0.1ms)\u001b[0m  \u001b[1m\u001b[36mCOMMIT TRANSACTION\u001b[0m\nD, [2026-12-07T14:28:52.685495 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (0.0ms)\u001b[0m  \u001b[1m\u001b[36mBEGIN immediate TRANSACTION\u001b[0m\nD, [2026-12-07T14:28:52.686370 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Create (0.9ms)\u001b[0m  \u001b[1m\u001b[32mINSERT INTO \"employees\" (\"id\", \"name\", \"role_kind\", \"department\", \"tenure_months\", \"annual_leave_total\", \"leave_used\") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING \"id\"\u001b[0m  [[\"id\", 11], [\"name\", \"Peer\"], [\"role_kind\", \"member\"], [\"department\", \"eng\"], [\"tenure_months\", 24], [\"annual_leave_total\", 20], [\"leave_used\", 0]]\nD, [2026-12-07T14:28:52.687693 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (0.1ms)\u001b[0m  \u001b[1m\u001b[36mCOMMIT TRANSACTION\u001b[0m\nI, [2026-12-07T14:28:52.719466 #73209]  INFO -- : Started POST \"/leave/requests\" for  at 2026-12-07 14:28:52 +0900\nI, [2026-12-07T14:28:52.732644 #73209]  INFO -- : Processing by RailsLeaveRequestsController#create as HTML\nI, [2026-12-07T14:28:52.732991 #73209]  INFO -- :   Parameters: {\"employee_id\" => \"1\", \"requested_days\" => \"2\", \"idempotency_key\" => \"model-key-first\"}\nD, [2026-12-07T14:28:52.785733 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (4.3ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:52.836775 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (2.4ms)\u001b[0m  \u001b[1m\u001b[36mBEGIN immediate TRANSACTION\u001b[0m\nD, [2026-12-07T14:28:52.838087 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (4.3ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ? \u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:52.895504 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveRequestRecord Load (0.4ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_requests\".* FROM \"leave_requests\" WHERE \"leave_requests\".\"employee_id\" = ? AND \"leave_requests\".\"request_key\" = ? LIMIT ?\u001b[0m  [[\"employee_id\", 1], [\"request_key\", \"model-key-first\"], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:52.923548 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveRequestRecord Create (0.8ms)\u001b[0m  \u001b[1m\u001b[32mINSERT INTO \"leave_requests\" (\"employee_id\", \"requested_days\", \"request_key\", \"approved_by_id\", \"remaining_after\", \"leave_used_after\") VALUES (?, ?, ?, ?, ?, ?) RETURNING \"id\"\u001b[0m  [[\"employee_id\", 1], [\"requested_days\", 2], [\"request_key\", \"model-key-first\"], [\"approved_by_id\", nil], [\"remaining_after\", nil], [\"leave_used_after\", nil]]\nD, [2026-12-07T14:28:52.965057 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveAuditRecord Create (0.2ms)\u001b[0m  \u001b[1m\u001b[32mINSERT INTO \"leave_audit_logs\" (\"event\", \"actor_id\", \"employee_id\", \"request_id\", \"detail\") VALUES (?, ?, ?, ?, ?) RETURNING \"id\"\u001b[0m  [[\"event\", \"leave_requested\"], [\"actor_id\", 1], [\"employee_id\", 1], [\"request_id\", 1], [\"detail\", nil]]\nD, [2026-12-07T14:28:52.972485 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (0.2ms)\u001b[0m  \u001b[1m\u001b[36mCOMMIT TRANSACTION\u001b[0m\nI, [2026-12-07T14:28:52.980130 #73209]  INFO -- : Completed 201 Created in 244ms (Views: 0.4ms | ActiveRecord: 10.1ms (5 queries, 0 cached) | GC: 4.0ms)\nD, [2026-12-07T14:28:52.995068 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveRequestRecord Load (1.2ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_requests\".* FROM \"leave_requests\" WHERE \"leave_requests\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:53.002433 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (0.5ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\n{\"step\":1,\"operation\":\"create_request\",\"status\":201,\"used\":0,\"request_id\":1,\"effects\":[\"employee_read\",\"transaction_begin\",\"employee_read\",\"request_read\",\"request_insert\",\"audit_insert\",\"transaction_commit\"]}\nD, [2026-12-07T14:28:53.004072 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:53.005075 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveRequestRecord Load (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_requests\".* FROM \"leave_requests\" ORDER BY \"leave_requests\".\"id\" ASC\u001b[0m\nD, [2026-12-07T14:28:53.006934 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveAuditRecord Pluck (0.0ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_audit_logs\".\"event\" FROM \"leave_audit_logs\" ORDER BY \"leave_audit_logs\".\"id\" ASC\u001b[0m\nI, [2026-12-07T14:28:53.008316 #73209]  INFO -- : Started POST \"/leave/requests/1/approve\" for  at 2026-12-07 14:28:53 +0900\nI, [2026-12-07T14:28:53.024730 #73209]  INFO -- : Processing by RailsLeaveRequestsController#approve as HTML\nI, [2026-12-07T14:28:53.024757 #73209]  INFO -- :   Parameters: {\"request_id\" => \"1\"}\nD, [2026-12-07T14:28:53.027335 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveRequestRecord Load (1.8ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_requests\".* FROM \"leave_requests\" WHERE \"leave_requests\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:53.032521 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:53.035222 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (0.1ms)\u001b[0m  \u001b[1m\u001b[36mBEGIN immediate TRANSACTION\u001b[0m\nD, [2026-12-07T14:28:53.035532 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (0.8ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ? \u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:53.045873 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveRequestRecord Load (0.2ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_requests\".* FROM \"leave_requests\" WHERE \"leave_requests\".\"id\" = ? LIMIT ? \u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:53.070745 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Update (0.1ms)\u001b[0m  \u001b[1m\u001b[33mUPDATE \"employees\" SET \"leave_used\" = ? WHERE \"employees\".\"id\" = ?\u001b[0m  [[\"leave_used\", 2], [\"id\", 1]]\nD, [2026-12-07T14:28:53.080738 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveRequestRecord Update (0.1ms)\u001b[0m  \u001b[1m\u001b[33mUPDATE \"leave_requests\" SET \"approved_by_id\" = ?, \"remaining_after\" = ?, \"leave_used_after\" = ? WHERE \"leave_requests\".\"id\" = ?\u001b[0m  [[\"approved_by_id\", 10], [\"remaining_after\", 2], [\"leave_used_after\", 2], [\"id\", 1]]\nD, [2026-12-07T14:28:53.084439 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveAuditRecord Create (0.1ms)\u001b[0m  \u001b[1m\u001b[32mINSERT INTO \"leave_audit_logs\" (\"event\", \"actor_id\", \"employee_id\", \"request_id\", \"detail\") VALUES (?, ?, ?, ?, ?) RETURNING \"id\"\u001b[0m  [[\"event\", \"leave_approved\"], [\"actor_id\", 10], [\"employee_id\", 1], [\"request_id\", 1], [\"detail\", nil]]\nD, [2026-12-07T14:28:53.086084 #73209] DEBUG -- :   \u001b[1m\u001b[36mTRANSACTION (0.1ms)\u001b[0m  \u001b[1m\u001b[36mCOMMIT TRANSACTION\u001b[0m\nI, [2026-12-07T14:28:53.088850 #73209]  INFO -- : Completed 200 OK in 63ms (Views: 0.2ms | ActiveRecord: 3.2ms (7 queries, 0 cached) | GC: 0.0ms)\nD, [2026-12-07T14:28:53.094707 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\n{\"step\":2,\"operation\":\"approve\",\"status\":200,\"used\":2,\"request_id\":1,\"replayed\":false,\"effects\":[\"request_read\",\"employee_read\",\"transaction_begin\",\"employee_read\",\"request_read\",\"employee_update\",\"request_update\",\"audit_insert\",\"transaction_commit\"]}\nD, [2026-12-07T14:28:53.101189 #73209] DEBUG -- :   \u001b[1m\u001b[36mEmployeeRecord Load (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"employees\".* FROM \"employees\" WHERE \"employees\".\"id\" = ? LIMIT ?\u001b[0m  [[\"id\", 1], [\"LIMIT\", 1]]\nD, [2026-12-07T14:28:53.102623 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveRequestRecord Load (0.0ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_requests\".* FROM \"leave_requests\" ORDER BY \"leave_requests\".\"id\" ASC\u001b[0m\nD, [2026-12-07T14:28:53.111084 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveAuditRecord Pluck (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_audit_logs\".\"event\" FROM \"leave_audit_logs\" ORDER BY \"leave_audit_logs\".\"id\" ASC\u001b[0m\nD, [2026-12-07T14:28:53.123161 #73209] DEBUG -- :   \u001b[1m\u001b[36mLeaveAuditRecord Pluck (0.1ms)\u001b[0m  \u001b[1m\u001b[34mSELECT \"leave_audit_logs\".\"event\" FROM \"leave_audit_logs\" ORDER BY \"leave_audit_logs\".\"id\" ASC\u001b[0m\n{\"result\":\"rails_replayed\",\"steps\":2,\"last_status\":200,\"used\":2,\"audit_events\":[\"leave_requested\",\"leave_approved\"],\"runtime_observations\":[{\"operation\":\"create_request\",\"status\":201,\"used\":0,\"request_rows\":[{\"id\":1,\"employee_id\":1,\"requested_days\":2,\"request_key\":\"model-key-first\",\"approved_by_id\":null}],\"approved_request_ids\":[],\"audit_events\":[\"leave_requested\"],\"effects\":[\"employee_read\",\"transaction_begin\",\"employee_read\",\"request_read\",\"request_insert\",\"audit_insert\",\"transaction_commit\"],\"transaction_open\":false},{\"operation\":\"approve\",\"status\":200,\"used\":2,\"request_rows\":[{\"id\":1,\"employee_id\":1,\"requested_days\":2,\"request_key\":\"model-key-first\",\"approved_by_id\":10}],\"approved_request_ids\":[1],\"audit_events\":[\"leave_requested\",\"leave_approved\"],\"effects\":[\"request_read\",\"employee_read\",\"transaction_begin\",\"employee_read\",\"request_read\",\"employee_update\",\"request_update\",\"audit_insert\",\"transaction_commit\"],\"transaction_open\":false}]}\n",
+    "stderr": ""
+  },
+  "regression": {
+    "status": "promoted",
+    "reviewer": "rails-formal-maintainer",
+    "reason": "Synthetic probe invariant (used == 0) regression fixture verifying Quint bounded reduction (4 -> 3 states) and real Rails/SQLite replay",
+    "trace_sha256": "74b66d2feb6fc12ef222b624b236c2d617509545b86702e4ca52c7f4400c7f16",
+    "at": "2026-12-07T05:28:54Z"
+  },
+  "id": "99e3096660d2e3f24644c543"
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_policy_semantics_cases",
+  "variables": {
+    "xs": "Set[int]",
+    "ys": "Set[str]",
+    "n": "int",
+    "b": "bool"
+  },
+  "cases": [
+    {
+      "id": "set_order_is_irrelevant",
+      "expression": "xs == Set(2, 1)",
+      "row": { "xs": "Set(1, 2, 1)" },
+      "expected": true
+    },
+    {
+      "id": "set_duplicates_are_irrelevant",
+      "expression": "xs == Set(1)",
+      "row": { "xs": "Set(1, 1, 1)" },
+      "expected": true
+    },
+    {
+      "id": "set_duplicate_inequality_negative",
+      "expression": "xs != Set(1)",
+      "row": { "xs": "Set(1, 1)" },
+      "expected": false
+    },
+    {
+      "id": "empty_set_equality",
+      "expression": "xs == Set()",
+      "row": { "xs": "Set()" },
+      "expected": true
+    },
+    {
+      "id": "empty_set_vs_nonempty_negative",
+      "expression": "xs == Set()",
+      "row": { "xs": "Set(1)" },
+      "expected": false
+    },
+    {
+      "id": "size_ignores_duplicates",
+      "expression": "xs.size() == 2",
+      "row": { "xs": "Set(1, 1, 2, 2)" },
+      "expected": true
+    },
+    {
+      "id": "string_set_order",
+      "expression": "ys == Set(\"b\", \"a\")",
+      "row": { "ys": "Set(\"a\", \"b\", \"a\")" },
+      "expected": true
+    },
+    {
+      "id": "short_circuit_and",
+      "expression": "false and missing == 1",
+      "row": {},
+      "expected": false
+    },
+    {
+      "id": "short_circuit_or",
+      "expression": "true or missing == 1",
+      "row": {},
+      "expected": true
+    },
+    {
+      "id": "unbound_variable_negative",
+      "expression": "missing == 1",
+      "row": {},
+      "error": "UnboundVariable"
+    },
+    {
+      "id": "type_mismatch_negative",
+      "expression": "n > \"one\"",
+      "row": { "n": "1" },
+      "error": "TypeMismatch"
+    },
+    {
+      "id": "set_scalar_mismatch_is_a_type_error",
+      "expression": "xs == n",
+      "row": { "xs": "Set(1)", "n": "1" },
+      "expected": false,
+      "typing": null
+    }
+  ]
+}

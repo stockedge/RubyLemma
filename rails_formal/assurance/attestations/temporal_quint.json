@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/temporal_quint.json",
+  "artifact_sha256": "e9cb2101f5cfbb0144a81a15339b6fe211eda6598d3ad6ed759110a2ba0c525c",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/temporal_quint.json",
+    "artifact_sha256": "e9cb2101f5cfbb0144a81a15339b6fe211eda6598d3ad6ed759110a2ba0c525c",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/temporal_quint_test.rb",
+    "commit": "70fa8a04af2593a9e927ef5d6862db34fa3d40fd",
+    "exit_code": 0,
+    "input": "test/temporal_quint_test.rb",
+    "input_sha256": "6564cf2eacebce057be1100dd335cb0eccce42d9a1798dbeef751a909e2279f6",
+    "dependencies": {
+      "test/fixtures/quint/async_retry_workflow.qnt": "840eb6fae5e21551901aea248940b3798e917b07ed3021bdaffe9bd054e30ef8",
+      "test/fixtures/spec_views/async_workflow.json": "d4571677ac03cf97d04b67e0ed2f4cf34a950f8a7a6ab3a565560a0aecaeb0c2",
+      "lib/rails_formal/semantic_diff.rb": "f092f57911a8e28b77fae3ef9d8ef792ec1d15995dd8a0778a43b496c5920c6f",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 2,
+      "assertions": 19,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "8AR1L+GZd8aVr+du3YKQtwfrPBVKeqkO+ACumdVbBpINjCAMV/OU/oHHDRbq53QbXnQosCI/Rk2xAusa7Qd/Bw=="
+}

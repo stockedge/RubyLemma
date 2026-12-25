@@ -1,0 +1,30 @@
+import ML50.Lua
+open ML50.ExtendedIR.Lua
+
+def label143 : Verdict → String
+  | .shape => "shape"
+  | .hole => "hole"
+  | .wrongType => "wrongType"
+  | .disabled => "disabled"
+  | .below => "below"
+  | .allowed => "allowed"
+
+def observe143 (r : Row) : IO Unit := do
+  let result := decideRow r
+  let (yes, reason, amount) := result
+  let value := (amount.map toString).getD "nil"
+  let some (.flag first) := (returns result).head? | throw (IO.userError "single")
+  IO.println s!"{(returns result).length} {yes} {label143 reason} {value} {first}"
+
+def run143 : IO Unit := do
+  observe143 ⟨false,.nil,.nil,.nil⟩
+  observe143 ⟨false,.flag true,.integer 1,.integer 1⟩
+  let flags : List Value := [.nil,.flag false,.flag true,.integer 0,.floating,.text]
+  let values : List Value := [.nil,.flag false,.text,.floating,.integer Int64.minValue,
+    .integer (-1),.integer 0,.integer 1,.integer Int64.maxValue]
+  for e in flags do
+    for a in values do
+      for b in values do
+        observe143 ⟨true,e,a,b⟩
+
+#eval run143

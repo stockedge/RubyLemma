@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_g4_review",
+  "schema": "rails_formal_g4_review",
+  "reviewer": {
+    "identity": "independent-g4-reviewer-34",
+    "role": "Independent final G4 reviewer for issue #34; did not implement the fix and did not modify implementation, contracts, resolution, audit, or the existing g4_review.json.",
+    "worktree": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+    "branch": "agent/g4-review-34"
+  },
+  "base_commit": "cca7b63aa8489c98ca56bfc010d7661287ba80bc",
+  "reviewed_merge_commit": "2cde49ce53e7ad203d2005b10ef109d6c3eaba31",
+  "fix_commits": [
+    "1c346a8 fix(pbt): classify timeout after rejected last candidate",
+    "566e16a chore(assurance): rebind #34 evidence after the wall-clock fix"
+  ],
+  "previous_review": "rails_formal/assurance/g4_review_34.json at commit dc907e122a83ca1b2a6bd6e543a8858e5118b608",
+  "reviewed_at": "2026-12-12T14:41:18Z",
+  "verdict": "verified",
+  "scope": {
+    "issues": [
+      34
+    ],
+    "criteria_per_issue": 14,
+    "condition_ids": "C1-C4, R1-R5, G1-G5",
+    "method": "Merged current main cca7b63 into the review branch; re-read the live issue, the previous rejection, the deadline-fallthrough diff, and the G1/G3 rebind; re-ran the full issue suite, portfolio suite, assurance check, G1 matrix, G2 old-commit reproduction, G5 sync gate, Lean build and Lean audit; independently repeated the 3x30x30, 2x200x200, budget=1/limit=1, and timeout=0.001 cases; re-executed the exact previous timeout-tail scenarios (slow target and slow PRE); checked current test/lib/Lean hashes against the rebinding evidence; ran an 80-case nested-contract smoke check."
+  },
+  "environment": {
+    "ruby": "3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x64-mingw-ucrt] at C:/Ruby34-x64/bin/ruby.exe",
+    "lean": "4.36.0",
+    "lake": "5.0.0-src+611c117",
+    "z3": "4.13.0 at C:HOME/tools/z3/z3-4.13.0-x64-win/bin/z3.exe",
+    "quint": "0.35.0 at C:HOME/orca/lean-ruby-transpiler/tools/quint/node_modules/.bin/quint.cmd",
+    "bundle_gemfile": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34/rails_example/Gemfile",
+    "rubylib": "C:/Ruby34-x64/lib/ruby/gems/3.4.0/gems/sqlite3-2.6.0/lib",
+    "postgres_dsn": "[REDACTED]",
+    "provided_artifacts": ".lake and vendor/ruby-lean build outputs were provided with the worktree; git status --porcelain was empty at the merge commit. Official suite results are from isolated sequential runs."
+  },
+  "commands": [
+    {
+      "id": "pbt",
+      "issue": 34,
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/pbt_strengthened_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "env": "QUINT_BIN, Z3_BIN, BUNDLE_GEMFILE, RUBYLIB, RAILS_FORMAL_POSTGRES_DSN set as in environment",
+      "result": "31 runs, 510 assertions, 0 failures, 0 errors, 0 skips (Minitest seed 45865, 33.01s)",
+      "note": "Includes the new test_wall_clock_timeout_after_a_rejected_last_candidate_is_not_local_minimum, the lazy/bounded candidate tests, large nested cases, budget=1/limit=1, timeout=0.001, and the previous ordered/nested/measure regressions."
+    },
+    {
+      "id": "portfolio",
+      "issue": 34,
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/verification_portfolio_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "env": "QUINT_BIN, Z3_BIN, BUNDLE_GEMFILE, RUBYLIB, RAILS_FORMAL_POSTGRES_DSN set as in environment",
+      "result": "44 runs, 470 assertions, 0 failures, 0 errors, 0 skips (Minitest seed 63501, 126.10s)",
+      "note": "Ordered-array/nested generation, shrink, normal-RSpec replay, contract rejection, and real Quint-backed tests all pass with no skips."
+    },
+    {
+      "id": "assurance-check",
+      "issue": 34,
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w tools/assurance.rb check",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "env": "QUINT_BIN, Z3_BIN, BUNDLE_GEMFILE, RUBYLIB set as in environment",
+      "result": "Exit 0: '63 issues / 645 criteria validated'; snapshot captured 2026-12-12T09:12:14Z, pages=1, complete=true, age=5.36h; close eligibility mode=offline eligible=0 close_allowed=0 blocked=63.",
+      "note": "No stale issue-34 evidence is reported."
+    },
+    {
+      "id": "g1-matrix",
+      "issue": 34,
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/g_gate_matrix_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "env": "QUINT_BIN, QUINT_CLI_WSL, VEIL_WSL_PATH, VEIL_WSL_HOME, Z3_BIN, BUNDLE_GEMFILE, RUBYLIB, RAILS_FORMAL_POSTGRES_DSN set as in environment",
+      "result": "Exit 0: 10 runs, 2729 assertions, 0 failures, 0 errors, 0 skips (Minitest seed 3234, 80.78s)",
+      "note": "The G4-aware matrix verifies every condition binding. 34.R1/G1/G3 evidence points at run commit 1c346a8 and current input hashes. 34.G4 remains not_run because #34 is still in AssuranceGateMatrix::REJECTED_G4; this is a ledger rebind step for the parent after a verified verdict, not a semantic failure."
+    },
+    {
+      "id": "g2-old-commit",
+      "issue": 34,
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/g_gate_old_commit_repro_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "env": "QUINT_BIN, Z3_BIN, BUNDLE_GEMFILE, RUBYLIB set as in environment",
+      "result": "10 runs, 130 assertions, 0 failures, 0 errors, 0 skips (Minitest seed 50340, 135.95s)",
+      "note": "Detached 2a7f3fa8 and a539f5e worktrees reproduce the old 0/-1 non-termination under external timeout; the current regression terminates and the strict-measure mutation is killed."
+    },
+    {
+      "id": "g5-sync",
+      "issue": 34,
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/g_gate_sync_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "env": "QUINT_BIN, Z3_BIN, BUNDLE_GEMFILE, RUBYLIB set as in environment",
+      "result": "5 runs, 425 assertions, 0 failures, 0 errors, 0 skips (Minitest seed 27914, 0.70s)",
+      "note": "Offline snapshot/catalog/contracts/resolution consistency gate; no GitHub write and no close eligibility claimed."
+    },
+    {
+      "id": "lake-build",
+      "issue": 34,
+      "command": "lake build --wfail",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Build completed successfully (266 jobs).",
+      "note": "Rails.PbtShrinkTermination is imported by Rails.lean and compiled."
+    },
+    {
+      "id": "lean-audit",
+      "issue": 34,
+      "command": "lake env lean test/verify_proofs.lean",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Required audit-root imports verified: [Rails.PolicyExpression]; Verified 906 user-written theorems (+ 5679 compiler-generated lemmas) use only [propext, Classical.choice, Quot.sound].",
+      "note": "Exit 0; no sorryAx."
+    },
+    {
+      "id": "lean-pbt-axioms",
+      "issue": 34,
+      "command": "lake env lean <review check file importing Rails.PbtShrinkTermination with #check/#print axioms>",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Exit 0. intMeasure : Int -> Nat; measure : Scalar -> Nat; adopted_candidate_decreases, adopted_bool_candidate_decreases, removed_set_item_decreases, shorter_string_decreases, removed_array_element_decreases, shrunk_array_item_decreases, shrunk_object_field_decreases, decreasing_sequence_bounded, no_infinite_decreasing, ShrinkStep, runFuel, runFuel_measure_bound, accepted_steps_bounded all type-check. Axioms: adopted_candidate_decreases, adopted_bool_candidate_decreases, shrunk_object_field_decreases none; shrunk_array_item_decreases [propext]; the remaining structural/well-founded theorems [propext, Quot.sound]. No sorryAx.",
+      "note": "The Lean proof is unchanged by the deadline fix and remains valid; the wall-clock guard is a Ruby execution concern, not a theorem claim."
+    },
+    {
+      "id": "live-issue",
+      "issue": 34,
+      "command": "gh api repos/stockedge/lean-ruby-transpiler/issues/34; RailsFormal::AssuranceSync.body_sha256 live body vs github_issue_state.json",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Live state OPEN, updated 2026-12-11T13:02:07Z, revision I_kwDOWFSSGM8AAAABmZmWBg@2026-12-11T13:02:07Z; live body sha256 6639880d23ddc2600e6c36d4849f607d5d5513f8375e09a7fb4da598f1b73bf2 equals the snapshot body_sha256. 14 condition IDs present.",
+      "note": "No close/reopen write was performed."
+    },
+    {
+      "id": "large-3x30x30",
+      "issue": 34,
+      "command": "Reviewer harness g4-34-boundary-blowup.rb: 3 nested ordered arrays, min_items=max_items=30, items integer 0..9; constant POST violation; seed 1, trials 1, min_tested 1; default shrink_timeout_seconds=2.0; external timeout 20s",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Completed in 2.613s total; shrink_elapsed_seconds 2.05522; report status 'incomplete'; counterexample_status 'confirmed_incomplete'; timed_out=true; budget_exhausted=true; candidate_limit_exhausted=false; stop_reason 'wall_clock_timeout'; minimality 'budget_exhausted_not_known_local_minimum'; failure_status 'incomplete'; reproduced=true; 19 accepted, 20 reexecuted, 739 candidates. No external kill.",
+      "note": "Large nested shrink returns promptly with explicit incomplete/timeout classification."
+    },
+    {
+      "id": "large-2x200x200",
+      "issue": 34,
+      "command": "Reviewer harness g4-34-boundary-blowup.rb: 2 nested ordered arrays, min_items=max_items=200, items integer 0..9; constant POST violation; default 2.0s shrink timeout; external timeout 20s",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Completed in 2.618s total; shrink_elapsed_seconds 2.070001; report status 'incomplete'; timed_out=true; budget_exhausted=true; stop_reason 'wall_clock_timeout'; minimality 'budget_exhausted_not_known_local_minimum'; failure_status 'incomplete'; reproduced=true; 8 accepted, 9 reexecuted, 1647 candidates. No external kill.",
+      "note": "The previous multi-minute materialization case is bounded by the wall clock."
+    },
+    {
+      "id": "budget-limit-1",
+      "issue": 34,
+      "command": "Reviewer harness g4-34-boundary-blowup.rb: 3x30x30 nested ordered array; shrink_budget=1; shrink_candidate_limit=1; shrink_timeout_seconds=10; external timeout 20s",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Completed in 0.527s total; shrink_elapsed_seconds 0.040047; report status 'incomplete'; timed_out=false; candidate_limit_exhausted=true; budget_exhausted=true; stop_reason 'candidate_limit_reached'; minimality 'budget_exhausted_not_known_local_minimum'; failure_status 'incomplete'; reproduced=true; 0 accepted, 1 reexecuted (final replay), 1 candidate.",
+      "note": "Candidate enumeration is capped before materialization and the outcome is explicitly incomplete."
+    },
+    {
+      "id": "timeout-0.001",
+      "issue": 34,
+      "command": "Reviewer harness g4-34-boundary-blowup.rb: 3x30x30 nested ordered array; shrink_timeout_seconds=0.001; external timeout 20s",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Completed in 0.545s total; shrink_elapsed_seconds 0.047992; report status 'incomplete'; timed_out=true; budget_exhausted=true; candidate_limit_exhausted=false; stop_reason 'wall_clock_timeout'; minimality 'budget_exhausted_not_known_local_minimum'; failure_status 'incomplete'; reproduced=true; 0 accepted, 1 reexecuted (final replay), 0 candidates.",
+      "note": "A near-zero timeout is explicit and not reported as local minimum."
+    },
+    {
+      "id": "timeout-tail-exact",
+      "issue": 34,
+      "command": "Reviewer harness g4-34-timeout-tail-nohistory.rb: enum values [a,b], seed 1 so initial/boundary value is b, enum_limit=1 so no separate satisfiability witness is added; shrink_timeout_seconds=0.5; target raises ArgumentError for b but sleeps 1.0s and raises RuntimeError for the only shrink candidate a",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Report status 'incomplete'; counterexample_status 'confirmed_incomplete'; failure_status 'incomplete'; reproduced=true; stop_reason 'wall_clock_timeout'; timed_out=true; budget_exhausted=true; candidate_limit_exhausted=false; minimality 'budget_exhausted_not_known_local_minimum'; shrink_elapsed_seconds=1.01131; rejected_signature=1; accepted=0. The 0.5s timeout was exceeded during the rejected last candidate and is explicitly classified.",
+      "note": "This is the exact previous blocker. The fallthrough now checks monotonic_now >= deadline before local_minimum (lib/rails_formal/verification_portfolio.rb:1018-1029)."
+    },
+    {
+      "id": "timeout-tail-default-history",
+      "issue": 34,
+      "command": "Reviewer harness g4-34-timeout-tail.rb: same enum/seed/target but default enum_limit, so finite satisfiability enumeration also adds a separate reproduced failure for a",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "The timed-out b failure has failure_status 'incomplete', stop_reason 'wall_clock_timeout', timed_out=true, minimality 'budget_exhausted_not_known_local_minimum', shrink_elapsed_seconds=1.002882, rejected_signature=1. Report-level status is 'failed'/'confirmed' because the separate a input is itself a reproduced counterexample; this is not a local-minimum claim for the timed-out shrink.",
+      "note": "The failure-level classification is correct. Report-level failed is correct when another independent reproduced failure exists; the no-history variant above shows report-level incomplete for the exact one-failure scenario."
+    },
+    {
+      "id": "timeout-tail-slow-precondition",
+      "issue": 34,
+      "command": "Reviewer harness g4-34-timeout-pre.rb: enum [a,b], seed 1 -> initial b; precondition sleeps 1.0s and returns false for candidate a; shrink_timeout_seconds=0.5; target always raises the original ArgumentError",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "Report status 'incomplete'; counterexample_status 'confirmed_incomplete'; failure_status 'incomplete'; reproduced=true; stop_reason 'wall_clock_timeout'; timed_out=true; budget_exhausted=true; minimality 'budget_exhausted_not_known_local_minimum'; shrink_elapsed_seconds=1.001851; rejected_pre=1; accepted=0.",
+      "note": "The same classification holds when the deadline is crossed inside the shrinker's own PRE validation, not only in an external target."
+    },
+    {
+      "id": "nested-fuzz",
+      "issue": 34,
+      "command": "Reviewer harness g4-34-fuzz-smoke.rb: 80 random small contracts (depth 1-3; arrays/objects/scalars/sets/strings; random required/optional fields and uniqueness), constant POST violation",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "80 cases, 0 problems. Every completed shrink had reproduced=true, final_violation equal to the original violation, a strictly decreasing measure_trace, an accepted final input, and measure(final) equal to the last trace entry.",
+      "note": "Value-level R1 semantics remain correct on small nested contracts."
+    },
+    {
+      "id": "current-hashes",
+      "issue": 34,
+      "command": "Ruby Digest::SHA256.file over the current test/lib/Lean inputs; comparison with resolution evidence and runs/local artifacts",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review-34",
+      "result": "test/pbt_strengthened_test.rb fc1ea2b239e9e350116b85e61894a7e53e8cd223bafcb0e07695013cf936bb15; test/verification_portfolio_test.rb 1bf1df4f0fc9c6c392e38998ee629f58ca4fb53e5049933687ee61693524a83d; test/g_gate_matrix_test.rb 2b04c768c27436821faef22b20a49ddd0f231d12bafe5064ca2de3bd86934fce; lib/rails_formal/verification_portfolio.rb f4c8135b58699ce9a9e6a33d044b4e07ec3d01c95b18278fa9a2d2226cb0e519; Rails/PbtShrinkTermination.lean a6fab9569d164e33d0aca3b05059ab48aa9003dcd57dcab619c19fbb4e4a74ac. All equal the resolution evidence input_sha256/dependency hashes (run commit 1c346a8, included in cca7b63).",
+      "note": "The recorded run commit is 1c346a8, the fix commit; current main cca7b63 merges it. The evidence is not stale."
+    }
+  ],
+  "issues": [
+    {
+      "number": 34,
+      "title": "Generated Ruby/RSpec property-based testing",
+      "verdict": "verified",
+      "criteria": [
+        {
+          "id": "34.C1",
+          "verdict": "verified",
+          "reason": "The generator emits executable Ruby properties from PRE/POST/invariants and the strengthened suite executes them with real targets. 31/510/0/0/0 and 44/470/0/0/0; no skip/timeout/unknown is counted as a pass.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "test/pbt_strengthened_test.rb",
+            "test/verification_portfolio_test.rb"
+          ]
+        },
+        {
+          "id": "34.C2",
+          "verdict": "verified",
+          "reason": "Ordered arrays remain distinct from integer_set; nested arrays/objects retain separate generation/validation/measure/candidate paths; DB constraints and associations apply; boundary/enumeration/seed/shrinker coverage is present. Lazy enumeration preserves candidate semantics and bounds large nested materialization.",
+          "evidence": [
+            "lib/rails_formal/verification_portfolio.rb:311-315,515-590,616-661,714-759,783-905,1011-1215",
+            "cmd:portfolio",
+            "cmd:nested-fuzz"
+          ]
+        },
+        {
+          "id": "34.C3",
+          "verdict": "verified",
+          "reason": "Nil/empty/duplicate/huge-integer/exception/rejection coverage remains green; malformed nested schemas are rejected; the 80-case randomized smoke run found no value-level anomaly.",
+          "evidence": [
+            "test/verification_portfolio_test.rb",
+            "test/pbt_strengthened_test.rb",
+            "cmd:pbt",
+            "cmd:nested-fuzz"
+          ]
+        },
+        {
+          "id": "34.C4",
+          "verdict": "verified",
+          "reason": "Minimized failures are saved with independent postcondition expectations and replayable normal RSpec; target/spec/generator hashes, seed, original/final inputs, actuals, signatures, and shrink process are recorded. The portfolio suite passes 44/470/0/0/0.",
+          "evidence": [
+            "lib/rails_formal/verification_portfolio.rb:1524-1682",
+            "test/pbt_strengthened_test.rb",
+            "test/verification_portfolio_test.rb",
+            "cmd:portfolio"
+          ]
+        },
+        {
+          "id": "34.R1",
+          "verdict": "verified",
+          "reason": "The previous wall-clock tail defect is fixed. Candidate generation is lazy and bounded; large 3x30x30 and 2x200x200 cases return in about 2.6s with explicit wall_clock_timeout/incomplete; budget=1/limit=1 returns in 0.527s with candidate_limit_reached/incomplete; timeout=0.001 returns in 0.545s with wall_clock_timeout/incomplete. The exact previous blocker (enum [a,b], initial b, timeout 0.5s, candidate a sleeps 1.0s then is rejected) now reports report status incomplete/confirmed_incomplete, failure_status incomplete, stop_reason wall_clock_timeout, timed_out=true, minimality budget_exhausted_not_known_local_minimum. The slow-PRE variant does the same. The fallthrough at lib/rails_formal/verification_portfolio.rb:1018-1029 checks monotonic_now >= deadline before local_minimum. Value-level strict measure, domain/PRE/DB, signature preservation, visited set, and final replay remain verified.",
+          "evidence": [
+            "lib/rails_formal/verification_portfolio.rb:783-905,913-1062",
+            "cmd:timeout-tail-exact",
+            "cmd:timeout-tail-slow-precondition",
+            "cmd:large-3x30x30",
+            "cmd:large-2x200x200",
+            "cmd:budget-limit-1",
+            "cmd:timeout-0.001",
+            "cmd:nested-fuzz"
+          ]
+        },
+        {
+          "id": "34.R2",
+          "verdict": "verified",
+          "reason": "The Lean well-founded measure proof is unchanged and valid: theorem types and axiom closures were independently printed (no sorryAx; propext/Quot.sound, Classical.choice at audit root), and the Ruby measure table agrees. Budget-exhausted, candidate-limit, and wall-clock outcomes are now explicit incomplete and are not claimed as local minima.",
+          "evidence": [
+            "Rails/PbtShrinkTermination.lean:37-48,83-101,104-121,127-156",
+            "cmd:lean-pbt-axioms",
+            "cmd:lean-audit",
+            "test/pbt_strengthened_test.rb: test_lean_termination_proof_checks, test_ruby_measure_agrees_with_the_lean_scalar_measure_table, test_wall_clock_timeout_after_a_rejected_last_candidate_is_not_local_minimum",
+            "cmd:large-3x30x30",
+            "cmd:budget-limit-1"
+          ]
+        },
+        {
+          "id": "34.R3",
+          "verdict": "verified",
+          "reason": "The 0/-1, negative-only, huge-integer, set/string/DB, ordered-array, and nested regressions remain green in the 31/510/0/0/0 run; the large cases assert finite prompt return with explicit incomplete status; the old-commit 0/-1 non-termination is still reproduced under external timeout by G2. The new timeout-tail regression is part of the 31-run suite.",
+          "evidence": [
+            "test/pbt_strengthened_test.rb",
+            "cmd:pbt",
+            "cmd:large-3x30x30",
+            "cmd:large-2x200x200",
+            "cmd:budget-limit-1",
+            "cmd:timeout-0.001",
+            "cmd:g2-old-commit"
+          ]
+        },
+        {
+          "id": "34.R4",
+          "verdict": "verified",
+          "reason": "Generated reports and normal RSpec regressions record independent expected values, seed, final input/actual, violation signature, target/generator/spec hashes, and shrink process/budget/stop reason; non-reproduced or drifted artifacts are refused. The portfolio suite includes nested replay and drift checks with 0 skips.",
+          "evidence": [
+            "lib/rails_formal/verification_portfolio.rb:1388-1414,1524-1682",
+            "test/pbt_strengthened_test.rb",
+            "test/verification_portfolio_test.rb",
+            "cmd:portfolio"
+          ]
+        },
+        {
+          "id": "34.R5",
+          "verdict": "verified",
+          "reason": "The same generator integrates #54 zero-sample diagnosis, finite-enumeration UNSAT, solver timeout/unsupported/unknown, and the #63 termination/re-execution conditions; the strict-measure mutation is killed. The new budget tests use the same generator and regression surface.",
+          "evidence": [
+            "test/pbt_strengthened_test.rb",
+            "cmd:pbt",
+            "cmd:g2-old-commit"
+          ]
+        },
+        {
+          "id": "34.G1",
+          "verdict": "verified",
+          "reason": "The G1 rebind is effective: tools/assurance.rb check exits 0 with 63 issues/645 criteria and no stale issue-34 evidence; test/g_gate_matrix_test.rb exits 0 with 10 runs/2729 assertions; 34.R1/G1/G3 evidence hashes match the current test/lib/Lean files (test fc1ea2..., verification 1bf1df..., matrix 2b04c7..., lib f4c813..., Lean a6fab9...). The recorded run commit 1c346a8 is included in current main cca7b63 with identical input/dependency hashes.",
+          "evidence": [
+            "cmd:assurance-check",
+            "cmd:g1-matrix",
+            "cmd:current-hashes",
+            "rails_formal/assurance/resolution.json E34-R-pbt/E34-1/E34-G1/E34-G3",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "34.G2",
+          "verdict": "verified",
+          "reason": "The neutral old-commit reproduction detects the old 0/-1 non-termination with an external timeout, runs the current rejecting regression, and kills the strict-measure mutation; 10 runs/130 assertions/0 failures/0 errors/0 skips.",
+          "evidence": [
+            "cmd:g2-old-commit",
+            "test/g_gate_old_commit_repro_test.rb"
+          ]
+        },
+        {
+          "id": "34.G3",
+          "verdict": "verified",
+          "reason": "All required issue tests, real Quint/Z3/Lean tooling, Lean audit, assurance check, and G1 matrix were re-executed at the merged review tree with 0 failures/errors/skips; the clean evidence hashes match the current inputs and reruns. The merge commit is 2cde49c (main cca7b63 plus this review artifact), and the source worktree had no uncommitted changes. Boundary: the provided prebuilt .lake/vendor outputs were used rather than a fresh exported build, and the recorded run commit is 1c346a8 (the fix commit) rather than the merge commit; content hashes match.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:assurance-check",
+            "cmd:g1-matrix",
+            "cmd:lake-build",
+            "cmd:lean-audit",
+            "cmd:current-hashes"
+          ]
+        },
+        {
+          "id": "34.G4",
+          "verdict": "verified",
+          "reason": "The independent final review re-executed the issue tests, adversarial timeout-tail cases, large nested cases, evidence checks, and Lean proof. All 14 issue criteria pass; the previous R1 wall-clock classification blocker is closed. 34.G4 remains not_run in the checked-in matrix only because #34 is still listed in AssuranceGateMatrix::REJECTED_G4; the parent must rebind this verified review to move it out of that rejection list before close. This is a ledger rebind step, not a remaining semantic condition.",
+          "evidence": [
+            "this review artifact",
+            "cmd:pbt",
+            "cmd:timeout-tail-exact",
+            "cmd:timeout-tail-slow-precondition",
+            "cmd:g1-matrix",
+            "cmd:lean-audit"
+          ]
+        },
+        {
+          "id": "34.G5",
+          "verdict": "verified",
+          "reason": "The live issue body/state/revision matches the snapshot (OPEN; body sha256 6639880d...; revision I_kwDOWFSSGM8AAAABmZmWBg@2026-12-11T13:02:07Z), and the offline sync gate passes 5 runs/425 assertions/0 skips. Assurance check reports the snapshot complete and correctly keeps close eligibility at 0 while G4 is still not_run. After this verified review is rebound as G4 tested, the gate can become close-eligible; no GitHub write or close was performed.",
+          "evidence": [
+            "cmd:live-issue",
+            "cmd:g5-sync",
+            "cmd:assurance-check"
+          ]
+        }
+      ],
+      "blockers": []
+    }
+  ],
+  "residual_boundaries": [
+    "The official suite results are isolated sequential runs. The large-case test asserts total elapsed <5.0s while the implementation's shrink timeout is 2.0s; under CPU contention this timing assertion can exceed its bound even though the deadline classification remains correct. This is a test-load sensitivity, not an observed semantic failure.",
+    "The timeout-tail reproductions use temporary reviewer harnesses outside the repository. The exact contracts, target/precondition behavior, and observed fields are recorded in cmd:timeout-tail-exact, cmd:timeout-tail-default-history, and cmd:timeout-tail-slow-precondition.",
+    "The target-slow case with the default enum limit also generates a separate satisfiability witness a, which is itself a reproduced counterexample, so the report-level status is failed/confirmed. The timed-out b failure is correctly incomplete/wall_clock_timeout; the no-history variant (enum_limit=1) and the slow-PRE variant show report-level incomplete when no separate confirmed failure exists.",
+    "The clean G1/G3 evidence was recorded at fix commit 1c346a8, which is included in current main cca7b63; current test/lib/Lean hashes match the evidence exactly. A fresh exported checkout was not created; the provided prebuilt .lake/vendor outputs were used.",
+    "34.G4 remains not_run in the checked-in G4-aware matrix because #34 is still in AssuranceGateMatrix::REJECTED_G4. The parent must rebind this verified review as G4 tested before close; otherwise the close gate cannot become eligible.",
+    "The Lean proof models the well-founded measure and fuel/step bound; it does not model wall-clock scheduling. The deadline classification is a Ruby execution guard now verified by the new regression and the adversarial tail cases; no global minimality is claimed."
+  ],
+  "integrity_risks": [
+    "The large-case timing assertion is load-sensitive. An earlier concurrent run of pbt_strengthened_test.rb and verification_portfolio_test.rb produced a 3x30x30 total of 6.638s and a Windows temp-directory EACCES; the isolated prescribed runs pass. CI should run these suites without such contention or relax only the test's wall-clock margin, not the implementation deadline.",
+    "The G1/G3 evidence run commit is 1c346a8, the fix commit, not the cca7b63 merge commit. Current input/dependency hashes match and both assurance check and the matrix verifier pass; a stricter commit-identity gate would require a fresh run at the merge commit.",
+    "The G4-aware matrix intentionally keeps #34 in REJECTED_G4 until a verified review is rebound. This review is verified, so the parent's rebind must remove #34 from that list and bind the document plus test evidence; until then close eligibility remains conservatively zero."
+  ]
+}

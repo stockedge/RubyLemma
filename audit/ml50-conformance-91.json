@@ -1,0 +1,5534 @@
+{
+  "issue": 91,
+  "criteria": [
+    "#91.C1",
+    "#91.C2",
+    "#91.C3",
+    "#91.C4"
+  ],
+  "revision": "d2adaa1e8cbc71ec3470023373bca4f0df962fe3",
+  "command": "ruby tools/ml50_conformance.rb suite",
+  "scope": "Registered unit/qty integer fixtures only. The 100 generated trials are additional to the boundary corpus.",
+  "registered_suite_passed": true,
+  "unsupported": [
+    "r",
+    "delphi_object_pascal",
+    "scratch",
+    "php",
+    "swift",
+    "cobol",
+    "ada",
+    "classic_visual_basic",
+    "objective_c",
+    "sas",
+    "matlab",
+    "julia",
+    "pl_sql",
+    "ocaml",
+    "transact_sql",
+    "labview",
+    "dart",
+    "caml",
+    "gml",
+    "vhdl",
+    "prolog",
+    "abap",
+    "powershell",
+    "lisp",
+    "zig",
+    "d",
+    "c_shell",
+    "xpp",
+    "ladder_logic",
+    "haskell",
+    "foxpro"
+  ],
+  "assumptions": [
+    "Trusted fixtures and local compilers",
+    "Short-lived process isolation only",
+    "No Lean equivalence or signed CI attestation",
+    "Shrinking searches a finite candidate set"
+  ],
+  "sha256": {
+    "tools/ml50_conformance.rb": "0890c4dfd865b230631383c80c8c11731092d81c2f49b8ac4215b5cc7af70fe5",
+    "lib/ml50/conformance.rb": "9397559d1e651cfa3c73a4b2521fd9db77777519611946a9deb1d301486cb6d2",
+    "lib/ml50/native_batch.rb": "f4ae38a2b8664b79ad994a275d9489e5d43cbd7143c883b45b5f79896c7a04de",
+    "lib/ml50/assurance.rb": "e19952e447a82d0f6f95ce21839a742a5c0166f24a12417c0c9b4c0b67c50fa8",
+    "lib/ml50/guarded_roundtrip.rb": "5a395a51139e1fcd5eaa87490b4111b5805748f6742d8f7e52223deba3128818",
+    "lib/ml50/kotlin_runtime.rb": "4e376b033436890eedb599cdc591213c38efec0e65eaabcabd57665796180bd0",
+    "adapters/ml50/kotlin/packages.sha256": "3a6dcf3eeeb9ca900d6dc0a9891c27faf13ff91b03fdc95c3c3a7c9fd4f14892",
+    "lib/ml50/jvm_runtime.rb": "5fd41e0ba0d812a4dec2513ba4672b801d38afd85f47aeed5e925d482f006594",
+    "adapters/ml50/scala/packages.sha256": "3354c038910d6098472f6e6c0566b3e0d109b824af8c9273d505a3c6c7021aa9",
+    "lib/ml50/adapters.rb": "76756789f03605a3ff9d53511836ece0148e251f383ed1341d2f6c65481170fc",
+    "lib/ml50/adapter_sdk.rb": "77f3879598da60636aedca865f7d075c18a1b82ad4c38d9cf6c496bf0a8c5bdf",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "lib/ml50/profile_probe.rb": "d7584cdf360f98684c119950c168a1d2deb23c6a6dbab6a80ee7740d4a4354ac"
+  },
+  "reports": [
+    {
+      "language": "python",
+      "profile_id": "python_3_12",
+      "ir_sha256": "69e142cb44c2a7d83110b8849595702721a78c8fb2a92944299e4286dea80776",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "295789670467e2609cf2c9cdbf15edb5cf030260b128537d8105fb572d55e5c4",
+          "commands": [
+            {
+              "argv": [
+                "python.exe",
+                "-I",
+                "batch.py"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "d36b4ac2338231bbf0c5d4728f9fa60b171160a66c965df3c38acde3edb90d00",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "7acbd7ac9fd71d13b765251237dddacb31b9aeeec821c5739e7e3d393b290960",
+          "commands": [
+            {
+              "argv": [
+                "python.exe",
+                "-I",
+                "batch.py"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "6d500bd4cc9bc459b91a2f96eb82a86ef63ad44f3f502200f7ce1dd51be38434",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "91ede3e72f0fed09fb270ad492170e40fddc605115479cc2bc6acacb97de24c7",
+          "commands": [
+            {
+              "argv": [
+                "python.exe",
+                "-I",
+                "batch.py"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "7232611f2f2bd991a078b1f4859ea2a53937cf5824fa956b945b4e9463e3f074",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "aa66befe0b89bca476e68c207e7a11d7dbd71e74d222bba274fb63f0aeb77228",
+          "commands": [
+            {
+              "argv": [
+                "python.exe",
+                "-I",
+                "batch.py"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "87ba7cbe8f1656660b1768673cbb00a333b54ded0792ccf5ee4f6c4ce6fceca5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "dd797373eded24e36209c418760a3717ce66e196fa6d51d9eafca93a06f8012d",
+          "commands": [
+            {
+              "argv": [
+                "python.exe",
+                "-I",
+                "batch.py"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "dd140c950a2d4f8c8267b01819ea62eb1adf1448fefa4f49ba486d0546e46c96",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "unit * qty if (unit <= 100 and qty <= 50) else 0",
+        "emitted": "((unit * qty) if ((unit <= 100) and (qty <= 50)) else 0)",
+        "operator": "((unit + qty) if ((unit <= 100) and (qty <= 50)) else 0)",
+        "branch": "((unit * qty) if ((unit < 100) and (qty <= 50)) else 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "9577628cf0cc1b8d16117bbb73a687554df5968d82dd741398ae22592b421889",
+          "expected_sha256": "9577628cf0cc1b8d16117bbb73a687554df5968d82dd741398ae22592b421889",
+          "command": "ruby tools/ml50_conformance.rb replay python operator 0 1 9577628cf0cc1b8d16117bbb73a687554df5968d82dd741398ae22592b421889",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "3ac4ddcc4bbb9a4d9b4590e8821f30262117c1761cb2d1e4ad16863782d80885",
+          "expected_sha256": "3ac4ddcc4bbb9a4d9b4590e8821f30262117c1761cb2d1e4ad16863782d80885",
+          "command": "ruby tools/ml50_conformance.rb replay python branch 100 1 3ac4ddcc4bbb9a4d9b4590e8821f30262117c1761cb2d1e4ad16863782d80885",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "((unit * qty) if ((unit <= 100) and (qty <= 50)) else 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "Python 3.12.10"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "c",
+      "profile_id": "c_17",
+      "ir_sha256": "67f92feea712876b0ec63c2bb4bfca57e547dcf6f3fefce31ca2bc1bc69a5460",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "8477f4276f5ea0fd3f9e64efcad09eedf5a3c08d795ed2bd398a2ef5c888e825",
+          "commands": [
+            {
+              "argv": [
+                "gcc",
+                "-std=c17",
+                "-O2",
+                "batch.c",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "798ada0bdc08a9ca0fe7ddbe977b6dedd7178dc823c3d34c75fffe311337614a",
+          "commands": [
+            {
+              "argv": [
+                "gcc",
+                "-std=c17",
+                "-O2",
+                "batch.c",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "0e044220a952364fd0d56dd3ebcd4779777093a969b8d9147c60e3ea6e7dbe63",
+          "commands": [
+            {
+              "argv": [
+                "gcc",
+                "-std=c17",
+                "-O2",
+                "batch.c",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "d76274973403801c7ab8880317f00bf46c624dcb94c1d135fe76510cfa83a5fb",
+          "commands": [
+            {
+              "argv": [
+                "gcc",
+                "-std=c17",
+                "-O2",
+                "batch.c",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "b23461ff87d8bef7585da01aaefd6fb8132766601945f14cc8118def20b9dd4d",
+          "commands": [
+            {
+              "argv": [
+                "gcc",
+                "-std=c17",
+                "-O2",
+                "batch.c",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "(unit <= 100 && qty <= 50) ? (unit * qty) : 0",
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "operator": "(((unit <= 100) && (qty <= 50)) ? (unit + qty) : 0)",
+        "branch": "(((unit < 100) && (qty <= 50)) ? (unit * qty) : 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "98e929c1340e286ffd51f44c5f95c6e0a7711b638dc555d0e8f555a6e242471b",
+          "expected_sha256": "98e929c1340e286ffd51f44c5f95c6e0a7711b638dc555d0e8f555a6e242471b",
+          "command": "ruby tools/ml50_conformance.rb replay c operator 0 1 98e929c1340e286ffd51f44c5f95c6e0a7711b638dc555d0e8f555a6e242471b",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "0cf3f77593e3d2607e69db0b557cb325d984905ebb013c0ef6df3314cfb48686",
+          "expected_sha256": "0cf3f77593e3d2607e69db0b557cb325d984905ebb013c0ef6df3314cfb48686",
+          "command": "ruby tools/ml50_conformance.rb replay c branch 100 1 0cf3f77593e3d2607e69db0b557cb325d984905ebb013c0ef6df3314cfb48686",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "cpp",
+      "profile_id": "cpp_20",
+      "ir_sha256": "02d2ce358d72c1aa99ff75cd963711dc3a7b5880b1261f35672b4ae2fa738f33",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "8477f4276f5ea0fd3f9e64efcad09eedf5a3c08d795ed2bd398a2ef5c888e825",
+          "commands": [
+            {
+              "argv": [
+                "g++",
+                "-std=c++20",
+                "-O2",
+                "batch.cpp",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "798ada0bdc08a9ca0fe7ddbe977b6dedd7178dc823c3d34c75fffe311337614a",
+          "commands": [
+            {
+              "argv": [
+                "g++",
+                "-std=c++20",
+                "-O2",
+                "batch.cpp",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "0e044220a952364fd0d56dd3ebcd4779777093a969b8d9147c60e3ea6e7dbe63",
+          "commands": [
+            {
+              "argv": [
+                "g++",
+                "-std=c++20",
+                "-O2",
+                "batch.cpp",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "d76274973403801c7ab8880317f00bf46c624dcb94c1d135fe76510cfa83a5fb",
+          "commands": [
+            {
+              "argv": [
+                "g++",
+                "-std=c++20",
+                "-O2",
+                "batch.cpp",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "b23461ff87d8bef7585da01aaefd6fb8132766601945f14cc8118def20b9dd4d",
+          "commands": [
+            {
+              "argv": [
+                "g++",
+                "-std=c++20",
+                "-O2",
+                "batch.cpp",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "(unit <= 100 && qty <= 50) ? (unit * qty) : 0",
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "operator": "(((unit <= 100) && (qty <= 50)) ? (unit + qty) : 0)",
+        "branch": "(((unit < 100) && (qty <= 50)) ? (unit * qty) : 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "1cb4595ea55aca5af570464cd10545f8a7a6cb942f6f3343c17401d1206c45b8",
+          "expected_sha256": "1cb4595ea55aca5af570464cd10545f8a7a6cb942f6f3343c17401d1206c45b8",
+          "command": "ruby tools/ml50_conformance.rb replay cpp operator 0 1 1cb4595ea55aca5af570464cd10545f8a7a6cb942f6f3343c17401d1206c45b8",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "efdda195aea4e4fe8ae45969d443f71d4f809b744b93ee4faeab41153bd3f478",
+          "expected_sha256": "efdda195aea4e4fe8ae45969d443f71d4f809b744b93ee4faeab41153bd3f478",
+          "command": "ruby tools/ml50_conformance.rb replay cpp branch 100 1 efdda195aea4e4fe8ae45969d443f71d4f809b744b93ee4faeab41153bd3f478",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "java",
+      "profile_id": "java_21",
+      "ir_sha256": "887f24e80d9cab06a53eac72ece1d0965a66936e5fd74331b0321b28d3ffc8a2",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "3bf47f74e4f9f433b6f7fc8e2f3d17278040f6749f405bde8385a945b3dfb7c9",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "Batch.java"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "d36b4ac2338231bbf0c5d4728f9fa60b171160a66c965df3c38acde3edb90d00",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "82ea82ce58031e1f7b0989732781cda275242ecbb8010a61faeafdb75d485a12",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "Batch.java"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "6d500bd4cc9bc459b91a2f96eb82a86ef63ad44f3f502200f7ce1dd51be38434",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "09ccb227589e5e706e0a51984065c36c33f6180b12fb5aebfba2e9236e39cc28",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "Batch.java"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "7232611f2f2bd991a078b1f4859ea2a53937cf5824fa956b945b4e9463e3f074",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "59b393c115e897f90a63e92e29124bf0876329282332f18b88da175e4c7a13b1",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "Batch.java"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "87ba7cbe8f1656660b1768673cbb00a333b54ded0792ccf5ee4f6c4ce6fceca5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "970a7f85f72b3ce3b9f7d5f2398cf93a5502879dfec5409858f85c3f53ec207f",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "Batch.java"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "dd140c950a2d4f8c8267b01819ea62eb1adf1448fefa4f49ba486d0546e46c96",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "(unit <= 100 && qty <= 50) ? (unit * qty) : 0",
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "operator": "(((unit <= 100) && (qty <= 50)) ? (unit + qty) : 0)",
+        "branch": "(((unit < 100) && (qty <= 50)) ? (unit * qty) : 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "750b09bcbf342ee87ca23478d6f63253a1930aa74efd1440a6760df7c3b14c5d",
+          "expected_sha256": "750b09bcbf342ee87ca23478d6f63253a1930aa74efd1440a6760df7c3b14c5d",
+          "command": "ruby tools/ml50_conformance.rb replay java operator 0 1 750b09bcbf342ee87ca23478d6f63253a1930aa74efd1440a6760df7c3b14c5d",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "611a044197fb5ed2cf53b8d5914b01b8c8634297c9d479a5b9b0dd30d52c8696",
+          "expected_sha256": "611a044197fb5ed2cf53b8d5914b01b8c8634297c9d479a5b9b0dd30d52c8696",
+          "command": "ruby tools/ml50_conformance.rb replay java branch 100 1 611a044197fb5ed2cf53b8d5914b01b8c8634297c9d479a5b9b0dd30d52c8696",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "csharp",
+      "profile_id": "csharp_12",
+      "ir_sha256": "6d1e6b6f2354c377e05b26d27045919f514f6f587f7825504753cdbafaab9cbd",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "78475179d367681d8ef99026ac6fdf357fea83382bfec1ea86553de5c93154a2",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.csproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e160004ee208952313d33275095ccaeea1ed1693a536eb3e501abc8e2c634392",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "b86f9382d27d9ad2392b5bb56c31aa240f5a757f50db2f786f8f5b89ab82607a",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.csproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "8b99d7b4768940a1774602a867d136e2a745faa19dbb715f1684cc787de50b22",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "aa5b03627c68344151882bb674f3bc6cb745931aa1b1d2f5e82171d2a69a4ec0",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.csproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "768e1c40c241bee7e1c6717c927da49171d3b4faf8bb5ed3deb7fa95147f4d1d",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "a2938d6478ee8de589dcbbb157b993583e3a9c4326b877761498a56968e69179",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.csproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "52ad46d26045564406c29fe9375d1b19984c49dc648aa8aa00b8be0f55a7198c",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "e659d50af8cd4189333dcdf6665ebf278a1a149fd0352530b24d34b142acbe3d",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.csproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "ee8cb3dd7d16ff25c2a1255a31ed279a649609bf5d68693a1b3af6eb6a4e46b8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "(unit <= 100 && qty <= 50) ? (unit * qty) : 0",
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "operator": "(((unit <= 100) && (qty <= 50)) ? (unit + qty) : 0)",
+        "branch": "(((unit < 100) && (qty <= 50)) ? (unit * qty) : 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "898e19fe1ab30a1c24042bce9b9ca18ee8bf457902152fef585f61d209f35816",
+          "expected_sha256": "898e19fe1ab30a1c24042bce9b9ca18ee8bf457902152fef585f61d209f35816",
+          "command": "ruby tools/ml50_conformance.rb replay csharp operator 0 1 898e19fe1ab30a1c24042bce9b9ca18ee8bf457902152fef585f61d209f35816",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "4609a7536197041fcddef22f7555558c6c25985769e04f2d5c3008eb92842501",
+          "expected_sha256": "4609a7536197041fcddef22f7555558c6c25985769e04f2d5c3008eb92842501",
+          "command": "ruby tools/ml50_conformance.rb replay csharp branch 100 1 4609a7536197041fcddef22f7555558c6c25985769e04f2d5c3008eb92842501",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "8.0.424"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "javascript",
+      "profile_id": "javascript_es2024",
+      "ir_sha256": "a80b4ab7a637c07924eb64851f38932fa5fdb10220ddd0a425cdaea5dc37308a",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "34684c4812fa899f1234ea0727f93c0be9942fce8e62dc51ad97dd08c212de83",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.mjs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0b2b5ae6a50178fb824ceb223e48a5119f9517fd2fd2e254026faa57425663f7",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "4e6e7b4afdcf6f8d2954b650c99927ac38f21f57292ca084364b43ccbdbf06d5",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.mjs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "876418350ecc8e8a1d79fd2fc5e72765b448c87612fb24d492f145da990a1285",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "097ffb6723e7f4d836ffa512c1cad9193d8faedbb4a6e2f25e5c13096103f020",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.mjs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0222efe0c4ef2ebe0c4db800a483924cdc43271a439b41964eeaf6cfb6c12689",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "1c098738381b12bb400aca853eb0926d041beafec56ec91ea8f7b5633cd72035",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.mjs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "d6246165f0989e3b2632d775b16f3ad959b2b3e51baf4a57cfcbc0e35cff783e",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "da9be3d8d89181e908170e3fb0898fb085e3ed06faf93f6a260290f35593150f",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.mjs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "120d82e9bc2ed798a7929f413070185a5227d28707323bc3ba54cf8ccef94818",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "(unit <= 100 && qty <= 50) ? (unit * qty) : 0",
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "operator": "(((unit <= 100) && (qty <= 50)) ? (unit + qty) : 0)",
+        "branch": "(((unit < 100) && (qty <= 50)) ? (unit * qty) : 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "4f5bb2ee9fc1a8cba392f1bcd01478082f012b22eb4c643b8fa01ee46e8d02fb",
+          "expected_sha256": "4f5bb2ee9fc1a8cba392f1bcd01478082f012b22eb4c643b8fa01ee46e8d02fb",
+          "command": "ruby tools/ml50_conformance.rb replay javascript operator 0 1 4f5bb2ee9fc1a8cba392f1bcd01478082f012b22eb4c643b8fa01ee46e8d02fb",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "9224279076d9c5406a360ab1885e63671918f76e4125b4ce067d07a586a8223a",
+          "expected_sha256": "9224279076d9c5406a360ab1885e63671918f76e4125b4ce067d07a586a8223a",
+          "command": "ruby tools/ml50_conformance.rb replay javascript branch 100 1 9224279076d9c5406a360ab1885e63671918f76e4125b4ce067d07a586a8223a",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "v24.18.0"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "visual_basic",
+      "profile_id": "dotnet_vb_16_9",
+      "ir_sha256": "2b04347b2740c89db57f670ee1ecc6c1c00fbb444123ed5d171b0331ea72a80f",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "0e81bab20308419a21c5233a0178537e1c67128885827af7c939030c35a96fe0",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.vbproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "9c5d42eb9bbfa97ae31d17701015bc191ba88480680543cc43674922fc0949fe",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "7b4b5235e30c41a9891708054129812b6ac0f3bf739ac8139ebf3743320a75c3",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.vbproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "8c98702d397796f75f11fd52bad6fb2bb68db729025f7ca9200eeaf8eac43749",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "f16879552e3951c7c6d51dd0c7fe725ef1c92de20c122b2c9a1e2c44d99e9083",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.vbproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "bceaf2b564994045a6cca021f1a52875712d61a2a0251cfcf4dd935e9ba35bf4",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "d8db7fd40902bffed1e9e45e246adaf85570b66e6be30ac0022ed9c981844b71",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.vbproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "07e7e0a0b43086a103e7bf59ef631956b0da1f22d24971f556ffce4c87172049",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "88d122d0427b4191eaf56867f8f6722ffeaf2f7a6225a7d2d4ed395160f97c81",
+          "commands": [
+            {
+              "argv": [
+                "dotnet",
+                "build",
+                "Batch.vbproj",
+                "--nologo",
+                "-o",
+                "out"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "51702a12134c709634bfdd62f643cbbe54854aa7de844481f4d72df2ae117455",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "dotnet",
+                "out/Batch.dll"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "If(((unit <= 100) AndAlso (qty <= 50)), (unit * qty), 0)",
+        "emitted": "If(((unit <= 100) AndAlso (qty <= 50)), (unit * qty), 0)",
+        "operator": "If(((unit <= 100) AndAlso (qty <= 50)), (unit + qty), 0)",
+        "branch": "If(((unit < 100) AndAlso (qty <= 50)), (unit * qty), 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "146cb0b7db7f3b2bac07a1724d80655b2c213e8df3dd5ea2876e132f1d37c07e",
+          "expected_sha256": "146cb0b7db7f3b2bac07a1724d80655b2c213e8df3dd5ea2876e132f1d37c07e",
+          "command": "ruby tools/ml50_conformance.rb replay visual_basic operator 0 1 146cb0b7db7f3b2bac07a1724d80655b2c213e8df3dd5ea2876e132f1d37c07e",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "fab8838e70cf5b13d5b4fdc37af4274b7c42c9a26f2d7cabb8b7d6504b070635",
+          "expected_sha256": "fab8838e70cf5b13d5b4fdc37af4274b7c42c9a26f2d7cabb8b7d6504b070635",
+          "command": "ruby tools/ml50_conformance.rb replay visual_basic branch 100 1 fab8838e70cf5b13d5b4fdc37af4274b7c42c9a26f2d7cabb8b7d6504b070635",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "If(((unit <= 100) AndAlso (qty <= 50)), (unit * qty), 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "8.0.424"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "sql",
+      "profile_id": "sqlite_3",
+      "ir_sha256": "0eab111aea1cca99a018e58b7eb4818fd2584e03432f6104ae871de5d0ad8cd2",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "04fb1f02d7118e1b97d6890f844cce48615564497d3218ab7e307ba1ebade884",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "4b6239d16ef6baa7b18551b78f1c6530141f772063191d410b38a8fd9b54c50f",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "aebe82e1eb6c4d4f9973789c7b7deba12a10d0f5178b0fe3d564a9093bd677ec",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "9cfc2d48cac72b7a3ed839b3b333d3ef884d32c0ce8c560f6894046c9a89b37a",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "b841b70513085e4927e65e830a8517dd53ed2d512b01e8df7f8d1a186acbf08d",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "CASE WHEN (unit <= 100 AND qty <= 50) THEN unit * qty ELSE 0 END",
+        "emitted": "(CASE WHEN ((unit <= 100) and (qty <= 50)) THEN (unit * qty) ELSE 0 END)",
+        "operator": "(CASE WHEN ((unit <= 100) and (qty <= 50)) THEN (unit + qty) ELSE 0 END)",
+        "branch": "(CASE WHEN ((unit < 100) and (qty <= 50)) THEN (unit * qty) ELSE 0 END)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "b0dded85c4fce7e24312847526605176b99288b43767e0dea5994868b5e1aae0",
+          "expected_sha256": "b0dded85c4fce7e24312847526605176b99288b43767e0dea5994868b5e1aae0",
+          "command": "ruby tools/ml50_conformance.rb replay sql operator 0 1 b0dded85c4fce7e24312847526605176b99288b43767e0dea5994868b5e1aae0",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "79919a46d88332a2bf9826ea51a7987eb9ad71684c8fe566b25fbf7ab5df0edd",
+          "expected_sha256": "79919a46d88332a2bf9826ea51a7987eb9ad71684c8fe566b25fbf7ab5df0edd",
+          "command": "ruby tools/ml50_conformance.rb replay sql branch 100 1 79919a46d88332a2bf9826ea51a7987eb9ad71684c8fe566b25fbf7ab5df0edd",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(CASE WHEN ((unit <= 100) and (qty <= 50)) THEN (unit * qty) ELSE 0 END)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "3.54.1"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "rust",
+      "profile_id": "rust_1",
+      "ir_sha256": "1371e69b69a88271dfe59f9c65a270e7b89810b78fc0f460d1c4df8f626c924c",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "c67f8f08cfb8c59261b8596d9e8b8bfc3b33bbe6ccca2511d3d0ad186299e320",
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "-C",
+                "overflow-checks=yes",
+                "batch.rs",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "694029a59f9cfb324dfc9d2e1d2ab2bd1db15df9a8957fae32dda7b55c575866"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "44cd853b79c4add43e91569fa13f4e614273812ccc33af1be0c1195f7549fab7",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "b88284fcc8052e67ec5fb5ed9b0293d2117269f6d21d747b608a2feb0a811e9d",
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "-C",
+                "overflow-checks=yes",
+                "batch.rs",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "694029a59f9cfb324dfc9d2e1d2ab2bd1db15df9a8957fae32dda7b55c575866"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "6c889799d40145d0ad66a219d04e5718a4930275915e3d04e41ce0ed48bc3e6b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "06895ff9ba8f48b078c6e3ed1de7f7c61d342b396ec31455cb1ab28eac2cbf01",
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "-C",
+                "overflow-checks=yes",
+                "batch.rs",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "694029a59f9cfb324dfc9d2e1d2ab2bd1db15df9a8957fae32dda7b55c575866"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "1fdf4413619b4d418edd599c62390148da4e24a559910dd26f09e226ba09297e",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "caee3891cbc325afb22888d21b16c680b8953690a15c78d86316e5325718581a",
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "-C",
+                "overflow-checks=yes",
+                "batch.rs",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "694029a59f9cfb324dfc9d2e1d2ab2bd1db15df9a8957fae32dda7b55c575866"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "6104ef25ecab308514004c03638f17bb90f94978a95cdc540ab3ecbf6e37c1b4",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "c6d1bf55c64185551e6a574307da5e67ae594141bdba04fb4e94524deaa70746",
+          "commands": [
+            {
+              "argv": [
+                "rustc",
+                "-C",
+                "overflow-checks=yes",
+                "batch.rs",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "694029a59f9cfb324dfc9d2e1d2ab2bd1db15df9a8957fae32dda7b55c575866"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "c78cf42e9e1edb18ef418adbd19847ddd367ddc2427acabd7f69a514045d173d",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "if unit <= 100 && qty <= 50 { unit * qty } else { 0 }",
+        "emitted": "(if ((unit <= 100) && (qty <= 50)) { (unit * qty) } else { 0 })",
+        "operator": "(if ((unit <= 100) && (qty <= 50)) { (unit + qty) } else { 0 })",
+        "branch": "(if ((unit < 100) && (qty <= 50)) { (unit * qty) } else { 0 })"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "49cec6013c9237ce4fcad3be744445bfa320bb2a48996ba110613cb8c9f6ee28",
+          "expected_sha256": "49cec6013c9237ce4fcad3be744445bfa320bb2a48996ba110613cb8c9f6ee28",
+          "command": "ruby tools/ml50_conformance.rb replay rust operator 0 1 49cec6013c9237ce4fcad3be744445bfa320bb2a48996ba110613cb8c9f6ee28",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "03bb07070d189b84bf07ed053b4f0c84eb157f0e64b50bec85959d3ae6b0acbd",
+          "expected_sha256": "03bb07070d189b84bf07ed053b4f0c84eb157f0e64b50bec85959d3ae6b0acbd",
+          "command": "ruby tools/ml50_conformance.rb replay rust branch 100 1 03bb07070d189b84bf07ed053b4f0c84eb157f0e64b50bec85959d3ae6b0acbd",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(if ((unit <= 100) && (qty <= 50)) { (unit * qty) } else { 0 })",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "rustc 1.96.1 (31fca3adb 2026-06-26)"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "go",
+      "profile_id": "go_1_22",
+      "ir_sha256": "7f0832c345d6e40e703acbab318656ef0d13b357a30cfbd7e874917bb931f82c",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "01b0c30ee0c4ac5a33e4c0e059d420955e795d60b1d8f9be997aefb2d3cc2a72",
+          "commands": [
+            {
+              "argv": [
+                "go.exe",
+                "run",
+                "batch.go"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "eabed6869a7ded30d15008b428578cd6c0b38a6d4de0b48d7aa80f1dfacfac20",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "656b532f5b7acee822d12bcbd9c34f8a1c2bce0c80ab928a394b4d5a85251689",
+          "commands": [
+            {
+              "argv": [
+                "go.exe",
+                "run",
+                "batch.go"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "26983635fc3db18476051f36a60ba7d7366412f285e7284000255c1eacdc0f34",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "302fa43939e6c984d8841bbf326893060d6452d14f949dc1cdfe91ed260aa22a",
+          "commands": [
+            {
+              "argv": [
+                "go.exe",
+                "run",
+                "batch.go"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0222efe0c4ef2ebe0c4db800a483924cdc43271a439b41964eeaf6cfb6c12689",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "0803c9c82ec1f27ea2602f5ef8a53887c9b8ad0510c1e03e6c018dab92279f83",
+          "commands": [
+            {
+              "argv": [
+                "go.exe",
+                "run",
+                "batch.go"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fff57973b75858da81e9e6bf5ac82c62ce37c6d832a5a1c49b1b432159ef5cde",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "e74ab53e0602efc69cecf2bc61a69297a3052b7287317011acd4dd344d8aefd0",
+          "commands": [
+            {
+              "argv": [
+                "go.exe",
+                "run",
+                "batch.go"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "120d82e9bc2ed798a7929f413070185a5227d28707323bc3ba54cf8ccef94818",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "func() int64 { if unit <= 100 && qty <= 50 { return unit * qty }; return 0 }()",
+        "emitted": "func() int64 { if ((unit <= 100) && (qty <= 50)) { return (unit * qty) }; return 0 }()",
+        "operator": "func() int64 { if ((unit <= 100) && (qty <= 50)) { return (unit + qty) }; return 0 }()",
+        "branch": "func() int64 { if ((unit < 100) && (qty <= 50)) { return (unit * qty) }; return 0 }()"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "26d4493574911d05be518960a741b960df19f1960129996368d6b087cee63457",
+          "expected_sha256": "26d4493574911d05be518960a741b960df19f1960129996368d6b087cee63457",
+          "command": "ruby tools/ml50_conformance.rb replay go operator 0 1 26d4493574911d05be518960a741b960df19f1960129996368d6b087cee63457",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "f1d69c6db21095f1150d7e898a32ab71b05b588275ab6d6919b6fa3ebfb090c7",
+          "expected_sha256": "f1d69c6db21095f1150d7e898a32ab71b05b588275ab6d6919b6fa3ebfb090c7",
+          "command": "ruby tools/ml50_conformance.rb replay go branch 100 1 f1d69c6db21095f1150d7e898a32ab71b05b588275ab6d6919b6fa3ebfb090c7",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "func() int64 { if ((unit <= 100) && (qty <= 50)) { return (unit * qty) }; return 0 }()",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "go version go1.22.12 windows/amd64"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "fortran",
+      "profile_id": "fortran_2018",
+      "ir_sha256": "bf4301c1aac7bcd915ed2db86210beb572052f93daa594fe93e3366ea98edb2b",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "48ec4e6a1d34a03f2e2551fe07a383126c1084ca18fb28c62b44cd7a46a71087",
+          "commands": [
+            {
+              "argv": [
+                "gfortran",
+                "-std=f2018",
+                "-O2",
+                "batch.f90",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "230059773567ac00fee38fbce271763316ad8cc9254e224c77f11320391550b8",
+          "commands": [
+            {
+              "argv": [
+                "gfortran",
+                "-std=f2018",
+                "-O2",
+                "batch.f90",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "2141bba6ccdf40fa340cfd17f97d1117f7efa08c9913d3b45d158a49c6abb366",
+          "commands": [
+            {
+              "argv": [
+                "gfortran",
+                "-std=f2018",
+                "-O2",
+                "batch.f90",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "38e0d2bcbb9ad899386f98ebeeda57c9690c213827853d62b07476d4a135d46e",
+          "commands": [
+            {
+              "argv": [
+                "gfortran",
+                "-std=f2018",
+                "-O2",
+                "batch.f90",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "09e2d661e0689c8f0095f05fc65c31d138a8df2b0e2090524b970a84fc1674f2",
+          "commands": [
+            {
+              "argv": [
+                "gfortran",
+                "-std=f2018",
+                "-O2",
+                "batch.f90",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "merge((unit * qty), 0, ((unit <= 100) .and. (qty <= 50)))",
+        "emitted": "merge((unit * qty), 0, ((unit <= 100) .and. (qty <= 50)))",
+        "operator": "merge((unit + qty), 0, ((unit <= 100) .and. (qty <= 50)))",
+        "branch": "merge((unit * qty), 0, ((unit < 100) .and. (qty <= 50)))"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "289654ebef207d0d354c3c84cc0b6c40c2f050ceda872b1f4ab2b0cee8d1789b",
+          "expected_sha256": "289654ebef207d0d354c3c84cc0b6c40c2f050ceda872b1f4ab2b0cee8d1789b",
+          "command": "ruby tools/ml50_conformance.rb replay fortran operator 0 1 289654ebef207d0d354c3c84cc0b6c40c2f050ceda872b1f4ab2b0cee8d1789b",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "09dc4928a9d24c3fac141e07d8a902d688472e511520d647a406d75ce490ea77",
+          "expected_sha256": "09dc4928a9d24c3fac141e07d8a902d688472e511520d647a406d75ce490ea77",
+          "command": "ruby tools/ml50_conformance.rb replay fortran branch 100 1 09dc4928a9d24c3fac141e07d8a902d688472e511520d647a406d75ce490ea77",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "merge((unit * qty), 0, ((unit <= 100) .and. (qty <= 50)))",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "ruby",
+      "profile_id": "ruby_4",
+      "ir_sha256": "66036cde10f7af3af6a6bd1fbaead9b489ec7e802c903e7cbbd0de1545a0146b",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "2c329d02cb18fc0401a30840ccefa9470e6ef7ff35c5f67eb795b42b9152e25c",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "aa20ed761af690e190a6d7b177c5b2807dd7bb23b31b82b1a7fb9b304b8276fe",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "4a8dfb1d9375e0ba6be8e641431b70fe4edbb71bfe77df57a104b50ad7a7a13b",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "9cf4ccc1e35e7891e1438b0d70bf2386573306fcd7168ec8a584ae971d1389cf",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "462d42dd8782b26b648d2ea8604e4de8cc68f8c9610c17b6ee5769f89640bd47",
+          "commands": [
+            {
+              "argv": [
+                "ruby.exe",
+                "batch.rb"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "if (unit <= 100 and qty <= 50) then unit * qty else 0 end",
+        "emitted": "(if ((unit <= 100) && (qty <= 50)) then (unit * qty) else 0 end)",
+        "operator": "(if ((unit <= 100) && (qty <= 50)) then (unit + qty) else 0 end)",
+        "branch": "(if ((unit < 100) && (qty <= 50)) then (unit * qty) else 0 end)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "dc55847edab55bc4b03257c14cdab7fe8c45c41778b9a0e0670fa58a87071d41",
+          "expected_sha256": "dc55847edab55bc4b03257c14cdab7fe8c45c41778b9a0e0670fa58a87071d41",
+          "command": "ruby tools/ml50_conformance.rb replay ruby operator 0 1 dc55847edab55bc4b03257c14cdab7fe8c45c41778b9a0e0670fa58a87071d41",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "fd0169f4217e51bf3aec45d96970e5024e52c32bb8e3ad6f2858a09570737e92",
+          "expected_sha256": "fd0169f4217e51bf3aec45d96970e5024e52c32bb8e3ad6f2858a09570737e92",
+          "command": "ruby tools/ml50_conformance.rb replay ruby branch 100 1 fd0169f4217e51bf3aec45d96970e5024e52c32bb8e3ad6f2858a09570737e92",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(if ((unit <= 100) && (qty <= 50)) then (unit * qty) else 0 end)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "perl",
+      "profile_id": "perl_5_42_integer",
+      "ir_sha256": "91ebf205bc111bc0368eb8d3b8569be7a2b61fcd1fd7678906f030ff59127fe3",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "e338a4546eee041f8babf35108a6bded16bea6ac11f984ec93303bd005ae39c3",
+          "commands": [
+            {
+              "argv": [
+                "perl.exe",
+                "batch.pl"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "eabed6869a7ded30d15008b428578cd6c0b38a6d4de0b48d7aa80f1dfacfac20",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "91fe57c495be32db9f319c6fe6045d771ffdd47e7cb323b8c3785627bfce72ca",
+          "commands": [
+            {
+              "argv": [
+                "perl.exe",
+                "batch.pl"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "26983635fc3db18476051f36a60ba7d7366412f285e7284000255c1eacdc0f34",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "d95385e030b3384b248b8fb860ea1e5280ebbc9c7743d3fe3cd4ce998ebf8c71",
+          "commands": [
+            {
+              "argv": [
+                "perl.exe",
+                "batch.pl"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0222efe0c4ef2ebe0c4db800a483924cdc43271a439b41964eeaf6cfb6c12689",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "c91f32eac1877de0b09d9036c2aef6884c2ff90397051ffa0008ce3bee3ccb6f",
+          "commands": [
+            {
+              "argv": [
+                "perl.exe",
+                "batch.pl"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fff57973b75858da81e9e6bf5ac82c62ce37c6d832a5a1c49b1b432159ef5cde",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "dbeb8edca1f504c42539257e667628bf04b8811099818922dbc7120c6d73be05",
+          "commands": [
+            {
+              "argv": [
+                "perl.exe",
+                "batch.pl"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "120d82e9bc2ed798a7929f413070185a5227d28707323bc3ba54cf8ccef94818",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "((($unit <= 100) && ($qty <= 50)) ? ($unit * $qty) : 0)",
+        "emitted": "((($unit <= 100) && ($qty <= 50)) ? ($unit * $qty) : 0)",
+        "operator": "((($unit <= 100) && ($qty <= 50)) ? ($unit + $qty) : 0)",
+        "branch": "((($unit < 100) && ($qty <= 50)) ? ($unit * $qty) : 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "82ce423003b48ad66f0badbc5f0d9519e9bb7e7a9f7cd67f57c0c64bd04e4e60",
+          "expected_sha256": "82ce423003b48ad66f0badbc5f0d9519e9bb7e7a9f7cd67f57c0c64bd04e4e60",
+          "command": "ruby tools/ml50_conformance.rb replay perl operator 0 1 82ce423003b48ad66f0badbc5f0d9519e9bb7e7a9f7cd67f57c0c64bd04e4e60",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "50640604b99924de7b39686e32fc71cfee6fecb99c9e9b3d9c0b93e2fd938cf5",
+          "expected_sha256": "50640604b99924de7b39686e32fc71cfee6fecb99c9e9b3d9c0b93e2fd938cf5",
+          "command": "ruby tools/ml50_conformance.rb replay perl branch 100 1 50640604b99924de7b39686e32fc71cfee6fecb99c9e9b3d9c0b93e2fd938cf5",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "((($unit <= 100) && ($qty <= 50)) ? ($unit * $qty) : 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "v5.42.2"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "assembly_language",
+      "profile_id": "assembly_x86_64",
+      "ir_sha256": "df0a02436a40bd03c9e11ed04e5329e01f25125ddea8acd82c675e2cb815854e",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "ebb8862b58604a328618e8d843c861eac74d6aeae1c0628ec5b67ac5dabcd24a",
+          "commands": [
+            {
+              "argv": [
+                "nasm",
+                "-f",
+                "win64",
+                "batch.asm",
+                "-o",
+                "batch.obj"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "gcc",
+                "batch.obj",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "ec3d1181390032c0c1f277fd67680462cca649448e58403eb46c1b0d1941df22",
+          "commands": [
+            {
+              "argv": [
+                "nasm",
+                "-f",
+                "win64",
+                "batch.asm",
+                "-o",
+                "batch.obj"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "gcc",
+                "batch.obj",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "a2d66175a82297ac7bbeef34b061a44d653419dd5d5ca4dfc1b198e3a327a938",
+          "commands": [
+            {
+              "argv": [
+                "nasm",
+                "-f",
+                "win64",
+                "batch.asm",
+                "-o",
+                "batch.obj"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "gcc",
+                "batch.obj",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "fcfe68c8d9c459d70772aec114517a76d4f2c047d6088c95437ef52a2a41c50c",
+          "commands": [
+            {
+              "argv": [
+                "nasm",
+                "-f",
+                "win64",
+                "batch.asm",
+                "-o",
+                "batch.obj"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "gcc",
+                "batch.obj",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "294d5b6d6a958cce68b0d17548db5f81f8804092585401b2dab1248dbeb8533d",
+          "commands": [
+            {
+              "argv": [
+                "nasm",
+                "-f",
+                "win64",
+                "batch.asm",
+                "-o",
+                "batch.obj"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "gcc",
+                "batch.obj",
+                "-o",
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "batch.exe"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "operator": "(((unit <= 100) && (qty <= 50)) ? (unit + qty) : 0)",
+        "branch": "(((unit < 100) && (qty <= 50)) ? (unit * qty) : 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "f02ce40e0646c73fb75cf3f9a19f8d5acc6119869ebb44560be6a0e558b4f821",
+          "expected_sha256": "f02ce40e0646c73fb75cf3f9a19f8d5acc6119869ebb44560be6a0e558b4f821",
+          "command": "ruby tools/ml50_conformance.rb replay assembly_language operator 0 1 f02ce40e0646c73fb75cf3f9a19f8d5acc6119869ebb44560be6a0e558b4f821",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "2e3419e620a99f8463883bfdf2f77e83489c92b0291fd70e5e381b1f87790132",
+          "expected_sha256": "2e3419e620a99f8463883bfdf2f77e83489c92b0291fd70e5e381b1f87790132",
+          "command": "ruby tools/ml50_conformance.rb replay assembly_language branch 100 1 2e3419e620a99f8463883bfdf2f77e83489c92b0291fd70e5e381b1f87790132",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "NASM version 2.16.03 compiled on May 15 2026",
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "kotlin",
+      "profile_id": "kotlin_2_2_21",
+      "ir_sha256": "04d359548a7d3d9df9c4913df2b531ad8f31e3389407a7c3eb3c839badbd2bc5",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "a8e4d0cd1c93ebd70e634b431815f892c4eef7cdcff28729072e415d728d4048",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<kotlin>/annotations-13.0.jar:<kotlin>/kotlin-compiler-embeddable-2.2.21.jar:<kotlin>/kotlin-daemon-embeddable-2.2.21.jar:<kotlin>/kotlin-reflect-1.6.10.jar:<kotlin>/kotlin-script-runtime-2.2.21.jar:<kotlin>/kotlin-stdlib-2.2.21.jar:<kotlin>/kotlinx-coroutines-core-jvm-1.8.0.jar",
+                "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+                "-no-stdlib",
+                "-no-reflect",
+                "-Werror",
+                "-jvm-target",
+                "21",
+                "-classpath",
+                "<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "-d",
+                "classes",
+                "Batch.kt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "classes:<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "BatchKt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "d36b4ac2338231bbf0c5d4728f9fa60b171160a66c965df3c38acde3edb90d00",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "44616a1e19ab08d57964a6f0493a4e771e8a64fe3b03306c4bea5e90d69791c5",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<kotlin>/annotations-13.0.jar:<kotlin>/kotlin-compiler-embeddable-2.2.21.jar:<kotlin>/kotlin-daemon-embeddable-2.2.21.jar:<kotlin>/kotlin-reflect-1.6.10.jar:<kotlin>/kotlin-script-runtime-2.2.21.jar:<kotlin>/kotlin-stdlib-2.2.21.jar:<kotlin>/kotlinx-coroutines-core-jvm-1.8.0.jar",
+                "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+                "-no-stdlib",
+                "-no-reflect",
+                "-Werror",
+                "-jvm-target",
+                "21",
+                "-classpath",
+                "<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "-d",
+                "classes",
+                "Batch.kt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "classes:<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "BatchKt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "6d500bd4cc9bc459b91a2f96eb82a86ef63ad44f3f502200f7ce1dd51be38434",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "b2e36669a27aef8ed4e1a0214b3166caea854b12430b856ead94697ccd29029f",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<kotlin>/annotations-13.0.jar:<kotlin>/kotlin-compiler-embeddable-2.2.21.jar:<kotlin>/kotlin-daemon-embeddable-2.2.21.jar:<kotlin>/kotlin-reflect-1.6.10.jar:<kotlin>/kotlin-script-runtime-2.2.21.jar:<kotlin>/kotlin-stdlib-2.2.21.jar:<kotlin>/kotlinx-coroutines-core-jvm-1.8.0.jar",
+                "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+                "-no-stdlib",
+                "-no-reflect",
+                "-Werror",
+                "-jvm-target",
+                "21",
+                "-classpath",
+                "<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "-d",
+                "classes",
+                "Batch.kt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "classes:<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "BatchKt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "7232611f2f2bd991a078b1f4859ea2a53937cf5824fa956b945b4e9463e3f074",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "6b905e40b1f80dd51b42ae4453bbd2f5bb23659cd5f225e55cbfa45cf19967d3",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<kotlin>/annotations-13.0.jar:<kotlin>/kotlin-compiler-embeddable-2.2.21.jar:<kotlin>/kotlin-daemon-embeddable-2.2.21.jar:<kotlin>/kotlin-reflect-1.6.10.jar:<kotlin>/kotlin-script-runtime-2.2.21.jar:<kotlin>/kotlin-stdlib-2.2.21.jar:<kotlin>/kotlinx-coroutines-core-jvm-1.8.0.jar",
+                "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+                "-no-stdlib",
+                "-no-reflect",
+                "-Werror",
+                "-jvm-target",
+                "21",
+                "-classpath",
+                "<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "-d",
+                "classes",
+                "Batch.kt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "classes:<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "BatchKt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "87ba7cbe8f1656660b1768673cbb00a333b54ded0792ccf5ee4f6c4ce6fceca5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "5bedf7fc050ab04cd82e848d6668887b2752da35bfda65d9495134f652682ad3",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<kotlin>/annotations-13.0.jar:<kotlin>/kotlin-compiler-embeddable-2.2.21.jar:<kotlin>/kotlin-daemon-embeddable-2.2.21.jar:<kotlin>/kotlin-reflect-1.6.10.jar:<kotlin>/kotlin-script-runtime-2.2.21.jar:<kotlin>/kotlin-stdlib-2.2.21.jar:<kotlin>/kotlinx-coroutines-core-jvm-1.8.0.jar",
+                "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+                "-no-stdlib",
+                "-no-reflect",
+                "-Werror",
+                "-jvm-target",
+                "21",
+                "-classpath",
+                "<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "-d",
+                "classes",
+                "Batch.kt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "classes:<kotlin>/kotlin-stdlib-2.2.21.jar",
+                "BatchKt"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "dd140c950a2d4f8c8267b01819ea62eb1adf1448fefa4f49ba486d0546e46c96",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "(if ((unit <= 100) && (qty <= 50)) (unit * qty) else 0)",
+        "emitted": "(if ((unit <= 100) && (qty <= 50)) (unit * qty) else 0)",
+        "operator": "(if ((unit <= 100) && (qty <= 50)) (unit + qty) else 0)",
+        "branch": "(if ((unit < 100) && (qty <= 50)) (unit * qty) else 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "5000acdc586d847f4e9c5224665a14edeab80ade90866994c84f791508fd2c6f",
+          "expected_sha256": "5000acdc586d847f4e9c5224665a14edeab80ade90866994c84f791508fd2c6f",
+          "command": "ruby tools/ml50_conformance.rb replay kotlin operator 0 1 5000acdc586d847f4e9c5224665a14edeab80ade90866994c84f791508fd2c6f",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "df276f3ac74c854cb45dde28c0835924b7575791ea54969772e19c4a82409834",
+          "expected_sha256": "df276f3ac74c854cb45dde28c0835924b7575791ea54969772e19c4a82409834",
+          "command": "ruby tools/ml50_conformance.rb replay kotlin branch 100 1 df276f3ac74c854cb45dde28c0835924b7575791ea54969772e19c4a82409834",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(if ((unit <= 100) && (qty <= 50)) (unit * qty) else 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "lua",
+      "profile_id": "lua_5_4_8",
+      "ir_sha256": "bcc94bd63057f39bac7686e368f8cacf64e0a0795404304b8b1363fa1be19703",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "e0c092b1468819627a0cadef93b8a9760216e98f76599d6ba358ebf4a2c69aaf",
+          "commands": [
+            {
+              "argv": [
+                "lua.exe",
+                "-E",
+                "batch.lua"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "54eda0c8dc8f6ba6a681912c501865d4abe4f8f2b7693b6e8d650404c3c5df74",
+          "commands": [
+            {
+              "argv": [
+                "lua.exe",
+                "-E",
+                "batch.lua"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "17cf70f3bc9fc23f4c0934b535ed484dd4c58bf296f16528fe93d70aa30041f6",
+          "commands": [
+            {
+              "argv": [
+                "lua.exe",
+                "-E",
+                "batch.lua"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "48dd536acfb76b9c2c34f759b63193c69c0aa68199a1c876377c2532ee9e3a5d",
+          "commands": [
+            {
+              "argv": [
+                "lua.exe",
+                "-E",
+                "batch.lua"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "1c1c5037bbe5404ad1bdaf3daa416442c4a576bbbf11a7b143ad6e1b8d99c183",
+          "commands": [
+            {
+              "argv": [
+                "lua.exe",
+                "-E",
+                "batch.lua"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "((((unit <= 100) and (qty <= 50)) and (unit * qty)) or 0)",
+        "emitted": "((((unit <= 100) and (qty <= 50)) and (unit * qty)) or 0)",
+        "operator": "((((unit <= 100) and (qty <= 50)) and (unit + qty)) or 0)",
+        "branch": "((((unit < 100) and (qty <= 50)) and (unit * qty)) or 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "2502777cbde655eda063bf88874806f26635bf26239703b6524c47c37aa9476b",
+          "expected_sha256": "2502777cbde655eda063bf88874806f26635bf26239703b6524c47c37aa9476b",
+          "command": "ruby tools/ml50_conformance.rb replay lua operator 0 1 2502777cbde655eda063bf88874806f26635bf26239703b6524c47c37aa9476b",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "524a906cf44b5129f3628d44e51579d8938279833f9c0ae543788af3c2a1f3fb",
+          "expected_sha256": "524a906cf44b5129f3628d44e51579d8938279833f9c0ae543788af3c2a1f3fb",
+          "command": "ruby tools/ml50_conformance.rb replay lua branch 100 1 524a906cf44b5129f3628d44e51579d8938279833f9c0ae543788af3c2a1f3fb",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "((((unit <= 100) and (qty <= 50)) and (unit * qty)) or 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "vbscript",
+      "profile_id": "vbscript_wsh",
+      "ir_sha256": "a1fd2744e1df228e624e1cb72bf94263b103735cf5ad693b62c14c2afa62e077",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "63c72fd650f46dd95aac6b918b2ae3f5404e403a6a1283e0e0c6cb7dadc8c0ce",
+          "commands": [
+            {
+              "argv": [
+                "cscript",
+                "//Nologo",
+                "batch.vbs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "11d3e37a70c258b7263a6de1528f7033376d52c3e3d53193cbf93620b6d2da38",
+          "commands": [
+            {
+              "argv": [
+                "cscript",
+                "//Nologo",
+                "batch.vbs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "e61e3acd1bff3ae57a08d8de9766ba49ab2e8a4df1a5aee12691d9baf89eef57",
+          "commands": [
+            {
+              "argv": [
+                "cscript",
+                "//Nologo",
+                "batch.vbs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "8c961b0c0cbfd8fda4e7678214a74d9cd99272f6cb44fe6a4bb96f031bd91844",
+          "commands": [
+            {
+              "argv": [
+                "cscript",
+                "//Nologo",
+                "batch.vbs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "367bf233f03b288dc930eb1ae18d9df9611b278b09ee11b83493ee58d5b347f2",
+          "commands": [
+            {
+              "argv": [
+                "cscript",
+                "//Nologo",
+                "batch.vbs"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "FeeIf(((unit <= 100) And (qty <= 50)), (unit * qty), 0)",
+        "emitted": "FeeIf(((unit <= 100) And (qty <= 50)), (unit * qty), 0)",
+        "operator": "FeeIf(((unit <= 100) And (qty <= 50)), (unit + qty), 0)",
+        "branch": "FeeIf(((unit < 100) And (qty <= 50)), (unit * qty), 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "b3ee749ec5a116fa847ec24b361c0eb357e0b9c73b922e27c4414d1b15347d0c",
+          "expected_sha256": "b3ee749ec5a116fa847ec24b361c0eb357e0b9c73b922e27c4414d1b15347d0c",
+          "command": "ruby tools/ml50_conformance.rb replay vbscript operator 0 1 b3ee749ec5a116fa847ec24b361c0eb357e0b9c73b922e27c4414d1b15347d0c",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "58952a3de1584251bdb330071e71a603a5ed2b57e9d9bc0eab3fccab00588c16",
+          "expected_sha256": "58952a3de1584251bdb330071e71a603a5ed2b57e9d9bc0eab3fccab00588c16",
+          "command": "ruby tools/ml50_conformance.rb replay vbscript branch 100 1 58952a3de1584251bdb330071e71a603a5ed2b57e9d9bc0eab3fccab00588c16",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "FeeIf(((unit <= 100) And (qty <= 50)), (unit * qty), 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "Microsoft (R) Windows Script Host Version 10.0"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "typescript",
+      "profile_id": "typescript_5",
+      "ir_sha256": "4dca9e675e1c2615a3751b7c7d6c4dce7759ad832a1a6836f1c80bda622d4f54",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "86dffb227be2de8e2882c6e72af57ad001a4108b7c8b72969bf3a64987be4907",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.ts"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0b2b5ae6a50178fb824ceb223e48a5119f9517fd2fd2e254026faa57425663f7",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "b2a8a392a445ddb2f56c5fd66cb01d0a7d97ffbf792762e96886cb6aa87ca447",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.ts"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "876418350ecc8e8a1d79fd2fc5e72765b448c87612fb24d492f145da990a1285",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "6c99d3de721b7e71dd4e4c6ca0b61da6e60d92abc781ce9fb6070617663edeb1",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.ts"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0222efe0c4ef2ebe0c4db800a483924cdc43271a439b41964eeaf6cfb6c12689",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "3efd5efda42b8fbb2d7ac4edec3fe6918a3173fa62333c9b97255a9976388299",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.ts"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "d6246165f0989e3b2632d775b16f3ad959b2b3e51baf4a57cfcbc0e35cff783e",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "3d440973498c6d85fe385d0ede35d3cfe0d0f4eb1ffa0e87a5b95ebae329840c",
+          "commands": [
+            {
+              "argv": [
+                "node",
+                "batch.ts"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "120d82e9bc2ed798a7929f413070185a5227d28707323bc3ba54cf8ccef94818",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "(unit <= 100 && qty <= 50) ? (unit * qty) : 0",
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "operator": "(((unit <= 100) && (qty <= 50)) ? (unit + qty) : 0)",
+        "branch": "(((unit < 100) && (qty <= 50)) ? (unit * qty) : 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "18b507d31b8ca93ef3676927d01bfc4474ad9cbfa09b2c538998046523f5e408",
+          "expected_sha256": "18b507d31b8ca93ef3676927d01bfc4474ad9cbfa09b2c538998046523f5e408",
+          "command": "ruby tools/ml50_conformance.rb replay typescript operator 0 1 18b507d31b8ca93ef3676927d01bfc4474ad9cbfa09b2c538998046523f5e408",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "8da48ea610736fbb5c194029d472d9539b431b5df55b6dfccc9de6d5efb1758c",
+          "expected_sha256": "8da48ea610736fbb5c194029d472d9539b431b5df55b6dfccc9de6d5efb1758c",
+          "command": "ruby tools/ml50_conformance.rb replay typescript branch 100 1 8da48ea610736fbb5c194029d472d9539b431b5df55b6dfccc9de6d5efb1758c",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(((unit <= 100) && (qty <= 50)) ? (unit * qty) : 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "v24.18.0",
+        "Version 5.9.2"
+      ],
+      "probe_status": "matched"
+    },
+    {
+      "language": "scala",
+      "profile_id": "scala_3_3_6",
+      "ir_sha256": "19ed161ea8b1600da123a5c97bcd494c97db5ecb452a801fa284e81543f8a1a5",
+      "lean_theorems": [],
+      "runs": [
+        {
+          "program_sha256": "a5d626034645cfa7bc4c2f5c52ae10f82908f40ba5a808a1bdf572a0e5fbb8c4",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "dotty.tools.dotc.Main",
+                "-Werror",
+                "-release",
+                "21",
+                "-classpath",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "-d",
+                "batch.jar",
+                "Batch.scala"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "batch.jar:<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "Batch"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "0c16a1af315eb581fa1d51184148a9ac12687167fd4df288d8fb1003dd37ef9b",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "b457f00e991c17b0e75f83001d70dd85886a90a7b727d4fd925c272421925370",
+          "count": 137
+        },
+        {
+          "program_sha256": "700969edb39f823b9bb9c6e4fec1c17d72f3ca4408a19d0d5f7306b080c0d6c3",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "dotty.tools.dotc.Main",
+                "-Werror",
+                "-release",
+                "21",
+                "-classpath",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "-d",
+                "batch.jar",
+                "Batch.scala"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "batch.jar:<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "Batch"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "058c5d9709f972dce8be28bd074cc7c7274aaa39f7bdd4dbc54a442ea8fc51d8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "11bce9098df17c104394f34c0caa0c8f1dfea1d02bc507e5fb5877df42a983b8",
+          "count": 4
+        },
+        {
+          "program_sha256": "56f4dde8eea7dc922d749be89d23308ae3e20165dbb3aba5a06e2060495befd2",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "dotty.tools.dotc.Main",
+                "-Werror",
+                "-release",
+                "21",
+                "-classpath",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "-d",
+                "batch.jar",
+                "Batch.scala"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "batch.jar:<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "Batch"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e8c8a5785d758b3a8a326d09d6c99ecec03c4762faf8a634562da1a8f5e965ab",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "ee0c15f15714bd0efb220a8e57c84d963bce7e1437981d6a86c2be07b514b69e",
+          "count": 1
+        },
+        {
+          "program_sha256": "ab222ecb42c138a7bddf960b5b7de5138373789c23352b8bc2d8d001a28ecaac",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "dotty.tools.dotc.Main",
+                "-Werror",
+                "-release",
+                "21",
+                "-classpath",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "-d",
+                "batch.jar",
+                "Batch.scala"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "batch.jar:<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "Batch"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "fee091660798879663d67a4d8878ae91385f23b6e7ae634a13c5e8ce83e51ce5",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "d3f21a2c59abdb54fdc67a164111940759ad9df1100df673e32fa3a8242be403",
+          "count": 36
+        },
+        {
+          "program_sha256": "547a15522b8e1909ac77a6f90f94259341a06a3c8ef1779b9c4308c03f5f7c54",
+          "commands": [
+            {
+              "argv": [
+                "java",
+                "-Xmx384m",
+                "-XX:ActiveProcessorCount=2",
+                "-cp",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "dotty.tools.dotc.Main",
+                "-Werror",
+                "-release",
+                "21",
+                "-classpath",
+                "<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "-d",
+                "batch.jar",
+                "Batch.scala"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "argv": [
+                "java",
+                "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-cp",
+                "batch.jar:<scala>/scala3-compiler_3-3.3.6.jar:<scala>/scala3-interfaces-3.3.6.jar:<scala>/scala3-library_3-3.3.6.jar:<scala>/tasty-core_3-3.3.6.jar:<scala>/scala-asm-9.8.0-scala-1.jar:<scala>/scala-library-2.13.16.jar:<scala>/compiler-interface-1.10.4.jar:<scala>/util-interface-1.10.4.jar:<scala>/scala3-tasty-inspector_3-3.3.6.jar",
+                "Batch"
+              ],
+              "exit_code": 0,
+              "signal": null,
+              "timeout": false,
+              "stdout_sha256": "42ed495447c6019f07596b3b0ab31a6ba085c38a10464f7c85805a3b9e180ad8",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "status": "ok",
+          "inputs_sha256": "f2d3b7affd260f364c46c43ed16240e66c01a739d834c6e0d7e9e8ba0afd471d",
+          "count": 1
+        }
+      ],
+      "expressions": {
+        "original": "(if ((unit <= 100) && (qty <= 50)) (unit * qty) else 0)",
+        "emitted": "(if ((unit <= 100) && (qty <= 50)) (unit * qty) else 0)",
+        "operator": "(if ((unit <= 100) && (qty <= 50)) (unit + qty) else 0)",
+        "branch": "(if ((unit < 100) && (qty <= 50)) (unit * qty) else 0)"
+      },
+      "differential": {
+        "status": "passed",
+        "checked_rows": 37,
+        "domain_rows": 37,
+        "mismatches": [],
+        "reason": null
+      },
+      "pbt": {
+        "seed": 20261213,
+        "trials": 100,
+        "valid_passed": 100,
+        "status": "passed"
+      },
+      "mutation": {
+        "killed": true,
+        "status": "killed"
+      },
+      "counterexamples": {
+        "operator": {
+          "reproduced": true,
+          "input": {
+            "unit": 0,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "74b18056d272f3c8cfa5d349274b6c4bd5ae40d4d4abcd85d42051bd6ee5a44d",
+          "expected_sha256": "74b18056d272f3c8cfa5d349274b6c4bd5ae40d4d4abcd85d42051bd6ee5a44d",
+          "command": "ruby tools/ml50_conformance.rb replay scala operator 0 1 74b18056d272f3c8cfa5d349274b6c4bd5ae40d4d4abcd85d42051bd6ee5a44d",
+          "original_input": {
+            "unit": 0,
+            "qty": 3
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 0,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 0
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 0
+            },
+            "original": 0,
+            "emitted": 0,
+            "operator": 1,
+            "branch": 0,
+            "correct": true
+          }
+        },
+        "branch": {
+          "reproduced": true,
+          "input": {
+            "unit": 100,
+            "qty": 1
+          },
+          "observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          },
+          "witness_sha256": "739f5400ebe668ba5f7116e0888f3cb53dbff8a4dcf8674d96cd47019b766add",
+          "expected_sha256": "739f5400ebe668ba5f7116e0888f3cb53dbff8a4dcf8674d96cd47019b766add",
+          "command": "ruby tools/ml50_conformance.rb replay scala branch 100 1 739f5400ebe668ba5f7116e0888f3cb53dbff8a4dcf8674d96cd47019b766add",
+          "original_input": {
+            "unit": 100,
+            "qty": 50
+          },
+          "shrunk_observation": {
+            "env": {
+              "unit": 100,
+              "qty": 1
+            },
+            "model": {
+              "status": "ok",
+              "value": 100
+            },
+            "round_trip": {
+              "status": "ok",
+              "value": 100
+            },
+            "original": 100,
+            "emitted": 100,
+            "operator": 101,
+            "branch": 0,
+            "correct": true
+          }
+        }
+      },
+      "round_trip": {
+        "supported": true,
+        "emitted": "(if ((unit <= 100) && (qty <= 50)) (unit * qty) else 0)",
+        "status": "passed"
+      },
+      "status": "passed",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "probe_status": "matched"
+    }
+  ]
+}

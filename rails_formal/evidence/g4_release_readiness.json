@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_g4_release_readiness_report",
+  "generated_at": "2026-12-18T14:13:48Z",
+  "status": "blocked",
+  "local_checks_executed": true,
+  "sections": {
+    "distribution": {
+      "status": "passed",
+      "verified": true,
+      "package_version": "1.0.0",
+      "release_channel": "v1",
+      "file_count": 8,
+      "manifest_sha256": "930fa73402766acd05016a021580e24ed70119ea4ead20722b983d6f241f58de",
+      "package_tar_sha256": "d6a9127418fa9a2fcfaf81cf3c17600f5211d6a8318fc985080c3acb516f2ac1",
+      "license_bundled": true,
+      "license": "MIT",
+      "publication_included": false,
+      "verification_status": "verified",
+      "blockers": []
+    },
+    "project_license": {
+      "status": "passed",
+      "path": "LICENSE",
+      "detected_license": "MIT",
+      "sha256": "6e1338d55493195748134d87273f723a54392fd664186bd653b6084b9796ca5f",
+      "blockers": []
+    },
+    "dependency_inventory": {
+      "status": "passed",
+      "plan_valid": true,
+      "plan_digest": "4f1e0b57fe9aa22eab1465817b0ad63e1ce57aa5b81f7200a6e586845c027df7",
+      "package_count": 192,
+      "bound_input_count": 5,
+      "bound_paths": [
+        "ml50/dependencies.json",
+        "ml50/rubygems-metadata.json",
+        "rails_example/Gemfile.lock",
+        "tools/quint/package-lock.json",
+        "vendor/ruby-lean/Gemfile.lock"
+      ],
+      "lock_digests_verified": true,
+      "blockers": []
+    },
+    "dependency_licenses": {
+      "status": "failed",
+      "component_count": 192,
+      "license_counts": {
+        "Apache-2.0": 16,
+        "Ruby": 27,
+        "BSD-2-Clause": 25,
+        "PSF-2.0": 1,
+        "BSD-3-Clause": 16,
+        "MIT": 118,
+        "Artistic-1.0-Perl": 1,
+        "GPL-2.0-or-later": 1,
+        "GPL-2.0-only": 1,
+        "BlueOak-1.0.0": 4,
+        "ISC": 11
+      },
+      "blockers": [
+        {
+          "kind": "license_unapproved",
+          "reason": "component tar uses unapproved license BlueOak-1.0.0"
+        },
+        {
+          "kind": "license_unapproved",
+          "reason": "component chownr uses unapproved license BlueOak-1.0.0"
+        },
+        {
+          "kind": "license_unapproved",
+          "reason": "component minipass uses unapproved license BlueOak-1.0.0"
+        },
+        {
+          "kind": "license_unapproved",
+          "reason": "component yallist uses unapproved license BlueOak-1.0.0"
+        }
+      ]
+    },
+    "secret_scan": {
+      "status": "passed",
+      "release_file_count": 14,
+      "package_file_count": 10,
+      "finding_count": 0,
+      "findings": [],
+      "blockers": []
+    },
+    "ci_inspection": {
+      "status": "passed",
+      "path": ".github/workflows/lean_action_ci.yml",
+      "sha256": "9f9a4f2cbf5fb03698de899e43cadb5f1e2d19cbda2d852a7b9e20e80d5c4b77",
+      "ci_executed": false,
+      "inspection_mode": "static_text_only",
+      "read_only_permissions": true,
+      "required_tests_present": true,
+      "missing_test_markers": [],
+      "blockers": []
+    },
+    "disclosure": {
+      "status": "passed",
+      "readmes": {
+        "README.md": {
+          "status": "passed",
+          "top_characters_checked": 8000,
+          "missing_markers": []
+        },
+        "README.ja.md": {
+          "status": "passed",
+          "top_characters_checked": 2312,
+          "missing_markers": []
+        }
+      },
+      "demo_transcript": {
+        "status": "passed",
+        "path": "rails_formal/evidence/g4_offline_demo_transcript.json",
+        "kind": "rails_formal_g4_offline_demo_transcript",
+        "scope_labels_present": true,
+        "api_key_free_environment_observed": true,
+        "semantic_digest": "c8bd00bf8ae48c6376046138827528c6ee48c7330a8af64f8c403ce514912e39"
+      },
+      "disclosure_rule": "saved-candidate replay on an internal neutral fixture is distinct from live real-AI inference; human evaluation and measured line reduction remain not_run/not_measured",
+      "blockers": []
+    },
+    "release_draft": {
+      "status": "passed",
+      "path": "docs/reports/RELEASE_DRAFT.md",
+      "sha256": "de0fb5208934cb99cbe35ae7f516dd7892c17f56ce49aea69342d62160d7c5ab",
+      "missing_markers": [],
+      "blockers": []
+    }
+  },
+  "blockers": [
+    {
+      "kind": "license_unapproved",
+      "reason": "component tar uses unapproved license BlueOak-1.0.0",
+      "section": "dependency_licenses"
+    },
+    {
+      "kind": "license_unapproved",
+      "reason": "component chownr uses unapproved license BlueOak-1.0.0",
+      "section": "dependency_licenses"
+    },
+    {
+      "kind": "license_unapproved",
+      "reason": "component minipass uses unapproved license BlueOak-1.0.0",
+      "section": "dependency_licenses"
+    },
+    {
+      "kind": "license_unapproved",
+      "reason": "component yallist uses unapproved license BlueOak-1.0.0",
+      "section": "dependency_licenses"
+    }
+  ],
+  "non_claims": {
+    "external_publication_or_upload_performed": false,
+    "push_or_merge_performed": false,
+    "ci_executed": false,
+    "ci_inspection_mode": "static_text_only",
+    "live_real_ai_evaluation": "blocked_or_not_run",
+    "human_evaluation": "not_run",
+    "external_unseen_rails_apps_evaluated": 0,
+    "real_ai_inference_in_demo": false,
+    "measured_line_reduction": false,
+    "measured": false
+  },
+  "scope_note": "Local release-prep checks only: distribution build/verify, project/dependency license checks, secret scan, static CI inspection, saved-candidate-vs-real-AI disclosure, and release draft presence. No CI, live AI, external app/human evaluation, publication, upload, push, or merge was executed.",
+  "reproduce_commands": [
+    "ruby tools/run_spec_only_demo.rb",
+    "ruby tools/gap_50_release_gate.rb release-readiness --output rails_formal/evidence/g4_release_readiness.json"
+  ]
+}

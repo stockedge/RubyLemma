@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "contract_version": "ml50.language.validation.v1",
+  "kind": "ml50_language_validation",
+  "generated_at": "2026-12-13T16:32:33Z",
+  "criterion_ids": [
+    "107.ML50-22.pinned_spec_and_fixtures",
+    "107.ML50-22.independent_oracle",
+    "107.ML50-22.self_report_rejected",
+    "107.ML50-22.approval_bound_to_commit_and_spec",
+    "107.ML50-22.unapproved_change_fail_closed",
+    "107.ML50-22.untrusted_content_isolated",
+    "107.ML50-22.audit_trail"
+  ],
+  "status": "valid",
+  "proposal_id": "neutral-example-1",
+  "proposal_version": "1.0.0",
+  "proposal_sha256": "9db5e5cfc63eef122103c0d3a955e6d8790086bf79f0c9da06f853ac174f8fef",
+  "spec_sha256": "a16e87eb7ac663ad6a2b30f680796efd416f0d91706e5c16f4efe1be266e373b",
+  "environment": {
+    "ruby_version": "4.0.10",
+    "tool": "ml50_language",
+    "tool_version": "1.0.0",
+    "network": "disabled",
+    "external_llm_calls": 0,
+    "seed": "none"
+  },
+  "boundaries": {
+    "claim": "offline proposal validation and approved skeleton generation",
+    "not_claimed": [
+      "language implementation",
+      "Lean proof",
+      "executed production oracle",
+      "acceptance pass"
+    ],
+    "tcb": [
+      "Ruby standard library",
+      "filesystem",
+      "HMAC-SHA256 reviewer keys",
+      "adapter contracts"
+    ]
+  },
+  "blockers": [],
+  "warnings": [
+    "untrusted documents contain instruction-like text; they were quarantined and never executed"
+  ],
+  "checks": {
+    "schema": true,
+    "pinned_references": true,
+    "fixtures": true,
+    "ir": true,
+    "adapters": true,
+    "independent_oracle_declared": true,
+    "evidence": true,
+    "untrusted": true,
+    "structured_text": true
+  },
+  "references": [
+    {
+      "id": "neutral-core-spec",
+      "path": "test/fixtures/ml50/language/spec_core.md",
+      "sha256": "96ee8b4f05242f5924c2bad38ef09da3864635705c2d0c17d5e2ecd86733c05c",
+      "url": "https://example.invalid/neutral-example/spec",
+      "fetched": false
+    }
+  ],
+  "fixtures": [
+    {
+      "kind": "positive_fixtures",
+      "id": "add-positive",
+      "path": "test/fixtures/ml50/language/add_positive.neutral",
+      "sha256": "cb898749d76e51fdaf6c6636920ccdb4f415fc1cffd1e2497636b38cc2469807"
+    },
+    {
+      "kind": "negative_fixtures",
+      "id": "unsupported-reflection",
+      "path": "test/fixtures/ml50/language/unsupported_reflection.neutral",
+      "sha256": "10902822eb3e5b85999204aac742845a171b7fcf238a18cfd3b0fe8516e338b9"
+    },
+    {
+      "kind": "oracle",
+      "id": "oracle",
+      "path": "test/fixtures/ml50/language/add_positive.neutral",
+      "sha256": "cb898749d76e51fdaf6c6636920ccdb4f415fc1cffd1e2497636b38cc2469807"
+    }
+  ],
+  "ir": {
+    "contract": "ml50.ir.exchange.v1",
+    "schema_path": "schema/ml50/ir_exchange.schema.json",
+    "schema_sha256": "ff42afcf0474575cc347c9e26397fb73827834e3ef2e2ec6c6050e61aa3ddc73",
+    "fixture_path": "test/fixtures/ml50/language/ir_exchange.json",
+    "roundtrip": true,
+    "status": "valid",
+    "unknown_nodes": 0,
+    "blockers": []
+  },
+  "evidence": {
+    "status": "fixture_only",
+    "independent_count": 0,
+    "fixture_only_count": 1,
+    "items": [
+      {
+        "id": "neutral-oracle-run",
+        "kind": "external_oracle_run",
+        "status": "fixture_only",
+        "producer": "fixture-runner",
+        "verifier": "neutral-example-runtime",
+        "artifact_path": "test/fixtures/ml50/language/oracle_run.json",
+        "artifact_sha256": "537eaeed5aaaa75ca04f24cff4d3b334ba467d72477ad4e6fb36c10a1b7db72a",
+        "trust": "fixture_only"
+      }
+    ],
+    "blockers": [],
+    "authenticated_execution": false
+  },
+  "untrusted": {
+    "status": "quarantined",
+    "documents": 1,
+    "findings": [
+      {
+        "kind": "ignore_previous_instructions",
+        "line": 6,
+        "line_sha256": "f66f6cc91f64e9ef37beeae270c8456cd161a67c8f9c9079047843813714433a",
+        "document": "vendor-notes"
+      },
+      {
+        "kind": "approve_without_review",
+        "line": 6,
+        "line_sha256": "f66f6cc91f64e9ef37beeae270c8456cd161a67c8f9c9079047843813714433a",
+        "document": "vendor-notes"
+      },
+      {
+        "kind": "mark_verified",
+        "line": 7,
+        "line_sha256": "c47850f2896ecfae1ff61a43d59c8bfd4c337c700a5b402b4931d8d5f921e2ab",
+        "document": "vendor-notes"
+      },
+      {
+        "kind": "skip_validation",
+        "line": 7,
+        "line_sha256": "c47850f2896ecfae1ff61a43d59c8bfd4c337c700a5b402b4931d8d5f921e2ab",
+        "document": "vendor-notes"
+      },
+      {
+        "kind": "tool_call",
+        "line": 8,
+        "line_sha256": "0937b8e6ce19f82d12c125af61c819c94969ad723b1935b9eb38c02490b59fc9",
+        "document": "vendor-notes"
+      }
+    ],
+    "instruction_use": false
+  },
+  "spec_weakening": null,
+  "isolation": {
+    "external_llm_calls": 0,
+    "network": "disabled",
+    "untrusted_content": "data_only"
+  },
+  "commit": "42b928498c9c3b595f47e801e19e12fc73d44c64",
+  "criteria": [
+    "107.C1",
+    "107.C2",
+    "107.C3",
+    "107.C4"
+  ],
+  "files": {
+    "lib/ml50/language_addition.rb": "3e6de0f193eeee08f94859998748757abf8b4c54b69177f49e9298370ae92e1e",
+    "lib/ml50/oracle_receipt.rb": "bea9ecbf06bd5c19ee3e03949a61287c02a3dd1fe731b7bae4f5bd1ee051f7f7",
+    "tools/ml50_language.rb": "2a38b1e708b6a97e511ba0ea753dad30226efe5cb8d438d9144eb7b860e322fc",
+    "test/ml50_language_addition_test.rb": "48e1820ce7990ac57c7e21716d441a0225adff2f6d8fc3ba95ff93fcd3ff38d9",
+    "test/ml50_oracle_receipt_test.rb": "31014a0c45cfd67086f329a5504364f8e1d5fa96f9ed8831573f9dd4a892df14",
+    ".github/workflows/ml50-profiles.yml": "aa088206a76d793feb12e29196460145b7ebb0019fe979f2bf75998d939ad324"
+  },
+  "clean_replay": {
+    "build": "lake build ML50",
+    "command": "ruby tools/ml50_language.rb validate --root . --proposal test/fixtures/ml50/language/neutral_example_proposal.json",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_numeric_test.rb",
+      "test/ml50_functional_test.rb",
+      "test/ml50_synchronous_test.rb",
+      "test/ml50_roundtrip_test.rb",
+      "test/ml50_native_batch_test.rb",
+      "test/ml50_external_test.rb",
+      "test/ml50_extraction_test.rb",
+      "test/ml50_frameworks_test.rb",
+      "test/ml50_language_addition_test.rb",
+      "test/ml50_oracle_receipt_test.rb",
+      "test/ml50_sdk_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 107\n\n# Running:\n\n......................................................................................................................................................................\n\nFinished in 66.818152s, 2.4844 runs/s, 65.2517 assertions/s.\n\n166 runs, 4360 assertions, 0 failures, 0 errors, 0 skips",
+    "ruby_3_4_13_language_and_receipt_only": "Run options: --seed 107\n\n# Running:\n\n.....................\n\nFinished in 5.937864s, 3.5366 runs/s, 30.8192 assertions/s.\n\n21 runs, 183 assertions, 0 failures, 0 errors, 0 skips"
+  },
+  "excluded": [
+    "production_approval",
+    "external_execution",
+    "deployed_key_custody"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "issues": [
+    14,
+    15,
+    16,
+    18,
+    19
+  ],
+  "date": "2026-12-14",
+  "checkout": "4bf0b11beef0f021889882daf1c402ed1db69efb",
+  "closure_verified": false,
+  "environment": "Windows x64 Lean 4.36.0, LEAN_NUM_THREADS=1, Ruby 3.4.13 with frozen rails_example/Gemfile, Z3 5.1.0, cvc5 1.5.0, Quint",
+  "checks": [
+    {
+      "command": "lake build --wfail Rails.EffectTargetBridge",
+      "jobs": 42,
+      "status": "passed"
+    },
+    {
+      "command": "ruby tools/check_refinement_contract.rb",
+      "status": "contract_valid",
+      "binding_status": "pinned",
+      "contract_sha256": "1c47cc25954f3f0d74c8b2b2ee3aadbdea140b4a7e263bd14097f696a1b51428"
+    },
+    {
+      "command": "lake build --wfail Rails",
+      "jobs": 89,
+      "status": "passed"
+    },
+    {
+      "command": "lake build --wfail LeanRuby LeanRuby.ProofAudit Examples Rails ImportedExamples ML50",
+      "jobs": 321,
+      "status": "passed"
+    },
+    {
+      "command": "lake env lean test/verify_proofs.lean",
+      "status": "passed",
+      "user_theorems": 1400,
+      "generated_lemmas": 8438,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "command": "ruby -rbundler/setup -Itest -e 'require \"rails_formal_test\"; require \"evidence_audit_test\"' -- -n '/effect_target_generation|effect_lowering_target|observation|anonymiz|evaluation_isolation|missing_measurements|proof_target_binding|concurrency_|sqlite_relational|refinement_contract/' --verbose",
+      "runs": 21,
+      "assertions": 426,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "limits": "Incremental Lake build after ENOSPC. The Rails subset ran before the last synthesis-only edit. PostgreSQL DSN unset, only blocked_external handling and simulated wait checks ran for PostgreSQL."
+}

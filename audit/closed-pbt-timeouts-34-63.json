@@ -1,0 +1,48 @@
+{
+  "issues": [
+    34,
+    63
+  ],
+  "closure_verified": false,
+  "date": "2026-12-14",
+  "checkout": "57b93e014a8d1592dd6241ca8daec1ff732f4cfe",
+  "generator": "a3902019e7acb8ddb33928d7eab3f7855a42b9c2",
+  "before": {
+    "checkout": "848b030",
+    "command": "ruby test/pbt_strengthened_test.rb -n '/hanging_/' --seed 6334",
+    "failures": 3,
+    "reason": "Indefinite sleep required outer process termination after 4 seconds for initial execution, candidate execution and final replay."
+  },
+  "after": {
+    "platform": "Windows x64 UCRT Ruby 4.0.10 with Quint 0.35.0, Lean 4.36.0, Z3 5.1.0 and cvc5 1.5.0",
+    "command": "ruby -w -Itest -e 'require \"pbt_strengthened_test\";require \"pbt_exception_swap_test\";require \"verification_portfolio_test\"' -- --seed 3454",
+    "runs": 90,
+    "assertions": 1154,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "matrix": {
+    "ruby": [
+      "3.2.11",
+      "3.3.14",
+      "3.4.13",
+      "4.0.10"
+    ],
+    "command": "ruby test/pbt_strengthened_test.rb -n '/hanging_|explicit_target_timeout|slow_final_replay/' --seed 6334",
+    "per_runtime": {
+      "runs": 5,
+      "assertions": 38,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "fixture_check": "Regenerated each property with tools/verification_portfolio.rb pbt. SHA256 matched the corresponding working-tree file for each Ruby. All passed with zero constraint errors.",
+    "accepted_per_runtime": {
+      "leave_balance": 152,
+      "leave_authorization": 250,
+      "edge_domain": 120
+    }
+  },
+  "scope": "Ruby Timeout interrupts evaluations including target and POST. The default evaluation_timeout_seconds is 30. Shrink candidates use the smaller remaining budget. Final replay gets an independent deadline and elapsed time counts toward shrink completeness. No OS-level preemption of uninterruptible native extensions, guarantees for blocking PRE or DB checks, or whole-run time bound."
+}

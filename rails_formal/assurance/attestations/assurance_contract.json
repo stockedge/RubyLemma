@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/assurance_contract.json",
+  "artifact_sha256": "895da79ad9e61797cb44f705dca7c56e849c1951203f73db82fc28e79415ec4a",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/assurance_contract.json",
+    "artifact_sha256": "895da79ad9e61797cb44f705dca7c56e849c1951203f73db82fc28e79415ec4a",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:22Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/assurance_contract_test.rb",
+    "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+    "exit_code": 0,
+    "input": "test/assurance_contract_test.rb",
+    "input_sha256": "3abc0d757c5e36a633509948f89758535e12cb97c1f03f1ca6ea0d68ad043821",
+    "dependencies": {
+      "lib/rails_formal/assurance.rb": "eb5f029165d26c50e583bb1bd7b23d0560f2b093960ee08f4561e198be350d40",
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 13,
+      "assertions": 38,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "szynMLwv3fwtdUgJxTuCnKD4WJsUcF6TJGZd7F7NL4/wTsPAgsHbUtwxh/z58SzHPf6kORcRQ68xnZUU7waeAQ=="
+}

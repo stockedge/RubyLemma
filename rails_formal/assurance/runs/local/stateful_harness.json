@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:/Ruby34-x64/bin/ruby.exe -w test/stateful_harness_test.rb",
+  "argv": [
+    "C:/Ruby34-x64/bin/ruby.exe",
+    "-w",
+    "test/stateful_harness_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-11T16:55:33Z",
+  "finished_at": "2026-12-11T16:55:33Z",
+  "duration_seconds": 0.433,
+  "commit": "70fa8a04af2593a9e927ef5d6862db34fa3d40fd",
+  "dirty_worktree": true,
+  "worktree": {
+    "before": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/runs/local/dependency_registry.json",
+        "M rails_formal/assurance/runs/local/domain_synthesis.json",
+        "M rails_formal/assurance/runs/local/semantic_diff.json",
+        "M rails_formal/assurance/runs/local/spec_views.json",
+        "M rails_formal/assurance/runs/local/updr_veil.json",
+        "M rails_formal/assurance/runs/local/verification_portfolio.json"
+      ]
+    },
+    "after": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/runs/local/dependency_registry.json",
+        "M rails_formal/assurance/runs/local/domain_synthesis.json",
+        "M rails_formal/assurance/runs/local/semantic_diff.json",
+        "M rails_formal/assurance/runs/local/spec_views.json",
+        "M rails_formal/assurance/runs/local/updr_veil.json",
+        "M rails_formal/assurance/runs/local/verification_portfolio.json"
+      ]
+    }
+  },
+  "input": "test/stateful_harness_test.rb",
+  "input_sha256": "872d6d1ef71339f229cf2a5b327ce9ec15cd8184ea095bbfc6b5190a539d6b72",
+  "dependencies": {
+    "lib/rails_formal/stateful_harness.rb": "cb52875630fda19a516d6297dcd104a9fc892e9baf0ea5f08ee2b176bf9f6dda"
+  },
+  "stdout_sha256": "17daabc3b70eb82a5ec0e6630de94551dd9d5925e467263e17c4062415464286",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 1325\n\n# Running:\n\n......................\n\nFinished in 0.064075s, 343.3455 runs/s, 2044.4664 assertions/s.\n\n22 runs, 131 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 22,
+    "assertions": 131,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "QUINT_BIN": "C:HOME/orca/lean-ruby-transpiler/tools/quint/node_modules/.bin/quint.cmd",
+    "Z3_BIN": "C:HOME/tools/z3/z3-4.13.0-x64-win/bin/z3.exe",
+    "BUNDLE_GEMFILE": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-assurance-final3/rails_example/Gemfile",
+    "PYTHON_BIN": "C:HOME/.pyenv/pyenv-win/pyenv-win/versions/3.12.10/python.exe",
+    "RUBYLIB": "C:/Ruby34-x64/lib/ruby/gems/3.4.0/gems/sqlite3-2.6.0/lib"
+  }
+}

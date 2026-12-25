@@ -1,0 +1,36 @@
+import ML50.CSharpPayroll
+open ML50.ExtendedIR.CSharpPayroll
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checkedPlan := by rfl
+#print axioms source_matches
+#print axioms first_in_order
+#print axioms closest_cent
+#print axioms even_midpoint
+#print axioms missing_first
+#print axioms checked_limit
+#print axioms unchecked_limit
+#print axioms payroll_correct
+#check source_matches
+#check first_in_order
+#check closest_cent
+#check even_midpoint
+#check missing_first
+#check checked_limit
+#check unchecked_limit
+#check payroll_correct
+
+def amount (s : String) : Option Int := if s == "_" then none else some s.toInt!
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let g :: revision :: strict :: xs := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "bad input")
+    match run lowered (amount g) (xs.map amount) revision.toInt! (strict == "1") with
+    | .missing => IO.println "null"
+    | .overflow => IO.println "OverflowException"
+    | .pay cents next => IO.println s!"{cents} {next}"

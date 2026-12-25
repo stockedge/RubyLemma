@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_simulator_model",
+  "workflow": "async_leave_job",
+  "constants": {
+    "max_retries": 3
+  },
+  "states": [
+    { "id": "idle", "values": { "status": "idle", "retries": 0, "recovery_enabled": true } },
+    { "id": "queued", "values": { "status": "queued", "retries": 0, "recovery_enabled": true } },
+    { "id": "processing", "values": { "status": "processing", "retries": 0, "recovery_enabled": true } },
+    { "id": "done", "values": { "status": "done", "retries": 0, "recovery_enabled": true } },
+    { "id": "dead", "values": { "status": "dead", "retries": 3, "recovery_enabled": false } }
+  ],
+  "initial": "idle",
+  "transitions": [
+    { "id": "enqueue", "action": "enqueue", "from": "idle", "to": "queued", "guard": "true", "updates": { "status": "\"queued\"" } },
+    { "id": "start", "action": "start", "from": "queued", "to": "processing", "guard": "true", "updates": { "status": "\"processing\"" } },
+    { "id": "fail", "action": "fail", "from": "processing", "to": "queued", "guard": "retries < max_retries", "updates": { "status": "\"queued\"", "retries": "retries + 1" } },
+    { "id": "succeed", "action": "succeed", "from": "processing", "to": "done", "guard": "true", "updates": { "status": "\"done\"" } },
+    { "id": "give_up", "action": "give_up", "from": "queued", "to": "dead", "guard": "retries >= max_retries", "updates": { "status": "\"dead\"" } }
+  ],
+  "business_attributes": ["status", "retries", "recovery_enabled"],
+  "scope": {
+    "implementation_link": "fixture-only; Rails replay is supplied separately",
+    "gaps": ["No callbacks, DB transaction, queue provider, or wall-clock deadline is modelled."]
+  }
+}

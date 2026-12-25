@@ -1,0 +1,200 @@
+{
+  "checkout": "706c70612d2d2267c142ac46ca9419e9213da121",
+  "issues": [
+    34,
+    54,
+    63
+  ],
+  "closure_verified": false,
+  "scope": "Unsigned local reruns of commands referenced by closed issue evidence. Criterion links describe historical usage only.",
+  "runs": [
+    {
+      "input": "test/pbt_exception_swap_test.rb",
+      "input_sha256": "4bc18e53d45cb128317cbc1947d2e76a8329c85035b2199eb9f155db7ce00cca",
+      "dependencies": {
+        "lib/rails_formal/domain_synthesis.rb": "b712b7034fda53da701298523f1c31037397361f4ae0a2223c822559d8674dc6",
+        "lib/rails_formal/policy_expression.rb": "fd270750076716cf7a4da2e6461546a0bc26e0af81637c2bddcbd98475e8e66e",
+        "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+        "lib/rails_formal/policy_expression_synthesizer.rb": "ed0dcf54a437072df47b08858a5172a84aeaac8d32a69e17ec873c75c06c01c7",
+        "lib/rails_formal/policy_feature_tier.rb": "6322a8d62e966b7350039d4a85bffe2dbd409fe9c7ca107aace131615bdfdccb",
+        "lib/rails_formal/proof_carrying.rb": "b95901a50de62f03dd1d1caf8427ec9fc8ca48fe7751703563daaa78f10b443f",
+        "lib/rails_formal/rails_itf_plan.rb": "bf76097068f5119308dbf1c39bc58ddd35b0765ca87c707907c9cbe42776f131",
+        "lib/rails_formal/replay_evidence.rb": "d1aa723b06c34c0222bf7d36fe9e08908c7842826b3c8d29ef689615d19198ff",
+        "lib/rails_formal/semantic_diff.rb": "b3dac833ccf2efa048a859a23d1fe0c360ca5c17a78ecf0828962417101c9104",
+        "lib/rails_formal/spec_views.rb": "b6578e914cf586b8f36c5acba89d9c2269224e98b77dbe47da89399d07dd3b7a",
+        "lib/rails_formal/trusted_approval.rb": "6ce432b056062f753e4dd788ccc8e0915305ae7bc55c6efcba85aa742c9dc953",
+        "lib/rails_formal/verification_portfolio.rb": "d326a62d060a37df9078ea30eb1f4cc4d993289e8b60cd68f7cf03ad34cc2ba4",
+        "tools/assurance_run.rb": "327d833fe87072634c2920d35fd99ca9be8636d5fe861b52eb6fbf49c7c7bdd2",
+        "tools/assurance_gate_matrix.rb": "bdfbd19cdb769e2beb0ed7e101b0b06c33d38cb8026f669f2a06eb7e78030cb6",
+        "Rails/PbtShrinkTermination.lean": "ee91cd4b218a18d8090c182602178dbe2fdfc77f839694e7e37fed1e5473192b",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      },
+      "argv": [
+        "C:/Ruby34-x64/bin/ruby.exe",
+        "-w",
+        "test/pbt_exception_swap_test.rb"
+      ],
+      "toolchain": {
+        "ruby": "3.4.13",
+        "platform": "x64-mingw-ucrt",
+        "lean": "leanprover/lean4:v4.36.0"
+      },
+      "probed_tool_versions": {
+        "z3": "4.13.0"
+      },
+      "started_at": "2026-12-14T05:46:43Z",
+      "finished_at": "2026-12-14T05:46:44Z",
+      "stdout_sha256": "d5742e257f5786040b2e2892620aba14789e5c94541c181272625cc5d53be605",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 4,
+        "assertions": 58,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "exit_code": 0,
+      "dirty_worktree": false,
+      "inputs_unchanged": true,
+      "seed": 49606,
+      "references": [
+        {
+          "issue": 63,
+          "id": "E63-C-exception",
+          "criteria": [
+            "63.C3"
+          ]
+        }
+      ]
+    },
+    {
+      "input": "test/pbt_strengthened_test.rb",
+      "input_sha256": "12af9ad4c5d0569d6735cbd0cd69662fef5397910df2a23d31040bb2c63a35de",
+      "dependencies": {
+        "lib/rails_formal/domain_synthesis.rb": "b712b7034fda53da701298523f1c31037397361f4ae0a2223c822559d8674dc6",
+        "lib/rails_formal/policy_expression.rb": "fd270750076716cf7a4da2e6461546a0bc26e0af81637c2bddcbd98475e8e66e",
+        "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+        "lib/rails_formal/policy_expression_synthesizer.rb": "ed0dcf54a437072df47b08858a5172a84aeaac8d32a69e17ec873c75c06c01c7",
+        "lib/rails_formal/policy_feature_tier.rb": "6322a8d62e966b7350039d4a85bffe2dbd409fe9c7ca107aace131615bdfdccb",
+        "lib/rails_formal/proof_carrying.rb": "b95901a50de62f03dd1d1caf8427ec9fc8ca48fe7751703563daaa78f10b443f",
+        "lib/rails_formal/rails_itf_plan.rb": "bf76097068f5119308dbf1c39bc58ddd35b0765ca87c707907c9cbe42776f131",
+        "lib/rails_formal/replay_evidence.rb": "d1aa723b06c34c0222bf7d36fe9e08908c7842826b3c8d29ef689615d19198ff",
+        "lib/rails_formal/semantic_diff.rb": "b3dac833ccf2efa048a859a23d1fe0c360ca5c17a78ecf0828962417101c9104",
+        "lib/rails_formal/spec_views.rb": "b6578e914cf586b8f36c5acba89d9c2269224e98b77dbe47da89399d07dd3b7a",
+        "lib/rails_formal/trusted_approval.rb": "6ce432b056062f753e4dd788ccc8e0915305ae7bc55c6efcba85aa742c9dc953",
+        "lib/rails_formal/verification_portfolio.rb": "d326a62d060a37df9078ea30eb1f4cc4d993289e8b60cd68f7cf03ad34cc2ba4",
+        "tools/assurance_run.rb": "327d833fe87072634c2920d35fd99ca9be8636d5fe861b52eb6fbf49c7c7bdd2",
+        "tools/assurance_gate_matrix.rb": "bdfbd19cdb769e2beb0ed7e101b0b06c33d38cb8026f669f2a06eb7e78030cb6",
+        "Rails/PbtShrinkTermination.lean": "ee91cd4b218a18d8090c182602178dbe2fdfc77f839694e7e37fed1e5473192b",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      },
+      "argv": [
+        "C:/Ruby34-x64/bin/ruby.exe",
+        "-w",
+        "test/pbt_strengthened_test.rb"
+      ],
+      "toolchain": {
+        "ruby": "3.4.13",
+        "platform": "x64-mingw-ucrt",
+        "lean": "leanprover/lean4:v4.36.0"
+      },
+      "probed_tool_versions": {
+        "z3": "4.13.0"
+      },
+      "started_at": "2026-12-14T05:46:19Z",
+      "finished_at": "2026-12-14T05:46:35Z",
+      "stdout_sha256": "bf79a53290cceb90fb84098ec36adbef6e0af2a7dece2e9e283b7acdbb636553",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 44,
+        "assertions": 667,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "exit_code": 0,
+      "dirty_worktree": false,
+      "inputs_unchanged": true,
+      "seed": 49093,
+      "references": [
+        {
+          "issue": 34,
+          "id": "E34-R-pbt",
+          "criteria": [
+            "34.R1",
+            "34.R2",
+            "34.R3",
+            "34.R4",
+            "34.R5"
+          ]
+        },
+        {
+          "issue": 34,
+          "id": "E34-G3-pbt-strengthened",
+          "criteria": [
+            "34.G3"
+          ]
+        },
+        {
+          "issue": 54,
+          "id": "E54-R-pbt",
+          "criteria": [
+            "54.R1",
+            "54.R2",
+            "54.R3",
+            "54.R4",
+            "54.R5"
+          ]
+        },
+        {
+          "issue": 54,
+          "id": "E54-G3-pbt-strengthened",
+          "criteria": [
+            "54.G3"
+          ]
+        },
+        {
+          "issue": 54,
+          "id": "E54-C-pbt",
+          "criteria": [
+            "54.C1",
+            "54.C2",
+            "54.C3",
+            "54.C4"
+          ]
+        },
+        {
+          "issue": 63,
+          "id": "E63-R-pbt",
+          "criteria": [
+            "63.R1",
+            "63.R2",
+            "63.R3",
+            "63.R4"
+          ]
+        },
+        {
+          "issue": 63,
+          "id": "E63-G3-pbt-strengthened",
+          "criteria": [
+            "63.G3"
+          ]
+        },
+        {
+          "issue": 63,
+          "id": "E63-C-pbt",
+          "criteria": [
+            "63.C1",
+            "63.C2",
+            "63.C3",
+            "63.C4"
+          ]
+        }
+      ]
+    }
+  ]
+}

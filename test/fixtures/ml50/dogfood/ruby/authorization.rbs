@@ -1,0 +1,6 @@
+module RubyDogfood
+  module Authorization
+    def self.allowed?: (Integer role, Integer amount) -> bool
+    def self.approved?: (Integer role, Integer amount, bool allowed) -> bool
+  end
+end

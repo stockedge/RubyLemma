@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe tools\\\\assurance_sync.rb check",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "tools\\assurance_sync.rb",
+    "check"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-11T09:25:29Z",
+  "finished_at": "2026-12-11T09:25:30Z",
+  "duration_seconds": 0.42,
+  "commit": "0c5677dc74bb61ee88a41e6de796034283fd2703",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "tools/assurance_sync.rb",
+  "input_sha256": "d184652e9878a0e5a2fc4955812509ed52742efaf923f7f507b308d166509f11",
+  "dependencies": {
+    "lib/rails_formal/assurance_sync.rb": "6f4db5e37416fc0c7be80b5d87bb6700b46244d1a25d9cc47881abb88963b310"
+  },
+  "stdout_sha256": "4c7ccc25baf0588b3f0eb0526ef2e0f0e9a3dbab65da7eeed661b7369b29b9da",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "assurance_sync: 67 issue records agree with the catalog (1 page(s), captured 2026-12-11T09:19:38Z)\nassurance_sync: offline snapshot scope=stockedge/lean-ruby-transpiler records=67 prs_excluded=17 criteria=459 additional_conditions=175 close_allowed=false (offline; refresh immediately before any close write)\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": null,
+    "assertions": null,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "exit_code"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {}
+}

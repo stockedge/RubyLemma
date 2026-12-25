@@ -1,0 +1,30 @@
+import ML50.CBounds
+open ML50.CBounds
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+
+#print axioms source_matches
+#print axioms bounds_first
+#print axioms index_live
+#print axioms promoted_sum
+#print axioms safe_add
+#print axioms lookup_correct
+#print axioms ML50.Memory.free_invalidates
+#check source_matches
+#check bounds_first
+#check index_live
+#check promoted_sum
+#check safe_add
+#check lookup_correct
+#check ML50.Memory.free_invalidates
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [a,b,c,d,i,delta,offset,seed] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "bad input")
+    IO.println (run lowered [a.toNat!,b.toNat!,c.toNat!,d.toNat!] i.toInt! delta.toNat! offset.toInt! seed.toInt!)

@@ -1,0 +1,1604 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_proof_composition_manifest",
+  "issue": 49,
+  "claim": {
+    "id": "leave-approval-effect-program-safety",
+    "property": "For the admitted finite create/approve subset, every executable Level 2 Effect.Program run refines a concrete Rails transition and a Quint-shaped abstract transition; the finite execution keeps the owner's used days at or below the annual total, and every visible operation has a closed, ordered, transaction-safe effect trace. The same authorization reduced specification is also executed through an independent Ruby reference and a Lean-authored core emitted to Ruby.",
+    "scope": "Rails.ApplicationWorld, ConcreteState, and Level 2 Effect.Program finite subset with actors 10/11 and the fixed leave policy. This is a limited business subset, not arbitrary Ruby, Rails controllers, ActiveRecord callbacks, SQL engines, concurrency, or Gem behavior.",
+    "new_whole_program_equivalence": false,
+    "proof_origin": "LeanRuby.Effect.Program executed by strictTransactionHandler",
+    "real_ruby_correspondence": {
+      "kind": "tested_replay",
+      "theorem": null,
+      "boundary": "real-ruby-lowering",
+      "evidence": "rails_example/test/replay_rails_scenario.rb"
+    },
+    "whole_program_equivalence_claimed": false,
+    "compiler_free_is_proof": false
+  },
+  "layer_order": [
+    "evidence",
+    "common_ir",
+    "formal_spec",
+    "verification",
+    "compiler",
+    "implementation_replay",
+    "comprehension"
+  ],
+  "layers": [
+    {
+      "id": "evidence",
+      "role": "Observed fixtures, proof-audit outputs, and real Rails replay logs. Evidence is cited but never promoted to a theorem.",
+      "trust": "untrusted",
+      "status": "tested_differential",
+      "boundary": "Recorded vectors and replay logs can refute a claim; they do not establish a universal property.",
+      "artifacts": [
+        {
+          "path": "test/fixtures/evaluation/bidirectional/authorization.json",
+          "sha256": "b576be909139a90b7410d95bf9194818ea3051f4630870ed52bc71e7660a44b7"
+        },
+        {
+          "path": "rails_example/spec/leave_approval_spec.rb",
+          "sha256": "0faa521efd85c4caac6dc6be4472400244e3402b7454500a16278bb939b4649c"
+        },
+        {
+          "path": "rails_example/spec/rails_leave_approval_spec.rb",
+          "sha256": "82ed49386478d6589db810fcdffc6db215535ad2f27092190d00397394924b4e"
+        },
+        {
+          "path": "test/verify_proofs.lean",
+          "sha256": "5c82bc135564848a3080cb07edb59dd2257d39c3d911722c760eaed683463676"
+        },
+        {
+          "path": "rails_example/test/replay_rails_scenario.rb",
+          "sha256": "8a355f708b91ebcd798e411fb7997820c4b88eece28e4b387ec8634c3d4a43e8"
+        },
+        {
+          "path": "FORMAL_BOUNDARIES.json",
+          "sha256": "ca5103b7643fb432c133684af9856290cd01e2b8eea0dd9da5b3ca3b82bdd699"
+        },
+        {
+          "path": "rails_formal/create_approve_spec.json",
+          "sha256": "6f05981e2f572832b466402f1624e2014799f9dc8db862449b96fd26fb3e3d02"
+        },
+        {
+          "path": "rails_formal/evidence/create_approve_dual_path.json",
+          "sha256": "338e4b789b70f9b911c98726cfcfa7a235088f8ec46da04d407c1e635979c397"
+        },
+        {
+          "path": "rails_formal/evidence/issue49_r3_old_commit_counterexample.json",
+          "sha256": "44f73878f59b3a3fe3eed87f032c60de7691c52346c13620afd4ce38f987f468"
+        }
+      ]
+    },
+    {
+      "id": "common_ir",
+      "role": "Shared Level 2 Effect.Program, finite ConcreteState/Rails transition, and Quint-shaped abstract transition used by the executable path and the refinement proof.",
+      "trust": "proved",
+      "status": "kernel_checked",
+      "boundary": "The IR semantics and link theorems are kernel checked; Ruby source-to-IR and IR-to-Ruby printer edges remain tested or contractual.",
+      "artifacts": [
+        {
+          "path": "LeanRuby/Effect/IR.lean",
+          "sha256": "83f73c0e3283f4e1ceffcd44f251fc82783b597817e5d7de8527d464115cdb67"
+        },
+        {
+          "path": "Rails/LeaveApprovalRefinement.lean",
+          "sha256": "f7b170b5bca78a7e9e94e47656c03f76083a047611239dea0bbfd01d2d6123c6"
+        },
+        {
+          "path": "Rails/QuintCorrespondence.lean",
+          "sha256": "1c6b10458c918725b7ac43b857033e039a4141c8ea28a0a7c98874054317dc12"
+        },
+        {
+          "path": "Rails/ProofComposition.lean",
+          "sha256": "194098c6a46de2d02266567eb7586e2536e9e84173fae852a714847d73752705"
+        }
+      ]
+    },
+    {
+      "id": "formal_spec",
+      "role": "Approved reduced safety property: balance preservation, closed transaction-safe effect traces, and abstract execution correspondence.",
+      "trust": "proved",
+      "status": "kernel_checked",
+      "boundary": "The specification is the reduced finite business property; human approval of the natural-language requirement remains external.",
+      "artifacts": [
+        {
+          "path": "Rails/ProofComposition.lean",
+          "sha256": "194098c6a46de2d02266567eb7586e2536e9e84173fae852a714847d73752705"
+        },
+        {
+          "path": "test/fixtures/evaluation/bidirectional/authorization.json",
+          "sha256": "b576be909139a90b7410d95bf9194818ea3051f4630870ed52bc71e7660a44b7"
+        },
+        {
+          "path": "rails_example/formal/proof_target_binding.json",
+          "sha256": "995fabcecfb3340bacd6b71f69c7f5141cb0cf9be87fe9204cfa7b20308248ac"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "role": "Lean kernel build and axiom gate, theorem-composition check, dual-path runner, and boundary validator.",
+      "trust": "proved",
+      "status": "kernel_checked",
+      "boundary": "Kernel checking does not execute CRuby; runtime replay remains differential evidence.",
+      "artifacts": [
+        {
+          "path": "test/verify_proofs.lean",
+          "sha256": "5c82bc135564848a3080cb07edb59dd2257d39c3d911722c760eaed683463676"
+        },
+        {
+          "path": "scripts/audit_proofs.sh",
+          "sha256": "ffabcecb9880e82bc4dc6a93477351bcda4e8b9be0d1f4d5ceb73916d330bd98"
+        },
+        {
+          "path": "test/proof_composition_test.rb",
+          "sha256": "57434be35437cc3f29d57a6c5d8cf53886662aadaf224937ef42cd3c1e85f485"
+        },
+        {
+          "path": "lib/rails_formal/proof_composition.rb",
+          "sha256": "3b705e51c81cf57907b52098c5cb0d8069861257b0256768121f4e99d8915281"
+        },
+        {
+          "path": "tools/architecture.rb",
+          "sha256": "5b7f0c682e6fb09b4bae17963b3c242848e0d17fd4d34723b14555df532bd797"
+        },
+        {
+          "path": "rails_formal/PROOF_COMPOSITION.md",
+          "sha256": "8b42f37952583adc9b838004c8a5c94886bf948dc81bb6d28007d443839ee2f4"
+        },
+        {
+          "path": "Rails/ProofComposition.lean",
+          "sha256": "194098c6a46de2d02266567eb7586e2536e9e84173fae852a714847d73752705"
+        },
+        {
+          "path": "lib/rails_formal/architecture.rb",
+          "sha256": "178687ff0da403f7f1b2f4e62f18b0415c18e3fb65e7b36a74a7f1e320d51851"
+        },
+        {
+          "path": "lib/rails_formal/stable_digest.rb",
+          "sha256": "4770d9c405ac9263d3cb05a2bcba034afa73cb2e9a62a0c41dd95eb2bed0aaf4"
+        },
+        {
+          "path": "scripts/update_proof_composition_manifest.rb",
+          "sha256": "1c0a621dcfc217f6777ab23e5f7d69c3f8cba990e216f5ba78e88f34e7331694"
+        },
+        {
+          "path": "scripts/update_dual_path_spec_pins.rb",
+          "sha256": "b173e8b8b172bf1c2dfac1bad2aee12609cd2ee2f3951801107b29a3b2235f29"
+        },
+        {
+          "path": "scripts/write_create_approve_evidence.rb",
+          "sha256": "65e944ffad0ea55af1e09d51365fb3362cb6917cfd028bc6750ade401c98cc1d"
+        },
+        {
+          "path": "scripts/issue49_old_commit_counterexample.rb",
+          "sha256": "00f99b745a77fc4ab482e6b2b1f869adeae69d1597e93e5a87c2447760dbb19a"
+        }
+      ]
+    },
+    {
+      "id": "compiler",
+      "role": "Ruby-to-IR importer and Lean-to-Ruby emitter edges, including the proved Core AST to Ruby AST step.",
+      "trust": "tested",
+      "status": "tested_differential",
+      "boundary": "Core AST to Ruby AST is proved; Prism/RBS importer, printer, naming, runtime guards, and artifact sync are tested, not kernel proved.",
+      "artifacts": [
+        {
+          "path": "Rails/ImportedLeaveSqlEffects.lean",
+          "sha256": "58f2a382acf8d6e5445aaa12ceafe0a9a4c0dd10e6c6430967683054d2376ac6"
+        },
+        {
+          "path": "LeanRuby/CoreToRuby/Proofs.lean",
+          "sha256": "b120de183f8bf0897b1c7e9eb019beaa0e369ca9129d6a05b10ae2a3ca1403c0"
+        },
+        {
+          "path": "LeanRuby/Emit/Program.lean",
+          "sha256": "35bf089ff09e56368a6d8cfde6223e8b1fd4385c745708452d89342b7e994c6b"
+        },
+        {
+          "path": "rails_example/app/verified/authorization.rb",
+          "sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f"
+        }
+      ]
+    },
+    {
+      "id": "implementation_replay",
+      "role": "Executable Level 2 Effect.Program and the real Rails controller/SQLite replay of the same admitted operations.",
+      "trust": "tested",
+      "status": "tested_differential",
+      "boundary": "Replay observes the generated or native implementation but cannot prove arbitrary Ruby, Rails, or database behavior.",
+      "artifacts": [
+        {
+          "path": "rails_example/app/controllers/rails_leave_requests_controller.rb",
+          "sha256": "10e37f537cbd3ae1f1c7c6b2a73800e7d2322a91cff161b2cb2d8541d5f3ee75"
+        },
+        {
+          "path": "Rails/EffectBridge.lean",
+          "sha256": "656f6b3d8f5d4bb8caacf7885d21268616fdf1c8e8b4b165ddbb29f3033870c8"
+        },
+        {
+          "path": "rails_example/test/replay_rails_scenario.rb",
+          "sha256": "8a355f708b91ebcd798e411fb7997820c4b88eece28e4b387ec8634c3d4a43e8"
+        },
+        {
+          "path": "rails_example/test/action_pack_test.rb",
+          "sha256": "988c9a46ce5c505570c2963579a3b321a92b023f2ad574b283a745fb5f0fdc5c"
+        },
+        {
+          "path": "rails_formal/create_approve_reference.rb",
+          "sha256": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27"
+        },
+        {
+          "path": "rails_formal/harness_create_approve_reference.rb",
+          "sha256": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957"
+        },
+        {
+          "path": "rails_formal/harness_create_approve_generated.rb",
+          "sha256": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239"
+        }
+      ]
+    },
+    {
+      "id": "comprehension",
+      "role": "What a human or agent can read and review. Deliberately external where unmeasured.",
+      "trust": "unverifiable",
+      "status": "not_measured",
+      "boundary": "No comprehension study was executed; theorem counts and artifact size are not comprehension evidence.",
+      "artifacts": [
+        {
+          "path": "RAILS_FORMAL_EXTENDED_EVALUATION.md",
+          "sha256": "4ba5f3764de875f276cdc2ecb5d15d969ea41c2d593967566faf63d21567b396"
+        },
+        {
+          "path": "test/fixtures/spec_views/comprehension_study.json",
+          "sha256": "6e5b0cdde13386d3d53eba7aadf87bb88555dbca9acacffb624796f358c266ed"
+        }
+      ]
+    }
+  ],
+  "link_segments": [
+    {
+      "id": "ruby-effect-source-to-typed-effect-program",
+      "from": "evidence",
+      "to": "common_ir",
+      "status": "tested_differential",
+      "theorem": null,
+      "description": "lean_ruby import-ruby-effects lowers leave_sql_effects.rb plus RBS signatures to Rails/ImportedLeaveSqlEffects.lean.",
+      "assumptions": [
+        {
+          "id": "effect-importer-tested",
+          "kind": "tested",
+          "status": "tested",
+          "text": "The Prism/RBS Level 2 effect importer is tested against the checked-in Ruby source and signatures; it is not kernel proved.",
+          "evidence": "test/effect_import_test.rb",
+          "boundary": "ruby-frontend"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "rails_example/app/effects/leave_sql_effects.rb",
+          "sha256": "5c680c5bbb525e434aadd5ea5394b8c2761da1b5c180f820714cdadeac2625de"
+        },
+        {
+          "path": "rails_example/app/effects/leave_sql_effects.rbs",
+          "sha256": "b6762fcc91a6e62d5a9ec3650cf5bf13cffea9b62f36797051721f4ef44b2981"
+        },
+        {
+          "path": "Rails/ImportedLeaveSqlEffects.lean",
+          "sha256": "58f2a382acf8d6e5445aaa12ceafe0a9a4c0dd10e6c6430967683054d2376ac6"
+        }
+      ]
+    },
+    {
+      "id": "create-effect-program-to-concrete-transition",
+      "from": "common_ir",
+      "to": "implementation_replay",
+      "status": "proved_in_kernel",
+      "theorem": "Rails.EffectBridge.railsCreateEffectProgram_refines_concreteSystem",
+      "source": "Rails/EffectBridge.lean",
+      "description": "The executable create Effect.Program returns the same status, state, and ordered effect labels as the finite create ConcreteStep.",
+      "assumptions": [
+        {
+          "id": "create-positive-request",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The caller supplies 0 < requestDays.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "create-consistent-key",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The caller supplies createConsistent requestId requestDays key s.world: a replay names the same payload and a fresh key uses an unused request id.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "create-finite-policy-and-adapter",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The finite policy (maxCarryover 5, minTenure 6, allowNegative false), actor/request finite world, and modeled statement alphabet are fixed by the adapter.",
+          "boundary": "finite-adapter-policy"
+        },
+        {
+          "id": "create-rails-replay-tested",
+          "kind": "tested",
+          "status": "tested",
+          "text": "The controller/adapter correspondence is exercised by real Rails replay, not proved.",
+          "evidence": "rails_example/test/replay_rails_scenario.rb",
+          "boundary": "rails-controller-replay"
+        }
+      ],
+      "preserves": [
+        "LeanRuby.Effect.run",
+        "concreteSystem",
+        "railsEventLabel"
+      ],
+      "input_domain": {
+        "description": "Finite create requests with a positive day count, a fresh idempotency key, and the fixed adapter policy.",
+        "witnesses": [
+          {
+            "expr": "0 < 3 ∧ Rails.LeaveApprovalRefinement.createConsistent 7 3 \"witness\" Rails.ProofComposition.witnessWorld",
+            "proof": "Rails.ProofComposition.witness_create_precondition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-effect-program-to-concrete-transition",
+      "from": "common_ir",
+      "to": "implementation_replay",
+      "status": "proved_in_kernel",
+      "theorem": "Rails.EffectBridge.railsApproveEffectProgram_refines_concreteSystem",
+      "source": "Rails/EffectBridge.lean",
+      "description": "The executable approve Effect.Program returns the same status, state, and ordered effect labels as the finite approval ConcreteStep.",
+      "assumptions": [
+        {
+          "id": "approve-actor-subset",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The actor is one of the finite admitted ids, actorId = 10 or actorId = 11.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "approve-existing-row",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The request row exists in the finite world and is located by requestId.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "approve-finite-policy-and-adapter",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The finite approval policy and modeled statement alphabet are fixed by the adapter; actors 10 and 11 map to the finite manager and peer roles.",
+          "boundary": "finite-adapter-policy"
+        },
+        {
+          "id": "approve-rails-replay-tested",
+          "kind": "tested",
+          "status": "tested",
+          "text": "The controller/adapter correspondence is exercised by real Rails replay, not proved.",
+          "evidence": "rails_example/test/replay_rails_scenario.rb",
+          "boundary": "rails-controller-replay"
+        }
+      ],
+      "preserves": [
+        "LeanRuby.Effect.run",
+        "concreteSystem",
+        "railsEventLabel"
+      ],
+      "input_domain": {
+        "description": "Finite approval requests by actor 10 or 11 over an existing request row.",
+        "witnesses": [
+          {
+            "expr": "(10 = 10 ∨ 10 = 11) ∧ Rails.ProofComposition.witnessApproveWorld.requests.find? (fun row => row.id == 7) = some Rails.ProofComposition.witnessApproveRow",
+            "proof": "Rails.ProofComposition.witness_approve_precondition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "concrete-transition-to-quint",
+      "from": "implementation_replay",
+      "to": "formal_spec",
+      "status": "proved_in_kernel",
+      "theorem": "Rails.LeaveApprovalRefinement.railsConcreteRefinesQuint",
+      "source": "Rails/LeaveApprovalRefinement.lean",
+      "description": "Every admitted visible concrete step is simulated by the Quint-shaped abstract transition; internal stutters preserve the abstraction relation.",
+      "assumptions": [
+        {
+          "id": "concrete-state-invariants",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The ConcreteState carries usedDays <= totalDays and every request row has positive requested days.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "quint-spec-boundary",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The Quint-shaped transition is the reduced specification, not a model of SQL engine, isolation, or concurrency semantics.",
+          "boundary": "reduced-spec-boundary"
+        }
+      ],
+      "preserves": [
+        "WeakForwardSimulation",
+        "relates"
+      ],
+      "input_domain": {
+        "description": "Total-day parameters for the finite concrete-to-Quint simulation.",
+        "witnesses": [
+          {
+            "expr": "(10 : Nat) = 10",
+            "proof": "by decide"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quint-to-approved-safety",
+      "from": "formal_spec",
+      "to": "verification",
+      "status": "proved_in_kernel",
+      "theorem": "Rails.ProofComposition.limitedSubset_trace_composition",
+      "source": "Rails/ProofComposition.lean",
+      "description": "Conjoins balance preservation, closed transaction-safe trace preservation, and abstract execution for any finite execution of the admitted subset.",
+      "assumptions": [
+        {
+          "id": "finite-execution",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The input is a finite Executes execution of the admitted concrete system.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "reduced-safety-property",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The approved property is within-balance plus closed transaction-safe visible traces, not whole-program equivalence.",
+          "boundary": "reduced-spec-boundary"
+        }
+      ],
+      "preserves": [
+        "WithinBalance",
+        "TraceSafe",
+        "Executes"
+      ],
+      "input_domain": {
+        "description": "Finite concrete executions of the admitted subset, including the empty execution over a finite state.",
+        "witnesses": [
+          {
+            "expr": "Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.concreteSystem 10) [] Rails.ProofComposition.witnessCreateState Rails.ProofComposition.witnessCreateState",
+            "proof": "Rails.ProofComposition.witness_empty_execution"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-end-to-end",
+      "from": "implementation_replay",
+      "to": "formal_spec",
+      "status": "proved_in_kernel",
+      "theorem": "Rails.ProofComposition.createProgram_end_to_end_safety",
+      "source": "Rails/ProofComposition.lean",
+      "description": "Executable create program to approved balance and trace safety, including the concrete step and abstract execution witness.",
+      "assumptions": [
+        {
+          "id": "create-end-to-end-preconditions",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "0 < requestDays and createConsistent requestId requestDays key s.world.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "create-end-to-end-finite-subset",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The theorem covers the finite Effect.Program/ConcreteState subset and fixed adapter policy.",
+          "boundary": "finite-adapter-policy"
+        }
+      ],
+      "preserves": [
+        "WithinBalance",
+        "TraceSafe",
+        "ConcreteStep"
+      ],
+      "input_domain": {
+        "description": "Finite create requests with a positive day count, a fresh idempotency key, and the fixed adapter policy.",
+        "witnesses": [
+          {
+            "expr": "0 < 3 ∧ Rails.LeaveApprovalRefinement.createConsistent 7 3 \"witness\" Rails.ProofComposition.witnessWorld",
+            "proof": "Rails.ProofComposition.witness_create_precondition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-end-to-end",
+      "from": "implementation_replay",
+      "to": "formal_spec",
+      "status": "proved_in_kernel",
+      "theorem": "Rails.ProofComposition.approveProgram_end_to_end_safety",
+      "source": "Rails/ProofComposition.lean",
+      "description": "Executable approve program to approved balance, trace safety, and the proved actor-id-not-equal-to-finite-owner conjunct, including the concrete step and abstract execution witness.",
+      "assumptions": [
+        {
+          "id": "approve-end-to-end-preconditions",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The actor is 10 or 11 and the request row exists.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "approve-end-to-end-finite-subset",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The theorem covers the finite Effect.Program/ConcreteState subset and fixed adapter policy.",
+          "boundary": "finite-adapter-policy"
+        }
+      ],
+      "preserves": [
+        "WithinBalance",
+        "TraceSafe",
+        "finiteOwner"
+      ],
+      "input_domain": {
+        "description": "Finite approval requests by actor 10 or 11 over an existing request row.",
+        "witnesses": [
+          {
+            "expr": "(10 = 10 ∨ 10 = 11) ∧ Rails.ProofComposition.witnessApproveWorld.requests.find? (fun row => row.id == 7) = some Rails.ProofComposition.witnessApproveRow",
+            "proof": "Rails.ProofComposition.witness_approve_precondition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-ast-to-ruby-emitter",
+      "from": "compiler",
+      "to": "implementation_replay",
+      "status": "proved_in_kernel",
+      "theorem": "LeanRuby.CoreToRuby.compileProg_sound",
+      "source": "LeanRuby/CoreToRuby/Proofs.lean",
+      "description": "The proved Core AST to Ruby AST step; the printer and generated-artifact sync remain tested edges.",
+      "assumptions": [
+        {
+          "id": "ruby-printer-tested",
+          "kind": "tested",
+          "status": "tested",
+          "text": "The IR-to-Ruby printer, naming, runtime guards, and sync_verified drift check are tested, not kernel proved.",
+          "evidence": "test/frontend_emitter_validation_test.rb",
+          "boundary": "ruby-emitter"
+        },
+        {
+          "id": "compiler-backend-target",
+          "kind": "contract",
+          "status": "contract",
+          "text": "Generated Ruby requires the declared Ruby/runtime version and the generated LeanRuntime guards.",
+          "boundary": "ruby-runtime-contract"
+        }
+      ],
+      "preserves": [
+        "evalRuby",
+        "compileProg",
+        "compileVal"
+      ],
+      "input_domain": {
+        "description": "Core AST programs accepted by the proved Core-to-Ruby-AST step.",
+        "witnesses": [
+          {
+            "expr": "({} : LeanRuby.CoreToRuby.Prog) = {}",
+            "proof": "rfl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "authorization-emitted-core-safety",
+      "from": "compiler",
+      "to": "implementation_replay",
+      "status": "proved_in_kernel",
+      "theorem": "Examples.Authorization.member_cannot_approve",
+      "source": "Examples/Authorization.lean",
+      "description": "A representative kernel-checked authorization theorem on the Lean-authored core that the compiler-backed dual path emits to Ruby.",
+      "assumptions": [
+        {
+          "id": "authorization-reduced-model",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The authorization theorem is over the finite Role/Action/Resource/LeaveParty model; controller and database behavior remain outside.",
+          "boundary": "reduced-spec-boundary"
+        },
+        {
+          "id": "authorization-emitter-tested",
+          "kind": "tested",
+          "status": "tested",
+          "text": "The authorization.rb generated artifact and its generated-vector headers are tested, not kernel proved.",
+          "evidence": "test/fixtures/evaluation/bidirectional/authorization.json",
+          "boundary": "ruby-emitter"
+        }
+      ],
+      "preserves": [
+        "authorize",
+        "approve"
+      ],
+      "input_domain": {
+        "description": "Finite Role/Action/Resource values of the authorization model.",
+        "witnesses": [
+          {
+            "expr": "Examples.Authorization.authorize (Examples.Authorization.Role.member ⟨\"hr\"⟩) (Examples.Authorization.Action.approve 1) ⟨⟨\"hr\"⟩, false, 5⟩ = false",
+            "proof": "by decide"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relational-sql-refinement-to-engine",
+      "from": "formal_spec",
+      "to": "implementation_replay",
+      "status": "contract",
+      "theorem": "Rails.RelationalSqlRefinement.relationalSql_preserves_db_and_within_balance",
+      "source": "Rails/RelationalSqlRefinement.lean",
+      "description": "Adjacent modeled relational SQL refinement. It is not composed into the main Effect.Program theorem; the production database engine remains contractual.",
+      "assumptions": [
+        {
+          "id": "database-engine-contract",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The production database provides the modeled row-lock, unique-key, and foreign-key behavior; the proof covers the modeled RelationalDb/SqlStmt subset.",
+          "boundary": "database-model-contract"
+        },
+        {
+          "id": "database-internals-unverifiable",
+          "kind": "unverifiable",
+          "status": "unverifiable",
+          "text": "PostgreSQL/MySQL/SQLite engine internals, isolation configuration, arbitrary SQL, and concurrent schedules are outside the Lean model.",
+          "boundary": "database-engine"
+        }
+      ],
+      "preserves": [
+        "relationalSql"
+      ]
+    },
+    {
+      "id": "runtime-gem-boundary",
+      "from": "implementation_replay",
+      "to": "verification",
+      "status": "unverifiable",
+      "theorem": null,
+      "description": "Unmodeled Ruby, Gem, ActiveRecord, HTTP, clock, job, and database behavior is reported as an explicit boundary rather than assumed safe.",
+      "assumptions": [
+        {
+          "id": "unmodeled-runtime",
+          "kind": "unverifiable",
+          "status": "unverifiable",
+          "text": "Arbitrary Ruby dynamic dispatch, metaprogramming, exceptions, Rails callbacks/validations/associations, Gem internals, and native FFI are outside the kernel theorem.",
+          "boundary": "ruby-mri"
+        },
+        {
+          "id": "external-effects-fail-closed",
+          "kind": "fail_closed",
+          "status": "fail_closed",
+          "text": "httpGet, readClock, enqueueJob, and out-of-transaction writes fail closed in strictTransactionHandler and have no target lowering.",
+          "boundary": "external-effects"
+        }
+      ]
+    },
+    {
+      "id": "comprehension-boundary",
+      "from": "verification",
+      "to": "comprehension",
+      "status": "unverifiable",
+      "theorem": null,
+      "description": "Comprehension is external. No human or agent study result is claimed.",
+      "assumptions": [
+        {
+          "id": "comprehension-external",
+          "kind": "unverifiable",
+          "status": "unverifiable",
+          "text": "No completed human/agent comprehension study exists in this checkout; theorem and artifact counts are not comprehension evidence.",
+          "boundary": "comprehension"
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "create-program-safety",
+      "theorem": "Rails.ProofComposition.createProgram_end_to_end_safety",
+      "source": "Rails/ProofComposition.lean",
+      "status": "proved_in_kernel",
+      "scope": "Executable Level 2 create Effect.Program over the finite ConcreteState/ApplicationWorld subset.",
+      "boundary": "Fixed adapter policy, actor subset, and finite effect alphabet; no controller callbacks, validation callbacks, SQL engine, or concurrency.",
+      "assumptions": [
+        {
+          "id": "create-property-positive-days",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The caller supplies 0 < requestDays and a createConsistent key/id payload.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "create-property-replay",
+          "kind": "tested",
+          "status": "tested",
+          "text": "Real Rails replay exercises the create/idempotency/over-balance branches; it is differential evidence.",
+          "evidence": "rails_example/test/replay_rails_scenario.rb",
+          "boundary": "rails-controller-replay"
+        },
+        {
+          "id": "create-property-db",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The database engine and ActiveRecord persistence behavior remain contractual outside the finite model.",
+          "boundary": "database-model-contract"
+        }
+      ],
+      "preserves": [
+        "WithinBalance",
+        "TraceSafe",
+        "ConcreteStep"
+      ],
+      "input_domain": {
+        "description": "Finite create requests with a positive day count, a fresh idempotency key, and the fixed adapter policy.",
+        "witnesses": [
+          {
+            "expr": "0 < 3 ∧ Rails.LeaveApprovalRefinement.createConsistent 7 3 \"witness\" Rails.ProofComposition.witnessWorld",
+            "proof": "Rails.ProofComposition.witness_create_precondition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-program-safety",
+      "theorem": "Rails.ProofComposition.approveProgram_end_to_end_safety",
+      "source": "Rails/ProofComposition.lean",
+      "status": "proved_in_kernel",
+      "scope": "Executable Level 2 approve Effect.Program over the finite ConcreteState/ApplicationWorld subset, including actorId != finiteOwner.employeeId (no self-approval in the admitted actor subset).",
+      "boundary": "Fixed actor subset 10/11, existing request row, finite policy, and modeled effect alphabet; no arbitrary roles or database engine.",
+      "assumptions": [
+        {
+          "id": "approve-property-actor",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The actor is 10 or 11 and the request row exists.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "approve-property-replay",
+          "kind": "tested",
+          "status": "tested",
+          "text": "Real Rails replay exercises manager approval, peer denial, and idempotent retry; it is differential evidence.",
+          "evidence": "rails_example/test/replay_rails_scenario.rb",
+          "boundary": "rails-controller-replay"
+        },
+        {
+          "id": "approve-property-db",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The database engine and ActiveRecord persistence behavior remain contractual outside the finite model.",
+          "boundary": "database-model-contract"
+        }
+      ],
+      "preserves": [
+        "WithinBalance",
+        "TraceSafe",
+        "finiteOwner"
+      ],
+      "input_domain": {
+        "description": "Finite approval requests by actor 10 or 11 over an existing request row.",
+        "witnesses": [
+          {
+            "expr": "(10 = 10 ∨ 10 = 11) ∧ Rails.ProofComposition.witnessApproveWorld.requests.find? (fun row => row.id == 7) = some Rails.ProofComposition.witnessApproveRow",
+            "proof": "Rails.ProofComposition.witness_approve_precondition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finite-trace-composition",
+      "theorem": "Rails.ProofComposition.limitedSubset_trace_composition",
+      "source": "Rails/ProofComposition.lean",
+      "status": "proved_in_kernel",
+      "scope": "Any finite execution of the admitted concrete Rails subset, including internal read/stutter steps.",
+      "boundary": "Balance preservation and closed transaction-safe visible traces only; no liveness, fairness, whole-program equivalence, or unmodeled side effects.",
+      "assumptions": [
+        {
+          "id": "composition-finite-execution",
+          "kind": "precondition",
+          "status": "caller_obligation",
+          "text": "The input is a finite Executes execution with ConcreteState invariants established by its constructors.",
+          "boundary": "caller-preconditions"
+        },
+        {
+          "id": "composition-reduced-property",
+          "kind": "contract",
+          "status": "contract",
+          "text": "The approved property is the reduced within-balance and closed-trace property, not whole-program equivalence.",
+          "boundary": "reduced-spec-boundary"
+        }
+      ],
+      "preserves": [
+        "WithinBalance",
+        "TraceSafe",
+        "Executes"
+      ],
+      "input_domain": {
+        "description": "Finite concrete executions of the admitted subset, including the empty execution over a finite state.",
+        "witnesses": [
+          {
+            "expr": "Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.concreteSystem 10) [] Rails.ProofComposition.witnessCreateState Rails.ProofComposition.witnessCreateState",
+            "proof": "Rails.ProofComposition.witness_empty_execution"
+          }
+        ]
+      }
+    }
+  ],
+  "verification_paths": {
+    "compiler_free": {
+      "spec": "test/fixtures/evaluation/bidirectional/authorization.json",
+      "path_id": "compiler_free",
+      "role": "Independent hand-written Ruby reference executed directly without Lean or generated code.",
+      "artifact": {
+        "path": "test/fixtures/evaluation/bidirectional/authorization_reference.rb",
+        "sha256": "2b5f40b64346d9c37bb089bc83159272721a33da60307fcaf127bc56d0a473f5"
+      },
+      "harness": {
+        "path": "test/fixtures/evaluation/bidirectional/harness_authorization_reference.rb",
+        "sha256": "2a8740fb48e33869705d45b3bbc99427119560966be62679072eb9b4abb6f921"
+      },
+      "status": "tested_differential",
+      "assurance": "S2 differential execution over the recorded reduced-spec vectors; no universal proof.",
+      "proved_theorems": []
+    },
+    "compiler_backed": {
+      "spec": "test/fixtures/evaluation/bidirectional/authorization.json",
+      "path_id": "compiler_backed",
+      "role": "Lean-authored authorization core emitted to Ruby by lean_ruby, with the same reduced spec and vectors.",
+      "artifact": {
+        "path": "rails_example/app/verified/authorization.rb",
+        "sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f"
+      },
+      "harness": {
+        "path": "test/fixtures/evaluation/bidirectional/harness_authorization_generated.rb",
+        "sha256": "56c7673c8d331de4ea62bb61de7f46b1e03810fee90628e9e220f0324cb06cd6"
+      },
+      "status": "tested_differential_plus_kernel",
+      "assurance": "Kernel-checked Lean core plus tested printer/runtime, conditional on caller contracts; generated Ruby is replayed on the same vectors.",
+      "lean_source": "Examples/Authorization.lean",
+      "proved_theorems": [
+        "Examples.Authorization.admin_can_always_read",
+        "Examples.Authorization.archived_cannot_be_approved",
+        "Examples.Authorization.leave_manager_cannot_approve_manager_or_admin",
+        "Examples.Authorization.leave_manager_of_other_department_cannot_approve",
+        "Examples.Authorization.leave_manager_of_other_department_cannot_view",
+        "Examples.Authorization.leave_member_cannot_approve",
+        "Examples.Authorization.leave_request_only_by_owner",
+        "Examples.Authorization.leave_requester_cannot_approve_own_request",
+        "Examples.Authorization.manager_can_approve_up_to_limit",
+        "Examples.Authorization.manager_cannot_approve_above_limit",
+        "Examples.Authorization.manager_cannot_delete",
+        "Examples.Authorization.manager_of_other_department_is_denied",
+        "Examples.Authorization.member_cannot_approve",
+        "Examples.Authorization.member_cannot_delete",
+        "Examples.Authorization.member_of_other_department_cannot_read"
+      ]
+    }
+  },
+  "same_specification": {
+    "spec_path": "test/fixtures/evaluation/bidirectional/authorization.json",
+    "spec_id": "neutral-authorization-reduced-spec",
+    "paths": [
+      "compiler_free",
+      "compiler_backed"
+    ],
+    "claim": "The authorization reduced specification is executed through the independent Ruby reference and the Lean-authored emitted Ruby core on the same vectors.",
+    "status": "requires_execution",
+    "property_ids": [
+      "admin-read",
+      "archived-not-approved",
+      "manager-limit",
+      "member-cannot-approve",
+      "no-self-approval",
+      "manager-other-department"
+    ],
+    "property_theorems": [
+      "Examples.Authorization.admin_can_always_read",
+      "Examples.Authorization.archived_cannot_be_approved",
+      "Examples.Authorization.manager_can_approve_up_to_limit",
+      "Examples.Authorization.member_cannot_approve",
+      "Examples.Authorization.leave_requester_cannot_approve_own_request",
+      "Examples.Authorization.leave_manager_of_other_department_cannot_approve"
+    ],
+    "spec_sha256": "b576be909139a90b7410d95bf9194818ea3051f4630870ed52bc71e7660a44b7",
+    "spec_document_sha256": "e3816b3e0bd98c5e84c3836780ab3831531bfebdc829c4f671923298d611f8e9",
+    "input_domain_sha256": "0bfb36916ea1794cd11fb9ece074a2fcfdabde60e940b4b9c34f64e744b1338c"
+  },
+  "boundaries": [
+    {
+      "id": "ruby-frontend",
+      "kind": "tested",
+      "text": "Prism/RBS parsers and lean_ruby importers are tested, not kernel proved.",
+      "evidence": "test/import_ruby_test.rb"
+    },
+    {
+      "id": "ruby-emitter",
+      "kind": "tested",
+      "text": "The Lean-to-Ruby printer/emitter and sync_verified drift check are tested, not kernel proved.",
+      "evidence": "test/frontend_emitter_validation_test.rb"
+    },
+    {
+      "id": "rails-controller-replay",
+      "kind": "tested",
+      "text": "Real Rails controller replay is differential evidence; it can refute but not prove arbitrary Rails behavior.",
+      "evidence": "rails_example/test/replay_rails_scenario.rb"
+    },
+    {
+      "id": "active-record",
+      "kind": "contract",
+      "text": "ActiveRecord callbacks, validations, and associations outside the extracted controller fragment are contractual.",
+      "evidence": "rails_example/formal/effect_boundaries.json"
+    },
+    {
+      "id": "database-engine",
+      "kind": "unverifiable",
+      "text": "PostgreSQL/MySQL/SQLite engine internals, isolation levels, arbitrary SQL, and concurrent schedules are outside the Lean model; only the modeled relational SQL subset is proved in Rails.RelationalSqlRefinement.",
+      "evidence": "Rails/RelationalSqlRefinement.lean"
+    },
+    {
+      "id": "gem-dependencies",
+      "kind": "contract",
+      "text": "Gem behavior outside the dependency contract registry is not modeled; pure-return-only contracts and native evidence remain external.",
+      "evidence": "FORMAL_BOUNDARIES.json"
+    },
+    {
+      "id": "external-effects",
+      "kind": "fail_closed",
+      "text": "httpGet, readClock, enqueueJob, and out-of-transaction writes fail closed in strictTransactionHandler and have no target lowering.",
+      "evidence": "Rails/EffectBridge.lean"
+    },
+    {
+      "id": "comprehension",
+      "kind": "unverifiable",
+      "text": "No human or agent comprehension study is executed in this checkout; no comprehension claim is inferred.",
+      "evidence": "test/fixtures/spec_views/comprehension_study.json"
+    },
+    {
+      "id": "caller-preconditions",
+      "kind": "precondition",
+      "text": "Caller obligations such as 0 < requestDays, createConsistent, finite actor ids, and an existing request row must be established by the caller; they are not discharged by the composition.",
+      "evidence": "Rails/ProofComposition.lean"
+    },
+    {
+      "id": "finite-adapter-policy",
+      "kind": "contract",
+      "text": "The finite adapter fixes maxCarryover 5, minTenure 6, allowNegative false, actors 10/11, and the modeled effect alphabet.",
+      "evidence": "Rails/LeaveApprovalRefinement.lean"
+    },
+    {
+      "id": "reduced-spec-boundary",
+      "kind": "contract",
+      "text": "The approved property is the reduced within-balance plus closed transaction-safe trace property, not whole-program equivalence or liveness.",
+      "evidence": "Rails/ProofComposition.lean"
+    },
+    {
+      "id": "ruby-runtime-contract",
+      "kind": "contract",
+      "text": "Generated Ruby requires the declared Ruby runtime and LeanRuntime guard version; the printer and artifact sync are tested, not proved.",
+      "evidence": "test/frontend_emitter_validation_test.rb"
+    },
+    {
+      "id": "database-model-contract",
+      "kind": "contract",
+      "text": "The database row-lock, unique-key, and foreign-key behavior is modeled only in Rails.RelationalSqlRefinement; production engines remain external.",
+      "evidence": "Rails/RelationalSqlRefinement.lean"
+    },
+    {
+      "id": "ruby-mri",
+      "kind": "unverifiable",
+      "text": "CRuby/MRI evaluation, dynamic dispatch, metaprogramming, exceptions, native extensions, and GC behavior are outside the Lean model.",
+      "evidence": "FORMAL_BOUNDARIES.json"
+    },
+    {
+      "id": "real-ruby-lowering",
+      "kind": "contract",
+      "text": "The Effect.Program-to-real-controller/database lowering is tested replay plus contract, not a kernel theorem; the Core-to-Ruby-AST step alone is proved.",
+      "evidence": "rails_example/test/replay_rails_scenario.rb"
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "arbitrary-ruby",
+      "construct": "arbitrary Ruby dynamic dispatch, metaprogramming, and exceptions outside the imported subset",
+      "reason": "The importer and target language only admit the declared subset; unsupported syntax is rejected or remains external.",
+      "status": "unverifiable",
+      "evidence": "FORMAL_BOUNDARIES.json"
+    },
+    {
+      "id": "rails-controllers",
+      "construct": "Rails controllers, ActiveRecord callbacks/validations/associations outside the extracted fragment",
+      "reason": "Only the explicit controller fragment and modeled effect alphabet are lowered; callbacks and validations are contractual.",
+      "status": "contract",
+      "evidence": "rails_example/formal/effect_boundaries.json"
+    },
+    {
+      "id": "sql-engine",
+      "construct": "PostgreSQL/MySQL/SQLite C-engine locking, isolation internals, and arbitrary SQL",
+      "reason": "The relational SQL refinement covers a modeled RelationalDb/SqlStmt subset; production engine behavior remains unverifiable here.",
+      "status": "unverifiable",
+      "evidence": "Rails/RelationalSqlRefinement.lean"
+    },
+    {
+      "id": "gem-ffi",
+      "construct": "Gem and native FFI behavior outside the dependency contract registry",
+      "reason": "Opaque dependencies are contracts or conservative nondeterminism; native evidence is not a whole-program proof.",
+      "status": "contract",
+      "evidence": "FORMAL_BOUNDARIES.json"
+    },
+    {
+      "id": "external-io",
+      "construct": "HTTP, wall clock, background jobs, and out-of-transaction writes",
+      "reason": "These effects fail closed in strictTransactionHandler and are explicitly excluded from the composition.",
+      "status": "fail_closed",
+      "evidence": "Rails/EffectBridge.lean"
+    },
+    {
+      "id": "whole-program-equivalence",
+      "construct": "whole-program Ruby/Lean/Rails equivalence",
+      "reason": "Not claimed. Only the limited finite business subset is composed; the rest stays tested, contractual, or unverifiable.",
+      "status": "unverifiable",
+      "evidence": "FORMAL_BOUNDARIES.json"
+    },
+    {
+      "id": "ruby-mri",
+      "construct": "CRuby/MRI evaluation, dynamic dispatch, metaprogramming, exceptions, native extensions, and GC",
+      "reason": "The Lean model covers the admitted Effect.Program subset only; MRI behavior remains unverifiable here.",
+      "status": "unverifiable",
+      "evidence": "FORMAL_BOUNDARIES.json"
+    },
+    {
+      "id": "dependency-issues",
+      "construct": "unresolved prerequisite issues #7/#19/#21/#44/#53",
+      "reason": "Each dependency is judged separately and fails closed; none is silently counted as resolved.",
+      "status": "fail_closed",
+      "evidence": "rails_formal/proof_composition.json"
+    }
+  ],
+  "comprehension": {
+    "status": "not_measured",
+    "external_evidence_required": true,
+    "reason": "No human or agent comprehension study was executed. Proof counts and artifact size are not comprehension evidence.",
+    "evidence": null
+  },
+  "status": "bounded_with_contracts",
+  "assurance": {
+    "compiler_free": {
+      "status": "tested_differential",
+      "is_proof": false,
+      "boundary": "Differential execution of the independent Ruby reference on recorded vectors; it can refute a claim but cannot prove a universal property.",
+      "note": "The compiler-free path is never presented as proved."
+    },
+    "compiler_backed": {
+      "status": "proved_in_kernel",
+      "theorem": "Rails.ProofComposition.createProgram_end_to_end_safety",
+      "boundary": "The kernel theorem covers the finite Effect.Program/ConcreteState subset; printer, runtime guards, Rails controllers, ActiveRecord, SQL engines, and Gems remain tested or contractual.",
+      "note": "The approve theorem and the finite-trace composition theorem are bound separately in theorem_bindings."
+    },
+    "correspondence": {
+      "kind": "tested_replay",
+      "theorem": null,
+      "boundary": "real-ruby-lowering",
+      "note": "The proof starts at Effect.Program. Its correspondence to the real controller and database is tested replay plus an explicit contract, not a kernel theorem. The Core-to-Ruby-AST step is proved; the printer and generated-artifact sync are tested."
+    }
+  },
+  "dependencies": {
+    "7": {
+      "status": "open",
+      "fail_closed": true,
+      "judgement": "Not resolved in this checkout; the common-IR prerequisite cannot be counted as satisfied.",
+      "effect": "The composition remains bounded_with_contracts; no unresolved prerequisite widens the claim.",
+      "evidence": null
+    },
+    "19": {
+      "status": "open",
+      "fail_closed": true,
+      "judgement": "Not resolved in this checkout; the verifier prerequisite cannot be counted as satisfied.",
+      "effect": "The composition remains bounded_with_contracts; no unresolved prerequisite widens the claim.",
+      "evidence": null
+    },
+    "21": {
+      "status": "open",
+      "fail_closed": true,
+      "judgement": "Not resolved in this checkout; the compiler prerequisite cannot be counted as satisfied.",
+      "effect": "The composition remains bounded_with_contracts; no unresolved prerequisite widens the claim.",
+      "evidence": null
+    },
+    "44": {
+      "status": "unknown",
+      "fail_closed": true,
+      "judgement": "Status is not established locally; treated as unresolved rather than assumed.",
+      "effect": "The composition remains bounded_with_contracts and does not claim the dependent assurance.",
+      "evidence": null
+    },
+    "53": {
+      "status": "open",
+      "fail_closed": true,
+      "judgement": "Not resolved in this checkout; the review-assurance prerequisite cannot be counted as satisfied.",
+      "effect": "The composition remains bounded_with_contracts; independent review is still external.",
+      "evidence": null
+    }
+  },
+  "theorem_bindings": {
+    "Rails.EffectBridge.railsCreateEffectProgram_refines_concreteSystem": {
+      "theorem": "Rails.EffectBridge.railsCreateEffectProgram_refines_concreteSystem",
+      "source": "Rails/EffectBridge.lean",
+      "declaration_kind": "theorem",
+      "statement": "Rails.EffectBridge.railsCreateEffectProgram_refines_concreteSystem (totalDays requestDays requestId : Nat) (key : String) (s : Rails.LeaveApprovalRefinement.ConcreteState totalDays) (hPos : 0 < requestDays) (hCons : Rails.LeaveApprovalRefinement.createConsistent requestId requestDays key s.world) : have replay := match Rails.RequestCreation.findByKey key s.world.requests with | some row => decide ((row.id == requestId && row.requestedDays == requestDays) = true) | none => false; have stepResult := Rails.ApplicationWorld.create (Rails.LeaveApprovalRefinement.fixedCreateConfig totalDays s.world.usedDays requestDays) requestId key s.world; have status := Rails.QuintCorrespondence.applicationStatusNumber stepResult.snd; have effects := List.map Rails.LeaveApproval.effectLabel (Rails.LeaveApproval.creationEffects true true replay (decide (s.world.usedDays + requestDays ≤ totalDays))); ∃ finalTrace, LeanRuby.Effect.run (fun {α} => LeanRuby.Effect.strictTransactionHandler (Rails.EffectBridge.railsCreateAdapter totalDays requestDays requestId key)) 16 (Rails.EffectBridge.railsCreateEffectProgram totalDays s.world.usedDays requestDays replay) { store := LeanRuby.Effect.TransactionState.outside s.world, trace := [] } = LeanRuby.Effect.Outcome.returned (status, stepResult.fst.usedDays) { store := LeanRuby.Effect.TransactionState.outside stepResult.fst, trace := finalTrace } ∧ LeanRuby.Effect.transactionSafe false finalTrace = true ∧ List.filterMap Rails.EffectBridge.railsEventLabel finalTrace = effects ∧ Rails.LeaveApprovalRefinement.effectTraceClosedAndSafe effects ∧ ∃ s', (Rails.LeaveApprovalRefinement.concreteSystem totalDays).step s (Rails.TraceRefinement.TraceEvent.visible (Rails.LeaveApprovalRefinement.VisibleEvent.create requestId requestDays key status stepResult.fst.usedDays effects)) s'",
+      "statement_sha256": "088d94095df2608cc00adc7919f934d3b1e1c7bd81b21d9546952dfc5637d672",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "LeanRuby.Effect.run",
+        "concreteSystem",
+        "railsEventLabel"
+      ],
+      "input_domain": {
+        "description": "Finite create requests with a positive day count, a fresh idempotency key, and the fixed adapter policy.",
+        "witnesses": [
+          {
+            "expr": "0 < 3 ∧ Rails.LeaveApprovalRefinement.createConsistent 7 3 \"witness\" Rails.ProofComposition.witnessWorld",
+            "proof": "Rails.ProofComposition.witness_create_precondition"
+          }
+        ]
+      },
+      "assumption_markers": [
+        "0 < requestDays",
+        "createConsistent"
+      ]
+    },
+    "Rails.EffectBridge.railsApproveEffectProgram_refines_concreteSystem": {
+      "theorem": "Rails.EffectBridge.railsApproveEffectProgram_refines_concreteSystem",
+      "source": "Rails/EffectBridge.lean",
+      "declaration_kind": "theorem",
+      "statement": "Rails.EffectBridge.railsApproveEffectProgram_refines_concreteSystem (actorId totalDays requestId : Nat) (row : Rails.RequestCreation.RequestRow) (s : Rails.LeaveApprovalRefinement.ConcreteState totalDays) (hActor : actorId = 10 ∨ actorId = 11) (hRow : List.find? (fun candidate => candidate.id == requestId) s.world.requests = some row) : have alreadyApproved := decide (requestId ∈ s.world.approvedRequestIds); have stepResult := Rails.ApplicationWorld.approve (Rails.LeaveApprovalRefinement.fixedAppApproveConfig actorId totalDays) requestId s.world; have status := Rails.QuintCorrespondence.applicationStatusNumber stepResult.snd; have effects := List.map Rails.LeaveApproval.effectLabel (Rails.LeaveApproval.approvalEffects (Rails.QuintCorrespondence.fixedApprovalEffectConfig actorId totalDays row.requestedDays) (Rails.QuintCorrespondence.fixedApprovalEffectState s.world.usedDays alreadyApproved)); ∃ finalTrace, LeanRuby.Effect.run (fun {α} => LeanRuby.Effect.strictTransactionHandler (Rails.EffectBridge.railsApproveAdapter actorId totalDays requestId)) 16 (Rails.EffectBridge.railsApproveEffectProgram actorId totalDays s.world.usedDays row.requestedDays alreadyApproved) { store := LeanRuby.Effect.TransactionState.outside s.world, trace := [] } = LeanRuby.Effect.Outcome.returned (status, stepResult.fst.usedDays) { store := LeanRuby.Effect.TransactionState.outside stepResult.fst, trace := finalTrace } ∧ LeanRuby.Effect.transactionSafe false finalTrace = true ∧ List.filterMap Rails.EffectBridge.railsEventLabel finalTrace = effects ∧ Rails.LeaveApprovalRefinement.effectTraceClosedAndSafe effects ∧ ∃ s', (Rails.LeaveApprovalRefinement.concreteSystem totalDays).step s (Rails.TraceRefinement.TraceEvent.visible (Rails.LeaveApprovalRefinement.VisibleEvent.approve actorId requestId status stepResult.fst.usedDays effects)) s'",
+      "statement_sha256": "8c8eb49b37f566296d2be42853d8059dd041c595dabf019df24d0ff077b03815",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "LeanRuby.Effect.run",
+        "concreteSystem",
+        "railsEventLabel"
+      ],
+      "input_domain": {
+        "description": "Finite approval requests by actor 10 or 11 over an existing request row.",
+        "witnesses": [
+          {
+            "expr": "(10 = 10 ∨ 10 = 11) ∧ Rails.ProofComposition.witnessApproveWorld.requests.find? (fun row => row.id == 7) = some Rails.ProofComposition.witnessApproveRow",
+            "proof": "Rails.ProofComposition.witness_approve_precondition"
+          }
+        ]
+      },
+      "assumption_markers": [
+        "actorId = 10",
+        "requests = some row"
+      ]
+    },
+    "Rails.LeaveApprovalRefinement.railsConcreteRefinesQuint": {
+      "theorem": "Rails.LeaveApprovalRefinement.railsConcreteRefinesQuint",
+      "source": "Rails/LeaveApprovalRefinement.lean",
+      "declaration_kind": "theorem",
+      "statement": "Rails.LeaveApprovalRefinement.railsConcreteRefinesQuint (totalDays : Nat) : Rails.TraceRefinement.WeakForwardSimulation (Rails.LeaveApprovalRefinement.concreteSystem totalDays) (Rails.LeaveApprovalRefinement.quintSystem totalDays) (Rails.LeaveApprovalRefinement.relates totalDays)",
+      "statement_sha256": "9b49fb9720c71409e9b11e7cc6a68de89f651a11f1c1f12043678cd4e1ffc987",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "WeakForwardSimulation",
+        "relates"
+      ],
+      "input_domain": {
+        "description": "Total-day parameters for the finite concrete-to-Quint simulation.",
+        "witnesses": [
+          {
+            "expr": "(10 : Nat) = 10",
+            "proof": "by decide"
+          }
+        ]
+      },
+      "assumption_markers": []
+    },
+    "Rails.ProofComposition.limitedSubset_trace_composition": {
+      "theorem": "Rails.ProofComposition.limitedSubset_trace_composition",
+      "source": "Rails/ProofComposition.lean",
+      "declaration_kind": "theorem",
+      "statement": "Rails.ProofComposition.limitedSubset_trace_composition (totalDays : Nat) {events : List (Rails.TraceRefinement.TraceEvent Rails.LeaveApprovalRefinement.VisibleEvent)} {cBefore cAfter : Rails.LeaveApprovalRefinement.ConcreteState totalDays} (hExec : Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.concreteSystem totalDays) events cBefore cAfter) : Rails.ProofComposition.WithinBalance totalDays cAfter ∧ Rails.ProofComposition.TraceSafe events ∧ ∃ aAfter, Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.quintSystem totalDays) (Rails.TraceRefinement.visibleTrace events) cBefore.world aAfter ∧ cAfter.world = aAfter",
+      "statement_sha256": "755922c2753db9f7dc8eba849ac822413bc5e4976ea3c6bfcb8adf19830703b6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "WithinBalance",
+        "TraceSafe",
+        "Executes"
+      ],
+      "input_domain": {
+        "description": "Finite concrete executions of the admitted subset, including the empty execution over a finite state.",
+        "witnesses": [
+          {
+            "expr": "Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.concreteSystem 10) [] Rails.ProofComposition.witnessCreateState Rails.ProofComposition.witnessCreateState",
+            "proof": "Rails.ProofComposition.witness_empty_execution"
+          }
+        ]
+      },
+      "assumption_markers": [
+        "Executes (Rails.LeaveApprovalRefinement.concreteSystem"
+      ]
+    },
+    "Rails.ProofComposition.createProgram_end_to_end_safety": {
+      "theorem": "Rails.ProofComposition.createProgram_end_to_end_safety",
+      "source": "Rails/ProofComposition.lean",
+      "declaration_kind": "theorem",
+      "statement": "Rails.ProofComposition.createProgram_end_to_end_safety (totalDays requestDays requestId : Nat) (key : String) (s : Rails.LeaveApprovalRefinement.ConcreteState totalDays) (hPos : 0 < requestDays) (hCons : Rails.LeaveApprovalRefinement.createConsistent requestId requestDays key s.world) : ∃ finalTrace s' a' effects, have replay := match Rails.RequestCreation.findByKey key s.world.requests with | some row => decide ((row.id == requestId && row.requestedDays == requestDays) = true) | none => false; have stepResult := Rails.ApplicationWorld.create (Rails.LeaveApprovalRefinement.fixedCreateConfig totalDays s.world.usedDays requestDays) requestId key s.world; have status := Rails.QuintCorrespondence.applicationStatusNumber stepResult.snd; effects = List.map Rails.LeaveApproval.effectLabel (Rails.LeaveApproval.creationEffects true true replay (decide (s.world.usedDays + requestDays ≤ totalDays))) ∧ LeanRuby.Effect.run (fun {α} => LeanRuby.Effect.strictTransactionHandler (Rails.EffectBridge.railsCreateAdapter totalDays requestDays requestId key)) 16 (Rails.EffectBridge.railsCreateEffectProgram totalDays s.world.usedDays requestDays replay) { store := LeanRuby.Effect.TransactionState.outside s.world, trace := [] } = LeanRuby.Effect.Outcome.returned (status, stepResult.fst.usedDays) { store := LeanRuby.Effect.TransactionState.outside stepResult.fst, trace := finalTrace } ∧ LeanRuby.Effect.transactionSafe false finalTrace = true ∧ List.filterMap Rails.EffectBridge.railsEventLabel finalTrace = effects ∧ Rails.LeaveApprovalRefinement.ConcreteStep totalDays s (Rails.TraceRefinement.TraceEvent.visible (Rails.LeaveApprovalRefinement.VisibleEvent.create requestId requestDays key status stepResult.fst.usedDays effects)) s' ∧ Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.quintSystem totalDays) [Rails.LeaveApprovalRefinement.VisibleEvent.create requestId requestDays key status stepResult.fst.usedDays effects] s.world a' ∧ s'.world = a' ∧ Rails.ProofComposition.WithinBalance totalDays s' ∧ Rails.ProofComposition.TraceSafe [Rails.TraceRefinement.TraceEvent.visible (Rails.LeaveApprovalRefinement.VisibleEvent.create requestId requestDays key status stepResult.fst.usedDays effects)]",
+      "statement_sha256": "19fded05e226bc40414e8d2d0f9c5cb0dbbdf35352587027f983207d5f3a83a4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "WithinBalance",
+        "TraceSafe",
+        "ConcreteStep"
+      ],
+      "input_domain": {
+        "description": "Finite create requests with a positive day count, a fresh idempotency key, and the fixed adapter policy.",
+        "witnesses": [
+          {
+            "expr": "0 < 3 ∧ Rails.LeaveApprovalRefinement.createConsistent 7 3 \"witness\" Rails.ProofComposition.witnessWorld",
+            "proof": "Rails.ProofComposition.witness_create_precondition"
+          }
+        ]
+      },
+      "assumption_markers": [
+        "0 < requestDays",
+        "createConsistent"
+      ]
+    },
+    "Rails.ProofComposition.approveProgram_end_to_end_safety": {
+      "theorem": "Rails.ProofComposition.approveProgram_end_to_end_safety",
+      "source": "Rails/ProofComposition.lean",
+      "declaration_kind": "theorem",
+      "statement": "Rails.ProofComposition.approveProgram_end_to_end_safety (actorId totalDays requestId : Nat) (row : Rails.RequestCreation.RequestRow) (s : Rails.LeaveApprovalRefinement.ConcreteState totalDays) (hActor : actorId = 10 ∨ actorId = 11) (hRow : List.find? (fun candidate => candidate.id == requestId) s.world.requests = some row) : ∃ finalTrace s' a' effects, have alreadyApproved := decide (requestId ∈ s.world.approvedRequestIds); have stepResult := Rails.ApplicationWorld.approve (Rails.LeaveApprovalRefinement.fixedAppApproveConfig actorId totalDays) requestId s.world; have status := Rails.QuintCorrespondence.applicationStatusNumber stepResult.snd; effects = List.map Rails.LeaveApproval.effectLabel (Rails.LeaveApproval.approvalEffects (Rails.QuintCorrespondence.fixedApprovalEffectConfig actorId totalDays row.requestedDays) (Rails.QuintCorrespondence.fixedApprovalEffectState s.world.usedDays alreadyApproved)) ∧ LeanRuby.Effect.run (fun {α} => LeanRuby.Effect.strictTransactionHandler (Rails.EffectBridge.railsApproveAdapter actorId totalDays requestId)) 16 (Rails.EffectBridge.railsApproveEffectProgram actorId totalDays s.world.usedDays row.requestedDays alreadyApproved) { store := LeanRuby.Effect.TransactionState.outside s.world, trace := [] } = LeanRuby.Effect.Outcome.returned (status, stepResult.fst.usedDays) { store := LeanRuby.Effect.TransactionState.outside stepResult.fst, trace := finalTrace } ∧ LeanRuby.Effect.transactionSafe false finalTrace = true ∧ List.filterMap Rails.EffectBridge.railsEventLabel finalTrace = effects ∧ Rails.LeaveApprovalRefinement.ConcreteStep totalDays s (Rails.TraceRefinement.TraceEvent.visible (Rails.LeaveApprovalRefinement.VisibleEvent.approve actorId requestId status stepResult.fst.usedDays effects)) s' ∧ Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.quintSystem totalDays) [Rails.LeaveApprovalRefinement.VisibleEvent.approve actorId requestId status stepResult.fst.usedDays effects] s.world a' ∧ s'.world = a' ∧ Rails.ProofComposition.WithinBalance totalDays s' ∧ Rails.ProofComposition.TraceSafe [Rails.TraceRefinement.TraceEvent.visible (Rails.LeaveApprovalRefinement.VisibleEvent.approve actorId requestId status stepResult.fst.usedDays effects)] ∧ actorId ≠ Rails.QuintCorrespondence.finiteOwner.employeeId",
+      "statement_sha256": "a625cbf32a39c88f50e4ef19690e1b8a0f48b74a61e820a5b808aca1900183dc",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "WithinBalance",
+        "TraceSafe",
+        "finiteOwner"
+      ],
+      "input_domain": {
+        "description": "Finite approval requests by actor 10 or 11 over an existing request row.",
+        "witnesses": [
+          {
+            "expr": "(10 = 10 ∨ 10 = 11) ∧ Rails.ProofComposition.witnessApproveWorld.requests.find? (fun row => row.id == 7) = some Rails.ProofComposition.witnessApproveRow",
+            "proof": "Rails.ProofComposition.witness_approve_precondition"
+          }
+        ]
+      },
+      "assumption_markers": [
+        "actorId = 10",
+        "requests = some row"
+      ]
+    },
+    "LeanRuby.CoreToRuby.compileProg_sound": {
+      "theorem": "LeanRuby.CoreToRuby.compileProg_sound",
+      "source": "LeanRuby/CoreToRuby/Proofs.lean",
+      "declaration_kind": "theorem",
+      "statement": "LeanRuby.CoreToRuby.compileProg_sound (prog : LeanRuby.CoreToRuby.Prog) (fuel : Nat) (fn : String) (args : List LeanRuby.CoreToRuby.Expr) (v : LeanRuby.CoreToRuby.Val) (hEval : LeanRuby.CoreToRuby.evalCore prog (fuel + 1) [] (LeanRuby.CoreToRuby.Term.call fn args) = Except.ok v) : LeanRuby.CoreToRuby.evalRuby (LeanRuby.CoreToRuby.compileProg prog) (fuel + 1) [] (LeanRuby.CoreToRuby.RExpr.send fn (LeanRuby.CoreToRuby.compileExprList args)) = Except.ok (LeanRuby.CoreToRuby.compileVal v)",
+      "statement_sha256": "0af5580292cf7e1c7c6a7ba99615ba7077d6493106e2868dbe791b749cf99a78",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "evalRuby",
+        "compileProg",
+        "compileVal"
+      ],
+      "input_domain": {
+        "description": "Core AST programs accepted by the proved Core-to-Ruby-AST step.",
+        "witnesses": [
+          {
+            "expr": "({} : LeanRuby.CoreToRuby.Prog) = {}",
+            "proof": "rfl"
+          }
+        ]
+      },
+      "assumption_markers": [
+        "evalCore"
+      ]
+    },
+    "Examples.Authorization.member_cannot_approve": {
+      "theorem": "Examples.Authorization.member_cannot_approve",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.member_cannot_approve (dept : Examples.Authorization.DepartmentId) (amt : Nat) (res : Examples.Authorization.Resource) : Examples.Authorization.authorize (Examples.Authorization.Role.member dept) (Examples.Authorization.Action.approve amt) res = false",
+      "statement_sha256": "efc8cd9c7b75a6f5598ae3c56039eeb39014ee9dbd4722386e5a7d45f5b34769",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "input_domain": {
+        "description": "Finite Role/Action/Resource values of the authorization model.",
+        "witnesses": [
+          {
+            "expr": "Examples.Authorization.authorize (Examples.Authorization.Role.member ⟨\"hr\"⟩) (Examples.Authorization.Action.approve 1) ⟨⟨\"hr\"⟩, false, 5⟩ = false",
+            "proof": "by decide"
+          }
+        ]
+      },
+      "assumption_markers": []
+    },
+    "Rails.RelationalSqlRefinement.relationalSql_preserves_db_and_within_balance": {
+      "theorem": "Rails.RelationalSqlRefinement.relationalSql_preserves_db_and_within_balance",
+      "source": "Rails/RelationalSqlRefinement.lean",
+      "declaration_kind": "theorem",
+      "statement": "Rails.RelationalSqlRefinement.relationalSql_preserves_db_and_within_balance (policy : Examples.PaidLeave.LeavePolicy) (hNoNeg : policy.allowNegative = false) {events : List (Rails.TraceRefinement.TraceEvent Rails.RelationalSqlRefinement.RelationalAction)} {cBefore cAfter : Rails.RelationalSqlRefinement.RelationalSqlState} (hExec : Rails.TraceRefinement.Executes (Rails.RelationalSqlRefinement.relationalSqlSystem policy) events cBefore cAfter) : Rails.RelationalSqlRefinement.DbValid cAfter.db ∧ (∀ (e : Rails.RelationalSqlRefinement.SqlEmployeeRow), e ∈ cAfter.db.employees → e.leaveUsed ≤ e.annualTotal) ∧ ∃ aAfter, Rails.TraceRefinement.Executes (Rails.RelationalSqlRefinement.multiEntitySpecSystem policy) (Rails.TraceRefinement.visibleTrace events) (Rails.RelationalSqlRefinement.projectSpec cBefore.db) aAfter ∧ aAfter = Rails.RelationalSqlRefinement.projectSpec cAfter.db",
+      "statement_sha256": "8e602fd4136ba4f587a5f8dc6c5b39a96d03fd9a1b4c43e3e2fd36063414522e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "relationalSql"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.admin_can_always_read": {
+      "theorem": "Examples.Authorization.admin_can_always_read",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.admin_can_always_read (res : Examples.Authorization.Resource) : Examples.Authorization.authorize Examples.Authorization.Role.admin Examples.Authorization.Action.read res = true",
+      "statement_sha256": "3262de5a105c275ee124dfcbf09c65dc0f50169cb094bba06dcfc5012ba72a55",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.archived_cannot_be_approved": {
+      "theorem": "Examples.Authorization.archived_cannot_be_approved",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.archived_cannot_be_approved (role : Examples.Authorization.Role) (amt : Nat) (res : Examples.Authorization.Resource) (hArch : res.archived = true) : Examples.Authorization.authorize role (Examples.Authorization.Action.approve amt) res = false",
+      "statement_sha256": "b63b7fbc6f24210348ce7aaa8f6ddeb4985709d9fab29ff351965b3ddf2a595f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.leave_manager_cannot_approve_manager_or_admin": {
+      "theorem": "Examples.Authorization.leave_manager_cannot_approve_manager_or_admin",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.leave_manager_cannot_approve_manager_or_admin (actorId : Nat) (dept : Examples.Authorization.DepartmentId) (owner : Examples.Authorization.LeaveParty) (hOwner : owner.role = Examples.Authorization.Role.admin ∨ ∃ d, owner.role = Examples.Authorization.Role.manager d) : Examples.Authorization.authorizeLeave { employeeId := actorId, role := Examples.Authorization.Role.manager dept } Examples.Authorization.LeaveAction.approve owner = false",
+      "statement_sha256": "e3e53cef7abd9e24261d0aa954ca779e87d8eb21ade57046687b550edf38bd23",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.leave_manager_of_other_department_cannot_approve": {
+      "theorem": "Examples.Authorization.leave_manager_of_other_department_cannot_approve",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.leave_manager_of_other_department_cannot_approve (actorId : Nat) (dept : Examples.Authorization.DepartmentId) (owner : Examples.Authorization.LeaveParty) (ownerDept : Examples.Authorization.DepartmentId) (hRole : owner.role = Examples.Authorization.Role.member ownerDept) (hOther : (dept == ownerDept) = false) : Examples.Authorization.authorizeLeave { employeeId := actorId, role := Examples.Authorization.Role.manager dept } Examples.Authorization.LeaveAction.approve owner = false",
+      "statement_sha256": "675805071b166a111e8b8ea5d0d39afa05501018eb35a5b11bf85c1dd1792e9b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.leave_manager_of_other_department_cannot_view": {
+      "theorem": "Examples.Authorization.leave_manager_of_other_department_cannot_view",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.leave_manager_of_other_department_cannot_view (actorId : Nat) (dept : Examples.Authorization.DepartmentId) (owner : Examples.Authorization.LeaveParty) (ownerDept : Examples.Authorization.DepartmentId) (hRole : owner.role = Examples.Authorization.Role.member ownerDept) (hOther : (dept == ownerDept) = false) (hDifferentPerson : (actorId == owner.employeeId) = false) : Examples.Authorization.authorizeLeave { employeeId := actorId, role := Examples.Authorization.Role.manager dept } Examples.Authorization.LeaveAction.view owner = false",
+      "statement_sha256": "b613df3d210deec2b7870abce263f64061c6bc6b17bad15080cc22f778e34ba7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.leave_member_cannot_approve": {
+      "theorem": "Examples.Authorization.leave_member_cannot_approve",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.leave_member_cannot_approve (actorId : Nat) (dept : Examples.Authorization.DepartmentId) (owner : Examples.Authorization.LeaveParty) : Examples.Authorization.authorizeLeave { employeeId := actorId, role := Examples.Authorization.Role.member dept } Examples.Authorization.LeaveAction.approve owner = false",
+      "statement_sha256": "2216dc91a7b551e52cb58b2ec5265c09588df3087f53359a6d414b5bd302c383",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.leave_request_only_by_owner": {
+      "theorem": "Examples.Authorization.leave_request_only_by_owner",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.leave_request_only_by_owner (actor owner : Examples.Authorization.LeaveParty) (hAllowed : Examples.Authorization.authorizeLeave actor Examples.Authorization.LeaveAction.request owner = true) : actor.employeeId = owner.employeeId",
+      "statement_sha256": "c17312c63f9bee27ff7b2c307b8ca0721ae0a64c0c63cf977026637112067f21",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.leave_requester_cannot_approve_own_request": {
+      "theorem": "Examples.Authorization.leave_requester_cannot_approve_own_request",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.leave_requester_cannot_approve_own_request (actor owner : Examples.Authorization.LeaveParty) (hSame : actor.employeeId = owner.employeeId) : Examples.Authorization.authorizeLeave actor Examples.Authorization.LeaveAction.approve owner = false",
+      "statement_sha256": "aa52b24b719806ebdc42b1eca7d3901db95b80ce94ac9c3efd4ec4fce72ef1c8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.manager_can_approve_up_to_limit": {
+      "theorem": "Examples.Authorization.manager_can_approve_up_to_limit",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.manager_can_approve_up_to_limit (dept : Examples.Authorization.DepartmentId) (res : Examples.Authorization.Resource) (hDept : (dept == res.department) = true) (hLive : res.archived = false) : Examples.Authorization.authorize (Examples.Authorization.Role.manager dept) (Examples.Authorization.Action.approve res.approvalLimit) res = true",
+      "statement_sha256": "241b6458f853867e5b25f7176b5a3828438136a6f45754c83e1fc20e555b0558",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.manager_cannot_approve_above_limit": {
+      "theorem": "Examples.Authorization.manager_cannot_approve_above_limit",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.manager_cannot_approve_above_limit (dept : Examples.Authorization.DepartmentId) (res : Examples.Authorization.Resource) : Examples.Authorization.authorize (Examples.Authorization.Role.manager dept) (Examples.Authorization.Action.approve (res.approvalLimit + 1)) res = false",
+      "statement_sha256": "86962f19474f28edf3ae8cc8eeaf947a9e53e1fe73afac34e1d027f9bade3774",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.manager_cannot_delete": {
+      "theorem": "Examples.Authorization.manager_cannot_delete",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.manager_cannot_delete (dept : Examples.Authorization.DepartmentId) (res : Examples.Authorization.Resource) : Examples.Authorization.authorize (Examples.Authorization.Role.manager dept) Examples.Authorization.Action.delete res = false",
+      "statement_sha256": "c2105da96ad610bd1bf3579168bce3011a110dbb7935a8b9c448a82923d9b675",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.manager_of_other_department_is_denied": {
+      "theorem": "Examples.Authorization.manager_of_other_department_is_denied",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.manager_of_other_department_is_denied (dept : Examples.Authorization.DepartmentId) (res : Examples.Authorization.Resource) (amt : Nat) (hOther : (dept == res.department) = false) : Examples.Authorization.authorize (Examples.Authorization.Role.manager dept) Examples.Authorization.Action.read res = false ∧ Examples.Authorization.authorize (Examples.Authorization.Role.manager dept) (Examples.Authorization.Action.approve amt) res = false",
+      "statement_sha256": "f21caf81f14f5f7bc8c33cb7749ea3a68e4b15526e6144e2e37475dd956a0159",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.member_cannot_delete": {
+      "theorem": "Examples.Authorization.member_cannot_delete",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.member_cannot_delete (dept : Examples.Authorization.DepartmentId) (res : Examples.Authorization.Resource) : Examples.Authorization.authorize (Examples.Authorization.Role.member dept) Examples.Authorization.Action.delete res = false",
+      "statement_sha256": "61835737d4cb93761eb5861858b3dcc7053665dd841837852fe87fd06f8a7e3d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    },
+    "Examples.Authorization.member_of_other_department_cannot_read": {
+      "theorem": "Examples.Authorization.member_of_other_department_cannot_read",
+      "source": "Examples/Authorization.lean",
+      "declaration_kind": "theorem",
+      "statement": "Examples.Authorization.member_of_other_department_cannot_read (dept : Examples.Authorization.DepartmentId) (res : Examples.Authorization.Resource) (hOther : (dept == res.department) = false) : Examples.Authorization.authorize (Examples.Authorization.Role.member dept) Examples.Authorization.Action.read res = false",
+      "statement_sha256": "83669b7670eae5b49abc0de8303505da03a306b2ac54183c5232eb3a411c1cb9",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conclusion_markers": [
+        "authorize"
+      ],
+      "assumption_markers": []
+    }
+  }
+}

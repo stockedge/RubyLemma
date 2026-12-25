@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_extraction_independent_contract",
+  "contract_version": "1.0.0",
+  "description": "Hand-authored neutral independent contract for W-RF03.2 extraction candidates. Domains, boundary expectations, effect order, frame, exceptions, types, assumptions, and negative transformations are authored independently of the candidate generator.",
+  "callbacks": [
+    {
+      "class": "LeaveRequestsController",
+      "macro": "before_action",
+      "method": "authenticate_user!",
+      "kind": "controller_boundary"
+    },
+    {
+      "class": "LeaveRequest",
+      "macro": "before_update",
+      "method": "ensure_approval_state",
+      "kind": "model_callback"
+    }
+  ],
+  "callback_frame": {
+    "app/models/leave_request.rb#ensure_approval_state": {
+      "reads": ["approved_by_id"],
+      "writes": ["status"]
+    }
+  },
+  "operations": {
+    "app/controllers/leave_requests_controller.rb#balance": {
+      "effects": [
+        {"kind": "db_read", "operation": "Employee.find", "inside_transaction": false},
+        {"kind": "guard", "operation": "actor.role == \"manager\" && actor.department == owner.department", "on_failure": "head :forbidden", "inside_transaction": false},
+        {"kind": "http_response", "operation": "render", "inside_transaction": false}
+      ],
+      "writes": []
+    },
+    "app/controllers/leave_requests_controller.rb#create": {
+      "effects": [
+        {"kind": "db_read", "operation": "Employee.find", "inside_transaction": false},
+        {"kind": "guard", "operation": "actor.role == \"manager\" && actor.department == owner.department", "on_failure": "head :forbidden", "inside_transaction": false},
+        {"kind": "guard", "operation": "amount <= 250", "on_failure": "head :bad_request", "inside_transaction": false},
+        {"kind": "time_read", "operation": "Time.now", "inside_transaction": false},
+        {"kind": "random_read", "operation": "SecureRandom.hex", "inside_transaction": false},
+        {"kind": "external_api", "operation": "ExternalGateway.quote", "inside_transaction": false},
+        {"kind": "http_response", "operation": "render", "inside_transaction": false}
+      ],
+      "writes": []
+    },
+    "app/controllers/leave_requests_controller.rb#approve": {
+      "effects": [
+        {"kind": "db_read", "operation": "LeaveRequest.find", "inside_transaction": false},
+        {"kind": "guard", "operation": "actor.role == \"manager\" && actor.department == owner.department", "on_failure": "head :forbidden", "inside_transaction": false},
+        {"kind": "guard", "operation": "approved_by_id == 0", "on_failure": "head :conflict", "inside_transaction": false},
+        {"kind": "audit_write", "operation": "record.audit_approval!", "inside_transaction": true, "via_call_chain": ["AuditCallback.before_approval"]},
+        {"kind": "db_write", "operation": "request.update!", "inside_transaction": true, "via_call_chain": ["mark_approved!"]},
+        {"kind": "http_response", "operation": "render", "inside_transaction": false}
+      ],
+      "writes": ["approved_by_id", "request_key"]
+    }
+  },
+  "transactions": [
+    {
+      "scope": "app/controllers/leave_requests_controller.rb#approve",
+      "inside_effects": ["record.audit_approval!", "request.update!"]
+    }
+  ],
+  "candidates": [
+    {
+      "rule_id": "RF-RULE-AUTH-001",
+      "source_expression": "actor.role == \"manager\" && actor.department == owner.department",
+      "function_name": "leave_authorized",
+      "return_type": "Boolean",
+      "parameters": [
+        {"name": "actor_role", "type": "String", "domain": ["manager", "member", "admin", "other"]},
+        {"name": "actor_department", "type": "String", "domain": ["sales", "ops", "other"]},
+        {"name": "owner_department", "type": "String", "domain": ["sales", "ops", "other"]}
+      ],
+      "frame": {"reads": ["actor_department", "actor_role", "owner_department"], "writes": []},
+      "assumptions": [
+        "actor is non-nil after controller authenticate_user!",
+        "owner is a persisted non-nil Employee record"
+      ],
+      "exceptions": {
+        "old": [{"class": "NoMethodError", "condition": "actor or owner is nil outside the declared assumptions"}],
+        "new": [{"class": "NoMethodError", "condition": "actor or owner is nil outside the declared assumptions"}]
+      },
+      "lazy_evaluation": {
+        "classification": "equivalent_under_non_nil_assumptions",
+        "short_circuit_operands": ["actor.role == \"manager\"", "actor.department == owner.department"]
+      },
+      "boundary_expectations": [
+        {"input": {"actor_role": "manager", "actor_department": "sales", "owner_department": "sales"}, "expected": true},
+        {"input": {"actor_role": "manager", "actor_department": "sales", "owner_department": "ops"}, "expected": false},
+        {"input": {"actor_role": "member", "actor_department": "sales", "owner_department": "sales"}, "expected": false},
+        {"input": {"actor_role": "admin", "actor_department": "ops", "owner_department": "ops"}, "expected": false}
+      ],
+      "expected_true_count": 3,
+      "expected_false_count": 33
+    },
+    {
+      "rule_id": "RF-RULE-CALC-001",
+      "source_expression": "amount <= 250",
+      "function_name": "fee_within_limit",
+      "return_type": "Boolean",
+      "parameters": [
+        {"name": "amount", "type": "Integer", "domain": [0, 1, 10, 249, 250, 251, 374, 375, 750, 751]}
+      ],
+      "frame": {"reads": ["amount"], "writes": []},
+      "assumptions": [
+        "amount is a non-negative Integer read from params.fetch(:amount, 0)"
+      ],
+      "exceptions": {
+        "old": [{"class": "NoMethodError", "condition": "amount is nil outside the declared Integer assumption"}],
+        "new": [{"class": "NoMethodError", "condition": "amount is nil outside the declared Integer assumption"}]
+      },
+      "lazy_evaluation": {
+        "classification": "total_single_comparison",
+        "short_circuit_operands": []
+      },
+      "boundary_expectations": [
+        {"input": {"amount": 0}, "expected": true},
+        {"input": {"amount": 250}, "expected": true},
+        {"input": {"amount": 251}, "expected": false},
+        {"input": {"amount": 750}, "expected": false}
+      ],
+      "expected_true_count": 5,
+      "expected_false_count": 5
+    },
+    {
+      "rule_id": "RF-RULE-CALC-001",
+      "source_expression": "used + requested_days <= total",
+      "function_name": "balance_sufficient",
+      "return_type": "Boolean",
+      "parameters": [
+        {"name": "used", "type": "Integer", "domain": [0, 1, 4, 5]},
+        {"name": "requested_days", "type": "Integer", "domain": [0, 1, 5, 6]},
+        {"name": "total", "type": "Integer", "domain": [0, 5, 10]}
+      ],
+      "frame": {"reads": ["requested_days", "total", "used"], "writes": []},
+      "assumptions": [
+        "used, requested_days, and total are non-negative Integers"
+      ],
+      "exceptions": {
+        "old": [{"class": "NoMethodError", "condition": "used, requested_days, or total is nil outside the declared Integer assumptions"}],
+        "new": [{"class": "NoMethodError", "condition": "used, requested_days, or total is nil outside the declared Integer assumptions"}]
+      },
+      "lazy_evaluation": {
+        "classification": "total_arithmetic_comparison",
+        "short_circuit_operands": []
+      },
+      "boundary_expectations": [
+        {"input": {"used": 0, "requested_days": 0, "total": 0}, "expected": true},
+        {"input": {"used": 0, "requested_days": 5, "total": 5}, "expected": true},
+        {"input": {"used": 1, "requested_days": 5, "total": 5}, "expected": false},
+        {"input": {"used": 4, "requested_days": 6, "total": 10}, "expected": true},
+        {"input": {"used": 5, "requested_days": 6, "total": 10}, "expected": false},
+        {"input": {"used": 1, "requested_days": 1, "total": 5}, "expected": true}
+      ],
+      "expected_true_count": 24,
+      "expected_false_count": 24
+    },
+    {
+      "rule_id": "RF-RULE-APPROVAL-001",
+      "source_expression": "approved_by_id == 0",
+      "function_name": "approval_open",
+      "return_type": "Boolean",
+      "parameters": [
+        {"name": "approved_by_id", "type": "Integer", "domain": [0, 1, 7]}
+      ],
+      "frame": {"reads": ["approved_by_id"], "writes": []},
+      "assumptions": [
+        "approved_by_id is a non-nil Integer read from leave_requests.approved_by_id (0 means unapproved)"
+      ],
+      "exceptions": {
+        "old": [{"class": "NoMethodError", "condition": "approved_by_id is nil outside the declared Integer assumption"}],
+        "new": [{"class": "NoMethodError", "condition": "approved_by_id is nil outside the declared Integer assumption"}]
+      },
+      "lazy_evaluation": {
+        "classification": "total_single_comparison",
+        "short_circuit_operands": []
+      },
+      "boundary_expectations": [
+        {"input": {"approved_by_id": 0}, "expected": true},
+        {"input": {"approved_by_id": 1}, "expected": false},
+        {"input": {"approved_by_id": 7}, "expected": false}
+      ],
+      "expected_true_count": 1,
+      "expected_false_count": 2
+    }
+  ],
+  "negative_examples": [
+    {
+      "id": "negative-call-order-swap",
+      "candidate_rule_id": "RF-RULE-APPROVAL-001",
+      "candidate_expression": "approved_by_id == 0",
+      "mutation_kind": "call_order",
+      "description": "Swapping the LeaveRequest.find DB read with the authorization guard changes which operation executes first and breaks the guard's data dependency.",
+      "mutation": {
+        "type": "swap_effects",
+        "scope": "app/controllers/leave_requests_controller.rb#approve",
+        "left_index": 0,
+        "right_index": 1
+      },
+      "expected_rejected": true,
+      "expected_mismatch_fields": ["db_effect_order"],
+      "witness": {
+        "operation": "approve",
+        "old_first": "db_read:LeaveRequest.find",
+        "new_first": "guard:actor.role == \"manager\" && actor.department == owner.department"
+      }
+    },
+    {
+      "id": "negative-lazy-eval-hoist",
+      "candidate_rule_id": "RF-RULE-CALC-001",
+      "candidate_expression": "amount <= 250",
+      "mutation_kind": "lazy_eval",
+      "description": "Hoisting ExternalGateway.quote before the amount <= 250 guard makes the lazy guard stop protecting an external API call for amount=251.",
+      "mutation": {
+        "type": "hoist_effect_before_guard",
+        "scope": "app/controllers/leave_requests_controller.rb#create",
+        "effect_operation": "ExternalGateway.quote",
+        "guard_operation": "amount <= 250"
+      },
+      "expected_rejected": true,
+      "expected_mismatch_fields": ["db_effect_order", "lazy_evaluation"],
+      "witness": {
+        "input": {"amount": 251},
+        "old": "head :bad_request before ExternalGateway.quote",
+        "new": "ExternalGateway.quote executes before head :bad_request"
+      }
+    },
+    {
+      "id": "negative-callback-removed",
+      "candidate_rule_id": "RF-RULE-APPROVAL-001",
+      "candidate_expression": "approved_by_id == 0",
+      "mutation_kind": "callback",
+      "description": "Removing the LeaveRequest before_update :ensure_approval_state callback drops the status frame write on update.",
+      "mutation": {
+        "type": "remove_callback",
+        "class": "LeaveRequest",
+        "method": "ensure_approval_state"
+      },
+      "expected_rejected": true,
+      "expected_mismatch_fields": ["callbacks", "frame"],
+      "witness": {
+        "input": {"approved_by_id": 1},
+        "old": "status written by ensure_approval_state callback",
+        "new": "status remains unchanged without the callback"
+      }
+    },
+    {
+      "id": "negative-transaction-boundary",
+      "candidate_rule_id": "RF-RULE-APPROVAL-001",
+      "candidate_expression": "approved_by_id == 0",
+      "mutation_kind": "transaction",
+      "description": "Moving request.update! outside the LeaveRequest.transaction block changes the DB effect order, transaction membership, and rollback atomicity.",
+      "mutation": {
+        "type": "move_effect_outside_transaction",
+        "scope": "app/controllers/leave_requests_controller.rb#approve",
+        "effect_operation": "request.update!"
+      },
+      "expected_rejected": true,
+      "expected_mismatch_fields": ["db_effect_order", "transactions"],
+      "witness": {
+        "operation": "approve",
+        "old": "request.update! inside LeaveRequest.transaction",
+        "new": "request.update! outside LeaveRequest.transaction"
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "kind": "native_tool_run_attestation",
+  "attestation_id": "att-cbmc-b6fd686c66de",
+  "run_id": "run-cbmc-42aae96ee03f",
+  "target_commit": "635cdb177190df00e7715093cebc5cdbb8fb6af8",
+  "tool": "cbmc",
+  "tool_version": "6.11.0",
+  "language": "c",
+  "runner": {
+    "id": "neutral-wsl-ubuntu-2026-12",
+    "kind": "trusted_runner",
+    "principal": "rails-formal-neutral-fixtures",
+    "transport": "wsl",
+    "distribution": "Ubuntu",
+    "working_directory": "test/fixtures/contracts/native_evidence",
+    "environment": {
+      "PATH_prefix": [
+        "/opt/kani/kani-0.68.0/bin"
+      ],
+      "LD_LIBRARY_PATH": "/opt/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib",
+      "RUSTUP_TOOLCHAIN": "nightly-2026-08-21"
+    },
+    "authorization": "Minted by the holder of the pinned neutral-evidence RSA key; reviewed as a neutral fixture runner.",
+    "note": "The verifier argv was executed inside WSL. The logical argv is recorded; the resolved executable directory is recorded in environment.PATH_prefix."
+  },
+  "dependency": {
+    "id": "dep:c_digest",
+    "gem": "CDigest",
+    "gem_version": "2.0.1",
+    "platform": "x86_64-unknown-linux-gnu",
+    "operation": "fixture_digest",
+    "contract_sha256": "b9d260bd53bb75f48aa5ecd6b1903c406c4c673be729007bd84d1d66024887ff",
+    "ffi_boundary_sha256": "dd074e8253565c6d6416ded533b03713c482f95c5c17079b1597df6c14a46072",
+    "source_sha256": "4e7585fdac37c44ab2c13677e593ff6125732d52052aac2892116a37ab20fbc8"
+  },
+  "command": [
+    "cbmc",
+    "--function",
+    "check_fixture_digest_all",
+    "--unwind",
+    "8",
+    "--bounds-check",
+    "--pointer-check",
+    "c_digest_cbmc_harness.c"
+  ],
+  "build_flags": [
+    "--function",
+    "check_fixture_digest_all",
+    "--unwind",
+    "8",
+    "--bounds-check",
+    "--pointer-check"
+  ],
+  "exit_status": 0,
+  "started_at": "2026-12-11T15:50:24Z",
+  "finished_at": "2026-12-11T15:50:25Z",
+  "captured_at": "2026-12-11T15:50:25Z",
+  "source": {
+    "path": "test/fixtures/contracts/c_digest_stub.c",
+    "sha256": "4e7585fdac37c44ab2c13677e593ff6125732d52052aac2892116a37ab20fbc8"
+  },
+  "harness": {
+    "path": "test/fixtures/contracts/native_evidence/c_digest_cbmc_harness.c",
+    "sha256": "8b9247798718e14e335a7c03e883098e865978d55849bc8f29c8c27255ca0f32"
+  },
+  "ffi_boundary_sha256": "dd074e8253565c6d6416ded533b03713c482f95c5c17079b1597df6c14a46072",
+  "certificate": {
+    "path": "test/fixtures/contracts/native_evidence/c_digest_cbmc_certificate.json",
+    "sha256": "61b6fe49c8a16236ec7867b44fcbb8adbfcbc1ed2ccfaf5e0b9043c72d1b3626"
+  },
+  "output": {
+    "path": "test/fixtures/contracts/native_evidence/c_digest_cbmc_proof.txt",
+    "sha256": "a5bb5a14943c23e3be0d21cc596cb81680f274c9a7377ad8176ebab68fa78e36",
+    "normalized_sha256": "a5bb5a14943c23e3be0d21cc596cb81680f274c9a7377ad8176ebab68fa78e36"
+  },
+  "properties": [
+    {
+      "id": "fixture_digest.unwind.0",
+      "obligation_id": "cbmc.memory_bounds",
+      "proposition": "for every buffer length 0..4, fixture_digest dereferences only bytes[0, length)",
+      "status": "success",
+      "detail": "unwinding assertion loop 0"
+    },
+    {
+      "id": "fixture_digest.pointer_dereference.1",
+      "obligation_id": "cbmc.memory_bounds",
+      "proposition": "for every buffer length 0..4, fixture_digest dereferences only bytes[0, length)",
+      "status": "success",
+      "detail": "dereference failure: pointer NULL in bytes[(signed long int)index]"
+    },
+    {
+      "id": "fixture_digest.pointer_dereference.2",
+      "obligation_id": "cbmc.memory_bounds",
+      "proposition": "for every buffer length 0..4, fixture_digest dereferences only bytes[0, length)",
+      "status": "success",
+      "detail": "dereference failure: pointer invalid in bytes[(signed long int)index]"
+    },
+    {
+      "id": "fixture_digest.pointer_dereference.3",
+      "obligation_id": "cbmc.memory_bounds",
+      "proposition": "for every buffer length 0..4, fixture_digest dereferences only bytes[0, length)",
+      "status": "success",
+      "detail": "dereference failure: deallocated dynamic object in bytes[(signed long int)index]"
+    },
+    {
+      "id": "fixture_digest.pointer_dereference.4",
+      "obligation_id": "cbmc.memory_bounds",
+      "proposition": "for every buffer length 0..4, fixture_digest dereferences only bytes[0, length)",
+      "status": "success",
+      "detail": "dereference failure: dead object in bytes[(signed long int)index]"
+    },
+    {
+      "id": "fixture_digest.pointer_dereference.5",
+      "obligation_id": "cbmc.memory_bounds",
+      "proposition": "for every buffer length 0..4, fixture_digest dereferences only bytes[0, length)",
+      "status": "success",
+      "detail": "dereference failure: pointer outside object bounds in bytes[(signed long int)index]"
+    },
+    {
+      "id": "fixture_digest.pointer_dereference.6",
+      "obligation_id": "cbmc.memory_bounds",
+      "proposition": "for every buffer length 0..4, fixture_digest dereferences only bytes[0, length)",
+      "status": "success",
+      "detail": "dereference failure: invalid integer address in bytes[(signed long int)index]"
+    },
+    {
+      "id": "check_fixture_digest_empty.assertion.1",
+      "obligation_id": "cbmc.empty_offset_basis",
+      "proposition": "fixture_digest(bytes, 0) equals the FNV-1a offset basis 2166136261",
+      "status": "success",
+      "detail": "empty input returns the FNV-1a offset basis"
+    },
+    {
+      "id": "check_fixture_digest_known_vector.assertion.1",
+      "obligation_id": "cbmc.abc_vector",
+      "proposition": "fixture_digest(\"abc\", 3) equals 0x1a47e90b",
+      "status": "success",
+      "detail": "FNV-1a test vector for \"abc\""
+    },
+    {
+      "id": "check_fixture_digest_one_byte.assertion.1",
+      "obligation_id": "cbmc.one_byte_step",
+      "proposition": "fixture_digest(bytes, 1) equals (2166136261 xor bytes[0]) * 16777619",
+      "status": "success",
+      "detail": "one-byte FNV-1a step"
+    }
+  ],
+  "boundary_coverage": {
+    "argument_types": {
+      "status": "checked",
+      "obligations": [
+        "cbmc.memory_bounds"
+      ],
+      "reason": "CBMC type-checks the harness signature and pointer argument."
+    },
+    "return_type": {
+      "status": "checked",
+      "obligations": [
+        "cbmc.empty_offset_basis",
+        "cbmc.one_byte_step",
+        "cbmc.abc_vector"
+      ],
+      "reason": "CBMC checks the declared return-value assertions."
+    },
+    "error_channel": {
+      "status": "not_applicable",
+      "reason": "The declared error_channel is none; no error path exists."
+    },
+    "memory_ownership": {
+      "status": "checked",
+      "obligations": [
+        "cbmc.memory_bounds"
+      ],
+      "reason": "CBMC pointer and bounds checks cover buffer lengths 0..4."
+    },
+    "side_effects": {
+      "status": "not_applicable",
+      "reason": "The function only reads the caller-owned buffer; the harness has no writes, I/O, or callbacks."
+    },
+    "callbacks": {
+      "status": "not_applicable",
+      "reason": "No callbacks are declared in the FFI boundary."
+    },
+    "symbols": {
+      "status": "checked",
+      "obligations": [
+        "cbmc.memory_bounds"
+      ],
+      "reason": "The harness calls the declared fixture_digest symbol."
+    },
+    "thread_safety": {
+      "status": "not_applicable",
+      "reason": "The neutral fixture does not claim thread safety; concurrency is outside scope."
+    }
+  },
+  "unchecked": [
+    "error_channel",
+    "side_effects",
+    "callbacks",
+    "thread_safety"
+  ],
+  "trust": {
+    "kind": "external_tool_not_kernel_checked",
+    "not_kernel_checked": true,
+    "assumption_id": "external_verifier_soundness",
+    "assumption": "The verifier result is external trust; the Lean kernel does not replay the CBMC/Kani proof."
+  },
+  "scope": "neutral_fixture",
+  "scope_description": "Neutral C fixture; not a production Gem proof.",
+  "assumptions": [
+    {
+      "id": "external_verifier_soundness",
+      "statement": "The named verifier's result is trusted as external evidence; the Lean kernel does not replay the verification proof."
+    },
+    {
+      "id": "ffi_harness_scope",
+      "statement": "The harness models the declared FFI boundary and the input ranges recorded in the certificate boundary_coverage."
+    },
+    {
+      "id": "pinned_tool_environment",
+      "statement": "The run used the tool version and runner environment recorded by the attestation."
+    }
+  ],
+  "axioms": [],
+  "verification_result": "VERIFICATION SUCCESSFUL"
+}

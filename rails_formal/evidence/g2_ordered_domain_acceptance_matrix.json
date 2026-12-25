@@ -1,0 +1,825 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_g2_ordered_domain_acceptance_matrix",
+  "acceptance_basis": "rails-verified-spec-finish.md G2 ordered domains",
+  "execution_kind": "deterministic_ruby_model_fixture_with_real_runtime_observation",
+  "runtime_claim": {
+    "real_rails_executed": true,
+    "real_db_executed": true,
+    "native_extension_executed": true,
+    "quint_executed": true,
+    "evidence_level": "model_fixture_plus_real_runtime_observation"
+  },
+  "domain_order": [
+    "pure_calculation",
+    "auth_tenant",
+    "join_duplicate_null",
+    "update_rollback",
+    "job_retry"
+  ],
+  "domain_count": 5,
+  "domains": [
+    {
+      "order_index": 0,
+      "domain": "pure_calculation",
+      "property": "floor((price * (100 - rate)) / 100) equals total-level rounding",
+      "normal": {
+        "status": "passed",
+        "input": {
+          "price": 101,
+          "rate": 10
+        },
+        "expected": 90,
+        "observed": 90,
+        "property": "floor((price * (100 - rate)) / 100) equals total-level rounding",
+        "note": "modeled property holds"
+      },
+      "counterexample": {
+        "status": "detected",
+        "input": {
+          "price": 101,
+          "rate": 10
+        },
+        "expected": 90,
+        "observed": 91,
+        "property": "floor((price * (100 - rate)) / 100) equals total-level rounding",
+        "note": "mutant=subtract_discount_rounded_separately"
+      },
+      "unsupported": {
+        "status": "unsupported",
+        "input": {
+          "price": 100,
+          "rate": "ten_percent"
+        },
+        "reason": "non_integer_or_out_of_range_price_or_rate",
+        "counted_as_normal_pass": false,
+        "counted_as_counterexample": false,
+        "observed_token": "unsupported"
+      },
+      "finite_search": {
+        "search_depth": 2,
+        "enumerated_cases": 9,
+        "search_complete": true,
+        "search_space": "price in {100,101,200} x rate in {0,10,20}",
+        "search_engine": "deterministic_ruby_model_fixture"
+      }
+    },
+    {
+      "order_index": 1,
+      "domain": "auth_tenant",
+      "property": "allowed iff role == admin and actor_tenant == resource_tenant",
+      "normal": {
+        "status": "passed",
+        "input": {
+          "role": "admin",
+          "actor_tenant": "tenant_a",
+          "resource_tenant": "tenant_a"
+        },
+        "expected": true,
+        "observed": true,
+        "property": "allowed iff role == admin and actor_tenant == resource_tenant",
+        "note": "modeled property holds"
+      },
+      "counterexample": {
+        "status": "detected",
+        "input": {
+          "role": "admin",
+          "actor_tenant": "tenant_a",
+          "resource_tenant": "tenant_b"
+        },
+        "expected": false,
+        "observed": true,
+        "property": "allowed iff role == admin and actor_tenant == resource_tenant",
+        "note": "mutant=drop_tenant_equality_check"
+      },
+      "unsupported": {
+        "status": "unsupported",
+        "input": {
+          "role": "guest",
+          "actor_tenant": "tenant_a",
+          "resource_tenant": "tenant_a"
+        },
+        "reason": "role_outside_modeled_admin_member_domain",
+        "counted_as_normal_pass": false,
+        "counted_as_counterexample": false,
+        "observed_token": "unsupported"
+      },
+      "finite_search": {
+        "search_depth": 2,
+        "enumerated_cases": 8,
+        "search_complete": true,
+        "search_space": "role in {admin,member} x actor_tenant in {tenant_a,tenant_b} x resource_tenant in {tenant_a,tenant_b}",
+        "search_engine": "deterministic_ruby_model_fixture"
+      }
+    },
+    {
+      "order_index": 2,
+      "domain": "join_duplicate_null",
+      "property": "JOIN deduplication keeps distinct accounts <= joined rows and excludes NULL foreign keys from INNER JOIN",
+      "normal": {
+        "status": "passed",
+        "input": {
+          "invoice_subset": [
+            0,
+            1
+          ],
+          "invoices": [
+            {
+              "account_id": 1,
+              "amount": 10
+            },
+            {
+              "account_id": 1,
+              "amount": 20
+            }
+          ]
+        },
+        "expected": {
+          "inner_join_rows": 2,
+          "distinct_accounts": 1,
+          "null_invoice_excluded": true
+        },
+        "observed": {
+          "inner_join_rows": 2,
+          "distinct_accounts": 1,
+          "null_invoice_excluded": true
+        },
+        "property": "JOIN deduplication keeps distinct accounts <= joined rows and excludes NULL foreign keys from INNER JOIN",
+        "note": "modeled property holds"
+      },
+      "counterexample": {
+        "status": "detected",
+        "input": {
+          "invoice_subset": [
+            0,
+            1
+          ],
+          "invoices": [
+            {
+              "account_id": 1,
+              "amount": 10
+            },
+            {
+              "account_id": 1,
+              "amount": 20
+            }
+          ],
+          "base_case": "two invoices for account 1 plus one NULL-account invoice"
+        },
+        "expected": {
+          "inner_join_rows": 2,
+          "distinct_accounts": 1,
+          "null_invoice_excluded": true
+        },
+        "observed": {
+          "inner_join_rows": 2,
+          "distinct_accounts": 2,
+          "null_invoice_excluded": true
+        },
+        "property": "JOIN deduplication keeps distinct accounts <= joined rows and excludes NULL foreign keys from INNER JOIN",
+        "note": "mutant=count_join_rows_instead_of_distinct_accounts"
+      },
+      "unsupported": {
+        "status": "unsupported",
+        "input": {
+          "join_kind": "full_outer_join_with_null_safe_semantics"
+        },
+        "reason": "join_capability_outside_modeled_inner_left_duplicate_null_fixture",
+        "counted_as_normal_pass": false,
+        "counted_as_counterexample": false,
+        "observed_token": "unsupported"
+      },
+      "finite_search": {
+        "search_depth": 3,
+        "enumerated_cases": 7,
+        "search_complete": true,
+        "search_space": "subsets of {duplicate_invoice, second_invoice, null_invoice} up to depth 3",
+        "search_engine": "deterministic_ruby_model_fixture"
+      }
+    },
+    {
+      "order_index": 3,
+      "domain": "update_rollback",
+      "property": "failed transaction rolls back update; used days after failure equals pre-update used",
+      "normal": {
+        "status": "passed",
+        "input": {
+          "used": 1,
+          "amount": 2
+        },
+        "expected": 1,
+        "observed": 1,
+        "property": "failed transaction rolls back update; used days after failure equals pre-update used",
+        "note": "modeled property holds"
+      },
+      "counterexample": {
+        "status": "detected",
+        "input": {
+          "used": 0,
+          "amount": 1
+        },
+        "expected": 0,
+        "observed": 1,
+        "property": "failed transaction rolls back update; used days after failure equals pre-update used",
+        "note": "mutant=commit_before_raising_without_rollback"
+      },
+      "unsupported": {
+        "status": "unsupported",
+        "input": {
+          "used": 0,
+          "amount": -1
+        },
+        "reason": "nonpositive_update_amount_outside_modeled_domain",
+        "counted_as_normal_pass": false,
+        "counted_as_counterexample": false,
+        "observed_token": "unsupported"
+      },
+      "finite_search": {
+        "search_depth": 2,
+        "enumerated_cases": 8,
+        "search_complete": true,
+        "search_space": "used in {0,1,2,3} x amount in {1,2}",
+        "search_engine": "deterministic_ruby_model_fixture"
+      }
+    },
+    {
+      "order_index": 4,
+      "domain": "job_retry",
+      "property": "retry with stable idempotency key has exactly one side effect",
+      "normal": {
+        "status": "passed",
+        "input": {
+          "job_id": "job-1",
+          "idempotency_key": "retry-key-1",
+          "adapter": "modeled_idempotent_queue",
+          "retries": 2
+        },
+        "expected": 1,
+        "observed": 1,
+        "property": "retry with stable idempotency key has exactly one side effect",
+        "note": "modeled property holds"
+      },
+      "counterexample": {
+        "status": "detected",
+        "input": {
+          "job_id": "job-1",
+          "idempotency_key": "retry-key-1",
+          "adapter": "modeled_idempotent_queue",
+          "retries": 1
+        },
+        "expected": 1,
+        "observed": 2,
+        "property": "retry with stable idempotency key has exactly one side effect",
+        "note": "mutant=ignore_idempotency_key_and_repeat_side_effect"
+      },
+      "unsupported": {
+        "status": "unsupported",
+        "input": {
+          "job_id": "job-1",
+          "idempotency_key": null,
+          "adapter": "unknown_non_idempotent_queue",
+          "retries": 1
+        },
+        "reason": "missing_idempotency_key_or_unmodeled_queue_adapter",
+        "counted_as_normal_pass": false,
+        "counted_as_counterexample": false,
+        "observed_token": "unsupported"
+      },
+      "finite_search": {
+        "search_depth": 3,
+        "enumerated_cases": 3,
+        "search_complete": true,
+        "search_space": "retries in {0,1,2} over fixed idempotent queued job",
+        "search_engine": "deterministic_ruby_model_fixture"
+      }
+    }
+  ],
+  "limitations": [
+    "No real Rails application boot occurs in the ordered-domain model rows themselves.",
+    "No SQLite/PostgreSQL execution or native extension execution occurs in the model rows themselves.",
+    "The separate bounded Quint model checks finite contract examples and transaction/job transitions; it is not a proof that the Rails runtime refines the model.",
+    "A Lean rollback trace check, when present, proves only that the captured concrete database rows satisfy the rollback relation; it is not a general Rails refinement proof.",
+    "A real_runtime_observation, when present, records an actual subprocess replay limited to its listed backend, versions, and domains.",
+    "PostgreSQL remains unexecuted unless the real_runtime_observation explicitly reports it.",
+    "unsupported inputs are recorded as unsupported and are never counted as normal pass or counterexample."
+  ],
+  "real_runtime_observation": {
+    "schema_version": 1,
+    "kind": "rails_formal_g2_real_runtime_observation",
+    "status": "executed",
+    "exit_code": 0,
+    "probe_command": [
+      "HOME/.rbenv/versions/3.4.5/bin/ruby",
+      "tools/g2_real_runtime_probe.rb"
+    ],
+    "executed_command": [
+      "/private/tmp/specyomi-rails-ruby",
+      "tools/g2_real_runtime_probe.rb",
+      "--child"
+    ],
+    "executed_command_exit_code": 0,
+    "environment": {
+      "BUNDLE_GEMFILE": "rails_example/Gemfile",
+      "RAILS_ENV": "test"
+    },
+    "locked_bundle": {
+      "gemfile": "rails_example/Gemfile",
+      "gemfile_sha256": "05eb5da02b5e14941c4fab963c6b13365da175007639d8a399866898ff42c422",
+      "gemfile_lock": "rails_example/Gemfile.lock",
+      "gemfile_lock_sha256": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6"
+    },
+    "versions": {
+      "ruby": "3.4.13",
+      "ruby_platform": "arm64-darwin25",
+      "ruby_description": "ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +YJIT +PRISM [arm64-darwin25]",
+      "rails": "8.0.5.2",
+      "activerecord": "8.0.5.2",
+      "activejob": "8.0.5.2",
+      "sqlite3_gem": "2.6.0",
+      "sqlite3_lib": "3.49.1",
+      "sqlite3_db_version": "3.49.1"
+    },
+    "rails_application_booted": true,
+    "native_extension": {
+      "name": "sqlite3_native",
+      "loaded": true,
+      "features": [
+        "/private/tmp/specyomi-rails-bundle/ruby/3.4.0/gems/sqlite3-2.6.0-arm64-darwin/lib/sqlite3/3.4/sqlite3_native.bundle"
+      ]
+    },
+    "databases": {
+      "sqlite3": {
+        "executed": true,
+        "version": "3.49.1",
+        "disposable_database": true
+      },
+      "postgresql": {
+        "executed": false,
+        "status": "blocked_missing_env",
+        "reason": "RAILS_FORMAL_POSTGRES_DSN is not set"
+      }
+    },
+    "quint": {
+      "executed": true,
+      "status": "executed",
+      "command": [
+        "tools/quint/node_modules/.bin/quint",
+        "verify",
+        "rails_example/quint/g2_ordered_domains.qnt",
+        "--backend=apalache",
+        "--invariants",
+        "pure_calculation_valid",
+        "auth_tenant_valid",
+        "join_duplicate_null_valid",
+        "update_rollback_valid",
+        "job_retry_valid",
+        "--max-steps=6"
+      ],
+      "backend": "apalache",
+      "version": "0.35.0",
+      "exit_code": 0,
+      "model": "rails_example/quint/g2_ordered_domains.qnt",
+      "model_sha256": "6376e39fb9353071d5b0af1b70b25c443d75fb23033b882a4592dbfd34c5acfa",
+      "domains": [
+        "pure_calculation",
+        "auth_tenant",
+        "join_duplicate_null",
+        "update_rollback",
+        "job_retry"
+      ],
+      "invariants": [
+        "pure_calculation_valid",
+        "auth_tenant_valid",
+        "join_duplicate_null_valid",
+        "update_rollback_valid",
+        "job_retry_valid"
+      ],
+      "max_steps": 6,
+      "summary": "[ok] No violation found (405ms).",
+      "stdout_sha256": "6fc9e523910aadc1ae002d5e19ac780a25e42657ac6bed56be72c0a7545211c6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    },
+    "domains": [
+      {
+        "order_index": 0,
+        "domain": "pure_calculation",
+        "status": "observed",
+        "runtime_backend": "cruby_process",
+        "used_database": false,
+        "normal": {
+          "status": "passed",
+          "input": {
+            "price": 101,
+            "rate": 10
+          },
+          "expected": 90,
+          "observed": 90
+        },
+        "counterexample": {
+          "status": "detected",
+          "input": {
+            "price": 101,
+            "rate": 10
+          },
+          "expected": 90,
+          "observed": 91,
+          "mutant": "subtract_discount_rounded_separately"
+        },
+        "unsupported": {
+          "status": "unsupported",
+          "input": {
+            "price": 100,
+            "rate": "ten_percent"
+          },
+          "reason": "non_integer_or_out_of_range_price_or_rate",
+          "counted_as_normal_pass": false,
+          "counted_as_counterexample": false,
+          "observed_token": "unsupported"
+        },
+        "checks_passed": true
+      },
+      {
+        "order_index": 1,
+        "domain": "auth_tenant",
+        "status": "observed",
+        "runtime_backend": "activerecord_sqlite3",
+        "used_database": true,
+        "normal": {
+          "status": "passed",
+          "input": {
+            "role": "admin",
+            "actor_tenant": "tenant_a",
+            "resource_id": 1
+          },
+          "expected": true,
+          "observed": true
+        },
+        "counterexample": {
+          "status": "detected",
+          "input": {
+            "role": "admin",
+            "actor_tenant": "tenant_a",
+            "resource_id": 2
+          },
+          "expected": false,
+          "observed": true,
+          "mutant": "drop_tenant_equality_check"
+        },
+        "unsupported": {
+          "status": "unsupported",
+          "input": {
+            "role": "guest",
+            "actor_tenant": "tenant_a",
+            "resource_id": 1
+          },
+          "reason": "role_outside_modeled_admin_member_domain",
+          "counted_as_normal_pass": false,
+          "counted_as_counterexample": false,
+          "observed_token": "unsupported"
+        },
+        "checks_passed": true
+      },
+      {
+        "order_index": 2,
+        "domain": "join_duplicate_null",
+        "status": "observed",
+        "runtime_backend": "activerecord_sqlite3",
+        "used_database": true,
+        "normal": {
+          "status": "passed",
+          "input": {
+            "invoice_subset": [
+              0,
+              1
+            ],
+            "accounts": 2,
+            "invoices": 3
+          },
+          "expected": {
+            "inner_join_rows": 2,
+            "left_join_rows": 3,
+            "distinct_accounts": 1,
+            "null_invoice_excluded": true
+          },
+          "observed": {
+            "inner_join_rows": 2,
+            "left_join_rows": 3,
+            "distinct_accounts": 1,
+            "null_invoice_excluded": true
+          }
+        },
+        "counterexample": {
+          "status": "detected",
+          "input": {
+            "invoice_subset": [
+              0,
+              1
+            ],
+            "accounts": 2,
+            "invoices": 3
+          },
+          "expected": {
+            "inner_join_rows": 2,
+            "left_join_rows": 3,
+            "distinct_accounts": 1,
+            "null_invoice_excluded": true
+          },
+          "observed": {
+            "inner_join_rows": 2,
+            "left_join_rows": 3,
+            "distinct_accounts": 2,
+            "null_invoice_excluded": true
+          },
+          "mutant": "count_join_rows_instead_of_distinct_accounts"
+        },
+        "unsupported": {
+          "status": "unsupported",
+          "input": {
+            "join_kind": "full_outer_join_with_null_safe_semantics"
+          },
+          "reason": "join_capability_outside_modeled_inner_left_duplicate_null_fixture",
+          "counted_as_normal_pass": false,
+          "counted_as_counterexample": false,
+          "observed_token": "unsupported"
+        },
+        "checks_passed": true
+      },
+      {
+        "order_index": 3,
+        "domain": "update_rollback",
+        "status": "observed",
+        "runtime_backend": "activerecord_sqlite3_transaction",
+        "used_database": true,
+        "normal": {
+          "status": "passed",
+          "input": {
+            "used": 0,
+            "amount": 1
+          },
+          "expected": 0,
+          "observed": 0
+        },
+        "counterexample": {
+          "status": "detected",
+          "input": {
+            "used": 0,
+            "amount": 1
+          },
+          "expected": 0,
+          "observed": 1,
+          "mutant": "commit_before_raising_without_rollback"
+        },
+        "unsupported": {
+          "status": "unsupported",
+          "input": {
+            "used": 0,
+            "amount": -1
+          },
+          "reason": "nonpositive_update_amount_outside_modeled_domain",
+          "counted_as_normal_pass": false,
+          "counted_as_counterexample": false,
+          "observed_token": "unsupported"
+        },
+        "checks_passed": true,
+        "runtime_trace": {
+          "before_row": {
+            "id": 1,
+            "used": 0
+          },
+          "changes": {
+            "used": 1
+          },
+          "after_row": {
+            "id": 1,
+            "used": 0
+          },
+          "restored_row": {
+            "id": 1,
+            "used": 0
+          },
+          "initial_row_count": 1,
+          "final_row_count": 1,
+          "transaction_error_observed": true
+        },
+        "runtime_traces": [
+          {
+            "case_id": "zero_balance",
+            "input": {
+              "used": 0,
+              "amount": 1
+            },
+            "expected": 0,
+            "observed": 0,
+            "runtime_status": "ok",
+            "trace": {
+              "before_row": {
+                "id": 1,
+                "used": 0
+              },
+              "changes": {
+                "used": 1
+              },
+              "after_row": {
+                "id": 1,
+                "used": 0
+              },
+              "restored_row": {
+                "id": 1,
+                "used": 0
+              },
+              "initial_row_count": 1,
+              "final_row_count": 1,
+              "transaction_error_observed": true
+            }
+          },
+          {
+            "case_id": "small_balance",
+            "input": {
+              "used": 1,
+              "amount": 2
+            },
+            "expected": 1,
+            "observed": 1,
+            "runtime_status": "ok",
+            "trace": {
+              "before_row": {
+                "id": 1,
+                "used": 1
+              },
+              "changes": {
+                "used": 3
+              },
+              "after_row": {
+                "id": 1,
+                "used": 1
+              },
+              "restored_row": {
+                "id": 1,
+                "used": 1
+              },
+              "initial_row_count": 1,
+              "final_row_count": 1,
+              "transaction_error_observed": true
+            }
+          },
+          {
+            "case_id": "moderate_balance",
+            "input": {
+              "used": 7,
+              "amount": 4
+            },
+            "expected": 7,
+            "observed": 7,
+            "runtime_status": "ok",
+            "trace": {
+              "before_row": {
+                "id": 1,
+                "used": 7
+              },
+              "changes": {
+                "used": 11
+              },
+              "after_row": {
+                "id": 1,
+                "used": 7
+              },
+              "restored_row": {
+                "id": 1,
+                "used": 7
+              },
+              "initial_row_count": 1,
+              "final_row_count": 1,
+              "transaction_error_observed": true
+            }
+          },
+          {
+            "case_id": "larger_balance",
+            "input": {
+              "used": 1000,
+              "amount": 100
+            },
+            "expected": 1000,
+            "observed": 1000,
+            "runtime_status": "ok",
+            "trace": {
+              "before_row": {
+                "id": 1,
+                "used": 1000
+              },
+              "changes": {
+                "used": 1100
+              },
+              "after_row": {
+                "id": 1,
+                "used": 1000
+              },
+              "restored_row": {
+                "id": 1,
+                "used": 1000
+              },
+              "initial_row_count": 1,
+              "final_row_count": 1,
+              "transaction_error_observed": true
+            }
+          }
+        ]
+      },
+      {
+        "order_index": 4,
+        "domain": "job_retry",
+        "status": "observed",
+        "runtime_backend": "activejob_inline_sqlite3",
+        "used_database": true,
+        "normal": {
+          "status": "passed",
+          "input": {
+            "job_id": "job-1",
+            "idempotency_key": "retry-key-1",
+            "adapter": "activejob_inline_sqlite_idempotent",
+            "retries": 2
+          },
+          "expected": 1,
+          "observed": 1
+        },
+        "counterexample": {
+          "status": "detected",
+          "input": {
+            "job_id": "job-1",
+            "idempotency_key": "retry-key-1",
+            "adapter": "activejob_inline_sqlite_idempotent",
+            "retries": 1
+          },
+          "expected": 1,
+          "observed": 2,
+          "mutant": "ignore_idempotency_key_and_repeat_side_effect"
+        },
+        "unsupported": {
+          "status": "unsupported",
+          "input": {
+            "job_id": "job-1",
+            "idempotency_key": null,
+            "adapter": "unknown_non_idempotent_queue",
+            "retries": 1
+          },
+          "reason": "missing_idempotency_key_or_unmodeled_queue_adapter",
+          "counted_as_normal_pass": false,
+          "counted_as_counterexample": false,
+          "observed_token": "unsupported"
+        },
+        "checks_passed": true,
+        "queue_adapter": "ActiveJob::QueueAdapters::InlineAdapter"
+      }
+    ],
+    "all_domain_checks_passed": true,
+    "attempted_runtimes": [
+      {
+        "ruby_executable": "/private/tmp/specyomi-rails-ruby",
+        "status": "executed",
+        "exit_code": 0,
+        "reason": null
+      }
+    ],
+    "limitations": [
+      "Real replay executes the repository's locked Rails bundle with a disposable SQLite3 database and native sqlite3 extension; PostgreSQL is not executed unless explicitly reported.",
+      "The bounded G2 Quint model checks the listed finite examples and state transitions; it does not prove Rails runtime refinement.",
+      "This subprocess observation covers the five listed ordered domains only; it is runtime evidence, not a Lean or Quint proof.",
+      "The Lean rollback theorems check only the captured concrete SQLite traces; they do not prove general Rails runtime refinement."
+    ],
+    "formal_checks": {
+      "update_rollback_runtime_trace": {
+        "status": "proved",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "--stdin"
+        ],
+        "exit_code": 0,
+        "model": "Rails/PersistedUpdate.lean",
+        "model_sha256": "3ce88d63906f79179360b2be424d560f8607eb4913b4037feed5ea1fbdc4af7a",
+        "trace_sha256": "41a346754104093f073b3f59516b43c7a75e06780a62aa1162c8545603e78fb3",
+        "trace_count": 4,
+        "case_ids": [
+          "zero_balance",
+          "small_balance",
+          "moderate_balance",
+          "larger_balance"
+        ],
+        "generated_source_sha256": "df5d1f4a87ef07bacfa88130dbc6a6abe65af55816d1b896e304ace882048fa9",
+        "theorem_names": [
+          "Rails.PersistedUpdate.rollbackAgrees_iff",
+          "G2UpdateRuntimeTrace.g2_runtime_rollback_trace1",
+          "G2UpdateRuntimeTrace.g2_runtime_rollback_trace2",
+          "G2UpdateRuntimeTrace.g2_runtime_rollback_trace3",
+          "G2UpdateRuntimeTrace.g2_runtime_rollback_trace4",
+          "G2UpdateRuntimeTrace.g2_runtime_all_rollback_traces"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "probe_exit_code": 0
+  }
+}

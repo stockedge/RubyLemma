@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-14",
+  "issues": [
+    14,
+    15
+  ],
+  "checkout": "0eb6c410bd767e21140624b1bcd55950ef4114f8",
+  "closure_verified": false,
+  "platform": "Windows x64",
+  "runs": [
+    {
+      "command": "ruby -w test/evidence_audit_test.rb --seed 33222",
+      "passed": 24,
+      "assertions": 291
+    },
+    {
+      "command": "ruby -rbundler/setup -Itest -e 'require \"rails_formal_test\"; require \"evidence_audit_test\"' -- -n '/effect_target_generation|effect_lowering_target|observation|anonymiz|evaluation_isolation|missing_measurements|refinement_contract/' --verbose",
+      "environment": "Ruby 3.4, frozen rails_example/Gemfile, Quint, Z3 5.1.0, CVC5, LEAN_NUM_THREADS=1",
+      "passed": 16,
+      "failed": 1,
+      "assertions": 308,
+      "failure": "test_effect_lowering_target_semantics_and_boundary_manifest at lake build Rails.EffectTargetBridge, ENOSPC after queue assertions"
+    }
+  ],
+  "observer": {
+    "ordered_events": 16,
+    "sql": 14,
+    "runtime": 2
+  },
+  "effect_boundary": {
+    "observations": 9,
+    "adapter": "ActiveJob::QueueAdapters::TestAdapter",
+    "before": 0,
+    "after": 1,
+    "performed": 0,
+    "arguments": [
+      "neutral-event",
+      7
+    ]
+  },
+  "passed_commands": [
+    "ruby tools/generate_effect_target_lean.rb --check",
+    "lake env lean Rails/EffectBridge.lean",
+    "lake env lean Rails/EffectTargetBridge.lean"
+  ],
+  "limits": "Direct Lean checks used prebuilt imports. Both Lake rebuild and ruby tools/check_refinement_contract.rb failed with error 28 reading trace files. No production queue or worker used."
+}

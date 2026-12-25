@@ -1,0 +1,26 @@
+{
+  "expressions": [
+    "admin",
+    "admin and active"
+  ],
+  "rows": [
+    {
+      "values": {
+        "admin": false,
+        "active": true
+      },
+      "result": false
+    },
+    {
+      "values": {
+        "admin": true,
+        "active": true
+      },
+      "result": true
+    }
+  ],
+  "allowed_domain": {
+    "integer_domain": "full"
+  },
+  "constraints": []
+}

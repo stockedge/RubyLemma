@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evd18_runner_evidence",
+  "origin": "independent_runner",
+  "issue_id": 89,
+  "work_ids": [
+    "GAP.89.1",
+    "GAP.89.2",
+    "GAP.89.3"
+  ],
+  "run_id": "run-20261216T085001Z-5fee08ba",
+  "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+  "environment": {
+    "label": "clean_checkout_1",
+    "ruby_version": "4.0.10",
+    "ruby_platform": "x64-mingw-ucrt"
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "rails_formal_evd18_execution_plan",
+    "issue_id": 89,
+    "work_ids": [
+      "GAP.89.1",
+      "GAP.89.2",
+      "GAP.89.3"
+    ],
+    "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+    "source_files": [
+      "adapters/ml50/kotlin/adapter.rb",
+      "adapters/ml50/rust/adapter.rb",
+      "lib/ml50/sdk/registry.rb",
+      "lib/ml50/sdk/toolchain.rb",
+      "test/ml50_sdk_test.rb"
+    ],
+    "commands": [
+      {
+        "id": "gap_89_test",
+        "kind": "minitest",
+        "required": true,
+        "argv": [
+          "C:/Ruby40-x64/bin/ruby.exe",
+          "-w",
+          "test/ml50_sdk_test.rb",
+          "--seed",
+          "89"
+        ],
+        "timeout_seconds": 180.0,
+        "env": {}
+      }
+    ],
+    "unmet_external_requirements": [
+      {
+        "id": "kotlin_kotlinc_execution",
+        "owner_issue": 89,
+        "missing_dependency": "kotlinc compiler not installed on host",
+        "unblock_condition": "Install kotlinc and verify real Kotlin FIR/IR execution via public CLI (separate from Rails-only release)"
+      }
+    ],
+    "review_status": "not_run",
+    "plan_sha256": "bfbd64d9a78243d64cf5315e3dc9824ccf41f483b49e13a7b2b414916588b596"
+  },
+  "status": "verified_tests_only_unmet_external_requirements",
+  "reason": "all_required_commands_passed_but_external_requirements_unmet",
+  "unit_tests_passed": true,
+  "unmet_external_requirements": [
+    {
+      "id": "kotlin_kotlinc_execution",
+      "owner_issue": 89,
+      "missing_dependency": "kotlinc compiler not installed on host",
+      "unblock_condition": "Install kotlinc and verify real Kotlin FIR/IR execution via public CLI (separate from Rails-only release)"
+    }
+  ],
+  "input_artifact_hashes": {
+    "adapters/ml50/kotlin/adapter.rb": "c627fdee64ef4adaac2b3463de56e971f8d737099f3919f2fcc4cdbe6cd9e1c4",
+    "adapters/ml50/rust/adapter.rb": "9f17139bc9ade0f4eea6e9c356d84ff20c99766a253d2a00d608acc2f98019f6",
+    "lib/ml50/sdk/registry.rb": "5c0d7fe2ad2b6f2670dbd41a7731ded09b91d731ad874fccb2e9460f461a7cfa",
+    "lib/ml50/sdk/toolchain.rb": "aaf04247fcdb9d4b81ef8527167e5aab52422ab85d8d6f4eaf0a49bc8c2f87cf",
+    "test/ml50_sdk_test.rb": "6835eea045718c9a61be4d5089726b305b1516849b9f9ca8e511545c63fb9a14"
+  },
+  "commands": [
+    {
+      "id": "gap_89_test",
+      "kind": "minitest",
+      "required": true,
+      "argv": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "-w",
+        "test/ml50_sdk_test.rb",
+        "--seed",
+        "89"
+      ],
+      "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+      "started_at": "2026-12-16T08:50:01.189Z",
+      "finished_at": "2026-12-16T08:50:33.479Z",
+      "duration_seconds": 32.2901,
+      "execution_status": "completed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout_log": "run-20261216T085001Z-5fee08ba_a1_gap_89_test.stdout.log",
+      "stderr_log": "run-20261216T085001Z-5fee08ba_a1_gap_89_test.stderr.log",
+      "stdout_sha256": "0e2eba83bb4a53742b9d1547949fbdbd6fd5006feb8db084f72ae6b07fdea6af",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "metrics": {
+        "metric_type": "minitest",
+        "parsed": true,
+        "runs": 50,
+        "assertions": 1863,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "outcome": "passed"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "runs": 50,
+    "assertions": 1863,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "run-20261216T085001Z-5fee08ba",
+      "recorded_at": "2026-12-16T08:50:33.484Z",
+      "status": "verified_tests_only_unmet_external_requirements",
+      "reason": "all_required_commands_passed_but_external_requirements_unmet",
+      "commands": [
+        {
+          "id": "gap_89_test",
+          "kind": "minitest",
+          "required": true,
+          "argv": [
+            "C:/Ruby40-x64/bin/ruby.exe",
+            "-w",
+            "test/ml50_sdk_test.rb",
+            "--seed",
+            "89"
+          ],
+          "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+          "started_at": "2026-12-16T08:50:01.189Z",
+          "finished_at": "2026-12-16T08:50:33.479Z",
+          "duration_seconds": 32.2901,
+          "execution_status": "completed",
+          "exit_code": 0,
+          "signal": null,
+          "error": null,
+          "stdout_log": "run-20261216T085001Z-5fee08ba_a1_gap_89_test.stdout.log",
+          "stderr_log": "run-20261216T085001Z-5fee08ba_a1_gap_89_test.stderr.log",
+          "stdout_sha256": "0e2eba83bb4a53742b9d1547949fbdbd6fd5006feb8db084f72ae6b07fdea6af",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "metrics": {
+            "metric_type": "minitest",
+            "parsed": true,
+            "runs": 50,
+            "assertions": 1863,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  },
+  "signature": {
+    "algorithm": "HMAC-SHA256",
+    "key_id": "evd18-independent-runner-local-v1",
+    "origin": "independent_runner",
+    "payload_sha256": "f00aead2e31e112fe6e84dd3fc86cda955ab02525c301da10e163adda8decdf8",
+    "hmac_sha256": "59f41b143de16d6034b533d9d996049e1279dbee8eb599f8584b74ee7fbcec94"
+  }
+}

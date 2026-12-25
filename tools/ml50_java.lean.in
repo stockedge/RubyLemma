@@ -1,0 +1,50 @@
+import ML50.JavaPolicy
+open ML50.ExtendedIR.JavaPolicy
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms wrap_range
+#print axioms wrap_identity
+#print axioms wrap_period
+#print axioms normalize32
+#print axioms normalize64
+#print axioms division32
+#print axioms null_name
+#print axioms short_name
+#print axioms dispatch_pair
+#print axioms decision_correct
+#print axioms min_div_neg_one
+#check source_matches
+#check wrap_range
+#check wrap_identity
+#check wrap_period
+#check normalize32
+#check normalize64
+#check division32
+#check null_name
+#check short_name
+#check dispatch_pair
+#check decision_correct
+#check min_div_neg_one
+
+def decode (s : String) : Option (List UInt16) :=
+  if s == "_" then none else
+  if s == "-" then some [] else some ((s.splitOn ",").map fun x => x.toNat!.toUInt16)
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let stdin ← IO.getStdin
+  repeat
+    let line ← stdin.getLine
+    if line.isEmpty then break
+    let [present, role, name, x, d, b] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "bad input")
+    let role : Option Role := if role == "-1" then none else if role == "0" then some .member else some .reviewer
+    let request : Request := ⟨role, decode name, x.toInt!, d.toInt!, b.toInt!⟩
+    match run lowered (if present == "0" then none else some request) with
+    | .nullPointer => IO.println "NullPointerException"
+    | .arithmetic => IO.println "ArithmeticException"
+    | .denied => IO.println "deny"
+    | .decision allowed score total =>
+      IO.println ((if allowed then "allow " else "deny ") ++ toString score ++ " " ++ toString total)

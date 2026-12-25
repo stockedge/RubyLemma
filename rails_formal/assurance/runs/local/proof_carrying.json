@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/proof_carrying_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/proof_carrying_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-10T15:59:48Z",
+  "finished_at": "2026-12-10T15:59:57Z",
+  "duration_seconds": 8.909,
+  "commit": "9c68d839dbc314a8bd2d7f5efa16850222170aa1",
+  "dirty_worktree": true,
+  "worktree": {
+    "before": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/local/domain_synthesis.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_proposer.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_synthesis.json",
+        "M rails_formal/assurance/runs/local/policy_expression_backends.json",
+        "M rails_formal/assurance/runs/local/policy_expression_lean_semantics.json",
+        "M rails_formal/assurance/runs/local/policy_witness_concretizer_rails.json",
+        "M rails_formal/assurance/runs/local/replay_quint_trace.json",
+        "M rails_formal/assurance/runs/local/semantic_diff.json",
+        "M rails_formal/assurance/runs/local/spec_views.json",
+        "M rails_formal/assurance/runs/local/temporal_quint.json",
+        "M rails_formal/assurance/runs/local/toolchain_compatibility.json",
+        "M rails_formal/assurance/runs/local/transition_rails.json",
+        "M rails_formal/assurance/runs/local/verification_portfolio.json"
+      ]
+    },
+    "after": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/resolution.json",
+        "M rails_formal/assurance/runs/local/domain_synthesis.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_proposer.json",
+        "M rails_formal/assurance/runs/local/policy_expression_atom_synthesis.json",
+        "M rails_formal/assurance/runs/local/policy_expression_backends.json",
+        "M rails_formal/assurance/runs/local/policy_expression_lean_semantics.json",
+        "M rails_formal/assurance/runs/local/policy_witness_concretizer_rails.json",
+        "M rails_formal/assurance/runs/local/replay_quint_trace.json",
+        "M rails_formal/assurance/runs/local/semantic_diff.json",
+        "M rails_formal/assurance/runs/local/spec_views.json",
+        "M rails_formal/assurance/runs/local/temporal_quint.json",
+        "M rails_formal/assurance/runs/local/toolchain_compatibility.json",
+        "M rails_formal/assurance/runs/local/transition_rails.json",
+        "M rails_formal/assurance/runs/local/verification_portfolio.json"
+      ]
+    }
+  },
+  "input": "test/proof_carrying_test.rb",
+  "input_sha256": "4352ee793dba3a9861d824c0a8f2164d4876d45601337e125360bb84615fdf60",
+  "dependencies": {
+    "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b",
+    "rails_formal/assurance/theorem_evidence.json": "2d5a1aed08cf0c9bd09a94441defcf3523dd93f20b3cb6d960ea92cef17679ca",
+    "tools/extract_theorem_evidence.lean": "8c75d6c11e5ed1e92b04457b95095ae2c237237dc43e4a59bccb858286ba9421",
+    "tools/extract_theorem_evidence.rb": "c32bc777dbce31139fb04e1a30bbe0dbec18a27546f2f78e472a09aa44da4e6f"
+  },
+  "stdout_sha256": "1115b1737ce1456c6b4b98b828a634eb7fa453a1a91d7e63beb315c8bc373917",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 40804\n\n# Running:\n\n..............................\n\nFinished in 8.505582s, 3.5271 runs/s, 41.9724 assertions/s.\n\n30 runs, 357 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 30,
+    "assertions": 357,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "QUINT_BIN": "C:HOME/orca/lean-ruby-transpiler/tools/quint/node_modules/.bin/quint.cmd",
+    "Z3_BIN": "C:HOME/tools/z3/z3-4.13.0-x64-win/bin/z3.exe",
+    "BUNDLE_GEMFILE": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-assurance-final/rails_example/Gemfile",
+    "RAILS_REPLAY_RUBY_BIN": "C:/Ruby34-x64/bin/ruby.exe",
+    "RUBY4_BIN": "C:/Ruby40-x64/bin/ruby.exe",
+    "RUBYLIB": "C:/Ruby34-x64/lib/ruby/gems/3.4.0/gems/sqlite3-2.6.0/lib"
+  }
+}

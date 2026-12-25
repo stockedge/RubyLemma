@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "ruby rails_example/test/postgres_sql_differential.rb",
+  "argv": [
+    "ruby",
+    "rails_example/test/postgres_sql_differential.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-10T11:35:23Z",
+  "finished_at": "2026-12-10T11:35:24Z",
+  "duration_seconds": 0.762,
+  "commit": "6e80870634e7f767ed48a4a210907534472ba8a9",
+  "dirty_worktree": false,
+  "input": "rails_example/test/postgres_sql_differential.rb",
+  "input_sha256": "a7462db2e8ee45e877d25b3241e8ba21639dab5f98c2c0724acd66e7669cc77b",
+  "dependencies": {
+    "test/fixtures/contracts/rails_sql_differential.json": "cd3ce6ca4d74db2805b021561899653847d5f5442e0aad7be3f708d09a1894ca"
+  },
+  "stdout_sha256": "e2e9f00d4fae657fb2301bec3249ba5930db7ad5da3fbe747426b927457d668d",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "{\"status\":\"passed\",\"backend\":\"postgresql\",\"queries\":[{\"name\":\"filter_requests_for_employee\",\"rows\":[[1,1,3,\"key-a\"],[2,1,2,null]]},{\"name\":\"request_by_unique_key\",\"rows\":[[1,1,3,\"key-a\"]]},{\"name\":\"null_key_filter\",\"rows\":[[1]]},{\"name\":\"join_employee\",\"rows\":[[1,1,10],[2,1,10]]},{\"name\":\"exists_request_key\",\"rows\":[[0]]},{\"name\":\"count_requests\",\"rows\":[[2]]}],\"constraints\":[{\"name\":\"primary_key_duplicate\",\"error\":\"ERROR:  duplicate key value violates unique constraint \\\"employees_pkey\\\"\\nDETAIL:  Key (id)=(1) already exists.\\n\",\"sqlstate\":\"23505\"},{\"name\":\"unique_request_key_duplicate\",\"error\":\"ERROR:  duplicate key value violates unique constraint \\\"leave_requests_employee_id_request_key_key\\\"\\nDETAIL:  Key (employee_id, request_key)=(1, key-a) already exists.\\n\",\"sqlstate\":\"23505\"},{\"name\":\"foreign_key_violation\",\"error\":\"ERROR:  insert or update on table \\\"leave_requests\\\" violates foreign key constraint \\\"leave_requests_employee_id_fkey\\\"\\nDETAIL:  Key (employee_id)=(99) is not present in table \\\"employees\\\".\\n\",\"sqlstate\":\"23503\"}]}\n",
+  "stderr_tail": "",
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "RUBYLIB": "C:\\Ruby34-x64\\lib\\ruby\\gems\\3.4.0\\gems\\sqlite3-2.6.0\\lib"
+  }
+}

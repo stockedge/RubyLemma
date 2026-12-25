@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_phase1_corpus_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.4",
+  "case_id": "chatwoot_defect_20",
+  "reproduction_category": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "executed_at": "2026-12-17T00:51:22Z",
+  "classification": "ConfirmedDefect",
+  "conditions": {
+    "has_independent_spec": true,
+    "source_authenticity_verified": true,
+    "non_empty_search_space": true,
+    "before_violates_spec": true,
+    "after_resolves_same_counterexample": true,
+    "before_normal_control_passes": true,
+    "after_normal_control_passes": true,
+    "generated_regression_fails_before_passes_after": true
+  },
+  "specification": {
+    "spec_id": "SPEC-CHATWOOT-PORTAL-20",
+    "statement": "render_embed_from_match must substitute %{video_id} literally with CGI.escapeHTML(value) without interpreting regex backreferences (\\&, \\1, \\') in the replacement string.",
+    "target": "PortalArticleMarkdownRenderer#render_embed_from_match"
+  },
+  "upstream_provenance": {
+    "repository": "chatwoot/chatwoot",
+    "file_path": "lib/portal_article_markdown_renderer.rb",
+    "before_commit": "8fb3d758d3bbb33189605daddc3c0a0e67fb9b56",
+    "after_commit": "4ba991a23aa0538231adce466ad71c39a502ce16",
+    "license_spdx_verified": "MIT",
+    "checks": {
+      "before_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/chatwoot_defect_20/upstream/portal_article_markdown_renderer_before.rb",
+        "expected_sha256": "7169129c5f28d6b2cbb91db49b56cc617a93d312f0f7caac21357b38c5627e10",
+        "actual_sha256": "7169129c5f28d6b2cbb91db49b56cc617a93d312f0f7caac21357b38c5627e10",
+        "expected_git_blob_sha": "fc1d2b58ce233ccfbf3a90275693df99621e4455",
+        "actual_git_blob_sha": "fc1d2b58ce233ccfbf3a90275693df99621e4455"
+      },
+      "after_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/chatwoot_defect_20/upstream/portal_article_markdown_renderer_after.rb",
+        "expected_sha256": "6dbf757f94003c7fb7fafd35164e216bac64acc42be9e4147d2d0d72d4188aa3",
+        "actual_sha256": "6dbf757f94003c7fb7fafd35164e216bac64acc42be9e4147d2d0d72d4188aa3",
+        "expected_git_blob_sha": "612409050752cc528c8113817351bac51d2a849c",
+        "actual_git_blob_sha": "612409050752cc528c8113817351bac51d2a849c"
+      }
+    }
+  },
+  "counterexample_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-17T00:51:02Z",
+    "search_space": {
+      "domain": {
+        "type": "record",
+        "fields": {
+          "video_id": {
+            "type": "enum",
+            "values": [
+              "abc123",
+              "a\\&b",
+              "a\\1b",
+              "a\\'b"
+            ]
+          }
+        }
+      },
+      "seed": 20261217,
+      "boundary_count": 4,
+      "random_trial_count": 2,
+      "unique_inputs_tested": 4
+    },
+    "passed_count": 1,
+    "failure_count": 3,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": {
+        "video_id": "a\\&b"
+      },
+      "initial_size_score": 4,
+      "minimized_input": {
+        "video_id": "a\\&b"
+      },
+      "minimized_size_score": 4,
+      "shrink_steps": 0,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": "<iframe>a%{video_id}amp;b</iframe>",
+      "expected": "<iframe>a\\&amp;b</iframe>"
+    },
+    "counterexample_sha256": "1397768c56cc2c977e263537af7c0bbbea007dff999ccae8ed2632fa1f8c2baa"
+  },
+  "after_fix_verification": {
+    "observed": {
+      "ok": true,
+      "observed": "<iframe>a\\&amp;b</iframe>"
+    },
+    "resolved": true
+  },
+  "normal_control": {
+    "input": {
+      "video_id": "abc123"
+    },
+    "expected": "<iframe>abc123</iframe>",
+    "before_passed": true,
+    "after_passed": true
+  },
+  "generated_regression_verification": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_regression_verification",
+    "generated_test_sha256": "a26f0339643feaf5ae7984099c6fadfd0c38f7015e8f0c9fc97b3f3179ee9f5f",
+    "before_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/chatwoot_defect_20/upstream/portal_article_markdown_renderer_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "b66a571bb3e001b8878f35412a13b013272dc712d14db9bffe04b8d9fdebd1c0",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "after_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/chatwoot_defect_20/upstream/portal_article_markdown_renderer_after.rb",
+      "exit_code": 0,
+      "passed": true,
+      "stdout_sha256": "65872a48fa881abe4a42be7ed71ac997dd7d47bf7ddb26d6de1c99a5c0b50ca1",
+      "stdout_summary": "1 runs, 1 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "fails_before_and_passes_after": true
+  },
+  "assurance_boundary": {
+    "execution_level": "isolated_harness_loading_verbatim_upstream_source",
+    "full_upstream_rails_app_boot": false
+  }
+}

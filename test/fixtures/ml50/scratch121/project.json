@@ -1,0 +1,330 @@
+{
+  "targets": [
+    {
+      "isStage": true,
+      "name": "Stage",
+      "variables": {
+        "raw": [
+          "raw",
+          0
+        ],
+        "idx": [
+          "idx",
+          0
+        ],
+        "score": [
+          "score",
+          0
+        ],
+        "pass": [
+          "pass",
+          0
+        ],
+        "done": [
+          "done",
+          0
+        ]
+      },
+      "lists": {
+        "points": [
+          "points",
+          [
+            "4",
+            "-2",
+            "8"
+          ]
+        ]
+      },
+      "broadcasts": {
+        "msg": "judge"
+      },
+      "blocks": {
+        "start": {
+          "opcode": "event_whenflagclicked",
+          "next": "set",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 20,
+          "y": 20
+        },
+        "set": {
+          "opcode": "data_setvariableto",
+          "next": "send",
+          "parent": "start",
+          "inputs": {
+            "VALUE": [
+              3,
+              "sum",
+              [
+                4,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "score",
+              "score"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "sum": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "set",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "raw",
+                "raw"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              3,
+              "get",
+              [
+                4,
+                "0"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "get": {
+          "opcode": "data_itemoflist",
+          "next": null,
+          "parent": "sum",
+          "inputs": {
+            "INDEX": [
+              3,
+              [
+                12,
+                "idx",
+                "idx"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "LIST": [
+              "points",
+              "points"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "send": {
+          "opcode": "event_broadcastandwait",
+          "next": "finish",
+          "parent": "set",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "judge",
+                "msg"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "finish": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "send",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                4,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "done",
+              "done"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "receive": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "pause",
+          "parent": null,
+          "inputs": {},
+          "fields": {
+            "BROADCAST_OPTION": [
+              "judge",
+              "msg"
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 360,
+          "y": 20
+        },
+        "pause": {
+          "opcode": "control_wait",
+          "next": "branch",
+          "parent": "receive",
+          "inputs": {
+            "DURATION": [
+              1,
+              [
+                4,
+                "0"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "branch": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "pause",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "gt"
+            ],
+            "SUBSTACK": [
+              2,
+              "win"
+            ],
+            "SUBSTACK2": [
+              2,
+              "lose"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "gt": {
+          "opcode": "operator_gt",
+          "next": null,
+          "parent": "branch",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "score",
+                "score"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                4,
+                "10"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "win": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "branch",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                4,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "pass",
+              "pass"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "lose": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "branch",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                4,
+                "-1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "pass",
+              "pass"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "backdrop1",
+          "assetId": "cd21514d0531fdffb22204e0ec5ed84a",
+          "md5ext": "cd21514d0531fdffb22204e0ec5ed84a.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 240,
+          "rotationCenterY": 180
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 0,
+      "tempo": 60,
+      "videoTransparency": 50,
+      "videoState": "off",
+      "textToSpeechLanguage": null
+    }
+  ],
+  "monitors": [],
+  "extensions": [],
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "5.0.300",
+    "agent": "ml50"
+  }
+}

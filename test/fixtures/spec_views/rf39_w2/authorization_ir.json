@@ -1,0 +1,456 @@
+{
+  "kind": "typed_authorization_ir",
+  "schema_version": 1,
+  "source": "test/fixtures/spec_views/rf39_w2/authorization_ir.json",
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "basis_kind": "neutral_typed_decision_ir",
+  "types": {
+    "Tenant": [
+      "tenant-a",
+      "tenant-b"
+    ],
+    "RoleKind": [
+      "admin",
+      "member"
+    ],
+    "ActorStatus": [
+      "active",
+      "suspended",
+      "legacy"
+    ],
+    "Action": [
+      "view",
+      "edit",
+      "approve"
+    ],
+    "Actor": {
+      "employee_id": "Nat",
+      "tenant_id": "Tenant",
+      "role_kind": "RoleKind",
+      "status": "ActorStatus"
+    }
+  },
+  "domain": {
+    "owner": {
+      "label": "owner",
+      "employee_id": 100,
+      "tenant_id": "tenant-a",
+      "role_kind": "member",
+      "role": {
+        "kind": "Member",
+        "department": "ops"
+      },
+      "status": "active"
+    },
+    "actors": [
+      {
+        "label": "tenant-a/admin/non-owner/active",
+        "employee_id": 200,
+        "tenant_id": "tenant-a",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "active"
+      },
+      {
+        "label": "tenant-a/admin/non-owner/legacy",
+        "employee_id": 200,
+        "tenant_id": "tenant-a",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "legacy"
+      },
+      {
+        "label": "tenant-a/admin/non-owner/suspended",
+        "employee_id": 200,
+        "tenant_id": "tenant-a",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "suspended"
+      },
+      {
+        "label": "tenant-a/admin/owner/active",
+        "employee_id": 100,
+        "tenant_id": "tenant-a",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "active"
+      },
+      {
+        "label": "tenant-a/admin/owner/legacy",
+        "employee_id": 100,
+        "tenant_id": "tenant-a",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "legacy"
+      },
+      {
+        "label": "tenant-a/admin/owner/suspended",
+        "employee_id": 100,
+        "tenant_id": "tenant-a",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "suspended"
+      },
+      {
+        "label": "tenant-a/member/non-owner/active",
+        "employee_id": 200,
+        "tenant_id": "tenant-a",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "active"
+      },
+      {
+        "label": "tenant-a/member/non-owner/legacy",
+        "employee_id": 200,
+        "tenant_id": "tenant-a",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "legacy"
+      },
+      {
+        "label": "tenant-a/member/non-owner/suspended",
+        "employee_id": 200,
+        "tenant_id": "tenant-a",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "suspended"
+      },
+      {
+        "label": "tenant-a/member/owner/active",
+        "employee_id": 100,
+        "tenant_id": "tenant-a",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "active"
+      },
+      {
+        "label": "tenant-a/member/owner/legacy",
+        "employee_id": 100,
+        "tenant_id": "tenant-a",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "legacy"
+      },
+      {
+        "label": "tenant-a/member/owner/suspended",
+        "employee_id": 100,
+        "tenant_id": "tenant-a",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "suspended"
+      },
+      {
+        "label": "tenant-b/admin/non-owner/active",
+        "employee_id": 200,
+        "tenant_id": "tenant-b",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "active"
+      },
+      {
+        "label": "tenant-b/admin/non-owner/legacy",
+        "employee_id": 200,
+        "tenant_id": "tenant-b",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "legacy"
+      },
+      {
+        "label": "tenant-b/admin/non-owner/suspended",
+        "employee_id": 200,
+        "tenant_id": "tenant-b",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "suspended"
+      },
+      {
+        "label": "tenant-b/admin/owner/active",
+        "employee_id": 100,
+        "tenant_id": "tenant-b",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "active"
+      },
+      {
+        "label": "tenant-b/admin/owner/legacy",
+        "employee_id": 100,
+        "tenant_id": "tenant-b",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "legacy"
+      },
+      {
+        "label": "tenant-b/admin/owner/suspended",
+        "employee_id": 100,
+        "tenant_id": "tenant-b",
+        "role_kind": "admin",
+        "role": {
+          "kind": "Admin",
+          "department": "ops"
+        },
+        "status": "suspended"
+      },
+      {
+        "label": "tenant-b/member/non-owner/active",
+        "employee_id": 200,
+        "tenant_id": "tenant-b",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "active"
+      },
+      {
+        "label": "tenant-b/member/non-owner/legacy",
+        "employee_id": 200,
+        "tenant_id": "tenant-b",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "legacy"
+      },
+      {
+        "label": "tenant-b/member/non-owner/suspended",
+        "employee_id": 200,
+        "tenant_id": "tenant-b",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "suspended"
+      },
+      {
+        "label": "tenant-b/member/owner/active",
+        "employee_id": 100,
+        "tenant_id": "tenant-b",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "active"
+      },
+      {
+        "label": "tenant-b/member/owner/legacy",
+        "employee_id": 100,
+        "tenant_id": "tenant-b",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "legacy"
+      },
+      {
+        "label": "tenant-b/member/owner/suspended",
+        "employee_id": 100,
+        "tenant_id": "tenant-b",
+        "role_kind": "member",
+        "role": {
+          "kind": "Member",
+          "department": "ops"
+        },
+        "status": "suspended"
+      }
+    ]
+  },
+  "rules": {
+    "view": {
+      "op": "if",
+      "condition": {
+        "op": "eq",
+        "left": "actor.status",
+        "right": "legacy"
+      },
+      "then": {
+        "op": "outcome",
+        "value": "unknown"
+      },
+      "else": {
+        "op": "if",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": "actor.tenant_id",
+              "right": "owner.tenant_id"
+            },
+            {
+              "op": "eq",
+              "left": "actor.status",
+              "right": "active"
+            }
+          ]
+        },
+        "then": {
+          "op": "outcome",
+          "value": "allow"
+        },
+        "else": {
+          "op": "outcome",
+          "value": "deny"
+        }
+      }
+    },
+    "edit": {
+      "op": "if",
+      "condition": {
+        "op": "eq",
+        "left": "actor.status",
+        "right": "legacy"
+      },
+      "then": {
+        "op": "outcome",
+        "value": "unknown"
+      },
+      "else": {
+        "op": "if",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": "actor.tenant_id",
+              "right": "owner.tenant_id"
+            },
+            {
+              "op": "eq",
+              "left": "actor.status",
+              "right": "active"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": "actor.role_kind",
+                  "right": "admin"
+                },
+                {
+                  "op": "eq",
+                  "left": "actor.employee_id",
+                  "right": "owner.employee_id"
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "op": "outcome",
+          "value": "allow"
+        },
+        "else": {
+          "op": "outcome",
+          "value": "deny"
+        }
+      }
+    },
+    "approve": {
+      "op": "if",
+      "condition": {
+        "op": "eq",
+        "left": "actor.status",
+        "right": "legacy"
+      },
+      "then": {
+        "op": "outcome",
+        "value": "unknown"
+      },
+      "else": {
+        "op": "if",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": "actor.tenant_id",
+              "right": "owner.tenant_id"
+            },
+            {
+              "op": "eq",
+              "left": "actor.status",
+              "right": "active"
+            },
+            {
+              "op": "eq",
+              "left": "actor.role_kind",
+              "right": "admin"
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": "actor.employee_id",
+                "right": "owner.employee_id"
+              }
+            }
+          ]
+        },
+        "then": {
+          "op": "outcome",
+          "value": "conditional"
+        },
+        "else": {
+          "op": "outcome",
+          "value": "deny"
+        }
+      }
+    }
+  }
+}

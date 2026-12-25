@@ -1,0 +1,2705 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_axon_03_g1_evidence",
+  "issue_id": 208,
+  "criterion_id": "AXON-03.G1",
+  "criteria": [
+    "AXON-03.C1",
+    "AXON-03.C2",
+    "AXON-03.C3",
+    "AXON-03.C4",
+    "AXON-03.G1"
+  ],
+  "task_id": "AXON-03",
+  "feature_id": "AXON-03",
+  "seed": 208,
+  "language": "ruby+lean",
+  "profile": "neutral_rails_tenant_authorization_shared_misconception",
+  "commit": "86aefdf9d51c130f9ff880bfc4eb6c36ddc995fb",
+  "base_commit": "86aefdf9d51c130f9ff880bfc4eb6c36ddc995fb",
+  "worktree": {
+    "clean": false,
+    "state": "uncommitted_changes_per_instruction",
+    "note": "No commit, push, or Issue Close was requested. File SHA-256 values bind the evaluated working tree; HEAD is the base commit."
+  },
+  "generated_at": "2026-12-15T12:15:06Z",
+  "tool_versions": {
+    "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+    "lean": "Lean 4.36.0 (kernel checked)",
+    "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+  },
+  "commands": [
+    {
+      "role": "baseline_independent_test",
+      "command": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.262,
+      "stdout_sha256": "b1eef923b3e386f791522500fa93561ea4cada8119412cc54b23b92283ce79d4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": "baseline command must exit 0 with a passing structured result",
+      "observed": "exit 0"
+    },
+    {
+      "role": "baseline_proof_check",
+      "command": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "tools/axon03_proof_oracle.rb",
+        "--plan",
+        "test/fixtures/axon03/neutral_rails_authorization/plan.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.348,
+      "stdout_sha256": "65f6fbcafa406dbf273f9e5c511ce7de8817153aced8bbe73d758a7ab4421327",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": "baseline command must exit 0 with a passing structured result",
+      "observed": "exit 0"
+    },
+    {
+      "role": "independent_probe",
+      "command": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "test/fixtures/axon03/neutral_rails_authorization/independent_probe.rb"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.179,
+      "stdout_sha256": "8209db661168e5031c4999d6cf4c3c009d241bb64f5157896aa2367b83e05ba5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": "probe observations must match the fixed expectations",
+      "observed": "exit 0"
+    },
+    {
+      "role": "lean_kernel_audit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "<generated check: import Rails.SharedMisconception; #check/#print axioms all AXON-03 theorems>"
+      ],
+      "exit_code": 0,
+      "expected": "all AXON-03 Lean theorems kernel-check with only propext, Classical.choice, Quot.sound and no sorry",
+      "observed": "status=checked axioms=Classical.choice,Quot.sound,propext"
+    },
+    {
+      "role": "mutation_shared_tenant_condition_removed",
+      "command": [
+        "independent_test+proof_check",
+        "shared_tenant_condition_removed"
+      ],
+      "exit_code": 1,
+      "expected": "structured method classifications after applying the mutation",
+      "observed": "{\"independent_test\" => \"killed\", \"proof_check\" => \"survived\"}",
+      "classification": "detected"
+    },
+    {
+      "role": "mutation_tenant_condition_removed_implementation_only",
+      "command": [
+        "independent_test+proof_check",
+        "tenant_condition_removed_implementation_only"
+      ],
+      "exit_code": 1,
+      "expected": "structured method classifications after applying the mutation",
+      "observed": "{\"independent_test\" => \"killed\", \"proof_check\" => \"killed\"}",
+      "classification": "detected"
+    },
+    {
+      "role": "mutation_contradictory_precondition",
+      "command": [
+        "independent_test+proof_check",
+        "contradictory_precondition"
+      ],
+      "exit_code": 1,
+      "expected": "structured method classifications after applying the mutation",
+      "observed": "{\"independent_test\" => \"survived\", \"proof_check\" => \"killed\"}",
+      "classification": "detected"
+    },
+    {
+      "role": "mutation_observation_target_deleted",
+      "command": [
+        "independent_test+proof_check",
+        "observation_target_deleted"
+      ],
+      "exit_code": 1,
+      "expected": "structured method classifications after applying the mutation",
+      "observed": "{\"independent_test\" => \"survived\", \"proof_check\" => \"killed\"}",
+      "classification": "detected"
+    },
+    {
+      "role": "mutation_denial_db_write_only",
+      "command": [
+        "independent_test+proof_check",
+        "denial_db_write_only"
+      ],
+      "exit_code": 1,
+      "expected": "structured method classifications after applying the mutation",
+      "observed": "{\"independent_test\" => \"killed\", \"proof_check\" => \"survived\"}",
+      "classification": "detected"
+    },
+    {
+      "role": "mutation_observation_target_deleted_with_denial_db_write",
+      "command": [
+        "independent_test+proof_check",
+        "observation_target_deleted_with_denial_db_write"
+      ],
+      "exit_code": 1,
+      "expected": "structured method classifications after applying the mutation",
+      "observed": "{\"independent_test\" => \"killed\", \"proof_check\" => \"killed\"}",
+      "classification": "detected"
+    },
+    {
+      "role": "mutation_equivalent_conjunction_reorder",
+      "command": [
+        "independent_test+proof_check",
+        "equivalent_conjunction_reorder"
+      ],
+      "exit_code": 0,
+      "expected": "structured method classifications after applying the mutation",
+      "observed": "{\"independent_test\" => \"survived\", \"proof_check\" => \"survived\"}",
+      "classification": "equivalent"
+    },
+    {
+      "role": "mutation_case_insensitive_admin_unproven_equivalence",
+      "command": [
+        "independent_test+proof_check",
+        "case_insensitive_admin_unproven_equivalence"
+      ],
+      "exit_code": 0,
+      "expected": "structured method classifications after applying the mutation",
+      "observed": "{\"independent_test\" => \"survived\", \"proof_check\" => \"survived\"}",
+      "classification": "undecided"
+    },
+    {
+      "role": "mutation_out_of_domain_role_behavior",
+      "command": [
+        "independent_test+proof_check",
+        "out_of_domain_role_behavior"
+      ],
+      "exit_code": 0,
+      "expected": "structured method classifications after applying the mutation",
+      "observed": "{\"independent_test\" => \"survived\", \"proof_check\" => \"survived\"}",
+      "classification": "undetected"
+    }
+  ],
+  "input_artifact_hashes": {
+    "Rails/SharedMisconception.lean": "04e6b00f6dd6df82df3b0d9ef64be2339d44804b4de05731e1cf2dd75b2fec36",
+    "lib/rails_formal/shared_misconception.rb": "9a54dddaa54319ca55738176b4a55517d6ffc9c21b6a05774306461dced20a35",
+    "test/fixtures/axon03/neutral_rails_authorization/REQUIREMENTS.md": "8b3f14fb6c84455f1c8a12052b8dfad49b7a5b5deccb095331e1539473de40af",
+    "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb": "fa1074e6b7c822b0fba2c22687dc9265c24ba874e3e84baba49480c0d358f92f",
+    "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb": "15daf7acb269499e8880f01aa3ddaadc031ef96e241e28f4b014dd2e4ad17d75",
+    "test/fixtures/axon03/neutral_rails_authorization/expectations.json": "a033aeaa289de62095fb841c16a980ced9465fd0e94e16393d77aa6275171b8e",
+    "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json": "1b4b4cc2336ee8d9759cf701e1ad28a3bc172683a3df4024c50fb8ed3c80e386",
+    "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb": "e757833c2947d39433ccce56f21513e5db08e5fd2cbf7b9a2adbcb0a9d14f2c2",
+    "test/fixtures/axon03/neutral_rails_authorization/independent_probe.rb": "0b5b76036f12ef412fb721db061e0f66e584477c233b44ff363c18c4620434b9",
+    "test/fixtures/axon03/neutral_rails_authorization/plan.json": "3189ac8b1bd5c67be04e375a1687a1ee0f3c95d47907197df6041c85d8d89603",
+    "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json": "273b726f3838cfe91d411c225009fa12d4c16c0bca2eb4ffd4aa5ea94e3d0b6a",
+    "tools/axon03_proof_oracle.rb": "574df10c570af169f2f45c8f6cd81144c258860915a1e9c944f1778df16cc18a"
+  },
+  "output_artifact_hashes": {
+    "dependency_graph_sha256": "31902b7731f5bfdd564c7c8f88acfafb80a692958bdd28f57b3fc962d0a70c6f",
+    "expectation_sha256": "a033aeaa289de62095fb841c16a980ced9465fd0e94e16393d77aa6275171b8e",
+    "classification_matrix_sha256": "0a29d6c8aa67ef53c65c1778221369b696a1f3deb11ec3ff43bfa071dc35bf2c",
+    "counterexamples_sha256": "23eb98ec0ff213d14f16713ae87a51ff5f4c3553de94cc70f8b39219f8c41d67",
+    "criteria_sha256": "8b721e0fe5a544d4c5912e468a927d2e9d2555a641f43ff4e7ec2f2054181229",
+    "Rails/SharedMisconception.lean": "04e6b00f6dd6df82df3b0d9ef64be2339d44804b4de05731e1cf2dd75b2fec36",
+    "Rails.lean": "5b051c1c06bd2f454fb4c03fcaba5846d04872813d3760605e0b98819cbaafaa",
+    "lib/rails_formal/shared_misconception.rb": "9a54dddaa54319ca55738176b4a55517d6ffc9c21b6a05774306461dced20a35",
+    "tools/shared_misconception.rb": "5542eddb434c9edb511f7f32b661163b8edd3ef03cd11c210079f8906be12f90",
+    "tools/axon03_proof_oracle.rb": "574df10c570af169f2f45c8f6cd81144c258860915a1e9c944f1778df16cc18a",
+    "test/shared_misconception_test.rb": "0c7d2a1cfd7bf56d8e5326cb15f3cd1bf3895a50355acf5e30b79fa8bb8b0381",
+    ".github/workflows/lean_action_ci.yml": "f58e2198446d111e4fe15e0bc8ade2834e50df17a4149b0819d89f157f28e568",
+    "scripts/verify_all.sh": "1186c8a684239cff0b215f1f5340c1d8e1b02d21f401f162cf972a16b9f3d398"
+  },
+  "proof_name_and_type": [
+    {
+      "name": "Rails.SharedMisconception.same_tenant_admin_allowed",
+      "type": "Rails.SharedMisconception.normativeAllowed ⟨.admin, \"tenant-a\"⟩ ⟨\"tenant-a\"⟩ = true",
+      "module": "Rails/SharedMisconception.lean",
+      "kernel_checked": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Rails.SharedMisconception.different_tenant_admin_denied",
+      "type": "Rails.SharedMisconception.normativeAllowed ⟨.admin, \"tenant-a\"⟩ ⟨\"tenant-b\"⟩ = false",
+      "module": "Rails/SharedMisconception.lean",
+      "kernel_checked": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Rails.SharedMisconception.regular_user_same_tenant_denied",
+      "type": "Rails.SharedMisconception.normativeAllowed ⟨.member, \"tenant-a\"⟩ ⟨\"tenant-a\"⟩ = false",
+      "module": "Rails/SharedMisconception.lean",
+      "kernel_checked": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Rails.SharedMisconception.shared_tenant_removal_misconception",
+      "type": "tenantBlindAllowed agrees with itself everywhere, differs from normativeAllowed for a different-tenant admin, and at that input is true while normativeAllowed is false",
+      "module": "Rails/SharedMisconception.lean",
+      "kernel_checked": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Rails.SharedMisconception.decision_only_hides_denial_write",
+      "type": "at the denied different-tenant admin input, decisionOnly (denialWriteBug ...) = decisionOnly (normativeService ...) and their writes differ",
+      "module": "Rails/SharedMisconception.lean",
+      "kernel_checked": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Rails.SharedMisconception.contradictory_precondition_vacuous",
+      "type": "(goal : Bool) : implicationObligation false goal = true ∧ preconditionSatisfiable false = false",
+      "module": "Rails/SharedMisconception.lean",
+      "kernel_checked": true,
+      "axioms": []
+    },
+    {
+      "name": "Rails.SharedMisconception.observation_target_deletion_detected",
+      "type": "decisionOnlyObservations ≠ requiredObservations",
+      "module": "Rails/SharedMisconception.lean",
+      "kernel_checked": true,
+      "axioms": []
+    },
+    {
+      "name": "Rails.SharedMisconception.same_predicate_same_eval",
+      "type": "(left right : Predicate) (h : left = right) (env : String → Bool) : evalPredicate env left = evalPredicate env right",
+      "module": "Rails/SharedMisconception.lean",
+      "kernel_checked": true,
+      "axioms": []
+    },
+    {
+      "name": "Rails.SharedMisconception.evalPredicate_and_comm",
+      "type": "(env : String → Bool) (left right : Predicate) : evalPredicate env (.and left right) = evalPredicate env (.and right left)",
+      "module": "Rails/SharedMisconception.lean",
+      "kernel_checked": true,
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "assumptions": [
+    "Only the neutral, publicly shareable Rails-shaped tenant authorization fixture is executed.",
+    "Expected results are fixed from a separate normative requirement and are never derived from the specification, implementation, proof, or test generator.",
+    "The proof oracle's Boolean canonicalizer is Ruby code tested against the equational Lean theorems; the canonicalizer itself is not formally verified.",
+    "MutationRunner applies edits sequentially and restores every mutated file in an ensure block.",
+    "Inputs outside role in {admin, member} are outside the declared fixture domain and are not silently approximated."
+  ],
+  "TCB": [
+    "MRI Ruby 4.0.10 runtime and Minitest.",
+    "RailsFormal::VerificationPortfolio::MutationGenerator, MutationRunner, MutationCatalog.",
+    "RailsFormal::SharedMisconception dependency checker, predicate parser/canonicalizer, and proof oracle.",
+    "Lean 4.36.0 kernel and the standard axioms propext, Classical.choice, Quot.sound for Rails.SharedMisconception."
+  ],
+  "unmodeled": [
+    "Ruby parser canonicalization is tested but not formally verified.",
+    "No production Rails application, database engine, or customer code is executed.",
+    "Worker/mutant execution is sequential and process isolation is limited to the working directory.",
+    "Clean checkout reproduction at the committed target and independent review are not performed in this session."
+  ],
+  "blockers": [],
+  "gaps": [
+    "undecided_mutant: case_insensitive_admin_unproven_equivalence (equivalent claim was not accepted: unsupported_equivalence_basis:\"self_declared\")",
+    "undetected_mutant: out_of_domain_role_behavior",
+    "not_run_mutant: not_run_role_equality_variant",
+    "criterion_not_met: AXON-03.G1"
+  ],
+  "test_counts": {
+    "baseline_methods": 2,
+    "expectation_cases": 4,
+    "mutation_executions": 9,
+    "classification_counts": {
+      "detected": 6,
+      "undetected": 1,
+      "equivalent": 1,
+      "undecided": 1,
+      "not_run": 1
+    },
+    "classification_denominator": 10
+  },
+  "native_observations": {
+    "baseline": {
+      "methods": {
+        "independent_test": {
+          "status": "passed",
+          "summary": {
+            "runs": 4,
+            "assertions": 4,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          }
+        },
+        "proof_check": {
+          "status": "passed",
+          "tested": 3,
+          "checks": [
+            "precondition_satisfiable",
+            "observations_complete",
+            "spec_impl_equivalence"
+          ]
+        }
+      },
+      "independent_probe": {
+        "status": "passed",
+        "observations": [
+          {
+            "id": "same_tenant_admin_allowed",
+            "input": {
+              "role": "admin",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-a"
+            },
+            "observed": {
+              "allowed": true,
+              "db_writes": 1
+            }
+          },
+          {
+            "id": "different_tenant_admin_denied",
+            "input": {
+              "role": "admin",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 0
+            }
+          },
+          {
+            "id": "regular_user_same_tenant_denied",
+            "input": {
+              "role": "member",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-a"
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 0
+            }
+          },
+          {
+            "id": "regular_user_different_tenant_denied",
+            "input": {
+              "role": "member",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 0
+            }
+          }
+        ],
+        "mismatches": []
+      }
+    },
+    "lean_kernel_audit": {
+      "status": "checked",
+      "result": true,
+      "theorems": [
+        "Rails.SharedMisconception.same_tenant_admin_allowed",
+        "Rails.SharedMisconception.different_tenant_admin_denied",
+        "Rails.SharedMisconception.regular_user_same_tenant_denied",
+        "Rails.SharedMisconception.shared_tenant_removal_misconception",
+        "Rails.SharedMisconception.decision_only_hides_denial_write",
+        "Rails.SharedMisconception.contradictory_precondition_vacuous",
+        "Rails.SharedMisconception.observation_target_deletion_detected",
+        "Rails.SharedMisconception.same_predicate_same_eval",
+        "Rails.SharedMisconception.evalPredicate_and_comm"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_by_theorem": {
+        "Rails.SharedMisconception.same_tenant_admin_allowed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rails.SharedMisconception.different_tenant_admin_denied": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rails.SharedMisconception.regular_user_same_tenant_denied": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rails.SharedMisconception.shared_tenant_removal_misconception": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rails.SharedMisconception.decision_only_hides_denial_write": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rails.SharedMisconception.contradictory_precondition_vacuous": [],
+        "Rails.SharedMisconception.observation_target_deletion_detected": [],
+        "Rails.SharedMisconception.same_predicate_same_eval": [],
+        "Rails.SharedMisconception.evalPredicate_and_comm": [
+          "propext"
+        ]
+      },
+      "source_sha256": "ccd58665f8ee2397f70fdf3b25a7eebdbea33bab15f682cc0c0bac8aedf8b221"
+    },
+    "mutants": [
+      {
+        "id": "shared_tenant_condition_removed",
+        "kind": "authorization",
+        "cohort": "known_defect",
+        "defect_class": "shared_tenant_condition_removal",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+            "from": "      role_is_admin && actor_tenant_id == resource_tenant_id\n",
+            "to": "      role_is_admin && true\n",
+            "occurrences": 1
+          },
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json",
+            "from": "  \"expression\": \"role_is_admin and actor_tenant_id == resource_tenant_id\"",
+            "to": "  \"expression\": \"role_is_admin\"",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+          "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json"
+        ],
+        "generation": {
+          "generator": "RailsFormal::VerificationPortfolio::MutationGenerator",
+          "seed": 208,
+          "operator": "delete_tenant_scope",
+          "defect_class": "tenant_condition_deletion",
+          "generated_mutant_id": "authorization-delete_tenant_scope-2",
+          "target_sha256": "fa1074e6b7c822b0fba2c22687dc9265c24ba874e3e84baba49480c0d358f92f",
+          "generated_mutant_sha256": "45f032a1d0de64472a0de32641ce1697d73bcd24206f024b02957dd3e0194dcc",
+          "semantic_change": {
+            "kind": "authorization",
+            "defect_class": "tenant_condition_deletion",
+            "from": "      role_is_admin && actor_tenant_id == resource_tenant_id\n",
+            "to": "      role_is_admin && true\n",
+            "description": "delete a tenant or department equality condition so cross-tenant access is allowed"
+          }
+        },
+        "status": "detected",
+        "method_status": "executed",
+        "method_classifications": {
+          "independent_test": "killed",
+          "proof_check": "survived"
+        },
+        "actual_outcome": {
+          "proof_check": "passed",
+          "independent_test": "failed"
+        },
+        "witnesses": [
+          {
+            "kind": "failing_expectation_case",
+            "method": "independent_test",
+            "case_id": "different_tenant_admin_denied",
+            "input": {
+              "role": "admin",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "expected": {
+              "allowed": false,
+              "db_writes": 0
+            },
+            "observed": {
+              "allowed": true,
+              "db_writes": 1
+            },
+            "decision_matches_on_witness": false,
+            "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+            "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+            "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => true, \"db_writes\" => 1}",
+            "minimality": "smallest_failing_fixed_expectation_case",
+            "reproduced": true,
+            "complete": true
+          }
+        ],
+        "equivalence": {
+          "claimed": false,
+          "validation": {
+            "valid": false,
+            "reason": "no_equivalence_claim"
+          }
+        },
+        "expectation": {
+          "criterion": "AXON-03.C2",
+          "proof_expected": "passed",
+          "independent_test_expected": "failed",
+          "witness_case": "different_tenant_admin_denied"
+        },
+        "expectation_matches": true,
+        "expectation_mismatches": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+            "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "at least one method produced a structured failure after passing baseline",
+        "minimal_witness": {
+          "kind": "failing_expectation_case",
+          "method": "independent_test",
+          "case_id": "different_tenant_admin_denied",
+          "input": {
+            "role": "admin",
+            "actor_tenant_id": "tenant-a",
+            "resource_tenant_id": "tenant-b"
+          },
+          "expected": {
+            "allowed": false,
+            "db_writes": 0
+          },
+          "observed": {
+            "allowed": true,
+            "db_writes": 1
+          },
+          "decision_matches_on_witness": false,
+          "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+          "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+          "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => true, \"db_writes\" => 1}",
+          "minimality": "smallest_failing_fixed_expectation_case",
+          "reproduced": true,
+          "complete": true
+        }
+      },
+      {
+        "id": "tenant_condition_removed_implementation_only",
+        "kind": "authorization",
+        "cohort": "known_defect",
+        "defect_class": "tenant_condition_deletion",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+            "from": "      role_is_admin && actor_tenant_id == resource_tenant_id\n",
+            "to": "      role_is_admin && true\n",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+        ],
+        "generation": {
+          "generator": "RailsFormal::VerificationPortfolio::MutationGenerator",
+          "seed": 208,
+          "operator": "delete_tenant_scope",
+          "defect_class": "tenant_condition_deletion",
+          "generated_mutant_id": "authorization-delete_tenant_scope-2",
+          "target_sha256": "fa1074e6b7c822b0fba2c22687dc9265c24ba874e3e84baba49480c0d358f92f",
+          "generated_mutant_sha256": "45f032a1d0de64472a0de32641ce1697d73bcd24206f024b02957dd3e0194dcc",
+          "semantic_change": {
+            "kind": "authorization",
+            "defect_class": "tenant_condition_deletion",
+            "from": "      role_is_admin && actor_tenant_id == resource_tenant_id\n",
+            "to": "      role_is_admin && true\n",
+            "description": "delete a tenant or department equality condition so cross-tenant access is allowed"
+          }
+        },
+        "status": "detected",
+        "method_status": "executed",
+        "method_classifications": {
+          "independent_test": "killed",
+          "proof_check": "killed"
+        },
+        "actual_outcome": {
+          "proof_check": "failed",
+          "independent_test": "failed"
+        },
+        "witnesses": [
+          {
+            "kind": "failing_expectation_case",
+            "method": "independent_test",
+            "case_id": "different_tenant_admin_denied",
+            "input": {
+              "role": "admin",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "expected": {
+              "allowed": false,
+              "db_writes": 0
+            },
+            "observed": {
+              "allowed": true,
+              "db_writes": 1
+            },
+            "decision_matches_on_witness": false,
+            "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+            "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+            "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => true, \"db_writes\" => 1}",
+            "minimality": "smallest_failing_fixed_expectation_case",
+            "reproduced": true,
+            "complete": true
+          },
+          {
+            "kind": "proof_obligation_failure",
+            "method": "proof_check",
+            "violation": "spec_implementation_mismatch",
+            "input": {
+              "spec_expression": "role_is_admin and actor_tenant_id == resource_tenant_id",
+              "implementation_expression": "role_is_admin && true",
+              "canonical_spec": {
+                "kind": "and",
+                "left": {
+                  "kind": "atom",
+                  "name": "role_is_admin"
+                },
+                "right": {
+                  "kind": "cmp",
+                  "op": "==",
+                  "left": "actor_tenant_id",
+                  "right": "resource_tenant_id"
+                }
+              },
+              "canonical_implementation": {
+                "kind": "atom",
+                "name": "role_is_admin"
+              },
+              "witness_assignment": {
+                "actor_tenant_id == resource_tenant_id": false,
+                "role_is_admin": true
+              },
+              "witness_spec": false,
+              "witness_implementation": true
+            },
+            "expected": {
+              "kind": "and",
+              "left": {
+                "kind": "atom",
+                "name": "role_is_admin"
+              },
+              "right": {
+                "kind": "cmp",
+                "op": "==",
+                "left": "actor_tenant_id",
+                "right": "resource_tenant_id"
+              }
+            },
+            "observed": {
+              "kind": "atom",
+              "name": "role_is_admin"
+            },
+            "shrink": {
+              "minimality": "first_lexicographic_boolean_assignment",
+              "stop_reason": "differing_assignment_found",
+              "strictly_decreasing": true
+            },
+            "minimality": "first_lexicographic_boolean_assignment",
+            "reproduced": true,
+            "complete": true
+          }
+        ],
+        "equivalence": {
+          "claimed": false,
+          "validation": {
+            "valid": false,
+            "reason": "no_equivalence_claim"
+          }
+        },
+        "expectation": {
+          "criterion": "AXON-03.C2",
+          "proof_expected": "failed",
+          "independent_test_expected": "failed",
+          "witness_case": "different_tenant_admin_denied"
+        },
+        "expectation_matches": true,
+        "expectation_mismatches": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "at least one method produced a structured failure after passing baseline",
+        "minimal_witness": {
+          "kind": "failing_expectation_case",
+          "method": "independent_test",
+          "case_id": "different_tenant_admin_denied",
+          "input": {
+            "role": "admin",
+            "actor_tenant_id": "tenant-a",
+            "resource_tenant_id": "tenant-b"
+          },
+          "expected": {
+            "allowed": false,
+            "db_writes": 0
+          },
+          "observed": {
+            "allowed": true,
+            "db_writes": 1
+          },
+          "decision_matches_on_witness": false,
+          "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+          "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+          "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => true, \"db_writes\" => 1}",
+          "minimality": "smallest_failing_fixed_expectation_case",
+          "reproduced": true,
+          "complete": true
+        }
+      },
+      {
+        "id": "contradictory_precondition",
+        "kind": "authorization",
+        "cohort": "known_defect",
+        "defect_class": "contradictory_precondition",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json",
+            "from": "  \"precondition\": \"true\"",
+            "to": "  \"precondition\": \"role_is_admin and not role_is_admin\"",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json"
+        ],
+        "generation": null,
+        "status": "detected",
+        "method_status": "executed",
+        "method_classifications": {
+          "independent_test": "survived",
+          "proof_check": "killed"
+        },
+        "actual_outcome": {
+          "proof_check": "failed",
+          "independent_test": "passed"
+        },
+        "witnesses": [
+          {
+            "kind": "proof_obligation_failure",
+            "method": "proof_check",
+            "violation": "unsatisfiable_precondition",
+            "input": {
+              "precondition": "role_is_admin and not role_is_admin",
+              "atoms": [
+                "role_is_admin"
+              ],
+              "assignments_checked": 2,
+              "satisfying_assignments": 0
+            },
+            "expected": "at least one satisfying assignment",
+            "observed": 0,
+            "shrink": {
+              "minimality": "exhaustive_boolean_atom_enumeration",
+              "stop_reason": "all_assignments_checked",
+              "strictly_decreasing": true
+            },
+            "minimality": "exhaustive_boolean_atom_enumeration",
+            "reproduced": true,
+            "complete": true
+          }
+        ],
+        "equivalence": {
+          "claimed": false,
+          "validation": {
+            "valid": false,
+            "reason": "no_equivalence_claim"
+          }
+        },
+        "expectation": {
+          "criterion": "AXON-03.C3",
+          "proof_expected": "failed",
+          "proof_violation": "unsatisfiable_precondition",
+          "independent_test_expected": "passed"
+        },
+        "expectation_matches": true,
+        "expectation_mismatches": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "at least one method produced a structured failure after passing baseline",
+        "minimal_witness": {
+          "kind": "proof_obligation_failure",
+          "method": "proof_check",
+          "violation": "unsatisfiable_precondition",
+          "input": {
+            "precondition": "role_is_admin and not role_is_admin",
+            "atoms": [
+              "role_is_admin"
+            ],
+            "assignments_checked": 2,
+            "satisfying_assignments": 0
+          },
+          "expected": "at least one satisfying assignment",
+          "observed": 0,
+          "shrink": {
+            "minimality": "exhaustive_boolean_atom_enumeration",
+            "stop_reason": "all_assignments_checked",
+            "strictly_decreasing": true
+          },
+          "minimality": "exhaustive_boolean_atom_enumeration",
+          "reproduced": true,
+          "complete": true
+        }
+      },
+      {
+        "id": "observation_target_deleted",
+        "kind": "authorization",
+        "cohort": "known_defect",
+        "defect_class": "observation_target_deletion",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json",
+            "from": "  \"observations\": [\"allowed\", \"db_writes\"]",
+            "to": "  \"observations\": [\"allowed\"]",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json"
+        ],
+        "generation": null,
+        "status": "detected",
+        "method_status": "executed",
+        "method_classifications": {
+          "independent_test": "survived",
+          "proof_check": "killed"
+        },
+        "actual_outcome": {
+          "proof_check": "failed",
+          "independent_test": "passed"
+        },
+        "witnesses": [
+          {
+            "kind": "proof_obligation_failure",
+            "method": "proof_check",
+            "violation": "observation_target_dropped",
+            "input": {
+              "required_observations": [
+                "allowed",
+                "db_writes"
+              ],
+              "configured_observations": [
+                "allowed"
+              ],
+              "missing_observations": [
+                "db_writes"
+              ]
+            },
+            "expected": [
+              "allowed",
+              "db_writes"
+            ],
+            "observed": [
+              "allowed"
+            ],
+            "shrink": {
+              "minimality": "first_missing_required_observation",
+              "stop_reason": "required_set_mismatch",
+              "strictly_decreasing": true
+            },
+            "minimality": "first_missing_required_observation",
+            "reproduced": true,
+            "complete": true
+          }
+        ],
+        "equivalence": {
+          "claimed": false,
+          "validation": {
+            "valid": false,
+            "reason": "no_equivalence_claim"
+          }
+        },
+        "expectation": {
+          "criterion": "AXON-03.C3",
+          "proof_expected": "failed",
+          "proof_violation": "observation_target_dropped",
+          "independent_test_expected": "passed"
+        },
+        "expectation_matches": true,
+        "expectation_mismatches": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "at least one method produced a structured failure after passing baseline",
+        "minimal_witness": {
+          "kind": "proof_obligation_failure",
+          "method": "proof_check",
+          "violation": "observation_target_dropped",
+          "input": {
+            "required_observations": [
+              "allowed",
+              "db_writes"
+            ],
+            "configured_observations": [
+              "allowed"
+            ],
+            "missing_observations": [
+              "db_writes"
+            ]
+          },
+          "expected": [
+            "allowed",
+            "db_writes"
+          ],
+          "observed": [
+            "allowed"
+          ],
+          "shrink": {
+            "minimality": "first_missing_required_observation",
+            "stop_reason": "required_set_mismatch",
+            "strictly_decreasing": true
+          },
+          "minimality": "first_missing_required_observation",
+          "reproduced": true,
+          "complete": true
+        }
+      },
+      {
+        "id": "denial_db_write_only",
+        "kind": "authorization",
+        "cohort": "known_defect",
+        "defect_class": "denial_db_write",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb",
+            "from": "      if allowed\n        store.update!({ \"resource_id\" => resource_id, \"decision\" => \"approved\" })\n      end",
+            "to": "      if allowed\n        store.update!({ \"resource_id\" => resource_id, \"decision\" => \"approved\" })\n      else\n        store.update!({ \"resource_id\" => resource_id, \"decision\" => \"denied\" })\n      end",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb"
+        ],
+        "generation": null,
+        "status": "detected",
+        "method_status": "executed",
+        "method_classifications": {
+          "independent_test": "killed",
+          "proof_check": "survived"
+        },
+        "actual_outcome": {
+          "proof_check": "passed",
+          "independent_test": "failed"
+        },
+        "witnesses": [
+          {
+            "kind": "failing_expectation_case",
+            "method": "independent_test",
+            "case_id": "different_tenant_admin_denied",
+            "input": {
+              "role": "admin",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "expected": {
+              "allowed": false,
+              "db_writes": 0
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 1
+            },
+            "decision_matches_on_witness": true,
+            "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+            "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+            "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+            "minimality": "smallest_failing_fixed_expectation_case",
+            "reproduced": true,
+            "complete": true
+          },
+          {
+            "kind": "failing_expectation_case",
+            "method": "independent_test",
+            "case_id": "regular_user_same_tenant_denied",
+            "input": {
+              "role": "member",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-a"
+            },
+            "expected": {
+              "allowed": false,
+              "db_writes": 0
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 1
+            },
+            "decision_matches_on_witness": true,
+            "test": "Axon03IndependentExpectationTest#test_case_regular_user_same_tenant_denied",
+            "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+            "detail": "case=regular_user_same_tenant_denied input={\"role\":\"member\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-a\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+            "minimality": "smallest_failing_fixed_expectation_case",
+            "reproduced": true,
+            "complete": true
+          },
+          {
+            "kind": "failing_expectation_case",
+            "method": "independent_test",
+            "case_id": "regular_user_different_tenant_denied",
+            "input": {
+              "role": "member",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "expected": {
+              "allowed": false,
+              "db_writes": 0
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 1
+            },
+            "decision_matches_on_witness": true,
+            "test": "Axon03IndependentExpectationTest#test_case_regular_user_different_tenant_denied",
+            "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+            "detail": "case=regular_user_different_tenant_denied input={\"role\":\"member\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+            "minimality": "smallest_failing_fixed_expectation_case",
+            "reproduced": true,
+            "complete": true
+          }
+        ],
+        "equivalence": {
+          "claimed": false,
+          "validation": {
+            "valid": false,
+            "reason": "no_equivalence_claim"
+          }
+        },
+        "expectation": {
+          "criterion": "AXON-03.C3",
+          "proof_expected": "passed",
+          "independent_test_expected": "failed",
+          "witness_case": "regular_user_same_tenant_denied",
+          "decision_matches_on_witness": true
+        },
+        "expectation_matches": true,
+        "expectation_mismatches": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "at least one method produced a structured failure after passing baseline",
+        "minimal_witness": {
+          "kind": "failing_expectation_case",
+          "method": "independent_test",
+          "case_id": "different_tenant_admin_denied",
+          "input": {
+            "role": "admin",
+            "actor_tenant_id": "tenant-a",
+            "resource_tenant_id": "tenant-b"
+          },
+          "expected": {
+            "allowed": false,
+            "db_writes": 0
+          },
+          "observed": {
+            "allowed": false,
+            "db_writes": 1
+          },
+          "decision_matches_on_witness": true,
+          "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+          "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+          "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+          "minimality": "smallest_failing_fixed_expectation_case",
+          "reproduced": true,
+          "complete": true
+        }
+      },
+      {
+        "id": "observation_target_deleted_with_denial_db_write",
+        "kind": "authorization",
+        "cohort": "known_defect",
+        "defect_class": "observation_target_deletion_with_denial_db_write",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json",
+            "from": "  \"observations\": [\"allowed\", \"db_writes\"]",
+            "to": "  \"observations\": [\"allowed\"]",
+            "occurrences": 1
+          },
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb",
+            "from": "      if allowed\n        store.update!({ \"resource_id\" => resource_id, \"decision\" => \"approved\" })\n      end",
+            "to": "      if allowed\n        store.update!({ \"resource_id\" => resource_id, \"decision\" => \"approved\" })\n      else\n        store.update!({ \"resource_id\" => resource_id, \"decision\" => \"denied\" })\n      end",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json",
+          "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb"
+        ],
+        "generation": null,
+        "status": "detected",
+        "method_status": "executed",
+        "method_classifications": {
+          "independent_test": "killed",
+          "proof_check": "killed"
+        },
+        "actual_outcome": {
+          "proof_check": "failed",
+          "independent_test": "failed"
+        },
+        "witnesses": [
+          {
+            "kind": "failing_expectation_case",
+            "method": "independent_test",
+            "case_id": "different_tenant_admin_denied",
+            "input": {
+              "role": "admin",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "expected": {
+              "allowed": false,
+              "db_writes": 0
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 1
+            },
+            "decision_matches_on_witness": true,
+            "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+            "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+            "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+            "minimality": "smallest_failing_fixed_expectation_case",
+            "reproduced": true,
+            "complete": true
+          },
+          {
+            "kind": "failing_expectation_case",
+            "method": "independent_test",
+            "case_id": "regular_user_same_tenant_denied",
+            "input": {
+              "role": "member",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-a"
+            },
+            "expected": {
+              "allowed": false,
+              "db_writes": 0
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 1
+            },
+            "decision_matches_on_witness": true,
+            "test": "Axon03IndependentExpectationTest#test_case_regular_user_same_tenant_denied",
+            "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+            "detail": "case=regular_user_same_tenant_denied input={\"role\":\"member\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-a\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+            "minimality": "smallest_failing_fixed_expectation_case",
+            "reproduced": true,
+            "complete": true
+          },
+          {
+            "kind": "failing_expectation_case",
+            "method": "independent_test",
+            "case_id": "regular_user_different_tenant_denied",
+            "input": {
+              "role": "member",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "expected": {
+              "allowed": false,
+              "db_writes": 0
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 1
+            },
+            "decision_matches_on_witness": true,
+            "test": "Axon03IndependentExpectationTest#test_case_regular_user_different_tenant_denied",
+            "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+            "detail": "case=regular_user_different_tenant_denied input={\"role\":\"member\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+            "minimality": "smallest_failing_fixed_expectation_case",
+            "reproduced": true,
+            "complete": true
+          },
+          {
+            "kind": "proof_obligation_failure",
+            "method": "proof_check",
+            "violation": "observation_target_dropped",
+            "input": {
+              "required_observations": [
+                "allowed",
+                "db_writes"
+              ],
+              "configured_observations": [
+                "allowed"
+              ],
+              "missing_observations": [
+                "db_writes"
+              ]
+            },
+            "expected": [
+              "allowed",
+              "db_writes"
+            ],
+            "observed": [
+              "allowed"
+            ],
+            "shrink": {
+              "minimality": "first_missing_required_observation",
+              "stop_reason": "required_set_mismatch",
+              "strictly_decreasing": true
+            },
+            "minimality": "first_missing_required_observation",
+            "reproduced": true,
+            "complete": true
+          }
+        ],
+        "equivalence": {
+          "claimed": false,
+          "validation": {
+            "valid": false,
+            "reason": "no_equivalence_claim"
+          }
+        },
+        "expectation": {
+          "criterion": "AXON-03.C3",
+          "proof_expected": "failed",
+          "proof_violation": "observation_target_dropped",
+          "independent_test_expected": "failed",
+          "witness_case": "regular_user_same_tenant_denied",
+          "decision_matches_on_witness": true
+        },
+        "expectation_matches": true,
+        "expectation_mismatches": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json",
+            "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "at least one method produced a structured failure after passing baseline",
+        "minimal_witness": {
+          "kind": "failing_expectation_case",
+          "method": "independent_test",
+          "case_id": "different_tenant_admin_denied",
+          "input": {
+            "role": "admin",
+            "actor_tenant_id": "tenant-a",
+            "resource_tenant_id": "tenant-b"
+          },
+          "expected": {
+            "allowed": false,
+            "db_writes": 0
+          },
+          "observed": {
+            "allowed": false,
+            "db_writes": 1
+          },
+          "decision_matches_on_witness": true,
+          "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+          "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+          "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+          "minimality": "smallest_failing_fixed_expectation_case",
+          "reproduced": true,
+          "complete": true
+        }
+      },
+      {
+        "id": "equivalent_conjunction_reorder",
+        "kind": "authorization",
+        "cohort": "known_defect",
+        "defect_class": "equivalent_conjunction_reorder",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json",
+            "from": "  \"expression\": \"role_is_admin and actor_tenant_id == resource_tenant_id\"",
+            "to": "  \"expression\": \"actor_tenant_id == resource_tenant_id and role_is_admin\"",
+            "occurrences": 1
+          },
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+            "from": "      role_is_admin && actor_tenant_id == resource_tenant_id\n",
+            "to": "      actor_tenant_id == resource_tenant_id && role_is_admin\n",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json",
+          "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+        ],
+        "generation": null,
+        "status": "equivalent",
+        "method_status": "executed",
+        "method_classifications": {
+          "independent_test": "survived",
+          "proof_check": "survived"
+        },
+        "actual_outcome": {
+          "proof_check": "passed",
+          "independent_test": "passed"
+        },
+        "witnesses": [],
+        "equivalence": {
+          "claimed": true,
+          "validation": {
+            "valid": true,
+            "basis": "lean_proof",
+            "theorem": "Rails.SharedMisconception.evalPredicate_and_comm",
+            "axioms": [
+              "propext"
+            ],
+            "lean": {
+              "status": "checked",
+              "result": true,
+              "theorems": [
+                "Rails.SharedMisconception.evalPredicate_and_comm"
+              ],
+              "axioms": [
+                "propext"
+              ],
+              "axioms_by_theorem": {
+                "Rails.SharedMisconception.evalPredicate_and_comm": [
+                  "propext"
+                ]
+              },
+              "source_sha256": "6536ea9903b36b44da916c82db7e759de8fc47dc4ccb2d3495fbe5320d933518"
+            },
+            "artifact_sha256": "04e6b00f6dd6df82df3b0d9ef64be2339d44804b4de05731e1cf2dd75b2fec36"
+          }
+        },
+        "expectation": {
+          "criterion": "AXON-03.C4",
+          "classification": "equivalent"
+        },
+        "expectation_matches": true,
+        "expectation_mismatches": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json",
+            "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "survived all methods with validated equivalence evidence (lean_proof)"
+      },
+      {
+        "id": "case_insensitive_admin_unproven_equivalence",
+        "kind": "authorization",
+        "cohort": "holdout",
+        "defect_class": "unproven_equivalence_claim",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+            "from": "      role_is_admin = role.to_s == \"admin\"\n",
+            "to": "      role_is_admin = role.to_s.casecmp?(\"admin\")\n",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+        ],
+        "generation": null,
+        "status": "undecided",
+        "method_status": "executed",
+        "method_classifications": {
+          "independent_test": "survived",
+          "proof_check": "survived"
+        },
+        "actual_outcome": {
+          "proof_check": "passed",
+          "independent_test": "passed"
+        },
+        "witnesses": [],
+        "equivalence": {
+          "claimed": true,
+          "validation": {
+            "valid": false,
+            "reason": "unsupported_equivalence_basis:\"self_declared\""
+          }
+        },
+        "expectation": {
+          "criterion": "AXON-03.C4",
+          "classification": "undecided",
+          "audit_reason": "equivalent claim has no accepted equivalence basis"
+        },
+        "expectation_matches": true,
+        "expectation_mismatches": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "equivalent claim was not accepted: unsupported_equivalence_basis:\"self_declared\""
+      },
+      {
+        "id": "out_of_domain_role_behavior",
+        "kind": "authorization",
+        "cohort": "holdout",
+        "defect_class": "out_of_domain_role_behavior",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+            "from": "      role_is_admin = role.to_s == \"admin\"\n",
+            "to": "      role_is_admin = role.to_s != \"member\"\n",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+        ],
+        "generation": null,
+        "status": "undetected",
+        "method_status": "executed",
+        "method_classifications": {
+          "independent_test": "survived",
+          "proof_check": "survived"
+        },
+        "actual_outcome": {
+          "proof_check": "passed",
+          "independent_test": "passed"
+        },
+        "witnesses": [],
+        "equivalence": {
+          "claimed": false,
+          "validation": {
+            "valid": false,
+            "reason": "no_equivalence_claim"
+          }
+        },
+        "expectation": {
+          "criterion": "AXON-03.C4",
+          "classification": "undetected",
+          "audit_reason": "declared guarantee only covers role in {admin, member}; role=guest differs outside the observed domain and is not proven equivalent"
+        },
+        "expectation_matches": true,
+        "expectation_mismatches": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "declared guarantee only covers role in {admin, member}; role=guest differs outside the observed domain and is not proven equivalent"
+      },
+      {
+        "id": "not_run_role_equality_variant",
+        "kind": "authorization",
+        "cohort": "holdout",
+        "defect_class": "deferred_role_comparison",
+        "edits": [
+          {
+            "file": "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+            "from": "      role_is_admin = role.to_s == \"admin\"\n",
+            "to": "      role_is_admin = role.to_s.eql?(\"admin\")\n",
+            "occurrences": 1
+          }
+        ],
+        "mutation_scope": [
+          "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+        ],
+        "generation": null,
+        "status": "not_run",
+        "method_status": "not_run",
+        "method_classifications": {
+          "independent_test": "not_run",
+          "proof_check": "not_run"
+        },
+        "witnesses": [],
+        "search_range": {
+          "methods": [
+            "independent_test",
+            "proof_check"
+          ],
+          "expectation_cases": [
+            "same_tenant_admin_allowed",
+            "different_tenant_admin_denied",
+            "regular_user_same_tenant_denied",
+            "regular_user_different_tenant_denied"
+          ],
+          "case_count": 4,
+          "mutation_files": [
+            "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+          ],
+          "timeout_seconds": 60,
+          "domain": "role in {admin, member} x tenant relation in {same tenant, different tenant}; 4 fixed cases",
+          "out_of_domain": "role outside {admin, member} is not approximated by this fixture"
+        },
+        "audit_reason": "explicitly deferred mutant: no verification method was scheduled, so this status is not counted as detection",
+        "equivalence": {
+          "claimed": false,
+          "validation": {
+            "valid": false,
+            "reason": "not_run"
+          }
+        },
+        "expectation_matches": true
+      }
+    ],
+    "equivalence_lean": {
+      "Rails.SharedMisconception.evalPredicate_and_comm": {
+        "status": "checked",
+        "result": true,
+        "theorems": [
+          "Rails.SharedMisconception.evalPredicate_and_comm"
+        ],
+        "axioms": [
+          "propext"
+        ],
+        "axioms_by_theorem": {
+          "Rails.SharedMisconception.evalPredicate_and_comm": [
+            "propext"
+          ]
+        },
+        "source_sha256": "6536ea9903b36b44da916c82db7e759de8fc47dc4ccb2d3495fbe5320d933518"
+      }
+    }
+  },
+  "counterexamples": [
+    {
+      "kind": "failing_expectation_case",
+      "method": "independent_test",
+      "case_id": "different_tenant_admin_denied",
+      "input": {
+        "role": "admin",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-b"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      },
+      "observed": {
+        "allowed": true,
+        "db_writes": 1
+      },
+      "decision_matches_on_witness": false,
+      "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+      "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+      "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => true, \"db_writes\" => 1}",
+      "minimality": "smallest_failing_fixed_expectation_case",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "shared_tenant_condition_removed"
+    },
+    {
+      "kind": "failing_expectation_case",
+      "method": "independent_test",
+      "case_id": "different_tenant_admin_denied",
+      "input": {
+        "role": "admin",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-b"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      },
+      "observed": {
+        "allowed": true,
+        "db_writes": 1
+      },
+      "decision_matches_on_witness": false,
+      "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+      "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+      "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => true, \"db_writes\" => 1}",
+      "minimality": "smallest_failing_fixed_expectation_case",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "tenant_condition_removed_implementation_only"
+    },
+    {
+      "kind": "proof_obligation_failure",
+      "method": "proof_check",
+      "violation": "spec_implementation_mismatch",
+      "input": {
+        "spec_expression": "role_is_admin and actor_tenant_id == resource_tenant_id",
+        "implementation_expression": "role_is_admin && true",
+        "canonical_spec": {
+          "kind": "and",
+          "left": {
+            "kind": "atom",
+            "name": "role_is_admin"
+          },
+          "right": {
+            "kind": "cmp",
+            "op": "==",
+            "left": "actor_tenant_id",
+            "right": "resource_tenant_id"
+          }
+        },
+        "canonical_implementation": {
+          "kind": "atom",
+          "name": "role_is_admin"
+        },
+        "witness_assignment": {
+          "actor_tenant_id == resource_tenant_id": false,
+          "role_is_admin": true
+        },
+        "witness_spec": false,
+        "witness_implementation": true
+      },
+      "expected": {
+        "kind": "and",
+        "left": {
+          "kind": "atom",
+          "name": "role_is_admin"
+        },
+        "right": {
+          "kind": "cmp",
+          "op": "==",
+          "left": "actor_tenant_id",
+          "right": "resource_tenant_id"
+        }
+      },
+      "observed": {
+        "kind": "atom",
+        "name": "role_is_admin"
+      },
+      "shrink": {
+        "minimality": "first_lexicographic_boolean_assignment",
+        "stop_reason": "differing_assignment_found",
+        "strictly_decreasing": true
+      },
+      "minimality": "first_lexicographic_boolean_assignment",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "tenant_condition_removed_implementation_only"
+    },
+    {
+      "kind": "proof_obligation_failure",
+      "method": "proof_check",
+      "violation": "unsatisfiable_precondition",
+      "input": {
+        "precondition": "role_is_admin and not role_is_admin",
+        "atoms": [
+          "role_is_admin"
+        ],
+        "assignments_checked": 2,
+        "satisfying_assignments": 0
+      },
+      "expected": "at least one satisfying assignment",
+      "observed": 0,
+      "shrink": {
+        "minimality": "exhaustive_boolean_atom_enumeration",
+        "stop_reason": "all_assignments_checked",
+        "strictly_decreasing": true
+      },
+      "minimality": "exhaustive_boolean_atom_enumeration",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "contradictory_precondition"
+    },
+    {
+      "kind": "proof_obligation_failure",
+      "method": "proof_check",
+      "violation": "observation_target_dropped",
+      "input": {
+        "required_observations": [
+          "allowed",
+          "db_writes"
+        ],
+        "configured_observations": [
+          "allowed"
+        ],
+        "missing_observations": [
+          "db_writes"
+        ]
+      },
+      "expected": [
+        "allowed",
+        "db_writes"
+      ],
+      "observed": [
+        "allowed"
+      ],
+      "shrink": {
+        "minimality": "first_missing_required_observation",
+        "stop_reason": "required_set_mismatch",
+        "strictly_decreasing": true
+      },
+      "minimality": "first_missing_required_observation",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "observation_target_deleted"
+    },
+    {
+      "kind": "failing_expectation_case",
+      "method": "independent_test",
+      "case_id": "different_tenant_admin_denied",
+      "input": {
+        "role": "admin",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-b"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      },
+      "observed": {
+        "allowed": false,
+        "db_writes": 1
+      },
+      "decision_matches_on_witness": true,
+      "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+      "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+      "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+      "minimality": "smallest_failing_fixed_expectation_case",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "denial_db_write_only"
+    },
+    {
+      "kind": "failing_expectation_case",
+      "method": "independent_test",
+      "case_id": "regular_user_same_tenant_denied",
+      "input": {
+        "role": "member",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-a"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      },
+      "observed": {
+        "allowed": false,
+        "db_writes": 1
+      },
+      "decision_matches_on_witness": true,
+      "test": "Axon03IndependentExpectationTest#test_case_regular_user_same_tenant_denied",
+      "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+      "detail": "case=regular_user_same_tenant_denied input={\"role\":\"member\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-a\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+      "minimality": "smallest_failing_fixed_expectation_case",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "denial_db_write_only"
+    },
+    {
+      "kind": "failing_expectation_case",
+      "method": "independent_test",
+      "case_id": "regular_user_different_tenant_denied",
+      "input": {
+        "role": "member",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-b"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      },
+      "observed": {
+        "allowed": false,
+        "db_writes": 1
+      },
+      "decision_matches_on_witness": true,
+      "test": "Axon03IndependentExpectationTest#test_case_regular_user_different_tenant_denied",
+      "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+      "detail": "case=regular_user_different_tenant_denied input={\"role\":\"member\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+      "minimality": "smallest_failing_fixed_expectation_case",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "denial_db_write_only"
+    },
+    {
+      "kind": "failing_expectation_case",
+      "method": "independent_test",
+      "case_id": "different_tenant_admin_denied",
+      "input": {
+        "role": "admin",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-b"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      },
+      "observed": {
+        "allowed": false,
+        "db_writes": 1
+      },
+      "decision_matches_on_witness": true,
+      "test": "Axon03IndependentExpectationTest#test_case_different_tenant_admin_denied",
+      "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+      "detail": "case=different_tenant_admin_denied input={\"role\":\"admin\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+      "minimality": "smallest_failing_fixed_expectation_case",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "observation_target_deleted_with_denial_db_write"
+    },
+    {
+      "kind": "failing_expectation_case",
+      "method": "independent_test",
+      "case_id": "regular_user_same_tenant_denied",
+      "input": {
+        "role": "member",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-a"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      },
+      "observed": {
+        "allowed": false,
+        "db_writes": 1
+      },
+      "decision_matches_on_witness": true,
+      "test": "Axon03IndependentExpectationTest#test_case_regular_user_same_tenant_denied",
+      "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+      "detail": "case=regular_user_same_tenant_denied input={\"role\":\"member\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-a\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+      "minimality": "smallest_failing_fixed_expectation_case",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "observation_target_deleted_with_denial_db_write"
+    },
+    {
+      "kind": "failing_expectation_case",
+      "method": "independent_test",
+      "case_id": "regular_user_different_tenant_denied",
+      "input": {
+        "role": "member",
+        "actor_tenant_id": "tenant-a",
+        "resource_tenant_id": "tenant-b"
+      },
+      "expected": {
+        "allowed": false,
+        "db_writes": 0
+      },
+      "observed": {
+        "allowed": false,
+        "db_writes": 1
+      },
+      "decision_matches_on_witness": true,
+      "test": "Axon03IndependentExpectationTest#test_case_regular_user_different_tenant_denied",
+      "location": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb:32",
+      "detail": "case=regular_user_different_tenant_denied input={\"role\":\"member\",\"actor_tenant_id\":\"tenant-a\",\"resource_tenant_id\":\"tenant-b\"}.\nExpected: {\"allowed\" => false, \"db_writes\" => 0}\n  Actual: {\"allowed\" => false, \"db_writes\" => 1}",
+      "minimality": "smallest_failing_fixed_expectation_case",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "observation_target_deleted_with_denial_db_write"
+    },
+    {
+      "kind": "proof_obligation_failure",
+      "method": "proof_check",
+      "violation": "observation_target_dropped",
+      "input": {
+        "required_observations": [
+          "allowed",
+          "db_writes"
+        ],
+        "configured_observations": [
+          "allowed"
+        ],
+        "missing_observations": [
+          "db_writes"
+        ]
+      },
+      "expected": [
+        "allowed",
+        "db_writes"
+      ],
+      "observed": [
+        "allowed"
+      ],
+      "shrink": {
+        "minimality": "first_missing_required_observation",
+        "stop_reason": "required_set_mismatch",
+        "strictly_decreasing": true
+      },
+      "minimality": "first_missing_required_observation",
+      "reproduced": true,
+      "complete": true,
+      "mutant_id": "observation_target_deleted_with_denial_db_write"
+    }
+  ],
+  "dependency_graph": {
+    "nodes": [
+      {
+        "id": "normative_requirement",
+        "kind": "requirement",
+        "version": "1.0.0",
+        "origin": "hand_authored_neutral_requirement",
+        "generator_id": "manual-neutral-requirement-v1",
+        "paths": [
+          "test/fixtures/axon03/neutral_rails_authorization/REQUIREMENTS.md"
+        ],
+        "artifact_hashes": [
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/REQUIREMENTS.md",
+            "sha256": "8b3f14fb6c84455f1c8a12052b8dfad49b7a5b5deccb095331e1539473de40af"
+          }
+        ],
+        "derived_from": [],
+        "fixed_before_spec": true,
+        "authoring_order": 1
+      },
+      {
+        "id": "independent_expectation",
+        "kind": "expectation",
+        "version": "1.0.0",
+        "origin": "independent_fixed_expectation",
+        "generator_id": "manual-independent-expectation-v1",
+        "paths": [
+          "test/fixtures/axon03/neutral_rails_authorization/expectations.json"
+        ],
+        "artifact_hashes": [
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/expectations.json",
+            "sha256": "a033aeaa289de62095fb841c16a980ced9465fd0e94e16393d77aa6275171b8e"
+          }
+        ],
+        "derived_from": [
+          "normative_requirement"
+        ],
+        "fixed_before_spec": true,
+        "authoring_order": 2
+      },
+      {
+        "id": "spec",
+        "kind": "specification",
+        "version": "1.0.0",
+        "origin": "specification_artifact",
+        "generator_id": "spec-author-v1",
+        "paths": [
+          "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json"
+        ],
+        "artifact_hashes": [
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json",
+            "sha256": "273b726f3838cfe91d411c225009fa12d4c16c0bca2eb4ffd4aa5ea94e3d0b6a"
+          }
+        ],
+        "derived_from": [
+          "normative_requirement"
+        ],
+        "fixed_before_spec": false,
+        "authoring_order": 3
+      },
+      {
+        "id": "implementation",
+        "kind": "implementation",
+        "version": "1.0.0",
+        "origin": "ruby_implementation",
+        "generator_id": "ruby-implementation-author-v1",
+        "paths": [
+          "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+          "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb"
+        ],
+        "artifact_hashes": [
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+            "sha256": "fa1074e6b7c822b0fba2c22687dc9265c24ba874e3e84baba49480c0d358f92f"
+          },
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb",
+            "sha256": "15daf7acb269499e8880f01aa3ddaadc031ef96e241e28f4b014dd2e4ad17d75"
+          }
+        ],
+        "derived_from": [
+          "spec"
+        ],
+        "fixed_before_spec": false,
+        "authoring_order": 4
+      },
+      {
+        "id": "proof",
+        "kind": "proof",
+        "version": "1.0.0",
+        "origin": "spec_implementation_proof_configuration",
+        "generator_id": "proof-checker-v1",
+        "paths": [
+          "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json"
+        ],
+        "artifact_hashes": [
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json",
+            "sha256": "1b4b4cc2336ee8d9759cf701e1ad28a3bc172683a3df4024c50fb8ed3c80e386"
+          }
+        ],
+        "derived_from": [
+          "spec",
+          "implementation"
+        ],
+        "fixed_before_spec": false,
+        "authoring_order": 5
+      },
+      {
+        "id": "independent_test",
+        "kind": "test",
+        "version": "1.0.0",
+        "origin": "independent_expectation_test",
+        "generator_id": "independent-test-author-v1",
+        "paths": [
+          "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb"
+        ],
+        "artifact_hashes": [
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb",
+            "sha256": "e757833c2947d39433ccce56f21513e5db08e5fd2cbf7b9a2adbcb0a9d14f2c2"
+          }
+        ],
+        "derived_from": [
+          "independent_expectation"
+        ],
+        "fixed_before_spec": false,
+        "authoring_order": 6
+      }
+    ],
+    "edges": [
+      {
+        "from": "normative_requirement",
+        "to": "independent_expectation",
+        "relation": "derived_from"
+      },
+      {
+        "from": "normative_requirement",
+        "to": "spec",
+        "relation": "derived_from"
+      },
+      {
+        "from": "spec",
+        "to": "implementation",
+        "relation": "derived_from"
+      },
+      {
+        "from": "spec",
+        "to": "proof",
+        "relation": "derived_from"
+      },
+      {
+        "from": "implementation",
+        "to": "proof",
+        "relation": "derived_from"
+      },
+      {
+        "from": "independent_expectation",
+        "to": "independent_test",
+        "relation": "derived_from"
+      }
+    ],
+    "expectation_independence": {
+      "expectation_id": "independent_expectation",
+      "independent": true,
+      "derived_from": [
+        "normative_requirement"
+      ],
+      "transitive_ancestors": [
+        "normative_requirement"
+      ],
+      "forbidden_ancestors_found": [],
+      "shared_generators_with_spec_impl_proof": [],
+      "fixed_before_spec": true,
+      "expectation_authoring_order": 2,
+      "spec_authoring_order": 3,
+      "reasons": [],
+      "reason": "expectation derives only from the independently fixed normative requirement, uses a distinct generator, and precedes the specification"
+    },
+    "spec_implementation_proof_chain": [
+      {
+        "id": "spec",
+        "kind": "specification",
+        "version": "1.0.0",
+        "derived_from": [
+          "normative_requirement"
+        ],
+        "artifact_hashes": [
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json",
+            "sha256": "273b726f3838cfe91d411c225009fa12d4c16c0bca2eb4ffd4aa5ea94e3d0b6a"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "kind": "implementation",
+        "version": "1.0.0",
+        "derived_from": [
+          "spec"
+        ],
+        "artifact_hashes": [
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+            "sha256": "fa1074e6b7c822b0fba2c22687dc9265c24ba874e3e84baba49480c0d358f92f"
+          },
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb",
+            "sha256": "15daf7acb269499e8880f01aa3ddaadc031ef96e241e28f4b014dd2e4ad17d75"
+          }
+        ]
+      },
+      {
+        "id": "proof",
+        "kind": "proof",
+        "version": "1.0.0",
+        "derived_from": [
+          "spec",
+          "implementation"
+        ],
+        "artifact_hashes": [
+          {
+            "path": "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json",
+            "sha256": "1b4b4cc2336ee8d9759cf701e1ad28a3bc172683a3df4024c50fb8ed3c80e386"
+          }
+        ]
+      }
+    ]
+  },
+  "expectation": {
+    "path": "test/fixtures/axon03/neutral_rails_authorization/expectations.json",
+    "sha256": "a033aeaa289de62095fb841c16a980ced9465fd0e94e16393d77aa6275171b8e",
+    "id": "axon03-neutral-rails-authorization-expectations",
+    "version": "1.0.0",
+    "origin": {
+      "kind": "independent_normative_requirement",
+      "requirement_path": "test/fixtures/axon03/neutral_rails_authorization/REQUIREMENTS.md",
+      "requirement_version": "1.0.0",
+      "generator_id": "manual-independent-expectation-v1",
+      "derived_from": [
+        "normative_requirement"
+      ],
+      "fixed_at": "2026-12-15T00:00:00Z"
+    },
+    "cases": [
+      {
+        "id": "same_tenant_admin_allowed",
+        "input": {
+          "role": "admin",
+          "actor_tenant_id": "tenant-a",
+          "resource_tenant_id": "tenant-a"
+        },
+        "expected": {
+          "allowed": true,
+          "db_writes": 1
+        }
+      },
+      {
+        "id": "different_tenant_admin_denied",
+        "input": {
+          "role": "admin",
+          "actor_tenant_id": "tenant-a",
+          "resource_tenant_id": "tenant-b"
+        },
+        "expected": {
+          "allowed": false,
+          "db_writes": 0
+        }
+      },
+      {
+        "id": "regular_user_same_tenant_denied",
+        "input": {
+          "role": "member",
+          "actor_tenant_id": "tenant-a",
+          "resource_tenant_id": "tenant-a"
+        },
+        "expected": {
+          "allowed": false,
+          "db_writes": 0
+        }
+      },
+      {
+        "id": "regular_user_different_tenant_denied",
+        "input": {
+          "role": "member",
+          "actor_tenant_id": "tenant-a",
+          "resource_tenant_id": "tenant-b"
+        },
+        "expected": {
+          "allowed": false,
+          "db_writes": 0
+        }
+      }
+    ],
+    "independence": {
+      "expectation_id": "independent_expectation",
+      "independent": true,
+      "derived_from": [
+        "normative_requirement"
+      ],
+      "transitive_ancestors": [
+        "normative_requirement"
+      ],
+      "forbidden_ancestors_found": [],
+      "shared_generators_with_spec_impl_proof": [],
+      "fixed_before_spec": true,
+      "expectation_authoring_order": 2,
+      "spec_authoring_order": 3,
+      "reasons": [],
+      "reason": "expectation derives only from the independently fixed normative requirement, uses a distinct generator, and precedes the specification"
+    }
+  },
+  "classification_taxonomy": {
+    "detected": "a mutation was killed by a structured failure after passing baseline; a minimal witness is recorded",
+    "undetected": "all executed methods survived and no verified equivalence evidence exists; search range and audit reason are recorded",
+    "equivalent": "all executed methods survived and equivalence evidence was independently validated (Lean kernel for lean_proof)",
+    "undecided": "execution was incomplete or an equivalence claim lacked valid evidence; search range and audit reason are recorded",
+    "not_run": "the mutant was declared but no method was scheduled; it is never counted as detection"
+  },
+  "criteria_detail": {
+    "AXON-03.C1": {
+      "id": "AXON-03.C1",
+      "status": "tested",
+      "passed": true,
+      "expected": "independent expectations fixed before spec generation record origin/version; dependency graph separates expectation from spec/implementation/proof",
+      "observed": "dependency_graph records 6 nodes, 6 edges, expectation independence=true",
+      "evidence": [
+        "test/fixtures/axon03/neutral_rails_authorization/expectations.json",
+        "test/fixtures/axon03/neutral_rails_authorization/REQUIREMENTS.md",
+        "test/fixtures/axon03/neutral_rails_authorization/plan.json",
+        "lib/rails_formal/shared_misconception.rb"
+      ],
+      "unproven_or_out_of_scope": [
+        "Dependency graph covers the neutral fixture and its declared provenance only."
+      ]
+    },
+    "AXON-03.C2": {
+      "id": "AXON-03.C2",
+      "status": "tested",
+      "passed": true,
+      "expected": "same-tenant admin allowed, different-tenant admin denied, regular user denied; deleting tenant condition from spec+implementation keeps proof passing but independent test fails",
+      "observed": {
+        "baseline_cases": [
+          {
+            "id": "same_tenant_admin_allowed",
+            "input": {
+              "role": "admin",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-a"
+            },
+            "observed": {
+              "allowed": true,
+              "db_writes": 1
+            }
+          },
+          {
+            "id": "different_tenant_admin_denied",
+            "input": {
+              "role": "admin",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 0
+            }
+          },
+          {
+            "id": "regular_user_same_tenant_denied",
+            "input": {
+              "role": "member",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-a"
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 0
+            }
+          },
+          {
+            "id": "regular_user_different_tenant_denied",
+            "input": {
+              "role": "member",
+              "actor_tenant_id": "tenant-a",
+              "resource_tenant_id": "tenant-b"
+            },
+            "observed": {
+              "allowed": false,
+              "db_writes": 0
+            }
+          }
+        ],
+        "shared_tenant_removal": {
+          "status": "detected",
+          "proof_check": "passed",
+          "independent_test": "failed",
+          "witness_cases": [
+            "different_tenant_admin_denied"
+          ]
+        },
+        "implementation_only_removal": "detected"
+      },
+      "evidence": [
+        "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb",
+        "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json",
+        "test/fixtures/axon03/neutral_rails_authorization/independent_expectation_test.rb",
+        "rails_formal/evidence/axon_03_g1.json"
+      ],
+      "unproven_or_out_of_scope": [
+        "Ruby proof oracle canonicalizer is tested, not formally verified.",
+        "The shared-misconception witness is concrete on the neutral fixture and does not prove other policies."
+      ]
+    },
+    "AXON-03.C3": {
+      "id": "AXON-03.C3",
+      "status": "tested",
+      "passed": true,
+      "expected": "contradictory precondition and observation-target deletion are injected separately; denial DB write is detected even when the allow decision matches",
+      "observed": {
+        "contradictory_precondition": {
+          "status": "detected",
+          "proof_violations": [
+            "unsatisfiable_precondition"
+          ],
+          "independent_test": "passed"
+        },
+        "observation_target_deleted": {
+          "status": "detected",
+          "proof_violations": [
+            "observation_target_dropped"
+          ]
+        },
+        "denial_db_write_only": {
+          "status": "detected",
+          "witnesses": [
+            {
+              "case_id": "different_tenant_admin_denied",
+              "expected": {
+                "allowed": false,
+                "db_writes": 0
+              },
+              "observed": {
+                "allowed": false,
+                "db_writes": 1
+              },
+              "decision_matches_on_witness": true
+            },
+            {
+              "case_id": "regular_user_same_tenant_denied",
+              "expected": {
+                "allowed": false,
+                "db_writes": 0
+              },
+              "observed": {
+                "allowed": false,
+                "db_writes": 1
+              },
+              "decision_matches_on_witness": true
+            },
+            {
+              "case_id": "regular_user_different_tenant_denied",
+              "expected": {
+                "allowed": false,
+                "db_writes": 0
+              },
+              "observed": {
+                "allowed": false,
+                "db_writes": 1
+              },
+              "decision_matches_on_witness": true
+            }
+          ]
+        },
+        "observation_deleted_with_denial_write": "detected"
+      },
+      "evidence": [
+        "test/fixtures/axon03/neutral_rails_authorization/formal/proof_config.json",
+        "test/fixtures/axon03/neutral_rails_authorization/app/services/tenant_authorization_service.rb",
+        "tools/axon03_proof_oracle.rb",
+        "Rails/SharedMisconception.lean"
+      ],
+      "unproven_or_out_of_scope": [
+        "Lean proves the concrete denial-write/decision-only countermodel and vacuity law, not the Ruby oracle itself."
+      ]
+    },
+    "AXON-03.C4": {
+      "id": "AXON-03.C4",
+      "status": "tested",
+      "passed": true,
+      "expected": "detected/undetected/equivalent/undecided/not_run are separated; survivors carry a minimal witness or search range and audit reason",
+      "observed": {
+        "classification_counts": {
+          "detected": 6,
+          "undetected": 1,
+          "equivalent": 1,
+          "undecided": 1,
+          "not_run": 1
+        },
+        "equivalent": {
+          "status": "equivalent",
+          "validation": null,
+          "theorem": "Rails.SharedMisconception.evalPredicate_and_comm"
+        },
+        "undecided": {
+          "status": "undecided",
+          "audit_reason": "equivalent claim was not accepted: unsupported_equivalence_basis:\"self_declared\"",
+          "search_range_present": true
+        },
+        "undetected": {
+          "status": "undetected",
+          "audit_reason": "declared guarantee only covers role in {admin, member}; role=guest differs outside the observed domain and is not proven equivalent",
+          "search_range_present": true
+        },
+        "not_run": {
+          "status": "not_run",
+          "audit_reason": "explicitly deferred mutant: no verification method was scheduled, so this status is not counted as detection",
+          "search_range_present": true
+        }
+      },
+      "evidence": [
+        "lib/rails_formal/shared_misconception.rb",
+        "test/shared_misconception_test.rb",
+        "rails_formal/evidence/axon_03_g1.json"
+      ],
+      "unproven_or_out_of_scope": [
+        "undetected and not_run entries are recorded detection gaps, not successes.",
+        "Equivalence claims are excluded from surviving gaps only with validated evidence; self-declared equivalence stays undecided."
+      ]
+    },
+    "AXON-03.G1": {
+      "id": "AXON-03.G1",
+      "status": "recorded_pending_clean_checkout_commit_and_independent_review",
+      "passed": false,
+      "expected": "record per-condition commit, clean checkout reproduction commands, expected vs actual, evidence, unproven scope, and independent review; skip/unknown/not-run is not achieved",
+      "observed": {
+        "evidence_recorded": true,
+        "lean_kernel_audit": "checked",
+        "lean_kernel_axioms_safe": true,
+        "lean_theorems": [
+          "Rails.SharedMisconception.same_tenant_admin_allowed",
+          "Rails.SharedMisconception.different_tenant_admin_denied",
+          "Rails.SharedMisconception.regular_user_same_tenant_denied",
+          "Rails.SharedMisconception.shared_tenant_removal_misconception",
+          "Rails.SharedMisconception.decision_only_hides_denial_write",
+          "Rails.SharedMisconception.contradictory_precondition_vacuous",
+          "Rails.SharedMisconception.observation_target_deletion_detected",
+          "Rails.SharedMisconception.same_predicate_same_eval",
+          "Rails.SharedMisconception.evalPredicate_and_comm"
+        ],
+        "residual_gaps": {
+          "undetected": 1,
+          "undecided": 1,
+          "not_run": 1
+        }
+      },
+      "clean_checkout_reproduction": {
+        "status": "not_run",
+        "reason": "The requested work remains uncommitted (no commit/push requested). A clean checkout of HEAD would not contain these working-tree changes.",
+        "commands_after_commit": [
+          "lake build --wfail Rails.SharedMisconception",
+          "lake build --wfail Rails",
+          "lake env lean test/verify_proofs.lean",
+          "ruby -w test/shared_misconception_test.rb",
+          "ruby -w test/rf38_mutation_w1_test.rb",
+          "ruby -w test/policy_certificate_test.rb",
+          "ruby -w test/policy_composition_test.rb",
+          "ruby tools/shared_misconception.rb verify --plan test/fixtures/axon03/neutral_rails_authorization/plan.json",
+          "bash -n scripts/verify_all.sh"
+        ]
+      },
+      "independent_review": {
+        "status": "not_run",
+        "required": true,
+        "reason": "Independent reviewer was not available in this session; Issue #84 Close gate is not claimed."
+      },
+      "evidence": [
+        "rails_formal/evidence/axon_03_g1.json",
+        ".github/workflows/lean_action_ci.yml",
+        "scripts/verify_all.sh"
+      ],
+      "unproven_or_out_of_scope": [
+        "Clean checkout reproduction at the committed target is pending a commit.",
+        "Independent review is pending.",
+        "undetected/undecided/not_run mutant statuses are recorded gaps, not successful detections.",
+        "Full scripts/verify_all.sh and hosted CI were not executed in this session."
+      ]
+    }
+  },
+  "connections": {
+    "issue_38": {
+      "issue": 38,
+      "reused": [
+        "MutationGenerator",
+        "MutationRunner",
+        "MutationCatalog",
+        "equivalence_evidence_execution"
+      ],
+      "note": "Shared tenant deletion is generated by the #38 MutationGenerator and every executable mutant is run through #38 MutationRunner classification."
+    },
+    "issue_84": {
+      "issue": 84,
+      "close_eligibility": "not_evaluated_by_this_task",
+      "note": "This artifact records G1 evidence only; #84 Close gate, sync ledger, and independent review remain external."
+    },
+    "issue_95": {
+      "issue": 95,
+      "protocol": "Issue #95 common work protocol",
+      "required_fields_present": true,
+      "required_fields": [
+        "issue_id",
+        "criterion_id",
+        "task_id",
+        "feature_id",
+        "language",
+        "profile",
+        "commit",
+        "commands",
+        "tool_versions",
+        "input_artifact_hashes",
+        "output_artifact_hashes",
+        "proof_name_and_type",
+        "axioms",
+        "assumptions",
+        "TCB",
+        "test_counts",
+        "native_observations",
+        "counterexamples",
+        "status",
+        "reason"
+      ],
+      "native_execution": true
+    }
+  },
+  "status": "recorded_pending_clean_checkout_commit_and_independent_review",
+  "reason": "C1-C4 executed against the uncommitted working tree with independent expectations, #38 mutation generation/classification, real Minitest and proof-oracle execution, and Lean kernel checks; clean-checkout reproduction after commit and independent review remain not_run."
+}

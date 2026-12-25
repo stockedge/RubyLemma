@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_spec_registry_input",
+  "descriptive": [
+    {
+      "id": "within_balance",
+      "kind": "descriptive",
+      "version": "1.4.2",
+      "provenance": {
+        "kind": "implementation_derivation",
+        "path": "rails_example/app/models/employee_record.rb",
+        "sha256": "c9d2a4b082fdd235f8c318708cf54786e0b17d6e92e5798926e044c87fd94e10",
+        "derived_from": "observed controller and model checks",
+        "generated_by": "extractor"
+      },
+      "natural_language": "Observed implementation keeps used leave below the annual total.",
+      "formal": {
+        "language": "policy_expression",
+        "expression": "used <= total"
+      },
+      "ambiguities": [],
+      "counterexamples": []
+    }
+  ],
+  "normative": [
+    {
+      "id": "within_balance",
+      "kind": "normative",
+      "version": "2.0.0",
+      "provenance": {
+        "kind": "human_requirement",
+        "path": "test/fixtures/spec_views/requirements.md",
+        "sha256": "635afc023bb0d3c6f721b7acca0477670646a877c7afed3fb942dcbe6809d101",
+        "approved_by": "requirements-review-board"
+      },
+      "natural_language": "An employee's used leave must never exceed the annual leave total.",
+      "formal": {
+        "language": "policy_expression",
+        "expression": "used <= total"
+      },
+      "correspondence": [
+        {
+          "nl_span": "used leave must never exceed the annual leave total",
+          "formal_node": "used <= total"
+        }
+      ],
+      "ambiguities": [],
+      "counterexamples": []
+    }
+  ],
+  "domains": {
+    "within_balance": {
+      "used": [0, 1, 2],
+      "total": [1]
+    }
+  }
+}

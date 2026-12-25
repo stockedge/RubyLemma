@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "protocol_id": "neutral-comprehension-protocol-v1",
+  "provenance": {
+    "kind": "protocol_only",
+    "note": "This file defines the study design. It contains no participant responses; a completed human study is external evidence and has not been run."
+  },
+  "protocol": {
+    "randomized_order": true,
+    "order_control": "counterbalanced",
+    "counterbalanced_order": true,
+    "prior_experience_recorded": true,
+    "prior_experience_control": "stratified_by_years_of_rails_experience",
+    "prior_experience_balanced": true,
+    "review_procedure": {
+      "approved": true,
+      "kind": "task_based_walkthrough",
+      "artifact": "review/neutral-leave-walkthrough.md",
+      "reviewer": "requirements-review-board",
+      "checkbox_only": false
+    },
+    "negative_effects_reported": true,
+    "proxies_forbidden": true,
+    "metric_definitions": {
+      "comprehension_accuracy": "Correct answers to business-behaviour questions divided by questions answered.",
+      "change_impact_prediction_accuracy": "Correct predictions of which operations and invariants a change affects divided by predictions.",
+      "median_comprehension_seconds": "Median time to complete comprehension tasks.",
+      "incident_diagnosis_accuracy": "Correct root-cause identifications divided by incident-diagnosis tasks.",
+      "median_incident_diagnosis_seconds": "Median time to identify the root cause in an incident scenario."
+    }
+  },
+  "groups": {
+    "code_only": {
+      "participants": 6,
+      "participant_ids": ["c1", "c2", "c3", "c4", "c5", "c6"],
+      "prior_experience_years": [1, 2, 2, 4, 6, 8]
+    },
+    "spec_view": {
+      "participants": 6,
+      "participant_ids": ["s1", "s2", "s3", "s4", "s5", "s6"],
+      "prior_experience_years": [1, 2, 3, 4, 6, 8]
+    }
+  },
+  "tasks": [
+    {
+      "id": "t1_approval_balance",
+      "prompt": "Which requests can be approved without exceeding the remaining balance?",
+      "answer_key": "Only requests that are not self-approvals, are within the manager limit, and do not exceed the remaining balance.",
+      "impact_prompt": "Which operations and invariants change when the approval limit changes?",
+      "incident_scenario": "An approval consumed the balance twice after a retry."
+    },
+    {
+      "id": "t2_denial_effect",
+      "prompt": "Which state changes happen when an approval is denied?",
+      "answer_key": "No leave is consumed and no request row becomes approved; the denial is recorded.",
+      "impact_prompt": "Which callers and notifications are affected by a denial?",
+      "incident_scenario": "A denied request still consumed leave after a callback ran."
+    }
+  ],
+  "negative_effects": [],
+  "limitations": [
+    "This is a protocol fixture, not a completed human study.",
+    "The lead must record ethical approval, consent, and raw responses before any comprehension claim."
+  ]
+}

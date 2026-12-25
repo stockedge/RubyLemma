@@ -1,0 +1,55 @@
+name: ML50 framework routes
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '3.4.13'
+          bundler: '2.6.9'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.22.12'
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '8.0.424'
+      - name: Prepare isolated framework probes
+        run: |
+          fixture=test/fixtures/ml50/extraction/neutral_repo
+          harness=test/fixtures/ml50/frameworks
+          cache="$PWD/.lake/fw106"
+          mkdir -p "$cache"
+          (cd "$fixture/rails_app" && BUNDLE_FROZEN=true bundle install)
+          python -m venv "$cache/py"
+          "$cache/py/bin/python" -m pip install -r "$harness/python.lock"
+          cp "$fixture/node_app/package.json" "$harness/package-lock.json" "$cache/"
+          npm ci --prefix "$cache" --ignore-scripts --no-fund --no-audit
+          mvn -q -f "$fixture/spring_app/pom.xml" org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile="$cache/spring.txt"
+      - name: Validate independent inventory and exercise routes
+        run: |
+          ruby test/ml50_extraction_test.rb --seed 106
+          ruby test/ml50_frameworks_test.rb --seed 106
+          ruby tools/ml50_frameworks.rb > frameworks-results.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ml50-framework-routes
+          path: frameworks-results.json
+          if-no-files-found: error

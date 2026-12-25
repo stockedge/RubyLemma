@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "kind": "specyomi_w125_4_external_consumer_evidence",
+  "issue_id": 125,
+  "parent_issue_id": 85,
+  "task_id": "W125.4",
+  "feature_id": "ruby_40_leave_plus_issue95_shared_policy_consumer",
+  "status": "partial",
+  "tested_base_commit": "823439dcf0af7b923877d23efbb75f7066140c69",
+  "candidate_commit": "be71f2db8f3e9e1288e8603263c94d593a306497",
+  "candidate_checkout_clean_after_run": true,
+  "shared_worktree_clean": false,
+  "external_consumer": "test/fixtures/ml50/dogfood/ruby copied to a temporary directory; Bundler ran from its Gemfile.lock",
+  "criterion_bindings": [
+    {
+      "issue": "https://github.com/stockedge/specyomi/issues/95",
+      "state": "open",
+      "updated_at": "2026-12-16T11:29:00Z",
+      "criteria": [
+        "W95.2",
+        "W95.4",
+        "DF.95.C2",
+        "DF.95.C3"
+      ]
+    },
+    {
+      "issue": "https://github.com/stockedge/specyomi/issues/125",
+      "state": "closed",
+      "updated_at": "2026-12-17T00:56:24Z",
+      "criteria": [
+        "W125.4",
+        "DF.125.C2",
+        "DF.125.C3",
+        "RF.125.C1"
+      ]
+    },
+    {
+      "issue": "https://github.com/stockedge/specyomi/issues/84",
+      "state": "open",
+      "updated_at": "2026-12-16T11:29:05Z",
+      "criteria": [
+        "SYNC.C1",
+        "SYNC.C2",
+        "SYNC.C3",
+        "SYNC.C8",
+        "DF.84.WG1"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "command": "mise exec ruby@4.0.10 python@3.12.16 -- ruby test/ml50_ruby_dogfood_consumer_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "runs": 7,
+      "assertions": 78,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "includes": [
+        "external Bundler consumer",
+        "RBS parse",
+        "full 3008-row CRuby/Python/Lean differential",
+        "two threshold mutants",
+        "invalid input rejection",
+        "legacy contract negative",
+        "universal Lean generated_eq_model and generated_correct theorems",
+        "axiom audit; no sorryAx",
+        "256 fixed-seed and 13 explicit negative/large-integer probes; total CRuby/Python/generated Lean agreement 3,277 rows"
+      ]
+    },
+    {
+      "command": "mise exec ruby@4.0.10 -- env BUNDLE_GEMFILE=test/fixtures/ml50/dogfood/ruby/Gemfile bundle exec ruby test/ml50_ruby_leave_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "runs": 5,
+      "assertions": 33,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "bundle exec ruby tools/ml50_ruby.rb (from external locked consumer)",
+      "status": "passed",
+      "exit_code": 0,
+      "expected_rows": 1096,
+      "trust": "local differential, no signed release attestation"
+    },
+    {
+      "command": "lake build ML50 lean_ruby",
+      "status": "passed",
+      "exit_code": 0,
+      "jobs": 274,
+      "on_base_commit": true,
+      "proof_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorryAx": false
+    },
+    {
+      "command": "(cd vendor/ruby-lean/ruby-lean && lake build rubycore)",
+      "status": "passed",
+      "exit_code": 0,
+      "jobs": 161,
+      "on_base_commit": true
+    },
+    {
+      "command": "python3 oracle.py and bundle exec ruby run_policy.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "domain": "roles 0..3 × amounts 0..751",
+      "rows": 3008,
+      "all_rows_equal": true,
+      "including_lean": true,
+      "mutants_detected": 2
+    },
+    {
+      "command": "bundle exec ruby run_policy.rb with [[1,\"375\"]]",
+      "status": "rejected",
+      "exit_code_nonzero": true,
+      "reason": "input rows must contain two integers"
+    },
+    {
+      "command": "bundle exec ruby using RBS::Parser on authorization.rbs and accounting.rbs",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "command": "mise exec ruby@3.4.5 -- ruby test/neutral_rails_demo_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "runs": 7,
+      "assertions": 1142,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "includes": [
+        "isolated neutral Rails consumer replay",
+        "cross-tenant approval denial mutation counterexample",
+        "approval DB update and audit insert effects",
+        "idempotent approval and sync replay",
+        "21 expected/observed paths"
+      ]
+    },
+    {
+      "command": "mise exec ruby@4.0.10 python@3.12.16 -- ruby test/ml50_ruby_dogfood_consumer_test.rb",
+      "status": "passed",
+      "exit_code": 0,
+      "runs": 7,
+      "assertions": 78,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "includes": [
+        "latest external temp consumer run",
+        "Prism/RBS to Lean Level 1 for authorization and accounting methods",
+        "3,008 generated Lean rows equal independent Python oracle",
+        "two generated-Lean threshold mutants detected",
+        "legacy contract negative",
+        "universal Lean generated_eq_model and generated_correct theorems",
+        "axiom audit; no sorryAx",
+        "256 fixed-seed and 13 explicit negative/large-integer probes; total CRuby/Python/generated Lean agreement 3,277 rows"
+      ]
+    }
+  ],
+  "common_policy_contract": {
+    "allowed": "role ∈ {1,2} and 1 ≤ amount ≤ 750",
+    "approved": "allowed and (role = 2 or amount ≤ 250)",
+    "fee": "floor(amount / 10) + (amount < 375 ? 5 : 3)",
+    "net": "approved ? amount + fee : 0",
+    "independent_oracle": "test/fixtures/ml50/dogfood/ruby/oracle.py",
+    "boundary_rows": {
+      "(1,250)": [
+        1,
+        1,
+        30,
+        280
+      ],
+      "(1,251)": [
+        1,
+        0,
+        30,
+        0
+      ],
+      "(2,375)": [
+        1,
+        1,
+        40,
+        415
+      ],
+      "(0,100)": [
+        0,
+        0,
+        15,
+        0
+      ],
+      "(2,750)": [
+        1,
+        1,
+        78,
+        828
+      ],
+      "(2,751)": [
+        0,
+        0,
+        78,
+        0
+      ]
+    },
+    "prism_rbs_to_lean": {
+      "status": "implemented_for_four_pure_methods",
+      "methods": [
+        "Authorization.allowed?",
+        "Authorization.approved?",
+        "Accounting.fee",
+        "Accounting.net"
+      ],
+      "verification": "generated artifact elaborated and differentially compared for the finite role 0..3 × amount 0..751 domain",
+      "universal_source_preservation": "not_proved",
+      "universal_theorems": [
+        "RubyDogfood.SourceBinding.generated_eq_model",
+        "RubyDogfood.SourceBinding.generated_correct"
+      ],
+      "universal_math_model_equivalence": "kernel_checked for all Int role/amount values",
+      "cruby_source_refinement": "not proved; runtime comparison remains finite"
+    },
+    "runtime_differential_total_rows": 3277,
+    "runtime_differential_added_probes": {
+      "fixed_seed": 256,
+      "explicit_edges": 13,
+      "includes_negative_and_80_to_100_digit_integers": true
+    }
+  },
+  "counterexamples": [
+    {
+      "id": "legacy_profile_is_not_shared_policy",
+      "input": {
+        "role": 1,
+        "amount": 375
+      },
+      "legacy_actual": [
+        1,
+        1,
+        42,
+        417
+      ],
+      "common_expected": [
+        1,
+        0,
+        40,
+        0
+      ],
+      "status": "reproduced"
+    },
+    {
+      "id": "consumer_dependency_omission",
+      "input": "initial locked consumer omitted base64/tsort/minitest",
+      "observed": "CLI load failed on base64 and emitted a tsort warning; existing Minitest suite could not load minitest/autorun",
+      "resolution": "added exact dependencies to Gemfile.lock"
+    }
+  ],
+  "proofs": {
+    "common_policy": "kernel_checked",
+    "names": [
+      {
+        "name": "ML50.DogfoodPolicy.correct",
+        "type": "∀ role amount : Int, Meets role amount (decide role amount)"
+      },
+      {
+        "name": "ML50.DogfoodPolicy.boundary_1_250",
+        "type": "decide 1 250 = ⟨true,true,30,280⟩"
+      },
+      {
+        "name": "ML50.DogfoodPolicy.boundary_1_251",
+        "type": "decide 1 251 = ⟨true,false,30,0⟩"
+      },
+      {
+        "name": "ML50.DogfoodPolicy.boundary_2_375",
+        "type": "decide 2 375 = ⟨true,true,40,415⟩"
+      },
+      {
+        "name": "ML50.DogfoodPolicy.boundary_0_100",
+        "type": "decide 0 100 = ⟨false,false,15,0⟩"
+      },
+      {
+        "name": "ML50.DogfoodPolicy.boundary_2_750",
+        "type": "decide 2 750 = ⟨true,true,78,828⟩"
+      },
+      {
+        "name": "ML50.DogfoodPolicy.boundary_2_751",
+        "type": "decide 2 751 = ⟨false,false,78,0⟩"
+      }
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "scope": "universal mathematical Int model of the #95 shared policy; CRuby/Python/Lean agreement is exhaustively checked only for role 0..3 and amount 0..751"
+  },
+  "runtime_comparison": {
+    "CRuby": "4.0.10",
+    "Python_oracle": "3.12.16",
+    "Lean": "4.36.0",
+    "finite_rows": 3008,
+    "matching_rows": 3008,
+    "seed": "exhaustive finite domain",
+    "threshold_mutants_detected": 2
+  },
+  "input_artifact_hashes": {
+    "formal/ML50.lean": "e51f52a0d6bca4f7ef7065fcfa9f96adabfabe8e5ce19262e79f88d0daa5c3f0",
+    "formal/ML50/DogfoodPolicy.lean": "485471c5481815d04e5c446dddc2c8280a0478effcd0a104b914761aa7beee42",
+    "test/ml50_ruby_dogfood_consumer_test.rb": "663809a5149ea492dcf3dfeb735613100cf838ba211f71ec1a07eff741d9a4d8",
+    "test/fixtures/ml50/dogfood/ruby/Gemfile": "05aa8f3f70dc857d0c918bbceafa2732f5f90135af408db63aa0b8524535c742",
+    "test/fixtures/ml50/dogfood/ruby/Gemfile.lock": "f610a147998c44be6ec53db9e8731b23d70085e654da9ed61fda982bc3e0818d",
+    "test/fixtures/ml50/dogfood/ruby/authorization.rb": "08fa067daf508a87f0562d0621a3aa062695becfe383e5d4fc47b3b79ed0c785",
+    "test/fixtures/ml50/dogfood/ruby/accounting.rb": "97b4c9594db38be671f9c589e3d0d65913dc776462150d21dd543be2526a4aa1",
+    "test/fixtures/ml50/dogfood/ruby/authorization.rbs": "04cb45675f44a35409d872bcba08f92a321b1109a67988b6982b48b42fa22ab9",
+    "test/fixtures/ml50/dogfood/ruby/accounting.rbs": "25e0b3d2c599b12afa9946381711b93b289771df185a17aba0c8841502dd375e",
+    "test/fixtures/ml50/dogfood/ruby/oracle.py": "6fba1e810551909b34f234268e4412351f2f6a337e08b5d5266c8b2131703940",
+    "test/fixtures/ml50/dogfood/ruby/run_policy.rb": "592eb260312e60454ddc359f8816f53d5c3f290f05f4230e81947d582b976004",
+    "formal/ML50/Policy.lean": "4996f416789021619954641790996989037c29acb00337d4538b3a398f0f05a9",
+    "test/fixtures/ml50/ruby125/leave.rb": "4a7ad50380096387251bcb2f7a97cac455f3e523ce92a493d543d4c2326eaa90",
+    "tools/ml50_ruby.rb": "3c0dbbba043b8ea65ea8ff76b4f5e302c15f604c1d638771044c25ef4529e292",
+    "ml50/ruby.md": "8fcc34ebd703f8b3d5ca85d9631e03b8b3c09b22cba449f1404d5d22564d7acc"
+  },
+  "output_artifact_hashes": {
+    "consumer_tests": {
+      "sha256": "d686630982853103620b9d5581814b4132b27d104410b34c9ad72feb6ab8e3d6",
+      "bytes": 160,
+      "path": "/private/tmp/w125_4_candidate_consumer_test.log"
+    },
+    "legacy_tests": {
+      "sha256": "ff8988b09d9d25c54536b25116e86b51694fe2806196b3e4806eb2c8bef9f731",
+      "bytes": 162,
+      "path": "/private/tmp/w125_4_candidate_leave_test.log"
+    },
+    "existing_profile_report": {
+      "sha256": "33eb9ce8e4da4e5104ee690e91339cd9556138d999e5b64ce0baa73c001f8c82",
+      "bytes": 260427,
+      "path": "/private/tmp/w125_4_candidate_profile_report.json"
+    },
+    "lean_build": {
+      "sha256": "db4b910f8ac3061d69466b3c06fb4b04cd9e50e7dbc9d0447922fe51f8ab538f",
+      "bytes": 1080,
+      "path": "/private/tmp/w125_4_candidate_lake.log"
+    },
+    "rubycore_build": {
+      "sha256": "d3975a718cb0d590431e48777d8151a727eb9959bb23d0cd8c0360e0f92715b1",
+      "bytes": 11142,
+      "path": "/private/tmp/w125_4_candidate_rubycore.log"
+    },
+    "legacy_shared_contract_counterexample": {
+      "sha256": "73aab7146e90f34899adf187cddffd4a415baa9d761f24f878b58717094fa8ff",
+      "bytes": 164,
+      "path": "/private/tmp/w125_4_boundary.json"
+    }
+  },
+  "unmet": [
+    "no tenant-isolation or database-update property is included in this scalar common-policy consumer slice",
+    "other #95 lane-A languages are not implemented by this W item",
+    "independent review, hosted release attestation, and Issue #84 latest-condition close eligibility remain not_run"
+  ],
+  "TCB": [
+    "CRuby 4.0.10",
+    "Bundler 4.1.0",
+    "Prism 1.8.2",
+    "RBS 3.10.0",
+    "Date 3.5.1",
+    "Python 3.12.16",
+    "Minitest 6.1.0",
+    "Ruby policy modules",
+    "independent Python oracle",
+    "Lean 4.36.0 for existing profile build"
+  ],
+  "next_work_id": "W125.2 / W95.2: connect the shared policy slice to ML50 IR and a matching Lean specification; keep other languages as separate work items",
+  "rails_consumer_scope": {
+    "fixture": "test/fixtures/rails_demo/neutral_rails_consumer",
+    "tenant_isolation": "observed on selected isolated replay paths; cross-tenant approval mutant produces a reproducible counterexample",
+    "database_operations": "observed on selected SQLite-like isolated JSON transactional store paths; not a real ActiveRecord/PostgreSQL execution in this test",
+    "proof_status": "not_proved",
+    "limitation": "does not bind tenant/DB paths to ML50.DogfoodPolicy; does not establish arbitrary Rails runtime refinement"
+  },
+  "current_remaining": [
+    "no independent all-input theorem from CRuby source operational semantics to importer-generated Lean; universal theorem proves the generated Lean artifact equals the common mathematical model",
+    "tenant and database properties remain separate from this scalar ML50 policy",
+    "other language lanes, independent review, hosted attestation, and latest #84 condition synchronization remain open"
+  ]
+}

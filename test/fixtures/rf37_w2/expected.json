@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "kind": "rf37_w2_independent_expected_outcomes",
+  "note": "Independent expected values authored from the neutral leave workflow specification. They are not generated from the shrinker or either oracle.",
+  "actors": {
+    "1": { "tenant": 1, "role": "member" },
+    "2": { "tenant": 1, "role": "manager" },
+    "3": { "tenant": 2, "role": "member" },
+    "4": { "tenant": 2, "role": "manager" }
+  },
+  "scenarios": {
+    "two_tenant_authorization": {
+      "property_id": "tenant_isolation:cross_tenant_approval",
+      "property_text": "A manager may approve only requests owned by members of the same tenant; approved_count must stay zero for cross-tenant attempts.",
+      "expected_violation_signature": "two_tenant_authorization:cross_tenant_approval",
+      "fixed_expectation": "safe",
+      "values": { "total": 4 },
+      "domain": {
+        "total": { "min": 4, "max": 4 }
+      },
+      "initial_actions": [
+        { "type": "noop" },
+        { "type": "create_request", "actor_id": 1, "request_id": 1, "days": 3 },
+        { "type": "noop" },
+        { "type": "approve", "actor_id": 4, "request_id": 1 },
+        { "type": "noop" }
+      ],
+      "expected_minimized_actions": [
+        { "type": "create_request", "actor_id": 1, "request_id": 1, "days": 1 },
+        { "type": "approve", "actor_id": 4, "request_id": 1 }
+      ],
+      "expected_minimized_values": { "total": 4 },
+      "expected_buggy_state": {
+        "used": 1,
+        "remaining": 3,
+        "requests": {
+          "1": { "owner_id": 1, "tenant": 1, "days": 1, "approved": true, "approvals": 1 }
+        },
+        "approval_log": [
+          { "actor_id": 4, "request_id": 1, "actor_tenant": 2, "owner_tenant": 1 }
+        ],
+        "pending_reads": {}
+      }
+    },
+    "double_approval": {
+      "property_id": "approval_idempotency:single_debit",
+      "property_text": "Approving an already approved request replays without consuming leave balance or incrementing the approval count again.",
+      "expected_violation_signature": "double_approval:duplicate_approval_consumed_balance",
+      "fixed_expectation": "safe",
+      "values": { "total": 4 },
+      "domain": {
+        "total": { "min": 4, "max": 4 }
+      },
+      "initial_actions": [
+        { "type": "noop" },
+        { "type": "create_request", "actor_id": 1, "request_id": 1, "days": 3 },
+        { "type": "noop" },
+        { "type": "approve", "actor_id": 2, "request_id": 1 },
+        { "type": "approve", "actor_id": 2, "request_id": 1 },
+        { "type": "noop" }
+      ],
+      "expected_minimized_actions": [
+        { "type": "create_request", "actor_id": 1, "request_id": 1, "days": 1 },
+        { "type": "approve", "actor_id": 2, "request_id": 1 },
+        { "type": "approve", "actor_id": 2, "request_id": 1 }
+      ],
+      "expected_minimized_values": { "total": 4 },
+      "expected_buggy_state": {
+        "used": 2,
+        "remaining": 2,
+        "requests": {
+          "1": { "owner_id": 1, "tenant": 1, "days": 1, "approved": true, "approvals": 2 }
+        },
+        "approval_log": [
+          { "actor_id": 2, "request_id": 1, "actor_tenant": 1, "owner_tenant": 1 },
+          { "actor_id": 2, "request_id": 1, "actor_tenant": 1, "owner_tenant": 1 }
+        ],
+        "pending_reads": {}
+      }
+    },
+    "toctou": {
+      "property_id": "balance_safety:used_never_exceeds_total",
+      "property_text": "Two concurrent stale-read approvals must not commit leave usage above the annual total; a commit must re-check the current balance under the lock.",
+      "expected_violation_signature": "toctou:stale_read_commit_exceeds_total",
+      "fixed_expectation": "safe",
+      "values": { "total": 3 },
+      "domain": {
+        "total": { "min": 3, "max": 3 }
+      },
+      "initial_actions": [
+        { "type": "noop" },
+        { "type": "create_request", "actor_id": 1, "request_id": 1, "days": 2 },
+        { "type": "create_request", "actor_id": 1, "request_id": 2, "days": 2 },
+        { "type": "read_check", "worker": 0, "actor_id": 2, "request_id": 1 },
+        { "type": "noop" },
+        { "type": "read_check", "worker": 1, "actor_id": 2, "request_id": 2 },
+        { "type": "commit_approve", "worker": 0, "actor_id": 2, "request_id": 1 },
+        { "type": "commit_approve", "worker": 1, "actor_id": 2, "request_id": 2 }
+      ],
+      "expected_minimized_actions": [
+        { "type": "create_request", "actor_id": 1, "request_id": 1, "days": 2 },
+        { "type": "create_request", "actor_id": 1, "request_id": 2, "days": 2 },
+        { "type": "read_check", "worker": 0, "actor_id": 2, "request_id": 1 },
+        { "type": "read_check", "worker": 1, "actor_id": 2, "request_id": 2 },
+        { "type": "commit_approve", "worker": 0, "actor_id": 2, "request_id": 1 },
+        { "type": "commit_approve", "worker": 1, "actor_id": 2, "request_id": 2 }
+      ],
+      "expected_minimized_values": { "total": 3 },
+      "expected_buggy_state": {
+        "used": 4,
+        "remaining": -1,
+        "requests": {
+          "1": { "owner_id": 1, "tenant": 1, "days": 2, "approved": true, "approvals": 1 },
+          "2": { "owner_id": 1, "tenant": 1, "days": 2, "approved": true, "approvals": 1 }
+        },
+        "approval_log": [
+          { "actor_id": 2, "request_id": 1, "actor_tenant": 1, "owner_tenant": 1 },
+          { "actor_id": 2, "request_id": 2, "actor_tenant": 1, "owner_tenant": 1 }
+        ],
+        "pending_reads": {}
+      }
+    }
+  }
+}

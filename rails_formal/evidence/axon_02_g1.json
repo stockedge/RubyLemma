@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_axon_02_g1_evidence",
+  "issue_id": 207,
+  "task_id": "AXON-02",
+  "feature_id": "AXON-02",
+  "criterion_id": "AXON-02.G1",
+  "criteria": [
+    "AXON-02.C1",
+    "AXON-02.C2",
+    "AXON-02.C3",
+    "AXON-02.C4",
+    "AXON-02.G1"
+  ],
+  "seed": 207,
+  "language": "lean+ruby",
+  "profile": "neutral_policy_ir_normalization_to_ruby_ast_composition",
+  "commit": "8760e9f98992cc02eca0c3e2ab750b7573104338",
+  "base_commit": "8760e9f98992cc02eca0c3e2ab750b7573104338",
+  "worktree": {
+    "clean": false,
+    "state": "uncommitted_changes_per_instruction",
+    "note": "The task explicitly requested no commit, push, or Issue Close. File SHA-256 values bind the evaluated working tree; HEAD is the base commit."
+  },
+  "tool_versions": {
+    "ruby": "4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+    "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake": "5.0.0-src+611c117 (Lean version 4.36.0)"
+  },
+  "input_artifact_hashes": {
+    "Rails/PolicyExpression.lean": "3d1697818d9621aa55a256ce92df332d9f146eae2a5e639087e53de24b9ddeb3",
+    "Rails/PolicyExpressionTyping.lean": "0cd08b0b84394fd4862bdc0f5e01ba723c7d8eb8865a917cce25d17523b4d08e",
+    "Rails/PolicyTranslation.lean": "486f3b2b8ed826bb245d2e3f90489d16757dca5931aba0640e8b2c0c1d9c0577",
+    "Rails/PolicyCertificate.lean": "b7aedf4d3f7b493fa8dc10dcaa8495a1891357cebdd2889b4bbcbc14f311d288",
+    "lib/rails_formal/policy_expression.rb": "fd270750076716cf7a4da2e6461546a0bc26e0af81637c2bddcbd98475e8e66e",
+    "lib/rails_formal/policy_expression_backends.rb": "8d8d37c4153b0cf73681c384b12640505cc2a01f21d18f023ed6a6a59b7e9983",
+    "lib/rails_formal/policy_certificate.rb": "3f5fb6ffe6104978af6fadddfa4a338d892d27febbdad07e95ec8e6ea0621a7b"
+  },
+  "output_artifact_hashes": {
+    "Rails/PolicyComposition.lean": "58d3a3f5a8dc5e81e78d8c1fa48f0f08c38600bbaaee0385d55988cbbd80ed66",
+    "lib/rails_formal/policy_composition.rb": "5c37d6195195f21d33a1c9fbb95a71a713aa342fde76278c2bec4ab3245cbd88",
+    "tools/policy_composition.rb": "490b9f1341cfc46b0d9d27532d6ec5166c0f6d5ce170d8ccb116e1652416bafb",
+    "test/policy_composition_test.rb": "17836f4ea98a3d49db296cd995642fe0cc4480cab208215303b6adaf87a2d486",
+    "Rails.lean": "70b6beba9530276f14451a6c525d0f7f1a8fe098cb2e1114dcb5c6943cdcc12f",
+    ".github/workflows/lean_action_ci.yml": "8850e0d13201d8ed75cd6ce944b2e7991ba08e4303e44eea1d6e80d14fe9fadc",
+    "scripts/verify_all.sh": "8800da27506535d4332923ec3acb4907df3fb98926ce29b624f4e6c74fd809d4"
+  },
+  "commands": [
+    {
+      "id": "baseline_policy_certificate_test",
+      "command": "ruby -w test/policy_certificate_test.rb",
+      "exit_code": 0,
+      "expected": "Existing AXON-01 certificate tests pass before changes",
+      "observed": "11 runs, 135 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "baseline_lean_policy_certificate",
+      "command": "lake build --wfail Rails.PolicyCertificate",
+      "exit_code": 0,
+      "expected": "Existing AXON-01 Lean module builds without warnings",
+      "observed": "Build completed successfully (9 jobs)."
+    },
+    {
+      "id": "lean_build_policy_composition",
+      "command": "lake build --wfail Rails.PolicyComposition",
+      "exit_code": 0,
+      "expected": "AXON-02 Lean composition module builds without warnings or errors",
+      "observed": "Build completed successfully (11 jobs)."
+    },
+    {
+      "id": "lean_build_rails",
+      "command": "lake build --wfail Rails",
+      "exit_code": 0,
+      "expected": "Rails root imports including Rails.PolicyComposition build",
+      "observed": "Build completed successfully (101 jobs)."
+    },
+    {
+      "id": "lean_kernel_audit",
+      "command": "lake env lean test/verify_proofs.lean",
+      "exit_code": 0,
+      "expected": "All project theorems use only propext, Classical.choice, Quot.sound and no sorryAx/user axioms",
+      "observed": "Required audit-root imports verified: [Rails.PolicyExpression]; Verified 1504 user-written theorems (+ 9053 compiler-generated lemmas) use only [propext, Classical.choice, Quot.sound]."
+    },
+    {
+      "id": "new_policy_composition_test",
+      "command": "ruby -w test/policy_composition_test.rb",
+      "exit_code": 0,
+      "expected": "AXON-02 C1-C4 positive and negative composition, direction, observation, finite-evidence, transitive-proof, invalidation, and CLI tests pass",
+      "observed": "8 runs, 184 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_certificate_regression",
+      "command": "ruby -w test/policy_certificate_test.rb",
+      "exit_code": 0,
+      "expected": "Existing AXON-01 certificate checker regressions pass",
+      "observed": "11 runs, 135 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_regression",
+      "command": "ruby -w test/policy_expression_test.rb",
+      "exit_code": 0,
+      "expected": "Existing canonical policy evaluator regressions pass",
+      "observed": "8 runs, 26 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_typing_regression",
+      "command": "ruby -w test/policy_expression_typing_test.rb",
+      "exit_code": 0,
+      "expected": "Existing typing regressions pass",
+      "observed": "9 runs, 43 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_translation_validation_regression",
+      "command": "ruby -w test/policy_expression_translation_validation_test.rb",
+      "exit_code": 0,
+      "expected": "Existing translation-validation regressions pass",
+      "observed": "13 runs, 100 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_backends_regression",
+      "command": "ruby -w test/policy_expression_backends_test.rb",
+      "exit_code": 0,
+      "expected": "Existing backend regressions pass; external-tool tests may skip when unavailable",
+      "observed": "60 runs, 501 assertions, 0 failures, 0 errors, 3 skips"
+    },
+    {
+      "id": "policy_expression_lean_regression",
+      "command": "ruby -w test/policy_expression_lean_test.rb",
+      "exit_code": 0,
+      "expected": "Existing generated Lean propositional-proof regressions pass",
+      "observed": "11 runs, 26 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_lean_semantics_regression",
+      "command": "ruby -w test/policy_expression_lean_semantics_test.rb",
+      "exit_code": 0,
+      "expected": "Existing Lean semantics differential and proof regressions pass",
+      "observed": "22 runs, 142 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "verification_manifest_regression",
+      "command": "ruby -w test/verification_manifest_test.rb",
+      "exit_code": 0,
+      "expected": "Manifest/verify_all regression passes",
+      "observed": "23 runs, 189 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "verify_all_shell_syntax",
+      "command": "bash -n scripts/verify_all.sh",
+      "exit_code": 0,
+      "expected": "verify_all.sh parses",
+      "observed": "exit 0"
+    },
+    {
+      "id": "diff_whitespace",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "expected": "No whitespace errors in tracked changes",
+      "observed": "exit 0, no output"
+    }
+  ],
+  "proof_name_and_type": [
+    {
+      "name": "Rails.PolicyComposition.normalize_evalBool",
+      "type": "(env : Rails.PolicyExpression.Env) (expression : Rails.PolicyExpression.Expr) : Rails.PolicyExpression.evalBool env (normalize expression) = Rails.PolicyExpression.evalBool env expression",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "All environments and Boolean-fragment expressions; normalize removes adjacent double negations and leaves non-Boolean operators untouched."
+    },
+    {
+      "name": "Rails.PolicyComposition.compose_forward",
+      "type": "{α : Type} (pre₁ mid post₂ pre₂ : α → Prop) (h₁ : ForwardRefines pre₁ mid) (hbridge : ∀ observation, mid observation → pre₂ observation) (h₂ : ForwardRefines pre₂ post₂) : ForwardRefines pre₁ post₂",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "One-way refinement composition requires an explicit later-precondition bridge."
+    },
+    {
+      "name": "Rails.PolicyComposition.compose_equiv",
+      "type": "{α : Type} (pre₁ mid post₂ pre₂ : α → Prop) (h₁ : Equivalent pre₁ mid) (hbridge : ∀ observation, mid observation ↔ pre₂ observation) (h₂ : Equivalent pre₂ post₂) : Equivalent pre₁ post₂",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "Equivalence composition requires bidirectional precondition bridge."
+    },
+    {
+      "name": "Rails.PolicyComposition.compose_equiv_forward",
+      "type": "{α : Type} (pre₁ mid post₂ pre₂ : α → Prop) (h₁ : Equivalent pre₁ mid) (hbridge : ∀ observation, mid observation → pre₂ observation) (h₂ : ForwardRefines pre₂ post₂) : ForwardRefines pre₁ post₂",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "Equivalence followed by one-way refinement yields only forward refinement."
+    },
+    {
+      "name": "Rails.PolicyComposition.compose_forward_equiv",
+      "type": "{α : Type} (pre₁ mid post₂ pre₂ : α → Prop) (h₁ : ForwardRefines pre₁ mid) (hbridge : ∀ observation, mid observation → pre₂ observation) (h₂ : Equivalent pre₂ post₂) : ForwardRefines pre₁ post₂",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "One-way refinement followed by equivalence yields only forward refinement."
+    },
+    {
+      "name": "Rails.PolicyComposition.composeDirection_eq_equiv_iff",
+      "type": "(first second : RelationDirection) : composeDirection first second = .equiv ↔ first = .equiv ∧ second = .equiv",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "Composite is classified equivalence only when both stages are equivalences."
+    },
+    {
+      "name": "Rails.PolicyComposition.forward_refinement_is_not_equivalent",
+      "type": "ForwardRefines (fun n : Nat => n = 0) (fun _ => True) ∧ ¬ Equivalent (fun n : Nat => n = 0) (fun _ => True)",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "Concrete witness that one-way refinement is not an equivalence."
+    },
+    {
+      "name": "Rails.PolicyComposition.unresolved_without_precondition_bridge",
+      "type": "ForwardRefines stage₁pre stage₁post ∧ ForwardRefines stage₂pre stage₂post ∧ ¬ (∀ n, stage₁post n → stage₂pre n) ∧ ¬ ForwardRefines stage₁pre stage₂post",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "Concrete witness that individually valid stages without a derivable precondition bridge do not compose."
+    },
+    {
+      "name": "Rails.PolicyComposition.composeObservationMap_covers",
+      "type": "(required : List ObservationId) (first second : ObservationMap) (composed : ObservationMap) (h : composeObservationMap required first second = some composed) : ∀ source ∈ required, ∃ middle target, first.lookup source = some middle ∧ second.lookup middle = some target",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "Every required observation has a two-stage mapping when composition succeeds."
+    },
+    {
+      "name": "Rails.PolicyComposition.composeObservationMap_none_of_dropped",
+      "type": "(required : List ObservationId) (first second : ObservationMap) (source : ObservationId) (middle : ObservationId) (hmember : source ∈ required) (hfirst : first.lookup source = some middle) (hsecond : second.lookup middle = none) : composeObservationMap required first second = none",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "A later stage dropping an intermediate observation fails map composition."
+    },
+    {
+      "name": "Rails.PolicyComposition.check_sound_forward",
+      "type": "(types : TypeEnv) (input : Expr) (output : TargetExpr) (cert : Certificate) (hcheck : check types input output cert = true) (env : Env) (heligible : EligibleEnv types env) : ∀ b : Bool, targetEvalBool (targetEnvOf env) output = some b → evalBool env input = some b",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "One-way target-to-source soundness form; never classified as equivalence by the Ruby checker."
+    },
+    {
+      "name": "Rails.PolicyComposition.composite_sound",
+      "type": "(types : TypeEnv) (input normalized : Expr) (output : TargetExpr) (hnormalize : normalize input = normalized) (cert : Certificate) (hcheck : check types normalized output cert = true) (env : Env) (heligible : EligibleEnv types env) : ∃ b : Bool, evalBool env input = some b ∧ targetEvalBool (targetEnvOf env) output = some b",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "Two-stage Policy IR normalization then AXON-01 Ruby target AST certificate; middle expression bound by normalize input = normalized and digest checks."
+    },
+    {
+      "name": "Rails.PolicyComposition.composite_sound_eq",
+      "type": "(types : TypeEnv) (input normalized : Expr) (output : TargetExpr) (hnormalize : normalize input = normalized) (cert : Certificate) (hcheck : check types normalized output cert = true) (env : Env) (heligible : EligibleEnv types env) : evalBool env input = targetEvalBool (targetEnvOf env) output",
+      "module": "Rails/PolicyComposition.lean",
+      "kernel_checked": true,
+      "scope": "Equality corollary of composite_sound; uses a normal Bool witness and never none = none."
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "assumptions": [
+    "Only the Boolean fragment (bool variables, bool literals, not, short-circuit and, short-circuit or) is normalized, converted, and composed.",
+    "Eligible environments satisfy types.valid = true and EnvCompatible env types.toVarTypes.",
+    "Both Lean evaluators are total structural Option-valued functions; no exception or nontermination semantics is modeled for out-of-fragment constructs.",
+    "The normalization theorem preserves evalBool; non-Boolean cmp/contains/size constructs are left untouched and remain outside the AXON Boolean pipeline.",
+    "The composite theorem binds the exact intermediate expression normalize input = normalized; the Ruby checker independently binds the same intermediate AST and SHA-256 digest.",
+    "Relation and observation-map composition laws are proven generically over predicates and finite observation maps; Ruby schema decoding and digest checks are tested but not formally verified."
+  ],
+  "TCB": [
+    "Lean 4.36.0 kernel and standard axioms propext, Classical.choice, Quot.sound.",
+    "Rails.PolicyExpression, Rails.PolicyExpressionTyping, Rails.PolicyTranslation, and Rails.PolicyCertificate definitions used to state the theorems.",
+    "Ruby JSON schema decoder, Ripper-based RubyReadback, and PolicyExpressionBackends.to_ruby are tested but not formally verified.",
+    "MRI Ruby 4.0.10 runtime and the generated Ruby parser are outside the Lean theorem.",
+    "External proof checking delegated to issue #179 is not implemented or claimed here."
+  ],
+  "test_counts": {
+    "new_policy_composition": {
+      "runs": 8,
+      "assertions": 184,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "related_regressions": {
+      "runs": 157,
+      "assertions": 1162,
+      "failures": 0,
+      "errors": 0,
+      "skips": 3,
+      "skip_note": "3 skips are pre-existing external-tool-dependent tests in test/policy_expression_backends_test.rb; they are not counted as AXON-02 acceptance evidence."
+    },
+    "lean_kernel_audit": {
+      "user_written_theorems": 1504,
+      "compiler_generated_lemmas": 9053,
+      "disallowed_axioms": 0,
+      "user_axioms": 0
+    }
+  },
+  "native_observations": {
+    "positive_two_stage_path": {
+      "expression": "not(not(a)) and b",
+      "types": {
+        "a": "bool",
+        "b": "bool"
+      },
+      "ruby_checker_status": "accepted",
+      "relation_direction": "equiv",
+      "reverse_proved": true,
+      "intermediate_ast": {
+        "kind": "and",
+        "left": {
+          "kind": "var",
+          "name": "a"
+        },
+        "right": {
+          "kind": "var",
+          "name": "b"
+        }
+      },
+      "stage1_input_sha256": "e6887ecb30583e7687b674762e66e81a8152bb69c48aa2161469f1431e01ae35",
+      "stage1_output_sha256": "efe6462d089cf496917a7cd172bc659d2290adaf7c1458bed9eb3ec85450edce",
+      "stage2_input_sha256": "efe6462d089cf496917a7cd172bc659d2290adaf7c1458bed9eb3ec85450edce",
+      "stage2_output_sha256": "efe6462d089cf496917a7cd172bc659d2290adaf7c1458bed9eb3ec85450edce",
+      "observation_pairs": [
+        {
+          "source": "policy_ir.bool.value",
+          "target": "ruby_ast.bool.value"
+        },
+        {
+          "source": "policy_ir.bool.definedness",
+          "target": "ruby_ast.bool.definedness"
+        }
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transitive_theorems": [
+        "Rails.PolicyComposition.normalize_evalBool",
+        "Rails.PolicyCertificate.check_sound_eq"
+      ],
+      "transitive_assumptions_count": 4,
+      "transitive_external_dependencies": [
+        "Lean 4 kernel (toolchain dependency)",
+        "MRI Ruby runtime (not proved)",
+        "PolicyExpressionBackends.to_ruby and Ripper RubyReadback (structurally bound, not proved)",
+        "Rails.PolicyCertificate.check_sound_eq (AXON-01 certificate checker)",
+        "Rails.PolicyExpression.evalBool (canonical evaluator definition)"
+      ],
+      "lean_kernel_status": "checked",
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "guarantee": "ast_evaluators_only",
+      "machine_guarantee": false
+    },
+    "one_way_refinement_path": {
+      "expression": "a and b",
+      "stage2_direction": "forward_refinement",
+      "ruby_checker_status": "accepted",
+      "composite_relation_direction": "forward_refinement",
+      "reverse_proved": false,
+      "stage2_theorem": "Rails.PolicyComposition.check_sound_forward",
+      "mislabeled_as_equiv_status": "rejected",
+      "mislabeled_as_equiv_reason": "reverse_refinement_as_equiv"
+    },
+    "invalidation_check": {
+      "bundle_evidence_ids": [
+        "policy_ir_normalize_evidence",
+        "ruby_ast_convert_evidence",
+        "policy_path_composition_evidence",
+        "independent_branch_evidence"
+      ],
+      "changed_intermediate_artifact": "policy_ir_normalized",
+      "invalidated": [
+        "policy_ir_normalize_evidence",
+        "ruby_ast_convert_evidence",
+        "policy_path_composition_evidence"
+      ],
+      "reusable": [
+        "independent_branch_evidence"
+      ],
+      "changed_original_input_invalidated": [
+        "policy_ir_normalize_evidence",
+        "policy_path_composition_evidence"
+      ],
+      "changed_original_input_reusable": [
+        "independent_branch_evidence",
+        "ruby_ast_convert_evidence"
+      ]
+    }
+  },
+  "counterexamples": [
+    {
+      "id": "different_intermediate_ast_with_individually_valid_stages",
+      "stage1_input": "not(not(a)) and b",
+      "stage1_normalized": "a and b",
+      "stage2_input": "a or b",
+      "expected": "rejected",
+      "observed_reason": "intermediate_digest_mismatch",
+      "note": "Both stages pass check_stage! independently, but the combined path is rejected."
+    },
+    {
+      "id": "observation_item_dropped",
+      "mutation": "remove policy_ir.bool.definedness from stage 2 observation map",
+      "expected": "rejected",
+      "observed_reason": "observation_dropped"
+    },
+    {
+      "id": "finite_tests_only_path",
+      "mutation": "set stage 2 proof basis to finite_tests and add finite_observations fields",
+      "expected": "rejected",
+      "observed_reason": "finite_evidence_only / unexpected_field"
+    },
+    {
+      "id": "reverse_refinement_as_equiv",
+      "mutation": "declare stage 2 equiv while keeping one-way check_sound_forward theorem",
+      "expected": "rejected",
+      "observed_reason": "reverse_refinement_as_equiv"
+    },
+    {
+      "id": "fake_success_flag",
+      "mutation": "add status=proved to composition document",
+      "expected": "rejected",
+      "observed_reason": "fake_success_flag"
+    },
+    {
+      "id": "semantics_version_mismatch",
+      "mutation": "change stage 1 target semantics version to stale.v0",
+      "expected": "rejected",
+      "observed_reason": "semantics_version_mismatch"
+    },
+    {
+      "id": "digest_mismatch",
+      "mutation": "change stage 1 input_sha256 to 64 zeroes",
+      "expected": "rejected",
+      "observed_reason": "input_digest_mismatch"
+    },
+    {
+      "id": "unsupported_syntax",
+      "mutation": "build path for comparison expression a == b",
+      "expected": "rejected",
+      "observed_reason": "unsupported_syntax"
+    },
+    {
+      "id": "unknown_artifact_invalidation",
+      "mutation": "invalidate evidence bundle with changed artifact 'missing'",
+      "expected": "rejected",
+      "observed_reason": "unknown_artifact"
+    },
+    {
+      "id": "missing_precondition_bridge",
+      "lean_example": "stage1 n=0 -> n=0, stage2 n=1 -> n=1",
+      "expected": "not derivable without bridge",
+      "observed": "Rails.PolicyComposition.unresolved_without_precondition_bridge kernel-checked"
+    }
+  ],
+  "criteria": {
+    "AXON-02.C1": {
+      "status": "tested",
+      "expected": "Each path records pre/postconditions, semantics version, observation map, relation direction, and input/output digests, independently checked without calling generators.",
+      "observed": "lib/rails_formal/policy_composition.rb defines strict stage/path schemas and independent checks; test_c1_stage_and_composition_records_contracts_digests_direction_and_observations blocks generator calls and test_c1_unsupported_syntax_and_forged_fields_are_rejected pass.",
+      "evidence": [
+        "lib/rails_formal/policy_composition.rb",
+        "test/policy_composition_test.rb",
+        "Rails/PolicyComposition.lean"
+      ],
+      "unproven_or_out_of_scope": [
+        "Only the Boolean var/lit/not/short-circuit-and/or fragment is accepted."
+      ]
+    },
+    "AXON-02.C2": {
+      "status": "proved_under_contract",
+      "test_status": "tested",
+      "expected": "Lean proves equivalence and one-way refinement composition conditions, leaves missing precondition bridge unresolved, and does not treat reverse refinement as equivalence.",
+      "observed": "normalize_evalBool, compose_forward, compose_equiv, compose_equiv_forward, compose_forward_equiv, composeDirection_eq_equiv_iff, forward_refinement_is_not_equivalent, unresolved_without_precondition_bridge, composeObservationMap_covers, composeObservationMap_none_of_dropped, check_sound_forward, composite_sound, and composite_sound_eq are kernel-checked; test_c2_lean_kernel_proves_composition_direction_and_observation_theorems passes with standard axioms only.",
+      "evidence": [
+        "Rails/PolicyComposition.lean",
+        "test/policy_composition_test.rb",
+        "rails_formal/evidence/axon_02_g1.json"
+      ],
+      "unproven_or_out_of_scope": [
+        "Exception/nontermination semantics of Ruby/other hosts are not modeled.",
+        "The theorem does not establish printer, readback, parser, or MRI correctness."
+      ]
+    },
+    "AXON-02.C3": {
+      "status": "tested",
+      "expected": "Reject combinations of individually valid proofs with different intermediate ASTs, observation item drops, and finite-test-only path mixing.",
+      "observed": "test_c3_two_valid_stages_with_different_intermediate_ast_are_rejected, test_c3_observation_drop_and_finite_test_only_evidence_are_rejected, and test_c3_reverse_refinement_are_propagated_and_never_promoted_to_equiv pass with reasons intermediate_digest_mismatch, observation_dropped, finite_evidence_only, unexpected_field, and reverse_refinement_as_equiv.",
+      "evidence": [
+        "lib/rails_formal/policy_composition.rb",
+        "test/policy_composition_test.rb",
+        "Rails/PolicyComposition.lean"
+      ],
+      "unproven_or_out_of_scope": [
+        "Finite observation rows and self-reported status fields are never accepted as proof evidence."
+      ]
+    },
+    "AXON-02.C4": {
+      "status": "tested",
+      "expected": "Propagate transitive assumptions, axioms, and external dependencies; invalidate affected evidence after intermediate artifact change while reusing independent branches.",
+      "observed": "Composite check reports unioned transitive axioms/assumptions/external_dependencies; test_c4_invalidation_on_intermediate_artifact_and_reuse_of_independent_branch verifies intermediate change invalidates normalize, convert, and composition evidence while independent_branch_evidence remains reusable; input change invalidates normalize+composition while convert+independent remain reusable.",
+      "evidence": [
+        "lib/rails_formal/policy_composition.rb",
+        "test/policy_composition_test.rb",
+        "rails_formal/evidence/axon_02_g1.json"
+      ],
+      "unproven_or_out_of_scope": [
+        "External proof checker integration is delegated to issue #179 and is not performed."
+      ]
+    },
+    "AXON-02.G1": {
+      "status": "recorded",
+      "expected": "Record per-condition target commit, clean checkout reproduction commands, expected and actual results, evidence, unguaranteed scope, and independent review status.",
+      "observed": "Per-criterion evidence, hashes, commands, results, counterexamples, and trust boundaries are recorded in this file; CI and scripts/verify_all.sh include Rails.PolicyComposition build and test/policy_composition_test.rb.",
+      "clean_checkout_reproduction": {
+        "status": "not_run",
+        "reason": "The requested work is intentionally left uncommitted (no commit/push requested). A clean checkout of the base commit would not contain these working-tree changes.",
+        "commands_after_commit": [
+          "lake build --wfail Rails.PolicyComposition",
+          "lake build --wfail Rails",
+          "lake env lean test/verify_proofs.lean",
+          "ruby -w test/policy_composition_test.rb",
+          "ruby -w test/policy_certificate_test.rb",
+          "ruby -w test/policy_expression_test.rb",
+          "ruby -w test/policy_expression_typing_test.rb",
+          "ruby -w test/policy_expression_translation_validation_test.rb",
+          "ruby -w test/policy_expression_backends_test.rb",
+          "ruby -w test/policy_expression_lean_test.rb",
+          "ruby -w test/policy_expression_lean_semantics_test.rb",
+          "ruby -w test/verification_manifest_test.rb",
+          "bash -n scripts/verify_all.sh"
+        ]
+      },
+      "independent_review": {
+        "status": "not_run",
+        "required": true,
+        "reason": "Independent reviewer was not available in this session; Issue #84 Close gate is not claimed."
+      },
+      "ci_and_verify_all_integration": {
+        "files": [
+          ".github/workflows/lean_action_ci.yml",
+          "scripts/verify_all.sh"
+        ],
+        "added": [
+          "lake build --wfail Rails.PolicyComposition",
+          "ruby -w test/policy_composition_test.rb"
+        ],
+        "shell_syntax_check": "bash -n scripts/verify_all.sh exit 0",
+        "full_verify_all": "not_run"
+      },
+      "unproven_or_out_of_scope": [
+        "Clean checkout reproduction at the committed target is pending a commit.",
+        "Independent review is pending.",
+        "Full scripts/verify_all.sh and hosted CI were not executed in this session.",
+        "External proof checking is delegated to issue #179."
+      ]
+    }
+  },
+  "status": "recorded_pending_clean_checkout_commit_and_independent_review",
+  "reason": "AXON-02.C1-C4 are implemented and tested locally with 8/8 new tests and related regressions green; AXON-02.G1 evidence records executed results, counterexamples, hashes, trust boundaries, and explicit not_run items for uncommitted clean checkout and independent review."
+}

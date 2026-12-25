@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "pre_state": { "used": 0, "total": 2 },
+  "pre_state_baseline": { "used": 0, "total": 2 },
+  "observed_events": ["request_read", "transaction_begin", "request_update", "transaction_commit"],
+  "unobserved_events": ["request_read", "transaction_begin", "request_update", "transaction_commit"],
+  "post_state": { "used": 1, "total": 2 },
+  "post_state_baseline": { "used": 1, "total": 2 },
+  "expected": ["request_read", "transaction_begin", "request_update", "transaction_commit"],
+  "reproducible": true
+}

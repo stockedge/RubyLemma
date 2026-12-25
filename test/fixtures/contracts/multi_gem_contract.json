@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "workflow": "approval_with_mixed_gems",
+  "translation_scope": {
+    "included": ["ApprovalWorkflow#approve", "NativeAuth.allowed?", "CDigest.fixture_digest", "PolicyGuard.check?"],
+    "excluded": ["Gem internal implementations", "Rails middleware", "Database internals"]
+  },
+  "observation_scope": {
+    "observed_state": ["applicant", "approvedBy"],
+    "observed_operations": ["approve", "NativeAuth.allowed?", "PolicyGuard.check?"],
+    "out_of_scope": ["C memory safety beyond the declared FFI boundary", "network/clock/job side effects"]
+  },
+  "declared_unsupported": [
+    { "gem": "rack", "reason": "Framework boundary; no business predicate is assumed." }
+  ],
+  "revalidation": {
+    "expected_versions": {
+      "CDigest": "2.0.1",
+      "NativeAuth": "1.2.3",
+      "PolicyGuard": "0.9.0",
+      "rack": "2.2.8"
+    },
+    "checked_at": "2026-12-10T00:00:00Z"
+  },
+  "dependencies": [
+    {
+      "id": "dep:native_auth_allowed",
+      "gem": "NativeAuth",
+      "version": "1.2.3",
+      "operation": "NativeAuth.allowed?",
+      "native_calls": ["NativeAuth.allowed?"],
+      "source_paths": ["test/fixtures/contracts/native_auth_source.rb"],
+      "language": "rust",
+      "return_domain": "bool",
+      "effect_frame": "pure_return_only",
+      "effect_contract": {
+        "normal": { "description": "returns a boolean authorization decision", "return": "bool" },
+        "exceptions": [],
+        "side_effects": [],
+        "nondeterminism": { "present": false, "sources": [] },
+        "callbacks": [],
+        "thread_safety": "stateless"
+      },
+      "contract": {
+        "status": "tested",
+        "predicate_quint": "allowed implies actor != applicant",
+        "proof_ref": null,
+        "evidence_refs": ["rspec:native_auth_forbids_self_approval"]
+      }
+    },
+    {
+      "id": "dep:c_digest",
+      "gem": "CDigest",
+      "version": "2.0.1",
+      "operation": "fixture_digest",
+      "native_calls": ["fixture_digest"],
+      "source_paths": ["test/fixtures/contracts/c_digest_stub.c"],
+      "language": "c",
+      "return_domain": "int_range",
+      "effect_frame": "pure_return_only",
+      "effect_contract": {
+        "normal": { "description": "returns a deterministic 32-bit hash", "return": "int_range" },
+        "exceptions": [],
+        "side_effects": [],
+        "nondeterminism": { "present": false, "sources": [] },
+        "callbacks": [],
+        "thread_safety": "reentrant"
+      },
+      "contract": {
+        "status": "tested",
+        "predicate_quint": null,
+        "proof_ref": "cbmc:fixture_digest",
+        "evidence_refs": ["cbmc:fixture_digest"]
+      }
+    },
+    {
+      "id": "dep:policy_guard",
+      "gem": "PolicyGuard",
+      "version": "0.9.0",
+      "operation": "PolicyGuard.check?",
+      "native_calls": [],
+      "source_paths": ["test/fixtures/contracts/policy_guard_source.rb"],
+      "language": "ruby",
+      "return_domain": "bool",
+      "effect_frame": "may_raise",
+      "effect_contract": {
+        "normal": { "description": "returns whether the actor role satisfies the required role", "return": "bool" },
+        "exceptions": [
+          { "class": "ArgumentError", "condition": "actor_role is empty", "state_effect": "none" }
+        ],
+        "side_effects": [],
+        "nondeterminism": { "present": false, "sources": [] },
+        "callbacks": [],
+        "thread_safety": "stateless"
+      },
+      "contract": {
+        "status": "tested",
+        "predicate_quint": null,
+        "proof_ref": null,
+        "evidence_refs": ["contract_test:policy_guard"],
+        "contract_tests": [
+          {
+            "id": "policy-guard-check",
+            "kind": "rspec",
+            "path": "test/fixtures/contracts/policy_guard_contract_test.txt",
+            "sha256": "dca010a9e47bff1730303f42d77a751eb7ad203631ca3092407ed72844c697c4",
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  ]
+}

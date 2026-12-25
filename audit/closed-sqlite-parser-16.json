@@ -1,0 +1,16 @@
+{
+  "issues": [
+    16
+  ],
+  "checkout": "be154572f08378f5c9d742db2fe466ed430be984",
+  "date": "2026-12-14",
+  "closure_verified": false,
+  "command": "ruby -rbundler/setup -Itest test/rails_formal_test.rb -n /sqlite_relational/ --seed 2004",
+  "environment": "Windows Ruby 3.4 frozen rails_example/Gemfile, Node SQLite 3.53.1",
+  "assertions": 39,
+  "failures": 0,
+  "sqlite_queries": 7,
+  "constraint_errors": 3,
+  "lean": "RelationalSqlRefinement source with prebuilt imports accepted SELECT_EMPLOYEE|1 and rejected seven unsupported strings. This tests the command parser, not a general SQL parser.",
+  "postgresql": "blocked_external: RAILS_FORMAL_POSTGRES_DSN unset. No fresh PostgreSQL evidence."
+}

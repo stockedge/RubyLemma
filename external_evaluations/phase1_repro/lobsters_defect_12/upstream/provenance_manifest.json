@@ -1,0 +1,24 @@
+{
+  "repository": "lobsters/lobsters",
+  "before_commit": "0cd9f1798bea3a25687b815d266861e9ef4a6745",
+  "after_commit": "7b2de89fe0ba4a40c39d722c97140712bca73640",
+  "license_file_git_blob_sha": "1e864e13e9746645e92860f455f12c363460fb8a",
+  "license_file_sha256": "78ccbc4bf0878a34c891b49020e83f3501e98ac3c96146faf39f6de0cbb36752",
+  "license_spdx_verified": "BSD-3-Clause",
+  "upstream_activerecord_version": "8.1.4.1",
+  "upstream_production_db": "SQLite",
+  "upstream_keystores_schema_excerpt": "create_table \"keystores\", force: :cascade do |t|\n    t.string \"key\", limit: 50, default: \"\", null: false\n    t.bigint \"value\"\n    t.index [\"key\"], name: \"key\", unique: true\n  end",
+  "gemfile_lock_git_blob_sha": "40483161042d283d1b25eb4d9d009e9994708dac",
+  "schema_rb_git_blob_sha": "45c5daae3e39acd49e8777443b3a706505af403d",
+  "readme_git_blob_sha": "e77bdea93945517d6a0d4458068863c302c5d526",
+  "before_source": {
+    "file": "upstream/keystore_before.rb",
+    "git_blob_sha": "b91f99529a69d87f75660fc4ea7ee5439574cfd8",
+    "sha256": "73cf88b37af2bda91444d9c6186851bddf7577c239572d0d8d419b7dc1bb9fba"
+  },
+  "after_source": {
+    "file": "upstream/keystore_after.rb",
+    "git_blob_sha": "c664aa581421d3e22e0f3a2d6b5bcd08da503b54",
+    "sha256": "448650e9e0d60a4df09b4997b019f54d36786c471c7b121b4c8a6fa92c4323e6"
+  }
+}

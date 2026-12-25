@@ -1,0 +1,87 @@
+{
+  "repository": "stockedge/lean-ruby-transpiler",
+  "issue_snapshot": "audit/github-issues-2026-12-13.json",
+  "checkout": "97494a1a40577ed7765fba4502776c86e18ee56f",
+  "platform": "Windows x64",
+  "scope": "Local replays. Finite examples support only the tested subsets. No closure or hosted pass inferred.",
+  "lean": {
+    "version": "4.36.0",
+    "environment": "LEAN_NUM_THREADS=1",
+    "commands": [
+      "lake build --wfail Rails",
+      "lake build --wfail LeanRuby LeanRuby.ProofAudit Examples Rails ImportedExamples ML50",
+      "lake env lean test/verify_proofs.lean"
+    ],
+    "axiom_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "user_theorems": 1095,
+    "generated_lemmas": 6881,
+    "limits": "Counts cover the full imported environment. The parallel build hit file read errors under memory pressure. The serial build and audit completed."
+  },
+  "issues": [
+    {
+      "number": 6,
+      "tests": [
+        "ruby test/policy_expression_test.rb",
+        "ruby test/policy_expression_typing_test.rb",
+        "ruby test/policy_expression_backends_test.rb",
+        "ruby test/policy_expression_lean_semantics_test.rb",
+        "ruby test/policy_expression_translation_validation_test.rb"
+      ],
+      "tools": {
+        "QUINT_BIN": "0.35.0",
+        "Z3_BIN": "4.15.4",
+        "CVC5_BIN": "1.5.0"
+      },
+      "runs": 109,
+      "assertions": 780,
+      "skips": 0,
+      "failures": 0,
+      "errors": 0,
+      "prerequisite": "lake build --wfail Rails.PolicyTranslation",
+      "theorems": [
+        "Rails.PolicyExpression.eval_type_sound",
+        "Rails.PolicyExpression.evalBool_total_of_wellTyped",
+        "Rails.PolicyExpression.wellTyped_never_none"
+      ],
+      "limits": "Totality depends on well-typed expressions and compatible environments. Differential and mutation results do not prove general backend correctness."
+    },
+    {
+      "number": 12,
+      "command": "ruby -w test/evidence_audit_test.rb",
+      "runs": 20,
+      "assertions": 211,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "runtime": {
+        "test_commit": "5dea9e1",
+        "command": "BUNDLE_GEMFILE=rails_example/Gemfile bundle _2.4.19_ exec rspec test/rspec_matcher_runtime_spec.rb",
+        "rubies": [
+          "3.2.11",
+          "3.3.14",
+          "3.4.13",
+          "4.0.10"
+        ],
+        "examples_per_leg": 5,
+        "failures": 0,
+        "negative_control": "Expected 201, observed 409. Checked the actual RSpec failure and the extracted expected literal and observation expression."
+      },
+      "theorems": [
+        "Rails.RSpecMatcherSemantics.compile_sound",
+        "Rails.RSpecMatcherSemantics.compileScenario_sound"
+      ],
+      "limits": "The Lean model starts at the supported assertion IR. Runtime checks cover selected RSpec cases. They do not establish arbitrary Ruby or Minitest extraction correctness.",
+      "minitest_commit": "516804de1a4da7cdf36301d1fe566a97c2af563a",
+      "negative_controls": [
+        "failing equality preserves expected and actual operands",
+        "two exception classes with optional message",
+        "dynamic class and missing block unsupported",
+        "operator message excluded from RHS"
+      ]
+    }
+  ]
+}

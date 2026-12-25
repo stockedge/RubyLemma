@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/workflow-normative-input-v1.schema.json",
+  "title": "Rails Formal workflow normative requirement input",
+  "type": "object",
+  "required": ["normative"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "type": "string", "minLength": 1 },
+    "normative": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "domains": { "type": "object" },
+    "previous_normative": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,167 @@
+{
+  "checkout": "9c821b11ffa7ce15103c8c9e3d2177da73cb8127",
+  "issues": [
+    35,
+    63
+  ],
+  "closure_verified": false,
+  "scope": "Unsigned local reruns of commands referenced by closed issue evidence. Criterion links describe historical usage only.",
+  "runs": [
+    {
+      "input": "test/replay_quint_trace_test.rb",
+      "input_sha256": "c281ae2e80c2d1068aca6400d9797c6b67f0afeb9b9caeadf95480af422f1ec4",
+      "dependencies": {
+        "lib/rails_formal/policy_expression.rb": "fd270750076716cf7a4da2e6461546a0bc26e0af81637c2bddcbd98475e8e66e",
+        "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+        "lib/rails_formal/proof_carrying.rb": "b95901a50de62f03dd1d1caf8427ec9fc8ca48fe7751703563daaa78f10b443f",
+        "lib/rails_formal/rails_itf_plan.rb": "bf76097068f5119308dbf1c39bc58ddd35b0765ca87c707907c9cbe42776f131",
+        "lib/rails_formal/replay_evidence.rb": "d1aa723b06c34c0222bf7d36fe9e08908c7842826b3c8d29ef689615d19198ff",
+        "lib/rails_formal/semantic_diff.rb": "b3dac833ccf2efa048a859a23d1fe0c360ca5c17a78ecf0828962417101c9104",
+        "lib/rails_formal/spec_views.rb": "b6578e914cf586b8f36c5acba89d9c2269224e98b77dbe47da89399d07dd3b7a",
+        "lib/rails_formal/trusted_approval.rb": "6ce432b056062f753e4dd788ccc8e0915305ae7bc55c6efcba85aa742c9dc953",
+        "rails_example/test/run_stateful_pbt.rb": "6d13caf2e0b164aaac80d622aaef8cbdcece41dfb57f67246b530d6a77a994d0",
+        "rails_example/test/run_stateful_sequence.rb": "9e20cb4d0706e7a8f41103e7d3c01b334b3b05c35e49873683b9686fdda07a74",
+        "test/fixtures/spec_views/leave_itf.json": "23c2ab49ac1717dbdce004d3bc02c888865a4a70456acd3179ab7b9370ff6157",
+        "test/fixtures/spec_views/trace.json": "298a5398398d5cd3b144dcf9687569668f931dc6b11cb34f3ff29fe65da7b75d",
+        "tools/replay_quint_trace.rb": "a52c94b7826b8e29a851b21529b3a86d6a9c46a8741a3ddacc83b2fee12d43de",
+        "tools/assurance_run.rb": "327d833fe87072634c2920d35fd99ca9be8636d5fe861b52eb6fbf49c7c7bdd2",
+        "tools/assurance_gate_matrix.rb": "bdfbd19cdb769e2beb0ed7e101b0b06c33d38cb8026f669f2a06eb7e78030cb6",
+        "rails_example/test/stateful_rails_harness.rb": "5eff4694b366adc166c0787c897e1c9aae10f2c1de4561cf51e312ca3b50ee60",
+        "test/fixtures/regressions/rails_stateful_pbt.json": "ac26e21bdfab402077a44ef63938c522eb6bd6c415042d1970ac65a17f7a4f1a",
+        "rails_example/Gemfile.lock": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6"
+      },
+      "argv": [
+        "C:/Ruby34-x64/bin/ruby.exe",
+        "-w",
+        "test/replay_quint_trace_test.rb"
+      ],
+      "toolchain": {
+        "ruby": "3.4.13",
+        "platform": "x64-mingw-ucrt",
+        "lean": "leanprover/lean4:v4.36.0"
+      },
+      "probed_tool_versions": {
+        "quint": "0.35.0",
+        "quint_wsl": "0.35.0"
+      },
+      "started_at": "2026-12-14T05:38:36Z",
+      "finished_at": "2026-12-14T05:39:17Z",
+      "stdout_sha256": "a3dac40ade686fbd5bb12977d660098241977d8aad1b032257d126c40b483ab0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 9,
+        "assertions": 143,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "exit_code": 0,
+      "dirty_worktree": false,
+      "inputs_unchanged": true,
+      "seed": 18380,
+      "references": [
+        {
+          "issue": 35,
+          "id": "E35-2",
+          "criteria": [
+            "35.C2",
+            "35.R1",
+            "35.R2",
+            "35.R3",
+            "35.R5"
+          ]
+        },
+        {
+          "issue": 35,
+          "id": "E35-G3-replay-quint-trace",
+          "criteria": [
+            "35.G3"
+          ]
+        },
+        {
+          "issue": 63,
+          "id": "E63-R-replay",
+          "criteria": [
+            "63.R5"
+          ]
+        }
+      ]
+    },
+    {
+      "input": "test/stateful_harness_test.rb",
+      "input_sha256": "e16320a1b325f970383e8fb18b9162257071eb47f80a7fc5d7bf7e28a18f8366",
+      "dependencies": {
+        "lib/rails_formal/stateful_harness.rb": "d0545381a33cc8023c5a764e3bed2815268d902e69396470b492d2b354557e52",
+        "tools/assurance_run.rb": "327d833fe87072634c2920d35fd99ca9be8636d5fe861b52eb6fbf49c7c7bdd2",
+        "tools/assurance_gate_matrix.rb": "bdfbd19cdb769e2beb0ed7e101b0b06c33d38cb8026f669f2a06eb7e78030cb6",
+        "rails_example/test/stateful_rails_harness.rb": "5eff4694b366adc166c0787c897e1c9aae10f2c1de4561cf51e312ca3b50ee60",
+        "rails_example/test/run_stateful_sequence.rb": "9e20cb4d0706e7a8f41103e7d3c01b334b3b05c35e49873683b9686fdda07a74",
+        "rails_example/test/run_stateful_pbt.rb": "6d13caf2e0b164aaac80d622aaef8cbdcece41dfb57f67246b530d6a77a994d0",
+        "test/fixtures/regressions/rails_stateful_pbt.json": "ac26e21bdfab402077a44ef63938c522eb6bd6c415042d1970ac65a17f7a4f1a",
+        "rails_example/Gemfile.lock": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6"
+      },
+      "argv": [
+        "C:/Ruby34-x64/bin/ruby.exe",
+        "-w",
+        "test/stateful_harness_test.rb"
+      ],
+      "toolchain": {
+        "ruby": "3.4.13",
+        "platform": "x64-mingw-ucrt",
+        "lean": "leanprover/lean4:v4.36.0"
+      },
+      "probed_tool_versions": {
+        "quint": "0.35.0",
+        "quint_wsl": "0.35.0"
+      },
+      "started_at": "2026-12-14T05:38:31Z",
+      "finished_at": "2026-12-14T05:38:33Z",
+      "stdout_sha256": "104a2a47259d995bf7e3579dd1db1a0c961199ffe5526a7b058e85c54bf37878",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 34,
+        "assertions": 663,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "exit_code": 0,
+      "dirty_worktree": false,
+      "inputs_unchanged": true,
+      "seed": 18192,
+      "references": [
+        {
+          "issue": 35,
+          "id": "E35-1",
+          "criteria": [
+            "35.C1",
+            "35.C3",
+            "35.C4",
+            "35.R1",
+            "35.R2",
+            "35.R3",
+            "35.R4"
+          ]
+        },
+        {
+          "issue": 35,
+          "id": "E35-G3-stateful-harness",
+          "criteria": [
+            "35.G3"
+          ]
+        },
+        {
+          "issue": 63,
+          "id": "E63-G3-stateful-harness",
+          "criteria": [
+            "63.G3"
+          ]
+        }
+      ]
+    }
+  ]
+}

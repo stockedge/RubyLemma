@@ -1,0 +1,1133 @@
+{
+  "commit": "0e935fe41b3798f39c722a5582c87d581073920a",
+  "criteria": [
+    "95.C1",
+    "95.C2",
+    "95.C3",
+    "95.C4"
+  ],
+  "scope": "native differential and SDK fee arithmetic",
+  "language_differences": [
+    {
+      "profile": "ruby_4",
+      "fixture": "ruby_4.rb",
+      "sha256": "5b3f623da49c5d14e24c458a010192dbf2de417511ed5c5a2316cc67bcc3b663",
+      "commands": [
+        {
+          "command": [
+            "ruby.exe",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "6e97ccf1559f427b69b6a0af1ef1532449128a89e02cabaac0f331e7e0b9a371",
+          "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+        },
+        {
+          "command": [
+            "ruby.exe",
+            "<fixtures>/ruby_4.rb"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "d834ae7efa77b33a9a4ce5d5af2d040e439987d084bf41fb3581d9e5bca32df6"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": 9223372036854775808,
+          "native": 9223372036854775808,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched",
+      "bool_plus_one": {
+        "source": "puts(true + 1)",
+        "command": 34,
+        "observation": "bool.rb:1:in '<main>': undefined method '+' for true (NoMethodError)"
+      }
+    },
+    {
+      "profile": "python_3_12",
+      "fixture": "python_3_12.py",
+      "sha256": "d9e34b0831a319e43fb0880714ce412fde82c95a9d60184fb0c21320a2ab74ca",
+      "commands": [
+        {
+          "command": [
+            "python.exe",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412",
+          "version": "Python 3.12.10"
+        },
+        {
+          "command": [
+            "python.exe",
+            "<fixtures>/python_3_12.py"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e2af67a3104dc116bd71cfad63a7bc769f0d2036e18b24260fd769635be6da85"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -2,
+          "native": -2,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": 9223372036854775808,
+          "native": 9223372036854775808,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched",
+      "bool_plus_one": {
+        "source": "print(True + 1)",
+        "command": 35,
+        "observation": "2"
+      }
+    },
+    {
+      "profile": "go_1_22",
+      "fixture": "go_1_22.go",
+      "sha256": "fdce2387fea50b20ddb60863a0c58d32148fb1bad8227e76defdf1459d10367f",
+      "commands": [
+        {
+          "command": [
+            "go90.cmd",
+            "version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "6842675cb864cbdf2e18eb52c340d2f9344dafb9db7d8eceea4fe555d15a27bb",
+          "version": "go version go1.22.12 linux/amd64"
+        },
+        {
+          "command": [
+            "go90.cmd",
+            "run",
+            "<fixtures>/go_1_22.go"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "b436cdd3e913731b60f578e8ef96549d7677b6f9bee50b200daf2bf4e5c8c408"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1,
+          "native": -1,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "div_by_zero",
+          "native": "div_by_zero",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": -9223372036854775808,
+          "native": -9223372036854775808,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched",
+      "bool_plus_one": {
+        "source": "package main\nfunc main(){ _ = true + 1 }",
+        "command": 36,
+        "observation": "./bool.go:2:18: invalid operation: true + 1 (mismatched types untyped bool and untyped int)"
+      }
+    },
+    {
+      "profile": "typescript_5",
+      "fixture": "typescript_5.ts",
+      "sha256": "77ee3b22ef0d98e61ad62168236776ff30fb3b864c29a5d3a7075d27e65f5290",
+      "commands": [
+        {
+          "command": [
+            "node",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "8f9258d5e9da5443c42966a661aee09292b49d1c64e718dcc5f72976500bac48",
+          "version": "v24.18.0"
+        },
+        {
+          "command": [
+            "node",
+            "tsc",
+            "--version"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "4985b444236c5acdb5b850e5d754975e130eed5b033c53f201cdf471e83d7f13",
+          "version": "Version 5.9.3"
+        },
+        {
+          "command": [
+            "node",
+            "tsc",
+            "--target",
+            "ES2022",
+            "--strict",
+            "--outDir",
+            "<tmp>",
+            "<fixtures>/typescript_5.ts"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "node",
+            "<tmp>/typescript_5.js"
+          ],
+          "status": "ok",
+          "exit_code": 0,
+          "stdout_sha256": "87357b11041a9f8addcd566141fb8c7d9e84c0f04a538690c9c54b5be6683615"
+        }
+      ],
+      "checks": {
+        "neg_lhs": {
+          "model": -1.5,
+          "native": -1.5,
+          "match": true,
+          "guard_only": false
+        },
+        "neg_rhs": {
+          "model": -1.5,
+          "native": -1.5,
+          "match": true,
+          "guard_only": false
+        },
+        "zero": {
+          "model": "Infinity",
+          "native": "Infinity",
+          "match": true,
+          "guard_only": false
+        },
+        "max_plus_one": {
+          "model": 9007199254740992,
+          "native": 9007199254740992,
+          "match": true,
+          "guard_only": false
+        },
+        "null": {
+          "model": null,
+          "native": null,
+          "match": true,
+          "guard_only": false
+        },
+        "short_circuit": {
+          "model": [
+            false,
+            0
+          ],
+          "native": [
+            false,
+            0
+          ],
+          "match": true,
+          "guard_only": false
+        },
+        "unicode": {
+          "model": "猫🙂",
+          "native": "猫🙂",
+          "match": true,
+          "guard_only": false
+        }
+      },
+      "status": "matched",
+      "bool_plus_one": {
+        "source": "const result = true + 1;",
+        "command": 37,
+        "observation": "bool.ts(1,16): error TS2365: Operator '+' cannot be applied to types 'boolean' and 'number'."
+      }
+    }
+  ],
+  "sdk_contract": {
+    "sdk": "1.0.0",
+    "protocol": 1,
+    "result": "ml50.sdk-result/1",
+    "ir": "ml50.ir/1",
+    "lir": "ml50.lir/1",
+    "adapter": "1.0.0"
+  },
+  "fee_roundtrips": [
+    {
+      "language": "ruby",
+      "profile": "ruby-subset/1",
+      "original": {
+        "source_sha256": "a93e4b14727cc7765adf6ff56eb5ea300f6276132e00e3c5720de22cef33aaaa",
+        "emitted_sha256": "bb584a431e8ee2a380177dd46335f2447b4c662df69c32e018feb6a209a2bb6d",
+        "execution": {
+          "status": "ok",
+          "steps": 12,
+          "value": 53,
+          "value_kind": "integer"
+        },
+        "runtime": {
+          "name": "ruby",
+          "version": "4.0.10"
+        },
+        "lir_sha256": "b7d7a5633cb16449660a55cde30ed8fca1a739aaba4996aa520b1676361e6a48"
+      },
+      "roundtrip": {
+        "source_sha256": "bb584a431e8ee2a380177dd46335f2447b4c662df69c32e018feb6a209a2bb6d",
+        "emitted_sha256": "bb584a431e8ee2a380177dd46335f2447b4c662df69c32e018feb6a209a2bb6d",
+        "execution": {
+          "status": "ok",
+          "steps": 12,
+          "value": 53,
+          "value_kind": "integer"
+        },
+        "runtime": {
+          "name": "ruby",
+          "version": "4.0.10"
+        },
+        "lir_sha256": "b7d7a5633cb16449660a55cde30ed8fca1a739aaba4996aa520b1676361e6a48"
+      },
+      "harness_sha256": "145aaab88a4f8ced81e0b41f6f0dd7b8b928264bb5b02aa5570bd5a7a98fb521",
+      "comparisons": 2000
+    },
+    {
+      "language": "python",
+      "profile": "python-subset/1",
+      "original": {
+        "source_sha256": "4bf43b8e2126a4b0fa8d5a936f2fc144b043a1af939bf139f71690fb712d4da0",
+        "emitted_sha256": "08fd59691fbe3981c26f404d8533b4abb722b9e46118e2392b4a616b94f82aa2",
+        "execution": {
+          "status": "ok",
+          "steps": 12,
+          "value": 53,
+          "value_kind": "integer"
+        },
+        "runtime": {
+          "name": "python",
+          "version": "3.12.10"
+        },
+        "lir_sha256": "499512e0677fd920567066f473e3fe0e9f12b75d6859f5a132dcc14506519b1d"
+      },
+      "roundtrip": {
+        "source_sha256": "08fd59691fbe3981c26f404d8533b4abb722b9e46118e2392b4a616b94f82aa2",
+        "emitted_sha256": "08fd59691fbe3981c26f404d8533b4abb722b9e46118e2392b4a616b94f82aa2",
+        "execution": {
+          "status": "ok",
+          "steps": 12,
+          "value": 53,
+          "value_kind": "integer"
+        },
+        "runtime": {
+          "name": "python",
+          "version": "3.12.10"
+        },
+        "lir_sha256": "499512e0677fd920567066f473e3fe0e9f12b75d6859f5a132dcc14506519b1d"
+      },
+      "harness_sha256": "0594c2a076b6c8182f7fa8aecce7d6a5b6d71988e671bbef19c657ce7bac060e",
+      "comparisons": 2000
+    },
+    {
+      "language": "go",
+      "profile": "go-int64/1",
+      "original": {
+        "source_sha256": "dcbf62641fa2c1c7e712cb228498865f6a203ad152ddfc6df94f36a1e449d193",
+        "emitted_sha256": "790dd136b19871ddbd2f0ba78627c7e132d51cb3b9dd5ad9a0961312fb486a61",
+        "execution": {
+          "status": "ok",
+          "steps": 12,
+          "value": 53,
+          "value_kind": "integer"
+        },
+        "runtime": {
+          "name": "go",
+          "version": "go1.22.12"
+        },
+        "lir_sha256": "2fd3c94682149c0f4fe8c2cfe429ed4b7f1c4449dc0dff4db17662dd13564a7b"
+      },
+      "roundtrip": {
+        "source_sha256": "790dd136b19871ddbd2f0ba78627c7e132d51cb3b9dd5ad9a0961312fb486a61",
+        "emitted_sha256": "790dd136b19871ddbd2f0ba78627c7e132d51cb3b9dd5ad9a0961312fb486a61",
+        "execution": {
+          "status": "ok",
+          "steps": 12,
+          "value": 53,
+          "value_kind": "integer"
+        },
+        "runtime": {
+          "name": "go",
+          "version": "go1.22.12"
+        },
+        "lir_sha256": "2fd3c94682149c0f4fe8c2cfe429ed4b7f1c4449dc0dff4db17662dd13564a7b"
+      },
+      "harness_sha256": "95007aa16f583e157df1f87289fbbc66a5978b7815da4686e706f395c310b0d4",
+      "comparisons": 2000
+    },
+    {
+      "language": "typescript",
+      "profile": "typescript-subset/1",
+      "original": {
+        "source_sha256": "3214f11800dfd30f88f0ae970d6d0bd4562f772802b861865496f4a22fc5a45b",
+        "emitted_sha256": "78f0376fda78c26f711373d51b8c368441315d70b9f19bcdc4e092b1c7f32101",
+        "execution": {
+          "status": "ok",
+          "steps": 12,
+          "value": 53,
+          "value_kind": "integer"
+        },
+        "runtime": {
+          "name": "node",
+          "version": "24.18.0"
+        },
+        "lir_sha256": "9908881e9b2a302f2436cd00c65da0d9629cf738d71b54ef585512640d01d0a8"
+      },
+      "roundtrip": {
+        "source_sha256": "78f0376fda78c26f711373d51b8c368441315d70b9f19bcdc4e092b1c7f32101",
+        "emitted_sha256": "78f0376fda78c26f711373d51b8c368441315d70b9f19bcdc4e092b1c7f32101",
+        "execution": {
+          "status": "ok",
+          "steps": 12,
+          "value": 53,
+          "value_kind": "integer"
+        },
+        "runtime": {
+          "name": "node",
+          "version": "24.18.0"
+        },
+        "lir_sha256": "9908881e9b2a302f2436cd00c65da0d9629cf738d71b54ef585512640d01d0a8"
+      },
+      "harness_sha256": "aca4abd5bf3254ea5e85085b4528282ac52e9652928c130eff39f10112d85f91",
+      "comparisons": 2000
+    }
+  ],
+  "domain": "roles -1..3 x amounts -1..1001, exhaustive",
+  "inputs_sha256": "7d270ea83588d17f2d03b053decbe9da7a4204085e36f1251efbd8b237c3d0a6",
+  "files": {
+    "formal/ML50/Policy.lean": "a331d503a89146ed5cc5d9670e909371281f2fa575cf002122c657db64e5330d",
+    "tools/ml50_policy_oracle.lean": "62fc516c47e0a4cbd59dbb0bceb68b20d230c262cb9997566cc2506a93326f99",
+    "tools/ml50_policy.rb": "2e26c0e265e01bf5e79561dcc28e10886c5899bbb9872752e49db86211187477",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lib/ml50/profile_probe.rb": "7aeebac7eeda09230de9a54488ba4bb368729acb3094e98b086d63abee655f35",
+    "lib/ml50/fee_roundtrip.rb": "9c8747eeea2199d6b02731baf0eb9750aacb73e8a26b83862b8476ac2e1a7524",
+    "adapters/ml50/go/adapter.go": "f28867716e01fb63eb3ec3a1063c78f634f8464bc4412cad2852b3a88e20465e",
+    "adapters/ml50/python/adapter.py": "2b2ad05f487cccb4f1400b67535c71b06e6f7aec97d857d227e2a5fea9342c0b",
+    "adapters/ml50/ruby/adapter.rb": "1ba33b15c402b10a6cb08018c15b117eef991970d95969148f98186309686c83",
+    "adapters/ml50/typescript/adapter.js": "b9d0fd969641adb25e7a6615fa082277cf5cbc656ac61ca3fa7142534d253aeb",
+    "lib/ml50/sdk/canonical_json.rb": "d7aca6f69a8df2fde7de1bf13f5814630ee1f4bc031cdc7063630ce512bef5c5",
+    "lib/ml50/sdk/cli.rb": "13e2bfe7b2d688e4a35267599183d5ba819a4e73b027d950732cb1d76f50d2a9",
+    "lib/ml50/sdk/diagnostics.rb": "ecda390e11e9e019de6e1ff4618f8aba18fca6e171ad8f2977d118e4c04c634d",
+    "lib/ml50/sdk/evidence.rb": "2528b88d5a662680d5b2051ea08c4d4295a214ccdc3d0a7dd465c521ccbe002e",
+    "lib/ml50/sdk/host.rb": "6dc45642a2ba3f384920db248069430f60f2b3ae387f942b8cad3400b970d4ed",
+    "lib/ml50/sdk/process_runner.rb": "70bae2b0b797410e7439eb8a61b592ddf6c2de758229bf9e32ed45e3ebb37504",
+    "lib/ml50/sdk/registry.rb": "8496018903cbb1149aaa84ea9dddf6281a1860ffb53a2f2c29d2d0b9a839e2c7",
+    "lib/ml50/sdk/schema.rb": "57cc021513eeaada923c1502a3d21736818957ae97b7627ec632d0602277c97b",
+    "lib/ml50/sdk/selftest.rb": "b88f3fcaa5bffe6fd88ca06cf101cce1bdef5a618eb426c6c65e14ec809dca25",
+    "lib/ml50/sdk/toolchain.rb": "7290a28f1a9ab17fde5304878dd24df8d1949007f1e639a4141593e72f57bbdb",
+    "lib/ml50/sdk/version.rb": "eafdbaa4913690d79c2aa457648650fb639353a43af016454e3529532e42ab63"
+  },
+  "proofs": [
+    "'ML50.Policy.correct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.Policy.payment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.Policy.boundary' does not depend on any axioms"
+  ],
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5bcc3180f8d9fec95757337dc3b625759b7e29e06ed1b73d19f3c6bc5685c9d0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "ML50.Policy"
+      ],
+      "exit": 0,
+      "stdout_sha256": "788b4e0ad399afd29ced07749a90413854437383066110038f8742a8172353c6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "tools/ml50_policy_oracle.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "d3e95ec5e8921f705199a15cea3659c89d79899efa692162649b81f434df736a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "88e059e4575eb96955ed26c62b8438c9bb3e32253845c6f16f31cf75fa9070ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "policy.rb"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f390f563646d10730879ae4b72f49773f4a4931ccf850f3b078b6e4aae200bb0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "88e059e4575eb96955ed26c62b8438c9bb3e32253845c6f16f31cf75fa9070ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "policy.rb"
+      ],
+      "exit": 0,
+      "stdout_sha256": "43d1e2044004fdad39628b7ac6f9ba1f7475a842e0484ed4350046556e6f4b50",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6a5d9f6462ca5dfc6788cfd216ba579fffd7875776ab9d9b35659be78858f73a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Python 3.12.10"
+    },
+    {
+      "command": [
+        "python.exe",
+        "-I",
+        "policy.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0aa62b987fe2a19051974891a33fc8f5f55b275480d32773217774fa69b05ab4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6a5d9f6462ca5dfc6788cfd216ba579fffd7875776ab9d9b35659be78858f73a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Python 3.12.10"
+    },
+    {
+      "command": [
+        "python.exe",
+        "-I",
+        "policy.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ec6c2b7e21a169a2ea8f1eab97b7043c59313d7f84bb665899769190ffd70483",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go90.cmd",
+        "version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6842675cb864cbdf2e18eb52c340d2f9344dafb9db7d8eceea4fe555d15a27bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "go version go1.22.12 linux/amd64"
+    },
+    {
+      "command": [
+        "go90.cmd",
+        "run",
+        "policy.go"
+      ],
+      "exit": 0,
+      "stdout_sha256": "561ffa727ab63f1efe112a29b9dd62ff3268115cb6046a64b3683a6bd323ab18",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go90.cmd",
+        "version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6842675cb864cbdf2e18eb52c340d2f9344dafb9db7d8eceea4fe555d15a27bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "go version go1.22.12 linux/amd64"
+    },
+    {
+      "command": [
+        "go90.cmd",
+        "run",
+        "policy.go"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f2cb8f5983ec258fa37db167bc2b157a4a002a79f774ccc0aab2352372294a7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "v24.18.0"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Version 5.9.3"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--noEmitOnError",
+        "policy.ts"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "policy.js"
+      ],
+      "exit": 0,
+      "stdout_sha256": "561ffa727ab63f1efe112a29b9dd62ff3268115cb6046a64b3683a6bd323ab18",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "v24.18.0"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Version 5.9.3"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--noEmitOnError",
+        "policy.ts"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "policy.js"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f2cb8f5983ec258fa37db167bc2b157a4a002a79f774ccc0aab2352372294a7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "88e059e4575eb96955ed26c62b8438c9bb3e32253845c6f16f31cf75fa9070ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "policy.rb"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4b55a0ada356eaf71f1cb7e49e2a60b49fdbbea48c6fb1eedcef0afbb8e65fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python.exe",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6a5d9f6462ca5dfc6788cfd216ba579fffd7875776ab9d9b35659be78858f73a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Python 3.12.10"
+    },
+    {
+      "command": [
+        "python.exe",
+        "-I",
+        "policy.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e2b16d959fead6d0bf9e8732cf39d546b392f90996305296312cb56bb116aba5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go90.cmd",
+        "version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6842675cb864cbdf2e18eb52c340d2f9344dafb9db7d8eceea4fe555d15a27bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "go version go1.22.12 linux/amd64"
+    },
+    {
+      "command": [
+        "go90.cmd",
+        "run",
+        "policy.go"
+      ],
+      "exit": 0,
+      "stdout_sha256": "a5c030b2caa44e2b968e884818e2903d9279292192c68732ad73db626981d204",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b447734bea5971cc4beed4007192e4cf2e07a9f04fdaff5d9df3bb307e61987e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "v24.18.0"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "Version 5.9.3"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--noEmitOnError",
+        "policy.ts"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "policy.js"
+      ],
+      "exit": 0,
+      "stdout_sha256": "a5c030b2caa44e2b968e884818e2903d9279292192c68732ad73db626981d204",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "ruby.exe",
+        "bool.rb"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f4b63eef0b58ef483eb2e0a61579afd8a5785604dccb121e8854e357549ea8ae",
+      "diagnostic": "bool.rb:1:in '<main>': undefined method '+' for true (NoMethodError)"
+    },
+    {
+      "command": [
+        "python.exe",
+        "-I",
+        "bool.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go90.cmd",
+        "run",
+        "bool.go"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9342bc4df91f5df9419eed554eef2db7096e1ec8b85f70d514a7a8604eabcb68",
+      "diagnostic": "./bool.go:2:18: invalid operation: true + 1 (mismatched types untyped bool and untyped int)"
+    },
+    {
+      "command": [
+        "node",
+        "tsc",
+        "--strict",
+        "--noEmit",
+        "bool.ts"
+      ],
+      "exit": 2,
+      "stdout_sha256": "76ed6638573211977a30434ce98fc840d6af9e98a8208e15749c49a4d7e79fc8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diagnostic": "bool.ts(1,16): error TS2365: Operator '+' cannot be applied to types 'boolean' and 'number'."
+    }
+  ],
+  "runs": [
+    {
+      "language": "ruby",
+      "mutant": false,
+      "source_sha256": "18c1cb97cdb2b413f7dd17add44e37a1c596be7b7293b839b6d0206948e12893",
+      "commands": [
+        4,
+        5
+      ],
+      "differences": [],
+      "rows": 5015
+    },
+    {
+      "language": "ruby",
+      "mutant": true,
+      "source_sha256": "06d5a0b4b8b7c145b6538d239a602ffd2588f06425bedd38b6720facda997321",
+      "commands": [
+        6,
+        7
+      ],
+      "differences": [
+        [
+          [
+            1,
+            500,
+            1,
+            53,
+            1,
+            553
+          ],
+          [
+            1,
+            500,
+            1,
+            53,
+            0,
+            0
+          ]
+        ]
+      ],
+      "rows": 5015
+    },
+    {
+      "language": "python",
+      "mutant": false,
+      "source_sha256": "f8583b2240ff4d3117eb036ab7cebbeb61f13915c111dcd5b8be251b3f34bc88",
+      "commands": [
+        8,
+        9
+      ],
+      "differences": [],
+      "rows": 5015
+    },
+    {
+      "language": "python",
+      "mutant": true,
+      "source_sha256": "be6f5e82e65fff1f6dc3fc7eaad047f3438315cfb05d8b62f4d65672398a7306",
+      "commands": [
+        10,
+        11
+      ],
+      "differences": [
+        [
+          [
+            1,
+            500,
+            1,
+            53,
+            1,
+            553
+          ],
+          [
+            1,
+            500,
+            1,
+            53,
+            0,
+            0
+          ]
+        ]
+      ],
+      "rows": 5015
+    },
+    {
+      "language": "go",
+      "mutant": false,
+      "source_sha256": "62d898bd36e968af4721c2452ed3d03064d202f7bf1e7aef2d36431fff9b6241",
+      "commands": [
+        12,
+        13
+      ],
+      "differences": [],
+      "rows": 5015
+    },
+    {
+      "language": "go",
+      "mutant": true,
+      "source_sha256": "f2bdf9a982f90936991b55425628382d3938d50b7aaaa0b0d03c5aa598cab253",
+      "commands": [
+        14,
+        15
+      ],
+      "differences": [
+        [
+          [
+            1,
+            500,
+            1,
+            53,
+            1,
+            553
+          ],
+          [
+            1,
+            500,
+            1,
+            53,
+            0,
+            0
+          ]
+        ]
+      ],
+      "rows": 5015
+    },
+    {
+      "language": "typescript",
+      "mutant": false,
+      "source_sha256": "4232d2e86271e2f58280d3e30921d5a372895a8dfea56a559cfefc545dd39fa5",
+      "commands": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "differences": [],
+      "rows": 5015
+    },
+    {
+      "language": "typescript",
+      "mutant": true,
+      "source_sha256": "60737c7126b123bc33bfec0da3a1dffb3ace4728add4de8e3e895c5ad6283b3d",
+      "commands": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "differences": [
+        [
+          [
+            1,
+            500,
+            1,
+            53,
+            1,
+            553
+          ],
+          [
+            1,
+            500,
+            1,
+            53,
+            0,
+            0
+          ]
+        ]
+      ],
+      "rows": 5015
+    }
+  ],
+  "trusted": [
+    "Lean.kernel",
+    "Lean.runtime",
+    "Ruby.harness",
+    "native.toolchains"
+  ],
+  "unproved": [
+    "source_to_IR",
+    "full_policy_SDK_translation",
+    "parameter_binding",
+    "native_runtime_semantics",
+    "release_authenticity"
+  ]
+}

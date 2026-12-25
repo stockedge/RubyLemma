@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "kind": "gen09_w1_independent_expected_values",
+  "issue_id": 298,
+  "work_id": "GEN-09.W1",
+  "visibility": "evaluator_only_not_for_implementation",
+  "origin": {
+    "kind": "neutral_test_oracle",
+    "generator_id": "opencode-go-gen09-w1"
+  },
+  "cases": [
+    {
+      "case_id": "fee",
+      "spec": "test/fixtures/gen09/w1/rails_app/spec/fee_spec.rb",
+      "source_sha256": "c14666a4c0cefb73a3a5a7617cb31e20a9d306b1f0a8964964d91fb5bc915f7e",
+      "target": "Gen09W1Fee.fee",
+      "input_type": "Int",
+      "output_type": "Int",
+      "candidate": "test/fixtures/gen09/w1/candidates/fee_candidate.json",
+      "candidate_id": "gen09-fee-div10-plus3",
+      "theorem_decl": "generalization_sound : ∀ f : Int → Int, Candidate f → OriginalRSpec f",
+      "type_expr": "∀ f : Int → Int, Candidate f → OriginalRSpec f",
+      "expectations": [
+        {
+          "line": 8,
+          "input": [
+            100
+          ],
+          "expected": 13,
+          "positive": true,
+          "split": "train"
+        },
+        {
+          "line": 12,
+          "input": [
+            250
+          ],
+          "expected": 28,
+          "positive": true,
+          "split": "train"
+        },
+        {
+          "line": 16,
+          "input": [
+            500
+          ],
+          "expected": 53,
+          "positive": true,
+          "split": "eval"
+        },
+        {
+          "line": 20,
+          "input": [
+            500
+          ],
+          "expected": 54,
+          "positive": false,
+          "split": "eval"
+        }
+      ]
+    },
+    {
+      "case_id": "authorization",
+      "spec": "test/fixtures/gen09/w1/rails_app/spec/authorization_spec.rb",
+      "source_sha256": "d214a78615b4d1d5dfeaecfae2e34d3a23991e00f241f3b2213e803b29027758",
+      "target": "Gen09W1Authorization.allowed?",
+      "input_type": "Int",
+      "output_type": "Bool",
+      "candidate": "test/fixtures/gen09/w1/candidates/authorization_candidate.json",
+      "candidate_id": "gen09-authorization-bounded",
+      "theorem_decl": "generalization_sound : ∀ f : Int → Bool, Candidate f → OriginalRSpec f",
+      "type_expr": "∀ f : Int → Bool, Candidate f → OriginalRSpec f",
+      "expectations": [
+        {
+          "line": 8,
+          "input": [
+            0
+          ],
+          "expected": true,
+          "positive": true,
+          "split": "train"
+        },
+        {
+          "line": 12,
+          "input": [
+            500
+          ],
+          "expected": true,
+          "positive": true,
+          "split": "train"
+        },
+        {
+          "line": 16,
+          "input": [
+            1000
+          ],
+          "expected": true,
+          "positive": true,
+          "split": "eval"
+        },
+        {
+          "line": 20,
+          "input": [
+            1001
+          ],
+          "expected": true,
+          "positive": false,
+          "split": "eval"
+        }
+      ]
+    },
+    {
+      "case_id": "validation",
+      "spec": "test/fixtures/gen09/w1/rails_app/spec/validation_spec.rb",
+      "source_sha256": "70fece74eeb8170104ddc7ca8667f5080d085667904483c37d0e5cedbdcd2b1e",
+      "target": "Gen09W1Validation.valid_quantity?",
+      "input_type": "Int",
+      "output_type": "Bool",
+      "candidate": "test/fixtures/gen09/w1/candidates/validation_candidate.json",
+      "candidate_id": "gen09-validation-bounded",
+      "theorem_decl": "generalization_sound : ∀ f : Int → Bool, Candidate f → OriginalRSpec f",
+      "type_expr": "∀ f : Int → Bool, Candidate f → OriginalRSpec f",
+      "expectations": [
+        {
+          "line": 8,
+          "input": [
+            1
+          ],
+          "expected": true,
+          "positive": true,
+          "split": "train"
+        },
+        {
+          "line": 12,
+          "input": [
+            50
+          ],
+          "expected": true,
+          "positive": true,
+          "split": "train"
+        },
+        {
+          "line": 16,
+          "input": [
+            0
+          ],
+          "expected": true,
+          "positive": false,
+          "split": "eval"
+        },
+        {
+          "line": 20,
+          "input": [
+            51
+          ],
+          "expected": false,
+          "positive": true,
+          "split": "eval"
+        }
+      ]
+    }
+  ],
+  "train_eval_split": {
+    "unit": "example",
+    "disjoint": true,
+    "eval_held_out": true
+  },
+  "negative_cases": [
+    {
+      "id": "tampered_expectation",
+      "failure_stage": "extract",
+      "expected_status": "expectation_mismatch",
+      "must_not_count_as_success": true
+    },
+    {
+      "id": "dropped_expectation",
+      "failure_stage": "extract",
+      "expected_status": "missing_expectation",
+      "must_not_count_as_success": true
+    },
+    {
+      "id": "contradiction",
+      "failure_stage": "generalize",
+      "expected_status": "conflicts_present",
+      "must_not_count_as_success": true
+    },
+    {
+      "id": "overfitting",
+      "failure_stage": "generalize",
+      "expected_status": "target_input_outside_precondition",
+      "must_not_count_as_success": true
+    },
+    {
+      "id": "unsupported_matcher",
+      "failure_stage": "extract",
+      "expected_status": "exclusions_present",
+      "must_not_count_as_success": true
+    },
+    {
+      "id": "stale_proof",
+      "failure_stage": "reverify",
+      "expected_status": "evidence_stale",
+      "must_not_count_as_success": true
+    }
+  ]
+}

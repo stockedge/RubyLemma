@@ -1,0 +1,51 @@
+import ML50.Cobol
+open ML50.ExtendedIR.Cobol
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms decimal_preserved
+#print axioms truncation_bounds
+#print axioms nearest_bounds
+#print axioms tie_away
+#print axioms size_threshold
+#print axioms unchanged_on_error
+#print axioms input_guard
+#print axioms signed_success
+#check source_matches
+#check decimal_preserved
+#check truncation_bounds
+#check nearest_bounds
+#check tie_away
+#check size_threshold
+#check unchanged_on_error
+#check input_guard
+#check signed_success
+
+def render (cell : Cell) : String :=
+  let digits := toString (100000 + cell.cents.natAbs)
+  (if cell.cents < 0 then "-" else "+") ++ ((digits.drop 1).take 3).toString ++
+    "." ++ (digits.drop 4).toString ++ " " ++ toString cell.overflow.toNat
+
+def observe (n : Int) : String :=
+  match invoice lowered n with
+  | none => "invalid"
+  | some (t, r) => render t ++ " " ++ render r
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  if args.contains "--all" then
+    let stdout ← IO.getStdout
+    let mut buf := ""
+    for i in [:1999999] do
+      buf := buf ++ observe ((i : Int) - 999999) ++ "\n"
+      if i % 2048 == 2047 then
+        stdout.putStr buf
+        buf := ""
+    stdout.putStr buf
+  else
+    let input ← IO.getStdin
+    repeat
+      let line ← input.getLine
+      if line.isEmpty then break
+      IO.println (observe line.trimAscii.toString.toInt!)

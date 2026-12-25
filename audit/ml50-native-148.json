@@ -1,0 +1,63 @@
+{
+  "issue": 148,
+  "commit": "58d22782ce93085b826f5730ba2800e86edf70a0",
+  "profile": "PowerShell",
+  "command": [
+    "ruby",
+    "tools/ml50_powershell.rb"
+  ],
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "host": "7.6.9",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "build": "Build completed successfully (15 jobs).\n",
+  "sha256": {
+    "formal/ML50/PowerShell.lean": "3220edec84cf9e9661524010898e5f11ce11c8d6ad63dda2645fe098263fc4ef",
+    "tools/ml50_powershell.rb": "e07aa36e31d1912a4359b288c39e06090273ed3f40e84850e5b5efe0191b1720",
+    "tools/ml50_powershell.lean.in": "79e25aa1387b4960450f65feb873882c770ffb643e09879d8f132b2eaf20b93e",
+    "tools/ml50_language_replay.rb": "db2be099c3d57499eef7ff02a2af423d6ad73002cfeae02aade10ebaeae32662",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lean-toolchain": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+    "lakefile.toml": "82770dee40fd5317d0cc1ab8422e58674f7d439f8641b3179a4e3c7adfa395bd",
+    "tools/ml50_powershell_ast.ps1": "6e30b6398aea58b328b20480c238ffb1ba3734e2ebd6dbfba32b31a5e70240f1",
+    "test/fixtures/ml50/powershell148/driver.ps1": "f934f92f27c98dcbcba43087c344b478e878bba1b63a861637b79fc611989008",
+    "test/fixtures/ml50/powershell148/measure.ps1": "05164683c41faeae8b18de8edc5fc8fe6f9b5192d8ac1c24edc470f56e677036"
+  },
+  "domain": 1331,
+  "sampling": "exhaustive fixture domain",
+  "seed": null,
+  "output_sha256": "ed2f2c4a99ff164e4b0656946be16c1370c6ea21e8c9d1998fe25a517bd1df28",
+  "log": [
+    "{\"limit\":10,\"first\":896,\"last\":898,\"line\":32,\"version\":\"7.6.9\"}",
+    "719b0b62641af2c4ae3386d5338e6f77fe7fc8b70f7dbfafc089dea37b4a386f 1331 ed2f2c4a99ff164e4b0656946be16c1370c6ea21e8c9d1998fe25a517bd1df28",
+    "4b9436bcdef68ccd6781e4e31838787939cf5b6ff8ae001700662a81c402b544 1331 ed2f2c4a99ff164e4b0656946be16c1370c6ea21e8c9d1998fe25a517bd1df28",
+    "$sum -ge 72 row 4 expected 3 2 1 10 0 ok 1 got 3 2 1 10 0 ok 0",
+    "$missing += 1 301 row 0 expected 3 3 0 0 0 ok 0 got 3 6 0 0 0 ok 0",
+    "$used += 1 1176 row 3 expected 3 2 1 -2 0 ok 0 got 3 2 0 -2 0 ok 0",
+    "$sum += 1077 row 3 expected 3 2 1 -2 0 ok 0 got 3 2 1 2 0 ok 0",
+    "throw 'halt' 331 row 2 expected 3 2 0 0 0 halt 0 got 3 3 0 0 0 ok 0",
+    "Write-Error -Message 'missing amount' -ErrorId MissingAmount -ErrorAction Continue 301 row 1 expected 3 2 0 0 1 ok 0 got 3 2 0 0 0 ok 0"
+  ],
+  "axioms": [
+    "'ML50.ExtendedIR.PowerShell.preserves' depends on axioms: [propext, Quot.sound]",
+    "'ML50.ExtendedIR.PowerShell.accounting' depends on axioms: [propext, Quot.sound]",
+    "'ML50.ExtendedIR.PowerShell.stopped' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.PowerShell.noApproval' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.PowerShell.nonterminating' does not depend on any axioms",
+    "'ML50.ExtendedIR.PowerShell.widened' does not depend on any axioms"
+  ],
+  "types": {
+    "preserves": "ML50.ExtendedIR.PowerShell.preserves (s : ML50.ExtendedIR.PowerShell.Stats) (x : ML50.ExtendedIR.PowerShell.Item)\n  (h : ML50.ExtendedIR.PowerShell.partition s) :\n  ML50.ExtendedIR.PowerShell.partition (ML50.ExtendedIR.PowerShell.step s x)",
+    "accounting": "ML50.ExtendedIR.PowerShell.accounting (xs : List ML50.ExtendedIR.PowerShell.Item) (s : ML50.ExtendedIR.PowerShell.Stats)\n  (h : ML50.ExtendedIR.PowerShell.partition s) :\n  ML50.ExtendedIR.PowerShell.partition (List.foldl ML50.ExtendedIR.PowerShell.step s xs)",
+    "stopped": "ML50.ExtendedIR.PowerShell.stopped (s : ML50.ExtendedIR.PowerShell.Stats) (xs : List ML50.ExtendedIR.PowerShell.Item) :\n  List.foldl ML50.ExtendedIR.PowerShell.step s (ML50.ExtendedIR.PowerShell.Item.stop :: xs) =\n    ML50.ExtendedIR.PowerShell.step s ML50.ExtendedIR.PowerShell.Item.stop",
+    "noApproval": "ML50.ExtendedIR.PowerShell.noApproval (s : ML50.ExtendedIR.PowerShell.Stats) (limit : Int) (h : s.halted = true) :\n  ML50.ExtendedIR.PowerShell.passed s limit = false",
+    "nonterminating": "ML50.ExtendedIR.PowerShell.nonterminating :\n  List.foldl ML50.ExtendedIR.PowerShell.step { }\n      [ML50.ExtendedIR.PowerShell.Item.nullField, ML50.ExtendedIR.PowerShell.Item.textTen] =\n    { seen := 2, errors := 1, used := 1, total := 10 }",
+    "widened": "ML50.ExtendedIR.PowerShell.widened :\n  (List.foldl ML50.ExtendedIR.PowerShell.step { }\n        [ML50.ExtendedIR.PowerShell.Item.number Int32.maxValue,\n          ML50.ExtendedIR.PowerShell.Item.number Int32.maxValue]).total =\n    4294967294"
+  },
+  "scope": "Unsigned local comparison. No clean checkout, CI or closure attestation.",
+  "tcb": [
+    "Lean kernel",
+    "host runtimes",
+    "source gate",
+    "fixture and differential driver"
+  ]
+}

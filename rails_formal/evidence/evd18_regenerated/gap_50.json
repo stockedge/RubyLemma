@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evd18_runner_evidence",
+  "origin": "independent_runner",
+  "issue_id": 50,
+  "work_ids": [
+    "GAP.50.1",
+    "GAP.50.2",
+    "GAP.50.3",
+    "GAP.50.4",
+    "E18.50.1",
+    "E18.50.2"
+  ],
+  "run_id": "run-20261216T084959Z-058df78f",
+  "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+  "environment": {
+    "label": "clean_checkout_1",
+    "ruby_version": "4.0.10",
+    "ruby_platform": "x64-mingw-ucrt"
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "rails_formal_evd18_execution_plan",
+    "issue_id": 50,
+    "work_ids": [
+      "GAP.50.1",
+      "GAP.50.2",
+      "GAP.50.3",
+      "GAP.50.4",
+      "E18.50.1",
+      "E18.50.2"
+    ],
+    "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+    "source_files": [
+      "lib/rails_formal/gap_50_release_gate.rb",
+      "rails_formal/release_criteria_gap50.json",
+      "test/gap_50_release_gate_test.rb",
+      "tools/gap_50_release_gate.rb"
+    ],
+    "commands": [
+      {
+        "id": "gap_50_test",
+        "kind": "minitest",
+        "required": true,
+        "argv": [
+          "C:/Ruby40-x64/bin/ruby.exe",
+          "-w",
+          "test/gap_50_release_gate_test.rb"
+        ],
+        "timeout_seconds": 180.0,
+        "env": {}
+      }
+    ],
+    "unmet_external_requirements": [
+      {
+        "id": "release_kpis_all_met",
+        "owner_issue": 50,
+        "missing_dependency": "Upstream #5, #43, #47, #198, #199, #200 real measurements",
+        "unblock_condition": "All mandatory release KPIs measured on real data and met"
+      }
+    ],
+    "review_status": "not_run",
+    "plan_sha256": "10648fbabea678e82b7ce76f9fa06a408d5612e74b79eb5d2a0e7953e3bcc7f3"
+  },
+  "status": "verified_tests_only_unmet_external_requirements",
+  "reason": "all_required_commands_passed_but_external_requirements_unmet",
+  "unit_tests_passed": true,
+  "unmet_external_requirements": [
+    {
+      "id": "release_kpis_all_met",
+      "owner_issue": 50,
+      "missing_dependency": "Upstream #5, #43, #47, #198, #199, #200 real measurements",
+      "unblock_condition": "All mandatory release KPIs measured on real data and met"
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_50_release_gate.rb": "1ff8c71292d3a8e9d8789c95c439c1fd98228fb4ead5a5242d5dd32af9d37f55",
+    "rails_formal/release_criteria_gap50.json": "80a2f559a80dc7ff5a6a647b2d89937a72624b6ab643f15cc1949bde20c7b865",
+    "test/gap_50_release_gate_test.rb": "2750208e1b9f662b737211c41b535a1a6f9176f57843f1d506d4cfb604802345",
+    "tools/gap_50_release_gate.rb": "b96f8ec88f967d5e510c97585113bb5f5db3f18056a6f387fd95ad6ecd9cabb3"
+  },
+  "commands": [
+    {
+      "id": "gap_50_test",
+      "kind": "minitest",
+      "required": true,
+      "argv": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "-w",
+        "test/gap_50_release_gate_test.rb"
+      ],
+      "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+      "started_at": "2026-12-16T08:49:59.321Z",
+      "finished_at": "2026-12-16T08:50:01.128Z",
+      "duration_seconds": 1.807,
+      "execution_status": "completed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout_log": "run-20261216T084959Z-058df78f_a1_gap_50_test.stdout.log",
+      "stderr_log": "run-20261216T084959Z-058df78f_a1_gap_50_test.stderr.log",
+      "stdout_sha256": "d3cf34d2f9bdeb84e811f7cfef7246aa36acfefdbb26829a2d6f46f93cc988c2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "metrics": {
+        "metric_type": "minitest",
+        "parsed": true,
+        "runs": 15,
+        "assertions": 394,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "outcome": "passed"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "runs": 15,
+    "assertions": 394,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "run-20261216T084959Z-058df78f",
+      "recorded_at": "2026-12-16T08:50:01.134Z",
+      "status": "verified_tests_only_unmet_external_requirements",
+      "reason": "all_required_commands_passed_but_external_requirements_unmet",
+      "commands": [
+        {
+          "id": "gap_50_test",
+          "kind": "minitest",
+          "required": true,
+          "argv": [
+            "C:/Ruby40-x64/bin/ruby.exe",
+            "-w",
+            "test/gap_50_release_gate_test.rb"
+          ],
+          "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+          "started_at": "2026-12-16T08:49:59.321Z",
+          "finished_at": "2026-12-16T08:50:01.128Z",
+          "duration_seconds": 1.807,
+          "execution_status": "completed",
+          "exit_code": 0,
+          "signal": null,
+          "error": null,
+          "stdout_log": "run-20261216T084959Z-058df78f_a1_gap_50_test.stdout.log",
+          "stderr_log": "run-20261216T084959Z-058df78f_a1_gap_50_test.stderr.log",
+          "stdout_sha256": "d3cf34d2f9bdeb84e811f7cfef7246aa36acfefdbb26829a2d6f46f93cc988c2",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "metrics": {
+            "metric_type": "minitest",
+            "parsed": true,
+            "runs": 15,
+            "assertions": 394,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  },
+  "signature": {
+    "algorithm": "HMAC-SHA256",
+    "key_id": "evd18-independent-runner-local-v1",
+    "origin": "independent_runner",
+    "payload_sha256": "62fcf6ad7c7f46b03facbc02679837561ffdc31481894e89a319c61d7eae6910",
+    "hmac_sha256": "3b476e3d866d75a24147980f3be6fd643a3dfa37f7dc4e6857368175ebb85ff4"
+  }
+}

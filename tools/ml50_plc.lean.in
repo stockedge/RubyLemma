@@ -1,0 +1,15 @@
+import ML50.PLCopen
+open ML50.Synchronous.PLCopen
+
+def signals156 : List Sample := [⟨false,false⟩,⟨false,true⟩,⟨true,false⟩,⟨true,true⟩]
+
+def play156 : IO Unit := do
+  for id in [:1024] do
+    let mut s : State := {}
+    for k in [:5] do
+      let index := (id / 4^(4-k)) % 4
+      let some sample := signals156[index]? | throw (IO.userError "invalid input index")
+      s := publish ⟨s,sample,⟨!sample.start,!sample.cancel⟩⟩
+      IO.println s!"{id} {k} {s.latched.toNat} {s.elapsed} {s.granted.toNat}"
+
+#eval play156

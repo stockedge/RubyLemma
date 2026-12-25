@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evidence_connection_expectations",
+  "issue": "#13",
+  "task": "RF13.W3",
+  "feature": "RF.13.C1",
+  "description": "Independent checked-in expectations for the neutral Issue #13 RF13.W3 route -> controller -> policy -> database connection, helper resolution, and fixed file denominator. Values are authored independently of the extractor.",
+  "scope": {
+    "include": [
+      "README.md",
+      "Gemfile.lock",
+      "config/**/*.rb",
+      "app/**/*.rb",
+      "db/**/*.rb",
+      "spec/**/*_spec.rb",
+      "test/**/*_test.rb",
+      "sig/**/*.rbs"
+    ],
+    "exclude": [],
+    "authorized_exclusions": [],
+    "source_classes": []
+  },
+  "required_source_classes": [
+    "configuration",
+    "documentation",
+    "implementation",
+    "database",
+    "rbs",
+    "rspec",
+    "minitest"
+  ],
+  "expected_files": [
+    "Gemfile.lock",
+    "README.md",
+    "app/controllers/application_controller.rb",
+    "app/controllers/requests_controller.rb",
+    "app/helpers/requests_helper.rb",
+    "app/models/approval_request.rb",
+    "app/policies/approval_policy.rb",
+    "config/routes.rb",
+    "db/migrate/20261215000001_create_approval_requests.rb",
+    "db/schema.rb",
+    "sig/approval_request.rbs",
+    "spec/approval_spec.rb",
+    "test/approval_test.rb"
+  ],
+  "chain": {
+    "roles": [
+      {
+        "id": "route_create",
+        "role": "route",
+        "path": "config/routes.rb",
+        "pattern": "post \"/requests\", to: \"requests#create\"",
+        "expected_kind": "route",
+        "expected_line": 4,
+        "expected_column": 2,
+        "symbol": "POST /requests",
+        "evidence_data": {
+          "verb": "POST",
+          "path": "/requests",
+          "target": "requests#create",
+          "controller": "requests",
+          "action": "create"
+        }
+      },
+      {
+        "id": "controller_create",
+        "role": "controller",
+        "path": "app/controllers/requests_controller.rb",
+        "pattern": "def create\\b",
+        "expected_kind": "method_source",
+        "expected_line": 6,
+        "expected_column": 2,
+        "symbol": "RequestsController#create",
+        "evidence_data": {
+          "name": "create"
+        }
+      },
+      {
+        "id": "policy_can_request",
+        "role": "policy",
+        "path": "app/policies/approval_policy.rb",
+        "pattern": "def self\\.can_request\\?",
+        "expected_kind": "method_source",
+        "expected_line": 4,
+        "expected_column": 2,
+        "symbol": "ApprovalPolicy.can_request?",
+        "evidence_data": {
+          "name": "can_request?"
+        }
+      },
+      {
+        "id": "database_approval_requests",
+        "role": "database",
+        "path": "db/schema.rb",
+        "pattern": "create_table \"approval_requests\"",
+        "expected_kind": "table",
+        "expected_line": 4,
+        "expected_column": 2,
+        "symbol": "approval_requests",
+        "evidence_data": {
+          "table": "approval_requests"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "route_to_controller",
+        "from": "route_create",
+        "to": "controller_create",
+        "relation": "route_target",
+        "target": "requests#create",
+        "controller": "RequestsController",
+        "action": "create"
+      },
+      {
+        "id": "controller_to_policy",
+        "from": "controller_create",
+        "to": "policy_can_request",
+        "relation": "source_reference",
+        "reference": "ApprovalPolicy.can_request?"
+      },
+      {
+        "id": "policy_to_database",
+        "from": "policy_can_request",
+        "to": "database_approval_requests",
+        "relation": "model_table",
+        "reference": "ApprovalRequest",
+        "model_path": "app/models/approval_request.rb",
+        "model_pattern": "self\\.table_name = \"approval_requests\"",
+        "table": "approval_requests"
+      }
+    ]
+  },
+  "helper_resolution": {
+    "references": [
+      {
+        "id": "request_status_helper",
+        "caller": {
+          "path": "app/controllers/requests_controller.rb",
+          "pattern": "\\brequest_status\\b"
+        },
+        "helper": {
+          "path": "app/helpers/requests_helper.rb",
+          "module": "RequestsHelper",
+          "module_pattern": "module RequestsHelper",
+          "method": "request_status",
+          "method_pattern": "def request_status\\b"
+        }
+      }
+    ]
+  }
+}

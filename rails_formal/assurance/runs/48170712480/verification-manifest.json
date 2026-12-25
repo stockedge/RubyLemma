@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_verification_manifest",
+  "generated_at": "2026-12-08T23:55:30Z",
+  "workflow": {
+    "name": "Lean & Ruby Transpiler CI",
+    "commit": "b8bdd5d3a2b7b9ab897a55499f096ce84f14b488",
+    "run_id": "48170712480",
+    "event": "pull_request"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "lean": "4.36.0",
+    "quint": "0.35.0",
+    "os": "ubuntu-26.04"
+  },
+  "commit": "b8bdd5d3a2b7b9ab897a55499f096ce84f14b488",
+  "status": "passed",
+  "jobs": [
+    {
+      "id": "publish-safety",
+      "required": true,
+      "result": "success",
+      "timeout_minutes": null,
+      "duration_seconds": null,
+      "artifacts": [],
+      "cache": {
+        "mode": "not_recorded",
+        "components": []
+      },
+      "reason": null
+    },
+    {
+      "id": "rails-formal-end-to-end",
+      "required": true,
+      "result": "success",
+      "timeout_minutes": null,
+      "duration_seconds": null,
+      "artifacts": [],
+      "cache": {
+        "mode": "not_recorded",
+        "components": []
+      },
+      "reason": null
+    },
+    {
+      "id": "veil-rails-proof",
+      "required": true,
+      "result": "success",
+      "timeout_minutes": null,
+      "duration_seconds": null,
+      "artifacts": [],
+      "cache": {
+        "mode": "not_recorded",
+        "components": []
+      },
+      "reason": null
+    },
+    {
+      "id": "verify",
+      "required": true,
+      "result": "success",
+      "timeout_minutes": null,
+      "duration_seconds": null,
+      "artifacts": [],
+      "cache": {
+        "mode": "not_recorded",
+        "components": []
+      },
+      "reason": null
+    }
+  ],
+  "required_jobs": [
+    "publish-safety",
+    "rails-formal-end-to-end",
+    "veil-rails-proof",
+    "verify"
+  ],
+  "optional_jobs": [],
+  "blockers": [],
+  "skips": [],
+  "cache_issues": [],
+  "unverified": [],
+  "limitations": [
+    "Job results are aggregated; each job's internal checks remain authoritative.",
+    "A clean-checkout/cache-miss run and a cache-hit run are separate CI executions; this manifest records the current run only.",
+    "The optional fresh leanchecker replay is bounded and reported as UNKNOWN on an external tool crash or timeout; it is never counted as required proof evidence."
+  ],
+  "summary": {
+    "required_count": 4,
+    "passed_required_count": 4,
+    "blocker_count": 0,
+    "cache_issue_count": 0,
+    "message": "all 4 required jobs passed; see limitations for bounded claims"
+  }
+}

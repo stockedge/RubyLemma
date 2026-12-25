@@ -1,0 +1,11 @@
+{
+  "status": "fixed",
+  "filed_by": "hand-filed while fixing L130 (a probe of the conversion protocol's neighbourhood)",
+  "arm": "hand",
+  "case_id": "super-method-missing",
+  "first_reconciled": "2026-08-15 (L130), lean SUT",
+  "observed_then": "disagree",
+  "diff_then": "stdout: \"unhandled => NoMethodError: undefined method 'nope' for an instance of Handler\" vs \"unhandled => NoMethodError: super: no superclass method 'method_missing' for an instance of Handler\" (and three more shapes)",
+  "note": "L276: BasicObject#method_missing is a native private method. Dispatch failures retain their execution-context reason and user handlers can delegate through super.",
+  "fixed_in": "L276 (2026-09-27)"
+}

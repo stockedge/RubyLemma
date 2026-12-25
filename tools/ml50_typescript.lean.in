@@ -1,0 +1,23 @@
+import ML50.TypeScript
+open ML50.ExtendedIR.TypeScript
+
+def roles153 : List Role :=
+  [.missing,.anonymous,.guest,.invalid,.invalid,.invalid,.invalid,.invalid,.invalid,.invalid] ++
+  ([-1,0,1,9,10,11,20,safe-1,safe,safe+1] : List Int).map Role.member ++
+  ([-1,0,reserve-1,reserve,reserve+1,reserve+10,reserve+safe,2^100] : List Int).flatMap
+    (fun q => [.admin q false, .admin q true])
+
+def costs153 : List (Option Int) :=
+  ([-1,0,1,9,10,11,safe-10,safe-1,safe,safe+1] : List Int).map some ++
+    [none,none,none,none,none,none,none]
+
+def cases153 (f : Nat) : IO Unit := do
+  for r in roles153 do
+    for c in costs153 do
+      let tag := match permit f r c with
+        | .missing => "missing"
+        | .anonymous => "anonymous"
+        | .invalid => "invalid"
+        | .allow => "allow"
+        | .deny => "deny"
+      IO.println tag

@@ -1,0 +1,18 @@
+import ML50.Zig
+open ML50.ExtendedIR.Zig
+
+def encode150 : Cell → Nat
+  | none => 256
+  | some n => n.val
+
+def run150 (limit : Byte) : IO Unit := do
+  let values : List Cell := none :: (List.finRange 256).map some
+  for c in values do
+    for d in values do
+      let (result, after) := checked limit c d
+      let code := match result with
+        | .error .missing => 257
+        | .error .overflow => 258
+        | .error .limit => 259
+        | .ok v => encode150 v
+      IO.println s!"{code} {encode150 after}"

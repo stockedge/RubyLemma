@@ -1,0 +1,16 @@
+import ML50.Scala
+open ML50.ExtendedIR.Scala
+
+#eval show IO Unit from do
+  let ns : List Int32 := [Int32.minValue,Int32.minValue+1,-10,-1,0,1,9,10,11,Int32.maxValue]
+  for x in ns do
+    for y in ns do
+      let users : List (Option User) :=
+        [none,some ⟨false,x,.add⟩,some ⟨true,x,.add⟩,some ⟨true,x,.sub⟩]
+      for u in users do
+        for p in ([10,-1] : List Int32) do
+          IO.println (match decideUser p y u with
+            | .allow => "allow"
+            | .deny => "deny"
+            | .missing => "missing"
+            | .disabled => "disabled")

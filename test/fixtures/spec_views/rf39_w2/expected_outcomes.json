@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "kind": "rf39_w2_independent_expected_outcomes",
+  "note": "Hand-authored neutral expectation table for 2 tenants x admin/member x owner/non-owner x active/suspended/legacy statuses; not produced by the specification map implementation.",
+  "dimensions": {
+    "tenants": [
+      "tenant-a",
+      "tenant-b"
+    ],
+    "roles": [
+      "admin",
+      "member"
+    ],
+    "ownership": [
+      "owner",
+      "non-owner"
+    ],
+    "statuses": [
+      "active",
+      "suspended",
+      "legacy"
+    ]
+  },
+  "expected_outcome_categories": [
+    "allowed",
+    "denied",
+    "conditional",
+    "unknown"
+  ],
+  "rows": [
+    {
+      "actor": "tenant-a/admin/non-owner/active",
+      "outcomes": {
+        "view": "allowed",
+        "edit": "allowed",
+        "approve": "conditional"
+      }
+    },
+    {
+      "actor": "tenant-a/admin/non-owner/legacy",
+      "outcomes": {
+        "view": "unknown",
+        "edit": "unknown",
+        "approve": "unknown"
+      }
+    },
+    {
+      "actor": "tenant-a/admin/non-owner/suspended",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-a/admin/owner/active",
+      "outcomes": {
+        "view": "allowed",
+        "edit": "allowed",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-a/admin/owner/legacy",
+      "outcomes": {
+        "view": "unknown",
+        "edit": "unknown",
+        "approve": "unknown"
+      }
+    },
+    {
+      "actor": "tenant-a/admin/owner/suspended",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-a/member/non-owner/active",
+      "outcomes": {
+        "view": "allowed",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-a/member/non-owner/legacy",
+      "outcomes": {
+        "view": "unknown",
+        "edit": "unknown",
+        "approve": "unknown"
+      }
+    },
+    {
+      "actor": "tenant-a/member/non-owner/suspended",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-a/member/owner/active",
+      "outcomes": {
+        "view": "allowed",
+        "edit": "allowed",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-a/member/owner/legacy",
+      "outcomes": {
+        "view": "unknown",
+        "edit": "unknown",
+        "approve": "unknown"
+      }
+    },
+    {
+      "actor": "tenant-a/member/owner/suspended",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-b/admin/non-owner/active",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-b/admin/non-owner/legacy",
+      "outcomes": {
+        "view": "unknown",
+        "edit": "unknown",
+        "approve": "unknown"
+      }
+    },
+    {
+      "actor": "tenant-b/admin/non-owner/suspended",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-b/admin/owner/active",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-b/admin/owner/legacy",
+      "outcomes": {
+        "view": "unknown",
+        "edit": "unknown",
+        "approve": "unknown"
+      }
+    },
+    {
+      "actor": "tenant-b/admin/owner/suspended",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-b/member/non-owner/active",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-b/member/non-owner/legacy",
+      "outcomes": {
+        "view": "unknown",
+        "edit": "unknown",
+        "approve": "unknown"
+      }
+    },
+    {
+      "actor": "tenant-b/member/non-owner/suspended",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-b/member/owner/active",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    },
+    {
+      "actor": "tenant-b/member/owner/legacy",
+      "outcomes": {
+        "view": "unknown",
+        "edit": "unknown",
+        "approve": "unknown"
+      }
+    },
+    {
+      "actor": "tenant-b/member/owner/suspended",
+      "outcomes": {
+        "view": "denied",
+        "edit": "denied",
+        "approve": "denied"
+      }
+    }
+  ]
+}

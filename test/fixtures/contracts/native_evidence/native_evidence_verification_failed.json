@@ -1,0 +1,221 @@
+{
+  "schema_version": 3,
+  "kind": "rails_formal_native_dependency_verification",
+  "dependencies": [
+    {
+      "id": "dep:c_digest",
+      "gem": "CDigest",
+      "gem_version": "2.0.1",
+      "platform": "x86_64-unknown-linux-gnu",
+      "language": "c",
+      "operation": "fixture_digest",
+      "operations": [
+        "fixture_digest"
+      ],
+      "source": {
+        "path": "test/fixtures/contracts/c_digest_stub.c",
+        "sha256": "4e7585fdac37c44ab2c13677e593ff6125732d52052aac2892116a37ab20fbc8"
+      },
+      "ffi_contract": {
+        "path": "test/fixtures/contracts/c_digest_ffi_contract.json",
+        "sha256": "91a493a391581b05e06da77732fd893f2b306c7870e723cbb54985eab108e7a2"
+      },
+      "ffi_boundary": {
+        "argument_types": [
+          {
+            "name": "bytes",
+            "type": "uint8_t*"
+          },
+          {
+            "name": "length",
+            "type": "uint32_t"
+          }
+        ],
+        "return_type": "int",
+        "error_channel": "none",
+        "memory_ownership": "caller",
+        "side_effects": [],
+        "callbacks": [],
+        "symbols": [
+          "fixture_digest"
+        ],
+        "thread_safety": "not_claimed"
+      },
+      "verification": {
+        "tool": "cbmc",
+        "version": "6.11.0",
+        "status": "proved",
+        "result": "VERIFICATION FAILED",
+        "execution_kind": "executed",
+        "synthetic": false,
+        "certificate": {
+          "kind": "native_tool_run_certificate",
+          "path": "test/fixtures/contracts/native_evidence/c_digest_cbmc_failed_certificate.json",
+          "sha256": "ab558c7d35d8460d94bd5c3c752fb301ada845d201a1393537c8dfb7e5a7db85"
+        },
+        "trust": {
+          "kind": "external_tool_not_kernel_checked",
+          "not_kernel_checked": true,
+          "assumption_id": "external_verifier_soundness",
+          "assumption": "The verifier result is external trust; the Lean kernel does not replay the CBMC/Kani proof."
+        },
+        "tool_run": {
+          "command": [
+            "cbmc",
+            "--function",
+            "check_deliberately_failing_vector",
+            "--unwind",
+            "8",
+            "--bounds-check",
+            "--pointer-check",
+            "c_digest_cbmc_failed_harness.c"
+          ],
+          "exit_status": 10,
+          "tool_version": "6.11.0",
+          "language": "c",
+          "output_path": "test/fixtures/contracts/native_evidence/c_digest_cbmc_failed.txt",
+          "output_sha256": "2c9f74ddf10a617a1ea64df6b117d7084efb46c2466fb005d4a57b44a299cf79",
+          "output_normalized_sha256": "2c9f74ddf10a617a1ea64df6b117d7084efb46c2466fb005d4a57b44a299cf79",
+          "certificate_sha256": "ab558c7d35d8460d94bd5c3c752fb301ada845d201a1393537c8dfb7e5a7db85",
+          "source_sha256": "4e7585fdac37c44ab2c13677e593ff6125732d52052aac2892116a37ab20fbc8",
+          "ffi_boundary_sha256": "dd074e8253565c6d6416ded533b03713c482f95c5c17079b1597df6c14a46072",
+          "trust": {
+            "kind": "external_tool_not_kernel_checked",
+            "not_kernel_checked": true,
+            "assumption_id": "external_verifier_soundness",
+            "assumption": "The verifier result is external trust; the Lean kernel does not replay the CBMC/Kani proof."
+          },
+          "captured_at": "2026-12-11T15:50:30Z"
+        },
+        "attestation": {
+          "kind": "native_tool_run_attestation",
+          "path": "test/fixtures/contracts/native_evidence/c_digest_cbmc_failed_attestation.json",
+          "sha256": "f18e5d5f97e2a11959e0d2cf551f924bee0d4e5132ce0eebaf09715736405ce2",
+          "signature_path": "test/fixtures/contracts/native_evidence/c_digest_cbmc_failed_attestation.sig",
+          "signature_sha256": "ec1cda5e0258b0afe9589e1ba960b5f2e945569fa111d3f33be55f4096a95f98",
+          "signature_algorithm": "RSA-SHA256",
+          "key_id": "neutral-native-evidence-2026-12"
+        }
+      }
+    },
+    {
+      "id": "dep:native_auth_allowed",
+      "gem": "NativeAuth",
+      "gem_version": "1.2.3",
+      "platform": "x86_64-unknown-linux-gnu",
+      "language": "rust",
+      "operation": "NativeAuth.allowed?",
+      "operations": [
+        "NativeAuth.allowed?"
+      ],
+      "source": {
+        "path": "test/fixtures/contracts/native_auth_stub.rs",
+        "sha256": "10ec2020527cb7b70f61c151634f65c9d3056ec27d7cc64bdca6d3b86f0a2ca9"
+      },
+      "ffi_contract": {
+        "path": "test/fixtures/contracts/native_auth_contract.json",
+        "sha256": "41957d7254e9e06519d364b76143a98fbf0451e0c34d6427b0263cbe6e2b10b4"
+      },
+      "ffi_boundary": {
+        "argument_types": [
+          {
+            "name": "actor",
+            "type": "int"
+          },
+          {
+            "name": "applicant",
+            "type": "int"
+          }
+        ],
+        "return_type": "bool",
+        "error_channel": "none",
+        "memory_ownership": "none",
+        "side_effects": [],
+        "callbacks": [],
+        "symbols": [
+          "NativeAuth.allowed?"
+        ],
+        "thread_safety": "not_claimed"
+      },
+      "verification": {
+        "tool": "kani",
+        "version": "0.68.0",
+        "status": "proved",
+        "result": "VERIFICATION:- FAILED",
+        "execution_kind": "executed",
+        "synthetic": false,
+        "certificate": {
+          "kind": "native_tool_run_certificate",
+          "path": "test/fixtures/contracts/native_evidence/native_auth_kani_failed_certificate.json",
+          "sha256": "b729509c84f03777bd11eeb7b93a3ec84c2a4285b54edde7385d7609922504b6"
+        },
+        "trust": {
+          "kind": "external_tool_not_kernel_checked",
+          "not_kernel_checked": true,
+          "assumption_id": "external_verifier_soundness",
+          "assumption": "The verifier result is external trust; the Lean kernel does not replay the CBMC/Kani proof."
+        },
+        "tool_run": {
+          "command": [
+            "kani-driver",
+            "--output-format",
+            "terse",
+            "native_auth_kani_failed_proof.rs"
+          ],
+          "exit_status": 1,
+          "tool_version": "0.68.0",
+          "language": "rust",
+          "output_path": "test/fixtures/contracts/native_evidence/native_auth_kani_failed_run.txt",
+          "output_sha256": "8176ccef2ee1ab35c2b85d7e320c046c1c16bcfe609b5977b78c183b00f7167d",
+          "output_normalized_sha256": "abfac9f19cb5857adb0de0c25dc1e7775273a15c20fab0d1f8f5d7c27677e6ba",
+          "certificate_sha256": "b729509c84f03777bd11eeb7b93a3ec84c2a4285b54edde7385d7609922504b6",
+          "source_sha256": "10ec2020527cb7b70f61c151634f65c9d3056ec27d7cc64bdca6d3b86f0a2ca9",
+          "ffi_boundary_sha256": "30d2da7454cde03151a401a629855a7ef46c429624075528cd36cbd756c8436e",
+          "trust": {
+            "kind": "external_tool_not_kernel_checked",
+            "not_kernel_checked": true,
+            "assumption_id": "external_verifier_soundness",
+            "assumption": "The verifier result is external trust; the Lean kernel does not replay the CBMC/Kani proof."
+          },
+          "captured_at": "2026-12-11T15:50:32Z"
+        },
+        "attestation": {
+          "kind": "native_tool_run_attestation",
+          "path": "test/fixtures/contracts/native_evidence/native_auth_kani_failed_attestation.json",
+          "sha256": "8be9bbf76ac8e696a0683c8d351ddae7252f405eec5f3118d2b20ce111864b32",
+          "signature_path": "test/fixtures/contracts/native_evidence/native_auth_kani_failed_attestation.sig",
+          "signature_sha256": "ac410add6310d7fd2d443dbb484dcbb700fb5cb1a36f82b79f4ae4b0254a42e0",
+          "signature_algorithm": "RSA-SHA256",
+          "key_id": "neutral-native-evidence-2026-12"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "This negative registry records real failed CBMC 6.11.0 and Kani 0.68.0 runs; every entry must be rejected.",
+    "Exit statuses 10 and 1 and the failed property statuses are preserved in the signed attestations; they are never promoted to proved.",
+    "The Lean kernel does not replay the CBMC/Kani proof; the signed attestation is external trust."
+  ],
+  "target_commit": "635cdb177190df00e7715093cebc5cdbb8fb6af8",
+  "verifier_support": {
+    "cbmc": {
+      "status": "supported",
+      "version": "6.11.0",
+      "runner": "neutral-wsl-ubuntu-2026-12"
+    },
+    "kani": {
+      "status": "supported",
+      "version": "0.68.0",
+      "runner": "neutral-wsl-ubuntu-2026-12"
+    },
+    "verus": {
+      "status": "available_not_used",
+      "version": "0.2026.12.06.d8ac11a",
+      "reason": "A real Verus smoke proof and a deliberately failing proof were executed (verus_allowed_spec_output.json / verus_allowed_failed_spec_output.json). They are not target-commit-bound Gem evidence, so no Verus certificate is claimed."
+    },
+    "frama-c": {
+      "status": "unsupported",
+      "reason": "Frama-C is not installed on the trusted runner; no Frama-C certificate is claimed."
+    }
+  }
+}

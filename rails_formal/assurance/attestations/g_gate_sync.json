@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/g_gate_sync.json",
+  "artifact_sha256": "3b76f81ef08b8eb83865e0327cad683b68559d55b473ac88856c0d76075c81fd",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/g_gate_sync.json",
+    "artifact_sha256": "3b76f81ef08b8eb83865e0327cad683b68559d55b473ac88856c0d76075c81fd",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/g_gate_sync_test.rb",
+    "commit": "d06525792dda91a170003526fe9e9d9d4d1cf9d6",
+    "exit_code": 0,
+    "input": "test/g_gate_sync_test.rb",
+    "input_sha256": "2b99c0ca3d14b0f2f98bf63b025988d80e3ed345526d8636a71aac966e48342c",
+    "dependencies": {
+      "lib/rails_formal/assurance_sync.rb": "6f4db5e37416fc0c7be80b5d87bb6700b46244d1a25d9cc47881abb88963b310",
+      "lib/rails_formal/assurance_ledger.rb": "ce8a89fa83f73d3033c33c54748d2cfc17a4e18f0093b668bb048265c7eafbda",
+      "rails_formal/assurance/github_issue_state.json": "7ffb9e9363931cfe18f5b8907ee07203f47ab74a25462de338f2bda28f3f3301",
+      "lib/rails_formal/assurance.rb": "eb5f029165d26c50e583bb1bd7b23d0560f2b093960ee08f4561e198be350d40",
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 5,
+      "assertions": 418,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "i68c1s1rKWR6yHYbx3HASWBcs7EoqCIwoKp+2rJzkQNtpl92pn1h3qCwIAdwv1M8cpEtsJeo+6ZWhcImgK8yDQ=="
+}

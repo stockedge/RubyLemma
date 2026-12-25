@@ -1,0 +1,45 @@
+{
+  "issues": [
+    14,
+    15
+  ],
+  "revision": "077c45ff72324a5cee79ae970fdaf3201320fcfa",
+  "status": "partial_local",
+  "checks": [
+    {
+      "command": "ruby test/evidence_audit_test.rb",
+      "ruby": "4.0.10",
+      "tests": 22,
+      "assertions": 229
+    },
+    {
+      "command": "bundle exec ruby -Itest -e 'require \"rails_formal_test\"; require \"evidence_audit_test\"' -- -n '/effect_target_generation|effect_lowering_target|observation|anonymiz|evaluation_isolation|missing_measurements|refinement_contract/' --verbose",
+      "ruby": "3.4.13",
+      "environment": "BUNDLE_GEMFILE=rails_example/Gemfile, frozen bundle, LEAN_NUM_THREADS=1, Z3_BIN and QUINT_BIN supplied",
+      "tests": 16,
+      "assertions": 262
+    },
+    {
+      "command": "ruby tools/generate_effect_target_lean.rb --check",
+      "result": "current"
+    },
+    {
+      "command": "ruby tools/check_refinement_contract.rb",
+      "contract_sha256": "9b6809fd43cd4bd7c0b83ceee89146bc730c866eb7167ad3aa2d12d5705dd2b7",
+      "result": "pinned"
+    }
+  ],
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "notes": [
+    "Suites overlap. The targeted rerun followed an earlier failed Lean .olean.private read during concurrent checks.",
+    "Repeated same-line audit writes previously collapsed to one extracted effect. Mutations cover duplicated and extra writes, job enqueue, lock order, guard inversions and HTTP status drift.",
+    "Missing ID mappings previously let two absent values compare equal. Invalid measurement counts and absent snapshots cannot prove isolation."
+  ],
+  "delegation": "One Antigravity review prompt limited to 30 seconds, read/write filter mutation idea. Not an independent attestation.",
+  "limits": [
+    "The Prism-to-literal translation remains a tested trust boundary. The Lean proof applies to the extracted projection.",
+    "Finite SQLite workflow evidence does not establish noninterference for arbitrary observers. Declared ID relations do not cover implicit application identifiers."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_ml50_sbom",
+  "format": "spdx-json",
+  "generated_at": "2026-12-13T00:00:00Z",
+  "source": "ml50/dependencies.json",
+  "scope": "toolchain",
+  "components": [
+    {
+      "name": "lean4",
+      "version": "4.36.0",
+      "license": [
+        "Apache-2.0"
+      ],
+      "scope": "toolchain",
+      "role": "kernel-and-model-checker"
+    },
+    {
+      "name": "ruby",
+      "version": "3.4.5",
+      "license": [
+        "Ruby",
+        "BSD-2-Clause"
+      ],
+      "scope": "toolchain",
+      "role": "reference-runtime"
+    },
+    {
+      "name": "python",
+      "version": "3.13.0",
+      "license": [
+        "PSF-2.0"
+      ],
+      "scope": "toolchain",
+      "role": "reference-runtime"
+    },
+    {
+      "name": "go",
+      "version": "1.24.0",
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "scope": "toolchain",
+      "role": "reference-runtime"
+    },
+    {
+      "name": "node",
+      "version": "24.0.0",
+      "license": [
+        "MIT"
+      ],
+      "scope": "toolchain",
+      "role": "javascript-runtime"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.2",
+      "license": [
+        "Apache-2.0"
+      ],
+      "scope": "toolchain",
+      "role": "type-checker"
+    }
+  ],
+  "limitations": [
+    "This seed inventories reviewed toolchain declarations; language dependencies and lockfile components must be added before release."
+  ]
+}

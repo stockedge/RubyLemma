@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_neutral_synthesis_loop_evidence",
+  "environment": {
+    "ruby": "3.4.13",
+    "platform": "mingw32",
+    "z3_version": "Z3 version 4.13.0 - 64 bit"
+  },
+  "loop": {
+    "schema_version": 2,
+    "kind": "rails_formal_witness_resynthesis_loop",
+    "pairs": [
+      {
+        "pair": "admin vs admin and active",
+        "policy": "NeutralAdminPolicy",
+        "predicate": "allow?",
+        "classification": "real_counterexample",
+        "classification_family": "real_counterexample",
+        "outcome": "real_counterexample",
+        "reason": null,
+        "attempts": [
+          {
+            "round": 1,
+            "outcome": "observed",
+            "witness": {
+              "admin": true,
+              "active": false
+            },
+            "judgement": {
+              "distinguishes": true,
+              "actual_result": true,
+              "left_prediction": true,
+              "right_prediction": false,
+              "falsified_expressions": [
+                "right"
+              ]
+            },
+            "digests": {
+              "smt_script_sha256": "64a94ebae9a16817b01f70618e469e695d3ceb4861f6ab6f38ef60db353434ec",
+              "witness_sha256": "03babfc5fcc351f1ccf8bf83cd18bb533c7a589a7167ca2bedbb7e5f997ac5d2",
+              "row_values_sha256": "9921b8693c73d59616a219108357d1be1479a6964f368d2c110d6ff706542f83",
+              "implementation_sha256": "7062d5a5481547baa7120b9c7d00ddcb17d935b7da9b772cad51f13d72e8d50d",
+              "trace_sha256": "9a421d97259d16efa5468d651f207623b9a802fffbf896f6931ff5a1a99e25dc"
+            }
+          }
+        ],
+        "rounds": 1,
+        "stop_reason": "counterexample_observed",
+        "expression": "admin",
+        "resynthesis": {
+          "status": "synthesized",
+          "expression": "admin",
+          "candidates": [
+            "admin"
+          ],
+          "size": 1
+        },
+        "regression": null,
+        "new_defect": true,
+        "counterexample_claimed": true
+      }
+    ],
+    "summary": {
+      "real_counterexample": 1,
+      "unrealizable_proved": 0,
+      "timeout": 0,
+      "solver_unavailable": 0,
+      "unknown": 0,
+      "unsupported": 0,
+      "constructed_but_not_distinguishing": 0,
+      "resolved_equivalent": 0,
+      "unresolved": 0,
+      "total": 1
+    },
+    "observations": [
+      {
+        "values": {
+          "admin": "false",
+          "active": "true"
+        },
+        "result": false
+      },
+      {
+        "values": {
+          "admin": "true",
+          "active": "true"
+        },
+        "result": true
+      },
+      {
+        "values": {
+          "admin": "true",
+          "active": "false"
+        },
+        "result": true
+      }
+    ],
+    "observation_count": 3,
+    "observation_digest": "f6a98ce17fe865f0d482b4d711f2ebb5b3472d66a8fe2b7169099629979e9ef8",
+    "max_rounds": 2,
+    "stop": {
+      "condition": "real_counterexample_or_max_rounds_or_terminal_status",
+      "max_rounds": 2,
+      "pairs": [
+        {
+          "pair": "admin vs admin and active",
+          "rounds": 1,
+          "classification": "real_counterexample",
+          "stop_reason": "counterexample_observed"
+        }
+      ],
+      "unresolved_pairs": []
+    },
+    "note": "Only constructed_and_observed runs can produce a real counterexample. Failed, conflicting, timed-out, or missing runs are never counted as observations."
+  },
+  "version_space": {
+    "status": "unique_cost_minimum",
+    "combined_status": "unique_consistent_candidate",
+    "minimal_candidates": [
+      "admin"
+    ],
+    "inconsistent": [
+      "admin and active"
+    ],
+    "semantic_uniqueness": {
+      "status": "single_consistent_candidate",
+      "pairs": []
+    },
+    "allowed_domain": {
+      "integer_domain": "full",
+      "values": {},
+      "database_constraints": [],
+      "business_assumptions": [],
+      "scope": "unbounded_integers_with_declared_string_and_set_abstraction"
+    },
+    "trust_boundary": [
+      "Booleans range over both values; integers use the declared integer domain; strings include observed and declared values plus one representative unseen value; sets are abstracted to emptiness and named elements.",
+      "The candidate set is supplied by the caller; pairwise equivalence is not a proof of global uniqueness over all expressions.",
+      "A SAT witness is re-evaluated with the Quint evaluator on both candidates; a witness that cannot be made concrete is not counted as a difference."
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+import ML50.VB6
+open ML50.ExtendedIR.VB6
+
+def fee : Int := -- LOWERED
+theorem source_matches : fee = 25 := by rfl
+#print axioms source_matches
+#print axioms counter_first
+#print axioms null_empty
+#print axioms type_mismatch
+#print axioms integer_boundaries
+#print axioms failed_write
+#print axioms wire_guard
+#check source_matches
+#check counter_first
+#check null_empty
+#check type_mismatch
+#check integer_boundaries
+#check failed_write
+#check wire_guard
+
+def parseValue (s : String) : Value :=
+  match s with
+  | "E" => .empty
+  | "N" => .null
+  | "X" => .nonnumeric
+  | n => .long n.toInt!
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit fee source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [raw,t,a] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid VB6 input")
+    match ML50.ExtendedIR.VB6.run (parseValue raw) t.toInt! a.toInt! with
+    | none => IO.println "invalid"
+    | some o => IO.println s!"{o.code} {o.total} {o.attempts}"

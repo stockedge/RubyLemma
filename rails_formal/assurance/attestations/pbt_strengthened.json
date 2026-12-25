@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/clean/pbt_strengthened.json",
+  "artifact_sha256": "41e73892578ed436c0c750a105f9df7c48ed269ed67997d7212484f81b9bfa2e",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/clean/pbt_strengthened.json",
+    "artifact_sha256": "41e73892578ed436c0c750a105f9df7c48ed269ed67997d7212484f81b9bfa2e",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/pbt_strengthened_test.rb",
+    "commit": "d06525792dda91a170003526fe9e9d9d4d1cf9d6",
+    "exit_code": 0,
+    "input": "test/pbt_strengthened_test.rb",
+    "input_sha256": "fc1ea2b239e9e350116b85e61894a7e53e8cd223bafcb0e07695013cf936bb15",
+    "dependencies": {
+      "lib/rails_formal/verification_portfolio.rb": "f4c8135b58699ce9a9e6a33d044b4e07ec3d01c95b18278fa9a2d2226cb0e519",
+      "lib/rails_formal/domain_synthesis.rb": "5a65959df5464eabedfd96fc7d7d0d9904494f71dcc35299452bb121abc341ae",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+      "lib/rails_formal/policy_expression_synthesizer.rb": "6869f4daf60fe804e1c3c1da2eabeda9a082e19508662320fa62bb236bbf5feb",
+      "lib/rails_formal/policy_feature_tier.rb": "6322a8d62e966b7350039d4a85bffe2dbd409fe9c7ca107aace131615bdfdccb",
+      "lib/rails_formal/semantic_diff.rb": "f092f57911a8e28b77fae3ef9d8ef792ec1d15995dd8a0778a43b496c5920c6f",
+      "lib/rails_formal/trusted_approval.rb": "6ce432b056062f753e4dd788ccc8e0915305ae7bc55c6efcba85aa742c9dc953",
+      "lib/rails_formal/spec_views.rb": "b6578e914cf586b8f36c5acba89d9c2269224e98b77dbe47da89399d07dd3b7a",
+      "lib/rails_formal/replay_evidence.rb": "d1aa723b06c34c0222bf7d36fe9e08908c7842826b3c8d29ef689615d19198ff",
+      "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b",
+      "lib/rails_formal/rails_itf_plan.rb": "bf76097068f5119308dbf1c39bc58ddd35b0765ca87c707907c9cbe42776f131"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 31,
+      "assertions": 510,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "wBb9EbtP3CRfYqfgZiIWqK31YqZQD48R+0AkJdCxmgCOR7D42qleigSXtaEIxbmRgS2su0kN4DZtWKy40c3ACw=="
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_phase1_corpus_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.4",
+  "case_id": "mastodon_defect_10",
+  "reproduction_category": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "executed_at": "2026-12-17T14:11:36Z",
+  "classification": "ConfirmedDefect",
+  "conditions": {
+    "has_independent_spec": true,
+    "source_authenticity_verified": true,
+    "non_empty_search_space": true,
+    "before_violates_spec": true,
+    "after_resolves_same_counterexample": true,
+    "before_normal_control_passes": true,
+    "after_normal_control_passes": true,
+    "generated_regression_fails_before_passes_after": true
+  },
+  "specification": {
+    "spec_id": "SPEC-MASTODON-SEARCH-10",
+    "statement": "SearchService#url_query? must match HTTP/HTTPS URL schemes case-insensitively per RFC 3986 (e.g., HTTPS:// and Http://).",
+    "target": "SearchService#url_query?"
+  },
+  "upstream_provenance": {
+    "repository": "mastodon/mastodon",
+    "file_path": "app/services/search_service.rb",
+    "before_commit": "b0fd7f63549503a9f19a95d538924d9c30a23c19",
+    "after_commit": "4da4f998246495fb02271bba7a16df0bdb9ed7a8",
+    "license_spdx_verified": "AGPL-3.0",
+    "checks": {
+      "before_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/mastodon_defect_10/upstream/search_service_before.rb",
+        "expected_sha256": "ad984e1de0ddddfd24b6aeb189e348b7c26551bee22c187f1ea3e80db5c8f04a",
+        "actual_sha256": "ad984e1de0ddddfd24b6aeb189e348b7c26551bee22c187f1ea3e80db5c8f04a",
+        "expected_git_blob_sha": "fd5a186cd3b5301a7737e66976c0220f9fb2aa6c",
+        "actual_git_blob_sha": "fd5a186cd3b5301a7737e66976c0220f9fb2aa6c"
+      },
+      "after_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/mastodon_defect_10/upstream/search_service_after.rb",
+        "expected_sha256": "1cf46539705a93b9dccd5fba849c1bdc224e644275aa661c920cbd11481bf676",
+        "actual_sha256": "1cf46539705a93b9dccd5fba849c1bdc224e644275aa661c920cbd11481bf676",
+        "expected_git_blob_sha": "49981020cd3279783b9df56e42e7a12e480c9f0c",
+        "actual_git_blob_sha": "49981020cd3279783b9df56e42e7a12e480c9f0c"
+      }
+    }
+  },
+  "counterexample_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-17T14:11:24Z",
+    "search_space": {
+      "domain": {
+        "type": "record",
+        "fields": {
+          "query": {
+            "type": "enum",
+            "values": [
+              "https://a.example",
+              "HTTPS://a.example",
+              "Http://a.example",
+              "plain"
+            ]
+          }
+        }
+      },
+      "seed": 20261217,
+      "boundary_count": 4,
+      "random_trial_count": 2,
+      "unique_inputs_tested": 4
+    },
+    "passed_count": 2,
+    "failure_count": 2,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": {
+        "query": "Http://a.example"
+      },
+      "initial_size_score": 16,
+      "minimized_input": {
+        "query": "Http://a.example"
+      },
+      "minimized_size_score": 16,
+      "shrink_steps": 0,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": false,
+      "expected": true
+    },
+    "counterexample_sha256": "93eb053f79370ae26b5559260c9fb6a1de8d5279a788e5b4f0b1d9c8ff751715"
+  },
+  "after_fix_verification": {
+    "observed": {
+      "ok": true,
+      "observed": true
+    },
+    "resolved": true
+  },
+  "normal_control": {
+    "input": {
+      "query": "https://a.example"
+    },
+    "expected": true,
+    "before_passed": true,
+    "after_passed": true
+  },
+  "generated_regression_verification": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_regression_verification",
+    "generated_test_sha256": "66fb89f73ff6cad6c2174efded092645f464c6eb2c2eda07393f491df785f017",
+    "before_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/mastodon_defect_10/upstream/search_service_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "576e7e3975743f467c0d139bcb17fcc0b80340be91c29194af3ce841fc46a081",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "after_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/mastodon_defect_10/upstream/search_service_after.rb",
+      "exit_code": 0,
+      "passed": true,
+      "stdout_sha256": "89a490652ef3b4ba402b17342d411da5e918c9bc742b21c4b738c11e732e0d1f",
+      "stdout_summary": "1 runs, 1 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "fails_before_and_passes_after": true
+  },
+  "assurance_boundary": {
+    "execution_level": "isolated_harness_loading_verbatim_upstream_source",
+    "full_upstream_rails_app_boot": false
+  }
+}

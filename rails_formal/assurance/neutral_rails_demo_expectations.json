@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_neutral_demo_expectations",
+  "issue": "#198",
+  "task": "W-RF01.3",
+  "feature": "RF01.C2",
+  "description": "Independent human-authored expectations for the neutral Rails demonstration paths. Values are not derived from the target implementation.",
+  "minimum_selected_paths": 6,
+  "targets": {
+    "rails_example": {
+      "label": "rails_example",
+      "description": "Checked-in neutral Rails example exercised through its pure-Ruby ActionController shim and process-local stores.",
+      "paths": [
+        {
+          "id": "rails_example_balance_authorized",
+          "category": "allow",
+          "description": "Same-department manager may view a member's remaining leave balance.",
+          "expected": {
+            "http_status": 200,
+            "body_subset": { "employee_id": 2, "remaining_days": 5, "carryover_days": 5 },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "leave_requests": 0, "audit_events": 0 },
+            "state_contains": { "employees": [{ "id": 2, "leave_used": 15 }] }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "def balance\\b", "symbol": "LeaveRequestsController#balance", "role": "controller" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "return render_leave_denied\\(:view, owner\\) unless leave_allowed\\?\\(:view, owner\\)", "symbol": "LeaveRequestsController#balance authorization guard", "role": "authorization_guard" },
+            { "file": "app/verified/authorization.rb", "pattern": "def authorize_leave\\(", "symbol": "Authorization.authorize_leave", "role": "authorization" },
+            { "file": "app/verified/paid_leave.rb", "pattern": "def _impl_remaining_leave\\(", "symbol": "PaidLeave.remaining_leave", "role": "computation" }
+          ]
+        },
+        {
+          "id": "rails_example_balance_cross_department_denied",
+          "category": "deny",
+          "description": "Finance manager cannot view an engineering member's balance; denial is hidden as not found.",
+          "expected": {
+            "http_status": 404,
+            "body_subset": { "error": "resource not found" },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": { "audit_events": { "inserted": 1 } },
+            "state_counts": { "leave_requests": 0, "audit_events": 1 },
+            "state_contains": {
+              "employees": [{ "id": 2, "leave_used": 15 }],
+              "audit_events": [{ "event": "leave_access_denied", "actor_id": 4, "employee_id": 2, "request_id": null, "detail": "view" }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "def balance\\b", "symbol": "LeaveRequestsController#balance", "role": "controller" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "def render_leave_denied", "symbol": "LeaveRequestsController#render_leave_denied", "role": "denial" },
+            { "file": "app/verified/authorization.rb", "pattern": "def _impl_supervises\\(", "symbol": "Authorization.supervises", "role": "authorization" }
+          ]
+        },
+        {
+          "id": "rails_example_create_pending_side_effect",
+          "category": "side_effect",
+          "description": "Owner creates a pending request, inserting one request row and one requested audit row without consuming leave.",
+          "expected": {
+            "http_status": 201,
+            "body_subset": { "request_id": 1, "status": "pending", "requested_days": 3 },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": { "leave_requests": { "inserted": 1 }, "audit_events": { "inserted": 1 } },
+            "state_counts": { "leave_requests": 1, "audit_events": 1 },
+            "state_contains": {
+              "employees": [{ "id": 2, "leave_used": 15 }],
+              "leave_requests": [{ "id": 1, "employee_id": 2, "requested_days": 3, "status": "pending", "approved_by_id": null }],
+              "audit_events": [{ "event": "leave_requested", "actor_id": 2, "employee_id": 2, "request_id": 1 }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "def create\\b", "symbol": "LeaveRequestsController#create", "role": "controller" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "in PaidLeave::LeaveDecision::Approved", "symbol": "LeaveRequestsController#create approved branch", "role": "branch" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "LeaveRequest\\.create_pending!", "symbol": "LeaveRequest.create_pending!", "role": "persistence" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "LeaveAuditLog\\.append\\(event: :leave_requested", "symbol": "leave_requested audit", "role": "side_effect" },
+            { "file": "app/verified/paid_leave.rb", "pattern": "def _impl_evaluate_leave_request\\(", "symbol": "PaidLeave.evaluate_leave_request", "role": "computation" },
+            { "file": "app/models/leave_request.rb", "pattern": "def create_pending!", "symbol": "LeaveRequest.create_pending!", "role": "model" }
+          ]
+        },
+        {
+          "id": "rails_example_create_over_balance_denied",
+          "category": "deny",
+          "description": "Request exceeding remaining balance is rejected with 422 and leaves stores untouched.",
+          "expected": {
+            "http_status": 422,
+            "body_subset": { "status": "rejected", "reason": "insufficient_balance" },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "leave_requests": 0, "audit_events": 0 },
+            "state_contains": { "employees": [{ "id": 2, "leave_used": 15 }] }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "in PaidLeave::LeaveDecision::Rejected", "symbol": "LeaveRequestsController#create rejected branch", "role": "branch" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "def evaluate_leave", "symbol": "LeaveRequestsController#evaluate_leave", "role": "controller" },
+            { "file": "app/verified/paid_leave.rb", "pattern": "x_5 = \"insufficient_balance\"", "symbol": "PaidLeave insufficient_balance decision", "role": "computation" }
+          ]
+        },
+        {
+          "id": "rails_example_invalid_days_exception",
+          "category": "exception",
+          "description": "Malformed requested_days raises a rescued input error and returns 400 with no side effect.",
+          "expected": {
+            "http_status": 400,
+            "body_subset": { "error": "requested_days must be a non-negative base-10 integer (got String)" },
+            "exception_class": null,
+            "rescued_exception_class": "ApplicationController::BadInputError",
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "leave_requests": 0, "audit_events": 0 },
+            "state_contains": { "employees": [{ "id": 2, "leave_used": 15 }] }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "requested_days = parse_strict_nat", "symbol": "LeaveRequestsController#create input parsing", "role": "input_validation" },
+            { "file": "app/controllers/application_controller.rb", "pattern": "rescue_from BadInputError", "symbol": "ApplicationController rescue BadInputError", "role": "exception_handler" },
+            { "file": "app/controllers/application_controller.rb", "pattern": "def render_bad_request", "symbol": "ApplicationController#render_bad_request", "role": "exception_handler" },
+            { "file": "app/models/strict_nat.rb", "pattern": "def parse\\(", "symbol": "StrictNat.parse", "role": "input_validation" }
+          ]
+        },
+        {
+          "id": "rails_example_create_idempotent_replay",
+          "category": "side_effect",
+          "description": "Replaying create with the same idempotency key returns the existing request without inserting a duplicate.",
+          "expected": {
+            "http_status": 200,
+            "body_subset": { "request_id": 1, "status": "pending", "requested_days": 3 },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "leave_requests": 1, "audit_events": 0 },
+            "state_contains": {
+              "employees": [{ "id": 2, "leave_used": 15 }],
+              "leave_requests": [{ "id": 1, "request_key": "retry-1", "requested_days": 3, "status": "pending" }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "if existing", "symbol": "LeaveRequestsController#create idempotent branch", "role": "branch" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "existing\\.ensure_same_payload!", "symbol": "LeaveRequest#ensure_same_payload!", "role": "contract" },
+            { "file": "app/models/leave_request.rb", "pattern": "def find_by_request_key", "symbol": "LeaveRequest.find_by_request_key", "role": "lookup" },
+            { "file": "app/models/leave_request.rb", "pattern": "def ensure_same_payload!", "symbol": "LeaveRequest#ensure_same_payload!", "role": "contract" }
+          ]
+        },
+        {
+          "id": "rails_example_approve_side_effect",
+          "category": "side_effect",
+          "description": "Same-department manager approval consumes leave, updates request, and appends one approved audit event.",
+          "expected": {
+            "http_status": 200,
+            "body_subset": { "status": "approved", "request_id": 1, "remaining_after": 2, "leave_used": 18 },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": {
+              "employees": { "updated": 1 },
+              "leave_requests": { "updated": 1 },
+              "audit_events": { "inserted": 1 }
+            },
+            "state_counts": { "leave_requests": 1, "audit_events": 1 },
+            "state_contains": {
+              "employees": [{ "id": 2, "leave_used": 18 }],
+              "leave_requests": [{ "id": 1, "status": "approved", "approved_by_id": 6, "remaining_after": 2, "leave_used_after": 18 }],
+              "audit_events": [{ "event": "leave_approved", "actor_id": 6, "employee_id": 2, "request_id": 1 }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "def approve\\b", "symbol": "LeaveRequestsController#approve", "role": "controller" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "owner\\.consume_leave_days!", "symbol": "Employee#consume_leave_days!", "role": "side_effect" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "request\\.mark_approved!", "symbol": "LeaveRequest#mark_approved!", "role": "side_effect" },
+            { "file": "app/verified/authorization.rb", "pattern": "def authorize_leave\\(", "symbol": "Authorization.authorize_leave", "role": "authorization" },
+            { "file": "app/models/leave_request.rb", "pattern": "def mark_approved!", "symbol": "LeaveRequest#mark_approved!", "role": "model" }
+          ]
+        },
+        {
+          "id": "rails_example_approve_self_denied",
+          "category": "deny",
+          "description": "Requester cannot approve their own request; forbidden response and denial audit only.",
+          "expected": {
+            "http_status": 403,
+            "body_subset": { "error": "forbidden" },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": { "audit_events": { "inserted": 1 } },
+            "state_counts": { "leave_requests": 1, "audit_events": 1 },
+            "state_contains": {
+              "employees": [{ "id": 2, "leave_used": 15 }],
+              "leave_requests": [{ "id": 1, "status": "pending", "approved_by_id": null }],
+              "audit_events": [{ "event": "leave_access_denied", "actor_id": 2, "employee_id": 2, "request_id": 1, "detail": "approve" }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "return render_leave_denied\\(:approve, owner, request\\) unless leave_allowed\\?\\(:approve, owner\\)", "symbol": "LeaveRequestsController#approve authorization guard", "role": "authorization_guard" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "def render_leave_denied", "symbol": "LeaveRequestsController#render_leave_denied", "role": "denial" },
+            { "file": "app/verified/authorization.rb", "pattern": "def _impl_authorize_leave\\(", "symbol": "Authorization.authorize_leave implementation", "role": "authorization" }
+          ]
+        },
+        {
+          "id": "rails_example_approve_cross_department_denied",
+          "category": "deny",
+          "description": "Manager from another department cannot approve; request state and leave usage unchanged.",
+          "expected": {
+            "http_status": 404,
+            "body_subset": { "error": "resource not found" },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": { "audit_events": { "inserted": 1 } },
+            "state_counts": { "leave_requests": 1, "audit_events": 1 },
+            "state_contains": {
+              "employees": [{ "id": 2, "leave_used": 15 }],
+              "leave_requests": [{ "id": 1, "status": "pending", "approved_by_id": null }],
+              "audit_events": [{ "event": "leave_access_denied", "actor_id": 4, "employee_id": 2, "request_id": 1, "detail": "approve" }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "return render_leave_denied\\(:approve, owner, request\\) unless leave_allowed\\?\\(:approve, owner\\)", "symbol": "LeaveRequestsController#approve authorization guard", "role": "authorization_guard" },
+            { "file": "app/verified/authorization.rb", "pattern": "def _impl_supervises\\(", "symbol": "Authorization.supervises", "role": "authorization" }
+          ]
+        },
+        {
+          "id": "rails_example_approve_replay_no_duplicate",
+          "category": "side_effect",
+          "description": "Re-approving an already-approved request replays the recorded result without consuming leave or appending audit.",
+          "expected": {
+            "http_status": 200,
+            "body_subset": { "status": "approved", "request_id": 1, "remaining_after": 2, "leave_used": 18 },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "leave_requests": 1, "audit_events": 0 },
+            "state_contains": {
+              "employees": [{ "id": 2, "leave_used": 18 }],
+              "leave_requests": [{ "id": 1, "status": "approved", "approved_by_id": 6 }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "approval_body\\(request\\), status: :ok\\) if request\\.approved\\?", "symbol": "LeaveRequestsController#approve replay branch", "role": "branch" },
+            { "file": "app/controllers/leave_requests_controller.rb", "pattern": "def approval_body", "symbol": "LeaveRequestsController#approval_body", "role": "controller" },
+            { "file": "app/models/leave_request.rb", "pattern": "def approved\\?", "symbol": "LeaveRequest#approved?", "role": "model" }
+          ]
+        }
+      ]
+    },
+    "neutral_consumer": {
+      "label": "neutral_consumer",
+      "description": "Independent neutral Rails consumer with two tenants, two roles, request, approval, sync, and isolated file-backed transactional database.",
+      "paths": [
+        {
+          "id": "consumer_create_allow",
+          "category": "allow",
+          "description": "Tenant A member creates a request in tenant A: one request row and one requested audit row.",
+          "expected": {
+            "http_status": 201,
+            "body_subset": { "request_id": 1, "tenant_key": "tenant_a", "amount": 2, "status": "pending" },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": { "approval_requests": { "inserted": 1 }, "audit_events": { "inserted": 1 } },
+            "state_counts": { "approval_requests": 1, "audit_events": 1, "sync_records": 0 },
+            "state_contains": {
+              "approval_requests": [{ "id": 1, "tenant_key": "tenant_a", "requester_id": 1, "amount": 2, "status": "pending", "approved_by_id": null }],
+              "audit_events": [{ "tenant_key": "tenant_a", "actor_id": 1, "request_id": 1, "event": "requested" }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/requests_controller.rb", "pattern": "def create\\b", "symbol": "RequestsController#create", "role": "controller" },
+            { "file": "app/policies/approval_policy.rb", "pattern": "def self\\.can_request\\?", "symbol": "ApprovalPolicy.can_request?", "role": "authorization" },
+            { "file": "app/services/approval_service.rb", "pattern": "def self\\.create!", "symbol": "ApprovalService.create!", "role": "service" },
+            { "file": "app/services/approval_service.rb", "pattern": "ApprovalRequest\\.transaction", "symbol": "ApprovalRequest.transaction", "role": "transaction" },
+            { "file": "app/services/approval_service.rb", "pattern": "AuditEvent\\.create!", "symbol": "AuditEvent.create!", "role": "side_effect" }
+          ]
+        },
+        {
+          "id": "consumer_amount_over_limit_deny",
+          "category": "deny",
+          "description": "Amount over the neutral limit raises the validation error path and returns 422 without writes.",
+          "expected": {
+            "http_status": 422,
+            "body_subset": { "error": "invalid input" },
+            "exception_class": null,
+            "rescued_exception_class": "ApprovalService::ValidationError",
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "approval_requests": 0, "audit_events": 0, "sync_records": 0 }
+          },
+          "source_spans": [
+            { "file": "app/services/approval_service.rb", "pattern": "amount exceeds limit", "symbol": "ApprovalService.create! amount validation", "role": "validation" },
+            { "file": "app/controllers/application_controller.rb", "pattern": "rescue_from ApprovalService::ValidationError", "symbol": "ApplicationController rescue ValidationError", "role": "exception_handler" },
+            { "file": "app/controllers/application_controller.rb", "pattern": "def render_unprocessable", "symbol": "ApplicationController#render_unprocessable", "role": "exception_handler" }
+          ]
+        },
+        {
+          "id": "consumer_cross_tenant_approve_deny",
+          "category": "deny",
+          "description": "Manager from tenant B cannot approve a tenant A request; 403 and no database change.",
+          "expected": {
+            "http_status": 403,
+            "body_subset": {},
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "approval_requests": 1, "audit_events": 0, "sync_records": 0 },
+            "state_contains": { "approval_requests": [{ "id": 100, "tenant_key": "tenant_a", "status": "pending", "approved_by_id": null }] }
+          },
+          "source_spans": [
+            { "file": "app/controllers/requests_controller.rb", "pattern": "def approve\\b", "symbol": "RequestsController#approve", "role": "controller" },
+            { "file": "app/controllers/requests_controller.rb", "pattern": "return head :forbidden unless ApprovalPolicy\\.can_approve\\?", "symbol": "RequestsController#approve authorization guard", "role": "authorization_guard" },
+            { "file": "app/policies/approval_policy.rb", "pattern": "def self\\.can_approve\\?", "symbol": "ApprovalPolicy.can_approve?", "role": "authorization" },
+            { "file": "app/policies/approval_policy.rb", "pattern": "actor\\.tenant_key == request\\.tenant_key", "symbol": "tenant isolation condition", "role": "authorization" }
+          ]
+        },
+        {
+          "id": "consumer_self_approve_deny",
+          "category": "deny",
+          "description": "Tenant A member cannot approve their own request; 403 and no database change.",
+          "expected": {
+            "http_status": 403,
+            "body_subset": {},
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "approval_requests": 1, "audit_events": 0, "sync_records": 0 },
+            "state_contains": { "approval_requests": [{ "id": 100, "tenant_key": "tenant_a", "status": "pending", "approved_by_id": null }] }
+          },
+          "source_spans": [
+            { "file": "app/controllers/requests_controller.rb", "pattern": "return head :forbidden unless ApprovalPolicy\\.can_approve\\?", "symbol": "RequestsController#approve authorization guard", "role": "authorization_guard" },
+            { "file": "app/policies/approval_policy.rb", "pattern": "actor\\.role == \"manager\"", "symbol": "ApprovalPolicy role condition", "role": "authorization" },
+            { "file": "app/verified/approval_authorization.rb", "pattern": "actor\\.id != request\\.requester_id", "symbol": "ApprovalAuthorization self-approval condition", "role": "authorization" }
+          ]
+        },
+        {
+          "id": "consumer_approve_side_effect",
+          "category": "side_effect",
+          "description": "Tenant A manager approves a tenant A request: request updated and approved audit inserted.",
+          "expected": {
+            "http_status": 200,
+            "body_subset": { "request_id": 100, "tenant_key": "tenant_a", "status": "approved", "replayed": false },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": { "approval_requests": { "updated": 1 }, "audit_events": { "inserted": 1 } },
+            "state_counts": { "approval_requests": 1, "audit_events": 1, "sync_records": 0 },
+            "state_contains": {
+              "approval_requests": [{ "id": 100, "status": "approved", "approved_by_id": 2 }],
+              "audit_events": [{ "tenant_key": "tenant_a", "actor_id": 2, "request_id": 100, "event": "approved" }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/requests_controller.rb", "pattern": "def approve\\b", "symbol": "RequestsController#approve", "role": "controller" },
+            { "file": "app/services/approval_service.rb", "pattern": "def self\\.approve!", "symbol": "ApprovalService.approve!", "role": "service" },
+            { "file": "app/services/approval_service.rb", "pattern": "request\\.update!\\(status: \"approved\"", "symbol": "ApprovalRequest update", "role": "side_effect" },
+            { "file": "app/services/approval_service.rb", "pattern": "AuditEvent\\.create!", "symbol": "AuditEvent.create!", "role": "side_effect" },
+            { "file": "app/models/approval_request.rb", "pattern": "def approved\\?", "symbol": "ApprovalRequest#approved?", "role": "model" }
+          ]
+        },
+        {
+          "id": "consumer_approve_replay_no_duplicate",
+          "category": "side_effect",
+          "description": "Re-approving an approved request returns replayed=true with no database change or extra audit.",
+          "expected": {
+            "http_status": 200,
+            "body_subset": { "request_id": 100, "tenant_key": "tenant_a", "status": "approved", "replayed": true },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "approval_requests": 1, "audit_events": 0, "sync_records": 0 },
+            "state_contains": { "approval_requests": [{ "id": 100, "status": "approved", "approved_by_id": 2 }] }
+          },
+          "source_spans": [
+            { "file": "app/services/approval_service.rb", "pattern": "return \\[request, true\\] if request\\.approved\\?", "symbol": "ApprovalService.approve! replay branch", "role": "branch" },
+            { "file": "app/models/approval_request.rb", "pattern": "def approved\\?", "symbol": "ApprovalRequest#approved?", "role": "model" }
+          ]
+        },
+        {
+          "id": "consumer_sync_side_effect",
+          "category": "side_effect",
+          "description": "Tenant A manager syncs an approved request: one sync row and one synced audit row are inserted.",
+          "expected": {
+            "http_status": 200,
+            "body_subset": { "request_id": 100, "tenant_key": "tenant_a", "status": "synced", "replayed": false },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": { "sync_records": { "inserted": 1 }, "audit_events": { "inserted": 1 } },
+            "state_counts": { "approval_requests": 1, "audit_events": 1, "sync_records": 1 },
+            "state_contains": {
+              "sync_records": [{ "id": 1, "tenant_key": "tenant_a", "request_id": 100, "status": "synced" }],
+              "audit_events": [{ "tenant_key": "tenant_a", "actor_id": 2, "request_id": 100, "event": "synced" }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/syncs_controller.rb", "pattern": "def create\\b", "symbol": "SyncsController#create", "role": "controller" },
+            { "file": "app/policies/approval_policy.rb", "pattern": "def self\\.can_sync\\?", "symbol": "ApprovalPolicy.can_sync?", "role": "authorization" },
+            { "file": "app/services/sync_service.rb", "pattern": "def self\\.sync!", "symbol": "SyncService.sync!", "role": "service" },
+            { "file": "app/services/sync_service.rb", "pattern": "SyncRecord\\.create!", "symbol": "SyncRecord.create!", "role": "side_effect" },
+            { "file": "app/services/sync_service.rb", "pattern": "AuditEvent\\.create!", "symbol": "AuditEvent.create!", "role": "side_effect" },
+            { "file": "app/models/sync_record.rb", "pattern": "def synced\\?", "symbol": "SyncRecord#synced?", "role": "model" }
+          ]
+        },
+        {
+          "id": "consumer_sync_replay_no_duplicate",
+          "category": "side_effect",
+          "description": "Re-syncing an existing sync returns replayed=true with one sync row and no additional writes.",
+          "expected": {
+            "http_status": 200,
+            "body_subset": { "request_id": 100, "tenant_key": "tenant_a", "status": "synced", "replayed": true },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "approval_requests": 1, "audit_events": 0, "sync_records": 1 },
+            "state_contains": { "sync_records": [{ "id": 1, "tenant_key": "tenant_a", "request_id": 100, "status": "synced" }] }
+          },
+          "source_spans": [
+            { "file": "app/services/sync_service.rb", "pattern": "return \\[existing, true\\] if existing", "symbol": "SyncService.sync! replay branch", "role": "branch" },
+            { "file": "app/services/sync_service.rb", "pattern": "SyncRecord\\.find_by", "symbol": "SyncRecord.find_by", "role": "lookup" }
+          ]
+        },
+        {
+          "id": "consumer_sync_unapproved_exception",
+          "category": "exception",
+          "description": "Syncing a pending request raises the rescued NotApprovedError and returns 409 with no writes.",
+          "expected": {
+            "http_status": 409,
+            "body_subset": { "error": "conflict" },
+            "exception_class": null,
+            "rescued_exception_class": "SyncService::NotApprovedError",
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "approval_requests": 1, "audit_events": 0, "sync_records": 0 },
+            "state_contains": { "approval_requests": [{ "id": 100, "status": "pending", "approved_by_id": null }] }
+          },
+          "source_spans": [
+            { "file": "app/services/sync_service.rb", "pattern": "raise NotApprovedError, \"request must be approved before sync\"", "symbol": "SyncService.sync! approval guard", "role": "exception" },
+            { "file": "app/controllers/application_controller.rb", "pattern": "rescue_from SyncService::NotApprovedError", "symbol": "ApplicationController rescue NotApprovedError", "role": "exception_handler" },
+            { "file": "app/controllers/application_controller.rb", "pattern": "def render_conflict", "symbol": "ApplicationController#render_conflict", "role": "exception_handler" }
+          ]
+        },
+        {
+          "id": "consumer_invalid_amount_exception",
+          "category": "exception",
+          "description": "Non-numeric amount raises ArgumentError in Integer(), rescued as 400 with no database writes.",
+          "expected": {
+            "http_status": 400,
+            "body_subset": { "error": "invalid input" },
+            "exception_class": null,
+            "rescued_exception_class": "ArgumentError",
+            "network_attempted": false,
+            "db_delta": {},
+            "state_counts": { "approval_requests": 0, "audit_events": 0, "sync_records": 0 }
+          },
+          "source_spans": [
+            { "file": "app/services/approval_service.rb", "pattern": "numeric_amount = Integer\\(amount\\)", "symbol": "ApprovalService.create! amount parsing", "role": "input_validation" },
+            { "file": "app/controllers/application_controller.rb", "pattern": "rescue_from ArgumentError", "symbol": "ApplicationController rescue ArgumentError", "role": "exception_handler" },
+            { "file": "app/controllers/application_controller.rb", "pattern": "def render_bad_request", "symbol": "ApplicationController#render_bad_request", "role": "exception_handler" }
+          ]
+        },
+        {
+          "id": "consumer_tenant_b_create_allow",
+          "category": "allow",
+          "description": "Tenant B member creates a tenant B request, demonstrating two-tenant isolation in the same workflow.",
+          "expected": {
+            "http_status": 201,
+            "body_subset": { "request_id": 1, "tenant_key": "tenant_b", "amount": 1, "status": "pending" },
+            "exception_class": null,
+            "rescued_exception_class": null,
+            "network_attempted": false,
+            "db_delta": { "approval_requests": { "inserted": 1 }, "audit_events": { "inserted": 1 } },
+            "state_counts": { "approval_requests": 1, "audit_events": 1, "sync_records": 0 },
+            "state_contains": {
+              "approval_requests": [{ "id": 1, "tenant_key": "tenant_b", "requester_id": 3, "amount": 1, "status": "pending" }],
+              "audit_events": [{ "tenant_key": "tenant_b", "actor_id": 3, "request_id": 1, "event": "requested" }]
+            }
+          },
+          "source_spans": [
+            { "file": "app/controllers/requests_controller.rb", "pattern": "def create\\b", "symbol": "RequestsController#create", "role": "controller" },
+            { "file": "app/policies/approval_policy.rb", "pattern": "def self\\.can_request\\?", "symbol": "ApprovalPolicy.can_request?", "role": "authorization" },
+            { "file": "app/services/approval_service.rb", "pattern": "def self\\.create!", "symbol": "ApprovalService.create!", "role": "service" }
+          ]
+        }
+      ]
+    }
+  }
+}

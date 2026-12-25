@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "neutral_route_inventory",
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/widgets",
+      "controller": "WidgetsController#create",
+      "source": "config/routes.rb"
+    },
+    {
+      "method": "GET",
+      "path": "/widgets/:id",
+      "controller": "WidgetsController#show",
+      "source": "config/routes.rb"
+    },
+    {
+      "method": "DELETE",
+      "path": "/widgets/:id/archive",
+      "controller": "WidgetsController#archive",
+      "source": "config/routes.rb"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_rf40_w3_plan",
+  "issue_id": 40,
+  "criterion_id": "RF.40.C1",
+  "task_id": "RF40.W3",
+  "feature_id": "RF.40.C1",
+  "criteria": [
+    "40.R1",
+    "40.R2",
+    "40.R3",
+    "40.G1",
+    "40.G2",
+    "RF.40.C1"
+  ],
+  "seed": 40,
+  "language": "ruby",
+  "profile": "neutral_rails_semantic_diff_fixture",
+  "base_checkout": "test/fixtures/spec_views/rf40_w3/base",
+  "head_checkout": "test/fixtures/spec_views/rf40_w3/head",
+  "contract_path": "contract.json",
+  "domains_path": "test/fixtures/spec_views/rf40_w3/domains.json",
+  "domains_sha256": "c34a77dafd303cf59776a299d9deaddc9e024e498a08e35a0cf875b6b9eaf5f2",
+  "expectations_path": "test/fixtures/spec_views/rf40_w3/witness_expectations.json",
+  "expectations_sha256": "59f641a868482a6d4b004d59c142a3f2ca5767e49ab00ff5263165485c621ac0",
+  "scenarios_path": "test/fixtures/spec_views/rf40_w3/witness_scenarios.json",
+  "scenarios_sha256": "6f6b5d48ce806fbbc2269783d5e4a54c09c2b5b395d5080498aa71e0e52f37e4",
+  "witness_runner_path": "test/fixtures/spec_views/rf40_w3/witness_runner.rb",
+  "witness_runner_sha256": "95abbbbf921dae0b082e928a1fea81844dc4f51aaf48381468256c06ef631dd9",
+  "source_spans": [
+    {
+      "id": "within_limit_policy",
+      "model_id": "within_limit",
+      "role": "expression_policy",
+      "symbol": "ApprovalPolicy.within_limit?",
+      "old": {
+        "file": "app/policies/approval_policy.rb",
+        "pattern": "amount <= 100"
+      },
+      "new": {
+        "file": "app/policies/approval_policy.rb",
+        "pattern": "amount < 100"
+      }
+    },
+    {
+      "id": "within_limit_service",
+      "model_id": "within_limit",
+      "role": "expression_service",
+      "symbol": "FeeService.fee_within_limit?",
+      "old": {
+        "file": "app/services/fee_service.rb",
+        "pattern": "amount <= 100"
+      },
+      "new": {
+        "file": "app/services/fee_service.rb",
+        "pattern": "amount < 100"
+      }
+    },
+    {
+      "id": "within_limit_model",
+      "model_id": "within_limit",
+      "role": "expression_model",
+      "symbol": "ApprovalRequest#fee_within_limit?",
+      "old": {
+        "file": "app/models/approval_request.rb",
+        "pattern": "amount <= 100"
+      },
+      "new": {
+        "file": "app/models/approval_request.rb",
+        "pattern": "amount < 100"
+      }
+    },
+    {
+      "id": "within_limit_controller",
+      "model_id": "within_limit",
+      "role": "expression_controller_guard",
+      "symbol": "RequestsController#create boundary guard",
+      "old": {
+        "file": "app/controllers/requests_controller.rb",
+        "pattern": "unless amount <= 100"
+      },
+      "new": {
+        "file": "app/controllers/requests_controller.rb",
+        "pattern": "unless amount < 100"
+      }
+    },
+    {
+      "id": "approve_guard",
+      "model_id": "approve",
+      "role": "operation_guard",
+      "symbol": "ApprovalPolicy.can_approve?",
+      "old": {
+        "file": "app/policies/approval_policy.rb",
+        "pattern": "role == \"manager\" && tenant_id == 1"
+      },
+      "new": {
+        "file": "app/policies/approval_policy.rb",
+        "pattern": "role == \"manager\"\\s*$"
+      }
+    },
+    {
+      "id": "approve_updates",
+      "model_id": "approve",
+      "role": "operation_updates",
+      "symbol": "ApprovalService.approve!",
+      "old": {
+        "file": "app/services/approval_service.rb",
+        "pattern": "request\\.update!\\(status: \"approved\", used: used \\+ 1\\)"
+      },
+      "new": {
+        "file": "app/services/approval_service.rb",
+        "pattern": "request\\.update!\\(status: \"approved\", used: used \\+ 1, approved_by: actor_id\\)"
+      }
+    }
+  ],
+  "spec_change": {
+    "allowed": true,
+    "reason": "The neutral fixture intentionally relaxes the approval guard across tenants and strictly narrows the amount boundary; this is an explicitly declared fixture specification change.",
+    "approval_ref": "rf40-w3-neutral-fixture-intent"
+  },
+  "unverified_scope": [],
+  "dependencies": [
+    {
+      "id": "neutral_rails_runtime",
+      "path": "lib/rails_formal/neutral_runtime.rb",
+      "sha256": "dc22b47a3235a13f3bd54fdd9786ff83ede454b26c15306ef21762d2ccdac5b5",
+      "verified": true
+    },
+    {
+      "id": "neutral_rails_demo_expectations",
+      "path": "rails_formal/assurance/neutral_rails_demo_expectations.json",
+      "sha256": "9423a702a1041cf282bfe5f5701f50b20bbbc2380d4742f8b352055e5ec64b91",
+      "verified": true
+    }
+  ],
+  "assumptions": {
+    "old": [
+      "role and tenant_id come from neutral request parameters",
+      "only tenant_id 1 is enabled for the legacy approval guard"
+    ],
+    "new": [
+      "role and tenant_id come from neutral request parameters",
+      "manager role is sufficient for tenants in the declared finite domain"
+    ]
+  },
+  "replay_bindings": [
+    {
+      "kind": "expression",
+      "expression": "within_limit",
+      "operation": "fee_within_limit",
+      "scenario": "boundary_amount_100",
+      "change": "allow_to_deny",
+      "environment_key": "model_environment",
+      "expected_side": "base",
+      "expected_path": ["value"],
+      "actual_side": "head",
+      "actual_path": ["value"]
+    },
+    {
+      "kind": "operation",
+      "action": "approve",
+      "operation": "approve",
+      "scenario": "approve_cross_tenant_manager",
+      "change": "deny_to_allow",
+      "environment_key": "model_environment",
+      "expected_side": "base",
+      "expected_path": ["value"],
+      "actual_side": "head",
+      "actual_path": ["value"]
+    },
+    {
+      "kind": "operation",
+      "action": "approve",
+      "operation": "approve",
+      "scenario": "approve_cross_tenant_manager",
+      "change": "state_update_changed",
+      "environment_key": "update_environment",
+      "expected_side": "base",
+      "expected_path": ["state"],
+      "actual_side": "head",
+      "actual_path": ["state"]
+    }
+  ],
+  "pr_expectations": {
+    "status": "review_required_replayed_differences",
+    "merge_recommendation": "human_review_required",
+    "safe_merge_recommended": false,
+    "allowed_spec_change": true,
+    "source_spans_status": "resolved",
+    "rails_witness_status": "performed",
+    "model_only_difference_count": 0,
+    "min_implementation_confirmed_differences": 3,
+    "assumption_changes": true
+  },
+  "connections": {
+    "issue_198": {
+      "module": "RailsFormal::NeutralRailsDemo",
+      "runtime_module": "RailsFormal::NeutralRuntime",
+      "expectations_path": "rails_formal/assurance/neutral_rails_demo_expectations.json",
+      "expectations_sha256": "9423a702a1041cf282bfe5f5701f50b20bbbc2380d4742f8b352055e5ec64b91"
+    },
+    "issue_200": {
+      "module": "RailsFormal::ExtractionCandidates",
+      "rules_path": "rails_formal/rules/catalog.json",
+      "rules_sha256": "0b541ea84a783586003697ec8b97872aaa2fab326989863b88b6f847c640c568",
+      "min_candidates": 1,
+      "require_source_span_link": true
+    }
+  },
+  "assurance": {
+    "issue_84": {
+      "sync_module": "RailsFormal::ReviewRequirementGate",
+      "close_eligibility": "not_evaluated_by_this_task"
+    },
+    "issue_95": {
+      "protocol": "Issue #95 common work protocol",
+      "required_evidence_fields": [
+        "issue_id",
+        "criterion_id",
+        "task_id",
+        "feature_id",
+        "language",
+        "profile",
+        "commit",
+        "commands",
+        "tool_versions",
+        "input_artifact_hashes",
+        "output_artifact_hashes",
+        "proof_name_and_type",
+        "axioms",
+        "assumptions",
+        "TCB",
+        "test_counts",
+        "native_observations",
+        "counterexamples",
+        "status",
+        "reason"
+      ]
+    }
+  },
+  "related_regression_tests": [
+    "test/semantic_diff_test.rb",
+    "test/semantic_diff_incomparable_test.rb",
+    "test/semantic_diff_transition_review_test.rb",
+    "test/rf40_semantic_diff_w2_test.rb"
+  ],
+  "timeout_seconds": 120,
+  "regression_timeout_seconds": 180
+}

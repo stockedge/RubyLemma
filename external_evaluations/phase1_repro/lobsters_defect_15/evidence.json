@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_phase1_corpus_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.4",
+  "case_id": "lobsters_defect_15",
+  "reproduction_category": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "executed_at": "2026-12-17T00:51:21Z",
+  "classification": "ConfirmedDefect",
+  "conditions": {
+    "has_independent_spec": true,
+    "source_authenticity_verified": true,
+    "non_empty_search_space": true,
+    "before_violates_spec": true,
+    "after_resolves_same_counterexample": true,
+    "before_normal_control_passes": true,
+    "after_normal_control_passes": true,
+    "generated_regression_fails_before_passes_after": true
+  },
+  "specification": {
+    "spec_id": "SPEC-LOBSTERS-INBOX-15",
+    "statement": "apply_current_vote must assign hydrated CommentVoteHydrator output to @comments (not discard it in a dead local variable).",
+    "target": "InboxController#apply_current_vote"
+  },
+  "upstream_provenance": {
+    "repository": "lobsters/lobsters",
+    "file_path": "app/controllers/inbox_controller.rb",
+    "before_commit": "09c7a915b00f432aa240c097e26268846a193966",
+    "after_commit": "82e01523d464706982c65a3bec80ecc756fff1ef",
+    "license_spdx_verified": "BSD-3-Clause",
+    "checks": {
+      "before_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_15/upstream/inbox_controller_before.rb",
+        "expected_sha256": "794cee4d79e9f9c29242661b01a14c46e084196483f9199e37c56d087fdd6815",
+        "actual_sha256": "794cee4d79e9f9c29242661b01a14c46e084196483f9199e37c56d087fdd6815",
+        "expected_git_blob_sha": "1eb5a622bfd1db6f78536d654a688aefd9c83367",
+        "actual_git_blob_sha": "1eb5a622bfd1db6f78536d654a688aefd9c83367"
+      },
+      "after_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_15/upstream/inbox_controller_after.rb",
+        "expected_sha256": "d51c1f084cf480340ceb9e1e1aa000521e573571a2ac93302c94ff2f0c1e66cf",
+        "actual_sha256": "d51c1f084cf480340ceb9e1e1aa000521e573571a2ac93302c94ff2f0c1e66cf",
+        "expected_git_blob_sha": "c199103ed17eda2f317cc562f681d09d54dd00ba",
+        "actual_git_blob_sha": "c199103ed17eda2f317cc562f681d09d54dd00ba"
+      }
+    }
+  },
+  "counterexample_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-17T00:51:01Z",
+    "search_space": {
+      "domain": {
+        "type": "record",
+        "fields": {
+          "comment_count": {
+            "type": "int",
+            "min": 1,
+            "max": 4
+          }
+        }
+      },
+      "seed": 20261217,
+      "boundary_count": 3,
+      "random_trial_count": 2,
+      "unique_inputs_tested": 4
+    },
+    "passed_count": 0,
+    "failure_count": 4,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": {
+        "comment_count": 1
+      },
+      "initial_size_score": 1,
+      "minimized_input": {
+        "comment_count": 1
+      },
+      "minimized_size_score": 1,
+      "shrink_steps": 0,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": {
+        "comments_assigned": false,
+        "hydrated_count": -1
+      },
+      "expected": {
+        "comments_assigned": true,
+        "hydrated_count": 1
+      }
+    },
+    "counterexample_sha256": "3d3671be2e56f6a483386a10789d7690f763defb7f4b363c0d915d921a6b88d3"
+  },
+  "after_fix_verification": {
+    "observed": {
+      "ok": true,
+      "observed": {
+        "comments_assigned": true,
+        "hydrated_count": 1
+      }
+    },
+    "resolved": true
+  },
+  "normal_control": {
+    "input": {
+      "comment_count": 0,
+      "control_action": "index"
+    },
+    "expected": {
+      "redirected_to": "/inbox/unread"
+    },
+    "before_passed": true,
+    "after_passed": true
+  },
+  "generated_regression_verification": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_regression_verification",
+    "generated_test_sha256": "4be33f9e599a1d2ea098efcbd201e983ff52cf3ce524c0f0ec4fb7d8b8d3319a",
+    "before_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_15/upstream/inbox_controller_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "d6d98d5413396df140f67d3c7efe0141a673c118ffbf67d1aaf7375730c34fa1",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "after_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_15/upstream/inbox_controller_after.rb",
+      "exit_code": 0,
+      "passed": true,
+      "stdout_sha256": "26348c1f74217a5e549dbe9632003ba5f83f00247ab8a216e71701228c510531",
+      "stdout_summary": "1 runs, 1 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "fails_before_and_passes_after": true
+  },
+  "assurance_boundary": {
+    "execution_level": "isolated_harness_loading_verbatim_upstream_source",
+    "full_upstream_rails_app_boot": false
+  }
+}

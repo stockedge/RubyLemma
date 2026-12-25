@@ -1,0 +1,208 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/provenance-graph-v3.schema.json",
+  "title": "Rails Formal versioned rule evidence / provenance graph",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "graph_version",
+    "graph_digest",
+    "status",
+    "nodes",
+    "edges",
+    "forward_edges",
+    "backward_edges",
+    "duplicate_nodes",
+    "invalid_node_ids",
+    "type_mismatched_edges",
+    "ambiguous_references",
+    "duplicate_edges",
+    "self_loops",
+    "missing_links",
+    "mismatched_support",
+    "external_nodes",
+    "cycles",
+    "stale_links",
+    "drift",
+    "source_span_issues",
+    "source_span_drift",
+    "target_commit",
+    "different_commit_evidence",
+    "commit_unbound_nodes",
+    "commit_binding_errors",
+    "orphan_rules",
+    "unproven_links",
+    "unsourced_edge_declarations",
+    "unresolved_contradictions",
+    "approved_intent",
+    "unverified_approvals",
+    "revoked_approvals",
+    "stale_approvals",
+    "inferred_hypotheses",
+    "unapproved_requirements",
+    "unsupported_schema_versions",
+    "assumptions",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": 3 },
+    "kind": { "const": "rails_formal_provenance_graph" },
+    "graph_version": { "type": ["string", "integer"] },
+    "graph_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "status": { "enum": ["valid", "needs_review", "invalid"] },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/edge" }
+    },
+    "forward_edges": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/edge" }
+    },
+    "backward_edges": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/edge" }
+    },
+    "duplicate_nodes": { "type": "array" },
+    "invalid_node_ids": { "type": "array" },
+    "type_mismatched_edges": { "type": "array" },
+    "ambiguous_references": { "type": "array" },
+    "duplicate_edges": { "type": "array" },
+    "self_loops": { "type": "array" },
+    "missing_links": { "type": "array" },
+    "mismatched_support": { "type": "array" },
+    "external_nodes": { "type": "array" },
+    "cycles": { "type": "array" },
+    "stale_links": { "type": "array" },
+    "drift": { "type": "array" },
+    "source_span_issues": { "type": "array" },
+    "source_span_drift": { "type": "array" },
+    "target_commit": { "type": ["string", "null"] },
+    "different_commit_evidence": { "type": "array" },
+    "commit_unbound_nodes": { "type": "array" },
+    "commit_binding_errors": { "type": "array" },
+    "orphan_rules": { "type": "array" },
+    "unproven_links": { "type": "array" },
+    "unsourced_edge_declarations": { "type": "array" },
+    "unresolved_contradictions": { "type": "array" },
+    "approved_intent": { "type": "array" },
+    "unverified_approvals": { "type": "array" },
+    "revoked_approvals": { "type": "array" },
+    "stale_approvals": { "type": "array" },
+    "inferred_hypotheses": { "type": "array" },
+    "unapproved_requirements": { "type": "array" },
+    "unsupported_schema_versions": { "type": "array" },
+    "assumptions": { "type": "array" },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "definitions": {
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "local_id",
+        "label",
+        "status",
+        "verification_status",
+        "hash",
+        "expected_sha256",
+        "approved",
+        "approval_status",
+        "intent_kind",
+        "basis_kind",
+        "assumptions",
+        "source_span_status",
+        "commit_status"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z_]+:.+$" },
+        "kind": {
+          "enum": [
+            "business_rule",
+            "approved_spec",
+            "requirement",
+            "spec",
+            "test",
+            "rspec",
+            "code",
+            "contract",
+            "quint",
+            "lean",
+            "proof",
+            "counterexample",
+            "assumption",
+            "dependency",
+            "evidence"
+          ]
+        },
+        "local_id": { "type": "string", "minLength": 1 },
+        "status": {
+          "enum": ["present", "declared", "unverified", "external", "missing", "drift", "invalid_path", "invalid_span", "stale_commit"]
+        },
+        "source_span_status": {
+          "enum": ["not_applicable", "present", "unattested", "mismatch", "out_of_range", "invalid", "unverified"]
+        },
+        "commit_status": {
+          "enum": ["unchecked", "not_required", "matched", "mismatched", "unbound"]
+        },
+        "verification_status": {
+          "enum": ["verified", "present_unattested", "unverified", "failed", "unknown"]
+        },
+        "hash": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            { "type": "null" }
+          ]
+        },
+        "expected_sha256": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            { "type": "null" }
+          ]
+        },
+        "approval_status": {
+          "enum": [
+            "verified_approved",
+            "unverified_approval",
+            "revoked",
+            "stale_approval",
+            "inferred_hypothesis",
+            "unapproved",
+            "not_applicable"
+          ]
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "edge_id",
+        "from",
+        "to",
+        "kind",
+        "direction",
+        "link_status",
+        "support_status"
+      ],
+      "properties": {
+        "edge_id": { "type": "string", "minLength": 1 },
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "direction": { "enum": ["forward", "backward"] },
+        "link_status": { "enum": ["declared"] },
+        "support_status": {
+          "enum": ["verified_support", "declared_only", "mismatched_subject", "unverified"]
+        }
+      }
+    }
+  }
+}

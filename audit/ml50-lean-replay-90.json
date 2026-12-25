@@ -1,0 +1,2080 @@
+{
+  "criterion": "#90.C3",
+  "report_sha256": "515a21db6ea567b2fd35f2e846d246960c2016c179a67c1574bf13f420e2223b",
+  "probe_revision": "d2adaa1e8cbc71ec3470023373bca4f0df962fe3",
+  "native_replay_sha256": {
+    "assembly_x86_64": "bb1c35b2fba7f55239b663459a02187c29585c0a6035f5bf847778843685b427",
+    "c_17": "d62c3807b0b6d8d3e3e78f61a34c8a62dad142cb08744cccda98a5b2282e9174",
+    "cpp_20": "5fb9386a17dd21b32056074d61dcf1b82390ba2946d4f1579290cb7702a0fe6d",
+    "csharp_12": "97d26b511b29b47c30773644d4fc64ff55728c450ac52ab9979a3329c5d1cd1f",
+    "dotnet_vb_16_9": "412b1e58d2b8289a18cf25dbb9d9706fbc3ea8aa792813d79a0b620c1f6393f2",
+    "fortran_2018": "9273c481069a16442a5bf83aac1006b29074e923b32ba0d4407c807b452a32a5",
+    "go_1_22": "e87d0fa09e49f11ca45a167e8900ac61ad35faf40b60ad1b6aa7af368c9f8adc",
+    "java_21": "19abeea73daf29df15cd96e7c1fd732e225578479a1d309d5f7fbb30bf7fa542",
+    "javascript_es2024": "8ff26951a687eb22d448d2cd08eecae282dfb7f3b7166b3dc63fd4cbad04928a",
+    "kotlin_2_2_21": "c84183638b7f59a0657fe54c2ae87fa1fca380c322d5b2075a7a11a020c74b08",
+    "lua_5_4_8": "001fbe358972c26bc3132210d5905de43fc04a1f68ed8c22ab42d76b2f4325bc",
+    "perl_5_42_integer": "956808807da3b30cd832c4457519ac2ec58c4a348a9974d197283b417e708ea5",
+    "python_3_12": "e1354fd0f4e6cff34125775e7db325f92f545273cd69e5f4c5b9f7a7834930f8",
+    "ruby_4": "49b4bd3b0d1f9c2dc08ff4a2c0950c360d1fcfb47d0480c50cd8d4ba586b942f",
+    "rust_1": "5e97f85ac1befa57a3a19a0d808011d022bb8b2b2e6b2d745ada4746e265d574",
+    "scala_3_3_6": "f6752b4df2ba0d5e5e54c92c9a50031af9c6cc6e17b3c3d98b10d531b93ff780",
+    "sqlite_3": "e7c88e773a891ecf05b1f286f4772efe542f085f81ed209fd35ec07af365f653",
+    "typescript_5": "47bd5b8af51d4b631be43390dabbdbc7b2074b25c8251f9fa8690986009c7789",
+    "vbscript_wsh": "c4d19974d544bb00ca338b9d03c6d5d7ba6b20e65fdbfb277bcf39f5cafbda66"
+  },
+  "revision": "d2adaa1e8cbc71ec3470023373bca4f0df962fe3",
+  "inputs_sha256": {
+    "formal/ML50.lean": "64b52e4a946d9b6acdb4c9aa2f3c2ae3d69d1fc632d2daa89618306119d4db35",
+    "formal/ML50/ABAP.lean": "8ff4a5fdea056341fbcee859ac491db50296c979d8e484a2b5df976dca30202b",
+    "formal/ML50/Ada.lean": "6685b14bca246af7da75cf2f80a9a560f68b2ee1ed5c28b3663e6eee9843f780",
+    "formal/ML50/Assembly.lean": "61cc1af651b0b877102a819580c634a65f4d8017a5dba72b0a20b4825f295b87",
+    "formal/ML50/CBounds.lean": "bff03ba42b6aed2df8c2bf1fb11d06860d6e2f6eb2a68b059f0fe892e031dd83",
+    "formal/ML50/CSharpPayroll.lean": "740f2531e92340efb6c9f0b3327b965a2f4e0b91a24ee652df32ccc470f8f79b",
+    "formal/ML50/CamlLight.lean": "b237dcc3951d74f6f6151999b452527d4eaa181f463f730694c0107b9cc4d920",
+    "formal/ML50/Cobol.lean": "3d1aa874df43418a52f9d76c8d08ed09516d1a30fba38f15c95ebcaa2507ae37",
+    "formal/ML50/CommonLisp.lean": "0fc64ac64b059cceba7d10403211410672d1f1fa6eeb8c703c9305cf28d5c850",
+    "formal/ML50/Concurrency.lean": "1b1a4d2d7b6dfb8b4ffa3e1878e9b0068e8139ce471f1ddffaf38e9416d3528e",
+    "formal/ML50/ConformanceFee.lean": "54e60eb221bc783997457c941973a1c9f3b750f611042f8a90940b51a2607f22",
+    "formal/ML50/ContractInputs.lean": "99ce394503a3a13aa1cf2b96380ad325e0ff87d8ea2f9c0ee141cb70b80fc28a",
+    "formal/ML50/ControlFlow.lean": "54921e9ff484bab2ede164db5289d6798db0d5305efcaa4dcb561f9383a2b6bc",
+    "formal/ML50/Core.lean": "16f483b65f347ab34f88e26cbf63b1e4d66acbb83a841bf204edc9b98697f519",
+    "formal/ML50/CppFee.lean": "f978e14d0776d33798f08d6a0cb9832ed1701af5beecfd9702900399fc818e6b",
+    "formal/ML50/DLang.lean": "a701cf6133d6f45098de2841b6d727f0919f044f943a442d487454fc603ae565",
+    "formal/ML50/Dart.lean": "af5a2b0849901b6c7cb5a67129289f625e921e5531a0d865d8343f48136c267b",
+    "formal/ML50/Effects.lean": "1e90e48bd5133e650a0412739d0cd5935b44b796eb9f20e09d34ce4f4f626dd6",
+    "formal/ML50/ExtendedIR.lean": "f0d171ebf577c898a6fe38cd5c15cca2cc194f3ce924ff19f3ccd71748f7ea5d",
+    "formal/ML50/Fortran.lean": "664f8d9aac7cdd724998b862540f58c49b2c9a1350d867db0e928f3d2e0aeaa1",
+    "formal/ML50/FoxPro.lean": "5c449c8fb179562a86b48b96a0808102e1edb695b8962723af4589c323009e95",
+    "formal/ML50/Functional.lean": "216a4416b030cb2754a1853858e03a6c768052bc0ff829424bcf4e6e0d660c95",
+    "formal/ML50/GML.lean": "5a1f9186c8eecf27a846a414efe243fe3de53d9fb7901522afc0c1cd180e549a",
+    "formal/ML50/GoFee.lean": "2b3828a4fc8e2fa8597f226195592698241efefc0c99cbd958e55fd27e989297",
+    "formal/ML50/Haskell.lean": "66218e38a19938ee636dc5a8f973bfbcca84ee0d148d2fee94afae7e9fab0041",
+    "formal/ML50/IntegerImport.lean": "52d1b5c6d2c5be444045f8daa19adb96606a22956d51713f0629c60376af95a2",
+    "formal/ML50/JavaPolicy.lean": "fc7969effa2b61d5883d5ff0b3344c752c34b4b39f02ee8e5773a64ab66412fb",
+    "formal/ML50/JavaScript.lean": "801c038f6b80a981b588c6e7b442922bae6cc42b54f89bf9f0d7f8cae92860df",
+    "formal/ML50/Julia.lean": "47e17f23859a8b464627cae6f3a26de83cace962f5b2270388dd7056236bee69",
+    "formal/ML50/Kotlin.lean": "6d7c433266494d8b3190eb919e9a2f3bff31ce31a7fd989c5d5293771b026a59",
+    "formal/ML50/LabVIEW.lean": "6735834772b2ed6383c597b69c5f87cc4ec02b82236272edc647ab64124c5e83",
+    "formal/ML50/Lua.lean": "67744d6b52d2f09fe6d46dc7f037f36af1fa630f6997424e01dd5b5271087db4",
+    "formal/ML50/Matlab.lean": "0278fe4d9f66fa31d1bb1b48db57b3c1cf1845db4fd15e8851fb11aa68788927",
+    "formal/ML50/Memory.lean": "4cdbb4f7d4667c79d909b526718d5dc7c39127336d622f5d7ee17782c497a40b",
+    "formal/ML50/Numeric.lean": "431a0279a78bb5f929a4238d34490ffe36dd4ffbff9c38695d72690abae96e37",
+    "formal/ML50/OCaml.lean": "9b0a0ba23bed627cd2c84a1512f8bd270b3a0dbb737f55e8f30e9281bf4ec36b",
+    "formal/ML50/ObjC.lean": "ff52a1d474ec5ce367d0fd95d1a47ea883378968ed0c86f853f773924e4b6736",
+    "formal/ML50/PLCopen.lean": "1a536cc6c8d0bbd1b74216bdfccc58d335ba831e906ee31319ae5da9d234f4d5",
+    "formal/ML50/PLSQL.lean": "d19906b958776d9052f3193d0d90ebd964a4da79674a661d68a493eced6c01d8",
+    "formal/ML50/Pascal.lean": "fd693c9c43011e022ee46b008ca82e5cd8ac87be193dcbfd3091353041f131d7",
+    "formal/ML50/Perl.lean": "6d5e99c247c979f3b15400a194d448f62786044d18ab5ac0a9170c62da415193",
+    "formal/ML50/Php.lean": "3133436b4c48d2a99a99e115f5a88023edebdc582ded31c2afe931c1efe5ce64",
+    "formal/ML50/Policy.lean": "4996f416789021619954641790996989037c29acb00337d4538b3a398f0f05a9",
+    "formal/ML50/PowerShell.lean": "3220edec84cf9e9661524010898e5f11ce11c8d6ad63dda2645fe098263fc4ef",
+    "formal/ML50/Profiles.lean": "59691692dbc648ca14707da46859afeb8619f4e657082dcba8d6445bb72002ff",
+    "formal/ML50/Prolog.lean": "6ba8c43ef465c6e7bc296a8eb1223b767be9692a73ff8ca5d5edbf7d97a5ecaa",
+    "formal/ML50/Proofs.lean": "2ea56aca83498e48b6187bcf020f7e4902cc4f79bb05eae6262d2845a233aa6e",
+    "formal/ML50/Python.lean": "f64f6ef70f93dcfeeadce72f9cee6841e96db21b357c087e08192ba7d7079e6e",
+    "formal/ML50/RVector.lean": "642440e0baea573d28321f4e65759ead9b308aedda617eeb1b3d4729e6cf9311",
+    "formal/ML50/Relational.lean": "8cfc549ef2c3844026a6265995046fbe72bc1d692bf33225ac4d8303f0929c79",
+    "formal/ML50/RoundTrip.lean": "2ccf630cb6be54bb418a5efe7990554fb9b9cf94483abd699bad9e3230d8c719",
+    "formal/ML50/RubyLeave.lean": "d2a182deb82ed045e23c8cd93d9bf4bcec99effa1f097405295dd5b1bbd513c1",
+    "formal/ML50/RustFee.lean": "70a6fb59555bb8c753af04498848e458b03105a43471b00d1146198a545d7f84",
+    "formal/ML50/SAS.lean": "c244530195eb8ca0b2d6acf8701c9365d0aaab8c93bc2c397429b5ac1ad4e167",
+    "formal/ML50/Scala.lean": "434ea5438a0d8c66b7d51e47372acb9846553201e5c7aacd4ea842b9793574e5",
+    "formal/ML50/Scratch.lean": "db9ab157c703ff6ed317760a40bc0f7c6f804625c9d8d1c4632ea05882f5e732",
+    "formal/ML50/Semantics.lean": "bdaca7109fdd639a91c6841dc36db43955ee4fe730e3d0f3ea133a9a0b5c93f7",
+    "formal/ML50/Simulation.lean": "18138cfeb3d17d893843e10455248c80d31c29894c35cd77d54b2c1d229c82a9",
+    "formal/ML50/Sql.lean": "0ace858d7fc88f4bfb851774789ec4c6af13764d30f95c2dfc664af1ea329303",
+    "formal/ML50/Swift.lean": "f70fbca23305e281dfd5cea648a2058b80c54fe2d5ebfc0161fe37463d963368",
+    "formal/ML50/Synchronous.lean": "892fac72020e656d0d8a5393c4f3cd908927abdf771c579bd10b1b720feb8f9d",
+    "formal/ML50/Syntax.lean": "65b68cd216863effa9c03fe8a9bf2abbff95a23c4b26c0b0fa72dd488fc96674",
+    "formal/ML50/TSQL.lean": "5980023bb9a06e1ae242aad2dfa0977d58cdf1fe4cecf774b125dd436f670237",
+    "formal/ML50/Tcsh.lean": "0492de655292f4e21efc9bd7725108aa93e225d72c28bca86f23c01acd7ae283",
+    "formal/ML50/TypeScript.lean": "928c734b2f2944bd8d80159ee8267d90aca6c90198a361f9234998e94869c2e8",
+    "formal/ML50/VB6.lean": "eb0a2eb58308155f6959f8f9ba0126424cec8c657584973e0e53a757c4c0e670",
+    "formal/ML50/VBScript.lean": "a6423626b4ce25100c8d5d86a47842e54dd9dbc0354089ff3ae66dda772a22c3",
+    "formal/ML50/VHDL.lean": "b16f1b1608e5384257173cb2b432710aa6394b4c129ea50b94c9b5f02b291bee",
+    "formal/ML50/VisualBasic.lean": "0e13f02064fb09c17432103952630034446246fdfddf02ec350b09b99fb72137",
+    "formal/ML50/XPlusPlus.lean": "39853a25925689af3fe631569f3056cd13c690b53c9b2779f3dc3a8e8f7f402d",
+    "formal/ML50/Zig.lean": "f97d1e2d7102a874c79e9000e608ac7f9464c21e6682c04699a01e757bd0b6e9",
+    "lakefile.toml": "82770dee40fd5317d0cc1ab8422e58674f7d439f8641b3179a4e3c7adfa395bd",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lib/ml50/canonical.rb": "2df014ad5b629c1e4fe6ca2fb998ed6ada77412b13eab42f846eb72cd5b19678",
+    "tools/ml50_profile_replay.rb": "ca1ebf3befed9eb8efad7ae0c974f51779a405ddff4210a9bc16c3115a68cbe0"
+  },
+  "command": "ruby tools/ml50_profile_replay.rb <profile-report.json>",
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_source_sha256": "d6145d9be09aa8557f0e67767eeb295de3c9cc74c0febaac164b9abccf11ffca",
+  "axioms": [
+    "propext"
+  ],
+  "contracts": [
+    {
+      "profile": "assembly_x86_64",
+      "versions": [
+        "NASM version 2.16.03 compiled on May 15 2026",
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "profile",
+      "type": "assemblyProfile = SemanticProfile.mk \"assembly_x86_64\" .truncDiv .signed64 .wrap .strictBool false",
+      "theorem": "probe_assembly_x86_64_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "assembly_x86_64",
+      "versions": [
+        "NASM version 2.16.03 compiled on May 15 2026",
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval assemblyProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_assembly_x86_64_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "assembly_x86_64",
+      "versions": [
+        "NASM version 2.16.03 compiled on May 15 2026",
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval assemblyProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_assembly_x86_64_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "assembly_x86_64",
+      "versions": [
+        "NASM version 2.16.03 compiled on May 15 2026",
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "zero",
+      "type": "eval assemblyProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_assembly_x86_64_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "assembly_x86_64",
+      "versions": [
+        "NASM version 2.16.03 compiled on May 15 2026",
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval assemblyProfile 4 [] (.bin .add (.lit (.int (9223372036854775807))) (.lit (.int (1)))) = .ok (.int (-9223372036854775808))",
+      "theorem": "probe_assembly_x86_64_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "assembly_x86_64",
+      "versions": [
+        "NASM version 2.16.03 compiled on May 15 2026",
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "null",
+      "type": "eval assemblyProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_assembly_x86_64_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "assembly_x86_64",
+      "versions": [
+        "NASM version 2.16.03 compiled on May 15 2026",
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval assemblyProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval assemblyProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_assembly_x86_64_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "assembly_x86_64",
+      "versions": [
+        "NASM version 2.16.03 compiled on May 15 2026",
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "unicode",
+      "type": "eval assemblyProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_assembly_x86_64_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "c_17",
+      "versions": [
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "profile",
+      "type": "cProfile = SemanticProfile.mk \"c_17\" .truncDiv .signed32 .ubError .strictBool true",
+      "theorem": "probe_c_17_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "c_17",
+      "versions": [
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval cProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_c_17_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "c_17",
+      "versions": [
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval cProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_c_17_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "c_17",
+      "versions": [
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "zero",
+      "type": "eval cProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_c_17_zero",
+      "guard_only": true,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "c_17",
+      "versions": [
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval cProfile 4 [] (.bin .add (.lit (.int (2147483647))) (.lit (.int (1)))) = .err .overflowUB",
+      "theorem": "probe_c_17_max_plus_one",
+      "guard_only": true,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "c_17",
+      "versions": [
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "null",
+      "type": "eval cProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_c_17_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "c_17",
+      "versions": [
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval cProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval cProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_c_17_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "c_17",
+      "versions": [
+        "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "unicode",
+      "type": "eval cProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_c_17_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "cpp_20",
+      "versions": [
+        "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "profile",
+      "type": "cppProfile = SemanticProfile.mk \"cpp_20\" .truncDiv .signed32 .ubError .strictBool true",
+      "theorem": "probe_cpp_20_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "cpp_20",
+      "versions": [
+        "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval cppProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_cpp_20_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "cpp_20",
+      "versions": [
+        "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval cppProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_cpp_20_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "cpp_20",
+      "versions": [
+        "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "zero",
+      "type": "eval cppProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_cpp_20_zero",
+      "guard_only": true,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "cpp_20",
+      "versions": [
+        "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval cppProfile 4 [] (.bin .add (.lit (.int (2147483647))) (.lit (.int (1)))) = .err .overflowUB",
+      "theorem": "probe_cpp_20_max_plus_one",
+      "guard_only": true,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "cpp_20",
+      "versions": [
+        "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "null",
+      "type": "eval cppProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_cpp_20_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "cpp_20",
+      "versions": [
+        "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval cppProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval cppProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_cpp_20_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "cpp_20",
+      "versions": [
+        "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "unicode",
+      "type": "eval cppProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_cpp_20_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "csharp_12",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "profile",
+      "type": "csharpProfile = SemanticProfile.mk \"csharp_12\" .truncDiv .signed32 .wrap .strictBool false",
+      "theorem": "probe_csharp_12_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "csharp_12",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval csharpProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_csharp_12_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "csharp_12",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval csharpProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_csharp_12_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "csharp_12",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "zero",
+      "type": "eval csharpProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_csharp_12_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "csharp_12",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval csharpProfile 4 [] (.bin .add (.lit (.int (2147483647))) (.lit (.int (1)))) = .ok (.int (-2147483648))",
+      "theorem": "probe_csharp_12_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "csharp_12",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "null",
+      "type": "eval csharpProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_csharp_12_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "csharp_12",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval csharpProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval csharpProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_csharp_12_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "csharp_12",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "unicode",
+      "type": "eval csharpProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_csharp_12_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "dotnet_vb_16_9",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "profile",
+      "type": "vbIntegerProfile = SemanticProfile.mk \"dotnet_vb_16_9\" .truncDiv .signed32 .panic .strictBool false",
+      "theorem": "probe_dotnet_vb_16_9_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "dotnet_vb_16_9",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval vbIntegerProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_dotnet_vb_16_9_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "dotnet_vb_16_9",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval vbIntegerProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_dotnet_vb_16_9_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "dotnet_vb_16_9",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "zero",
+      "type": "eval vbIntegerProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_dotnet_vb_16_9_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "dotnet_vb_16_9",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval vbIntegerProfile 4 [] (.bin .add (.lit (.int (2147483647))) (.lit (.int (1)))) = .err .overflowPanic",
+      "theorem": "probe_dotnet_vb_16_9_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "dotnet_vb_16_9",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "null",
+      "type": "eval vbIntegerProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_dotnet_vb_16_9_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "dotnet_vb_16_9",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval vbIntegerProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval vbIntegerProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_dotnet_vb_16_9_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "dotnet_vb_16_9",
+      "versions": [
+        "8.0.424"
+      ],
+      "primitive": "unicode",
+      "type": "eval vbIntegerProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_dotnet_vb_16_9_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "fortran_2018",
+      "versions": [
+        "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "profile",
+      "type": "fortranProfile = SemanticProfile.mk \"fortran_2018\" .truncDiv .signed32 .ubError .strictBool false",
+      "theorem": "probe_fortran_2018_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "fortran_2018",
+      "versions": [
+        "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval fortranProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_fortran_2018_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "fortran_2018",
+      "versions": [
+        "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval fortranProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_fortran_2018_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "fortran_2018",
+      "versions": [
+        "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "zero",
+      "type": "eval fortranProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_fortran_2018_zero",
+      "guard_only": true,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "fortran_2018",
+      "versions": [
+        "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval fortranProfile 4 [] (.bin .add (.lit (.int (2147483647))) (.lit (.int (1)))) = .err .overflowUB",
+      "theorem": "probe_fortran_2018_max_plus_one",
+      "guard_only": true,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "fortran_2018",
+      "versions": [
+        "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "null",
+      "type": "eval fortranProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_fortran_2018_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "fortran_2018",
+      "versions": [
+        "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval fortranProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval fortranProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_fortran_2018_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "fortran_2018",
+      "versions": [
+        "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0"
+      ],
+      "primitive": "unicode",
+      "type": "eval fortranProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_fortran_2018_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "go_1_22",
+      "versions": [
+        "go version go1.22.12 windows/amd64"
+      ],
+      "primitive": "profile",
+      "type": "goProfile = SemanticProfile.mk \"go_1_22\" .truncDiv .signed64 .wrap .strictBool false",
+      "theorem": "probe_go_1_22_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "go_1_22",
+      "versions": [
+        "go version go1.22.12 windows/amd64"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval goProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_go_1_22_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "go_1_22",
+      "versions": [
+        "go version go1.22.12 windows/amd64"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval goProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_go_1_22_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "go_1_22",
+      "versions": [
+        "go version go1.22.12 windows/amd64"
+      ],
+      "primitive": "zero",
+      "type": "eval goProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_go_1_22_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "go_1_22",
+      "versions": [
+        "go version go1.22.12 windows/amd64"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval goProfile 4 [] (.bin .add (.lit (.int (9223372036854775807))) (.lit (.int (1)))) = .ok (.int (-9223372036854775808))",
+      "theorem": "probe_go_1_22_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "go_1_22",
+      "versions": [
+        "go version go1.22.12 windows/amd64"
+      ],
+      "primitive": "null",
+      "type": "eval goProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_go_1_22_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "go_1_22",
+      "versions": [
+        "go version go1.22.12 windows/amd64"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval goProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval goProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_go_1_22_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "go_1_22",
+      "versions": [
+        "go version go1.22.12 windows/amd64"
+      ],
+      "primitive": "unicode",
+      "type": "eval goProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_go_1_22_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "java_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "profile",
+      "type": "javaProfile = SemanticProfile.mk \"java_21\" .truncDiv .signed32 .wrap .strictBool false",
+      "theorem": "probe_java_21_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "java_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval javaProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_java_21_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "java_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval javaProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_java_21_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "java_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "zero",
+      "type": "eval javaProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_java_21_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "java_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval javaProfile 4 [] (.bin .add (.lit (.int (2147483647))) (.lit (.int (1)))) = .ok (.int (-2147483648))",
+      "theorem": "probe_java_21_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "java_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "null",
+      "type": "eval javaProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_java_21_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "java_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval javaProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval javaProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_java_21_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "java_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "unicode",
+      "type": "eval javaProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_java_21_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "javascript_es2024",
+      "versions": [
+        "v24.18.0"
+      ],
+      "primitive": "profile",
+      "type": "jsProfile = SemanticProfile.mk \"javascript_es2024\" .binary64 .ieee754Safe .exactBinary64 .ecmascript false",
+      "theorem": "probe_javascript_es2024_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "javascript_es2024",
+      "versions": [
+        "v24.18.0"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval jsProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.half (-3))",
+      "theorem": "probe_javascript_es2024_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "javascript_es2024",
+      "versions": [
+        "v24.18.0"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval jsProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.half (-3))",
+      "theorem": "probe_javascript_es2024_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "javascript_es2024",
+      "versions": [
+        "v24.18.0"
+      ],
+      "primitive": "zero",
+      "type": "eval jsProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .ok (.infinity false)",
+      "theorem": "probe_javascript_es2024_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "javascript_es2024",
+      "versions": [
+        "v24.18.0"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval jsProfile 4 [] (.bin .add (.lit (.int (9007199254740991))) (.lit (.int (1)))) = .ok (.int (9007199254740992))",
+      "theorem": "probe_javascript_es2024_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "javascript_es2024",
+      "versions": [
+        "v24.18.0"
+      ],
+      "primitive": "null",
+      "type": "eval jsProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_javascript_es2024_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "javascript_es2024",
+      "versions": [
+        "v24.18.0"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval jsProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval jsProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_javascript_es2024_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "javascript_es2024",
+      "versions": [
+        "v24.18.0"
+      ],
+      "primitive": "unicode",
+      "type": "eval jsProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_javascript_es2024_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "kotlin_2_2_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "profile",
+      "type": "kotlinProfile = SemanticProfile.mk \"kotlin_2_2_21\" .truncDiv .signed32 .wrap .strictBool false",
+      "theorem": "probe_kotlin_2_2_21_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "kotlin_2_2_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval kotlinProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_kotlin_2_2_21_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "kotlin_2_2_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval kotlinProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_kotlin_2_2_21_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "kotlin_2_2_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "zero",
+      "type": "eval kotlinProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_kotlin_2_2_21_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "kotlin_2_2_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval kotlinProfile 4 [] (.bin .add (.lit (.int (2147483647))) (.lit (.int (1)))) = .ok (.int (-2147483648))",
+      "theorem": "probe_kotlin_2_2_21_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "kotlin_2_2_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "null",
+      "type": "eval kotlinProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_kotlin_2_2_21_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "kotlin_2_2_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval kotlinProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval kotlinProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_kotlin_2_2_21_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "kotlin_2_2_21",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "unicode",
+      "type": "eval kotlinProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_kotlin_2_2_21_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "lua_5_4_8",
+      "versions": [
+        "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+      ],
+      "primitive": "profile",
+      "type": "luaProfile = SemanticProfile.mk \"lua_5_4_8\" .floorDiv .signed64 .wrap .rubyish false",
+      "theorem": "probe_lua_5_4_8_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "lua_5_4_8",
+      "versions": [
+        "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval luaProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-2))",
+      "theorem": "probe_lua_5_4_8_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "lua_5_4_8",
+      "versions": [
+        "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval luaProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-2))",
+      "theorem": "probe_lua_5_4_8_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "lua_5_4_8",
+      "versions": [
+        "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+      ],
+      "primitive": "zero",
+      "type": "eval luaProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_lua_5_4_8_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "lua_5_4_8",
+      "versions": [
+        "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval luaProfile 4 [] (.bin .add (.lit (.int (9223372036854775807))) (.lit (.int (1)))) = .ok (.int (-9223372036854775808))",
+      "theorem": "probe_lua_5_4_8_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "lua_5_4_8",
+      "versions": [
+        "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+      ],
+      "primitive": "null",
+      "type": "eval luaProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_lua_5_4_8_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "lua_5_4_8",
+      "versions": [
+        "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval luaProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval luaProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_lua_5_4_8_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "lua_5_4_8",
+      "versions": [
+        "Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
+      ],
+      "primitive": "unicode",
+      "type": "eval luaProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_lua_5_4_8_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "perl_5_42_integer",
+      "versions": [
+        "v5.42.2"
+      ],
+      "primitive": "profile",
+      "type": "perlIntegerProfile = SemanticProfile.mk \"perl_5_42_integer\" .truncDiv .signed64 .wrap .strictBool false",
+      "theorem": "probe_perl_5_42_integer_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "perl_5_42_integer",
+      "versions": [
+        "v5.42.2"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval perlIntegerProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_perl_5_42_integer_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "perl_5_42_integer",
+      "versions": [
+        "v5.42.2"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval perlIntegerProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_perl_5_42_integer_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "perl_5_42_integer",
+      "versions": [
+        "v5.42.2"
+      ],
+      "primitive": "zero",
+      "type": "eval perlIntegerProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_perl_5_42_integer_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "perl_5_42_integer",
+      "versions": [
+        "v5.42.2"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval perlIntegerProfile 4 [] (.bin .add (.lit (.int (9223372036854775807))) (.lit (.int (1)))) = .ok (.int (-9223372036854775808))",
+      "theorem": "probe_perl_5_42_integer_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "perl_5_42_integer",
+      "versions": [
+        "v5.42.2"
+      ],
+      "primitive": "null",
+      "type": "eval perlIntegerProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_perl_5_42_integer_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "perl_5_42_integer",
+      "versions": [
+        "v5.42.2"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval perlIntegerProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval perlIntegerProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_perl_5_42_integer_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "perl_5_42_integer",
+      "versions": [
+        "v5.42.2"
+      ],
+      "primitive": "unicode",
+      "type": "eval perlIntegerProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_perl_5_42_integer_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "python_3_12",
+      "versions": [
+        "Python 3.12.10"
+      ],
+      "primitive": "profile",
+      "type": "pythonProfile = SemanticProfile.mk \"python_3_12\" .floorDiv .unbounded .arbitrary .pythonic true",
+      "theorem": "probe_python_3_12_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "python_3_12",
+      "versions": [
+        "Python 3.12.10"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval pythonProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-2))",
+      "theorem": "probe_python_3_12_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "python_3_12",
+      "versions": [
+        "Python 3.12.10"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval pythonProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-2))",
+      "theorem": "probe_python_3_12_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "python_3_12",
+      "versions": [
+        "Python 3.12.10"
+      ],
+      "primitive": "zero",
+      "type": "eval pythonProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_python_3_12_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "python_3_12",
+      "versions": [
+        "Python 3.12.10"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval pythonProfile 4 [] (.bin .add (.lit (.int (9223372036854775807))) (.lit (.int (1)))) = .ok (.int (9223372036854775808))",
+      "theorem": "probe_python_3_12_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "python_3_12",
+      "versions": [
+        "Python 3.12.10"
+      ],
+      "primitive": "null",
+      "type": "eval pythonProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_python_3_12_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "python_3_12",
+      "versions": [
+        "Python 3.12.10"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval pythonProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval pythonProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_python_3_12_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "python_3_12",
+      "versions": [
+        "Python 3.12.10"
+      ],
+      "primitive": "unicode",
+      "type": "eval pythonProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_python_3_12_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "ruby_4",
+      "versions": [
+        "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+      ],
+      "primitive": "profile",
+      "type": "rubyProfile = SemanticProfile.mk \"ruby_4\" .floorDiv .unbounded .arbitrary .rubyish false",
+      "theorem": "probe_ruby_4_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "ruby_4",
+      "versions": [
+        "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval rubyProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-2))",
+      "theorem": "probe_ruby_4_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "ruby_4",
+      "versions": [
+        "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval rubyProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-2))",
+      "theorem": "probe_ruby_4_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "ruby_4",
+      "versions": [
+        "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+      ],
+      "primitive": "zero",
+      "type": "eval rubyProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_ruby_4_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "ruby_4",
+      "versions": [
+        "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval rubyProfile 4 [] (.bin .add (.lit (.int (9223372036854775807))) (.lit (.int (1)))) = .ok (.int (9223372036854775808))",
+      "theorem": "probe_ruby_4_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "ruby_4",
+      "versions": [
+        "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+      ],
+      "primitive": "null",
+      "type": "eval rubyProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_ruby_4_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "ruby_4",
+      "versions": [
+        "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval rubyProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval rubyProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_ruby_4_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "ruby_4",
+      "versions": [
+        "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]"
+      ],
+      "primitive": "unicode",
+      "type": "eval rubyProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_ruby_4_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "rust_1",
+      "versions": [
+        "rustc 1.96.1 (31fca3adb 2026-06-26)"
+      ],
+      "primitive": "profile",
+      "type": "rustProfile = SemanticProfile.mk \"rust_1\" .truncDiv .signed64 .panic .strictBool false",
+      "theorem": "probe_rust_1_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "rust_1",
+      "versions": [
+        "rustc 1.96.1 (31fca3adb 2026-06-26)"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval rustProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_rust_1_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "rust_1",
+      "versions": [
+        "rustc 1.96.1 (31fca3adb 2026-06-26)"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval rustProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_rust_1_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "rust_1",
+      "versions": [
+        "rustc 1.96.1 (31fca3adb 2026-06-26)"
+      ],
+      "primitive": "zero",
+      "type": "eval rustProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_rust_1_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "rust_1",
+      "versions": [
+        "rustc 1.96.1 (31fca3adb 2026-06-26)"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval rustProfile 4 [] (.bin .add (.lit (.int (9223372036854775807))) (.lit (.int (1)))) = .err .overflowPanic",
+      "theorem": "probe_rust_1_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "rust_1",
+      "versions": [
+        "rustc 1.96.1 (31fca3adb 2026-06-26)"
+      ],
+      "primitive": "null",
+      "type": "eval rustProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_rust_1_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "rust_1",
+      "versions": [
+        "rustc 1.96.1 (31fca3adb 2026-06-26)"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval rustProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval rustProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_rust_1_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "rust_1",
+      "versions": [
+        "rustc 1.96.1 (31fca3adb 2026-06-26)"
+      ],
+      "primitive": "unicode",
+      "type": "eval rustProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_rust_1_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "scala_3_3_6",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "profile",
+      "type": "scalaProfile = SemanticProfile.mk \"scala_3_3_6\" .truncDiv .signed32 .wrap .strictBool false",
+      "theorem": "probe_scala_3_3_6_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "scala_3_3_6",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval scalaProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_scala_3_3_6_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "scala_3_3_6",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval scalaProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_scala_3_3_6_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "scala_3_3_6",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "zero",
+      "type": "eval scalaProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_scala_3_3_6_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "scala_3_3_6",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval scalaProfile 4 [] (.bin .add (.lit (.int (2147483647))) (.lit (.int (1)))) = .ok (.int (-2147483648))",
+      "theorem": "probe_scala_3_3_6_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "scala_3_3_6",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "null",
+      "type": "eval scalaProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_scala_3_3_6_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "scala_3_3_6",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval scalaProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval scalaProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_scala_3_3_6_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "scala_3_3_6",
+      "versions": [
+        "openjdk 21.0.12.1 2026-08-18 LTS"
+      ],
+      "primitive": "unicode",
+      "type": "eval scalaProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_scala_3_3_6_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "sqlite_3",
+      "versions": [
+        "3.54.1"
+      ],
+      "primitive": "profile",
+      "type": "sqliteProfile = SemanticProfile.mk \"sqlite_3\" .sqlite .signed64 .promoteReal .strictBool false",
+      "theorem": "probe_sqlite_3_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "sqlite_3",
+      "versions": [
+        "3.54.1"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval sqliteProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_sqlite_3_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "sqlite_3",
+      "versions": [
+        "3.54.1"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval sqliteProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_sqlite_3_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "sqlite_3",
+      "versions": [
+        "3.54.1"
+      ],
+      "primitive": "zero",
+      "type": "eval sqliteProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .ok .none",
+      "theorem": "probe_sqlite_3_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "sqlite_3",
+      "versions": [
+        "3.54.1"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval sqliteProfile 4 [] (.bin .add (.lit (.int (9223372036854775807))) (.lit (.int (1)))) = .ok (.realInt 9223372036854775808)",
+      "theorem": "probe_sqlite_3_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "sqlite_3",
+      "versions": [
+        "3.54.1"
+      ],
+      "primitive": "null",
+      "type": "eval sqliteProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_sqlite_3_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "sqlite_3",
+      "versions": [
+        "3.54.1"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval sqliteProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval sqliteProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_sqlite_3_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "sqlite_3",
+      "versions": [
+        "3.54.1"
+      ],
+      "primitive": "unicode",
+      "type": "eval sqliteProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_sqlite_3_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "typescript_5",
+      "versions": [
+        "v24.18.0",
+        "Version 5.9.2"
+      ],
+      "primitive": "profile",
+      "type": "tsProfile = SemanticProfile.mk \"typescript_5\" .binary64 .ieee754Safe .exactBinary64 .ecmascript false",
+      "theorem": "probe_typescript_5_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "typescript_5",
+      "versions": [
+        "v24.18.0",
+        "Version 5.9.2"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval tsProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.half (-3))",
+      "theorem": "probe_typescript_5_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "typescript_5",
+      "versions": [
+        "v24.18.0",
+        "Version 5.9.2"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval tsProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.half (-3))",
+      "theorem": "probe_typescript_5_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "typescript_5",
+      "versions": [
+        "v24.18.0",
+        "Version 5.9.2"
+      ],
+      "primitive": "zero",
+      "type": "eval tsProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .ok (.infinity false)",
+      "theorem": "probe_typescript_5_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "typescript_5",
+      "versions": [
+        "v24.18.0",
+        "Version 5.9.2"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval tsProfile 4 [] (.bin .add (.lit (.int (9007199254740991))) (.lit (.int (1)))) = .ok (.int (9007199254740992))",
+      "theorem": "probe_typescript_5_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "typescript_5",
+      "versions": [
+        "v24.18.0",
+        "Version 5.9.2"
+      ],
+      "primitive": "null",
+      "type": "eval tsProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_typescript_5_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "typescript_5",
+      "versions": [
+        "v24.18.0",
+        "Version 5.9.2"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval tsProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval tsProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_typescript_5_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "typescript_5",
+      "versions": [
+        "v24.18.0",
+        "Version 5.9.2"
+      ],
+      "primitive": "unicode",
+      "type": "eval tsProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_typescript_5_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "vbscript_wsh",
+      "versions": [
+        "Microsoft (R) Windows Script Host Version 10.0"
+      ],
+      "primitive": "profile",
+      "type": "vbscriptProfile = SemanticProfile.mk \"vbscript_wsh\" .truncDiv .signed32 .panic .strictBool false",
+      "theorem": "probe_vbscript_wsh_profile",
+      "guard_only": false,
+      "axioms": []
+    },
+    {
+      "profile": "vbscript_wsh",
+      "versions": [
+        "Microsoft (R) Windows Script Host Version 10.0"
+      ],
+      "primitive": "neg_lhs",
+      "type": "eval vbscriptProfile 4 [] (.bin .div (.lit (.int (-3))) (.lit (.int (2)))) = .ok (.int (-1))",
+      "theorem": "probe_vbscript_wsh_neg_lhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "vbscript_wsh",
+      "versions": [
+        "Microsoft (R) Windows Script Host Version 10.0"
+      ],
+      "primitive": "neg_rhs",
+      "type": "eval vbscriptProfile 4 [] (.bin .div (.lit (.int (3))) (.lit (.int (-2)))) = .ok (.int (-1))",
+      "theorem": "probe_vbscript_wsh_neg_rhs",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "vbscript_wsh",
+      "versions": [
+        "Microsoft (R) Windows Script Host Version 10.0"
+      ],
+      "primitive": "zero",
+      "type": "eval vbscriptProfile 4 [] (.bin .div (.lit (.int (1))) (.lit (.int (0)))) = .err .divByZero",
+      "theorem": "probe_vbscript_wsh_zero",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "vbscript_wsh",
+      "versions": [
+        "Microsoft (R) Windows Script Host Version 10.0"
+      ],
+      "primitive": "max_plus_one",
+      "type": "eval vbscriptProfile 4 [] (.bin .add (.lit (.int (2147483647))) (.lit (.int (1)))) = .err .overflowPanic",
+      "theorem": "probe_vbscript_wsh_max_plus_one",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "vbscript_wsh",
+      "versions": [
+        "Microsoft (R) Windows Script Host Version 10.0"
+      ],
+      "primitive": "null",
+      "type": "eval vbscriptProfile 4 [] (.lit .none) = .ok .none",
+      "theorem": "probe_vbscript_wsh_null",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "vbscript_wsh",
+      "versions": [
+        "Microsoft (R) Windows Script Host Version 10.0"
+      ],
+      "primitive": "short_circuit",
+      "type": "eval vbscriptProfile 4 [] (.bin .and (.lit (.bool false)) (.var \"touch\")) = .ok (.bool false) ∧ eval vbscriptProfile 4 [] (.bin .and (.lit (.bool true)) (.var \"touch\")) = .err .unboundVar",
+      "theorem": "probe_vbscript_wsh_short_circuit",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "profile": "vbscript_wsh",
+      "versions": [
+        "Microsoft (R) Windows Script Host Version 10.0"
+      ],
+      "primitive": "unicode",
+      "type": "eval vbscriptProfile 4 [] (.lit (.str \"猫🙂\")) = .ok (.str \"猫🙂\") ∧ \"猫🙂\".toUTF8.data.toList = [231, 140, 171, 240, 159, 153, 130]",
+      "theorem": "probe_vbscript_wsh_unicode",
+      "guard_only": false,
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "scope": "Closed computations on the recorded inputs with independent local native reruns.",
+  "assumptions": [
+    "Local compilers and runtimes",
+    "Unsigned local logs",
+    "dotnet build stdout excluded from comparison"
+  ],
+  "limitations": [
+    "No general IEEE rounding theorem",
+    "No native side effect trace proof",
+    "The null comparison is a value projection, not an assertion about memory representation",
+    "Unicode checks the observed scalar sequence and Lean UTF-8 encoding, not native string indexing",
+    "SQLite boolean 0 corresponds to false",
+    "C/C++ guards exclude undefined executions"
+  ]
+}

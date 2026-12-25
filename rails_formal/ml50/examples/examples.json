@@ -1,0 +1,550 @@
+{
+  "1": {
+    "source": "L01/main.py",
+    "steps": [
+      [
+        "python3",
+        "-I",
+        "main.py"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "2": {
+    "source": "L02/main.c",
+    "steps": [
+      [
+        "gcc",
+        "-std=c17",
+        "main.c",
+        "-o",
+        "main.exe"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "3": {
+    "source": "L03/main.cpp",
+    "steps": [
+      [
+        "g++",
+        "-std=c++20",
+        "main.cpp",
+        "-o",
+        "main.exe"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "4": {
+    "source": "L04/Main.java",
+    "steps": [
+      [
+        "java",
+        "Main.java"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "5": {
+    "source": "L05/Program.cs",
+    "steps": [
+      [
+        "dotnet",
+        "build",
+        "App.csproj",
+        "--nologo",
+        "-o",
+        "out"
+      ],
+      [
+        "dotnet",
+        "out/App.dll"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "6": {
+    "source": "L06/main.js",
+    "steps": [
+      [
+        "node",
+        "main.js"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "7": {
+    "source": "L07/Program.vb",
+    "steps": [
+      [
+        "dotnet",
+        "build",
+        "App.vbproj",
+        "--nologo",
+        "-o",
+        "out"
+      ],
+      [
+        "dotnet",
+        "out/App.dll"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "8": {
+    "source": "L08/main.sql",
+    "steps": [
+      [
+        "ruby",
+        "query.rb"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "9": {
+    "source": "L09/main.R",
+    "steps": [
+      [
+        "Rscript",
+        "--vanilla",
+        "main.R"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "10": {
+    "source": "L10/main.rs",
+    "steps": [
+      [
+        "rustc",
+        "--edition=2021",
+        "main.rs",
+        "-o",
+        "main.exe"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "11": {
+    "source": "L11/main.pas",
+    "steps": [
+      [
+        "fpc",
+        "-Mdelphi",
+        "-omain.exe",
+        "main.pas"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "13": {
+    "source": "L13/main.php",
+    "steps": [
+      [
+        "php",
+        "main.php"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "14": {
+    "source": "L14/main.go",
+    "steps": [
+      [
+        "go",
+        "run",
+        "main.go"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "15": {
+    "source": "L15/main.f90",
+    "steps": [
+      [
+        "gfortran",
+        "-std=f2018",
+        "main.f90",
+        "-o",
+        "main.exe"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "16": {
+    "source": "L16/main.rb",
+    "steps": [
+      [
+        "ruby",
+        "main.rb"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "17": {
+    "source": "L17/main.swift",
+    "steps": [
+      [
+        "swift",
+        "main.swift"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "18": {
+    "source": "L18/main.pl",
+    "steps": [
+      [
+        "perl",
+        "main.pl"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "19": {
+    "source": "L19/main.cob",
+    "steps": [
+      [
+        "cobc",
+        "-free",
+        "-x",
+        "-o",
+        "main.exe",
+        "main.cob"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "20": {
+    "source": "L20/main.s",
+    "steps": [
+      [
+        "as",
+        "--64",
+        "main.s",
+        "-o",
+        "main.o"
+      ],
+      [
+        "ld",
+        "main.o",
+        "-o",
+        "main.exe"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "setle",
+    "to": "setl"
+  },
+  "21": {
+    "source": "L21/main.adb",
+    "steps": [
+      [
+        "gnatmake",
+        "-gnat2022",
+        "-o",
+        "main.exe",
+        "main.adb"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "23": {
+    "source": "L23/main.m",
+    "steps": [
+      [
+        "clang",
+        "-x",
+        "objective-c",
+        "main.m",
+        "-o",
+        "main.exe"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "25": {
+    "source": "L25/approval.m",
+    "steps": [
+      [
+        "matlab",
+        "-batch",
+        "approval"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "26": {
+    "source": "L26/main.jl",
+    "steps": [
+      [
+        "julia",
+        "--startup-file=no",
+        "main.jl"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "28": {
+    "source": "L28/main.kt",
+    "steps": [
+      [
+        "kotlinc",
+        "main.kt",
+        "-include-runtime",
+        "-d",
+        "main.jar"
+      ],
+      [
+        "java",
+        "-jar",
+        "main.jar"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "29": {
+    "source": "L29/main.ml",
+    "steps": [
+      [
+        "ocaml",
+        "main.ml"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "32": {
+    "source": "L32/main.dart",
+    "steps": [
+      [
+        "dart",
+        "main.dart"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "34": {
+    "source": "L34/main.lua",
+    "steps": [
+      [
+        "lua",
+        "main.lua"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "36": {
+    "source": "L36/main.vhd",
+    "steps": [
+      [
+        "ghdl",
+        "-a",
+        "--std=08",
+        "main.vhd"
+      ],
+      [
+        "ghdl",
+        "-e",
+        "--std=08",
+        "approval"
+      ],
+      [
+        "ghdl",
+        "-r",
+        "--std=08",
+        "approval"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "37": {
+    "source": "L37/main.pl",
+    "steps": [
+      [
+        "swipl",
+        "-q",
+        "-f",
+        "none",
+        "-s",
+        "main.pl",
+        "-g",
+        "main",
+        "-t",
+        "halt"
+      ]
+    ],
+    "from": "=<",
+    "to": "<"
+  },
+  "39": {
+    "source": "L39/main.ps1",
+    "steps": [
+      [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "main.ps1"
+      ]
+    ],
+    "from": "-le",
+    "to": "-lt"
+  },
+  "40": {
+    "source": "L40/main.lisp",
+    "steps": [
+      [
+        "sbcl",
+        "--script",
+        "main.lisp"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "41": {
+    "source": "L41/main.zig",
+    "steps": [
+      [
+        "zig",
+        "run",
+        "main.zig"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "42": {
+    "source": "L42/main.vbs",
+    "steps": [
+      [
+        "cscript",
+        "//nologo",
+        "main.vbs"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "43": {
+    "source": "L43/main.d",
+    "steps": [
+      [
+        "dmd",
+        "-of=main.exe",
+        "main.d"
+      ],
+      [
+        "./main.exe"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "44": {
+    "source": "L44/main.ts",
+    "steps": [
+      [
+        "tsc",
+        "--strict",
+        "--target",
+        "ES2022",
+        "main.ts"
+      ],
+      [
+        "node",
+        "main.js"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "45": {
+    "source": "L45/main.csh",
+    "steps": [
+      [
+        "tcsh",
+        "-f",
+        "main.csh"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "48": {
+    "source": "L48/Main.hs",
+    "steps": [
+      [
+        "runghc",
+        "Main.hs"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  },
+  "49": {
+    "source": "L49/Main.scala",
+    "steps": [
+      [
+        "scala",
+        "--server=false",
+        "Main.scala"
+      ]
+    ],
+    "from": "<=",
+    "to": "<"
+  }
+}

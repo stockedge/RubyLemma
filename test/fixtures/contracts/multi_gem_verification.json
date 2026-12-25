@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_native_dependency_verification",
+  "dependencies": [
+    {
+      "id": "dep:native_auth_allowed",
+      "gem": "NativeAuth",
+      "gem_version": "1.2.3",
+      "platform": "x86_64-unknown-linux-gnu",
+      "language": "rust",
+      "operation": "NativeAuth.allowed?",
+      "operations": ["NativeAuth.allowed?"],
+      "source": {
+        "path": "test/fixtures/contracts/native_auth_stub.rs",
+        "sha256": "10ec2020527cb7b70f61c151634f65c9d3056ec27d7cc64bdca6d3b86f0a2ca9"
+      },
+      "ffi_contract": {
+        "path": "test/fixtures/contracts/native_auth_contract.json",
+        "sha256": "41957d7254e9e06519d364b76143a98fbf0451e0c34d6427b0263cbe6e2b10b4"
+      },
+      "ffi_boundary": {
+        "argument_types": [
+          { "name": "actor", "type": "int" },
+          { "name": "applicant", "type": "int" }
+        ],
+        "return_type": "bool",
+        "error_channel": "none",
+        "memory_ownership": "none",
+        "side_effects": [],
+        "callbacks": [],
+        "symbols": ["NativeAuth.allowed?"],
+        "thread_safety": "stateless"
+      },
+      "verification": {
+        "tool": "kani",
+        "version": "fixture-0.1",
+        "status": "proved",
+        "result": "proved",
+        "execution_kind": "synthetic",
+        "synthetic": true,
+        "certificate": {
+          "kind": "external_verifier_log",
+          "path": "test/fixtures/contracts/native_auth_kani.txt",
+          "sha256": "e206e157cf2ae83d1028be63489ab639dc25772112b786102ae2a1825a5f9458"
+        },
+        "trust": { "kind": "fixture_only", "not_kernel_checked": true }
+      }
+    },
+    {
+      "id": "dep:c_digest",
+      "gem": "CDigest",
+      "gem_version": "2.0.1",
+      "platform": "x86_64-unknown-linux-gnu",
+      "language": "c",
+      "operation": "fixture_digest",
+      "operations": ["fixture_digest"],
+      "source": {
+        "path": "test/fixtures/contracts/c_digest_stub.c",
+        "sha256": "4e7585fdac37c44ab2c13677e593ff6125732d52052aac2892116a37ab20fbc8"
+      },
+      "ffi_contract": {
+        "path": "test/fixtures/contracts/c_digest_ffi_contract.json",
+        "sha256": "91a493a391581b05e06da77732fd893f2b306c7870e723cbb54985eab108e7a2"
+      },
+      "ffi_boundary": {
+        "argument_types": [
+          { "name": "bytes", "type": "uint8_t*" },
+          { "name": "length", "type": "uint32_t" }
+        ],
+        "return_type": "int",
+        "error_channel": "none",
+        "memory_ownership": "caller",
+        "side_effects": [],
+        "callbacks": [],
+        "symbols": ["fixture_digest"],
+        "thread_safety": "reentrant"
+      },
+      "verification": {
+        "tool": "cbmc",
+        "version": "fixture-0.1",
+        "status": "proved",
+        "result": "proved",
+        "execution_kind": "synthetic",
+        "synthetic": true,
+        "certificate": {
+          "kind": "external_verifier_log",
+          "path": "test/fixtures/contracts/c_digest_cbmc.txt",
+          "sha256": "255ba4c73b9e3059f350b858e2746301e605a578a89de8da6c3972669a135e8f"
+        },
+        "trust": { "kind": "fixture_only", "not_kernel_checked": true }
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic CBMC/Kani fixtures bind certificates; they do not prove a production Gem.",
+    "The Ruby contract is tested evidence only; it is not a kernel-checked proof."
+  ]
+}

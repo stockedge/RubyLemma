@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "workflow": "approval_with_native_auth",
+  "translation_scope": {
+    "included": [
+      "ApprovalWorkflow#approve(actor, request)",
+      "Self-approval safety invariant (approvedBy != applicant)"
+    ],
+    "excluded": [
+      "NativeAuth C/Rust internal implementation",
+      "Rails middleware and ActiveRecord callbacks",
+      "Database concurrent lock internals"
+    ]
+  },
+  "observation_scope": {
+    "observed_state": ["applicant", "approvedBy"],
+    "observed_operations": ["approve", "NativeAuth.allowed?"],
+    "out_of_scope": [
+      "Database concurrency / isolation levels",
+      "Native memory safety of C/Rust Gem",
+      "External network/clock/job side effects"
+    ]
+  },
+  "declared_unsupported": [
+    {
+      "gem": "rack",
+      "reason": "Rack is a framework boundary outside the authorization contract; it is not assumed to satisfy any business predicate."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep:native_auth_allowed",
+      "gem": "NativeAuth",
+      "version": "1.2.3",
+      "operation": "NativeAuth.allowed?",
+      "native_calls": ["NativeAuth.allowed?"],
+      "source_paths": ["test/fixtures/contracts/native_auth_source.rb"],
+      "language": "rust",
+      "return_domain": "bool",
+      "effect_frame": "pure_return_only",
+      "effect_frame_justification": "Declared pure authorization predicate without DB writes, Ruby callbacks, or raised exceptions in normal execution.",
+      "effect_contract": {
+        "normal": { "description": "returns a boolean authorization decision", "return": "bool" },
+        "exceptions": [],
+        "side_effects": [],
+        "nondeterminism": { "present": false, "sources": [] },
+        "callbacks": [],
+        "thread_safety": "stateless"
+      },
+      "contract": {
+        "status": "tested",
+        "predicate_quint": "allowed implies actor != applicant",
+        "predicate_description": "NativeAuth.allowed?(actor, request) returns true only when actor != request.applicant",
+        "proof_ref": null,
+        "evidence_refs": ["rspec:native_auth_forbids_self_approval"]
+      }
+    }
+  ]
+}

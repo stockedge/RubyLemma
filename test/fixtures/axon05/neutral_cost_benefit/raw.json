@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kind": "axon05_cost_benefit_raw",
+  "issue_id": 209,
+  "task_id": "AXON-05",
+  "feature_id": "AXON-05",
+  "criteria": [
+    "AXON-05.C1",
+    "AXON-05.C2",
+    "AXON-05.C3",
+    "AXON-05.C4",
+    "AXON-05.G1",
+    "GAP.209.1",
+    "GAP.209.2"
+  ],
+  "provenance": {
+    "kind": "neutral_reference_fixture",
+    "execution_status": "not_run",
+    "note": "Neutral reference input for GAP.209.1/GAP.209.2 tests. Values are declared fixture assumptions, not executed customer or production measurements."
+  },
+  "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-15",
+    "label": "neutral-2026-12"
+  },
+  "target": {
+    "id": "neutral-approval",
+    "path": "test/fixtures/evaluation/neutral/approval.rb",
+    "sha256": "c053775ec0f4ba3edea42c1ac73083d6efe80e6f12182e3d5ffc69719846cb22"
+  },
+  "issues": ["43", "47"],
+  "currency": "USD",
+  "unit": "USD",
+  "price_date": "2026-12-15",
+  "price_source": "neutral reference pricing fixture",
+  "comparison_group": "comparison",
+  "treatment_group": "treatment",
+  "groups": {
+    "comparison": {
+      "label": "code_only_baseline",
+      "costs": {
+        "43": {
+          "initial_formalization": 0,
+          "ai": 0,
+          "ci": 100,
+          "spec_review": 80,
+          "false_positive_investigation": 20,
+          "proof_repair": 0,
+          "toolchain_tracking": 60
+        },
+        "47": {
+          "initial_formalization": 0,
+          "ai": 0,
+          "ci": 100,
+          "spec_review": 80,
+          "false_positive_investigation": 20,
+          "proof_repair": 0,
+          "toolchain_tracking": 60
+        }
+      }
+    },
+    "treatment": {
+      "label": "spec_view_treatment",
+      "costs": {
+        "43": {
+          "initial_formalization": 1200,
+          "ai": 180,
+          "ci": 140,
+          "spec_review": 320,
+          "false_positive_investigation": 90,
+          "proof_repair": 240,
+          "toolchain_tracking": 110
+        },
+        "47": {
+          "initial_formalization": 900,
+          "ai": 120,
+          "ci": 140,
+          "spec_review": 260,
+          "false_positive_investigation": 70,
+          "proof_repair": 180,
+          "toolchain_tracking": 110
+        }
+      }
+    }
+  },
+  "fixed_cost_pools": [
+    {
+      "id": "shared-ci-43",
+      "issue": "43",
+      "category": "ci",
+      "total": 400,
+      "unit": "USD",
+      "period": {
+        "start": "2026-12-01",
+        "end": "2026-12-15",
+        "label": "neutral-2026-12"
+      },
+      "allocation": {
+        "method": "even_split",
+        "driver": "groups",
+        "weights": {
+          "comparison": 1,
+          "treatment": 1
+        }
+      }
+    },
+    {
+      "id": "shared-ci-47",
+      "issue": "47",
+      "category": "ci",
+      "total": 300,
+      "unit": "USD",
+      "period": {
+        "start": "2026-12-01",
+        "end": "2026-12-15",
+        "label": "neutral-2026-12"
+      },
+      "allocation": {
+        "method": "even_split",
+        "driver": "groups",
+        "weights": {
+          "comparison": 1,
+          "treatment": 1
+        }
+      }
+    },
+    {
+      "id": "shared-toolchain-upgrade-47",
+      "issue": "47",
+      "category": "toolchain_tracking",
+      "total": 200,
+      "unit": "USD",
+      "period": {
+        "start": "2026-12-01",
+        "end": "2026-12-15",
+        "label": "neutral-2026-12"
+      },
+      "allocation": {
+        "method": "weighted_split",
+        "driver": "legacy_group_weight",
+        "weights": {
+          "comparison": 2,
+          "treatment": 1
+        }
+      }
+    }
+  ],
+  "labor_rate": {
+    "amount": 60.0,
+    "unit": "USD/hour",
+    "price_date": "2026-12-15"
+  },
+  "benefits": {
+    "measured_comprehension": {
+      "basis": "measured",
+      "source": "test/fixtures/spec_views/comprehension_study.json",
+      "hours_saved": 0.0583333,
+      "excludes_incident_avoidance": true,
+      "note": "210 seconds total comprehension time difference across six paired participants in the neutral fixture (0.0583333 hours)."
+    },
+    "assumed_incident_avoidance": {
+      "basis": "assumption",
+      "expected_incidents_avoided_per_period": 2.0,
+      "cost_per_incident": 2500.0,
+      "excludes_comprehension_time_saving": true,
+      "assumptions": [
+        "Incident frequency and cost per incident are declared neutral assumptions, not measured outcomes.",
+        "This component excludes comprehension time savings to prevent double counting."
+      ]
+    }
+  },
+  "scenarios": {
+    "pessimistic": {
+      "expected_incidents_avoided_per_period": 0.5,
+      "cost_per_incident": 1200.0,
+      "assumptions": ["Low incident frequency and low cost per incident."]
+    },
+    "baseline": {
+      "expected_incidents_avoided_per_period": 2.0,
+      "cost_per_incident": 2500.0,
+      "assumptions": ["Baseline incident frequency and cost per incident."]
+    },
+    "optimistic": {
+      "expected_incidents_avoided_per_period": 4.0,
+      "cost_per_incident": 4500.0,
+      "assumptions": ["High incident frequency and high cost per incident."]
+    }
+  }
+}

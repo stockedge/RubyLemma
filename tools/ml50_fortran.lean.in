@@ -1,0 +1,30 @@
+import ML50.Fortran
+open ML50.ExtendedIR.Fortran
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms offset_bound
+#print axioms distinct_cells
+#print axioms column_step
+#print axioms widening
+#print axioms truncating_division
+#print axioms inclusive_limits
+#check source_matches
+#check offset_bound
+#check distinct_cells
+#check column_step
+#check widening
+#check truncating_division
+#check inclusive_limits
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [a,b,c,d,e,f,i,j] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid Fortran matrix")
+    let result := observe lowered ([a,b,c,d,e,f].map String.toInt!) i.toNat! j.toNat!
+    IO.println (String.intercalate " " (result.map toString))

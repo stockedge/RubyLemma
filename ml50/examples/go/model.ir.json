@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "language": "go",
+  "profile_id": "go_1_22",
+  "source_span": {
+    "start_line": 1,
+    "end_line": 1
+  },
+  "types": {
+    "unit": "int",
+    "qty": "int"
+  },
+  "symbol_resolution": {
+    "unit": {
+      "resolved": true,
+      "scope": "param"
+    },
+    "qty": {
+      "resolved": true,
+      "scope": "param"
+    }
+  },
+  "ir": {
+    "kind": "bin",
+    "op": "add",
+    "lhs": {
+      "kind": "bin",
+      "op": "mul",
+      "lhs": {
+        "kind": "bin",
+        "op": "sub",
+        "lhs": {
+          "kind": "var",
+          "name": "unit"
+        },
+        "rhs": {
+          "kind": "lit",
+          "value": 2
+        }
+      },
+      "rhs": {
+        "kind": "var",
+        "name": "qty"
+      }
+    },
+    "rhs": {
+      "kind": "lit",
+      "value": 3
+    }
+  },
+  "sha256": "d83b7740b86a6cc8a0414dbb237681a41be3d7611174ed4148f3c82d8a255fdf"
+}

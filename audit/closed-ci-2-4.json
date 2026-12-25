@@ -1,0 +1,91 @@
+{
+  "repository": "stockedge/lean-ruby-transpiler",
+  "scope": "Independent local replay of closed issues. No hosted pass inferred.",
+  "issue_snapshot": "audit/github-issues-2026-12-13.json",
+  "issues": [
+    {
+      "number": 2,
+      "platform": "Windows x64 RubyInstaller UCRT",
+      "importer_checkout": "2efa631be88d4bea4cfb368050ac831a06c5d38a",
+      "rails_checkout": "97494a1a40577ed7765fba4502776c86e18ee56f",
+      "matrix": [
+        {
+          "ruby": "3.2.11",
+          "rbs": "4.1.3"
+        },
+        {
+          "ruby": "3.3.14",
+          "rbs": "4.2.0"
+        },
+        {
+          "ruby": "3.4.13",
+          "rbs": "4.2.0"
+        },
+        {
+          "ruby": "4.0.10",
+          "rbs": "4.2.0"
+        }
+      ],
+      "prism": "1.9.0",
+      "bundler": "2.4.19",
+      "commands": [
+        "lake build lean_ruby ImportedExamples",
+        "ruby -w test/effect_import_test.rb",
+        "ruby -w test/import_ruby_test.rb",
+        "ruby scripts/check_importer_mutations.rb <matrix leg>",
+        "cd rails_example",
+        "bundle _2.4.19_ install --local",
+        "bundle _2.4.19_ check",
+        "bundle _2.4.19_ exec ruby -rsqlite3 -e 'abort unless SQLite3::Database.new(\":memory:\").get_first_value(\"SELECT 42\") == 42'",
+        "git diff --exit-code HEAD -- Gemfile.lock"
+      ],
+      "conditions": "Fresh checkout with preinstalled pinned gems. Frozen install used the gem cache populated by online installation, BUNDLE_BUILD__SQLITE3=--enable-system-libraries and MSYS2 UCRT64. Ruby 4 required libsqlite3-0.dll beside the portable ruby.exe. Ruby 3.2 emitted require warnings and Ruby 4 emitted Bundler constant warnings.",
+      "per_leg": {
+        "importer_assertions": 5026,
+        "matching_vectors": 4793,
+        "seed": 20261130,
+        "effect_assertions": 21,
+        "lockfile_sha256_lf": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6",
+        "frozen_install": true,
+        "lockfile_unchanged": true,
+        "sqlite_query": 42
+      },
+      "limits": "Importer replay predates the Gemfile fix. The SQL check covers loading and querying, not the full Rails application."
+    },
+    {
+      "number": 4,
+      "platform": "WSL x86_64",
+      "quint": "0.35.0",
+      "project_lean": "4.36.0",
+      "veil_lean": "4.35.0",
+      "veil_revision": "57447722e7f25f06c75cff8735d10d41697afc14",
+      "local_checks": [
+        "python3 scripts/verify_veil_inputs.py --archives <download directory>",
+        "python3 scripts/verify_veil_inputs.py --installed",
+        "lake build --wfail Rails.QuintAst",
+        "quint typecheck rails_example/quint/rails_core.qnt",
+        "quint verify rails_example/quint/rails_core.qnt --backend=veil --invariants within_balance approvals_match_usage transactions_closed approved_has_request_row --proofs=rails_example/quint/rails_core_proofs.lean"
+      ],
+      "core_states": 8,
+      "core_proofs": 4,
+      "hosted_pass": false,
+      "hosted_run": "https://github.com/stockedge/lean-ruby-transpiler/actions/runs/49110039644",
+      "limits": "Hosted run on upstream e5ef68a8 did not start jobs due to the GitHub billing limit. Both hosted jobs still require replay on the changes. Core results do not cover RSpec projections.",
+      "rspec_projections": {
+        "workflow_run_sha256": "7467b74dcfa63ed44903bf06bce04aa776b0ac700d39b40d301019888fd8765f",
+        "platform": "WSL Lean and Quint, RubyInstaller 3.4.13 via interop",
+        "command": "Run the veil-rails-proof workflow projection step with bash -e after lake build --wfail Rails.QuintAst",
+        "scenarios": [
+          "two requests compete for the remaining balance",
+          "approval retry is idempotent",
+          "creates once, approves once, and replays without consuming again",
+          "creates an idempotent request without duplicating its database row",
+          "forbids a same-department member from approving a leave request",
+          "rejects an over-balance request without creating a row"
+        ],
+        "ast_contracts_passed": 6,
+        "proof_runs_passed": 6
+      }
+    }
+  ]
+}

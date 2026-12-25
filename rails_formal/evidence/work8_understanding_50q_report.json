@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_work8_understanding_debt_50q",
+  "evaluated_at": "2026-12-19T06:53:59Z",
+  "scope_labels": {
+    "internal_neutral_fixture_only": true,
+    "saved_candidate_replay": true,
+    "real_ai_inference": false,
+    "external_api_keys_required": false,
+    "external_network_required": false,
+    "general_human_debt_reduction_claim": false,
+    "measured": false,
+    "measured_line_reduction": false,
+    "human_evaluation": "not_run",
+    "external_unseen_rails_apps_evaluated": 0,
+    "note": "Saved-candidate replay on an internal neutral fixture only; no real AI inference, no external API key, and no general human understanding-debt reduction claim."
+  },
+  "total_questions": 50,
+  "category_counts": {
+    "business_rule": 15,
+    "boundary": 10,
+    "state_and_side_effect": 10,
+    "change_impact": 5,
+    "underspecified": 10
+  },
+  "arms": [
+    {
+      "arm_id": "table_lookup_baseline",
+      "total_questions": 50,
+      "answered": 5,
+      "correct_answered": 5,
+      "wrong_answered": 0,
+      "wrong_asserted": 0,
+      "abstained": 45,
+      "appropriate_abstentions": 20,
+      "unnecessary_abstentions": 25,
+      "effective_accuracy": 0.1,
+      "answerable_rate": 0.1,
+      "judgment_appropriateness": 0.5,
+      "all_abstained_rejected": false,
+      "asserted_error_rate": 0.0,
+      "overall_accuracy_with_appropriate_abstention": 0.5,
+      "overall_accuracy_ci95": {
+        "lower": 0.366445,
+        "upper": 0.633555
+      },
+      "impl_lines_read": 0
+    },
+    {
+      "arm_id": "always_true_baseline",
+      "total_questions": 50,
+      "answered": 50,
+      "correct_answered": 16,
+      "wrong_answered": 34,
+      "wrong_asserted": 34,
+      "abstained": 0,
+      "appropriate_abstentions": 0,
+      "unnecessary_abstentions": 0,
+      "effective_accuracy": 0.32,
+      "answerable_rate": 1.0,
+      "judgment_appropriateness": 0.32,
+      "all_abstained_rejected": false,
+      "asserted_error_rate": 0.68,
+      "overall_accuracy_with_appropriate_abstention": 0.32,
+      "overall_accuracy_ci95": {
+        "lower": 0.207582,
+        "upper": 0.458103
+      },
+      "impl_lines_read": 0
+    },
+    {
+      "arm_id": "guaranteed_spec_only_source_blocked",
+      "total_questions": 50,
+      "answered": 30,
+      "correct_answered": 30,
+      "wrong_answered": 0,
+      "wrong_asserted": 0,
+      "abstained": 20,
+      "appropriate_abstentions": 20,
+      "unnecessary_abstentions": 0,
+      "effective_accuracy": 0.6,
+      "answerable_rate": 0.6,
+      "judgment_appropriateness": 1.0,
+      "all_abstained_rejected": false,
+      "asserted_error_rate": 0.0,
+      "overall_accuracy_with_appropriate_abstention": 1.0,
+      "overall_accuracy_ci95": {
+        "lower": 0.928652,
+        "upper": 1.0
+      },
+      "impl_lines_read": 0
+    },
+    {
+      "arm_id": "guaranteed_spec_plus_minimal_ref",
+      "total_questions": 50,
+      "answered": 40,
+      "correct_answered": 40,
+      "wrong_answered": 0,
+      "wrong_asserted": 0,
+      "abstained": 10,
+      "appropriate_abstentions": 10,
+      "unnecessary_abstentions": 0,
+      "effective_accuracy": 0.8,
+      "answerable_rate": 0.8,
+      "judgment_appropriateness": 1.0,
+      "all_abstained_rejected": false,
+      "asserted_error_rate": 0.0,
+      "overall_accuracy_with_appropriate_abstention": 1.0,
+      "overall_accuracy_ci95": {
+        "lower": 0.928652,
+        "upper": 1.0
+      },
+      "impl_lines_read": 120
+    }
+  ],
+  "unexecuted_arms": {
+    "human_participants": {
+      "status": "not_run",
+      "participant_count": 0,
+      "note": "Human understanding-debt experiment not yet conducted; general human debt reduction is NOT claimed."
+    },
+    "real_ai_arms": {
+      "status": "not_run",
+      "note": "Live LLM 50-question comparison not yet executed in this offline benchmark."
+    }
+  },
+  "impl_line_reference_comparison_deterministic_model": {
+    "label": "modeled_synthetic_estimate_not_measured",
+    "estimate_kind": "modeled_synthetic",
+    "measured": false,
+    "measured_line_reduction": false,
+    "note": "Synthetic line-count model: 50 questions x 40 assumed impl lines = 2000 baseline vs 0 spec-only / 120 minimal-ref lines. This is NOT an observed or measured line reduction from real developers or apps.",
+    "baseline_full_impl_lines": 2000,
+    "spec_only_lines": 0,
+    "spec_plus_minimal_ref_lines": 120,
+    "reduction_percent": 94.0,
+    "spec_only_reduction_percent": 100.0,
+    "reduction_percent_status": "modeled_estimate_only_not_measured"
+  },
+  "g4_measurement_status": {
+    "status": "incomplete_deterministic_harness_only",
+    "external_unseen_rails_apps_evaluated": 0,
+    "external_unseen_rails_apps_target": 3,
+    "external_question_count_target": 50,
+    "external_evaluation": "not_run",
+    "real_ai_evaluation": "not_run",
+    "human_evaluation": "not_run",
+    "measured_line_reduction": "not_measured",
+    "note": "Deterministic internal neutral 50-question harness only. Does not claim external app coverage, real-AI results, human evaluation, or measured line reduction."
+  },
+  "statistical_caveat": "Deterministic offline benchmark on neutral 50-question suite; small sample size and 0 human participants. Line-reference figures are modeled synthetic estimates, not measured reductions. Does NOT claim general population understanding-debt reduction."
+}

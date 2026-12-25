@@ -1,0 +1,921 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_synthesis_comparison_fixtures",
+  "description": "Neutral OSS fixtures for issue #23 criterion 4. No application or customer data is used.",
+  "fixtures": [
+    {
+      "name": "neutral_owner_relation_vs_sql_trace",
+      "description": "The SQL row-count shortcut fits the training rows and ties on node count, while the domain relation owner_id == viewer_id has lower declared semantic cost.",
+      "max_size": 6,
+      "cutoff_max_size": 2,
+      "check_sygus": true,
+      "candidate_expressions": [
+        "(sql_roles_abc123_row_count > 0)",
+        "(owner_id == viewer_id)",
+        "(owner_id == sql_roles_abc123_row_count)",
+        "(sql_roles_abc123_row_count == viewer_id)"
+      ],
+      "allowed_domain": {
+        "integer_domain": "full"
+      },
+      "facts": {
+        "variables": [
+          {
+            "name": "owner_id",
+            "type": "int"
+          },
+          {
+            "name": "viewer_id",
+            "type": "int"
+          },
+          {
+            "name": "sql_roles_abc123_row_count",
+            "type": "int"
+          }
+        ],
+        "insufficient_observation_groups": [],
+        "rows": [
+          {
+            "values": {
+              "owner_id": "1",
+              "viewer_id": "1",
+              "sql_roles_abc123_row_count": "1"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "owner_id": "2",
+              "viewer_id": "1",
+              "sql_roles_abc123_row_count": "0"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "owner_id": "2",
+              "viewer_id": "2",
+              "sql_roles_abc123_row_count": "2"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "owner_id": "3",
+              "viewer_id": "1",
+              "sql_roles_abc123_row_count": "0"
+            },
+            "result": false
+          }
+        ]
+      },
+      "holdout": {
+        "variables": [
+          {
+            "name": "owner_id",
+            "type": "int"
+          },
+          {
+            "name": "viewer_id",
+            "type": "int"
+          },
+          {
+            "name": "sql_roles_abc123_row_count",
+            "type": "int"
+          }
+        ],
+        "rows": [
+          {
+            "values": {
+              "owner_id": "4",
+              "viewer_id": "4",
+              "sql_roles_abc123_row_count": "0"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "owner_id": "5",
+              "viewer_id": "4",
+              "sql_roles_abc123_row_count": "1"
+            },
+            "result": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "neutral_boolean_admin_indistinguishability",
+      "description": "Issue #59 exact regression: admin and admin and active agree on both observed rows; (admin=true, active=false) is outside the observed rows but inside the boolean domain.",
+      "max_size": 4,
+      "cutoff_max_size": 1,
+      "check_sygus": true,
+      "candidate_expressions": [
+        "admin",
+        "admin and active"
+      ],
+      "allowed_domain": {
+        "integer_domain": "full"
+      },
+      "facts": {
+        "variables": [
+          {
+            "name": "admin",
+            "type": "bool"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          }
+        ],
+        "insufficient_observation_groups": [],
+        "rows": [
+          {
+            "values": {
+              "admin": "false",
+              "active": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "admin": "true",
+              "active": "true"
+            },
+            "result": true
+          }
+        ]
+      },
+      "holdout": {
+        "variables": [
+          {
+            "name": "admin",
+            "type": "bool"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          }
+        ],
+        "rows": [
+          {
+            "values": {
+              "admin": "true",
+              "active": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "admin": "false",
+              "active": "false"
+            },
+            "result": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "neutral_parity_cutoff",
+      "description": "Six-variable parity needs more than the cutoff budget; the report must mark truncation instead of claiming no expression exists.",
+      "max_size": 5,
+      "cutoff_max_size": 3,
+      "check_sygus": false,
+      "facts": {
+        "variables": [
+          {
+            "name": "v0",
+            "type": "bool"
+          },
+          {
+            "name": "v1",
+            "type": "bool"
+          },
+          {
+            "name": "v2",
+            "type": "bool"
+          },
+          {
+            "name": "v3",
+            "type": "bool"
+          },
+          {
+            "name": "v4",
+            "type": "bool"
+          },
+          {
+            "name": "v5",
+            "type": "bool"
+          }
+        ],
+        "insufficient_observation_groups": [],
+        "rows": [
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "false",
+              "v3": "false",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "false",
+              "v3": "false",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "false",
+              "v3": "false",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "false",
+              "v3": "false",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "true",
+              "v3": "false",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "true",
+              "v3": "false",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "true",
+              "v3": "false",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "true",
+              "v3": "false",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "false",
+              "v3": "true",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "false",
+              "v3": "true",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "false",
+              "v3": "true",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "false",
+              "v3": "true",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "true",
+              "v3": "true",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "true",
+              "v3": "true",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "true",
+              "v3": "true",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "true",
+              "v3": "true",
+              "v4": "false",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "false",
+              "v3": "false",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "false",
+              "v3": "false",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "false",
+              "v3": "false",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "false",
+              "v3": "false",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "true",
+              "v3": "false",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "true",
+              "v3": "false",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "true",
+              "v3": "false",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "true",
+              "v3": "false",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "false",
+              "v3": "true",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "false",
+              "v3": "true",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "false",
+              "v3": "true",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "false",
+              "v3": "true",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "true",
+              "v3": "true",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "true",
+              "v3": "true",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "true",
+              "v3": "true",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "true",
+              "v3": "true",
+              "v4": "true",
+              "v5": "false"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "false",
+              "v3": "false",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "false",
+              "v3": "false",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "false",
+              "v3": "false",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "false",
+              "v3": "false",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "true",
+              "v3": "false",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "true",
+              "v3": "false",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "true",
+              "v3": "false",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "true",
+              "v3": "false",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "false",
+              "v3": "true",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "false",
+              "v3": "true",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "false",
+              "v3": "true",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "false",
+              "v3": "true",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "true",
+              "v3": "true",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "true",
+              "v3": "true",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "true",
+              "v3": "true",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "true",
+              "v3": "true",
+              "v4": "false",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "false",
+              "v3": "false",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "false",
+              "v3": "false",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "false",
+              "v3": "false",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "false",
+              "v3": "false",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "true",
+              "v3": "false",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "true",
+              "v3": "false",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "true",
+              "v3": "false",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "true",
+              "v3": "false",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "false",
+              "v3": "true",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "false",
+              "v3": "true",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "false",
+              "v3": "true",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "false",
+              "v3": "true",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "false",
+              "v2": "true",
+              "v3": "true",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": false
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "false",
+              "v2": "true",
+              "v3": "true",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "false",
+              "v1": "true",
+              "v2": "true",
+              "v3": "true",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": true
+          },
+          {
+            "values": {
+              "v0": "true",
+              "v1": "true",
+              "v2": "true",
+              "v3": "true",
+              "v4": "true",
+              "v5": "true"
+            },
+            "result": false
+          }
+        ]
+      }
+    }
+  ]
+}

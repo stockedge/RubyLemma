@@ -1,0 +1,147 @@
+name: ML50 boundary examples
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract-ir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
+        with:
+          ruby-version: '3.4.5'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.0'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.24.0'
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.0.0'
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/ts93" --ignore-scripts --no-audit --no-fund typescript@5.9.2
+          echo "ML50_TSC_JS=$RUNNER_TEMP/ts93/node_modules/typescript/lib/tsc.js" >> "$GITHUB_ENV"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build ML50.ContractInputs
+      - name: Replay native inputs and check CI pins
+        run: ruby test/ml50_contract_ledger_test.rb --seed 92
+        env:
+          ML50_REQUIRE_CI_PINS: '1'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: ml50-unsigned-native-ledger
+          path: .lake/ml50-contracts/
+          include-hidden-files: true
+          if-no-files-found: error
+      - run: ruby test/ml50_kernel_test.rb --seed 92
+      - run: ruby test/ml50_contract_proof_test.rb --seed 92
+      - run: ruby tools/ml50_contract_inputs.rb > contract-ir.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ml50-contract-ir
+          path: contract-ir.json
+          if-no-files-found: error
+  contract-inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ruby, python, go, typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
+        with:
+          ruby-version: '3.4.5'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        if: matrix.language == 'go'
+        with:
+          go-version: '1.24.0'
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        if: matrix.language == 'python'
+        with:
+          python-version: '3.13.0'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: matrix.language == 'typescript'
+        with:
+          node-version: '24.0.0'
+      - if: matrix.language == 'typescript'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ts93" --ignore-scripts --no-audit --no-fund typescript@5.9.2
+          echo "ML50_TSC_JS=$RUNNER_TEMP/ts93/node_modules/typescript/lib/tsc.js" >> "$GITHUB_ENV"
+      - run: ruby tools/ml50_contract_execution.rb ${{ matrix.language }} > contract-${{ matrix.language }}.log
+      - if: matrix.language == 'ruby'
+        run: ruby test/ml50_execution_test.rb --seed 92
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: contract-${{ matrix.language }}
+          path: contract-${{ matrix.language }}.log
+          if-no-files-found: error
+  examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '4.0.10'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.23.12'
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '8.0.424'
+      - name: Install example runtimes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran fp-compiler php-cli lua5.4 sbcl tcsh
+          gem install sqlite3 -v 2.10.2 --no-document
+          gem install json-schema -v 6.2.1 --no-document
+          npm install --prefix "$RUNNER_TEMP/ts" --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          echo "ML50_TSC_JS=$RUNNER_TEMP/ts/node_modules/typescript/bin/tsc" >> "$GITHUB_ENV"
+      - name: Run reviewed boundaries and reject missing required examples
+        run: |
+          ruby tools/ml50.rb check
+          ruby test/ml50_examples_test.rb
+          ruby tools/ml50_examples.rb --markdown examples.md --require ML50-L01,ML50-L02,ML50-L03,ML50-L04,ML50-L05,ML50-L06,ML50-L07,ML50-L08,ML50-L10,ML50-L11,ML50-L13,ML50-L14,ML50-L15,ML50-L16,ML50-L20,ML50-L23,ML50-L34,ML50-L39,ML50-L40,ML50-L44,ML50-L45 > examples.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ml50-examples
+          path: |
+            examples.json
+            examples.md
+          if-no-files-found: error

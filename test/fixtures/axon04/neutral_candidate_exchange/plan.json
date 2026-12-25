@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "kind": "axon04_candidate_exchange_plan",
+  "issue_id": 205,
+  "task_id": "AXON-04",
+  "feature_id": "AXON-04",
+  "criteria": [
+    "AXON-04.C1",
+    "AXON-04.C2",
+    "AXON-04.C3",
+    "AXON-04.C4",
+    "AXON-04.G1"
+  ],
+  "seed": 205,
+  "language": "ruby+lean",
+  "profile": "neutral_policy_ir_candidate_exchange_retry",
+  "checker": {
+    "id": "RailsFormal::PolicyCertificate.check_document",
+    "schema_version": 1,
+    "theorem": "Rails.PolicyCertificate.check_sound",
+    "files": {
+      "lib/rails_formal/policy_certificate.rb": "3f5fb6ffe6104978af6fadddfa4a338d892d27febbdad07e95ec8e6ea0621a7b",
+      "Rails/PolicyCertificate.lean": "b7aedf4d3f7b493fa8dc10dcaa8495a1891357cebdd2889b4bbcbc14f311d288",
+      "Rails/PolicyExpression.lean": "3d1697818d9621aa55a256ce92df332d9f146eae2a5e639087e53de24b9ddeb3",
+      "Rails/PolicyExpressionTyping.lean": "0cd08b0b84394fd4862bdc0f5e01ba723c7d8eb8865a917cce25d17523b4d08e",
+      "Rails/PolicyTranslation.lean": "486f3b2b8ed826bb245d2e3f90489d16757dca5931aba0640e8b2c0c1d9c0577"
+    }
+  },
+  "specification": {
+    "id": "neutral_bool_translation_certificate_spec",
+    "version": 1,
+    "requirement": "A candidate certificate must be accepted by the fixed PolicyCertificate checker for the exact input AST, canonical target AST, and Boolean type environment."
+  },
+  "assumptions": [
+    "Only the Boolean variable/literal/not/short-circuit-and/short-circuit-or fragment is in scope.",
+    "Candidate generation may be swapped, but the checker and its soundness theorem stay fixed for the entire retry session.",
+    "Finite observations and generator metadata are never proof evidence."
+  ],
+  "observations": [
+    {
+      "id": "certificate_check",
+      "description": "Fixed PolicyCertificate.check_document verdict on the exact candidate ASTs and type environment."
+    },
+    {
+      "id": "ruby_artifact",
+      "description": "Ruby artifact binding is out of scope for AXON-04; only the AST-level checker verdict is acceptance evidence."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "same_candidate_positive",
+      "input": {
+        "expression": "a and not(b)",
+        "types": {
+          "a": "bool",
+          "b": "bool"
+        }
+      },
+      "limits": {
+        "max_attempts": 1,
+        "max_elapsed_ms": 1000,
+        "max_cost_units": 100
+      },
+      "routes": [
+        {
+          "provider_id": "recorded-lightweight",
+          "provider_kind": "lightweight_llm",
+          "source": "recorded"
+        },
+        {
+          "provider_id": "recorded-high-end",
+          "provider_kind": "high_end_llm",
+          "source": "recorded"
+        },
+        {
+          "provider_id": "deterministic-policy-transformer",
+          "provider_kind": "deterministic_transformer",
+          "source": "deterministic"
+        }
+      ]
+    },
+    {
+      "id": "recovery_bad_then_good",
+      "input": {
+        "expression": "a and b",
+        "types": {
+          "a": "bool",
+          "b": "bool"
+        }
+      },
+      "limits": {
+        "max_attempts": 3,
+        "max_elapsed_ms": 500,
+        "max_cost_units": 100
+      },
+      "routes": [
+        {
+          "provider_id": "recorded-lightweight",
+          "provider_kind": "lightweight_llm",
+          "source": "recorded"
+        },
+        {
+          "provider_id": "recorded-high-end",
+          "provider_kind": "high_end_llm",
+          "source": "recorded"
+        }
+      ]
+    },
+    {
+      "id": "all_rejected",
+      "input": {
+        "expression": "a and b",
+        "types": {
+          "a": "bool",
+          "b": "bool"
+        }
+      },
+      "limits": {
+        "max_attempts": 2,
+        "max_elapsed_ms": 500,
+        "max_cost_units": 100
+      },
+      "routes": [
+        {
+          "provider_id": "recorded-lightweight",
+          "provider_kind": "lightweight_llm",
+          "source": "recorded"
+        }
+      ]
+    },
+    {
+      "id": "attempt_limit_stops_before_recovery",
+      "input": {
+        "expression": "a and b",
+        "types": {
+          "a": "bool",
+          "b": "bool"
+        }
+      },
+      "limits": {
+        "max_attempts": 1,
+        "max_elapsed_ms": 500,
+        "max_cost_units": 100
+      },
+      "routes": [
+        {
+          "provider_id": "recorded-lightweight",
+          "provider_kind": "lightweight_llm",
+          "source": "recorded"
+        }
+      ]
+    },
+    {
+      "id": "cost_limit_stops_before_recovery",
+      "input": {
+        "expression": "a and b",
+        "types": {
+          "a": "bool",
+          "b": "bool"
+        }
+      },
+      "limits": {
+        "max_attempts": 3,
+        "max_elapsed_ms": 500,
+        "max_cost_units": 5
+      },
+      "routes": [
+        {
+          "provider_id": "recorded-lightweight",
+          "provider_kind": "lightweight_llm",
+          "source": "recorded"
+        }
+      ]
+    },
+    {
+      "id": "time_limit_stops_before_recovery",
+      "input": {
+        "expression": "a and b",
+        "types": {
+          "a": "bool",
+          "b": "bool"
+        }
+      },
+      "limits": {
+        "max_attempts": 3,
+        "max_elapsed_ms": 100,
+        "max_cost_units": 100
+      },
+      "routes": [
+        {
+          "provider_id": "recorded-lightweight",
+          "provider_kind": "lightweight_llm",
+          "source": "recorded"
+        }
+      ]
+    }
+  ]
+}

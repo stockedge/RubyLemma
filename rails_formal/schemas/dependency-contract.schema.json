@@ -1,0 +1,270 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/dependency-contract-v2.schema.json",
+  "title": "Rails Formal Opaque Dependency Contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "workflow",
+    "translation_scope",
+    "observation_scope",
+    "dependencies"
+  ],
+  "properties": {
+    "schema_version": { "enum": [1, 2] },
+    "workflow": { "type": "string", "minLength": 1 },
+    "translation_scope": {
+      "type": "object",
+      "required": ["included", "excluded"],
+      "properties": {
+        "included": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "excluded": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "observation_scope": {
+      "type": "object",
+      "required": ["observed_state", "observed_operations", "out_of_scope"],
+      "properties": {
+        "observed_state": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "observed_operations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "target_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "dependencies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/dependency"
+      }
+    },
+    "external_apis": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/external_api"
+      }
+    },
+    "declared_unsupported": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gem", "reason"],
+        "properties": {
+          "gem": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "revalidation": {
+      "type": "object",
+      "properties": {
+        "expected_binding_sha256": { "type": "string" },
+        "expected_lockfile_sha256": { "type": "string" },
+        "expected_versions": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "checked_at": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "definitions": {
+    "dependency": {
+      "type": "object",
+      "required": [
+        "id",
+        "gem",
+        "operation",
+        "language",
+        "return_domain",
+        "effect_frame",
+        "contract"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "gem": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "operation": { "type": "string", "minLength": 1 },
+        "native_calls": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "source_paths": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "proof_obligations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "proposition", "boundary_aspects"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "proposition": { "type": "string", "minLength": 1 },
+              "kind": { "type": "string", "minLength": 1 },
+              "boundary_aspects": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "enum": ["argument_types", "return_type", "error_channel", "memory_ownership", "side_effects", "callbacks", "symbols", "thread_safety"]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "language": { "enum": ["ruby", "c", "rust", "unknown"] },
+        "return_domain": { "enum": ["bool", "int_range", "enum"] },
+        "effect_frame": {
+          "enum": ["pure_return_only", "may_raise", "may_mutate_state", "unknown_effects"]
+        },
+        "effect_frame_justification": { "type": "string" },
+        "effect_contract": {
+          "type": "object",
+          "required": ["normal", "exceptions", "side_effects", "nondeterminism", "callbacks", "thread_safety"],
+          "properties": {
+            "normal": {
+              "type": "object",
+              "required": ["description", "return"],
+              "properties": {
+                "description": { "type": "string", "minLength": 1 },
+                "return": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["class", "condition", "state_effect"],
+                "properties": {
+                  "class": { "type": "string", "minLength": 1 },
+                  "condition": { "type": "string", "minLength": 1 },
+                  "state_effect": { "type": "string", "minLength": 1 }
+                },
+                "additionalProperties": false
+              }
+            },
+            "side_effects": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["target", "mutation"],
+                "properties": {
+                  "target": { "type": "string", "minLength": 1 },
+                  "mutation": { "type": "string", "minLength": 1 }
+                },
+                "additionalProperties": false
+              }
+            },
+            "nondeterminism": {
+              "type": "object",
+              "required": ["present", "sources"],
+              "properties": {
+                "present": { "type": "boolean" },
+                "sources": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+              },
+              "additionalProperties": false
+            },
+            "callbacks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["hook", "effect"],
+                "properties": {
+                  "hook": { "type": "string", "minLength": 1 },
+                  "effect": { "type": "string", "minLength": 1 }
+                },
+                "additionalProperties": false
+              }
+            },
+            "thread_safety": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "contract": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": { "enum": ["none", "assumed", "tested", "proved"] },
+            "predicate_quint": { "type": ["string", "null"] },
+            "predicate_description": { "type": ["string", "null"] },
+            "proof_ref": { "type": ["string", "null"] },
+            "evidence_refs": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "contract_tests": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "path", "sha256", "status"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "kind": { "type": "string", "minLength": 1 },
+                  "path": { "type": "string", "minLength": 1 },
+                  "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                  "status": { "enum": ["passed", "failed", "skipped"] }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "external_api": {
+      "type": "object",
+      "required": ["id", "name", "version", "endpoint", "effect_frame", "contract"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "endpoint": { "type": "string", "minLength": 1 },
+        "language": { "enum": ["ruby", "c", "rust", "unknown"] },
+        "return_domain": { "enum": ["bool", "int_range", "enum"] },
+        "effect_frame": { "enum": ["pure_return_only", "may_raise", "may_mutate_state", "unknown_effects"] },
+        "effect_contract": { "type": "object" },
+        "contract": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": { "enum": ["none", "assumed", "tested", "proved"] },
+            "predicate_quint": { "type": ["string", "null"] },
+            "predicate_description": { "type": ["string", "null"] },
+            "proof_ref": { "type": ["string", "null"] },
+            "evidence_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "contract_tests": { "type": "array", "items": { "type": "object" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

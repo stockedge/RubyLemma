@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "property": "neutral_leave_cap_preservation",
+  "target": {
+    "require": "./neutral_leave",
+    "module": "NeutralLeave",
+    "method": "settle"
+  },
+  "seed": 20261211,
+  "trials": 120,
+  "min_tested": 20,
+  "arguments": [
+    { "name": "total", "type": "integer", "min": 0, "max": 8 },
+    { "name": "used", "type": "integer", "min": 0, "max": 8 },
+    { "name": "requested", "type": "integer", "min": 0, "max": 8 }
+  ],
+  "preconditions": [
+    "args[:total] >= args[:used]",
+    "args[:used] >= 0",
+    "args[:requested] > 0"
+  ],
+  "postconditions": [
+    "result[:used] >= 0",
+    "result[:used] <= args[:total]",
+    "result[:accepted] || result[:used] == args[:used]",
+    "!result[:accepted] || result[:used] == args[:used] + args[:requested]",
+    "args[:used] + args[:requested] > args[:total] || result[:accepted]"
+  ]
+}

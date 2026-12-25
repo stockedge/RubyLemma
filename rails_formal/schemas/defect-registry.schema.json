@@ -1,0 +1,497 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/defect-registry-v1.schema.json",
+  "title": "Rails Formal versioned defect registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "registry_version",
+    "defects"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "rails_formal_defect_registry"
+    },
+    "registry_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/defect"
+      }
+    }
+  },
+  "definitions": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "command": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "revision": {
+      "type": "object",
+      "required": [
+        "kind",
+        "revision",
+        "oracle_mode",
+        "oracle_command",
+        "oracle_sha256"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "local_oracle_mode",
+            "public_oss_source",
+            "public_fix_commit",
+            "neutral_artificial",
+            "constructed_differential_fix",
+            "unverified"
+          ]
+        },
+        "revision": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "repository": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "file": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "lines": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "symbol": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "oracle_mode": {
+          "enum": [
+            "buggy",
+            "fixed"
+          ]
+        },
+        "oracle_command": {
+          "$ref": "#/definitions/command"
+        },
+        "oracle_sha256": {
+          "$ref": "#/definitions/digest"
+        },
+        "upstream_fix_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "source_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/relative_path"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "defect": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "classification",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^RF-DEF-[0-9]{4}$"
+        },
+        "counterexample_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "title": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "classification": {
+          "enum": [
+            "real_defect",
+            "synthetic_mutation",
+            "unverified"
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "public_fix_commit",
+                "public_oss_source_revision",
+                "neutral_artificial",
+                "unverified"
+              ]
+            },
+            "repository": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "revision": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "file": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "lines": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "symbol": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "fix_commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pull_request": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "notes": {
+              "$ref": "#/definitions/nonempty"
+            }
+          },
+          "additionalProperties": false
+        },
+        "artifact": {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "$ref": "#/definitions/relative_path"
+            },
+            "sha256": {
+              "$ref": "#/definitions/digest"
+            }
+          },
+          "additionalProperties": false
+        },
+        "buggy_revision": {
+          "$ref": "#/definitions/revision"
+        },
+        "fixed_revision": {
+          "$ref": "#/definitions/revision"
+        },
+        "target_property": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "expected_result": {
+          "type": "object",
+          "required": [
+            "invariant",
+            "buggy_status",
+            "buggy_replay_status",
+            "failure_signature",
+            "fixed_status"
+          ],
+          "properties": {
+            "invariant": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "buggy_status": {
+              "const": "violation"
+            },
+            "buggy_replay_status": {
+              "const": "reproduced"
+            },
+            "failure_signature": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "fixed_status": {
+              "const": "not_reproduced"
+            }
+          },
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "trace_sha256",
+            "action_count",
+            "db",
+            "schedule"
+          ],
+          "properties": {
+            "trace_sha256": {
+              "$ref": "#/definitions/digest"
+            },
+            "action_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "db": {
+              "type": "object",
+              "required": [
+                "engine",
+                "mode",
+                "description"
+              ],
+              "properties": {
+                "engine": {
+                  "$ref": "#/definitions/nonempty"
+                },
+                "mode": {
+                  "$ref": "#/definitions/nonempty"
+                },
+                "description": {
+                  "$ref": "#/definitions/nonempty"
+                }
+              },
+              "additionalProperties": false
+            },
+            "schedule": {
+              "type": "object",
+              "required": [
+                "kind",
+                "description"
+              ],
+              "properties": {
+                "kind": {
+                  "$ref": "#/definitions/nonempty"
+                },
+                "description": {
+                  "$ref": "#/definitions/nonempty"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "environment": {
+          "type": "object",
+          "required": [
+            "runtime",
+            "bundler",
+            "lockfile",
+            "dependencies",
+            "database"
+          ],
+          "properties": {
+            "runtime": {
+              "type": "object",
+              "required": [
+                "name",
+                "version"
+              ],
+              "properties": {
+                "name": {
+                  "const": "ruby"
+                },
+                "version": {
+                  "$ref": "#/definitions/nonempty"
+                }
+              },
+              "additionalProperties": false
+            },
+            "bundler": {
+              "type": "object",
+              "required": [
+                "name",
+                "version"
+              ],
+              "properties": {
+                "name": {
+                  "const": "bundler"
+                },
+                "version": {
+                  "$ref": "#/definitions/nonempty"
+                }
+              },
+              "additionalProperties": false
+            },
+            "lockfile": {
+              "type": "object",
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "$ref": "#/definitions/relative_path"
+                },
+                "sha256": {
+                  "$ref": "#/definitions/digest"
+                }
+              },
+              "additionalProperties": false
+            },
+            "dependencies": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "version"
+                ],
+                "properties": {
+                  "name": {
+                    "$ref": "#/definitions/nonempty"
+                  },
+                  "version": {
+                    "$ref": "#/definitions/nonempty"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "database": {
+              "type": "object",
+              "required": [
+                "adapter",
+                "mode"
+              ],
+              "properties": {
+                "adapter": {
+                  "$ref": "#/definitions/nonempty"
+                },
+                "mode": {
+                  "$ref": "#/definitions/nonempty"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "execution": {
+          "type": "object",
+          "required": [
+            "recorded_buggy_status",
+            "recorded_fixed_status",
+            "recorded_at",
+            "basis"
+          ],
+          "properties": {
+            "recorded_buggy_status": {
+              "const": "reproduced"
+            },
+            "recorded_fixed_status": {
+              "const": "not_reproduced"
+            },
+            "recorded_at": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "basis": {
+              "$ref": "#/definitions/nonempty"
+            }
+          },
+          "additionalProperties": false
+        },
+        "root_cause": {
+          "$ref": "#/definitions/nonempty"
+        },
+        "fix": {
+          "type": "object",
+          "required": [
+            "kind",
+            "description",
+            "location",
+            "commit"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "public_fix_commit",
+                "constructed_differential_fix",
+                "neutral_artificial_fix",
+                "unverified"
+              ]
+            },
+            "description": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "location": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "regression": {
+          "type": "object",
+          "required": [
+            "status",
+            "artifact_path",
+            "artifact_sha256",
+            "trace_sha256",
+            "reviewer",
+            "reason"
+          ],
+          "properties": {
+            "status": {
+              "const": "promoted"
+            },
+            "artifact_path": {
+              "$ref": "#/definitions/relative_path"
+            },
+            "artifact_sha256": {
+              "$ref": "#/definitions/digest"
+            },
+            "trace_sha256": {
+              "$ref": "#/definitions/digest"
+            },
+            "reviewer": {
+              "$ref": "#/definitions/nonempty"
+            },
+            "reason": {
+              "$ref": "#/definitions/nonempty"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

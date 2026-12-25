@@ -1,0 +1,111 @@
+CXXRecordDecl Order
+  FieldDecl qty unsigned char
+  FieldDecl unit unsigned char
+  FieldDecl business bool
+CXXRecordDecl Guard
+  FieldDecl trace int &
+  FieldDecl tag int
+  CXXDestructorDecl ~Guard void () noexcept
+    CompoundStmt
+      BinaryOperator int =
+        MemberExpr trace int
+          CXXThisExpr Guard *
+        BinaryOperator int +
+          BinaryOperator int *
+            ImplicitCastExpr int LValueToRValue
+              MemberExpr trace int
+                CXXThisExpr Guard *
+            IntegerLiteral int
+          ImplicitCastExpr int LValueToRValue
+            MemberExpr tag int
+              CXXThisExpr Guard *
+FunctionDecl price int (int)
+  ParmVarDecl x int
+  CompoundStmt
+    ReturnStmt
+      BinaryOperator int +
+        ImplicitCastExpr int LValueToRValue
+          DeclRefExpr x int
+        ParenExpr int
+          ConditionalOperator int
+            BinaryOperator bool >=
+              ImplicitCastExpr int LValueToRValue
+                DeclRefExpr x int
+              IntegerLiteral int
+            IntegerLiteral int
+            IntegerLiteral int
+FunctionDecl price int (unsigned int)
+  ParmVarDecl x unsigned int
+  CompoundStmt
+    ReturnStmt
+      BinaryOperator int +
+        CXXStaticCastExpr int NoOp
+          ImplicitCastExpr int IntegralCast
+            ImplicitCastExpr unsigned int LValueToRValue
+              DeclRefExpr x unsigned int
+        IntegerLiteral int
+FunctionDecl fee int (Order, int &, int &)
+  ParmVarDecl order Order
+  ParmVarDecl trace int &
+  ParmVarDecl caught int &
+  CompoundStmt
+    DeclStmt
+      VarDecl outer Guard
+        InitListExpr Guard
+          DeclRefExpr trace int
+          IntegerLiteral int
+    CXXTryStmt
+      CompoundStmt
+        DeclStmt
+          VarDecl inner Guard
+            InitListExpr Guard
+              DeclRefExpr trace int
+              IntegerLiteral int
+        IfStmt
+          BinaryOperator bool ==
+            ImplicitCastExpr int IntegralCast
+              ImplicitCastExpr unsigned char LValueToRValue
+                MemberExpr qty unsigned char
+                  DeclRefExpr order Order
+            IntegerLiteral int
+          CXXThrowExpr void
+            IntegerLiteral int
+        DeclStmt
+          VarDecl base int
+            BinaryOperator int *
+              ImplicitCastExpr int IntegralCast
+                ImplicitCastExpr unsigned char LValueToRValue
+                  MemberExpr qty unsigned char
+                    DeclRefExpr order Order
+              ImplicitCastExpr int IntegralCast
+                ImplicitCastExpr unsigned char LValueToRValue
+                  MemberExpr unit unsigned char
+                    DeclRefExpr order Order
+        ReturnStmt
+          ConditionalOperator int
+            ImplicitCastExpr bool LValueToRValue
+              MemberExpr business bool
+                DeclRefExpr order Order
+            CallExpr int
+              ImplicitCastExpr int (*)(unsigned int) FunctionToPointerDecay
+                DeclRefExpr price int (unsigned int)
+              CXXStaticCastExpr unsigned int NoOp
+                ImplicitCastExpr unsigned int IntegralCast
+                  ImplicitCastExpr int LValueToRValue
+                    DeclRefExpr base int
+            CallExpr int
+              ImplicitCastExpr int (*)(int) FunctionToPointerDecay
+                DeclRefExpr price int (int)
+              ImplicitCastExpr int LValueToRValue
+                DeclRefExpr base int
+      CXXCatchStmt
+        VarDecl code int
+        CompoundStmt
+          BinaryOperator int =
+            DeclRefExpr caught int
+            ImplicitCastExpr int LValueToRValue
+              DeclRefExpr trace int
+          ReturnStmt
+            UnaryOperator int -
+              ImplicitCastExpr int LValueToRValue
+                DeclRefExpr code int

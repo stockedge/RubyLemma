@@ -1,0 +1,97 @@
+{
+  "repository": "stockedge/lean-ruby-transpiler",
+  "issues": [
+    {
+      "number": 31,
+      "implementation": "9b4a2114629c82791538cd311916c6d5fbbeddf8",
+      "environment": "Windows Ruby with QUINT_BIN for the local CLI and QUINT_CLI_WSL, VEIL_WSL_PATH, VEIL_WSL_HOME for WSL Node, Quint and Veil. REQUIRE_VEIL=1.",
+      "checks": [
+        {
+          "command": "ruby test/updr_veil_test.rb --verbose",
+          "runs": 6,
+          "assertions": 102,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        {
+          "command": "ruby -w test/updr_preservation_test.rb",
+          "runs": 18,
+          "assertions": 94,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        {
+          "command": "ruby scripts/check_updr_mutation.rb",
+          "result": "The both-safe but non-simulating example passed normally and failed when simulation failures were suppressed."
+        }
+      ],
+      "scope": "Finite transition simulation and property implication for the declared abstraction. Real Veil checks on the original and refined reduced models. CTI and reachable violation were observed separately. No Rails runtime refinement is implied.",
+      "negative_cases": [
+        "absent output",
+        "failed or interrupted process",
+        "additional axiom",
+        "mismatched theorem",
+        "duplicate obligation",
+        "success before checks",
+        "conflicting failure text",
+        "artifact digest mismatch"
+      ]
+    },
+    {
+      "number": 34,
+      "implementation": "2cef8fa1987476dddd8ccb02e6b7fc329424bced",
+      "command": "ruby -w -Itest -e 'require \"pbt_exception_swap_test\";require \"pbt_strengthened_test\"' -- --verbose",
+      "matrix": [
+        {
+          "ruby": "3.2.11",
+          "runs": 32,
+          "assertions": 489,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        {
+          "ruby": "3.3.14",
+          "runs": 32,
+          "assertions": 489,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        {
+          "ruby": "3.4.13",
+          "runs": 32,
+          "assertions": 489,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        {
+          "ruby": "4.0.10",
+          "runs": 32,
+          "assertions": 531,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0
+        }
+      ],
+      "lean": {
+        "commands": [
+          "lake build --wfail LeanRuby LeanRuby.ProofAudit Examples Rails ImportedExamples ML50",
+          "lake env lean test/verify_proofs.lean"
+        ],
+        "user_theorems": 1096,
+        "generated_lemmas": 6885,
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "scope": "The finite trace bound assumes strict decrease only on accepted steps. The terminal-state theorem assumes fuel at least the starting measure and a decreasing step. The generated scalar and aggregate measures were checked against Lean on 42 examples. This does not prove general equivalence of generated Ruby and Lean."
+    }
+  ],
+  "limits": "Local checks. Hosted CI, independent review and refreshed closure eligibility are not established."
+}

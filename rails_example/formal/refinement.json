@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "name": "leave_approval_rails_adapter",
+  "abstract_state": {
+    "used": "EmployeeRecord#leave_used",
+    "total": "EmployeeRecord#annual_leave_total",
+    "created": "exists LeaveRequestRecord for request_key",
+    "approvedCount": "count of requests with approved_by_id present",
+    "lastStatus": "HTTP status of the last controller response",
+    "transactionOpen": "whether a transaction is open at the observation boundary"
+  },
+  "observations": [
+    "http_status",
+    "employee.leave_used",
+    "leave_request_rows",
+    "leave_audit_rows",
+    "ordered_effect_trace"
+  ],
+  "operations": {
+    "create": {
+      "endpoint": "POST /leave/requests",
+      "controller": "RailsLeaveRequestsController#create"
+    },
+    "approve": {
+      "endpoint": "POST /leave/requests/:request_id/approve",
+      "controller": "RailsLeaveRequestsController#approve"
+    },
+    "deny": {
+      "endpoint": "authorization-denied request or approval",
+      "status": 403
+    }
+  },
+  "effect_contract": "rails_example/app/effects/lean_contract.json",
+  "proof_target": "rails_example/formal/proof_target_binding.json",
+  "generated_ast": [
+    "Rails/ExtractedEffectTarget.lean",
+    "rails_example/formal/extracted_target_ast.json",
+    "Rails/ImportedLeaveSqlEffects.lean"
+  ],
+  "runtime_evidence": [
+    "rails_example/spec/leave_approval_spec.rb",
+    "rails_example/spec/rails_leave_approval_spec.rb",
+    "rails_example/test/replay_rails_scenario.rb",
+    "rails_example/test/observation_probe.rb",
+    "rails_example/test/effect_boundary_probe.rb",
+    "rails_example/test/stateful_rails_harness.rb",
+    "rails_example/test/run_stateful_sequence.rb",
+    "rails_example/test/run_stateful_pbt.rb",
+    "rails_example/test/transaction_failure_probe.rb",
+    "rails_example/test/postgres_sql_differential.rb",
+    "rails_example/test/postgres_active_record_differential.rb",
+    "rails_example/test/postgres_concurrency_probe.rb",
+    "rails_example/app/effects/leave_sql_effects.rb",
+    "rails_example/app/effects/leave_sql_effects.rbs"
+  ],
+  "proof_bindings": {
+    "lean_module": "Rails.ScenarioIR",
+    "lean_theorems": [
+      "Rails.ScenarioIR.lowerScenarioState_refines_checkedScenarioTrace",
+      "Rails.ScenarioIR.lowerScenarioState_refinement_observation_effects"
+    ],
+    "additional_lean_bindings": [
+      {
+        "lean_module": "Rails.LeaveApprovalRefinement",
+        "lean_theorems": [
+          "Rails.LeaveApprovalRefinement.railsConcreteRefinesQuint",
+          "Rails.LeaveApprovalRefinement.railsConcrete_preserves_visible_trace_safety",
+          "Rails.LeaveApprovalRefinement.railsConcrete_preserves_within_balance"
+        ]
+      },
+      {
+        "lean_module": "Rails.LeaveApprovalInitial",
+        "lean_theorems": [
+          "Rails.LeaveApprovalRefinement.initial_related",
+          "Rails.LeaveApprovalRefinement.from_initial_preserves_observations_and_safety"
+        ]
+      },
+      {
+        "lean_module": "Rails.EffectBridge",
+        "lean_theorems": [
+          "Rails.EffectBridge.railsAuthCore_sound",
+          "Rails.EffectBridge.railsPolicyCore_sound",
+          "Rails.EffectBridge.railsCreateEffectProgram_refines_concreteSystem",
+          "Rails.EffectBridge.railsApproveEffectProgram_refines_concreteSystem",
+          "Rails.EffectBridge.railsAbortRollback_restores_world_and_stutters",
+          "Rails.EffectBridge.rails_effect_external_boundary_isolated",
+          "Rails.EffectBridge.targetCreateProgram_insert_matches_effectProgram",
+          "Rails.EffectBridge.targetCreateProgram_replay_matches_effectProgram",
+          "Rails.EffectBridge.targetCreateProgram_reject_matches_effectProgram",
+          "Rails.EffectBridge.targetApproveProgram_forbidden_matches_effectProgram",
+          "Rails.EffectBridge.targetApproveProgram_approved_matches_effectProgram",
+          "Rails.EffectBridge.target_zero_fuel_is_out_of_fuel",
+          "Rails.EffectBridge.target_transaction_raise_rolls_back",
+          "Rails.EffectBridge.reviewedCreateBinding_closed",
+          "Rails.EffectBridge.different_create_target_rejected",
+          "Rails.EffectBridge.bounded_create_workflow_conditional"
+        ]
+      },
+      {
+        "lean_module": "Rails.EffectTargetBridge",
+        "lean_theorems": [
+          "Rails.EffectTargetBridge.extractedCreateTarget_eq_targetCreateProgram",
+          "Rails.EffectTargetBridge.extractedApproveTarget_eq_targetApproveProgram",
+          "Rails.EffectTargetBridge.extractedCreateTarget_runs_as_target",
+          "Rails.EffectTargetBridge.extractedApproveTarget_runs_as_target"
+        ]
+      },
+      {
+        "lean_module": "Rails.RelationalSqlRefinement",
+        "lean_theorems": [
+          "Rails.RelationalSqlRefinement.execSqlStmt_preserves_dbValid",
+          "Rails.RelationalSqlRefinement.strictSqlTransaction_preserves_dbValid",
+          "Rails.RelationalSqlRefinement.relationalSql_refines_multiEntitySpec",
+          "Rails.RelationalSqlRefinement.relationalSql_preserves_db_and_within_balance",
+          "Rails.RelationalSqlRefinement.leaveSqlWorkflow_request_eligible_eval",
+          "Rails.RelationalSqlRefinement.imported_create_request_tx_refines_db",
+          "Rails.RelationalSqlRefinement.imported_approve_request_tx_refines_db",
+          "Rails.RelationalSqlRefinement.lockedStep_preserves_lockInvariant",
+          "Rails.RelationalSqlRefinement.lockedConcurrent_refines_sequential",
+          "Rails.RelationalSqlRefinement.lockedConcurrent_preserves_within_balance",
+          "Rails.RelationalSqlRefinement.unlocked_toctou_race_exists"
+        ]
+      },
+      {
+        "lean_module": "Rails.AbstractionContract",
+        "lean_theorems": [
+          "Rails.AbstractionContract.coarse_overapproximates_concrete",
+          "Rails.AbstractionContract.refined_overapproximates_concrete_of_contract",
+          "Rails.AbstractionContract.refined_safety_transfers_to_concrete",
+          "Rails.AbstractionContract.cegar_refinement_preserves_soundness",
+          "Rails.AbstractionContract.cegar_refinement_eliminates_spurious_step",
+          "Rails.AbstractionContract.nativeAuth_coarse_admits_self_approval_counterexample",
+          "Rails.AbstractionContract.unsound_contract_misses_bug",
+          "Rails.AbstractionContract.nativeAuth_concrete_safe_under_contract",
+          "Rails.AbstractionContract.weakestLink_le_mem",
+          "Rails.AbstractionContract.unproved_contract_caps_at_S3",
+          "Rails.AbstractionContract.unmodeled_effects_caps_at_S2"
+        ]
+      },
+      {
+        "lean_module": "Rails.TransactionSemantics",
+        "lean_theorems": [
+          "Rails.TransactionSemantics.savepoint_rollback_keeps_outer_writes",
+          "Rails.TransactionSemantics.after_commit_outer_only_after_savepoint_rollback",
+          "Rails.TransactionSemantics.rescue_restores_snapshot_and_discards_inner_callbacks",
+          "Rails.TransactionSemantics.unrescued_exception_rejects_commit",
+          "Rails.TransactionSemantics.retry_after_failed_stage_matches_single_commit",
+          "Rails.TransactionSemantics.lost_acknowledgement_is_unknown",
+          "Rails.TransactionSemantics.driver_error_is_unknown",
+          "Rails.TransactionSemantics.partial_is_not_committed",
+          "Rails.TransactionSemantics.unknown_is_not_committed"
+        ]
+      },
+      {
+        "lean_module": "Rails.ConcurrencyIsolation",
+        "lean_theorems": [
+          "Rails.ConcurrencyIsolation.read_committed_nonrepeatable_read_exists",
+          "Rails.ConcurrencyIsolation.serializable_rejects_lost_update",
+          "Rails.ConcurrencyIsolation.stale_read_loses_update",
+          "Rails.ConcurrencyIsolation.serial_owner_changes_only_between_transactions",
+          "Rails.ConcurrencyIsolation.stale_write_overwrites_committed_transfer",
+          "Rails.ConcurrencyIsolation.blind_increment_differs_from_serial",
+          "Rails.ConcurrencyIsolation.duplicate_request_key_rejected",
+          "Rails.ConcurrencyIsolation.ordered_run_deadlock_free",
+          "Rails.ConcurrencyIsolation.unique_conflict_retry_is_idempotent_and_safe"
+        ]
+      }
+    ],
+    "runtime_trace_checker": "test/rails_runtime_trace_check.lean",
+    "rails_replayer": "rails_example/test/replay_rails_scenario.rb",
+    "trace_adapter": "tools/replay_leave_trace.rb"
+  },
+  "property_scope": {
+    "theorem": "Rails.LeaveApprovalRefinement.from_initial_preserves_observations_and_safety",
+    "initial": "empty requests and approvals, zero used days, empty log, status 200",
+    "projection": "world equality and visibleTrace; statuses and effects on visible events",
+    "preserves": [
+      "visible trace inclusion",
+      "usedDays <= totalDays",
+      "visible transaction safety"
+    ],
+    "erased": [
+      "internal events",
+      "transactionStore",
+      "raw effectLog",
+      "lastStatus after stutters"
+    ],
+    "unsupported": [
+      "concurrent schedules",
+      "arbitrary Ruby dispatch",
+      "unmodeled SQL and callbacks"
+    ],
+    "assumption_violations": [
+      "nonpositive create days",
+      "inconsistent request key or ID",
+      "approval outside the modeled actor and row domain"
+    ],
+    "target": "Lean quintSystem application-world template; the scalar rails_core.qnt is a separately checked runtime model"
+  },
+  "assumptions": [
+    "Rails.ScenarioIR and Rails.LeaveApprovalRefinement cover the finite actor/request concrete world; Rails.RelationalSqlRefinement lifts this to arbitrary parametric multi-employee/multi-request RelationalDb states, structured SQL DML (SqlStmt), and arbitrary LeavePolicy values with allowNegative = false.",
+    "Rails.RelationalSqlRefinement.imported_create_request_tx_refines_db and imported_approve_request_tx_refines_db prove end-to-end transaction safety and DbValid/SQL preservation for the Ruby+RBS-compiled Level 2 programs in Rails.ImportedLeaveSqlEffects (generated from rails_example/app/effects/leave_sql_effects.rb and .rbs).",
+    "Concurrent execution is proved at the two-worker interleaving protocol level: row-locked workers (lockedConcurrent_refines_sequential) refine sequential specification and preserve leaveUsed <= annualTotal across all schedules, while unlocked stale-read workers admit a constructive TOCTOU overflow trace (unlocked_toctou_race_exists).",
+    "Outside the proved Level 1/Level 2 CoreToRuby/Effect.Program/SqlStmt subsets, full CRuby C runtime, ActiveRecord callbacks/metaprogramming, and real SQLite/PostgreSQL C-engine internals remain validated by differential/replay evidence rather than Lean kernel semantics.",
+    "Fixture request creation is observed through the real controller and is kept distinct from a user create operation."
+  ],
+  "claims": {
+    "lean_scenario_model_correspondence": "proved for checked finite scenarios",
+    "lean_weak_forward_simulation_subset": "proved for the admitted create/approve + internal-stutter subset (Rails.LeaveApprovalRefinement)",
+    "lean_level2_effect_refinement": "proved for Rails.EffectBridge and Level 2 imported LeaveSqlWorkflow under strictTransactionHandler",
+    "lean_parametric_relational_sql_refinement": "proved for arbitrary valid multi-table RelationalDb, structured SqlStmt DML, and LeavePolicy (Rails.RelationalSqlRefinement)",
+    "quint_to_rails_selected_trace": "runtime_checked for repository scenarios and selected counterexamples",
+    "external_io_effects": "fail_closed_unmodeled (httpGet, readClock, enqueueJob)",
+    "rails_database_semantics": "parametric_relational_sql_subset_proved_sqlite_and_postgresql_differential_observed",
+    "concurrent_refinement": "proved_for_two_worker_row_locked_protocol_and_unlocked_toctou_counterexample_os_dbms_unproved"
+  },
+  "expected_source_sha256": {
+    "rails_example/formal/proof_target_binding.json": "995fabcecfb3340bacd6b71f69c7f5141cb0cf9be87fe9204cfa7b20308248ac",
+    "Rails/ScenarioIR.lean": "8d1bd10b23bb7ca1ad41bcc70b0058abf6abc5ae1e93b500202af840a65e3e21",
+    "Rails/LeaveApprovalRefinement.lean": "f7b170b5bca78a7e9e94e47656c03f76083a047611239dea0bbfd01d2d6123c6",
+    "Rails/EffectBridge.lean": "656f6b3d8f5d4bb8caacf7885d21268616fdf1c8e8b4b165ddbb29f3033870c8",
+    "Rails/EffectTargetBridge.lean": "ee1cc45deecaff8bf1c3435acb1b08b4a4f28425a323b3ab5ed9ed5cb214b70e",
+    "Rails/RelationalSqlRefinement.lean": "8dd263d40cd10a93e974a1f62f6b26060b0ec2ea06e96c2039ce195589ae4ee4",
+    "Rails/AbstractionContract.lean": "b47b91c1614cf46c325a87e985241f0fb059bfcd521a712e9c97d57342951a22",
+    "Rails/TransactionSemantics.lean": "c00eb8cf4f650c2a01cc6efc757fdb15adf0777010a9895fbf81108116d59eab",
+    "Rails/ConcurrencyIsolation.lean": "5abb95286c1324748da3c6d9a127c380a7e04933906472860b88d49170b3db2f",
+    "test/rails_runtime_trace_check.lean": "580b14deadd0d40a6dd1ca37fa583c810174da212973aaa01255546850b19c30",
+    "rails_example/test/replay_rails_scenario.rb": "8a355f708b91ebcd798e411fb7997820c4b88eece28e4b387ec8634c3d4a43e8",
+    "tools/replay_leave_trace.rb": "2f61e899852bfabe981e971e4e820cab4d797696829ddbb5fb128138777c5692",
+    "rails_example/quint/rails_core.qnt": "9a476c21f9d854e4cdc86a9371de225413def00fc66e27ca8d8379320b1bf1a5",
+    "rails_example/app/controllers/rails_leave_requests_controller.rb": "10e37f537cbd3ae1f1c7c6b2a73800e7d2322a91cff161b2cb2d8541d5f3ee75",
+    "rails_example/app/effects/lean_contract.json": "657e644f736fa658d5d7129d487bb6ed97a828ad3c709f4d5fe3c87b159e9c89",
+    "Rails/ImportedLeaveSqlEffects.lean": "58f2a382acf8d6e5445aaa12ceafe0a9a4c0dd10e6c6430967683054d2376ac6",
+    "rails_example/spec/leave_approval_spec.rb": "0faa521efd85c4caac6dc6be4472400244e3402b7454500a16278bb939b4649c",
+    "rails_example/spec/rails_leave_approval_spec.rb": "82ed49386478d6589db810fcdffc6db215535ad2f27092190d00397394924b4e",
+    "rails_example/test/observation_probe.rb": "7c35f33fa0929aa986536bc0e28c2f3c9a740e5e9fac2ff9ff6ccff54eb66a8b",
+    "rails_example/test/effect_boundary_probe.rb": "c11f65302fd9283dbb1cc8a75ad81a219196f69b03bce5412c53171ad7074b7e",
+    "rails_example/test/stateful_rails_harness.rb": "5eff4694b366adc166c0787c897e1c9aae10f2c1de4561cf51e312ca3b50ee60",
+    "rails_example/test/run_stateful_sequence.rb": "8034aebd461a725372bba74bdec89e98be24f60e318350bbdaaad788c98d1a68",
+    "rails_example/test/run_stateful_pbt.rb": "bf5bf29488fa0115282ce4e6ecfdda955b09ad61196e4409813cd3851d15e889",
+    "rails_example/test/transaction_failure_probe.rb": "78d2711b41bbf93be10100aff0965d7f847fa22f6e58b30315ddab57bee2a961",
+    "rails_example/test/postgres_sql_differential.rb": "2487ede3ff07e3494dbdf54bb63b9b5898442cc5b66d77c3c4d4a24bca1c4c79",
+    "rails_example/test/postgres_active_record_differential.rb": "f16b4cd90e97d4cbc198d7c6ce8f4b08be79f0492f9473909052971262fe5265",
+    "rails_example/test/postgres_concurrency_probe.rb": "a96f39654829b2abcf6c03a3f22e8a150eca04414b515a9d79352badac5105d0",
+    "rails_example/app/effects/leave_sql_effects.rb": "5c680c5bbb525e434aadd5ea5394b8c2761da1b5c180f820714cdadeac2625de",
+    "rails_example/app/effects/leave_sql_effects.rbs": "b6762fcc91a6e62d5a9ec3650cf5bf13cffea9b62f36797051721f4ef44b2981",
+    "Rails/TraceRefinement.lean": "504efe2aaadc65bcd63eb9fde532e2fad2eaa5a76b21c74238b87e56b3f703ed",
+    "Rails/QuintCorrespondence.lean": "1c6b10458c918725b7ac43b857033e039a4141c8ea28a0a7c98874054317dc12",
+    "Rails/ApplicationWorld.lean": "0b343f237cd4f12be0c6d0eef630730d6480fb15b13a6f4ddb50904fda02850d",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "Rails/LeaveApprovalInitial.lean": "1c039130a3837bd624ee7ffdaa2c35ab2774dec8e1ad415f4a22e3ee2d698f61",
+    "test/fixtures/contracts/rails_sql_differential.json": "7a7534f7552e17792a323a4c09dea6c38b82aad0290729dfb949bba160fd77f7",
+    "Rails/ExtractedEffectTarget.lean": "bf4a64824bdc0eec01bcc0d7585646c7d01d9b455c084feffddd9a68c609d18c",
+    "rails_example/formal/extracted_target_ast.json": "ef1ad753ddd1429a4c74d6f8b91f5f16fc64b06c4dddade365a514d53fbec967",
+    "Rails/EffectTargetTypes.lean": "83461d0104f30311899e77b6567a026e7ad756d40a8d7dc06e59e0e367c32e3a",
+    "rails_example/formal/effect_boundaries.json": "4850ed6ac3e12b882fa2e1979a600cbe6ba8e2935754d0f337e2c862343c24af",
+    "lib/rails_formal/effect_target_extractor.rb": "f149dfee201aedc075369a40012e28a01b271b5f89d4b2ea8ab82bd99caa3768",
+    "tools/generate_effect_target_lean.rb": "8c39a8a1d5c532c52a6047184f9e72b819e7339f6d9667f94957d0316011d745"
+  }
+}

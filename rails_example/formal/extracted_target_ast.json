@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_effect_target_extraction",
+  "source": "rails_example/app/controllers/rails_leave_requests_controller.rb",
+  "source_sha256": "10e37f537cbd3ae1f1c7c6b2a73800e7d2322a91cff161b2cb2d8541d5f3ee75",
+  "class": "RailsLeaveRequestsController",
+  "callbacks": [
+    {
+      "kind": "callback",
+      "construct": "before_action :authenticate_example_user!",
+      "line": 4,
+      "classification": "controller_boundary"
+    },
+    {
+      "kind": "rescue",
+      "construct": "rescue_from ActiveRecord::RecordNotFound, with: -> { render json: { error: \"resource not found\" }, status: :not_found }",
+      "line": 5,
+      "classification": "response_classification"
+    },
+    {
+      "kind": "rescue",
+      "construct": "rescue_from LeaveRequest::IdempotencyConflictError, with: -> { render json: { error: \"idempotency key payload conflict\" }, status: :conflict }",
+      "line": 6,
+      "classification": "response_classification"
+    }
+  ],
+  "operations": {
+    "create": {
+      "pre_effects": [
+        {
+          "effect": "employee_read",
+          "line": 11,
+          "call": "find"
+        }
+      ],
+      "transaction_effects": [
+        {
+          "effect": "employee_read",
+          "line": 22,
+          "call": "lock!"
+        },
+        {
+          "effect": "request_read",
+          "line": 23,
+          "call": "find_by"
+        },
+        {
+          "effect": "request_insert",
+          "line": 34,
+          "call": "create!"
+        },
+        {
+          "effect": "audit_insert",
+          "line": 35,
+          "call": "audit!"
+        }
+      ],
+      "guards": [
+        {
+          "name": "authorized",
+          "line": 12,
+          "kind": "authorization"
+        },
+        {
+          "name": "transaction",
+          "line": 21,
+          "kind": "transaction_boundary"
+        },
+        {
+          "name": "fits",
+          "line": 27,
+          "kind": "policy"
+        }
+      ],
+      "returns": {
+        "authorization_denial": 403,
+        "assignments": [
+          200,
+          422,
+          201
+        ],
+        "decision_guard": "unless_approved",
+        "forbidden": 403,
+        "bad_request": 400
+      },
+      "transaction": true
+    },
+    "approve": {
+      "pre_effects": [
+        {
+          "effect": "request_read",
+          "line": 50,
+          "call": "find"
+        },
+        {
+          "effect": "employee_read",
+          "line": 51,
+          "call": "employee"
+        }
+      ],
+      "transaction_effects": [
+        {
+          "effect": "employee_read",
+          "line": 56,
+          "call": "lock!"
+        },
+        {
+          "effect": "request_read",
+          "line": 57,
+          "call": "lock!"
+        },
+        {
+          "effect": "audit_insert",
+          "line": 66,
+          "call": "audit!",
+          "branch": "rejected"
+        },
+        {
+          "effect": "employee_update",
+          "line": 70,
+          "call": "update!"
+        },
+        {
+          "effect": "request_update",
+          "line": 71,
+          "call": "update!"
+        },
+        {
+          "effect": "audit_insert",
+          "line": 74,
+          "call": "audit!"
+        }
+      ],
+      "guards": [
+        {
+          "name": "authorized",
+          "line": 52,
+          "kind": "authorization"
+        },
+        {
+          "name": "transaction",
+          "line": 55,
+          "kind": "transaction_boundary"
+        },
+        {
+          "name": "already_approved",
+          "line": 58,
+          "kind": "idempotency"
+        },
+        {
+          "name": "fits",
+          "line": 62,
+          "kind": "policy"
+        }
+      ],
+      "returns": {
+        "authorization_denial": 403,
+        "decision_guard": "unless_approved",
+        "forbidden": 403,
+        "unprocessable": 422,
+        "ok": 200
+      },
+      "transaction": true
+    }
+  },
+  "limitations": [
+    "Only the bounded leave create/approve method shape is recognized; other controllers fail closed.",
+    "Model callbacks, association extensions, jobs, and arbitrary rescue handlers are recorded as boundaries, not lowered.",
+    "The target AST preserves the existing Rails.EffectBridge target semantics: ordered reads/execs, guards, status returns, transaction and fuel."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/postgres_sql_differential.json",
+  "artifact_sha256": "593fccd27696c76121423d9c6d9f9af7a746142255f79eb196e29302347ae4e8",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/postgres_sql_differential.json",
+    "artifact_sha256": "593fccd27696c76121423d9c6d9f9af7a746142255f79eb196e29302347ae4e8",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "ruby rails_example/test/postgres_sql_differential.rb",
+    "commit": "6e80870634e7f767ed48a4a210907534472ba8a9",
+    "exit_code": 0,
+    "input": "rails_example/test/postgres_sql_differential.rb",
+    "input_sha256": "a7462db2e8ee45e877d25b3241e8ba21639dab5f98c2c0724acd66e7669cc77b",
+    "dependencies": {
+      "test/fixtures/contracts/rails_sql_differential.json": "cd3ce6ca4d74db2805b021561899653847d5f5442e0aad7be3f708d09a1894ca"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": null,
+      "assertions": null,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "exit_code"
+    }
+  },
+  "signature": "ZtGpE6wuFcNzrSoALQpL94DDsSxuvKRxiDunbpWp70JNLZy66bgbMpJaCVoFh216aytZ5LZq0U6jVdcXVfyeDw=="
+}

@@ -1,0 +1,87 @@
+final class ML155Replay
+{
+    private static str image(ML155Invoice _row)
+    {
+        if (!_row.RecId)
+        {
+            return "none";
+        }
+        return strFmt("%1/%2", real2int(round(_row.Amount * 100, 1)),
+            _row.Posted == NoYes::Yes ? 1 : 0);
+    }
+
+    private static void runCase(int _idx, int _mode, int _base, int _delta, boolean _abort)
+    {
+        ML155Invoice doc;
+        str action;
+        str staged;
+        real fee = _delta / 100.0;
+
+        if (appl.ttsLevel() != 0)
+        {
+            throw error("Expected standalone execution");
+        }
+        if (_mode != 0)
+        {
+            doc.InvoiceId = 1;
+            doc.Amount = _base / 100.0;
+            doc.Posted = _mode == 2 ? NoYes::Yes : NoYes::No;
+            doc.insert();
+        }
+
+        ttsBegin;
+        select firstOnly forUpdate doc where doc.InvoiceId == 1;
+        if (!doc.RecId)
+        {
+            action = "missing";
+        }
+        else if (doc.Posted == NoYes::Yes)
+        {
+            action = "already";
+        }
+        else if (doc.Amount + fee < 0.0)
+        {
+            action = "rejected";
+        }
+        else
+        {
+            doc.Amount += fee;
+            doc.Posted = NoYes::Yes;
+            doc.update();
+            action = _abort ? "aborted" : "committed";
+        }
+        staged = ML155Replay::image(doc);
+        if (_abort)
+        {
+            ttsAbort;
+        }
+        else
+        {
+            ttsCommit;
+        }
+
+        doc.clear();
+        select firstOnly doc where doc.InvoiceId == 1;
+        info(strFmt("ML155 %1 %2 %3 %4", _idx, action, staged, ML155Replay::image(doc)));
+    }
+
+    public static void main(Args _args)
+    {
+        container amounts = [-10000, -125, -1, 0, 1, 125, 9999, 10000];
+        int m, i, j, a, idx;
+        for (m = 0; m < 3; m++)
+        {
+            for (i = 1; i <= conLen(amounts); i++)
+            {
+                for (j = 1; j <= conLen(amounts); j++)
+                {
+                    for (a = 0; a <= 1; a++)
+                    {
+                        ML155Replay::runCase(idx, m, conPeek(amounts, i), conPeek(amounts, j), a == 1);
+                        idx++;
+                    }
+                }
+            }
+        }
+    }
+}

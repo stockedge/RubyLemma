@@ -1,0 +1,36 @@
+name: Zig checked addition
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  zig:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
+        with:
+          ruby-version: '4.0.10'
+      - name: Install Zig 0.14.1
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLO https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz
+          echo "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c  zig-x86_64-linux-0.14.1.tar.xz" | sha256sum -c -
+          tar xf zig-x86_64-linux-0.14.1.tar.xz
+          echo "$PWD/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build --wfail ML50.Zig
+      - run: ruby test/ml50_zig_test.rb
+      - run: |
+          ulimit -c 0
+          ruby tools/ml50_zig.rb

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_independent_expectation",
+  "id": "leave_cap",
+  "approval": {
+    "status": "accepted",
+    "reviewer": "neutral-fixture-review",
+    "reason": "reviewed against leave_policy.md",
+    "subject_sha256": "1f524c2fccb48b6e321a74920b586789ac65b045eec4aaa17654596586e4a934"
+  },
+  "source": {
+    "id": "leave-policy-requirement",
+    "kind": "independent_spec"
+  },
+  "provenance": {
+    "files": [
+      "test/fixtures/review/leave_policy.md"
+    ],
+    "derived_from": [
+      "leave-policy-requirement"
+    ]
+  },
+  "comparisons": [
+    "value",
+    "type"
+  ],
+  "expectation": {
+    "value": true,
+    "type": "TrueClass"
+  }
+}

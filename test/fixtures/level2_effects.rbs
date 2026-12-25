@@ -1,0 +1,6 @@
+module EffectProgram
+  def self.lookup: (String key) -> String?
+  def self.fetch: (String url) -> String
+  def self.health_check: () -> String
+  def self.lookup_and_fetch: (String key, String url) -> String
+end

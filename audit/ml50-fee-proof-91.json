@@ -1,0 +1,557 @@
+{
+  "revision": "d2adaa1e8cbc71ec3470023373bca4f0df962fe3",
+  "command": "ruby tools/ml50_fee_proof.rb audit/ml50-conformance-91.json",
+  "inputs_sha256": {
+    "formal/ML50/ConformanceFee.lean": "54e60eb221bc783997457c941973a1c9f3b750f611042f8a90940b51a2607f22",
+    "formal/ML50/Semantics.lean": "bdaca7109fdd639a91c6841dc36db43955ee4fe730e3d0f3ea133a9a0b5c93f7",
+    "formal/ML50/Profiles.lean": "59691692dbc648ca14707da46859afeb8619f4e657082dcba8d6445bb72002ff",
+    "formal/ML50/Syntax.lean": "65b68cd216863effa9c03fe8a9bf2abbff95a23c4b26c0b0fa72dd488fc96674",
+    "tools/ml50_fee_proof.rb": "9bd3590baa173cb6c09269017a14c437224dfa44d8e78d8846477eb2d369182b",
+    "tools/ml50_profile_replay.rb": "ca1ebf3befed9eb8efad7ae0c974f51779a405ddff4210a9bc16c3115a68cbe0",
+    "lib/ml50/assurance.rb": "e19952e447a82d0f6f95ce21839a742a5c0166f24a12417c0c9b4c0b67c50fa8",
+    "lib/ml50/adapters.rb": "76756789f03605a3ff9d53511836ece0148e251f383ed1341d2f6c65481170fc",
+    "lib/ml50/conformance.rb": "9397559d1e651cfa3c73a4b2521fd9db77777519611946a9deb1d301486cb6d2",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "conformance_sha256": "1ef579198f0ed7cd80f7f45e22e536a34ed2903925b1bf81ca3a3d6d63e50233",
+  "lean_source_sha256": "330e3d3efbc072c58113e51b5db32d454b54e870f20e147eae48d931cdcdc3ae",
+  "native_replay_sha256": {
+    "python": "e8e08d542bda7cd020fa05ab5d2a70e736a2f87456fed9d93ecf6f13d0194989",
+    "c": "af29ee522375c45d1bb52133d8eb54e7b12e8831eda8f583362e08e73b153059",
+    "cpp": "36a777a40d1a5fcfd221b295cf002a4f58c82c4be6024afdcfc90806018189c0",
+    "java": "6686e4a1fad2a3bbfb1c7384d01dad7ee26a6033af385cbfa4ea0d470f9045b9",
+    "csharp": "26104b635edde89b4d38597279fe1720d88b573dffdf0ca0397617039f373c37",
+    "javascript": "775b9427ed0dcfbea89fe6c52835733aa225b1b81c115c167ea4ebf3c4704785",
+    "visual_basic": "4dc4ed93daac90969cb98ed406d839ab58674faaad707c9ddfea672af2750aed",
+    "sql": "cf497da278fde9184cc7df2dda5febb39a99711710ec2ff9389495ace11bfd72",
+    "rust": "214b9939bb399f00c5e4e3afacfcca3236e8ab87e880aa6f3e6c3d22efbdb304",
+    "go": "dfb417ef40e31d447331644f28416a84c5d3a65c3e7968ddf2215ec1923c0aaf",
+    "fortran": "6b25b0c17bb1821aa7a2cdd7bc6d6b25cd5c86db99c55ad33b73836449a04d1a",
+    "ruby": "0e48ee44c7b3ec47283a0596814a3ad5bf063a1b2c6b3e30a403228c15aacdca",
+    "perl": "3b05c3e6c1d875d83e3c8e1fa3ef12aa2c42f4d68c78308cec0c569d45f1aa15",
+    "assembly_language": "39b6b36ecc8738fe44fa89aab678652a73ca9e515734623519d0be26361e90b4",
+    "kotlin": "3bc52474ec08629f67475d8dc1d9bc7078d032a1eafc7c55495e7e7898971b6d",
+    "lua": "eaa7f83201ebe493e1dc21efe1bceca0ab7464bd755a36aca1191d854e9caf3d",
+    "vbscript": "4a043184c49dfcea62cf84f140b8ac9053ea6f0649290d64476b01629431a89e",
+    "typescript": "aa12be70940c5c711ed9397c1da7a8488bd9781a8a4b33b2f6f0ae28abe623ec",
+    "scala": "28ea4a371576af2077b24bb20885d2cfc473b11a5995ed4ba71668a029dbd49a"
+  },
+  "conformance_revision": "d2adaa1e8cbc71ec3470023373bca4f0df962fe3",
+  "scope": "Integer IR before and after emission, absolute inputs <= 32767, fuel >= 4.",
+  "signed_zero": "ECMAScript fee result for integer inputs, excluding negative-zero inputs.",
+  "outside_proof": [
+    "Parser and emitter implementations",
+    "Native execution",
+    "General IEEE 754 arithmetic"
+  ],
+  "contracts": [
+    {
+      "language": "python",
+      "profile": "python_3_12",
+      "theorem": "fee_python_3_12_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval pythonProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "python",
+      "profile": "python_3_12",
+      "theorem": "fee_python_3_12_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval pythonProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "c",
+      "profile": "c_17",
+      "theorem": "fee_c_17_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval cProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "c",
+      "profile": "c_17",
+      "theorem": "fee_c_17_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval cProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "cpp",
+      "profile": "cpp_20",
+      "theorem": "fee_cpp_20_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval cppProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "cpp",
+      "profile": "cpp_20",
+      "theorem": "fee_cpp_20_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval cppProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "java",
+      "profile": "java_21",
+      "theorem": "fee_java_21_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval javaProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "java",
+      "profile": "java_21",
+      "theorem": "fee_java_21_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval javaProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "csharp",
+      "profile": "csharp_12",
+      "theorem": "fee_csharp_12_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval csharpProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "csharp",
+      "profile": "csharp_12",
+      "theorem": "fee_csharp_12_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval csharpProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "javascript",
+      "profile": "javascript_es2024",
+      "theorem": "fee_javascript_es2024_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval jsProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "javascript",
+      "profile": "javascript_es2024",
+      "theorem": "signed_fee_javascript_es2024_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, ConformanceFee.observe jsProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = ConformanceFee.signedCharge u q",
+      "signed_zero": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "javascript",
+      "profile": "javascript_es2024",
+      "theorem": "fee_javascript_es2024_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval jsProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "javascript",
+      "profile": "javascript_es2024",
+      "theorem": "signed_fee_javascript_es2024_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, ConformanceFee.observe jsProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = ConformanceFee.signedCharge u q",
+      "signed_zero": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "visual_basic",
+      "profile": "dotnet_vb_16_9",
+      "theorem": "fee_dotnet_vb_16_9_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval vbIntegerProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "visual_basic",
+      "profile": "dotnet_vb_16_9",
+      "theorem": "fee_dotnet_vb_16_9_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval vbIntegerProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "sql",
+      "profile": "sqlite_3",
+      "theorem": "fee_sqlite_3_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval sqliteProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "sql",
+      "profile": "sqlite_3",
+      "theorem": "fee_sqlite_3_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval sqliteProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "rust",
+      "profile": "rust_1",
+      "theorem": "fee_rust_1_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval rustProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "rust",
+      "profile": "rust_1",
+      "theorem": "fee_rust_1_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval rustProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "go",
+      "profile": "go_1_22",
+      "theorem": "fee_go_1_22_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval goProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "go",
+      "profile": "go_1_22",
+      "theorem": "fee_go_1_22_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval goProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "fortran",
+      "profile": "fortran_2018",
+      "theorem": "fee_fortran_2018_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval fortranProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "fortran",
+      "profile": "fortran_2018",
+      "theorem": "fee_fortran_2018_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval fortranProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "ruby",
+      "profile": "ruby_4",
+      "theorem": "fee_ruby_4_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval rubyProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "ruby",
+      "profile": "ruby_4",
+      "theorem": "fee_ruby_4_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval rubyProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "perl",
+      "profile": "perl_5_42_integer",
+      "theorem": "fee_perl_5_42_integer_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval perlIntegerProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "perl",
+      "profile": "perl_5_42_integer",
+      "theorem": "fee_perl_5_42_integer_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval perlIntegerProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "assembly_language",
+      "profile": "assembly_x86_64",
+      "theorem": "fee_assembly_x86_64_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval assemblyProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "assembly_language",
+      "profile": "assembly_x86_64",
+      "theorem": "fee_assembly_x86_64_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval assemblyProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "kotlin",
+      "profile": "kotlin_2_2_21",
+      "theorem": "fee_kotlin_2_2_21_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval kotlinProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "kotlin",
+      "profile": "kotlin_2_2_21",
+      "theorem": "fee_kotlin_2_2_21_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval kotlinProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "lua",
+      "profile": "lua_5_4_8",
+      "theorem": "fee_lua_5_4_8_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval luaProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "lua",
+      "profile": "lua_5_4_8",
+      "theorem": "fee_lua_5_4_8_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval luaProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "vbscript",
+      "profile": "vbscript_wsh",
+      "theorem": "fee_vbscript_wsh_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval vbscriptProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "vbscript",
+      "profile": "vbscript_wsh",
+      "theorem": "fee_vbscript_wsh_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval vbscriptProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "typescript",
+      "profile": "typescript_5",
+      "theorem": "fee_typescript_5_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval tsProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "typescript",
+      "profile": "typescript_5",
+      "theorem": "signed_fee_typescript_5_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, ConformanceFee.observe tsProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = ConformanceFee.signedCharge u q",
+      "signed_zero": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "typescript",
+      "profile": "typescript_5",
+      "theorem": "fee_typescript_5_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval tsProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "typescript",
+      "profile": "typescript_5",
+      "theorem": "signed_fee_typescript_5_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, ConformanceFee.observe tsProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = ConformanceFee.signedCharge u q",
+      "signed_zero": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "scala",
+      "profile": "scala_3_3_6",
+      "theorem": "fee_scala_3_3_6_ir",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval scalaProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "language": "scala",
+      "profile": "scala_3_3_6",
+      "theorem": "fee_scala_3_3_6_round_trip",
+      "ir_sha256": "5298e754fd017ed9abdd43bed65108715bfb31d9403ae92a17ef6131e0cae908",
+      "type": "∀ (u q : Int), u.natAbs ≤ 32767 → q.natAbs ≤ 32767 → ∀ fuel : Nat, eval scalaProfile (fuel + 4) (ConformanceFee.inputs u q) (.ite (.bin .and (.bin .le (.var \"unit\") (.lit (.int 100))) (.bin .le (.var \"qty\") (.lit (.int 50)))) (.bin .mul (.var \"unit\") (.var \"qty\")) (.lit (.int 0))) = .ok (.int (ConformanceFee.charge u q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

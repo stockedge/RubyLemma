@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/policy_intervention_rails.json",
+  "artifact_sha256": "053725ced3b545b6f7d27c3edb09e4dfa09109657d5f295b3e74d3d12e0da146",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/policy_intervention_rails.json",
+    "artifact_sha256": "053725ced3b545b6f7d27c3edb09e4dfa09109657d5f295b3e74d3d12e0da146",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "ruby -w test/policy_intervention_rails_test.rb",
+    "commit": "a19ec04c70357be7d97696f270efc44159bc439c",
+    "exit_code": 0,
+    "input": "test/policy_intervention_rails_test.rb",
+    "input_sha256": "34324e0552955f0210ca9826b96d53f005e6f2c170445d46c5b4f7467dfdac57",
+    "dependencies": {
+      "lib/rails_formal/policy_intervention_plan.rb": "b8ee14d9d5c67594e41170d88e4d8f6c2d06f94001a1db8c14ab8e1e3a429ffc",
+      "lib/rails_formal/policy_intervention_analysis.rb": "9b576762038007691dcac7fb994cded2981899d5675f4433d4b56b7e3d808b4a",
+      "test/support/rails_leave_policy_probe_client.rb": "ea2868183c3885f3f5d377d7af1bb33ed2f6761b39ca7449dee869fb4dce8869",
+      "lib/rails_formal/policy_intervention_catalog.rb": "8a470055b83434ff5195d6c4fc262fd4bfbb9cdfee874e239c6bb0b6c5dcc82b",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_feature_tier.rb": "6322a8d62e966b7350039d4a85bffe2dbd409fe9c7ca107aace131615bdfdccb"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 2,
+      "assertions": 22,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "eLr1omJZuIb3I2MHpvo9QoJWXL289/1qEBm2aoOSkLVvM1uvpGcMQByB1iui6iiYAxK7uWpe6YrYZtrBjLzzAw=="
+}

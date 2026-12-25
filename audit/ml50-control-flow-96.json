@@ -1,0 +1,171 @@
+{
+  "commit": "3b61425e20a638c11cb8ad773c2d5577e5af4b3e",
+  "criteria": [
+    "96.C1",
+    "96.C2",
+    "96.C3",
+    "96.C4"
+  ],
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "prism": "1.8.2",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5f97b630f5a3b3c4fe70bcded70b9cf4f5413ab6225965d617ff1b8740014a00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "ML50.ControlFlow"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e16779f53e68aa5ee9607aa9f61827782a13a38df2facfdf5ec10444c0c60006",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "ControlFlowReplay.lean"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ac2076d0b7d97aef53b67b4710612f75736ad2d0642e5a49f7a354e943f43aa8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "ruby.exe",
+        "--disable-gems",
+        "loop.rb"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "673db405f48f99819f0849eadc45a79d89061ed1637f0144b5a20f2068ee315e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "ruby.exe",
+        "--disable-gems",
+        "loop.rb"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "7b34801125d281fed95389e8b7439fc58d969b180ce679bd3a60a3fd6428c31a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "ruby.exe",
+        "--disable-gems",
+        "loop.rb"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e99d9d35037b4f8c21cef30441e66f906901da3f5f82928cefbdf8cbc3408cc7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axioms": [
+    "'ML50.ExtendedIR.CFG.compile_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.CFG.compile_loop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.CFG.Transfer.init' depends on axioms: [propext]",
+    "'ML50.ExtendedIR.CFG.Transfer.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.CFG.Transfer.exit_value' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.CFG.Transfer.terminates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.CFG.Transfer.total' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'transfer_source' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'spin_source' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'exit_paths' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'fuel_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "statements": {
+    "compile_step": "ML50.ExtendedIR.CFG.compile_step {n : Nat} (body : Body) (env : Fin n → Int) (r : Local → Fin n) :\n  execute env (compile r body) = step (env ∘ r) body",
+    "compile_loop": "ML50.ExtendedIR.CFG.compile_loop (guard : Test Local) (body : Body) (post : Arith Local) :\n  runSSA guard body post = run guard (fun s => step s body) post",
+    "Transfer.init": "ML50.ExtendedIR.CFG.Transfer.init (n : Nat) : Transfer.invariant (↑n) (pair (↑n) 0)",
+    "Transfer.preserve": "ML50.ExtendedIR.CFG.Transfer.preserve (n : Int) (s t : State) (h : Transfer.invariant n s)\n  (g : holds s Transfer.guard = true) (edge : step s Transfer.body = Edge.back t) :\n  Transfer.invariant n t ∧ t Local.x < s Local.x",
+    "Transfer.exit_value": "ML50.ExtendedIR.CFG.Transfer.exit_value (n : Int) (s : State) (h : Transfer.invariant n s)\n  (g : holds s Transfer.guard = false) : value s Transfer.post = 2 * n",
+    "Transfer.terminates": "ML50.ExtendedIR.CFG.Transfer.terminates (fuel : Nat) (n : Int) (s : State) (h : Transfer.invariant n s)\n  (enough : s Local.x ≤ ↑fuel) : runSSA Transfer.guard Transfer.body Transfer.post fuel s = Result.done (2 * n)",
+    "Transfer.total": "ML50.ExtendedIR.CFG.Transfer.total (n : Nat) :\n  runSSA Transfer.guard Transfer.body Transfer.post n (pair (↑n) 0) = Result.done (2 * ↑n)",
+    "transfer_source": "transfer_source (n : Nat) : transferRun n (pair (↑n) 0) = Result.done (2 * ↑n)",
+    "spin_source": "spin_source (fuel : Nat) (s : State) : spinRun fuel s = Result.unknown",
+    "exit_paths": "exit_paths :\n  exitsRun 1 (pair 7 9) = Result.done (-91) ∧\n    exitsRun 1 (pair 6 9) = Result.done 10 ∧ exitsRun 1 (pair 1 0) = Result.done 1",
+    "fuel_boundary": "fuel_boundary : transferRun 0 (pair 1 0) = Result.unknown ∧ transferRun 0 (pair 0 5) = Result.done 5"
+  },
+  "files": {
+    "formal/ML50/ControlFlow.lean": "54921e9ff484bab2ede164db5289d6798db0d5305efcaa4dcb561f9383a2b6bc",
+    "formal/ML50/ExtendedIR.lean": "f0d171ebf577c898a6fe38cd5c15cca2cc194f3ce924ff19f3ccd71748f7ea5d",
+    "lib/ml50/control_flow.rb": "c166bd39f22d4095f9597314a3747632c50be86fe7d4ab0631d2d4e0be2c1cea",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "tools/ml50_control_flow.rb": "696007254e9346cdee8f571b4a3a522dc5b7e0b1e7899752dbb67d6aa8a5cf02",
+    "test/ml50_control_flow_test.rb": "e00baa97edaac19ca68d10b604cfe0e6a927c29e611d855239322fef9228fc53",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "test/fixtures/ml50/cfg/transfer.rb": "d9ba453ec8baae731b53facd537bb9366ce5ec61f1a915a0191448540b5dd602",
+    "test/fixtures/ml50/cfg/exits.rb": "e3ccf227e65f91adb7cdb3e06def5d577d1f31a57ea7f635760b5ad930264691",
+    "test/fixtures/ml50/cfg/spin.rb": "b38a3840cefc2539795a254da55ba7e9a1547f5ed6feebce00bb0887ebf03021"
+  },
+  "generated_lean_sha256": "eacd37ba091388cbbbfff5679b9937a7f809cf4b255f7809bf1d6579fc1ab71f",
+  "domain": "x=-2..32, y=-4,0,1,8,9,15",
+  "finite_native_comparisons": 420,
+  "infinite_model": "unknown for all fuel",
+  "counterexample": {
+    "input": [
+      1,
+      -4
+    ],
+    "original": -3,
+    "mutant": -2
+  },
+  "limitations": [
+    "scalar_two_local_subset",
+    "prism_translation_trusted",
+    "native_finite_inputs_only"
+  ],
+  "trusted": [
+    "Lean.kernel",
+    "Lean.runtime",
+    "Prism",
+    "Ruby",
+    "SDK.ProcessRunner"
+  ],
+  "clean_replay": {
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_policy_test.rb",
+      "test/ml50_conformance_test.rb",
+      "test/ml50_go_test.rb",
+      "test/ml50_sdk_test.rb"
+    ],
+    "seed": 96,
+    "log": "Run options: --seed 96\n\n# Running:\n\n.................................................................\n\nFinished in 80.684725s, 0.8056 runs/s, 15.5296 assertions/s.\n\n65 runs, 1253 assertions, 0 failures, 0 errors, 0 skips",
+    "go_archive": {
+      "filename": "go1.22.12.windows-amd64.zip",
+      "os": "windows",
+      "arch": "amd64",
+      "version": "go1.22.12",
+      "sha256": "2ceda04074eac51f4b0b85a9fcca38bcd49daee24bed9ea1f29958a8e22673a6",
+      "size": 76279251,
+      "kind": "archive"
+    }
+  }
+}

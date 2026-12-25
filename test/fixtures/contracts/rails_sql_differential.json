@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "issue": 16,
+  "backend": "sqlite",
+  "schema": [
+    "CREATE TABLE employees (id INTEGER PRIMARY KEY, annual_total INTEGER NOT NULL, leave_used INTEGER NOT NULL DEFAULT 0)",
+    "CREATE TABLE leave_requests (id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL REFERENCES employees(id), requested_days INTEGER NOT NULL, request_key TEXT, approved_by_id INTEGER, UNIQUE(employee_id, request_key))"
+  ],
+  "rows": {
+    "employees": [
+      [1, 10, 3],
+      [2, 12, 4]
+    ],
+    "leave_requests": [
+      [1, 1, 3, "key-a", 10],
+      [2, 1, 2, null, null],
+      [3, 2, 5, "key-b", null],
+      [4, 2, 1, "001", null],
+      [5, 2, 1, "1", null],
+      [6, 2, 1, "t", null],
+      [7, 2, 1, "f", null]
+    ]
+  },
+  "queries": [
+    {
+      "name": "text_keys_preserve_type",
+      "sql": "SELECT id, request_key FROM leave_requests WHERE employee_id = 2 ORDER BY id",
+      "expected": [[3, "key-b"], [4, "001"], [5, "1"], [6, "t"], [7, "f"]]
+    },
+    {
+      "name": "filter_requests_for_employee",
+      "sql": "SELECT id, employee_id, requested_days, request_key FROM leave_requests WHERE employee_id = 1 ORDER BY id",
+      "expected": [[1, 1, 3, "key-a"], [2, 1, 2, null]]
+    },
+    {
+      "name": "request_by_unique_key",
+      "sql": "SELECT id, employee_id, requested_days, request_key FROM leave_requests WHERE employee_id = 1 AND request_key = 'key-a'",
+      "expected": [[1, 1, 3, "key-a"]]
+    },
+    {
+      "name": "null_key_filter",
+      "sql": "SELECT COUNT(*) FROM leave_requests WHERE request_key IS NULL",
+      "expected": [[1]]
+    },
+    {
+      "name": "join_employee",
+      "sql": "SELECT r.id, r.employee_id, e.annual_total FROM leave_requests r INNER JOIN employees e ON e.id = r.employee_id WHERE r.employee_id = 1 ORDER BY r.id",
+      "expected": [[1, 1, 10], [2, 1, 10]]
+    },
+    {
+      "name": "exists_request_key",
+      "sql": "SELECT EXISTS(SELECT 1 FROM leave_requests WHERE employee_id = 1 AND request_key = 'key-b')",
+      "expected": [[0]]
+    },
+    {
+      "name": "count_requests",
+      "sql": "SELECT COUNT(*) FROM leave_requests WHERE employee_id = 1",
+      "expected": [[2]]
+    }
+  ],
+  "constraint_checks": [
+    {
+      "name": "primary_key_duplicate",
+      "sql": "INSERT INTO employees (id, annual_total, leave_used) VALUES (1, 10, 3)",
+      "error_contains": "UNIQUE constraint failed"
+    },
+    {
+      "name": "unique_request_key_duplicate",
+      "sql": "INSERT INTO leave_requests (id, employee_id, requested_days, request_key) VALUES (10, 1, 1, 'key-a')",
+      "error_contains": "UNIQUE constraint failed"
+    },
+    {
+      "name": "foreign_key_violation",
+      "sql": "INSERT INTO leave_requests (id, employee_id, requested_days, request_key) VALUES (11, 99, 1, 'key-c')",
+      "error_contains": "FOREIGN KEY constraint failed"
+    }
+  ],
+  "unsupported_sql": [
+    "SELECT * FROM employees",
+    "SELECT employees.* FROM employees INNER JOIN leave_requests",
+    "SELECT COUNT(*) FROM leave_requests WHERE requested_days > (SELECT AVG(requested_days) FROM leave_requests)",
+    "SELECT DISTINCT employee_id FROM leave_requests",
+    "SELECT employee_id, COUNT(*) FROM leave_requests GROUP BY employee_id",
+    "SELECT r.id FROM leave_requests r LEFT JOIN employees e ON e.id = r.employee_id",
+    "SELECT id FROM leave_requests WHERE employee_id = 1 OR request_key = 'key-a'"
+  ],
+  "external_postgres": {
+    "status": "tested",
+    "backend": "postgresql",
+    "artifact": "rails_example/test/postgres_sql_differential.rb",
+    "active_record_artifact": "rails_example/test/postgres_active_record_differential.rb",
+    "observed_constraint_sqlstates": {
+      "primary_key_duplicate": "23505",
+      "unique_request_key_duplicate": "23505",
+      "foreign_key_violation": "23503"
+    },
+    "scope": "The admitted raw-SQL SELECT/filter/join/exists/count/NULL/PK/FK/unique subset and the corresponding ActiveRecord query plans on a real PostgreSQL server.",
+    "cross_backend_inference": false,
+    "note": "SQLite results are never used to infer PostgreSQL behavior. A fresh probe run is required to keep this status tested; without RAILS_FORMAL_POSTGRES_DSN the probe reports blocked_external."
+  }
+}

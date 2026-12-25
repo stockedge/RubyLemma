@@ -1,0 +1,36 @@
+name: PowerShell aggregation
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  powershell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
+        with:
+          ruby-version: '4.0.10'
+      - name: Install pinned pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLO https://github.com/PowerShell/PowerShell/releases/download/v7.6.9/powershell-7.6.9-linux-x64.tar.gz
+          echo "1da6d6d6035d651f20e70ddee7c4c15ac6ab8b9fb40ee92240d91263f28a884b  powershell-7.6.9-linux-x64.tar.gz" | sha256sum -c -
+          mkdir pwsh148
+          tar -xzf powershell-7.6.9-linux-x64.tar.gz -C pwsh148
+          chmod +x pwsh148/pwsh
+          echo "$PWD/pwsh148" >> "$GITHUB_PATH"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build --wfail ML50.PowerShell
+      - run: ruby test/ml50_powershell_test.rb
+      - run: ruby tools/ml50_powershell.rb

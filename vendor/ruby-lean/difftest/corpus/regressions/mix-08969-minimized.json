@@ -1,0 +1,25 @@
+{
+  "status": "fixed",
+  "filed_by": "difftest campaign (automatic)",
+  "arm": "tier1",
+  "seed": 20260914,
+  "case_id": "mix-08969",
+  "diff": "stdout: 'retry:boom\\n0\\n' vs 'retry:boom\\n' | result: 'nil' vs None | exception: None vs ('TypeError', 'no implicit conversion of C0 into String')",
+  "control": {
+    "stdout": "retry:boom\n0\n",
+    "result_repr": "nil",
+    "exception": null,
+    "timed_out": false
+  },
+  "sut": {
+    "stdout": "retry:boom\n",
+    "result_repr": null,
+    "exception": [
+      "TypeError",
+      "no implicit conversion of C0 into String"
+    ],
+    "timed_out": false
+  },
+  "note": "L276: String#+ performs checked to_str conversion, including a user method_missing and its effects, before native concatenation.",
+  "fixed_in": "L276 (2026-09-27)"
+}

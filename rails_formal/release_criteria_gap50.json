@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap50_release_criteria",
+  "issue_id": 50,
+  "work_ids": [
+    "GAP.50.1",
+    "GAP.50.2",
+    "GAP.50.3",
+    "GAP.50.4"
+  ],
+  "criteria_version": "gap50-release-criteria-v1",
+  "title": "Rails initial-release criteria, 13 area ownership, and reproducible KPI aggregation",
+  "pinning": {
+    "policy": "Criteria version, thresholds, denominators, ownership, and aggregation rules are fixed before results are inspected. Any change requires a new criteria version and re-evaluation; a pass from an older version is never reused.",
+    "measurement_and_attainment_separate": true,
+    "empty_denominator_policy": "unmet",
+    "missing_data_policy": "unmet",
+    "stale_evidence_policy": "unmet",
+    "old_version_pass_reuse": "rejected",
+    "artificial_mutation_policy": "reject_or_separate_never_count_as_real_defect_or_real_refactoring",
+    "condition_traceability": "criterion_id -> raw_data -> aggregation -> met|unmet|unmeasured"
+  },
+  "freshness": {
+    "max_age_hours": 168,
+    "require_timestamp": true,
+    "timestamp_field": "observed_at",
+    "require_commit": true,
+    "require_artifact_sha256": true
+  },
+  "non_claims": {
+    "language_wide_equivalence": false,
+    "defect_free": false,
+    "all_languages_equivalent": false,
+    "all_properties_proved": false,
+    "scope_note": "This gate covers only the pinned GAP.50 criteria over the supplied neutral raw datasets. It does not claim equivalence across entire languages, defect-free software, or unmeasured guarantees."
+  },
+  "areas": [
+    {
+      "id": "ci_and_proof_audit",
+      "name": "CI and proof audit",
+      "owner_issue": 5,
+      "owner_issues": [5, 1, 2, 3, 4],
+      "supporting_issues": [1, 2, 3, 4, 5],
+      "criterion_ids": ["GAP.50.1", "GAP.50.4"]
+    },
+    {
+      "id": "independent_verification",
+      "name": "Independent verification and soundness-gap rejection",
+      "owner_issue": 178,
+      "owner_issues": [178, 52, 53, 84, 206, 207],
+      "supporting_issues": [52, 53, 84, 178, 206, 207],
+      "criterion_ids": ["GAP.50.1"]
+    },
+    {
+      "id": "ruby_lean_translation",
+      "name": "Ruby and Lean bidirectional translation",
+      "owner_issue": 125,
+      "owner_issues": [125, 8, 9, 10, 11],
+      "supporting_issues": [8, 9, 10, 11, 125],
+      "criterion_ids": ["GAP.50.3"]
+    },
+    {
+      "id": "rails_policy_application",
+      "name": "Rails business policy inventory and verification",
+      "owner_issue": 198,
+      "owner_issues": [198, 15, 16, 17, 39, 40, 41, 42],
+      "supporting_issues": [15, 16, 17, 39, 40, 41, 42, 198],
+      "criterion_ids": ["GAP.50.2"]
+    },
+    {
+      "id": "normative_specification",
+      "name": "Normative specification and assumptions",
+      "owner_issue": 29,
+      "owner_issues": [29, 6, 22, 26, 27, 30],
+      "supporting_issues": [6, 22, 26, 27, 29, 30],
+      "criterion_ids": ["GAP.50.2"]
+    },
+    {
+      "id": "lean_proof_assurance",
+      "name": "Lean theorem proving and kernel assurance",
+      "owner_issue": 30,
+      "owner_issues": [30, 26, 27, 64],
+      "supporting_issues": [26, 27, 30, 64],
+      "criterion_ids": ["GAP.50.2"]
+    },
+    {
+      "id": "quint_model_checking",
+      "name": "Quint model checking and counterexample minimization",
+      "owner_issue": 37,
+      "owner_issues": [37, 32, 35],
+      "supporting_issues": [32, 35, 37],
+      "criterion_ids": ["GAP.50.2"]
+    },
+    {
+      "id": "real_defect_corpus",
+      "name": "Real defect corpus and minimal counterexample replay",
+      "owner_issue": 199,
+      "owner_issues": [199, 47, 173],
+      "supporting_issues": [47, 173, 199],
+      "criterion_ids": ["GAP.50.2"]
+    },
+    {
+      "id": "comprehension_debt",
+      "name": "Comprehension debt and change-impact evaluation",
+      "owner_issue": 43,
+      "owner_issues": [43],
+      "supporting_issues": [43],
+      "criterion_ids": ["GAP.50.3"]
+    },
+    {
+      "id": "semantic_refactoring",
+      "name": "Semantics-preserving Rails refactoring",
+      "owner_issue": 200,
+      "owner_issues": [200, 40, 44, 45, 46],
+      "supporting_issues": [40, 44, 45, 46, 200],
+      "criterion_ids": ["GAP.50.3"]
+    },
+    {
+      "id": "comparative_evaluation",
+      "name": "Independent comparative evaluation and defect findings",
+      "owner_issue": 47,
+      "owner_issues": [47, 198, 199],
+      "supporting_issues": [47, 198, 199],
+      "criterion_ids": ["GAP.50.2", "GAP.50.3"]
+    },
+    {
+      "id": "pbt_and_mutation_testing",
+      "name": "Property-based testing and mutation testing",
+      "owner_issue": 211,
+      "owner_issues": [211, 34, 36, 38],
+      "supporting_issues": [34, 36, 38, 211],
+      "criterion_ids": ["GAP.50.2"]
+    },
+    {
+      "id": "release_distribution_and_cost",
+      "name": "External adoption, recovery, warm CI, and maintenance cost publication",
+      "owner_issue": 212,
+      "owner_issues": [212, 209, 45, 89, 95, 125, 191, 192],
+      "supporting_issues": [45, 89, 95, 125, 191, 192, 209, 212],
+      "criterion_ids": ["GAP.50.1", "GAP.50.3"]
+    }
+  ],
+  "criteria": {
+    "GAP.50.1": {
+      "work_id": "GAP.50.1",
+      "title": "Mandatory CI, false-success rejection, acceptance/evidence mapping, unsupported disclosure, warm PR p95, external adoption/recovery",
+      "owner_issues": [5, 84, 178, 45, 212],
+      "source_issues": [5, 84, 178, 45, 212],
+      "missing_policy": "unmet",
+      "metrics": [
+        {
+          "id": "required_ci_success_rate",
+          "kind": "required_ci_rate",
+          "source_key": "required_ci_runs",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "passed required CI runs / all required CI runs; skipped, timeout, unknown, and failure are not passed",
+          "owner_issues": [5, 84],
+          "source_issues": [5],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "known_false_success_rejection_rate",
+          "kind": "counterexample_rejection_rate",
+          "source_key": "known_false_success_counterexamples",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "rejected known false-success counterexamples / all known false-success counterexamples",
+          "owner_issues": [178],
+          "source_issues": [178],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "acceptance_condition_evidence_mapping_rate",
+          "kind": "acceptance_evidence_mapping_rate",
+          "source_key": "acceptance_conditions",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "acceptance conditions with nonempty evidence_ids / all acceptance conditions",
+          "owner_issues": [84],
+          "source_issues": [84],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "unsupported_scope_disclosure_rate",
+          "kind": "scope_disclosure_rate",
+          "source_key": "audited_scope_items",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "audited scope items explicitly disclosed as supported/unsupported / all audited scope items",
+          "owner_issues": [84, 178],
+          "source_issues": [84, 178],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "warm_pr_p95_minutes",
+          "kind": "warm_pr_p95",
+          "source_key": "warm_pr_runs",
+          "threshold": 5.0,
+          "operator": "<=",
+          "unit": "minutes",
+          "aggregation": "nearest-rank p95 of warm PR durations in minutes",
+          "owner_issues": [45],
+          "source_issues": [45],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "external_adoption_and_recovery_rate",
+          "kind": "adoption_recovery_rate",
+          "source_key": "external_adoption_recovery_checks",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "covered required classes (external_adoption, recovery) with all checks passing / 2",
+          "owner_issues": [212],
+          "source_issues": [212],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        }
+      ]
+    },
+    "GAP.50.2": {
+      "work_id": "GAP.50.2",
+      "title": "Independent evaluation KPIs for Rails apps, real historical defects, rule extraction, defect findings, unique additional detections, minimal counterexample replay",
+      "owner_issues": [198, 47, 199],
+      "source_issues": [198, 47, 199],
+      "missing_policy": "unmeasured",
+      "artificial_mutation_policy": "mixing artificial mutations into historical_real_defects is rejected by default or separated and excluded from real-defect counts",
+      "metrics": [
+        {
+          "id": "rails_application_count",
+          "kind": "unique_application_count",
+          "source_key": "rails_applications",
+          "threshold": 5,
+          "operator": ">=",
+          "unit": "count",
+          "aggregation": "unique non-synthetic Rails application ids",
+          "owner_issues": [198, 47],
+          "source_issues": [198, 47],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "historical_real_defect_count",
+          "kind": "real_defect_count",
+          "source_key": "historical_real_defects",
+          "threshold": 100,
+          "operator": ">=",
+          "unit": "count",
+          "aggregation": "unique real historical defects; artificial mutations are rejected or separated and never counted",
+          "owner_issues": [199, 47],
+          "source_issues": [199, 47],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "rule_extraction_precision_percent",
+          "kind": "classification_precision",
+          "source_key": "rule_extraction_records",
+          "threshold": 95.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "true positives / (true positives + false positives) over expected vs detected rule records",
+          "owner_issues": [198, 47],
+          "source_issues": [198, 47],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "rule_extraction_recall_percent",
+          "kind": "classification_recall",
+          "source_key": "rule_extraction_records",
+          "threshold": 80.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "true positives / (true positives + false negatives) over expected vs detected rule records",
+          "owner_issues": [198, 47],
+          "source_issues": [198, 47],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "defect_finding_precision_percent",
+          "kind": "classification_precision",
+          "source_key": "defect_finding_records",
+          "threshold": 80.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "true positives / (true positives + false positives) over expected vs detected defect records",
+          "owner_issues": [199, 47],
+          "source_issues": [199, 47],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "unique_additional_defect_detections",
+          "kind": "comparative_additional_count",
+          "source_key": "comparative_detections",
+          "threshold": 10,
+          "operator": ">=",
+          "unit": "count",
+          "aggregation": "unique defects detected by the method and not by the baseline method",
+          "owner_issues": [47],
+          "source_issues": [47],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "minimal_counterexample_reproduction_rate",
+          "kind": "minimal_reproduction_rate",
+          "source_key": "counterexample_reproductions",
+          "threshold": 95.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "reproduced minimal counterexamples / all counterexample records",
+          "owner_issues": [199],
+          "source_issues": [199],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        }
+      ]
+    },
+    "GAP.50.3": {
+      "work_id": "GAP.50.3",
+      "title": "Comprehension time and impact prediction with accuracy-drop disclosure, real semantic refactorings, anonymous maintenance-cost and negative-result publication",
+      "owner_issues": [43, 200, 209],
+      "source_issues": [43, 200, 209, 211],
+      "missing_policy": "unmeasured",
+      "metrics": [
+        {
+          "id": "comprehension_time_median_reduction_percent",
+          "kind": "median_reduction",
+          "source_key": "comprehension_time_trials",
+          "threshold": 30.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "(median baseline seconds - median ai_assisted seconds) / median baseline seconds * 100",
+          "owner_issues": [43],
+          "source_issues": [43],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "impact_prediction_accuracy_gain_points",
+          "kind": "accuracy_gain_points",
+          "source_key": "impact_prediction_trials",
+          "threshold": 15.0,
+          "operator": ">=",
+          "unit": "percentage_points",
+          "aggregation": "ai_assisted accuracy percent - baseline accuracy percent",
+          "owner_issues": [43],
+          "source_issues": [43],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "comprehension_accuracy_drop_disclosed",
+          "kind": "accuracy_disclosure",
+          "source_key": "comprehension_accuracy_trials",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "accuracy delta and accuracy_declined flag computed and included for both conditions",
+          "owner_issues": [43],
+          "source_issues": [43],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "real_refactoring_count",
+          "kind": "real_refactoring_count",
+          "source_key": "real_refactorings",
+          "threshold": 10,
+          "operator": ">=",
+          "unit": "count",
+          "aggregation": "unique real refactoring change units with semantic preservation verified",
+          "owner_issues": [200],
+          "source_issues": [200],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "maintenance_cost_and_negative_results_anonymous_publication_rate",
+          "kind": "anonymous_publication_rate",
+          "source_key": "publication_records",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "required publication classes (maintenance_cost, negative_result) covered by anonymous public records without identifiers / 2",
+          "owner_issues": [209],
+          "source_issues": [209],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        }
+      ]
+    },
+    "GAP.50.4": {
+      "work_id": "GAP.50.4",
+      "title": "Same-version condition-to-raw-data-to-aggregation regeneration, unmet owner display, measurement/attainment separation, old-version rejection, and non-overclaim",
+      "owner_issues": [50, 84],
+      "source_issues": [50, 84],
+      "missing_policy": "unmet",
+      "metrics": [
+        {
+          "id": "condition_raw_traceability_rate",
+          "kind": "traceability_self_check",
+          "source_key": "derived_from_all_data_metrics",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "data metric rows with criterion id, defined raw source array, aggregation, linkage ids, and status / all data metric rows",
+          "owner_issues": [50, 84],
+          "source_issues": [50, 84],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "stale_version_reuse_rejection_rate",
+          "kind": "version_reuse_rejection_self_check",
+          "source_key": "derived_from_dataset_version",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "dataset criteria version and criteria digest match the current fixed criteria definition",
+          "owner_issues": [84, 50],
+          "source_issues": [84, 50],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "unmet_item_owner_display_rate",
+          "kind": "unmet_owner_display_self_check",
+          "source_key": "derived_from_data_metric_rows",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "data metrics with valid owner issues and every non-met item displayed with at least one owner issue / all data metrics",
+          "owner_issues": [50, 84],
+          "source_issues": [50, 84],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "measurement_attainment_separation_rate",
+          "kind": "measurement_attainment_separation_self_check",
+          "source_key": "derived_from_data_metric_rows",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "data metrics with distinct measurement_status and attainment status fields / all data metrics",
+          "owner_issues": [50, 84],
+          "source_issues": [50, 84],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        },
+        {
+          "id": "non_overclaim_disclosure_rate",
+          "kind": "non_overclaim_self_check",
+          "source_key": "derived_from_non_claim_flags",
+          "threshold": 100.0,
+          "operator": ">=",
+          "unit": "percent",
+          "aggregation": "explicit non-claim flags language_wide_equivalence, defect_free, all_languages_equivalent, all_properties_proved all false / 4",
+          "owner_issues": [50],
+          "source_issues": [50],
+          "empty_denominator": "unmet",
+          "missing": "unmet",
+          "stale": "unmet"
+        }
+      ]
+    }
+  }
+}

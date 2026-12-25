@@ -1,0 +1,214 @@
+{
+  "commit": "9629c940db775afd5dc74d906f2132298f1d81bc",
+  "criteria": [
+    "101.C1",
+    "101.C2",
+    "101.C3",
+    "101.C4"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f0d5ce8a98dde13a2ef2231ab2199c8f72636c7e85b5e12b2caaed1d039ca6c3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$ML50_NUMERIC_PYTHON",
+        "-I",
+        "-c",
+        "import sys,numpy,decimal;print(sys.version,numpy.__version__,decimal.__libmpdec_version__)"
+      ],
+      "exit": 0,
+      "stdout_sha256": "aae0b0c06ad9b9e4fa7b193e01c22eefb3e56226572227f0d542183b28625838",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "ML50.Numeric"
+      ],
+      "exit": 0,
+      "stdout_sha256": "7f25d7a6317790fe90c86ac548e28478fd8a9f73fa471945ae7bcbd77047b15f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "tools/ml50_numeric.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ef9a4be6dcb2a83ad1a727af4ea37282b1f5b8283c148d3a239b6c59a388f163",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$ML50_NUMERIC_PYTHON",
+        "-I",
+        "tools/ml50_numeric.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2dbf5d562a086c528d7b1cc8d177f2c56909ee34b8c9f15bd758b39414d142a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python_numpy_libmpdec": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)] 2.5.1 2.5.1",
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "counts": {
+    "fp": 11,
+    "cmp": 81,
+    "decimal": 4001,
+    "broadcast": 7225,
+    "index": 1057,
+    "rank": 1
+  },
+  "fp": [
+    "fp invalid nan",
+    "fp positive_zero +zero",
+    "fp negative_zero -zero",
+    "fp positive_inf +inf",
+    "fp negative_inf -inf",
+    "fp overflow +inf",
+    "fp negative_underflow -zero",
+    "fp subnormal 2",
+    "fp tie_down 4607182418800017408",
+    "fp tie_up 4607182418800017410",
+    "fp inexact_sum 4599075939470750516"
+  ],
+  "mutations": [
+    "record 2: fp negative_zero -zero vs fp negative_zero +zero",
+    "record 0: fp invalid nan vs fp invalid +inf",
+    "record 5: fp overflow +inf vs fp overflow 0",
+    "record 11: cmp 0 0 true false false vs cmp 0 0 true false true",
+    "record 43: cmp 4607182418800017408 4607182418800017410 false false false vs cmp 4607182418800017408 4607182418800017410 false true false",
+    "record 2087: decimal -5 0 true vs decimal -5 -1 true",
+    "record 4785: broadcast ([0, 3], [1, 3]) [0, 3] vs broadcast ([0, 3], [1, 3]) [1, 3]",
+    "record 4352: broadcast ([2], [3]) error vs broadcast ([2], [3]) [3]",
+    "record 11341: index ([2], [2]) error vs index ([2], [2]) 2"
+  ],
+  "enumeration": "deterministic exhaustive within listed domains",
+  "inputs": {
+    "thousandths": [
+      -2000,
+      2000
+    ],
+    "dimensions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "broadcast_rank": [
+      0,
+      3
+    ],
+    "index_rank": [
+      0,
+      2
+    ],
+    "indices": [
+      -4,
+      3
+    ],
+    "comparison_bits": [
+      "0",
+      "1",
+      "9223372036854775808",
+      "4607182418800017408",
+      "4607182418800017409",
+      "4607182418800017410",
+      "13830554455654793216",
+      "9218868437227405312",
+      "9221120237041090560"
+    ]
+  },
+  "files": {
+    "formal/ML50/Numeric.lean": "431a0279a78bb5f929a4238d34490ffe36dd4ffbff9c38695d72690abae96e37",
+    "tools/ml50_numeric.lean": "24414aff114ec38c4cff5b0f490de2eb27563f184d5844cd0d27bd28589ad148",
+    "tools/ml50_numeric.py": "c902f4d41455a675d4afd17297c96ba637b401fac750daae5e5fe25d605b3149",
+    "tools/ml50_numeric.rb": "a70d2aab6a9433e923beacf137b2c6937a6ede3e2dd5e13ae1c9d972c285339d",
+    "tools/numeric/requirements.txt": "57107208b3e8fb9fcfa8e520d705bf9ac87009a227266e444e7e7d8803d9f2e3",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    "test/ml50_numeric_test.rb": "727fc75f7315518042f1c76d65313259ec413825787739d58386c8e3efb46fd1",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    ".github/workflows/ml50-profiles.yml": "734d7d5ceddedac4171fd5ffde9157a81b77e0330d978e2eaac2fa4798e9c2b9"
+  },
+  "records_sha256": "a4f78722d051bed33d18e80f60d5400d9aa634c49dc2391f349c863f7721e9a1",
+  "axioms": [
+    "'ML50.Numeric.reject_real' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.Numeric.exact_bits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.Numeric.ulp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.Numeric.exact_cents' depends on axioms: [propext, Quot.sound]",
+    "'ML50.Numeric.half_cent_bound' depends on axioms: [propext, Quot.sound]",
+    "'ML50.Numeric.even_tie' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.Numeric.normalized_bound' depends on axioms: [propext, Quot.sound]",
+    "'ML50.Numeric.offset_bound' depends on axioms: [propext, Quot.sound]",
+    "'ML50.Numeric.zero_axis' does not depend on any axioms"
+  ],
+  "statements": {
+    "reject_real": "ML50.Numeric.reject_real (a b : UInt64) : accepts Contract.unconditionalReal a b = false",
+    "exact_bits": "ML50.Numeric.exact_bits (a b : UInt64) : accepts Contract.exactBits a b = true ↔ a = b",
+    "ulp_bound": "ML50.Numeric.ulp_bound (a b : UInt64) (n : Nat) (ok : accepts (Contract.bounded n) a b = true) :\n  classify a = FPClass.finite ∧ classify b = FPClass.finite ∧ (↑a.toNat - ↑b.toNat).natAbs ≤ n",
+    "exact_cents": "ML50.Numeric.exact_cents (x : Int) (h : x % 10 = 0) : 10 * cents x = x",
+    "half_cent_bound": "ML50.Numeric.half_cent_bound (x : Int) : (10 * cents x - x).natAbs ≤ 5",
+    "even_tie": "ML50.Numeric.even_tie (x : Int) (h : x % 10 = 5) : cents x % 2 = 0",
+    "normalized_bound": "ML50.Numeric.normalized_bound (d j : Nat) (i : Int) (h : normalize d i = some j) : j < d",
+    "offset_bound": "ML50.Numeric.offset_bound (ds : Shape) (is : List Int) (k : Nat) (h : offset ds is = some k) : k < List.prod ds",
+    "zero_axis": "ML50.Numeric.zero_axis : broadcast [0, 3] [1, 3] = some [0, 3]"
+  },
+  "trusted": [
+    "Lean.kernel",
+    "Lean.Float.runtime",
+    "Python",
+    "Decimal",
+    "NumPy",
+    "Ruby"
+  ],
+  "excluded": [
+    "arbitrary_IEEE_operations",
+    "NaN_payload_propagation",
+    "arbitrary_Decimal_context",
+    "mutable_broadcast_views",
+    "partial_slices",
+    "unconditional_real_conversion"
+  ],
+  "clean_replay": {
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_numeric_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 101\n\n# Running:\n\n...................................................................\n\nFinished in 15.110716s, 4.4339 runs/s, 55.5235 assertions/s.\n\n67 runs, 839 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_g4_offline_demo_transcript",
+  "scope_labels": {
+    "internal_neutral_fixture_only": true,
+    "saved_candidate_replay": true,
+    "real_ai_inference": false,
+    "external_api_keys_required": false,
+    "external_network_required": false,
+    "general_human_debt_reduction_claim": false,
+    "measured": false,
+    "measured_line_reduction": false,
+    "human_evaluation": "not_run",
+    "external_unseen_rails_apps_evaluated": 0,
+    "note": "Saved-candidate replay on an internal neutral fixture only; no real AI inference, no external API key, and no general human understanding-debt reduction claim."
+  },
+  "environment": {
+    "api_key_env_keys_checked": [
+      "CF_AI_REVIEW_URL",
+      "CF_AUTH_TOKEN",
+      "CF_AI_MODEL"
+    ],
+    "api_key_env_keys_present": [],
+    "api_key_free_environment_observed": true,
+    "external_api_keys_required": false,
+    "external_network_required": false,
+    "note": "Only key names are recorded; values are never read into the transcript. The demo performs deterministic saved-candidate replay without network or external API access."
+  },
+  "saved_candidate_replay_vs_real_ai": {
+    "saved_candidate_replay": true,
+    "real_ai_inference": false,
+    "external_api_keys_required": false,
+    "live_real_ai_report": "rails_formal/evidence/work8_real_ai_understanding_eval.json",
+    "live_real_ai_status": "separate_report; blocked_or_not_run unless credentials were explicitly provided",
+    "statement": "This transcript is saved-candidate replay on an internal neutral fixture, not real AI inference. It does not claim general human understanding-debt reduction and line reduction is modeled, not measured (measured=false)."
+  },
+  "steps_summary": {
+    "q1_guaranteed_approval_50000": {
+      "status": "answerable_from_spec",
+      "answer": true
+    },
+    "q2_out_of_scope_notification_refused": {
+      "status": "unsupported",
+      "answer": null
+    },
+    "q3_pr_diff_at_100000": {
+      "status": "answerable_from_spec",
+      "answer": {
+        "base": true,
+        "head": false,
+        "changed": true
+      }
+    },
+    "q4_underspecified_discount_101_10": {
+      "status": "underspecified",
+      "answer": null,
+      "clarification_prompt_ja": "101円を10%引きにした結果は90円と91円のどちらか。端数はどの段階で処理するか",
+      "distinguishing_example": {
+        "input": {
+          "price": 101,
+          "rate": 10
+        },
+        "candidate_outputs": [
+          {
+            "candidate_id": "discount_A_floor_after",
+            "output": 90
+          },
+          {
+            "candidate_id": "discount_B_floor_discount",
+            "output": 91
+          }
+        ]
+      }
+    },
+    "q5_after_impl_mutation_stale": {
+      "status": "evidence_stale",
+      "answer": null,
+      "stale_artifacts": [
+        "source_sha256"
+      ]
+    },
+    "q5_reverification_diagnosis": "impl_violates_approved_spec",
+    "q5_reverification_counterexample_input": 100000
+  },
+  "arms_summary": [
+    {
+      "arm_id": "table_lookup_baseline",
+      "total_questions": 50,
+      "answered": 5,
+      "correct_answered": 5,
+      "wrong_asserted": 0,
+      "abstained": 45,
+      "appropriate_abstentions": 20,
+      "unnecessary_abstentions": 25,
+      "effective_accuracy": 0.1,
+      "answerable_rate": 0.1,
+      "judgment_appropriateness": 0.5,
+      "asserted_error_rate": 0.0,
+      "overall_accuracy_with_appropriate_abstention": 0.5,
+      "impl_lines_read": 0
+    },
+    {
+      "arm_id": "always_true_baseline",
+      "total_questions": 50,
+      "answered": 50,
+      "correct_answered": 16,
+      "wrong_asserted": 34,
+      "abstained": 0,
+      "appropriate_abstentions": 0,
+      "unnecessary_abstentions": 0,
+      "effective_accuracy": 0.32,
+      "answerable_rate": 1.0,
+      "judgment_appropriateness": 0.32,
+      "asserted_error_rate": 0.68,
+      "overall_accuracy_with_appropriate_abstention": 0.32,
+      "impl_lines_read": 0
+    },
+    {
+      "arm_id": "guaranteed_spec_only_source_blocked",
+      "total_questions": 50,
+      "answered": 30,
+      "correct_answered": 30,
+      "wrong_asserted": 0,
+      "abstained": 20,
+      "appropriate_abstentions": 20,
+      "unnecessary_abstentions": 0,
+      "effective_accuracy": 0.6,
+      "answerable_rate": 0.6,
+      "judgment_appropriateness": 1.0,
+      "asserted_error_rate": 0.0,
+      "overall_accuracy_with_appropriate_abstention": 1.0,
+      "impl_lines_read": 0
+    },
+    {
+      "arm_id": "guaranteed_spec_plus_minimal_ref",
+      "total_questions": 50,
+      "answered": 40,
+      "correct_answered": 40,
+      "wrong_asserted": 0,
+      "abstained": 10,
+      "appropriate_abstentions": 10,
+      "unnecessary_abstentions": 0,
+      "effective_accuracy": 0.8,
+      "answerable_rate": 0.8,
+      "judgment_appropriateness": 1.0,
+      "asserted_error_rate": 0.0,
+      "overall_accuracy_with_appropriate_abstention": 1.0,
+      "impl_lines_read": 120
+    }
+  ],
+  "line_reference_comparison": {
+    "label": "modeled_synthetic_estimate_not_measured",
+    "estimate_kind": "modeled_synthetic",
+    "measured": false,
+    "measured_line_reduction": false,
+    "note": "Synthetic line-count model: 50 questions x 40 assumed impl lines = 2000 baseline vs 0 spec-only / 120 minimal-ref lines. This is NOT an observed or measured line reduction from real developers or apps.",
+    "baseline_full_impl_lines": 2000,
+    "spec_only_lines": 0,
+    "spec_plus_minimal_ref_lines": 120,
+    "reduction_percent": 94.0,
+    "spec_only_reduction_percent": 100.0,
+    "reduction_percent_status": "modeled_estimate_only_not_measured"
+  },
+  "g4_measurement_status": {
+    "status": "incomplete_deterministic_harness_only",
+    "external_unseen_rails_apps_evaluated": 0,
+    "external_unseen_rails_apps_target": 3,
+    "external_question_count_target": 50,
+    "external_evaluation": "not_run",
+    "real_ai_evaluation": "not_run",
+    "human_evaluation": "not_run",
+    "measured_line_reduction": "not_measured",
+    "note": "Deterministic internal neutral 50-question harness only. Does not claim external app coverage, real-AI results, human evaluation, or measured line reduction."
+  },
+  "output_lines": [
+    "DEMO_Q1=answerable_from_spec(true) Q2=unsupported Q3={\"base\" => true, \"head\" => false, \"changed\" => true} Q4=underspecified Q5=evidence_stale/impl_violates_approved_spec",
+    "ARM=table_lookup_baseline ACC=0.5 ERR=0.0 ANS=5/50 LINES=0",
+    "ARM=always_true_baseline ACC=0.32 ERR=0.68 ANS=50/50 LINES=0",
+    "ARM=guaranteed_spec_only_source_blocked ACC=1.0 ERR=0.0 ANS=30/50 LINES=0",
+    "ARM=guaranteed_spec_plus_minimal_ref ACC=1.0 ERR=0.0 ANS=40/50 LINES=120"
+  ],
+  "reproduce_command": "ruby tools/run_spec_only_demo.rb",
+  "semantic_digest": "c8bd00bf8ae48c6376046138827528c6ee48c7330a8af64f8c403ce514912e39"
+}

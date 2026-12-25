@@ -1,0 +1,45 @@
+import ML50.Sql
+open ML50.ExtendedIR ML50.ExtendedIR.Sql
+
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms sql_and_true_iff
+#print axioms join_filter_correct
+#print axioms bag_append
+#print axioms sum_ignores_null
+#print axioms tie_break
+#print axioms permission_correct
+#check source_matches
+#check sql_and_true_iff
+#check join_filter_correct
+#check bag_append
+#check sum_ignores_null
+#check tie_break
+#check permission_correct
+
+def key (s : String) : Option Int := if s == "_" then none else some s.toInt!
+instance : Inhabited SqlBool := ⟨.sqlNull⟩
+
+def flag : String → SqlBool
+  | "1" => .sqlTrue
+  | "0" => .sqlFalse
+  | "_" => .sqlNull
+  | _ => panic! "invalid SQL boolean"
+
+def render (r : Summary) : String :=
+  String.intercalate ":" [r.scope, toString r.multiplicity, toString r.known,
+    (r.total.map toString).getD "_"]
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid SQL fixture")
+    let rows := run lowered source_matches [⟨key a, flag b⟩, ⟨key c, flag d⟩]
+      [⟨key e, flag f, g, key h⟩, ⟨key i, flag j, k, key l⟩, ⟨key m, flag n, o, key p⟩]
+    IO.println (if rows.isEmpty then "-" else String.intercalate "|" (rows.map render))

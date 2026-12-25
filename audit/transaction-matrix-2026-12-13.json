@@ -1,0 +1,52 @@
+{
+  "ruby": "3.4.13",
+  "runs": [
+    {
+      "postgres_configured": false,
+      "probe_exit": 1,
+      "backends": {
+        "sqlite": {
+          "status": "passed",
+          "classifications": {
+            "success": "committed",
+            "failure": "rolled_back",
+            "partial": "partially_committed",
+            "unknown": "unknown",
+            "retry": "committed"
+          }
+        },
+        "postgresql": {
+          "status": "blocked_external"
+        }
+      },
+      "integration": "1 runs, 16 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "postgres_configured": true,
+      "probe_exit": 0,
+      "backends": {
+        "sqlite": {
+          "status": "passed",
+          "classifications": {
+            "success": "committed",
+            "failure": "rolled_back",
+            "partial": "partially_committed",
+            "unknown": "unknown",
+            "retry": "committed"
+          }
+        },
+        "postgresql": {
+          "status": "passed",
+          "classifications": {
+            "success": "committed",
+            "failure": "rolled_back",
+            "partial": "partially_committed",
+            "unknown": "unknown",
+            "retry": "committed"
+          }
+        }
+      },
+      "integration": "1 runs, 18 assertions, 0 failures, 0 errors, 0 skips"
+    }
+  ]
+}

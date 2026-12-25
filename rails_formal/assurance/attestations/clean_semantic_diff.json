@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/clean/semantic_diff.json",
+  "artifact_sha256": "f1b55cb5c3d7741ed08959baedb0d2f5fb9a55d105666e3655cad40e98dcfe4b",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/clean/semantic_diff.json",
+    "artifact_sha256": "f1b55cb5c3d7741ed08959baedb0d2f5fb9a55d105666e3655cad40e98dcfe4b",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/semantic_diff_test.rb",
+    "commit": "56af99e43c2b85c53cbc719e997aa06738968571",
+    "exit_code": 0,
+    "input": "test/semantic_diff_test.rb",
+    "input_sha256": "b23e67d7d3ffd623f9db65182515b2a30460f0edf42da7dd76be9c644c1d08f3",
+    "dependencies": {
+      "lib/rails_formal/semantic_diff.rb": "f092f57911a8e28b77fae3ef9d8ef792ec1d15995dd8a0778a43b496c5920c6f",
+      "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 42,
+      "assertions": 182,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "+YC4jiJFwROUo3tCv4oSmS549M0LoSV9QwFKzqxNI3ec2x6KzUjaT8a+2VsTU90XF226paEtfw2Gh6RDmlkABA=="
+}

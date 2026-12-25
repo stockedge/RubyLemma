@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_phase1_corpus_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.4",
+  "case_id": "lobsters_defect_02",
+  "reproduction_category": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "executed_at": "2026-12-17T00:51:22Z",
+  "classification": "ConfirmedDefect",
+  "conditions": {
+    "has_independent_spec": true,
+    "source_authenticity_verified": true,
+    "non_empty_search_space": true,
+    "before_violates_spec": true,
+    "after_resolves_same_counterexample": true,
+    "before_normal_control_passes": true,
+    "after_normal_control_passes": true,
+    "generated_regression_fails_before_passes_after": true
+  },
+  "specification": {
+    "spec_id": "SPEC-LOBSTERS-LOGIN-02",
+    "statement": "When @found_user.is_banned? is true, reset_password must set flash.now[:error] containing banned_reason and render :forgot_password without raising NameError.",
+    "target": "LoginController#reset_password"
+  },
+  "upstream_provenance": {
+    "repository": "lobsters/lobsters",
+    "file_path": "app/controllers/login_controller.rb",
+    "before_commit": "d07768a3644937595c85bcfdc7a4d7a4756c5bb9",
+    "after_commit": "6291100b81aba42eedeebada22326ce9eaa5dbe1",
+    "license_spdx_verified": "BSD-3-Clause",
+    "checks": {
+      "before_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_02/upstream/login_controller_before.rb",
+        "expected_sha256": "19b9612d17861a867c6d696f02c0cf026f38983a58e4d813da89dbd9a3a76926",
+        "actual_sha256": "19b9612d17861a867c6d696f02c0cf026f38983a58e4d813da89dbd9a3a76926",
+        "expected_git_blob_sha": "3bde5ea49b3d33d2c49a11ff68f0a3b75df560dc",
+        "actual_git_blob_sha": "3bde5ea49b3d33d2c49a11ff68f0a3b75df560dc"
+      },
+      "after_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_02/upstream/login_controller_after.rb",
+        "expected_sha256": "2742f2680b9df36d210e94ffff164b34dae860bff1664cf24192724bacc55a36",
+        "actual_sha256": "2742f2680b9df36d210e94ffff164b34dae860bff1664cf24192724bacc55a36",
+        "expected_git_blob_sha": "97e5b4cd2f89d7fa679327f9ff595829afddf4f4",
+        "actual_git_blob_sha": "97e5b4cd2f89d7fa679327f9ff595829afddf4f4"
+      }
+    }
+  },
+  "counterexample_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-17T00:51:02Z",
+    "search_space": {
+      "domain": {
+        "type": "record",
+        "fields": {
+          "banned": {
+            "type": "bool"
+          },
+          "reason": {
+            "type": "enum",
+            "values": [
+              "spam",
+              "abuse"
+            ]
+          }
+        }
+      },
+      "seed": 20261217,
+      "boundary_count": 4,
+      "random_trial_count": 2,
+      "unique_inputs_tested": 4
+    },
+    "passed_count": 2,
+    "failure_count": 2,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": {
+        "banned": true,
+        "reason": "spam"
+      },
+      "initial_size_score": 5,
+      "minimized_input": {
+        "banned": true,
+        "reason": "spam"
+      },
+      "minimized_size_score": 5,
+      "shrink_steps": 1,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": {
+        "error": "NameError",
+        "rendered": null,
+        "has_reason": false
+      },
+      "expected": {
+        "error": null,
+        "rendered": "forgot_password",
+        "has_reason": true
+      }
+    },
+    "counterexample_sha256": "1c0d42f9a4ce10301eb415f28ee0ff7a4e83b833c211d9f52de8537b1e65fe85"
+  },
+  "after_fix_verification": {
+    "observed": {
+      "ok": true,
+      "observed": {
+        "error": null,
+        "rendered": "forgot_password",
+        "has_reason": true
+      }
+    },
+    "resolved": true
+  },
+  "normal_control": {
+    "input": {
+      "banned": false,
+      "reason": "none"
+    },
+    "expected": {
+      "error": null,
+      "rendered": "index",
+      "has_reason": false
+    },
+    "before_passed": true,
+    "after_passed": true
+  },
+  "generated_regression_verification": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_regression_verification",
+    "generated_test_sha256": "4f5a4d20ec72c5def93102ea6ed8a1da219c8c712c63c6e3ce4225a65733e860",
+    "before_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_02/upstream/login_controller_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "8f89f505c871e4afb067de60154dce0dead28578a1690f6163e5c55c74e46df3",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "after_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/lobsters_defect_02/upstream/login_controller_after.rb",
+      "exit_code": 0,
+      "passed": true,
+      "stdout_sha256": "786db8f07086af9a9ad039ba7d6bfd13c3864747976f4ee980b6957d881297f8",
+      "stdout_summary": "1 runs, 1 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "fails_before_and_passes_after": true
+  },
+  "assurance_boundary": {
+    "execution_level": "isolated_harness_loading_verbatim_upstream_source",
+    "full_upstream_rails_app_boot": false
+  }
+}

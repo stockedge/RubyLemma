@@ -1,0 +1,4 @@
+((role == 1 || role == 2) && 1 <= amount && amount <= 750 ? 1 : 0)
+((role == 1 || role == 2) && 1 <= amount && amount <= 750 ? amount / 10 + (amount < 375 ? 5 : 3) : 0)
+((role == 1 || role == 2) && 1 <= amount && amount <= 750 && (role == 2 || amount <= 250) ? 1 : 0)
+((role == 1 || role == 2) && 1 <= amount && amount <= 750 && (role == 2 || amount <= 250) ? amount + amount / 10 + (amount < 375 ? 5 : 3) : 0)

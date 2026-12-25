@@ -1,0 +1,512 @@
+{
+  "commit": "f1ca6415aad0cf0d47faceb8d4b338acfe8fede4",
+  "captured_at": "2026-12-13T17:39:26Z",
+  "repository": "stockedge/lean-ruby-transpiler",
+  "same_issue_revisions_as": "audit/github-issues-2026-12-13.json",
+  "issues_total": 143,
+  "criteria_total": 1159,
+  "closed_criteria": 175,
+  "scope": "Recorded file digests and revisions only. Every closure remains subject to independent replay.",
+  "issues": [
+    {
+      "number": 2,
+      "title": "[P0][CI-02] Ruby バージョン行列と RBS/Bundler の互換性を再現可能にする",
+      "revision": "I_kwDOWFSSGM8AAAABmZgifg@2026-12-08T18:38:01Z",
+      "problems": [
+        "missing_or_changed:.github/workflows/lean_action_ci.yml"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "2.C1",
+        "2.C2",
+        "2.C3"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "[P0][CI-04] Actions cache と Lean/Veil のセットアップを修復する",
+      "revision": "I_kwDOWFSSGM8AAAABmZgnBQ@2026-12-09T00:29:55Z",
+      "problems": [
+        "missing_or_changed:.github/workflows/lean_action_ci.yml"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "4.C1",
+        "4.C2",
+        "4.C3",
+        "4.C4"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "[P0][SEM-01] 型付き Policy Expression IR と Lean の正準意味論を確立する",
+      "revision": "I_kwDOWFSSGM8AAAABmZgsBg@2026-12-10T08:13:52Z",
+      "problems": [
+        "missing_or_changed:test/policy_expression_lean_semantics_test.rb",
+        "missing_or_changed:lib/rails_formal/policy_expression_lean_semantics.rb",
+        "missing_or_changed:lib/rails_formal/policy_expression_backends.rb",
+        "missing_or_changed:lib/rails_formal/policy_expression_lean.rb",
+        "missing_or_changed:test/policy_expression_backends_test.rb"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "6.C1",
+        "6.C2",
+        "6.C3",
+        "6.C4"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "[P0][COMP-01] Ruby→Lean の純粋サブセットを端から端まで意味保存的にする",
+      "revision": "I_kwDOWFSSGM8AAAABmZiHAQ@2026-12-08T18:38:10Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "8.C1",
+        "8.C2",
+        "8.C3",
+        "8.C4"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "[P0][COMP-02] Lean→Ruby のコンパイラ証明を frontend・emitter まで接続する",
+      "revision": "I_kwDOWFSSGM8AAAABmZiJAw@2026-12-10T08:13:51Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "9.C1",
+        "9.C2",
+        "9.C3",
+        "9.C4"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "[P1][COMP-04] RubyCore の対応範囲を体系的に拡張し独立意味論を監査する",
+      "revision": "I_kwDOWFSSGM8AAAABmZiN0g@2026-12-10T13:38:35Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "11.C1",
+        "11.C2",
+        "11.C3",
+        "11.C4"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "[P0][EVD-01] RSpec/Minitest の抽出と Matcher の意味保存を検証する",
+      "revision": "I_kwDOWFSSGM8AAAABmZiP_w@2026-12-13T05:38:34Z",
+      "problems": [
+        "missing_or_changed:Rails/RSpecMatcherSemantics.lean",
+        "stale_revision"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "12.C1",
+        "12.C2",
+        "12.C3",
+        "12.C4"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "[P1][EVD-03] 実行時観測の健全性と非干渉性を検証する",
+      "revision": "I_kwDOWFSSGM8AAAABmZiVyw@2026-12-10T11:26:59Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "14.C1",
+        "14.C2",
+        "14.C3",
+        "14.C4"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "[P1][REF-01] Effect IR への Rails 操作 lowering と実行意味を接続する",
+      "revision": "I_kwDOWFSSGM8AAAABmZiX2Q@2026-12-10T11:27:01Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "15.C1",
+        "15.C2",
+        "15.C3",
+        "15.C4"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "[P1][REF-02] Active Record・SQL の関係意味論とドメイン抽象化を接続する",
+      "revision": "I_kwDOWFSSGM8AAAABmZianw@2026-12-10T13:38:33Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "16.C1",
+        "16.C2",
+        "16.C3",
+        "16.C4"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "[P2][REF-04] 並行処理・DB分離レベル・ロックの refinement を拡張する",
+      "revision": "I_kwDOWFSSGM8AAAABmZifkw@2026-12-10T13:38:33Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "18.C1",
+        "18.C2",
+        "18.C3",
+        "18.C4"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "[P2][REF-05] Rails→Quint の抽象化を property 単位で証明する",
+      "revision": "I_kwDOWFSSGM8AAAABmZiiRg@2026-12-10T06:47:17Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "19.C1",
+        "19.C2",
+        "19.C3",
+        "19.C4"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "[P1][DEP-01] Gem・外部APIの契約レジストリと effect frame を一般化",
+      "revision": "I_kwDOWFSSGM8AAAABmZj4Jg@2026-12-10T08:14:04Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "20.C1",
+        "20.C2",
+        "20.C3",
+        "20.C4"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "[P2][DEP-02] C/Rust製Gemの契約を言語固有の形式検証器と接続",
+      "revision": "I_kwDOWFSSGM8AAAABmZj63A@2026-12-12T09:11:26Z",
+      "problems": [
+        "missing_or_changed:lib/rails_formal/assurance.rb",
+        "missing_or_changed:lib/rails_formal/proof_carrying.rb",
+        "missing_or_changed:test/g_gate_old_commit_repro_test.rb",
+        "missing_or_changed:test/proof_composition_test.rb",
+        "missing_or_changed:lakefile.toml",
+        "missing_or_changed:lib/rails_formal/assurance_sync.rb",
+        "missing_or_changed:lib/rails_formal/assurance_ledger.rb",
+        "missing_or_changed:rails_formal/assurance/g4_review.json"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "21.C1",
+        "21.C2",
+        "21.C3",
+        "21.C4",
+        "21.R1",
+        "21.R2",
+        "21.R3",
+        "21.R4",
+        "21.R5",
+        "21.G1",
+        "21.G2",
+        "21.G3",
+        "21.G4",
+        "21.G5"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "[P1][SYN-02] 機械合成を意味コスト・SyGuS・仮説空間管理へ拡張",
+      "revision": "I_kwDOWFSSGM8AAAABmZj_bw@2026-12-11T05:14:04Z",
+      "problems": [
+        "missing_or_changed:lib/rails_formal/semantic_diff.rb",
+        "missing_or_changed:lib/rails_formal/proof_carrying.rb"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "23.C1",
+        "23.C2",
+        "23.C3",
+        "23.C4"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "[P0][SYN-03] SMT反例探索からRails具体化・再観測まで閉ループ化",
+      "revision": "I_kwDOWFSSGM8AAAABmZkCHw@2026-12-10T11:27:06Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "24.C1",
+        "24.C2",
+        "24.C3",
+        "24.C4"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "[P1][SYN-04] 介入実験を自動実行し代理変数と条件相互作用を識別",
+      "revision": "I_kwDOWFSSGM8AAAABmZkE7w@2026-12-10T11:27:08Z",
+      "problems": [],
+      "closure_verified": false,
+      "criteria": [
+        "25.C1",
+        "25.C2",
+        "25.C3",
+        "25.C4"
+      ]
+    },
+    {
+      "number": 31,
+      "title": "[P1][SPEC-03] Veil UPDRを実業務モデルの補助不変条件合成に統合",
+      "revision": "I_kwDOWFSSGM8AAAABmZkTIQ@2026-12-12T09:11:30Z",
+      "problems": [
+        "missing_or_changed:lib/rails_formal/semantic_diff.rb",
+        "missing_or_changed:lib/rails_formal/proof_carrying.rb",
+        "missing_or_changed:lib/rails_formal/assurance.rb",
+        "missing_or_changed:test/g_gate_old_commit_repro_test.rb",
+        "missing_or_changed:test/proof_composition_test.rb",
+        "missing_or_changed:lakefile.toml",
+        "missing_or_changed:lib/rails_formal/assurance_sync.rb",
+        "missing_or_changed:lib/rails_formal/assurance_ledger.rb",
+        "missing_or_changed:rails_formal/assurance/g4_review.json"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "31.C1",
+        "31.C2",
+        "31.C3",
+        "31.C4",
+        "31.R1",
+        "31.R2",
+        "31.R3",
+        "31.R4",
+        "31.R5",
+        "31.G1",
+        "31.G2",
+        "31.G3",
+        "31.G4",
+        "31.G5"
+      ]
+    },
+    {
+      "number": 34,
+      "title": "[P0][TEST-02] 形式仕様からRuby/RSpec Property-Based Testingを自動生成する",
+      "revision": "I_kwDOWFSSGM8AAAABmZmWBg@2026-12-12T14:43:35Z",
+      "problems": [
+        "missing_or_changed:rails_formal/assurance/runs/local/verification_portfolio.json",
+        "missing_or_changed:lib/rails_formal/semantic_diff.rb",
+        "missing_or_changed:lib/rails_formal/proof_carrying.rb",
+        "missing_or_changed:lib/rails_formal/assurance.rb",
+        "missing_or_changed:test/g_gate_old_commit_repro_test.rb",
+        "missing_or_changed:test/proof_composition_test.rb",
+        "missing_or_changed:lakefile.toml",
+        "missing_or_changed:rails_formal/assurance/runs/clean/verification_portfolio.json",
+        "missing_or_changed:lib/rails_formal/assurance_sync.rb",
+        "missing_or_changed:lib/rails_formal/assurance_ledger.rb",
+        "missing_or_changed:rails_formal/assurance/g4_review_34.json"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "34.C1",
+        "34.C2",
+        "34.C3",
+        "34.C4",
+        "34.R1",
+        "34.R2",
+        "34.R3",
+        "34.R4",
+        "34.R5",
+        "34.G1",
+        "34.G2",
+        "34.G3",
+        "34.G4",
+        "34.G5"
+      ]
+    },
+    {
+      "number": 35,
+      "title": "[P1][TEST-03] stateful PBTとQuintモデルベーステストを統合する",
+      "revision": "I_kwDOWFSSGM8AAAABmZmY8g@2026-12-12T09:11:34Z",
+      "problems": [
+        "missing_or_changed:lib/rails_formal/semantic_diff.rb",
+        "missing_or_changed:lib/rails_formal/proof_carrying.rb",
+        "missing_or_changed:lib/rails_formal/assurance.rb",
+        "missing_or_changed:test/g_gate_old_commit_repro_test.rb",
+        "missing_or_changed:test/proof_composition_test.rb",
+        "missing_or_changed:lakefile.toml",
+        "missing_or_changed:rails_formal/assurance/runs/clean/stateful_harness.json",
+        "missing_or_changed:rails_formal/assurance/runs/clean/replay_quint_trace.json",
+        "missing_or_changed:lib/rails_formal/assurance_sync.rb",
+        "missing_or_changed:lib/rails_formal/assurance_ledger.rb",
+        "missing_or_changed:rails_formal/assurance/g4_review.json"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "35.C1",
+        "35.C2",
+        "35.C3",
+        "35.C4",
+        "35.R1",
+        "35.R2",
+        "35.R3",
+        "35.R4",
+        "35.R5",
+        "35.G1",
+        "35.G2",
+        "35.G3",
+        "35.G4",
+        "35.G5"
+      ]
+    },
+    {
+      "number": 49,
+      "title": "[P2][ARCH-01] 共通IR・検証器・コンパイラを疎結合化しエンドツーエンド証明を合成する",
+      "revision": "I_kwDOWFSSGM8AAAABmZnEBw@2026-12-12T09:11:38Z",
+      "problems": [
+        "missing_or_changed:test/proof_composition_test.rb",
+        "missing_or_changed:rails_formal/proof_composition.json",
+        "missing_or_changed:test/verify_proofs.lean",
+        "missing_or_changed:lib/rails_formal/architecture.rb",
+        "missing_or_changed:lib/rails_formal/proof_composition.rb",
+        "missing_or_changed:lib/rails_formal/assurance.rb",
+        "missing_or_changed:lib/rails_formal/proof_carrying.rb",
+        "missing_or_changed:test/g_gate_old_commit_repro_test.rb",
+        "missing_or_changed:lakefile.toml",
+        "missing_or_changed:rails_formal/assurance/runs/clean/proof_composition.json",
+        "missing_or_changed:lib/rails_formal/assurance_sync.rb",
+        "missing_or_changed:lib/rails_formal/assurance_ledger.rb",
+        "missing_or_changed:rails_formal/assurance/g4_review.json"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "49.C1",
+        "49.C2",
+        "49.C3",
+        "49.C4",
+        "49.R1",
+        "49.R2",
+        "49.R3",
+        "49.R4",
+        "49.R5",
+        "49.G1",
+        "49.G2",
+        "49.G3",
+        "49.G4",
+        "49.G5"
+      ]
+    },
+    {
+      "number": 54,
+      "title": "[P0][review] PBT: 全入力が事前条件で棄却されても passed になる",
+      "revision": "I_kwDOWFSSGM8AAAABmnrONA@2026-12-12T09:11:42Z",
+      "problems": [
+        "missing_or_changed:rails_formal/assurance/sync_gate.md",
+        "missing_or_changed:lib/rails_formal/semantic_diff.rb",
+        "missing_or_changed:lib/rails_formal/proof_carrying.rb",
+        "missing_or_changed:rails_formal/assurance/runs/local/verification_portfolio.json",
+        "missing_or_changed:lib/rails_formal/assurance.rb",
+        "missing_or_changed:test/g_gate_old_commit_repro_test.rb",
+        "missing_or_changed:test/proof_composition_test.rb",
+        "missing_or_changed:lakefile.toml",
+        "missing_or_changed:rails_formal/assurance/runs/clean/verification_portfolio.json",
+        "missing_or_changed:lib/rails_formal/assurance_sync.rb",
+        "missing_or_changed:lib/rails_formal/assurance_ledger.rb",
+        "missing_or_changed:rails_formal/assurance/g4_review.json"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "54.C1",
+        "54.C2",
+        "54.C3",
+        "54.C4",
+        "54.R1",
+        "54.R2",
+        "54.R3",
+        "54.R4",
+        "54.R5",
+        "54.G1",
+        "54.G2",
+        "54.G3",
+        "54.G4",
+        "54.G5"
+      ]
+    },
+    {
+      "number": 60,
+      "title": "[P1][review] Native dependency: バージョン・契約・証明の関連がなくても S4 になる",
+      "revision": "I_kwDOWFSSGM8AAAABmnrWzQ@2026-12-12T09:11:45Z",
+      "problems": [
+        "missing_or_changed:rails_formal/assurance/sync_gate.md",
+        "missing_or_changed:lib/rails_formal/assurance.rb",
+        "missing_or_changed:lib/rails_formal/proof_carrying.rb",
+        "missing_or_changed:test/g_gate_old_commit_repro_test.rb",
+        "missing_or_changed:test/proof_composition_test.rb",
+        "missing_or_changed:lakefile.toml",
+        "missing_or_changed:lib/rails_formal/assurance_sync.rb",
+        "missing_or_changed:lib/rails_formal/assurance_ledger.rb",
+        "missing_or_changed:rails_formal/assurance/g4_review.json"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "60.C1",
+        "60.C2",
+        "60.C3",
+        "60.C4",
+        "60.R1",
+        "60.R2",
+        "60.R3",
+        "60.R4",
+        "60.R5",
+        "60.G1",
+        "60.G2",
+        "60.G3",
+        "60.G4",
+        "60.G5"
+      ]
+    },
+    {
+      "number": 63,
+      "title": "[P1][review] PBT shrink: ドメイン外へ縮約し、縮約後の結果が元の入力のままになる",
+      "revision": "I_kwDOWFSSGM8AAAABmnrbNA@2026-12-12T09:11:50Z",
+      "problems": [
+        "missing_or_changed:rails_formal/assurance/sync_gate.md",
+        "missing_or_changed:lib/rails_formal/semantic_diff.rb",
+        "missing_or_changed:lib/rails_formal/proof_carrying.rb",
+        "missing_or_changed:lib/rails_formal/assurance.rb",
+        "missing_or_changed:test/g_gate_old_commit_repro_test.rb",
+        "missing_or_changed:test/proof_composition_test.rb",
+        "missing_or_changed:lakefile.toml",
+        "missing_or_changed:rails_formal/assurance/runs/clean/stateful_harness.json",
+        "missing_or_changed:rails_formal/assurance/runs/clean/verification_portfolio.json",
+        "missing_or_changed:lib/rails_formal/assurance_sync.rb",
+        "missing_or_changed:lib/rails_formal/assurance_ledger.rb",
+        "missing_or_changed:rails_formal/assurance/g4_review.json"
+      ],
+      "closure_verified": false,
+      "criteria": [
+        "63.C1",
+        "63.C2",
+        "63.C3",
+        "63.C4",
+        "63.R1",
+        "63.R2",
+        "63.R3",
+        "63.R4",
+        "63.R5",
+        "63.G1",
+        "63.G2",
+        "63.G3",
+        "63.G4",
+        "63.G5"
+      ]
+    }
+  ]
+}

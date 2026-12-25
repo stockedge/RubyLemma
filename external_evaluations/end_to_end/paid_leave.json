@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_bounded_end_to_end",
+  "chain_id": "paid_leave_ruby_import",
+  "claim": {
+    "id": "paid-leave-calculation-safety",
+    "property": "Remaining leave is non-negative and at most total; carryover is at most the cap and unused days; a permitted request does not exceed the remaining balance.",
+    "boundary": "Imported Int semantics and the recorded input vectors; CRuby integer/encoding behavior outside the importer is not proved."
+  },
+  "status": "bounded_with_contracts",
+  "runtime": {
+    "status": "equivalent",
+    "vectors_checked": 13,
+    "preconditions_checked": 3,
+    "mismatches": [],
+    "precondition_failures": [],
+    "path_count": 2
+  },
+  "lean": {
+    "status": "passed",
+    "checks": [
+      {
+        "status": "passed",
+        "exit_status": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "PaidLeaveProofs.lean"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_error": null,
+        "file": "ImportedExamples/PaidLeaveProofs.lean",
+        "sha256": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad"
+      },
+      {
+        "status": "passed",
+        "exit_status": 0,
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "vectors.lean"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_error": null,
+        "kind": "generated_vectors",
+        "proved": 13,
+        "vector_ids": [
+          "rem-1",
+          "rem-2",
+          "rem-3",
+          "carry-1",
+          "carry-2",
+          "carry-3",
+          "carry-4",
+          "request-1",
+          "request-2",
+          "request-3",
+          "request-4",
+          "balance-1",
+          "balance-2"
+        ]
+      }
+    ],
+    "vectors_proved": 13,
+    "files_checked": 1
+  },
+  "paths": {
+    "compiler_free": {
+      "role": "original Ruby source executed directly",
+      "boundary": "No compiler or runtime guard: Ruby receives its normal Integer/Bool arguments.",
+      "status": "ok",
+      "theorem_links": {
+        "required": [],
+        "missing": [],
+        "header_linked": true
+      },
+      "artifact": "import_examples/paid_leave.rb",
+      "harness": "test/fixtures/evaluation/bidirectional/harness_paid_leave_source.rb"
+    },
+    "compiler_backed": {
+      "role": "Lean-authored core emitted to Ruby by lean_ruby",
+      "boundary": "Generated Ruby + LeanRuntime nat!/Data guards; runtime version is checked by the generated file.",
+      "status": "ok",
+      "theorem_links": {
+        "required": [
+          "Examples.PaidLeave.remainingLeave_le_total",
+          "Examples.PaidLeave.remainingLeave_zero_when_exceeded",
+          "Examples.PaidLeave.carryoverDays_le_cap",
+          "Examples.PaidLeave.carryoverDays_le_unused",
+          "Examples.PaidLeave.approved_never_exceeds_total",
+          "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard"
+        ],
+        "missing": [],
+        "unlisted_in_generated_header": [],
+        "lean_source": "Examples/PaidLeave.lean",
+        "header_linked": true
+      },
+      "artifact": "rails_example/app/verified/paid_leave.rb",
+      "harness": "test/fixtures/evaluation/bidirectional/harness_paid_leave_generated.rb"
+    }
+  },
+  "compiler_free": {
+    "role": "original Ruby source executed directly",
+    "boundary": "No compiler or runtime guard: Ruby receives its normal Integer/Bool arguments.",
+    "status": "ok",
+    "theorem_links": {
+      "required": [],
+      "missing": [],
+      "header_linked": true
+    },
+    "artifact": "import_examples/paid_leave.rb",
+    "harness": "test/fixtures/evaluation/bidirectional/harness_paid_leave_source.rb"
+  },
+  "compiler_backed": {
+    "role": "Lean-authored core emitted to Ruby by lean_ruby",
+    "boundary": "Generated Ruby + LeanRuntime nat!/Data guards; runtime version is checked by the generated file.",
+    "status": "ok",
+    "theorem_links": {
+      "required": [
+        "Examples.PaidLeave.remainingLeave_le_total",
+        "Examples.PaidLeave.remainingLeave_zero_when_exceeded",
+        "Examples.PaidLeave.carryoverDays_le_cap",
+        "Examples.PaidLeave.carryoverDays_le_unused",
+        "Examples.PaidLeave.approved_never_exceeds_total",
+        "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard"
+      ],
+      "missing": [],
+      "unlisted_in_generated_header": [],
+      "lean_source": "Examples/PaidLeave.lean",
+      "header_linked": true
+    },
+    "artifact": "rails_example/app/verified/paid_leave.rb",
+    "harness": "test/fixtures/evaluation/bidirectional/harness_paid_leave_generated.rb"
+  },
+  "assurance": {
+    "compiler_free": "differential execution of the original source on the recorded vectors",
+    "compiler_backed": "kernel-checked reduced theorems plus tested printer/runtime",
+    "comparison": "same reduced spec and vectors; only the compiler-backed path adds kernel-checked claims"
+  },
+  "segments": [
+    {
+      "id": "ruby-to-lean-import",
+      "from": "ruby_source",
+      "to": "imported_lean",
+      "theorem": "LeanRuby.RubyImport.imported_sound",
+      "theorem_declared": true,
+      "theorem_missing": false,
+      "evidence": [
+        {
+          "path": "LeanRuby/RubyImport/LiftProofs.lean",
+          "exists": true,
+          "sha256": "12b02d5b46118fc129e29949463883e05324fb1127fdef88155fed3e868d2b94",
+          "sha256_lf": "12b02d5b46118fc129e29949463883e05324fb1127fdef88155fed3e868d2b94",
+          "pin": null,
+          "stale": null
+        },
+        {
+          "path": "ImportedExamples/PaidLeave.lean",
+          "exists": true,
+          "sha256": "f599fbe0734a4926312df3ed73b054035005707b3b9ca449a879599bb838dea9",
+          "sha256_lf": "f599fbe0734a4926312df3ed73b054035005707b3b9ca449a879599bb838dea9",
+          "pin": null,
+          "stale": null
+        }
+      ],
+      "assumptions": [
+        {
+          "kind": "tested",
+          "text": "The Prism/RBS parser emits the IR and is tested by import_ruby_test.rb, not proved.",
+          "discharged": false
+        }
+      ],
+      "kernel_replay": null,
+      "kernel_replay_verified": false,
+      "status": "conditional"
+    },
+    {
+      "id": "imported-lean-safety",
+      "from": "imported_lean",
+      "to": "formal_spec",
+      "theorem": "PaidLeave.can_request_within_balance",
+      "theorem_declared": true,
+      "theorem_missing": false,
+      "evidence": [
+        {
+          "path": "ImportedExamples/PaidLeaveProofs.lean",
+          "exists": true,
+          "sha256": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad",
+          "sha256_lf": "c08ae022e0e3bec7116593a3bcee3e4f47a8c551cca11fada3bb89b9a9080cad",
+          "pin": null,
+          "stale": null
+        }
+      ],
+      "assumptions": [
+        {
+          "kind": "proved",
+          "text": "The Lean build checks the imported definitions and the business-safety theorems.",
+          "discharged": true
+        }
+      ],
+      "kernel_replay": null,
+      "kernel_replay_verified": false,
+      "status": "declaration_linked"
+    },
+    {
+      "id": "ruby-runtime-boundary",
+      "from": "formal_spec",
+      "to": "implementation_observation",
+      "theorem": null,
+      "theorem_declared": true,
+      "theorem_missing": null,
+      "evidence": [
+        {
+          "path": "test/fixtures/evaluation/bidirectional/paid_leave.json",
+          "exists": true,
+          "sha256": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+          "sha256_lf": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+          "pin": null,
+          "stale": null
+        }
+      ],
+      "assumptions": [
+        {
+          "kind": "tested",
+          "text": "The reduced spec vectors execute the original Ruby and, where applicable, the generated Ruby.",
+          "discharged": false
+        },
+        {
+          "kind": "unverifiable",
+          "text": "Arbitrary CRuby values, encodings, and resource limits outside the importer subset are not modeled.",
+          "discharged": false
+        }
+      ],
+      "kernel_replay": null,
+      "kernel_replay_verified": false,
+      "status": "conditional"
+    }
+  ],
+  "unproved_assumptions": [
+    {
+      "segment": "ruby-to-lean-import",
+      "kind": "tested",
+      "text": "The Prism/RBS parser emits the IR and is tested by import_ruby_test.rb, not proved."
+    },
+    {
+      "segment": "ruby-runtime-boundary",
+      "kind": "tested",
+      "text": "The reduced spec vectors execute the original Ruby and, where applicable, the generated Ruby."
+    },
+    {
+      "segment": "ruby-runtime-boundary",
+      "kind": "unverifiable",
+      "text": "Arbitrary CRuby values, encodings, and resource limits outside the importer subset are not modeled."
+    }
+  ],
+  "unsupported": [
+    "loops, recursion, exceptions, mutable receiver state, and unmodeled stdlib behavior",
+    "arbitrary CRuby integer/encoding/resource semantics outside the imported subset",
+    "Rails controllers, ActiveRecord, and database behavior",
+    "Pure paid-leave calculation imported from Ruby; the Ruby parser/frontend and the absence of a runtime equivalence proof remain boundaries."
+  ],
+  "problems": [],
+  "new_kernel_theorem": false,
+  "notes": [
+    "The chain composes existing theorem declarations and their assumptions; this report is not a new end-to-end theorem.",
+    "A declared theorem name is linked, not re-proved here; test/verify_proofs.lean remains the axiom gate.",
+    "The compiler-free path can refute recorded values but does not prove the safety property."
+  ],
+  "spec": "test/fixtures/evaluation/bidirectional/paid_leave.json"
+}

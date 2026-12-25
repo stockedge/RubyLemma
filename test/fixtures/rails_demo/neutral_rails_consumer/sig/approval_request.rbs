@@ -1,0 +1,11 @@
+class ApprovalRequest
+  attr_reader id: Integer
+  attr_reader tenant_key: String
+  attr_reader requester_id: Integer
+  attr_reader amount: Integer
+  attr_reader status: String
+  attr_reader approved_by_id: Integer?
+
+  def pending?: () -> bool
+  def approved?: () -> bool
+end

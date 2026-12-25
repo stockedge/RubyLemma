@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "contract_version": "ml50.extraction.adapter.v1",
+  "framework": "aspnet",
+  "language": "csharp",
+  "adapter_version": "1.0.0",
+  "detection": {
+    "markers": ["AspNetApp.csproj", "Program.cs"],
+    "source_globs": ["Controllers/**/*.cs", "Models/**/*.cs", "Program.cs"]
+  },
+  "source_roles": [
+    { "glob": "Controllers/**/*.cs", "role": "controller" },
+    { "glob": "Models/**/*.cs", "role": "model" },
+    { "glob": "Program.cs", "role": "config" }
+  ],
+  "dependency_files": ["AspNetApp.csproj"],
+  "dependency_contract": {
+    "contract_id": "aspnet.dependencies.opaque.v1",
+    "reason": "NuGet package references and the ASP.NET shared framework are treated as an opaque frame bound by the project-file digest.",
+    "mode": "digest_pinned_opaque"
+  },
+  "rules": [
+    {
+      "id": "aspnet.validation.range",
+      "kind": "input_validation",
+      "regex": "\\[Range\\((\\d+),\\s*(\\d+)\\)\\]\\s*public\\s+int\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\{",
+      "expression": "${3} >= ${1} and ${3} <= ${2}",
+      "confidence": 0.95,
+      "unknowns": []
+    },
+    {
+      "id": "aspnet.guard.positive_days",
+      "kind": "input_validation",
+      "regex": "^\\s*if\\s*\\(\\s*([A-Za-z_][A-Za-z0-9_.]*)\\s*<=\\s*(\\d+)\\s*\\)",
+      "expression": "${1} > ${2}",
+      "confidence": 0.9,
+      "unknowns": []
+    },
+    {
+      "id": "aspnet.routes.approve_endpoint",
+      "kind": "endpoint_contract",
+      "regex": "\\[HttpPost\\(\\s*[\"']([^\"']+)[\"']\\s*\\)\\]",
+      "expression": "endpoint ${1}",
+      "confidence": 0.95,
+      "unknowns": []
+    }
+  ],
+  "unmodeled_markers": [
+    { "construct": "raw_sql", "regex": "FromSqlRaw|ExecuteSqlRaw|\\.Database\\." },
+    { "construct": "unit_of_work", "regex": "SaveChanges(?:Async)?" },
+    { "construct": "filter", "regex": "\\[Authorize" },
+    { "construct": "background_task", "regex": "IHostedService|BackgroundService" }
+  ],
+  "contracts": [],
+  "provenance": {
+    "neutral_fixture": true,
+    "license": "MIT",
+    "origin": "authored for the ML50 neutral fixture set"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_gap_125_evidence",
+  "issue_id": 125,
+  "parent_issue_id": 85,
+  "work_ids": [
+    "GAP.125.1",
+    "GAP.125.2"
+  ],
+  "commit": "034063c6b984f4a764b52f149c7088397520c8a6",
+  "base_commit": "034063c6b984f4a764b52f149c7088397520c8a6",
+  "status": "verified_locally_pending_clean_checkout_and_independent_review",
+  "shared_files_modified": {
+    "value": false
+  },
+  "criteria": {
+    "GAP.125.1": {
+      "work_id": "GAP.125.1",
+      "status": "verified_locally_pending_independent_review"
+    },
+    "GAP.125.2": {
+      "work_id": "GAP.125.2",
+      "status": "verified_locally_pending_independent_review"
+    }
+  },
+  "commands": [
+    {
+      "id": "gap_125_test",
+      "command": "ruby -w test/gap_125_ruby_coverage_test.rb",
+      "status": "passed",
+      "exit_code": 0
+    }
+  ],
+  "input_artifact_hashes": {
+    "status": "computed",
+    "files": {
+      "lib/rails_formal/gap_125_ruby_coverage.rb": "9e15fe4bd07ee995936abdb2ebcd95c27b3077954914260369afacc40750a8f5",
+      "tools/gap_125_ruby_coverage.rb": "3a43556de96216034861b54db568c031f8970b42e7a77017f2657bb04c2905ac",
+      "test/gap_125_ruby_coverage_test.rb": "e02abb5f4aaae277367fd9606552470ad641eafc0bf420561c434f4317bcdd37"
+    }
+  },
+  "output_artifact_hashes": {
+    "status": "computed",
+    "files": {
+      "lib/rails_formal/gap_125_ruby_coverage.rb": "9e15fe4bd07ee995936abdb2ebcd95c27b3077954914260369afacc40750a8f5",
+      "tools/gap_125_ruby_coverage.rb": "3a43556de96216034861b54db568c031f8970b42e7a77017f2657bb04c2905ac",
+      "test/gap_125_ruby_coverage_test.rb": "e02abb5f4aaae277367fd9606552470ad641eafc0bf420561c434f4317bcdd37"
+    }
+  },
+  "test_counts": {
+    "status": "passed",
+    "runs": 13,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  }
+}

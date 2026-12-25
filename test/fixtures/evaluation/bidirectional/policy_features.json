@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "spec_id": "policy-features-reduced-spec",
+  "claim": {
+    "id": "policy-features-parking-rules",
+    "property": "A stay of up to fifteen minutes is free, charging is only allowed in a surcharged bay, and a usable voucher excludes overstaying.",
+    "scope": "Pure RBS-typed Ruby parking helpers imported to Lean; records supplied as pure inputs, no ActiveRecord or controller."
+  },
+  "reduced_spec": {
+    "id": "policy-features-reduced",
+    "properties": [
+      { "id": "grace-period", "theorem": "EvaluationPolicyFeatures.grace_period_is_free" },
+      { "id": "charging-bay", "theorem": "EvaluationPolicyFeatures.charging_is_surcharged" },
+      { "id": "voucher-overstay", "theorem": "EvaluationPolicyFeatures.voucher_excludes_overstay" }
+    ]
+  },
+  "paths": {
+    "compiler_free": {
+      "role": "original Ruby parking helpers executed directly",
+      "artifact": "import_examples/policy_features.rb",
+      "sha256": "a399615a614471024fb6b036bb460e4b39e9c5911489f95c77876502a7d60e37",
+      "harness": "test/fixtures/evaluation/bidirectional/harness_policy_features.rb",
+      "harness_sha256": "29349a00e80059b049d8b3ce7768ca6746058ef0f28e429c32ab6eabc30d3a8b",
+      "boundary": "Ruby receives Symbols and plain records; no generated boundary guards are involved."
+    }
+  },
+  "vectors": [
+    {"id":"grace-edge","method":"stay_fee_cents","minutes":15,"bay":"oversize","expected":0, "lean_expr": "stay_fee_cents { minutes := 15, vehicle := none, voucher := none } (some .oversize)", "expected_lean": "0" },
+    {"id":"first-hour","method":"stay_fee_cents","minutes":16,"bay":"compact","expected":200, "lean_expr": "stay_fee_cents { minutes := 16, vehicle := none, voucher := none } (some .compact)", "expected_lean": "200" },
+    {"id":"second-hour","method":"stay_fee_cents","minutes":61,"bay":"charging","expected":600, "lean_expr": "stay_fee_cents { minutes := 61, vehicle := none, voucher := none } (some .charging)", "expected_lean": "600" },
+    {"id":"charge-electric","method":"may_charge","fuel":"electric","bay":"charging","expected":true, "lean_expr": "may_charge { minutes := 30, vehicle := some { plate := none, fuel := some \"electric\" }, voucher := none } (some .charging)", "expected_lean": "true" },
+    {"id":"charge-wrong-bay","method":"may_charge","fuel":"electric","bay":"compact","expected":false, "lean_expr": "may_charge { minutes := 30, vehicle := some { plate := none, fuel := some \"electric\" }, voucher := none } (some .compact)", "expected_lean": "false" },
+    {"id":"charge-diesel","method":"may_charge","fuel":"diesel","bay":"charging","expected":false, "lean_expr": "may_charge { minutes := 30, vehicle := some { plate := none, fuel := some \"diesel\" }, voucher := none } (some .charging)", "expected_lean": "false" },
+    {"id":"overstay-day","method":"overstayed","minutes":1441,"voucher":false,"expected":true, "lean_expr": "overstayed { minutes := 1441, vehicle := none, voucher := none }", "expected_lean": "true" },
+    {"id":"overstay-edge","method":"overstayed","minutes":1440,"voucher":false,"expected":false, "lean_expr": "overstayed { minutes := 1440, vehicle := none, voucher := none }", "expected_lean": "false" },
+    {"id":"overstay-voucher","method":"overstayed","minutes":2000,"voucher":true,"expected":false, "lean_expr": "overstayed { minutes := 2000, vehicle := none, voucher := some { redeemed := none } }", "expected_lean": "false" }
+  ],
+  "lean": {
+    "imports": ["ImportedExamples.PolicyFeatures"],
+    "opens": ["PolicyFeatures"],
+    "files": ["test/fixtures/evaluation/bidirectional/PolicyFeaturesBusinessSpec.lean"]
+  },
+  "guarantee_scope": {
+    "transformations": [
+      { "id": "ruby-to-lean-import", "status": "tested", "theorem": "LeanRuby.RubyImport.imported_sound", "scope": "RBS-typed pure helpers; the Prism/RBS frontend is tested, not proved." },
+      { "id": "reduced-business-proof", "status": "proved", "theorem": "EvaluationPolicyFeatures.charging_is_surcharged", "scope": "The reduced parking properties are proved over the imported definitions." }
+    ],
+    "runtime": [
+      { "id": "ruby-vector-execution", "status": "tested", "scope": "The original Ruby is executed on the recorded vectors; no Lean runtime is linked in this path." }
+    ],
+    "dependency_contracts": [
+      { "id": "rbs-shapes", "status": "tested", "scope": "Ticket/Vehicle/Voucher fields are pure inputs; the RBS reader fixes their shapes." },
+      { "id": "activerecord", "status": "unverifiable", "scope": "ActiveRecord attribute reads and optional association semantics are replaced by explicit inputs in this core." }
+    ],
+    "unsupported": [
+      "dynamic method overrides and metaprogramming",
+      "Rails controllers, callbacks, and database reads",
+      "arbitrary Ruby mutation and exceptions"
+    ]
+  },
+  "comparison": {
+    "comprehension": { "status": "not_measured", "note": "External comprehension study." },
+    "assurance_strength": [
+      { "approach": "compiler_free", "level": "S2", "basis": "Runtime vectors over the original Ruby." },
+      { "approach": "compiler_backed", "level": "S3", "basis": "Imported definitions plus kernel-checked reduced spec; frontend remains tested." }
+    ],
+    "defect_detection": {
+      "compiler_free": { "status": "not_measured", "basis": "Recorded vectors only." },
+      "compiler_backed": { "status": "not_measured", "basis": "General model refutation is available; mutation study is external." }
+    }
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_extraction_equivalence_plan",
+  "plan_version": "1.0.0",
+  "description": "Hand-authored W-RF03.3 verification plan for the neutral extraction candidates. It binds candidate expressions to Lean theorem statements, an independent Ruby oracle, intended-change mutations, outside-domain cases, Quint trace/replay, and isolated real Rails replay scenarios.",
+  "independent_contract": "formal/extraction_contract.json",
+  "independent_oracle": "formal/independent_oracle.rb",
+  "lean": {
+    "module": "Rails.ExtractionEquivalence",
+    "oracle_script": "test/extraction_equivalence_oracle.lean",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "quint": {
+    "model_path": "formal/extraction_equivalence.qnt",
+    "seed": "0x0",
+    "max_steps": 48,
+    "max_samples": 400
+  },
+  "rails": {
+    "scaffold_dir": "formal/rails_scaffold",
+    "gemfile": "rails_example/Gemfile"
+  },
+  "candidates": [
+    {
+      "function_name": "leave_authorized",
+      "rule_id": "RF-RULE-AUTH-001",
+      "source_expression": "actor.role == \"manager\" && actor.department == owner.department",
+      "oracle_function": "leave_authorized",
+      "lean_source_definition": "sourceAuthorize",
+      "lean_extracted_definition": "extractedAuthorize",
+      "proof_scope": "Conditional refinement under the declared non-nil typed Actor/Owner record assumption, plus exhaustive equality and true-count proof on the 36-row independent finite domain and the contract boundary rows.",
+      "theorems": [
+        {
+          "name": "authorize_refinement_eq",
+          "kind": "conditional_refinement_equivalence",
+          "type": "(actor : Actor) -> (owner : Owner) -> sourceAuthorize actor owner = extractedAuthorize actor.role actor.department owner.department"
+        },
+        {
+          "name": "authorization_domain_equivalent",
+          "kind": "finite_domain_equivalence",
+          "type": "authDomain.all (fun (role, actorDepartment, ownerDepartment) => sourceAuthorize ⟨role, actorDepartment⟩ ⟨ownerDepartment⟩ == extractedAuthorize role actorDepartment ownerDepartment) = true"
+        },
+        {
+          "name": "authorization_domain_true_count",
+          "kind": "independent_expected_count",
+          "type": "(authDomain.filter (fun (role, actorDepartment, ownerDepartment) => extractedAuthorize role actorDepartment ownerDepartment)).length = 3"
+        },
+        {
+          "name": "authorization_boundary_rows",
+          "kind": "independent_boundary_rows",
+          "type": "extractedAuthorize \"manager\" \"sales\" \"sales\" = true ∧ extractedAuthorize \"manager\" \"sales\" \"ops\" = false ∧ extractedAuthorize \"member\" \"sales\" \"sales\" = false ∧ extractedAuthorize \"admin\" \"ops\" \"ops\" = false"
+        },
+        {
+          "name": "authorization_semantic_change_not_equivalent",
+          "kind": "intended_change_distinguishable",
+          "type": "∃ actor : Actor, ∃ owner : Owner, extractedAuthorize actor.role actor.department owner.department ≠ mutatedAuthorizeWithoutRole actor owner"
+        }
+      ],
+      "unproved_boundaries": [
+        "Nil actor/owner objects outside the declared non-nil assumption are not claimed equivalent by the Lean theorem; execution of the same field access before the extracted call preserves NoMethodError for the replay outside-domain case.",
+        "Dynamic dispatch, reflection/metaprogramming, and arbitrary controller callbacks are outside this pure-function theorem."
+      ]
+    },
+    {
+      "function_name": "fee_within_limit",
+      "rule_id": "RF-RULE-CALC-001",
+      "source_expression": "amount <= 250",
+      "oracle_function": "fee_within_limit",
+      "lean_source_definition": "sourceFeeWithinLimit",
+      "lean_extracted_definition": "extractedFeeWithinLimit",
+      "proof_scope": "Integer comparison equivalence for all Int inputs, exhaustive equality/count proof over the 10-row independent domain, contract boundary rows, and distinguishability of the intended strict-inequality change.",
+      "theorems": [
+        {
+          "name": "feeWithinLimit_refinement_eq",
+          "kind": "equivalence",
+          "type": "(amount : Int) -> sourceFeeWithinLimit amount = extractedFeeWithinLimit amount"
+        },
+        {
+          "name": "fee_domain_equivalent",
+          "kind": "finite_domain_equivalence",
+          "type": "feeDomain.all (fun amount => sourceFeeWithinLimit amount == extractedFeeWithinLimit amount) = true"
+        },
+        {
+          "name": "fee_domain_true_count",
+          "kind": "independent_expected_count",
+          "type": "(feeDomain.filter extractedFeeWithinLimit).length = 5"
+        },
+        {
+          "name": "fee_boundary_rows",
+          "kind": "independent_boundary_rows",
+          "type": "extractedFeeWithinLimit 0 = true ∧ extractedFeeWithinLimit 250 = true ∧ extractedFeeWithinLimit 251 = false ∧ extractedFeeWithinLimit 750 = false"
+        },
+        {
+          "name": "fee_semantic_change_not_equivalent",
+          "kind": "intended_change_distinguishable",
+          "type": "∃ amount : Int, extractedFeeWithinLimit amount ≠ mutatedFeeWithinLimitStrict amount"
+        }
+      ],
+      "unproved_boundaries": [
+        "Non-Integer inputs are outside the declared Integer assumption and are handled as outside-domain observations, not by the refinement theorem.",
+        "Fee arithmetic (`amount / 10 + ...`) is not part of this guard candidate; only the `amount <= 250` rule is proved here."
+      ]
+    },
+    {
+      "function_name": "balance_sufficient",
+      "rule_id": "RF-RULE-CALC-001",
+      "source_expression": "used + requested_days <= total",
+      "oracle_function": "balance_sufficient",
+      "lean_source_definition": "sourceBalanceSufficient",
+      "lean_extracted_definition": "extractedBalanceSufficient",
+      "proof_scope": "Integer addition/comparison equivalence for all Int inputs, exhaustive equality/count proof over the 48-row independent domain, contract boundary rows, and distinguishability of the intended strict-inequality change.",
+      "theorems": [
+        {
+          "name": "balanceSufficient_refinement_eq",
+          "kind": "equivalence",
+          "type": "(used requestedDays total : Int) -> sourceBalanceSufficient used requestedDays total = extractedBalanceSufficient used requestedDays total"
+        },
+        {
+          "name": "balance_domain_equivalent",
+          "kind": "finite_domain_equivalence",
+          "type": "balanceDomain.all (fun (used, requestedDays, total) => sourceBalanceSufficient used requestedDays total == extractedBalanceSufficient used requestedDays total) = true"
+        },
+        {
+          "name": "balance_domain_true_count",
+          "kind": "independent_expected_count",
+          "type": "(balanceDomain.filter (fun (used, requestedDays, total) => extractedBalanceSufficient used requestedDays total)).length = 24"
+        },
+        {
+          "name": "balance_boundary_rows",
+          "kind": "independent_boundary_rows",
+          "type": "extractedBalanceSufficient 0 0 0 = true ∧ extractedBalanceSufficient 0 5 5 = true ∧ extractedBalanceSufficient 1 5 5 = false ∧ extractedBalanceSufficient 4 6 10 = true ∧ extractedBalanceSufficient 5 6 10 = false ∧ extractedBalanceSufficient 1 1 5 = true"
+        },
+        {
+          "name": "balance_semantic_change_not_equivalent",
+          "kind": "intended_change_distinguishable",
+          "type": "∃ used requestedDays total : Int, extractedBalanceSufficient used requestedDays total ≠ mutatedBalanceStrict used requestedDays total"
+        }
+      ],
+      "unproved_boundaries": [
+        "Non-Integer inputs are outside the declared Integer assumption and are not covered by the Lean theorem.",
+        "Persistence/DB reads around a future balance guard are outside this pure-function theorem and covered by contract/Rails replay."
+      ]
+    },
+    {
+      "function_name": "approval_open",
+      "rule_id": "RF-RULE-APPROVAL-001",
+      "source_expression": "approved_by_id == 0",
+      "oracle_function": "approval_open",
+      "lean_source_definition": "sourceApprovalOpen",
+      "lean_extracted_definition": "extractedApprovalOpen",
+      "proof_scope": "Integer equality equivalence for all Int inputs, exhaustive equality/count proof over the 3-row independent domain, contract boundary rows, and distinguishability of the intended inverted-approval change.",
+      "theorems": [
+        {
+          "name": "approvalOpen_refinement_eq",
+          "kind": "equivalence",
+          "type": "(approvedById : Int) -> sourceApprovalOpen approvedById = extractedApprovalOpen approvedById"
+        },
+        {
+          "name": "approval_domain_equivalent",
+          "kind": "finite_domain_equivalence",
+          "type": "approvalDomain.all (fun approvedById => sourceApprovalOpen approvedById == extractedApprovalOpen approvedById) = true"
+        },
+        {
+          "name": "approval_domain_true_count",
+          "kind": "independent_expected_count",
+          "type": "(approvalDomain.filter extractedApprovalOpen).length = 1"
+        },
+        {
+          "name": "approval_boundary_rows",
+          "kind": "independent_boundary_rows",
+          "type": "extractedApprovalOpen 0 = true ∧ extractedApprovalOpen 1 = false ∧ extractedApprovalOpen 7 = false"
+        },
+        {
+          "name": "approval_semantic_change_not_equivalent",
+          "kind": "intended_change_distinguishable",
+          "type": "∃ approvedById : Int, extractedApprovalOpen approvedById ≠ mutatedApprovalOpenNotZero approvedById"
+        }
+      ],
+      "unproved_boundaries": [
+        "Nil/wrong-type inputs are outside the declared Integer assumption. Actual CRuby `nil == 0` returns false (no exception); this differs from the descriptive W-RF03.2 exception label and is recorded as an outside-domain finding rather than hidden.",
+        "The `approved?` predicate and update callback state effects are not part of this guard candidate and remain governed by the contract/Rails replay."
+      ]
+    }
+  ],
+  "negative_mutations": [
+    {
+      "id": "intended-fee-strict-change",
+      "function_name": "fee_within_limit",
+      "mutated_expression": "amount < 250",
+      "witness": {
+        "amount": 250
+      },
+      "expected_original": true,
+      "expected_mutated": false,
+      "classification": "intended_specification_change_not_equivalent"
+    },
+    {
+      "id": "intended-approval-inversion",
+      "function_name": "approval_open",
+      "mutated_expression": "approved_by_id != 0",
+      "witness": {
+        "approved_by_id": 0
+      },
+      "expected_original": true,
+      "expected_mutated": false,
+      "classification": "intended_specification_change_not_equivalent"
+    },
+    {
+      "id": "intended-balance-strict-change",
+      "function_name": "balance_sufficient",
+      "mutated_expression": "used + requested_days < total",
+      "witness": {
+        "used": 0,
+        "requested_days": 0,
+        "total": 0
+      },
+      "expected_original": true,
+      "expected_mutated": false,
+      "classification": "intended_specification_change_not_equivalent"
+    },
+    {
+      "id": "intended-authorization-role-removal",
+      "function_name": "leave_authorized",
+      "mutated_expression": "actor_department == owner_department",
+      "witness": {
+        "actor_role": "member",
+        "actor_department": "sales",
+        "owner_department": "sales"
+      },
+      "expected_original": false,
+      "expected_mutated": true,
+      "classification": "intended_specification_change_not_equivalent"
+    }
+  ],
+  "outside_domain_cases": [
+    {
+      "id": "auth-nil-actor",
+      "function_name": "leave_authorized",
+      "bindings": {
+        "actor": null,
+        "owner": {
+          "department": "sales"
+        }
+      },
+      "expected_exception": "NoMethodError"
+    },
+    {
+      "id": "fee-nil-amount",
+      "function_name": "fee_within_limit",
+      "bindings": {
+        "amount": null
+      },
+      "expected_exception": "NoMethodError"
+    },
+    {
+      "id": "fee-string-amount",
+      "function_name": "fee_within_limit",
+      "bindings": {
+        "amount": "100"
+      },
+      "expected_exception": "ArgumentError"
+    },
+    {
+      "id": "balance-nil-used",
+      "function_name": "balance_sufficient",
+      "bindings": {
+        "used": null,
+        "requested_days": 1,
+        "total": 5
+      },
+      "expected_exception": "NoMethodError"
+    },
+    {
+      "id": "approval-nil-id",
+      "function_name": "approval_open",
+      "bindings": {
+        "approved_by_id": null
+      },
+      "expected_exception": null,
+      "expected_result": false,
+      "note": "Actual CRuby nil == 0 is false, not NoMethodError as the descriptive W-RF03.2 exception label claims."
+    }
+  ],
+  "rails_scenarios": [
+    {
+      "id": "balance_authorized",
+      "method": "GET",
+      "path": "/leave/balance",
+      "params": {
+        "employee_id": 1
+      },
+      "actor": {
+        "id": 2,
+        "role": "manager",
+        "department": "sales"
+      },
+      "expected_status": 200
+    },
+    {
+      "id": "balance_forbidden_member",
+      "method": "GET",
+      "path": "/leave/balance",
+      "params": {
+        "employee_id": 1
+      },
+      "actor": {
+        "id": 1,
+        "role": "member",
+        "department": "sales"
+      },
+      "expected_status": 403
+    },
+    {
+      "id": "balance_forbidden_cross_department",
+      "method": "GET",
+      "path": "/leave/balance",
+      "params": {
+        "employee_id": 1
+      },
+      "actor": {
+        "id": 3,
+        "role": "manager",
+        "department": "ops"
+      },
+      "expected_status": 403
+    },
+    {
+      "id": "create_allowed_boundary",
+      "method": "POST",
+      "path": "/leave/requests",
+      "params": {
+        "employee_id": 1,
+        "amount": 250,
+        "idempotency_key": "key-1"
+      },
+      "actor": {
+        "id": 2,
+        "role": "manager",
+        "department": "sales"
+      },
+      "expected_status": 200
+    },
+    {
+      "id": "create_amount_limit_rejected",
+      "method": "POST",
+      "path": "/leave/requests",
+      "params": {
+        "employee_id": 1,
+        "amount": 251,
+        "idempotency_key": "key-2"
+      },
+      "actor": {
+        "id": 2,
+        "role": "manager",
+        "department": "sales"
+      },
+      "expected_status": 400
+    },
+    {
+      "id": "create_forbidden_cross_department",
+      "method": "POST",
+      "path": "/leave/requests",
+      "params": {
+        "employee_id": 1,
+        "amount": 100,
+        "idempotency_key": "key-3"
+      },
+      "actor": {
+        "id": 3,
+        "role": "manager",
+        "department": "ops"
+      },
+      "expected_status": 403
+    },
+    {
+      "id": "approve_allowed",
+      "method": "POST",
+      "path": "/leave/requests/1/approve",
+      "params": {
+        "idempotency_key": "approve-key-1"
+      },
+      "actor": {
+        "id": 2,
+        "role": "manager",
+        "department": "sales"
+      },
+      "expected_status": 200
+    },
+    {
+      "id": "approve_conflict_already_approved",
+      "method": "POST",
+      "path": "/leave/requests/2/approve",
+      "params": {
+        "idempotency_key": "approve-key-2"
+      },
+      "actor": {
+        "id": 2,
+        "role": "manager",
+        "department": "sales"
+      },
+      "expected_status": 409
+    },
+    {
+      "id": "approve_forbidden_cross_department",
+      "method": "POST",
+      "path": "/leave/requests/1/approve",
+      "params": {
+        "idempotency_key": "approve-key-3"
+      },
+      "actor": {
+        "id": 3,
+        "role": "manager",
+        "department": "ops"
+      },
+      "expected_status": 403
+    },
+    {
+      "id": "unauthenticated_request",
+      "method": "GET",
+      "path": "/leave/balance",
+      "params": {
+        "employee_id": 1
+      },
+      "actor": null,
+      "expected_status": 401
+    }
+  ],
+  "rails_negative_scenarios": [
+    {
+      "id": "rails-negative-fee-strict-change",
+      "function_name": "fee_within_limit",
+      "mutated_expression": "amount < 250",
+      "scenario_id": "create_allowed_boundary",
+      "expected_mismatch": true,
+      "classification": "intended_specification_change_not_equivalent"
+    }
+  ]
+}

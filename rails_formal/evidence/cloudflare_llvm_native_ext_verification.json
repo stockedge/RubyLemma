@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_llvm_native_ext_verification",
+  "environment": "cloudflare_sandbox_ubuntu_22_04",
+  "executed_at": "2026-12-16T13:03:57Z",
+  "clang_version": "Ubuntu clang version 14.0.0-1ubuntu1.1",
+  "ruby_version": "3.0.2",
+  "artifacts": {
+    "c_source_sha256": "06bfad8922411a12c166b0f2716e8db09b4edd69b369705e66dd23ac4b75c35d",
+    "llvm_ir_sha256": "fd0ddfe95cab3ba17488d9e951736010bcdef460e79f6a70aa8d365a7a9b9d01",
+    "llvm_ir_bytes": 4711,
+    "compiled_so_sha256": "ff5ff430e5395af51c8497c3a70e60b3e10b9d3eda6c33aad48bee158c3fa61c",
+    "loaded_so_sha256": "ff5ff430e5395af51c8497c3a70e60b3e10b9d3eda6c33aad48bee158c3fa61c",
+    "loaded_binary_identity_matched": true
+  },
+  "llvm_ir_analysis": {
+    "defined_functions": [
+      "Init_billing_native_ext",
+      "billing_compute_total_cents"
+    ],
+    "ruby_c_api_calls": [
+      "rb_define_module",
+      "rb_define_singleton_method",
+      "rb_ll2inum",
+      "rb_num2ll",
+      "rb_raise"
+    ],
+    "has_64bit_sdiv": true,
+    "has_mul": true,
+    "exception_propagation_call_present": true
+  },
+  "runtime_probes": {
+    "normal_10000_500bps": 10500,
+    "zero_0_500bps": 0,
+    "negative_input_exception": "ArgumentError:negative_billing_input",
+    "overflow_bound_exception": "RangeError:billing_overflow_bound"
+  },
+  "reusable_function_summary": {
+    "symbol": "BillingNativeExt.compute_total_cents",
+    "precondition": "0 <= amount <= 1_000_000_000 && 0 <= bps <= 100_000",
+    "postcondition": "result == amount + (amount * bps) / 10000",
+    "exception_contract": [
+      "ArgumentError on negative input",
+      "RangeError on bound exceeded"
+    ],
+    "lean_correspondence_target": "Rails.VerticalSliceBilling.computeTotalCents",
+    "tcb_note": "LLVM IR extraction + runtime ABI/exception probes verified; full LLVM-to-Lean mechanized memory safety proof remains future work."
+  },
+  "all_assertions_passed": true
+}

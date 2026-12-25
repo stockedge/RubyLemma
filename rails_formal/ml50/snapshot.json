@@ -1,0 +1,1224 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "tiobe-2026-08-provisional",
+  "status": "provisional",
+  "status_reason": "The official TIOBE page captured on 2026-12-13 exposed the 2026-12 edition, but the Epic has not yet approved the required language-issue additions and substitutions. The registered 2026-08 top 50 is therefore the provisional target until 2026-12 is reconciled and approved.",
+  "source": {
+    "name": "TIOBE Index",
+    "url": "https://www.tiobe.com/tiobe-index/",
+    "observed_month": "2026-08",
+    "captured_at": "2026-12-13T00:00:00Z",
+    "capture_method": "Transcribed from the official 2026-08 top-50 table registered in Epic #85. The live 2026-12 page was captured independently on 2026-12-13 and is stored as an unapproved observation, not applied to this snapshot."
+  },
+  "target_month": "2026-12",
+  "target_confirmation": {
+    "required_month": "2026-12",
+    "confirmed": false,
+    "confirmed_at": null,
+    "approval_issue": null
+  },
+  "baseline_2026_08": {
+    "month": "2026-08",
+    "source_url": "https://www.tiobe.com/tiobe-index/",
+    "languages_by_rank": [
+      "Python",
+      "C",
+      "C++",
+      "Java",
+      "C#",
+      "JavaScript",
+      "Visual Basic",
+      "SQL",
+      "R",
+      "Rust",
+      "Delphi/Object Pascal",
+      "Scratch",
+      "PHP",
+      "Go",
+      "Fortran",
+      "Ruby",
+      "Swift",
+      "Perl",
+      "COBOL",
+      "Assembly language",
+      "Ada",
+      "Classic Visual Basic",
+      "Objective-C",
+      "SAS",
+      "MATLAB",
+      "Julia",
+      "PL/SQL",
+      "Kotlin",
+      "OCaml",
+      "Transact-SQL",
+      "LabVIEW",
+      "Dart",
+      "Caml",
+      "Lua",
+      "GML",
+      "VHDL",
+      "Prolog",
+      "ABAP",
+      "PowerShell",
+      "Lisp",
+      "Zig",
+      "VBScript",
+      "D",
+      "TypeScript",
+      "C shell",
+      "X++",
+      "Ladder Logic",
+      "Haskell",
+      "Scala",
+      "(Visual) FoxPro"
+    ]
+  },
+  "substitutions": [],
+  "languages": [
+    {
+      "ml50_id": "ML50-L01",
+      "tiobe_rank": 1,
+      "tiobe_name": "Python",
+      "dialect": "Python 3",
+      "version": "3.13",
+      "toolchain": {
+        "name": "CPython",
+        "target_version": "3.13",
+        "probes": [["python3", "--version"], ["python", "--version"]],
+        "version_pattern": "Python (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "3.13.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 110,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/110",
+      "priority": "P0"
+    },
+    {
+      "ml50_id": "ML50-L02",
+      "tiobe_rank": 2,
+      "tiobe_name": "C",
+      "dialect": "ISO C17",
+      "version": "C17",
+      "toolchain": {
+        "name": "GCC",
+        "target_version": "14.0",
+        "probes": [["gcc", "--version"]],
+        "version_pattern": "\\)\\s+(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "11.0.0",
+        "quickstart": {
+          "source": "rails_formal/ml50/quickstarts/c/main.c",
+          "steps": [
+            { "command": ["gcc", "-std=c17", "-O0", "-o", "{tmp}/ml50_quickstart{exe}", "{source}"] },
+            { "command": ["{tmp}/ml50_quickstart{exe}"] }
+          ],
+          "expected_stdout": "ML50_OK\n",
+          "negative_control": {
+            "expected_stdout": "ML50_NOT_OK\n",
+            "reason": "A deliberately wrong expectation must not be accepted."
+          }
+        }
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 111,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/111",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L03",
+      "tiobe_rank": 3,
+      "tiobe_name": "C++",
+      "dialect": "ISO C++20",
+      "version": "C++20",
+      "toolchain": {
+        "name": "G++",
+        "target_version": "14.0",
+        "probes": [["g++", "--version"]],
+        "version_pattern": "\\)\\s+(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "11.0.0",
+        "quickstart": {
+          "source": "rails_formal/ml50/quickstarts/cpp/main.cpp",
+          "steps": [
+            { "command": ["g++", "-std=c++20", "-O0", "-o", "{tmp}/ml50_quickstart{exe}", "{source}"] },
+            { "command": ["{tmp}/ml50_quickstart{exe}"] }
+          ],
+          "expected_stdout": "ML50_OK\n",
+          "negative_control": {
+            "expected_stdout": "ML50_NOT_OK\n",
+            "reason": "A deliberately wrong expectation must not be accepted."
+          }
+        }
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 112,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/112",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L04",
+      "tiobe_rank": 4,
+      "tiobe_name": "Java",
+      "dialect": "Java SE",
+      "version": "21 LTS",
+      "toolchain": {
+        "name": "OpenJDK javac",
+        "target_version": "21.0.0",
+        "probes": [["javac", "-version"], ["java", "-version"]],
+        "version_pattern": "javac (\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)",
+        "minimum_version": "21.0.0",
+        "quickstart": {
+          "source": "rails_formal/ml50/quickstarts/java/Main.java",
+          "steps": [
+            { "command": ["javac", "-d", "{tmp}", "{source}"] },
+            { "command": ["java", "-cp", "{tmp}", "Main"] }
+          ],
+          "expected_stdout": "ML50_OK\n",
+          "negative_control": {
+            "expected_stdout": "ML50_NOT_OK\n",
+            "reason": "A deliberately wrong expectation must not be accepted."
+          }
+        }
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 113,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/113",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L05",
+      "tiobe_rank": 5,
+      "tiobe_name": "C#",
+      "dialect": "C# on .NET",
+      "version": "12 / .NET 8",
+      "toolchain": {
+        "name": ".NET SDK",
+        "target_version": "8.0.0",
+        "probes": [["dotnet", "--version"]],
+        "version_pattern": "^(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "8.0.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 114,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/114",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L06",
+      "tiobe_rank": 6,
+      "tiobe_name": "JavaScript",
+      "dialect": "ECMAScript 2024",
+      "version": "ES2024",
+      "toolchain": {
+        "name": "Node.js",
+        "target_version": "22.0.0",
+        "probes": [["node", "--version"]],
+        "version_pattern": "v(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "22.0.0",
+        "quickstart": {
+          "source": "rails_formal/ml50/quickstarts/javascript/main.js",
+          "steps": [
+            { "command": ["node", "{source}"] }
+          ],
+          "expected_stdout": "ML50_OK\n",
+          "negative_control": {
+            "expected_stdout": "ML50_NOT_OK\n",
+            "reason": "A deliberately wrong expectation must not be accepted."
+          }
+        }
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 115,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/115",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L07",
+      "tiobe_rank": 7,
+      "tiobe_name": "Visual Basic",
+      "dialect": "Visual Basic .NET",
+      "version": "16.9 / .NET 8",
+      "toolchain": {
+        "name": "Visual Basic .NET compiler",
+        "target_version": "16.9",
+        "probes": [["vbc", "-version"]],
+        "version_pattern": "(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "16.9.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 116,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/116",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L08",
+      "tiobe_rank": 8,
+      "tiobe_name": "SQL",
+      "dialect": "SQL:2016 core (SQLite reference)",
+      "version": "SQLite 3.46",
+      "toolchain": {
+        "name": "SQLite CLI",
+        "target_version": "3.46.0",
+        "probes": [["sqlite3", "--version"]],
+        "version_pattern": "^(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "3.40.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 117,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/117",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L09",
+      "tiobe_rank": 9,
+      "tiobe_name": "R",
+      "dialect": "R",
+      "version": "4.4",
+      "toolchain": {
+        "name": "Rscript",
+        "target_version": "4.4.0",
+        "probes": [["Rscript", "--version"], ["R", "--version"]],
+        "version_pattern": "version (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "4.4.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 118,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/118",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L10",
+      "tiobe_rank": 10,
+      "tiobe_name": "Rust",
+      "dialect": "Rust 2021",
+      "version": "1.85",
+      "toolchain": {
+        "name": "rustc",
+        "target_version": "1.85.0",
+        "probes": [["rustc", "--version"]],
+        "version_pattern": "rustc (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "1.85.0",
+        "quickstart": {
+          "source": "rails_formal/ml50/quickstarts/rust/main.rs",
+          "steps": [
+            { "command": ["rustc", "--edition", "2021", "-o", "{tmp}/ml50_quickstart{exe}", "{source}"] },
+            { "command": ["{tmp}/ml50_quickstart{exe}"] }
+          ],
+          "expected_stdout": "ML50_OK\n",
+          "negative_control": {
+            "expected_stdout": "ML50_NOT_OK\n",
+            "reason": "A deliberately wrong expectation must not be accepted."
+          }
+        }
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 119,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/119",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L11",
+      "tiobe_rank": 11,
+      "tiobe_name": "Delphi/Object Pascal",
+      "dialect": "Object Pascal",
+      "version": "Delphi 12 Athens",
+      "toolchain": {
+        "name": "Free Pascal",
+        "target_version": "3.2.2",
+        "probes": [["fpc", "-iV"]],
+        "version_pattern": "^(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "3.2.2",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 120,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/120",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L12",
+      "tiobe_rank": 12,
+      "tiobe_name": "Scratch",
+      "dialect": "Scratch 3",
+      "version": "3.0",
+      "toolchain": {
+        "name": "Scratch VM (browser, no headless pin)",
+        "target_version": "3.0",
+        "probes": [],
+        "version_pattern": "^$",
+        "minimum_version": "3.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 121,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/121",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L13",
+      "tiobe_rank": 13,
+      "tiobe_name": "PHP",
+      "dialect": "PHP 8",
+      "version": "8.3",
+      "toolchain": {
+        "name": "PHP CLI",
+        "target_version": "8.3.0",
+        "probes": [["php", "--version"]],
+        "version_pattern": "PHP (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "8.3.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 122,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/122",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L14",
+      "tiobe_rank": 14,
+      "tiobe_name": "Go",
+      "dialect": "Go",
+      "version": "1.23",
+      "toolchain": {
+        "name": "Go toolchain",
+        "target_version": "1.23.0",
+        "probes": [["go", "version"]],
+        "version_pattern": "go version go(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "1.23.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 123,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/123",
+      "priority": "P0"
+    },
+    {
+      "ml50_id": "ML50-L15",
+      "tiobe_rank": 15,
+      "tiobe_name": "Fortran",
+      "dialect": "Fortran 2018",
+      "version": "F2018",
+      "toolchain": {
+        "name": "GFortran",
+        "target_version": "14.0.0",
+        "probes": [["gfortran", "--version"]],
+        "version_pattern": "\\)\\s+(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "11.0.0",
+        "quickstart": {
+          "source": "rails_formal/ml50/quickstarts/fortran/main.f90",
+          "steps": [
+            { "command": ["gfortran", "-std=f2018", "-O0", "-o", "{tmp}/ml50_quickstart{exe}", "{source}"] },
+            { "command": ["{tmp}/ml50_quickstart{exe}"] }
+          ],
+          "expected_stdout": "ML50_OK\n",
+          "negative_control": {
+            "expected_stdout": "ML50_NOT_OK\n",
+            "reason": "A deliberately wrong expectation must not be accepted."
+          }
+        }
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 124,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/124",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L16",
+      "tiobe_rank": 16,
+      "tiobe_name": "Ruby",
+      "dialect": "CRuby",
+      "version": "3.3",
+      "toolchain": {
+        "name": "CRuby",
+        "target_version": "3.3.0",
+        "probes": [["ruby", "--version"]],
+        "version_pattern": "ruby (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "3.2.0",
+        "quickstart": {
+          "source": "rails_formal/ml50/quickstarts/ruby/main.rb",
+          "steps": [
+            { "command": ["ruby", "{source}"] }
+          ],
+          "expected_stdout": "ML50_OK\n",
+          "negative_control": {
+            "expected_stdout": "ML50_NOT_OK\n",
+            "reason": "A deliberately wrong expectation must not be accepted."
+          }
+        }
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 125,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/125",
+      "priority": "P0"
+    },
+    {
+      "ml50_id": "ML50-L17",
+      "tiobe_rank": 17,
+      "tiobe_name": "Swift",
+      "dialect": "Swift",
+      "version": "6.0",
+      "toolchain": {
+        "name": "Swift toolchain",
+        "target_version": "6.0.0",
+        "probes": [["swift", "--version"]],
+        "version_pattern": "Swift version (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "6.0.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 126,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/126",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L18",
+      "tiobe_rank": 18,
+      "tiobe_name": "Perl",
+      "dialect": "Perl 5",
+      "version": "5.40",
+      "toolchain": {
+        "name": "Perl",
+        "target_version": "5.40.0",
+        "probes": [["perl", "-v"]],
+        "version_pattern": "v(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "5.40.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 127,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/127",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L19",
+      "tiobe_rank": 19,
+      "tiobe_name": "COBOL",
+      "dialect": "COBOL 2014",
+      "version": "2014",
+      "toolchain": {
+        "name": "GnuCOBOL",
+        "target_version": "3.2.0",
+        "probes": [["cobc", "--version"]],
+        "version_pattern": "GnuCOBOL (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "3.2.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 128,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/128",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L20",
+      "tiobe_rank": 20,
+      "tiobe_name": "Assembly language",
+      "dialect": "x86-64 GNU assembly",
+      "version": "GNU as 2.40",
+      "toolchain": {
+        "name": "GNU as",
+        "target_version": "2.40.0",
+        "probes": [["as", "--version"]],
+        "version_pattern": "GNU assembler \\(GNU Binutils\\) (\\d+\\.\\d+(?:\\.\\d+)?)",
+        "minimum_version": "2.40.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 129,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/129",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L21",
+      "tiobe_rank": 21,
+      "tiobe_name": "Ada",
+      "dialect": "Ada 2022",
+      "version": "2022",
+      "toolchain": {
+        "name": "GNAT",
+        "target_version": "14.0.0",
+        "probes": [["gnatmake", "--version"]],
+        "version_pattern": "GNATMAKE (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "14.0.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 130,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/130",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L22",
+      "tiobe_rank": 22,
+      "tiobe_name": "Classic Visual Basic",
+      "dialect": "Visual Basic 6.0",
+      "version": "6.0 SP6",
+      "toolchain": {
+        "name": "VB6 IDE (proprietary, no checked toolchain)",
+        "target_version": "6.0",
+        "probes": [],
+        "version_pattern": "^$",
+        "minimum_version": "6.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 131,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/131",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L23",
+      "tiobe_rank": 23,
+      "tiobe_name": "Objective-C",
+      "dialect": "Objective-C 2.0",
+      "version": "2.0",
+      "toolchain": {
+        "name": "Clang",
+        "target_version": "18.0.0",
+        "probes": [["clang", "--version"]],
+        "version_pattern": "clang version (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "18.0.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 132,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/132",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L24",
+      "tiobe_rank": 24,
+      "tiobe_name": "SAS",
+      "dialect": "SAS 9.4",
+      "version": "9.4",
+      "toolchain": {
+        "name": "SAS 9.4 (proprietary, no checked toolchain)",
+        "target_version": "9.4",
+        "probes": [],
+        "version_pattern": "^$",
+        "minimum_version": "9.4",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 133,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/133",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L25",
+      "tiobe_rank": 25,
+      "tiobe_name": "MATLAB",
+      "dialect": "MATLAB",
+      "version": "R2024b",
+      "toolchain": {
+        "name": "MATLAB",
+        "target_version": "24.2.0",
+        "probes": [["matlab", "-batch", "disp(version)"]],
+        "version_pattern": "^(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "24.2.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 134,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/134",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L26",
+      "tiobe_rank": 26,
+      "tiobe_name": "Julia",
+      "dialect": "Julia",
+      "version": "1.11",
+      "toolchain": {
+        "name": "Julia",
+        "target_version": "1.11.0",
+        "probes": [["julia", "--version"]],
+        "version_pattern": "julia version (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "1.11.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 135,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/135",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L27",
+      "tiobe_rank": 27,
+      "tiobe_name": "PL/SQL",
+      "dialect": "Oracle PL/SQL",
+      "version": "23ai",
+      "toolchain": {
+        "name": "SQL*Plus",
+        "target_version": "23.0.0",
+        "probes": [["sqlplus", "-V"]],
+        "version_pattern": "Release (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "23.0.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 136,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/136",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L28",
+      "tiobe_rank": 28,
+      "tiobe_name": "Kotlin",
+      "dialect": "Kotlin/JVM",
+      "version": "2.1",
+      "toolchain": {
+        "name": "Kotlin compiler",
+        "target_version": "2.1.0",
+        "probes": [["kotlinc", "-version"]],
+        "version_pattern": "kotlinc-jvm (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "2.1.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 137,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/137",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L29",
+      "tiobe_rank": 29,
+      "tiobe_name": "OCaml",
+      "dialect": "OCaml",
+      "version": "5.3",
+      "toolchain": {
+        "name": "OCaml",
+        "target_version": "5.3.0",
+        "probes": [["ocaml", "-version"]],
+        "version_pattern": "version (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "5.3.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 138,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/138",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L30",
+      "tiobe_rank": 30,
+      "tiobe_name": "Transact-SQL",
+      "dialect": "Microsoft T-SQL (SQL Server 2022)",
+      "version": "16.x",
+      "toolchain": {
+        "name": "sqlcmd",
+        "target_version": "16.0.0",
+        "probes": [["sqlcmd", "-?"]],
+        "version_pattern": "Version (\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)",
+        "minimum_version": "16.0.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 139,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/139",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L31",
+      "tiobe_rank": 31,
+      "tiobe_name": "LabVIEW",
+      "dialect": "LabVIEW G",
+      "version": "2024 Q3",
+      "toolchain": {
+        "name": "LabVIEW 2024 (proprietary, no checked toolchain)",
+        "target_version": "2024.0",
+        "probes": [],
+        "version_pattern": "^$",
+        "minimum_version": "2024.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 140,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/140",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L32",
+      "tiobe_rank": 32,
+      "tiobe_name": "Dart",
+      "dialect": "Dart",
+      "version": "3.6",
+      "toolchain": {
+        "name": "Dart SDK",
+        "target_version": "3.6.0",
+        "probes": [["dart", "--version"]],
+        "version_pattern": "Dart SDK version: (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "3.6.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 141,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/141",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L33",
+      "tiobe_rank": 33,
+      "tiobe_name": "Caml",
+      "dialect": "Caml Light",
+      "version": "0.75",
+      "toolchain": {
+        "name": "Caml Light",
+        "target_version": "0.75",
+        "probes": [["camlc", "-version"]],
+        "version_pattern": "^(\\d+\\.\\d+)",
+        "minimum_version": "0.75",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 142,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/142",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L34",
+      "tiobe_rank": 34,
+      "tiobe_name": "Lua",
+      "dialect": "Lua",
+      "version": "5.4",
+      "toolchain": {
+        "name": "Lua",
+        "target_version": "5.4.0",
+        "probes": [["lua", "-v"]],
+        "version_pattern": "Lua (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "5.4.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 143,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/143",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L35",
+      "tiobe_rank": 35,
+      "tiobe_name": "GML",
+      "dialect": "GameMaker Language",
+      "version": "2024.x",
+      "toolchain": {
+        "name": "GameMaker runtime (proprietary, no headless pin)",
+        "target_version": "2024.0",
+        "probes": [],
+        "version_pattern": "^$",
+        "minimum_version": "2024.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 144,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/144",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L36",
+      "tiobe_rank": 36,
+      "tiobe_name": "VHDL",
+      "dialect": "VHDL-2019",
+      "version": "2019",
+      "toolchain": {
+        "name": "GHDL",
+        "target_version": "4.1.0",
+        "probes": [["ghdl", "--version"]],
+        "version_pattern": "GHDL (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "4.1.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 145,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/145",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L37",
+      "tiobe_rank": 37,
+      "tiobe_name": "Prolog",
+      "dialect": "ISO Prolog (SWI-Prolog reference)",
+      "version": "9.2",
+      "toolchain": {
+        "name": "SWI-Prolog",
+        "target_version": "9.2.0",
+        "probes": [["swipl", "--version"]],
+        "version_pattern": "SWI-Prolog version (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "9.2.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 146,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/146",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L38",
+      "tiobe_rank": 38,
+      "tiobe_name": "ABAP",
+      "dialect": "ABAP Platform",
+      "version": "2023",
+      "toolchain": {
+        "name": "SAP ABAP Platform (proprietary, no checked toolchain)",
+        "target_version": "2023.0",
+        "probes": [],
+        "version_pattern": "^$",
+        "minimum_version": "2023.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 147,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/147",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L39",
+      "tiobe_rank": 39,
+      "tiobe_name": "PowerShell",
+      "dialect": "PowerShell",
+      "version": "7.4",
+      "toolchain": {
+        "name": "PowerShell",
+        "target_version": "7.4.0",
+        "probes": [["powershell", "-NoProfile", "-Command", "$PSVersionTable.PSVersion.ToString()"]],
+        "version_pattern": "^(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "7.4.0",
+        "quickstart": {
+          "source": "rails_formal/ml50/quickstarts/powershell/main.ps1",
+          "steps": [
+            { "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{source}"] }
+          ],
+          "expected_stdout": "ML50_OK\n",
+          "negative_control": {
+            "expected_stdout": "ML50_NOT_OK\n",
+            "reason": "A deliberately wrong expectation must not be accepted."
+          }
+        }
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 148,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/148",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L40",
+      "tiobe_rank": 40,
+      "tiobe_name": "Lisp",
+      "dialect": "ANSI Common Lisp (SBCL reference)",
+      "version": "SBCL 2.4",
+      "toolchain": {
+        "name": "SBCL",
+        "target_version": "2.4.0",
+        "probes": [["sbcl", "--version"]],
+        "version_pattern": "SBCL (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "2.4.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 149,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/149",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L41",
+      "tiobe_rank": 41,
+      "tiobe_name": "Zig",
+      "dialect": "Zig",
+      "version": "0.14",
+      "toolchain": {
+        "name": "Zig",
+        "target_version": "0.14.0",
+        "probes": [["zig", "version"]],
+        "version_pattern": "^(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "0.14.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 150,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/150",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L42",
+      "tiobe_rank": 42,
+      "tiobe_name": "VBScript",
+      "dialect": "VBScript (Windows Script Host)",
+      "version": "5.8",
+      "toolchain": {
+        "name": "Windows Script Host VBScript",
+        "target_version": "5.8.0",
+        "probes": [["cscript", "//nologo", "{root}/rails_formal/ml50/quickstarts/vbscript/probe.vbs"]],
+        "version_pattern": "VBScript (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "5.8.0",
+        "quickstart": {
+          "source": "rails_formal/ml50/quickstarts/vbscript/main.vbs",
+          "steps": [
+            { "command": ["cscript", "//nologo", "{source}"] }
+          ],
+          "expected_stdout": "ML50_OK\n",
+          "negative_control": {
+            "expected_stdout": "ML50_NOT_OK\n",
+            "reason": "A deliberately wrong expectation must not be accepted."
+          }
+        }
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 151,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/151",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L43",
+      "tiobe_rank": 43,
+      "tiobe_name": "D",
+      "dialect": "D",
+      "version": "2.111",
+      "toolchain": {
+        "name": "DMD",
+        "target_version": "2.111.0",
+        "probes": [["dmd", "--version"]],
+        "version_pattern": "Compiler v(\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "2.111.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 152,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/152",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L44",
+      "tiobe_rank": 44,
+      "tiobe_name": "TypeScript",
+      "dialect": "TypeScript",
+      "version": "5.7",
+      "toolchain": {
+        "name": "TypeScript compiler",
+        "target_version": "5.7.0",
+        "probes": [["tsc", "--version"]],
+        "version_pattern": "Version (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "5.7.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 153,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/153",
+      "priority": "P0"
+    },
+    {
+      "ml50_id": "ML50-L45",
+      "tiobe_rank": 45,
+      "tiobe_name": "C shell",
+      "dialect": "tcsh",
+      "version": "6.24",
+      "toolchain": {
+        "name": "tcsh",
+        "target_version": "6.24.0",
+        "probes": [["tcsh", "--version"], ["csh", "--version"]],
+        "version_pattern": "tcsh (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "6.24.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 154,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/154",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L46",
+      "tiobe_rank": 46,
+      "tiobe_name": "X++",
+      "dialect": "X++ (Dynamics 365)",
+      "version": "10.0",
+      "toolchain": {
+        "name": "Dynamics 365 X++ (proprietary, no checked toolchain)",
+        "target_version": "10.0",
+        "probes": [],
+        "version_pattern": "^$",
+        "minimum_version": "10.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 155,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/155",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L47",
+      "tiobe_rank": 47,
+      "tiobe_name": "Ladder Logic",
+      "dialect": "IEC 61131-3 Ladder Diagram",
+      "version": "IEC 61131-3:2013",
+      "toolchain": {
+        "name": "OpenPLC runtime (not pinned)",
+        "target_version": "3.0",
+        "probes": [],
+        "version_pattern": "^$",
+        "minimum_version": "3.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 156,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/156",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L48",
+      "tiobe_rank": 48,
+      "tiobe_name": "Haskell",
+      "dialect": "Haskell 2010",
+      "version": "GHC 9.10",
+      "toolchain": {
+        "name": "GHC",
+        "target_version": "9.10.0",
+        "probes": [["ghc", "--version"]],
+        "version_pattern": "version (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "9.10.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 157,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/157",
+      "priority": "P2"
+    },
+    {
+      "ml50_id": "ML50-L49",
+      "tiobe_rank": 49,
+      "tiobe_name": "Scala",
+      "dialect": "Scala 3",
+      "version": "3.6",
+      "toolchain": {
+        "name": "Scala",
+        "target_version": "3.6.0",
+        "probes": [["scala", "-version"]],
+        "version_pattern": "version (\\d+\\.\\d+\\.\\d+)",
+        "minimum_version": "3.6.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 158,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/158",
+      "priority": "P1"
+    },
+    {
+      "ml50_id": "ML50-L50",
+      "tiobe_rank": 50,
+      "tiobe_name": "(Visual) FoxPro",
+      "dialect": "Visual FoxPro",
+      "version": "9.0 SP2",
+      "toolchain": {
+        "name": "Visual FoxPro 9 (proprietary, no checked toolchain)",
+        "target_version": "9.0",
+        "probes": [],
+        "version_pattern": "^$",
+        "minimum_version": "9.0",
+        "quickstart": null
+      },
+      "source_url": "https://www.tiobe.com/tiobe-index/",
+      "captured_at": "2026-12-13T00:00:00Z",
+      "snapshot_month": "2026-08",
+      "issue": 159,
+      "issue_url": "https://github.com/stockedge/lean-ruby-transpiler/issues/159",
+      "priority": "P2"
+    }
+  ]
+}

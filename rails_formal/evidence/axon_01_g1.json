@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_axon_01_g1_evidence",
+  "issue_id": 206,
+  "task_id": "AXON-01",
+  "feature_id": "AXON-01",
+  "criterion_id": "AXON-01.G1",
+  "criteria": [
+    "AXON-01.C1",
+    "AXON-01.C2",
+    "AXON-01.C3",
+    "AXON-01.C4",
+    "AXON-01.G1"
+  ],
+  "seed": 206,
+  "language": "lean+ruby",
+  "profile": "neutral_policy_ir_ruby_target_ast_certificate",
+  "commit": "ac2d0132547b11d82d4103ec25e91b079ab234b4",
+  "base_commit": "ac2d0132547b11d82d4103ec25e91b079ab234b4",
+  "worktree": {
+    "clean": false,
+    "state": "uncommitted_changes_per_instruction",
+    "note": "The task explicitly requested no commit, push, or Issue Close. File SHA-256 values bind the evaluated working tree; HEAD is the base commit."
+  },
+  "tool_versions": {
+    "ruby": "4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+    "lean": "leanprover/lean4:v4.36.0",
+    "lake": "5.0.0-src+611c117"
+  },
+  "input_artifact_hashes": {
+    "Rails/PolicyExpression.lean": "3d1697818d9621aa55a256ce92df332d9f146eae2a5e639087e53de24b9ddeb3",
+    "Rails/PolicyExpressionTyping.lean": "0cd08b0b84394fd4862bdc0f5e01ba723c7d8eb8865a917cce25d17523b4d08e",
+    "Rails/PolicyTranslation.lean": "486f3b2b8ed826bb245d2e3f90489d16757dca5931aba0640e8b2c0c1d9c0577",
+    "lib/rails_formal/policy_expression.rb": "fd270750076716cf7a4da2e6461546a0bc26e0af81637c2bddcbd98475e8e66e",
+    "lib/rails_formal/policy_expression_backends.rb": "8d8d37c4153b0cf73681c384b12640505cc2a01f21d18f023ed6a6a59b7e9983"
+  },
+  "output_artifact_hashes": {
+    "Rails/PolicyCertificate.lean": "0d1af5d7a8b9c6e29526bc9a17e773611f0573f0e67a2249509bd897279c41f3",
+    "Rails.lean": "27434b4896310c3380401d8dec307fdd8168a85a382319542b05995d9c04f3a1",
+    "lib/rails_formal/policy_certificate.rb": "3f5fb6ffe6104978af6fadddfa4a338d892d27febbdad07e95ec8e6ea0621a7b",
+    "tools/policy_certificate.rb": "47b773a2b18bd5209facbb614dfdd65316ecb09a513431874daabb13e870c749",
+    "test/policy_certificate_test.rb": "e938710f7caf2de28d208a5275a92eb63ec6debc8f7b5dea0be93214af8ecd10",
+    ".github/workflows/lean_action_ci.yml": "c665aa93278bc7a7cfd222f15b76d38de3cb1559c412ffce5a5f31497794d674",
+    "scripts/verify_all.sh": "ecfb0d7c05dfbf6b957e6990eeaf3cb7ece1412075cdcae25843d7e6d21a88b0"
+  },
+  "commands": [
+    {
+      "id": "lean_build_certificate",
+      "command": "lake build --wfail Rails.PolicyCertificate",
+      "exit_code": 0,
+      "expected": "Lean module builds without warnings or errors",
+      "observed": "Build completed successfully (9 jobs)."
+    },
+    {
+      "id": "lean_build_rails",
+      "command": "lake build --wfail Rails",
+      "exit_code": 0,
+      "expected": "Rails root imports including Rails.PolicyCertificate build",
+      "observed": "Build completed successfully (99 jobs)."
+    },
+    {
+      "id": "lean_kernel_audit",
+      "command": "lake env lean test/verify_proofs.lean",
+      "exit_code": 0,
+      "expected": "All project theorems use only propext, Classical.choice, Quot.sound and no sorryAx/user axioms",
+      "observed": "Required audit-root imports verified: [Rails.PolicyExpression]; Verified 1488 user-written theorems (+ 9033 compiler-generated lemmas) use only [propext, Classical.choice, Quot.sound]."
+    },
+    {
+      "id": "new_policy_certificate_test",
+      "command": "ruby -w test/policy_certificate_test.rb",
+      "exit_code": 0,
+      "expected": "C1-C4 positive and negative certificate/artifact/Lean tests pass",
+      "observed": "11 runs, 135 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_regression",
+      "command": "ruby -w test/policy_expression_test.rb",
+      "exit_code": 0,
+      "expected": "Existing canonical policy evaluator regressions pass",
+      "observed": "8 runs, 26 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_typing_regression",
+      "command": "ruby -w test/policy_expression_typing_test.rb",
+      "exit_code": 0,
+      "expected": "Existing typing regressions pass",
+      "observed": "9 runs, 43 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_translation_validation_regression",
+      "command": "ruby -w test/policy_expression_translation_validation_test.rb",
+      "exit_code": 0,
+      "expected": "Existing translation-validation regressions pass",
+      "observed": "13 runs, 100 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_backends_regression",
+      "command": "ruby -w test/policy_expression_backends_test.rb",
+      "exit_code": 0,
+      "expected": "Existing backend regressions pass; external-tool tests may skip when unavailable",
+      "observed": "60 runs, 501 assertions, 0 failures, 0 errors, 3 skips"
+    },
+    {
+      "id": "policy_expression_lean_regression",
+      "command": "ruby -w test/policy_expression_lean_test.rb",
+      "exit_code": 0,
+      "expected": "Existing generated Lean propositional-proof regressions pass",
+      "observed": "11 runs, 26 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "policy_expression_lean_semantics_regression",
+      "command": "ruby -w test/policy_expression_lean_semantics_test.rb",
+      "exit_code": 0,
+      "expected": "Existing Lean semantics differential and proof regressions pass",
+      "observed": "22 runs, 142 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "verification_manifest_regression",
+      "command": "ruby -w test/verification_manifest_test.rb",
+      "exit_code": 0,
+      "expected": "Manifest/verify_all regression passes",
+      "observed": "23 runs, 189 assertions, 0 failures, 0 errors, 0 skips"
+    },
+    {
+      "id": "verify_all_shell_syntax",
+      "command": "bash -n scripts/verify_all.sh",
+      "exit_code": 0,
+      "expected": "verify_all.sh parses",
+      "observed": "exit 0"
+    },
+    {
+      "id": "diff_whitespace",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "expected": "No whitespace errors in tracked changes",
+      "observed": "exit 0, no output"
+    }
+  ],
+  "proof_name_and_type": [
+    {
+      "name": "Rails.PolicyCertificate.check_sound",
+      "type": "(types : TypeEnv) (input : Expr) (output : TargetExpr) (cert : Certificate) (hcheck : check types input output cert = true) (env : Env) (heligible : EligibleEnv types env) : ∃ b : Bool, evalBool env input = some b ∧ targetEvalBool (targetEnvOf env) output = some b",
+      "module": "Rails/PolicyCertificate.lean",
+      "kernel_checked": true,
+      "scope": "All eligible environments compatible with a valid finite Bool type environment."
+    },
+    {
+      "name": "Rails.PolicyCertificate.check_sound_eq",
+      "type": "(types : TypeEnv) (input : Expr) (output : TargetExpr) (cert : Certificate) (hcheck : check types input output cert = true) (env : Env) (heligible : EligibleEnv types env) : evalBool env input = targetEvalBool (targetEnvOf env) output",
+      "module": "Rails/PolicyCertificate.lean",
+      "kernel_checked": true,
+      "scope": "Equality corollary of check_sound; uses a normal Bool witness so none = none is never evidence."
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "assumptions": [
+    "Only the Boolean fragment (bool variables, bool literals, not, short-circuit and, short-circuit or) is accepted.",
+    "Eligible environments satisfy types.valid = true and EnvCompatible env types.toVarTypes.",
+    "Both Lean evaluators are total structural Option-valued functions; no exception or nontermination semantics is modeled for out-of-fragment constructs.",
+    "The soundness theorem relates only the Lean canonical evaluator evalBool and the independent target evaluator targetEvalBool."
+  ],
+  "TCB": [
+    "Lean 4.36.0 kernel and standard axioms propext, Classical.choice, Quot.sound.",
+    "Rails.PolicyExpression, Rails.PolicyExpressionTyping, and Rails.PolicyTranslation definitions used to state the theorem.",
+    "Ruby JSON schema decoder, Ripper-based RubyReadback, and PolicyExpressionBackends.to_ruby are tested but not formally verified.",
+    "MRI Ruby 4.0.10 runtime and the generated Ruby parser are outside the Lean theorem."
+  ],
+  "test_counts": {
+    "new_policy_certificate": {
+      "runs": 11,
+      "assertions": 135,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "related_regressions": {
+      "runs": 158,
+      "assertions": 1049,
+      "failures": 0,
+      "errors": 0,
+      "skips": 3,
+      "skip_note": "3 skips are pre-existing external-tool-dependent tests in test/policy_expression_backends_test.rb; they are not counted as AXON-01 acceptance evidence."
+    },
+    "lean_kernel_audit": {
+      "user_written_theorems": 1488,
+      "compiler_generated_lemmas": 9033,
+      "disallowed_axioms": 0,
+      "user_axioms": 0
+    }
+  },
+  "native_observations": {
+    "positive_certificate": {
+      "expression": "a and not(b)",
+      "types": {
+        "a": "bool",
+        "b": "bool"
+      },
+      "ruby_checker_status": "accepted",
+      "lean_checker_status": "checked",
+      "lean_checker_result": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "input_ast_sha256": "a5b52a9a6a4ac7f6df08a235113b8765f20127afa100526c2055257fd7e31d85",
+      "output_ast_sha256": "a5b52a9a6a4ac7f6df08a235113b8765f20127afa100526c2055257fd7e31d85",
+      "type_env_sha256": "5959676c3c263648bb890c0cdcaa5c7a7fa65b737df49490273dc5cc64881d22",
+      "derivation_sha256": "24a1653399ca4ea0f8103c2fb2d283cef6896dbd412460d52a629f10a3f72f1c",
+      "generated_ruby_artifact": "->(a, b) { (a && !(b)) }",
+      "generated_ruby_sha256": "12fc543c26577c8f90631dd2e412bcefd3bc8cc0fda3633737bdcfedbfd33f9c",
+      "readback_status": "structural_match",
+      "guarantee": "ast_evaluators_only",
+      "machine_guarantee": false
+    }
+  },
+  "counterexamples": [
+    {
+      "id": "and_to_or",
+      "input": "a and b",
+      "output": "a or b",
+      "expected": "rejected",
+      "observed_reason": "rule_mismatch"
+    },
+    {
+      "id": "different_input_certificate",
+      "certificate_for": "a and b",
+      "applied_to": "a or b",
+      "expected": "rejected",
+      "observed_reason": "input_binding_mismatch"
+    },
+    {
+      "id": "fake_success_flag",
+      "mutation": "add status/ok/verified/success to a certificate document",
+      "expected": "rejected",
+      "observed_reason": "fake_success_flag"
+    },
+    {
+      "id": "unknown_node",
+      "mutation": "input/output AST kind mystery",
+      "expected": "rejected",
+      "observed_reason": "unknown_node"
+    },
+    {
+      "id": "unknown_rule",
+      "mutation": "derivation rule mystery_rule",
+      "expected": "rejected",
+      "observed_reason": "unknown_rule"
+    },
+    {
+      "id": "invalid_reference",
+      "mutation": "derivation references variable missing from Boolean type_env",
+      "expected": "rejected",
+      "observed_reason": "invalid_reference"
+    },
+    {
+      "id": "unsupported_syntax",
+      "mutation": "cmp/set/litInt input or output node",
+      "expected": "rejected",
+      "observed_reason": "unsupported_syntax"
+    },
+    {
+      "id": "artifact_tamper",
+      "mutation": "generated Ruby && changed to ||",
+      "expected": "rejected",
+      "observed_reason": "artifact_mismatch with readback_status mismatch"
+    },
+    {
+      "id": "broken_ruby_artifact",
+      "mutation": "syntactically broken Ruby source",
+      "expected": "rejected",
+      "observed_reason": "readback_error"
+    },
+    {
+      "id": "finite_agreement_only",
+      "mutation": "AND->OR with a finite observation row where both evaluate false",
+      "expected": "rejected; finite agreement is not promoted to proof",
+      "observed_reason": "unexpected_field (finite_observations not accepted); certificate rule mismatch"
+    }
+  ],
+  "criteria": {
+    "AXON-01.C1": {
+      "status": "tested",
+      "expected": "Input AST, output AST, finite type environment, certificate type, and independent checking rules reject unsupported syntax, unknown rules, and invalid references without calling a generator.",
+      "observed": "Rails/PolicyCertificate.lean defines Expr/TargetExpr/TypeEnv/Certificate/Derivation/check; test_c1_independent_checker_accepts_positive_without_calling_generators and test_c1_unsupported_syntax_unknown_rule_and_invalid_references_are_rejected pass.",
+      "evidence": [
+        "Rails/PolicyCertificate.lean",
+        "lib/rails_formal/policy_certificate.rb",
+        "test/policy_certificate_test.rb"
+      ],
+      "unproven_or_out_of_scope": [
+        "Only the Bool variable/literal/not/and/or fragment is accepted."
+      ]
+    },
+    "AXON-01.C2": {
+      "status": "proved_under_contract",
+      "test_status": "tested",
+      "expected": "check = true implies the observation relation for all eligible environments, with distinct input/output evaluators, environment satisfiability example, and explicit normal/short-circuit/exception/undefined/nontermination scope; Lean kernel with no sorry or unapproved axioms.",
+      "observed": "Rails.PolicyCertificate.check_sound and check_sound_eq are kernel-checked with axioms [propext, Classical.choice, Quot.sound]; test_c2_lean_kernel_checks_soundness_theorems_without_sorry_or_extra_axioms and test_c2_lean_checker_accepts_positive_certificate pass; lake env lean test/verify_proofs.lean verifies 1488 theorems.",
+      "evidence": [
+        "Rails/PolicyCertificate.lean",
+        "test/policy_certificate_test.rb",
+        "lib/rails_formal/policy_certificate.rb"
+      ],
+      "unproven_or_out_of_scope": [
+        "Exception/nontermination semantics of the Ruby/other hosts are not modeled.",
+        "The theorem does not establish parser, printer, or MRI correctness."
+      ]
+    },
+    "AXON-01.C3": {
+      "status": "tested",
+      "expected": "Reload actual generated Ruby artifact and compare with the certificate input/target binding; explicitly record parser/printer/MRI unproved correspondence and never elevate the AST theorem to real-machine guarantee.",
+      "observed": "bind_artifact reloads generated Ruby through PolicyExpressionBackends::RubyReadback, verifies structural_match against the bound input AST, rejects mutated/broken artifacts, reports guarantee=ast_evaluators_only and machine_guarantee=false; test_c3_generated_ruby_artifact_is_reloaded_and_bound and test_parser_and_printer_are_bound_but_not_claimed_as_proved pass.",
+      "evidence": [
+        "lib/rails_formal/policy_certificate.rb",
+        "test/policy_certificate_test.rb",
+        "rails_formal/evidence/axon_01_g1.json"
+      ],
+      "unproven_or_out_of_scope": [
+        "Ruby printer to_ruby correctness",
+        "Ripper readback parser correctness",
+        "Ruby source parser and MRI runtime semantics"
+      ]
+    },
+    "AXON-01.C4": {
+      "status": "tested",
+      "expected": "Accept positive certificates and reject AND->OR, certificate reuse for another input, fake success flags, unknown nodes/rules, and finite-agreement-only claims.",
+      "observed": "Negative tests pass with reasons rule_mismatch, input_binding_mismatch, fake_success_flag, unexpected_field, unknown_node, unknown_rule, invalid_reference, unsupported_syntax, artifact_mismatch, and readback_error.",
+      "evidence": [
+        "test/policy_certificate_test.rb",
+        "lib/rails_formal/policy_certificate.rb"
+      ],
+      "unproven_or_out_of_scope": [
+        "Finite observation agreement is never used as proof evidence."
+      ]
+    },
+    "AXON-01.G1": {
+      "status": "recorded",
+      "expected": "Record per-condition target commit, clean checkout reproduction commands, expected and actual results, evidence, unguaranteed scope, and independent review status.",
+      "observed": "Per-criterion evidence, hashes, commands, results, counterexamples, and trust boundaries are recorded in this file; CI and scripts/verify_all.sh include Rails.PolicyCertificate build and test/policy_certificate_test.rb.",
+      "clean_checkout_reproduction": {
+        "status": "not_run",
+        "reason": "The requested work is intentionally left uncommitted (no commit/push requested). A clean checkout of the base commit would not contain these working-tree changes.",
+        "commands_after_commit": [
+          "lake build --wfail Rails.PolicyCertificate",
+          "lake build --wfail Rails",
+          "lake env lean test/verify_proofs.lean",
+          "ruby -w test/policy_certificate_test.rb",
+          "ruby -w test/policy_expression_test.rb",
+          "ruby -w test/policy_expression_typing_test.rb",
+          "ruby -w test/policy_expression_translation_validation_test.rb",
+          "ruby -w test/policy_expression_backends_test.rb",
+          "ruby -w test/policy_expression_lean_test.rb",
+          "ruby -w test/policy_expression_lean_semantics_test.rb",
+          "ruby -w test/verification_manifest_test.rb",
+          "bash -n scripts/verify_all.sh"
+        ]
+      },
+      "independent_review": {
+        "status": "not_run",
+        "required": true,
+        "reason": "Independent reviewer was not available in this session; Issue #84 Close gate is not claimed."
+      },
+      "ci_and_verify_all_integration": {
+        "files": [
+          ".github/workflows/lean_action_ci.yml",
+          "scripts/verify_all.sh"
+        ],
+        "added": [
+          "lake build --wfail Rails.PolicyCertificate",
+          "ruby -w test/policy_certificate_test.rb"
+        ],
+        "shell_syntax_check": "bash -n scripts/verify_all.sh exit 0",
+        "full_verify_all": "not_run"
+      },
+      "unproven_or_out_of_scope": [
+        "Clean checkout reproduction at the committed target is pending a commit.",
+        "Independent review is pending.",
+        "Full scripts/verify_all.sh and hosted CI were not executed in this session."
+      ]
+    }
+  },
+  "status": "recorded_pending_clean_checkout_commit_and_independent_review",
+  "reason": "AXON-01.C1-C4 are implemented and tested locally with 11/11 new tests and related regressions green; AXON-01.G1 evidence records all executed results, counterexamples, hashes, trust boundaries, and explicit not_run items for uncommitted clean checkout and independent review."
+}

@@ -1,0 +1,35 @@
+type bay = :compact | :charging | :oversize
+
+class Vehicle
+  attr_reader plate: String?
+  attr_reader fuel: String?
+end
+
+class Voucher
+  def redeemed?: () -> bool?
+end
+
+class Permit
+  attr_reader plate: String?
+end
+
+class Ticket
+  attr_reader minutes: Integer
+  attr_reader vehicle: Vehicle?
+  attr_reader voucher: Voucher?
+end
+
+module PolicyFeatures
+  def self.hourly_fee_cents: (bay?) -> Integer
+  def self.stay_fee_cents: (Ticket, bay?) -> Integer
+  def self.surcharged_bay?: (bay?) -> bool
+  def self.bay_sign: (bay) -> String
+  def self.plate_text: (Ticket) -> String
+  def self.may_charge?: (Ticket, bay?) -> bool
+  def self.voucher_usable?: (Ticket) -> bool
+  def self.overstayed?: (Ticket) -> bool
+  def self.plate_missing?: (Ticket) -> bool
+  def self.permit_matches?: (Permit, Ticket) -> bool
+  def self.parked_minutes: (Ticket) -> Integer
+  def self.moved?: (bay?, bay?) -> bool
+end

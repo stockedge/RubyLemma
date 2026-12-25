@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "workflow": "proof_integrity",
+  "trust_base": [
+    "Lean 4.36 kernel",
+    "approved neutral claim"
+  ],
+  "properties": [
+    {
+      "id": "neutral_business_total",
+      "descriptive_spec": "the sample observes the neutral net total for one order",
+      "normative_spec": "for every order, the approved specification and implementation return the same net total",
+      "assumptions": [],
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "test/fixtures/proof_integrity/evidence.json",
+          "sha256": "91b9566b38639235b48d3c0f16925636b3f4b7e2179c53286d307b04d42f8666",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "contract": "test/fixtures/proof_integrity/contract.json",
+      "implementation": {
+        "status": "passed",
+        "files": [
+          "Examples/NeutralBusiness.lean"
+        ],
+        "run": {
+          "path": "test/fixtures/proof_integrity/run.json",
+          "sha256": "426b746be2d3cb99ac1e2c3cb08808dae2bdd09f32814660bf4c4e555bc24b8b"
+        }
+      },
+      "proof": {
+        "kind": "lean",
+        "strength": "full_equivalence",
+        "theorem": "Examples.NeutralBusiness.specTotal_eq_implTotal",
+        "source": "Examples/NeutralBusiness.lean",
+        "source_sha256": "ae0a081b21405631560d84bffc6b973e2076d82a6ad2a887fe8bdb933576533a",
+        "proposition": "∀ (o : Examples.NeutralBusiness.Order), Examples.NeutralBusiness.specTotal o = Examples.NeutralBusiness.implTotal o",
+        "proposition_sha256": "083056f4af7c01005a5914bc90f2c19acabf71fb92cc2092ec8875062126e29c",
+        "axioms": [
+          "propext"
+        ],
+        "extraction": {
+          "path": "test/fixtures/proof_integrity/theorem_evidence.json",
+          "sha256": "b40ca22728943d4739f8e863c4a669cee6a86ed8c142cee7b7f9b5e4d623e74e"
+        },
+        "equivalence_claim": {
+          "path": "test/fixtures/proof_integrity/equivalence_claim.json",
+          "sha256": "72179141ea7521af0469734be5949e256de1aa01a87bf7104bced84a8260fe2b"
+        },
+        "kernel": {
+          "checker": "rails_formal_equivalence_kernel_checker",
+          "replay": "saved",
+          "log": {
+            "path": "test/fixtures/proof_integrity/kernel_log.json",
+            "sha256": "10824b44ce4f805f3a9eb2eaf9eb1c3b33bb1df542c9fc0fbaa00910fa73b47d"
+          },
+          "claim_sha256": "72179141ea7521af0469734be5949e256de1aa01a87bf7104bced84a8260fe2b",
+          "theorem_type_sha256": "083056f4af7c01005a5914bc90f2c19acabf71fb92cc2092ec8875062126e29c",
+          "expected_proposition_sha256": "083056f4af7c01005a5914bc90f2c19acabf71fb92cc2092ec8875062126e29c",
+          "axioms": [
+            "propext"
+          ],
+          "target_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "toolchain": {
+            "lean": "4.36.0"
+          }
+        },
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spec_sha256": "90ffcbcb5a6cdfadd13e3a3088ea196dfeed2fb3e7835ea57141043345aa66dc",
+        "implementation_sha256": "16e34d6aa912966107c6211fb006c1b9baed0b29dba07d0ac6eb09d48f10a6a9",
+        "contract_sha256": "db155ca2a081f957773d44291a2b621216ce57fb6a57cc93e650747d057c6564",
+        "toolchain_sha256": "1bc700b2d1177ac1b4c4a7105d8302372d1e48f5e1a3a8fdc44a6b85ada85b7a",
+        "equivalence_claim_sha256": "72179141ea7521af0469734be5949e256de1aa01a87bf7104bced84a8260fe2b",
+        "expected_proposition_sha256": "083056f4af7c01005a5914bc90f2c19acabf71fb92cc2092ec8875062126e29c",
+        "kernel_log_sha256": "10824b44ce4f805f3a9eb2eaf9eb1c3b33bb1df542c9fc0fbaa00910fa73b47d"
+      },
+      "approval": {
+        "status": "approved",
+        "reviewer": "repository reviewer",
+        "reason": "approved neutral business observation",
+        "expires_at": "2027-12-31T00:00:00Z",
+        "spec_sha256": "90ffcbcb5a6cdfadd13e3a3088ea196dfeed2fb3e7835ea57141043345aa66dc",
+        "implementation_sha256": "16e34d6aa912966107c6211fb006c1b9baed0b29dba07d0ac6eb09d48f10a6a9",
+        "contract_sha256": "db155ca2a081f957773d44291a2b621216ce57fb6a57cc93e650747d057c6564",
+        "toolchain_sha256": "1bc700b2d1177ac1b4c4a7105d8302372d1e48f5e1a3a8fdc44a6b85ada85b7a",
+        "equivalence_claim_sha256": "72179141ea7521af0469734be5949e256de1aa01a87bf7104bced84a8260fe2b",
+        "expected_proposition_sha256": "083056f4af7c01005a5914bc90f2c19acabf71fb92cc2092ec8875062126e29c",
+        "kernel_log_sha256": "10824b44ce4f805f3a9eb2eaf9eb1c3b33bb1df542c9fc0fbaa00910fa73b47d",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "binding": {
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "boundary": "neutral synthetic Lean fixture; not a production business claim"
+    }
+  ]
+}

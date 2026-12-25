@@ -1,0 +1,54 @@
+import ML50.Assembly
+open ML50.ExtendedIR.Assembly
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms wrapping
+#print axioms carry_spec
+#print axioms overflow_spec
+#print axioms jl_spec
+#print axioms ja_spec
+#print axioms range_spec
+#print axioms write_policy
+#print axioms memory_guard
+#print axioms auxiliary_spec
+#print axioms parity_spec
+#check source_matches
+#check wrapping
+#check carry_spec
+#check overflow_spec
+#check jl_spec
+#check ja_spec
+#check range_spec
+#check write_policy
+#check memory_guard
+#check auxiliary_spec
+#check parity_spec
+
+def probe (a b : BitVec 8) : String :=
+  let r := a + b
+  let flags := [carry a b, parity r, auxiliary a b, r == 0, sign r, overflow a b]
+  String.intercalate " " (toString r.toNat :: flags.map fun f => toString f.toNat)
+
+def observe (a b : Nat) : IO String := do
+  let some (status, mem) := ML50.ExtendedIR.Assembly.run lowered
+    [BitVec.ofNat 8 a, BitVec.ofNat 8 b, 9, 9, 9, 9] | throw (IO.userError "memory")
+  return String.intercalate " " (toString status :: mem.map fun v => toString v.toNat)
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  for size in [0, 1, 2, 3, 4, 5, 7, 8] do
+    if (ML50.ExtendedIR.Assembly.run lowered (List.replicate size 0)).isSome then
+      throw (IO.userError "memory guard")
+  let out ← IO.getStdout
+  for a in [:256] do
+    let mut buf := ""
+    for b in [:256] do
+      buf := buf ++ probe (BitVec.ofNat 8 a) (BitVec.ofNat 8 b) ++ "\n"
+    out.putStr buf
+  for a in [:256] do
+    let mut buf := ""
+    for b in [:256] do
+      buf := buf ++ (← observe a b) ++ "\n"
+    out.putStr buf

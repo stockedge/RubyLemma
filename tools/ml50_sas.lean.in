@@ -1,0 +1,54 @@
+import ML50.SAS
+open ML50.ExtendedIR.SAS
+
+def count : Nat := -- LOWERED
+theorem source_matches : count = 28 := by rfl
+#print axioms source_matches
+#print axioms all_missing_first
+#print axioms missing_order
+#print axioms group_reset
+#print axioms retain_missing
+#print axioms retain_numeric
+#print axioms ties
+#print axioms unsupported
+#print axioms ML50.ExtendedIR.SAS.singleton
+#print axioms within_group
+#print axioms unsorted_rejected
+#check source_matches
+#check all_missing_first
+#check missing_order
+#check group_reset
+#check retain_missing
+#check retain_numeric
+#check ties
+#check unsupported
+#check ML50.ExtendedIR.SAS.singleton
+#check within_group
+#check unsorted_rejected
+
+def parseAmount (s : String) : Option Amount := do
+  if s.startsWith "." then
+    let idx ← (["._", "."] ++ "ABCDEFGHIJKLMNOPQRSTUVWXYZ".toList.map (fun c => "." ++ String.singleton c)).idxOf? s
+    if h : idx < 28 then return .missing ⟨idx,h⟩
+    else none
+  else return .numeric (← s.toInt?)
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit count source_matches)
+  let input ← IO.getStdin
+  let mut rows : Array (Nat × Amount) := #[]
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [g,v] := line.trimAscii.toString.splitOn " " | throw (IO.userError "row")
+    let some a := parseAmount v | throw (IO.userError "amount")
+    rows := rows.push (g.toNat!, a)
+  let mut s := initial
+  let mut prev : Option Nat := none
+  for i in [:rows.size] do
+    let some (g,a) := rows[i]? | throw (IO.userError "index")
+    let some after := step s prev g a | throw (IO.userError "unsupported group or precision")
+    let last := boundary g (rows[i+1]?.map Prod.fst)
+    IO.println s!"{g} {rank a} {after.balance} {after.absent} {(boundary g prev).toNat} {last.toNat}"
+    s := after
+    prev := some g

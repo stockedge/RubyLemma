@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_rspec_expectation_ir",
+  "issue_id": 200,
+  "work_id": "W-RF03.1",
+  "extracted_at": "2026-12-17T14:37:36Z",
+  "revision": "2f8078082513f6496e35b44f0e91f341ea16a36d",
+  "spec_path": "C:HOME/orca/lean-ruby-transpiler/test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+  "source_digest": "fa5b88fde7946e27f8a3a34de058e7d04df2be52ace7f52c37f227416a5b3345",
+  "target": {
+    "class": "NeutralAmountApprovalRule",
+    "method": "approvable?"
+  },
+  "spec_execution_status": "executed",
+  "counts": {
+    "total_examples": 4,
+    "total_expectations": 7,
+    "extracted": 6,
+    "unsupported_matcher": 1,
+    "ambiguous_correspondence": 0,
+    "passed": 6,
+    "failed": 0,
+    "pending": 1,
+    "skipped": 0
+  },
+  "runtime_probe": {
+    "command": "bundle exec rspec --format json -r <observer> amount_approval_rule_spec.rb",
+    "exit_code": 0,
+    "rspec_summary": {
+      "duration": 0.0479621,
+      "example_count": 4,
+      "failure_count": 0,
+      "pending_count": 1,
+      "errors_outside_of_examples_count": 0
+    }
+  },
+  "assurance_note": "Work 1 extracts and reconciles RSpec expectations only. It does NOT claim full specification extraction or implementation proof.",
+  "expectations": [
+    {
+      "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+      "example_description": "approves non-negative integer amounts up to 100_000 JPY",
+      "expectation_id": "amount_approval_rule_spec.rb:L6:ex1:exp1",
+      "revision": "2f8078082513f6496e35b44f0e91f341ea16a36d",
+      "source_location": {
+        "file": "C:HOME/orca/lean-ruby-transpiler/test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 7,
+        "start_offset": 186,
+        "end_offset": 246
+      },
+      "source_digest": "fa5b88fde7946e27f8a3a34de058e7d04df2be52ace7f52c37f227416a5b3345",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          0
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(0)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": true,
+      "observed_exception": null,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+      "example_description": "approves non-negative integer amounts up to 100_000 JPY",
+      "expectation_id": "amount_approval_rule_spec.rb:L6:ex1:exp2",
+      "revision": "2f8078082513f6496e35b44f0e91f341ea16a36d",
+      "source_location": {
+        "file": "C:HOME/orca/lean-ruby-transpiler/test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 8,
+        "start_offset": 251,
+        "end_offset": 316
+      },
+      "source_digest": "fa5b88fde7946e27f8a3a34de058e7d04df2be52ace7f52c37f227416a5b3345",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          50000
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(50_000)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": true,
+      "observed_exception": null,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L6:ex1",
+      "example_description": "approves non-negative integer amounts up to 100_000 JPY",
+      "expectation_id": "amount_approval_rule_spec.rb:L6:ex1:exp3",
+      "revision": "2f8078082513f6496e35b44f0e91f341ea16a36d",
+      "source_location": {
+        "file": "C:HOME/orca/lean-ruby-transpiler/test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 9,
+        "start_offset": 321,
+        "end_offset": 387
+      },
+      "source_digest": "fa5b88fde7946e27f8a3a34de058e7d04df2be52ace7f52c37f227416a5b3345",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          100000
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(100_000)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": true,
+      "observed_exception": null,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L12:ex2",
+      "example_description": "rejects amounts exceeding 100_000 JPY and negative amounts",
+      "expectation_id": "amount_approval_rule_spec.rb:L12:ex2:exp1",
+      "revision": "2f8078082513f6496e35b44f0e91f341ea16a36d",
+      "source_location": {
+        "file": "C:HOME/orca/lean-ruby-transpiler/test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 13,
+        "start_offset": 468,
+        "end_offset": 535
+      },
+      "source_digest": "fa5b88fde7946e27f8a3a34de058e7d04df2be52ace7f52c37f227416a5b3345",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          100001
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(100_001)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": false,
+      "observed_value": false,
+      "observed_exception": null,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L12:ex2",
+      "example_description": "rejects amounts exceeding 100_000 JPY and negative amounts",
+      "expectation_id": "amount_approval_rule_spec.rb:L12:ex2:exp2",
+      "revision": "2f8078082513f6496e35b44f0e91f341ea16a36d",
+      "source_location": {
+        "file": "C:HOME/orca/lean-ruby-transpiler/test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 14,
+        "start_offset": 540,
+        "end_offset": 605
+      },
+      "source_digest": "fa5b88fde7946e27f8a3a34de058e7d04df2be52ace7f52c37f227416a5b3345",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          -1
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(-1)"
+      },
+      "matcher": {
+        "polarity": "not_to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": false,
+      "observed_exception": null,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": null
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L17:ex3",
+      "example_description": "handles pending future currency rule",
+      "expectation_id": "amount_approval_rule_spec.rb:L17:ex3:exp1",
+      "revision": "2f8078082513f6496e35b44f0e91f341ea16a36d",
+      "source_location": {
+        "file": "C:HOME/orca/lean-ruby-transpiler/test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 19,
+        "start_offset": 722,
+        "end_offset": 788
+      },
+      "source_digest": "fa5b88fde7946e27f8a3a34de058e7d04df2be52ace7f52c37f227416a5b3345",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          200000
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(200_000)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "eq",
+        "supported": true
+      },
+      "expected_value": true,
+      "observed_value": false,
+      "observed_exception": null,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "extracted",
+      "execution_status": "pending",
+      "hypothesis_only": true,
+      "unsupported_reason": "multi-currency conversion not specified yet"
+    },
+    {
+      "example_id": "amount_approval_rule_spec.rb:L22:ex4",
+      "example_description": "contains an unsupported matcher outside initial equality scope",
+      "expectation_id": "amount_approval_rule_spec.rb:L22:ex4:exp1",
+      "revision": "2f8078082513f6496e35b44f0e91f341ea16a36d",
+      "source_location": {
+        "file": "C:HOME/orca/lean-ruby-transpiler/test/fixtures/rspec_expectation_extractor/amount_approval_rule_spec.rb",
+        "line": 23,
+        "start_offset": 873,
+        "end_offset": 944
+      },
+      "source_digest": "fa5b88fde7946e27f8a3a34de058e7d04df2be52ace7f52c37f227416a5b3345",
+      "setup": [],
+      "input_types_and_units": {
+        "amount_yen": {
+          "type": "integer",
+          "unit": "JPY"
+        }
+      },
+      "operation": {
+        "receiver": "NeutralAmountApprovalRule",
+        "method": "approvable?",
+        "args": [
+          1000
+        ],
+        "all_args_literal": true,
+        "raw": "NeutralAmountApprovalRule.approvable?(1_000)"
+      },
+      "matcher": {
+        "polarity": "to",
+        "name": "be_a",
+        "supported": false
+      },
+      "expected_value": "TrueClass",
+      "observed_value": true,
+      "observed_exception": null,
+      "observation_differs_from_expectation": false,
+      "state_and_side_effects": {
+        "pure_call_assumed": true,
+        "db_changes_observed": "not_monitored_in_pr1"
+      },
+      "preconditions": [],
+      "stubs_and_mocks": [],
+      "extraction_status": "unsupported_matcher",
+      "execution_status": "passed",
+      "hypothesis_only": false,
+      "unsupported_reason": "matcher `be_a` is outside Work 1 initial equality scope (eq/be/eql)"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evd18_runner_evidence",
+  "origin": "independent_runner",
+  "issue_id": 29,
+  "work_ids": [
+    "GAP.29.1",
+    "GAP.29.2"
+  ],
+  "run_id": "run-20261216T084821Z-3269c29b",
+  "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+  "environment": {
+    "label": "clean_checkout_1",
+    "ruby_version": "4.0.10",
+    "ruby_platform": "x64-mingw-ucrt"
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "rails_formal_evd18_execution_plan",
+    "issue_id": 29,
+    "work_ids": [
+      "GAP.29.1",
+      "GAP.29.2"
+    ],
+    "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+    "source_files": [
+      "lib/rails_formal/gap_29_spec_governance.rb",
+      "test/gap_29_spec_governance_test.rb",
+      "tools/gap_29_spec_governance.rb"
+    ],
+    "commands": [
+      {
+        "id": "gap_29_test",
+        "kind": "minitest",
+        "required": true,
+        "argv": [
+          "C:/Ruby40-x64/bin/ruby.exe",
+          "-w",
+          "test/gap_29_spec_governance_test.rb"
+        ],
+        "timeout_seconds": 180.0,
+        "env": {}
+      }
+    ],
+    "unmet_external_requirements": [],
+    "review_status": "not_run",
+    "plan_sha256": "8fcde9bff98c4e3e820cef853511fb3975d34710005c21f739b2b733b1b72be9"
+  },
+  "status": "verified",
+  "reason": "all_required_commands_passed",
+  "unit_tests_passed": true,
+  "unmet_external_requirements": [],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_29_spec_governance.rb": "4eadde23955745bf2aca42d00b0938dcb079fe764c1eb817b40d0ee0515306f1",
+    "test/gap_29_spec_governance_test.rb": "daefc5d29588d975583359acae07f2ed620b1bcbfc28a3ec388f0995b5f8eade",
+    "tools/gap_29_spec_governance.rb": "0337f1a443f382784bbeff32ca970657df4881a3bdc98f0daa641eff9c25e36c"
+  },
+  "commands": [
+    {
+      "id": "gap_29_test",
+      "kind": "minitest",
+      "required": true,
+      "argv": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "-w",
+        "test/gap_29_spec_governance_test.rb"
+      ],
+      "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+      "started_at": "2026-12-16T08:48:21.527Z",
+      "finished_at": "2026-12-16T08:48:22.051Z",
+      "duration_seconds": 0.5234,
+      "execution_status": "completed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout_log": "run-20261216T084821Z-3269c29b_a1_gap_29_test.stdout.log",
+      "stderr_log": "run-20261216T084821Z-3269c29b_a1_gap_29_test.stderr.log",
+      "stdout_sha256": "edfc82d5468356fb6b52e417c849612f4c4c726292af32ce52c367c82259c623",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "metrics": {
+        "metric_type": "minitest",
+        "parsed": true,
+        "runs": 11,
+        "assertions": 117,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "outcome": "passed"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "runs": 11,
+    "assertions": 117,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "run-20261216T084821Z-3269c29b",
+      "recorded_at": "2026-12-16T08:48:22.056Z",
+      "status": "verified",
+      "reason": "all_required_commands_passed",
+      "commands": [
+        {
+          "id": "gap_29_test",
+          "kind": "minitest",
+          "required": true,
+          "argv": [
+            "C:/Ruby40-x64/bin/ruby.exe",
+            "-w",
+            "test/gap_29_spec_governance_test.rb"
+          ],
+          "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+          "started_at": "2026-12-16T08:48:21.527Z",
+          "finished_at": "2026-12-16T08:48:22.051Z",
+          "duration_seconds": 0.5234,
+          "execution_status": "completed",
+          "exit_code": 0,
+          "signal": null,
+          "error": null,
+          "stdout_log": "run-20261216T084821Z-3269c29b_a1_gap_29_test.stdout.log",
+          "stderr_log": "run-20261216T084821Z-3269c29b_a1_gap_29_test.stderr.log",
+          "stdout_sha256": "edfc82d5468356fb6b52e417c849612f4c4c726292af32ce52c367c82259c623",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "metrics": {
+            "metric_type": "minitest",
+            "parsed": true,
+            "runs": 11,
+            "assertions": 117,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  },
+  "signature": {
+    "algorithm": "HMAC-SHA256",
+    "key_id": "evd18-independent-runner-local-v1",
+    "origin": "independent_runner",
+    "payload_sha256": "55bb0c4b576ff21623658e0e0f5c2234347cf98debf09c6d9d415408d6bd52ac",
+    "hmac_sha256": "479ebb72be48a59356acdb76798c15a88d034de1a00b83eb8259a725a7d76eba"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "issue": 23,
+  "checkout": "3a0546e5c6546bbeb02ccaebe9d6f784b8540115",
+  "platform": "Windows x64",
+  "tools": {
+    "CVC5_BIN": "cvc5 1.5.0 native",
+    "Z3_BIN": "Z3 4.15.4 native"
+  },
+  "command": "ruby -w -Itest -e 'require \"policy_synthesis_comparison_test\"; require \"policy_expression_synthesizer_test\"' -- --verbose",
+  "runs": 28,
+  "assertions": 166,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "scope": [
+    "Declared grammar, search budgets, semantic cost and baseline comparisons",
+    "Truth-vector equivalence classes over observed rows",
+    "Z3 distinguishing witness and real cvc5 Boolean synthesis",
+    "Size cutoff separated from minimality within the grammar and budget"
+  ],
+  "regressions": [
+    "Nonzero solver exit despite a definition, malformed response and truncated output",
+    "Unknown and fail distinguished from explicit infeasible",
+    "Observation mismatch and undeclared variable in a short-circuited branch",
+    "Nullary constant candidate and infeasible contradictory observations"
+  ],
+  "limitations": "Observed truth vectors do not establish global equivalence. SyGuS checks use the Boolean grammar and do not certify global minimality. Hosted CI has not been replayed."
+}

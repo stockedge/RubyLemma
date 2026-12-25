@@ -1,0 +1,41 @@
+import ML50.Scratch
+open ML50.ExtendedIR.Scratch
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms invalid_zero
+#print axioms one_based
+#print axioms invalid_high
+#print axioms nonnumeric
+#print axioms wait_barrier
+#print axioms finish
+#print axioms quiescent
+#check source_matches
+#check invalid_zero
+#check one_based
+#check invalid_high
+#check nonnumeric
+#check wait_barrier
+#check finish
+#check quiescent
+
+def render (s : State) : String :=
+  let tail := if s.phase = .waiting then "0,2" else "1,0"
+  s!"{s.score},{s.verdict},{tail}"
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emitProject lowered source_matches)
+  IO.FS.writeFile args[1]! wireGuard
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [x,i] := (line.dropEnd 1).toString.splitOn "|"
+      | throw (IO.userError "invalid score input")
+    let mut state := initial
+    let mut trace := #[]
+    for _ in [:4] do
+      state := tick lowered x i state
+      trace := trace.push (render state)
+    IO.println (String.intercalate "|" trace.toList)

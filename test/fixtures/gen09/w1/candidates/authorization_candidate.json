@@ -1,0 +1,11 @@
+{
+  "id": "gen09-authorization-bounded",
+  "pre": { "op": "const", "value": true },
+  "body": {
+    "op": "and",
+    "args": [
+      { "op": "le", "args": [{ "op": "const", "value": 0 }, { "op": "var", "name": "x" }] },
+      { "op": "le", "args": [{ "op": "var", "name": "x" }, { "op": "const", "value": 1000 }] }
+    ]
+  }
+}

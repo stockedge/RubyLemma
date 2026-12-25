@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "issue": 18,
+  "cross_backend_inference": false,
+  "inference_rules": [
+    "A SQLite observation is evidence about SQLite only; it is never used to claim PostgreSQL lock, isolation, deadlock, or unique-constraint behavior.",
+    "A PostgreSQL observation requires RAILS_FORMAL_POSTGRES_DSN and a live probe run; without it the claim stays blocked_external.",
+    "The Lean row-lock/TOCTOU theorems are abstract protocol properties, not DBMS implementation guarantees."
+  ],
+  "backends": {
+    "sqlite": {
+      "status": "tested",
+      "scope": "single-connection transaction, savepoint, constraint, and failure classification behavior",
+      "artifact": "rails_example/test/transaction_failure_probe.rb#sqlite",
+      "not_evidence_for": ["postgresql_row_locks", "postgresql_isolation_levels", "postgresql_deadlocks"]
+    },
+    "postgresql": {
+      "status": "tested",
+      "scope": "controlled two-connection row lock, unique violation, deadlock/retry, READ COMMITTED lost update, and SERIALIZABLE abort",
+      "artifact": "rails_example/test/postgres_concurrency_probe.rb",
+      "required_env": "RAILS_FORMAL_POSTGRES_DSN",
+      "server": "PostgreSQL 18.7",
+      "note": "The status is re-established by a live run; it is not copied from SQLite."
+    }
+  },
+  "claims": [
+    {
+      "property": "row_lock_serialization",
+      "backend": "postgresql",
+      "status": "tested",
+      "lean_binding": "Rails.RelationalSqlRefinement.lockedConcurrent_refines_sequential",
+      "observation": "SELECT ... FOR UPDATE on the same row blocks a second connection (SQLSTATE 55P03 under lock_timeout), and the locked update serializes.",
+      "scope": "two connections, one row"
+    },
+    {
+      "property": "unique_violation_rejection",
+      "backend": "postgresql",
+      "status": "tested",
+      "lean_binding": "Rails.ConcurrencyIsolation.duplicate_request_key_rejected",
+      "observation": "Two concurrent inserts of the same (employee_id, request_key) commit exactly one row; the other fails with SQLSTATE 23505."
+    },
+    {
+      "property": "deadlock_detected_and_retry",
+      "backend": "postgresql",
+      "status": "tested",
+      "lean_binding": "Rails.ConcurrencyIsolation.approve_retry_after_deadlock_abort_preserves_dbValid",
+      "observation": "Opposite-order row locks abort one transaction with SQLSTATE 40P01; an ordered retry commits and both rows are updated.",
+      "scope": "two rows, two connections"
+    },
+    {
+      "property": "read_committed_nonrepeatable_read",
+      "backend": "postgresql",
+      "status": "tested",
+      "lean_binding": "Rails.ConcurrencyIsolation.read_committed_nonrepeatable_read_exists",
+      "observation": "Under READ COMMITTED the stale blind-write schedule loses one increment; this is a negative observation that must not be reported as serializable."
+    },
+    {
+      "property": "serializable_lost_update_rejection",
+      "backend": "postgresql",
+      "status": "tested",
+      "lean_binding": "Rails.ConcurrencyIsolation.serializable_rejects_lost_update",
+      "observation": "The same schedule under SERIALIZABLE aborts one transaction with SQLSTATE 40001; it never silently loses an update."
+    },
+    {
+      "property": "row_lock_serialization",
+      "backend": "sqlite",
+      "status": "model_only",
+      "lean_binding": "Rails.RelationalSqlRefinement.lockedConcurrent_refines_sequential",
+      "note": "SQLite uses database/table write locking, not PostgreSQL row locks; the SQLite run is not used as a PostgreSQL proof."
+    },
+    {
+      "property": "unique_violation_rejection_sqlite",
+      "backend": "sqlite",
+      "status": "tested",
+      "lean_binding": "Rails.ConcurrencyIsolation.duplicate_request_key_rejected",
+      "observation": "Single-connection duplicate insert is rejected by the unique constraint."
+    }
+  ]
+}

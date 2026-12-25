@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/policy_expression_lean_semantics.json",
+  "artifact_sha256": "cabf156d520db1910a2e8708bf3d6732b0c202296d4245be9800f86011dc6098",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/policy_expression_lean_semantics.json",
+    "artifact_sha256": "cabf156d520db1910a2e8708bf3d6732b0c202296d4245be9800f86011dc6098",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/policy_expression_lean_semantics_test.rb",
+    "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+    "exit_code": 0,
+    "input": "test/policy_expression_lean_semantics_test.rb",
+    "input_sha256": "75fd1a1033ac7eba379b93fdeb40dfb4c0910f185a1e79ad15d856412114db58",
+    "dependencies": {
+      "Rails/PolicyExpression.lean": "3d1697818d9621aa55a256ce92df332d9f146eae2a5e639087e53de24b9ddeb3",
+      "Rails/PolicyExpressionTyping.lean": "0cd08b0b84394fd4862bdc0f5e01ba723c7d8eb8865a917cce25d17523b4d08e",
+      "Rails/PolicyTranslation.lean": "486f3b2b8ed826bb245d2e3f90489d16757dca5931aba0640e8b2c0c1d9c0577",
+      "LeanRuby/CoreToRuby/RoundTrip.lean": "6b2ead1553a30d9ac38c59e182a3d0f4d2f38110f45180c6deca88b04b2340ab",
+      "LeanRuby/RubyImport/LiftProofs.lean": "12b02d5b46118fc129e29949463883e05324fb1127fdef88155fed3e868d2b94",
+      "tools/quint/package.json": "3933a81b61b0503a695c3e6a9264ba0a8d9fb5d3154a46e83d4d4a6f755226ca",
+      "tools/quint/package-lock.json": "5bed3e398ddde0a7259dac9c1681c97cada29499b9b3e38cadfb928c4fd32a84",
+      "lib/rails_formal/policy_expression_lean_semantics.rb": "201b1c5fd4a157858694c218acb4c3795314091480126271e6790fe93f2da80b",
+      "lib/rails_formal/policy_expression_backends.rb": "73da098eb52a744da28f5910a1794090a989e1e77c2c6979197d1bc9094d7ac7",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_expression_lean.rb": "8b6203622e5019f3b73f95966856895b7ecf8edc2e2ef302f7ac2c0c8eb157bf",
+      "lib/rails_formal/policy_expression_domain.rb": "f45f879f0d5ed73b1b689b061ec5cd2d8eba30dbd6a3d39770758d3d81f17421",
+      "lib/rails_formal/policy_expression_typing.rb": "a36b2a0572002de5a08e243c8aa21f20753457a16e12bf5904b02e276f4fd100"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 19,
+      "assertions": 64,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "o5BvuAAI+jP+sID6vZAZcM7/bDMSXJVFYCXMQxWfShP6UDr6UQqT5lTimi0u17Ph2UYG98/4xmZWeHlmYNMECA=="
+}

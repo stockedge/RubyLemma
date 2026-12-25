@@ -1,0 +1,234 @@
+{
+  "replay": {
+    "commit": "4d9de66985971a4bc582870952ab8c3b5370f621",
+    "command": "ruby scripts/replay_ml50_scans.rb",
+    "scope": "toolchain license seed, locked inventory reproduction and ML50 implementation",
+    "components": 6,
+    "scanned_files": [
+      ".github/workflows/ml50-profiles.yml",
+      "adapters/ml50/go/adapter.go",
+      "adapters/ml50/python/adapter.py",
+      "adapters/ml50/ruby/adapter.rb",
+      "adapters/ml50/typescript/adapter.js",
+      "formal/ML50.lean",
+      "formal/ML50/Core.lean",
+      "formal/ML50/ExtendedIR.lean",
+      "formal/ML50/Policy.lean",
+      "formal/ML50/Profiles.lean",
+      "formal/ML50/Proofs.lean",
+      "formal/ML50/Semantics.lean",
+      "formal/ML50/Simulation.lean",
+      "formal/ML50/Syntax.lean",
+      "lib/ml50/adapter_sdk.rb",
+      "lib/ml50/adapters.rb",
+      "lib/ml50/assurance.rb",
+      "lib/ml50/canonical.rb",
+      "lib/ml50/conformance.rb",
+      "lib/ml50/data_policy.rb",
+      "lib/ml50/decision_roundtrip.rb",
+      "lib/ml50/extraction.rb",
+      "lib/ml50/fee_roundtrip.rb",
+      "lib/ml50/language_addition.rb",
+      "lib/ml50/native_batch.rb",
+      "lib/ml50/profile_probe.rb",
+      "lib/ml50/registry.rb",
+      "lib/ml50/schema.rb",
+      "lib/ml50/sdk.rb",
+      "lib/ml50/sdk/canonical_json.rb",
+      "lib/ml50/sdk/cli.rb",
+      "lib/ml50/sdk/diagnostics.rb",
+      "lib/ml50/sdk/evidence.rb",
+      "lib/ml50/sdk/host.rb",
+      "lib/ml50/sdk/process_runner.rb",
+      "lib/ml50/sdk/registry.rb",
+      "lib/ml50/sdk/schema.rb",
+      "lib/ml50/sdk/selftest.rb",
+      "lib/ml50/sdk/toolchain.rb",
+      "lib/ml50/sdk/version.rb",
+      "lib/rails_formal/ml50.rb",
+      "lib/rails_formal/ml50_ci.rb",
+      "lib/rails_formal/ml50_evidence.rb",
+      "lib/rails_formal/ml50_inventory.rb",
+      "lib/rails_formal/stable_digest.rb",
+      "ml50/ci_plan.json",
+      "ml50/dependencies.json",
+      "ml50/evidence_contracts.json",
+      "ml50/github_conditions.json",
+      "ml50/locked.spdx.json",
+      "ml50/registry/dashboard-scope.json",
+      "ml50/registry/dashboard.json",
+      "ml50/registry/tiobe_50.json",
+      "ml50/rubygems-metadata.json",
+      "ml50/sbom.spdx.json",
+      "rails_example/Gemfile.lock",
+      "scripts/check_ml50_ci_plan.rb",
+      "scripts/check_ml50_evidence.rb",
+      "scripts/compare_ml50_reproducibility.rb",
+      "scripts/generate_ml50_sbom.rb",
+      "scripts/refresh_ml50_gem_metadata.rb",
+      "scripts/replay_ml50_scans.rb",
+      "scripts/scan_ml50_licenses.rb",
+      "scripts/scan_ml50_secrets.rb",
+      "scripts/verify_ml50_license_sources.rb",
+      "tools/ml50.rb",
+      "tools/ml50_adapter_sdk.rb",
+      "tools/ml50_conformance.rb",
+      "tools/ml50_extraction.rb",
+      "tools/ml50_language.rb",
+      "tools/ml50_policy.rb",
+      "tools/ml50_policy_oracle.lean",
+      "tools/ml50_profile_probe.rb",
+      "tools/ml50_profile_replay.rb",
+      "tools/quint/package-lock.json",
+      "vendor/ruby-lean/Gemfile.lock"
+    ],
+    "inputs": {
+      "sources": "d98dab93b4b19d203f912a086fe7b15fa34ac64654c343fb2efde609da7bcc6d",
+      "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+      "epoch": null,
+      "plan": "4f1e0b57fe9aa22eab1465817b0ad63e1ce57aa5b81f7200a6e586845c027df7",
+      "schema": "scan-cache/1"
+    },
+    "key": "b6972cd0e4a54ef12cea2bdd73ba94e41afe22300806a19b39bf9aefdb4cadb6",
+    "outputs": {
+      "sbom.json": "12266ce3dfe577de84e49161b582afe0ee45328fa6a81c42a6ce9542a6ccccad",
+      "licenses.json": "b1bc2bd837e0350d0b58c44b3c171c6550092df39ced940a3c82369af718597f",
+      "secrets.json": "668c6fee700b2cd25613febab8b1785edb1057c82492ebd99b65fa385db4028a",
+      "locked.spdx.json": "19bc03bb789731072b48356af0aeba785ad40e10d496130f4ab8a0ee1fa82ac1"
+    },
+    "cache": [
+      "miss",
+      "hit",
+      "independent_rebuild",
+      "tamper_detected"
+    ],
+    "limitations": [
+      "locked_license_policy_evaluated_separately",
+      "no_release_attestation"
+    ]
+  },
+  "spdx_schema": {
+    "url": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.3/schemas/spdx-schema.json",
+    "sha256": "239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b",
+    "validator": "python3 jsonschema.validate",
+    "result": "passed"
+  },
+  "license_check": {
+    "status": "failed",
+    "component_count": 192,
+    "license_counts": {
+      "Apache-2.0": 16,
+      "Ruby": 27,
+      "BSD-2-Clause": 25,
+      "PSF-2.0": 1,
+      "BSD-3-Clause": 16,
+      "MIT": 118,
+      "Artistic-1.0-Perl": 1,
+      "GPL-2.0-or-later": 1,
+      "GPL-2.0-only": 1,
+      "BlueOak-1.0.0": 4,
+      "ISC": 11
+    },
+    "blockers": [
+      {
+        "kind": "license_unapproved",
+        "reason": "component diff-lcs uses unapproved license Artistic-1.0-Perl"
+      },
+      {
+        "kind": "license_unapproved",
+        "reason": "component diff-lcs uses unapproved license GPL-2.0-or-later"
+      },
+      {
+        "kind": "license_denied",
+        "reason": "component rdoc uses denied license GPL-2.0-only"
+      },
+      {
+        "kind": "license_unapproved",
+        "reason": "component tar uses unapproved license BlueOak-1.0.0"
+      },
+      {
+        "kind": "license_unapproved",
+        "reason": "component chownr uses unapproved license BlueOak-1.0.0"
+      },
+      {
+        "kind": "license_unapproved",
+        "reason": "component minipass uses unapproved license BlueOak-1.0.0"
+      },
+      {
+        "kind": "license_unapproved",
+        "reason": "component yallist uses unapproved license BlueOak-1.0.0"
+      }
+    ]
+  },
+  "archive_checks": [
+    {
+      "name": "diff-lcs",
+      "version": "1.6.2",
+      "url": "https://rubygems.org/gems/diff-lcs-1.6.2.gem",
+      "archive_digest": "9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962",
+      "path": "LICENCE.md",
+      "text_sha256": "2226079e84ec6c81b9bb9e43508ab6a2698a7adcf55c142fd6eca9127b3a1821",
+      "declarations": [
+        "MIT",
+        "Artistic-1.0-Perl",
+        "GPL-2.0-or-later"
+      ]
+    },
+    {
+      "name": "rdoc",
+      "version": "8.1.0",
+      "url": "https://rubygems.org/gems/rdoc-8.1.0.gem",
+      "archive_digest": "befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a",
+      "path": "LICENSE.rdoc",
+      "text_sha256": "8bdfa1f3290315eca64e8510fd324f489dc08eba3c569667fe9cee1cefdcb4d6",
+      "declarations": [
+        "Ruby",
+        "GPL-2.0-only"
+      ]
+    },
+    {
+      "name": "tar",
+      "version": "7.5.24",
+      "url": "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
+      "archive_digest": "b68fcec6e0a4e4379538d7238ce0d3eda7a846ae4d20f3e57cf734b4d30bfb02e59dfeaee41709cfded4ba4bf7a53de3ce8ae416151ebf296402206bf99995db",
+      "path": "package/LICENSE.md",
+      "text_sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "declarations": [
+        "BlueOak-1.0.0"
+      ]
+    },
+    {
+      "name": "chownr",
+      "version": "3.0.0",
+      "url": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
+      "archive_digest": "f88c7363d05939077f5ee60f466aef1158c5fe7aa3e64813e2412aed5a1fac3a0cd4cc6846311692b082dc4b4b8b9f5355ac314c09fea2b27015072ba84375fa",
+      "path": "package/LICENSE.md",
+      "text_sha256": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09",
+      "declarations": [
+        "BlueOak-1.0.0"
+      ]
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "url": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+      "archive_digest": "b44047a839c8a0cff5ad7304d738246bd83a43695ca029311cbb9cece0c9e41c5b3f977873667970682d5c092ee7ddb4d02c7b762b874ce61f4810fc9fa9a6f0",
+      "path": "package/LICENSE.md",
+      "text_sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "declarations": [
+        "BlueOak-1.0.0"
+      ]
+    },
+    {
+      "name": "yallist",
+      "version": "5.0.0",
+      "url": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
+      "archive_digest": "620bd44dfc2ac9ced45d532b07e4889ac5584a64d2f17fed4abb5d35930898cfa7efe413ae2457c978a6d2606b4d735eab3545d0a5868073de8b2562145acd0f",
+      "path": "package/LICENSE.md",
+      "text_sha256": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09",
+      "declarations": [
+        "BlueOak-1.0.0"
+      ]
+    }
+  ]
+}

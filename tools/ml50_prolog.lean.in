@@ -1,0 +1,17 @@
+import ML50.Prolog
+open ML50.ExtendedIR.Prolog
+open ML50.ExtendedIR.Prolog.Atom
+
+def row146 (a : Answer) : String :=
+  atomName a.1 ++ "/" ++ atomName a.2.1 ++ "/" ++ atomName a.2.2
+
+def answers146 : IO Unit := do
+  for u in [none,some ann,some ben,some cy,some dan,some unknown] do
+    for r in [none,some ann,some cy,some doc,some log,some unknown] do
+      for p in [none,some own,some group,some unknown] do
+        let q := (u,r,p)
+        let all := String.intercalate "," ((permit q).map row146)
+        let first := String.intercalate "," ((cut q).map row146)
+        IO.println (all ++ "|" ++ first)
+
+#eval answers146

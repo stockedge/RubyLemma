@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/proof_composition.json",
+  "artifact_sha256": "a3237ef3ecb4ad5524570a9e77674bd418de57b0f66f0b40a6f3208c7614f834",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/proof_composition.json",
+    "artifact_sha256": "a3237ef3ecb4ad5524570a9e77674bd418de57b0f66f0b40a6f3208c7614f834",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/proof_composition_test.rb",
+    "commit": "ab4113c3b6b4347c24e7f1a8ac863fd89c9414b5",
+    "exit_code": 0,
+    "input": "test/proof_composition_test.rb",
+    "input_sha256": "a2766c52de2ef740a64ed303f924c0825f6b868af3fe972d7bc92863f88908d7",
+    "dependencies": {
+      "rails_formal/proof_composition.json": "96dc08f17866ae03510ba484d2a67150f11c6f9ab7b7a4616967e6bebcb11d13",
+      "test/fixtures/evaluation/bidirectional/authorization.json": "b576be909139a90b7410d95bf9194818ea3051f4630870ed52bc71e7660a44b7",
+      "Rails/ProofComposition.lean": "194098c6a46de2d02266567eb7586e2536e9e84173fae852a714847d73752705",
+      "test/verify_proofs.lean": "1d6084ab3d576dd8b99f46a51bcd82d8ee816098a71a18383546373ea54bcbe2",
+      "rails_example/spec/leave_approval_spec.rb": "0faa521efd85c4caac6dc6be4472400244e3402b7454500a16278bb939b4649c",
+      "rails_example/spec/rails_leave_approval_spec.rb": "82ed49386478d6589db810fcdffc6db215535ad2f27092190d00397394924b4e",
+      "rails_formal/PROOF_COMPOSITION.md": "8b42f37952583adc9b838004c8a5c94886bf948dc81bb6d28007d443839ee2f4",
+      "lib/rails_formal/architecture.rb": "dfaa5f2d36f11efb6037a5d7f55bee1f28df7cd1d0ec3ae02b07b287a625e3e5",
+      "lib/rails_formal/proof_composition.rb": "7809ee4f151b70ea087295c526ee2849800aa52a427b84843076f4d715149137",
+      "rails_formal/create_approve_spec.json": "6f05981e2f572832b466402f1624e2014799f9dc8db862449b96fd26fb3e3d02",
+      "rails_formal/create_approve_reference.rb": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+      "rails_formal/evidence/create_approve_dual_path.json": "338e4b789b70f9b911c98726cfcfa7a235088f8ec46da04d407c1e635979c397",
+      "rails_formal/harness_create_approve_generated.rb": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+      "rails_formal/harness_create_approve_reference.rb": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+      "lib/rails_formal/stable_digest.rb": "4770d9c405ac9263d3cb05a2bcba034afa73cb2e9a62a0c41dd95eb2bed0aaf4"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 19,
+      "assertions": 231,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "YqvHEI5bEE8RZ7ozDL/P3EsGoKNN4TF8JCfM18LaOEELjuL7DHDIvoaKN5l6gq8ekwlovr5OuuwJVZ/6mNUjCA=="
+}

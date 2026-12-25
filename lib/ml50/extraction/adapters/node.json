@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "contract_version": "ml50.extraction.adapter.v1",
+  "framework": "node",
+  "language": "javascript",
+  "adapter_version": "1.0.0",
+  "detection": {
+    "markers": ["package.json", "server.js"],
+    "source_globs": ["server.js", "src/**/*.js"]
+  },
+  "source_roles": [
+    { "glob": "server.js", "role": "controller" },
+    { "glob": "src/routes.js", "role": "route" },
+    { "glob": "src/**/*.js", "role": "service" }
+  ],
+  "dependency_files": ["package.json"],
+  "dependency_contract": {
+    "contract_id": "node.dependencies.opaque.v1",
+    "reason": "npm dependency ranges and transitive packages are treated as an opaque frame bound by the package manifest digest.",
+    "mode": "digest_pinned_opaque"
+  },
+  "rules": [
+    {
+      "id": "node.guard.positive_days",
+      "kind": "input_validation",
+      "regex": "^\\s*if\\s*\\(\\s*([a-zA-Z_][A-Za-z0-9_.]*)\\s*<\\s*(\\d+)\\s*\\)",
+      "expression": "${1} >= ${2}",
+      "confidence": 0.9,
+      "unknowns": []
+    },
+    {
+      "id": "node.routes.approve_endpoint",
+      "kind": "endpoint_contract",
+      "regex": "app\\.(post|put)\\(\\s*[\"']([^\"']+)[\"']",
+      "expression": "endpoint ${2}",
+      "confidence": 0.95,
+      "unknowns": []
+    }
+  ],
+  "unmodeled_markers": [
+    { "construct": "raw_sql", "regex": "sequelize\\.query|knex\\.raw|\\.exec\\(" },
+    { "construct": "middleware", "regex": "app\\.use\\(" },
+    { "construct": "background_task", "regex": "setInterval\\(|setImmediate\\(" }
+  ],
+  "contracts": [],
+  "provenance": {
+    "neutral_fixture": true,
+    "license": "MIT",
+    "origin": "authored for the ML50 neutral fixture set"
+  }
+}

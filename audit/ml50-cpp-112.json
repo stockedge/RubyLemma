@@ -1,0 +1,2419 @@
+{
+  "commit": "119a89933f405a987317b9750f0f8ce463f2d654",
+  "clang": "21.1.8",
+  "gcc": "15.2.0",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "ir": {
+    "profile": "cpp20-fee/1",
+    "nodes": [
+      {
+        "kind": "CXXRecordDecl",
+        "name": "Order",
+        "type": "",
+        "operation": "",
+        "span": [
+          0,
+          70
+        ],
+        "value": null,
+        "depth": 0
+      },
+      {
+        "kind": "FieldDecl",
+        "name": "qty",
+        "type": "unsigned char",
+        "operation": "",
+        "span": [
+          15,
+          32
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "FieldDecl",
+        "name": "unit",
+        "type": "unsigned char",
+        "operation": "",
+        "span": [
+          34,
+          52
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "FieldDecl",
+        "name": "business",
+        "type": "bool",
+        "operation": "",
+        "span": [
+          54,
+          67
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "CXXRecordDecl",
+        "name": "Guard",
+        "type": "",
+        "operation": "",
+        "span": [
+          72,
+          160
+        ],
+        "value": null,
+        "depth": 0
+      },
+      {
+        "kind": "FieldDecl",
+        "name": "trace",
+        "type": "int &",
+        "operation": "",
+        "span": [
+          91,
+          101
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "FieldDecl",
+        "name": "tag",
+        "type": "int",
+        "operation": "",
+        "span": [
+          107,
+          114
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "CXXDestructorDecl",
+        "name": "~Guard",
+        "type": "void () noexcept",
+        "operation": "",
+        "span": [
+          120,
+          158
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "CompoundStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          129,
+          158
+        ],
+        "value": null,
+        "depth": 2
+      },
+      {
+        "kind": "BinaryOperator",
+        "name": "",
+        "type": "int",
+        "operation": "=",
+        "span": [
+          131,
+          155
+        ],
+        "value": null,
+        "depth": 3
+      },
+      {
+        "kind": "MemberExpr",
+        "name": "trace",
+        "type": "int",
+        "operation": "",
+        "span": [
+          131,
+          136
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "CXXThisExpr",
+        "name": "",
+        "type": "Guard *",
+        "operation": "",
+        "span": [
+          131,
+          136
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "BinaryOperator",
+        "name": "",
+        "type": "int",
+        "operation": "+",
+        "span": [
+          139,
+          155
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "BinaryOperator",
+        "name": "",
+        "type": "int",
+        "operation": "*",
+        "span": [
+          139,
+          149
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "LValueToRValue",
+        "span": [
+          139,
+          144
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "MemberExpr",
+        "name": "trace",
+        "type": "int",
+        "operation": "",
+        "span": [
+          139,
+          144
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "CXXThisExpr",
+        "name": "",
+        "type": "Guard *",
+        "operation": "",
+        "span": [
+          139,
+          144
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "IntegerLiteral",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          147,
+          149
+        ],
+        "value": "10",
+        "depth": 6
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "LValueToRValue",
+        "span": [
+          152,
+          155
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "MemberExpr",
+        "name": "tag",
+        "type": "int",
+        "operation": "",
+        "span": [
+          152,
+          155
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "CXXThisExpr",
+        "name": "",
+        "type": "Guard *",
+        "operation": "",
+        "span": [
+          152,
+          155
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "FunctionDecl",
+        "name": "price",
+        "type": "int (int)",
+        "operation": "",
+        "span": [
+          162,
+          213
+        ],
+        "value": null,
+        "depth": 0
+      },
+      {
+        "kind": "ParmVarDecl",
+        "name": "x",
+        "type": "int",
+        "operation": "",
+        "span": [
+          172,
+          177
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "CompoundStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          179,
+          213
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "ReturnStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          181,
+          210
+        ],
+        "value": null,
+        "depth": 2
+      },
+      {
+        "kind": "BinaryOperator",
+        "name": "",
+        "type": "int",
+        "operation": "+",
+        "span": [
+          188,
+          210
+        ],
+        "value": null,
+        "depth": 3
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "LValueToRValue",
+        "span": [
+          188,
+          189
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "x",
+        "type": "int",
+        "operation": "",
+        "span": [
+          188,
+          189
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "ParenExpr",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          192,
+          210
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "ConditionalOperator",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          193,
+          209
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "BinaryOperator",
+        "name": "",
+        "type": "bool",
+        "operation": ">=",
+        "span": [
+          193,
+          201
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "LValueToRValue",
+        "span": [
+          193,
+          194
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "x",
+        "type": "int",
+        "operation": "",
+        "span": [
+          193,
+          194
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "IntegerLiteral",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          198,
+          201
+        ],
+        "value": "500",
+        "depth": 7
+      },
+      {
+        "kind": "IntegerLiteral",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          204,
+          205
+        ],
+        "value": "3",
+        "depth": 6
+      },
+      {
+        "kind": "IntegerLiteral",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          208,
+          209
+        ],
+        "value": "5",
+        "depth": 6
+      },
+      {
+        "kind": "FunctionDecl",
+        "name": "price",
+        "type": "int (unsigned int)",
+        "operation": "",
+        "span": [
+          214,
+          271
+        ],
+        "value": null,
+        "depth": 0
+      },
+      {
+        "kind": "ParmVarDecl",
+        "name": "x",
+        "type": "unsigned int",
+        "operation": "",
+        "span": [
+          224,
+          234
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "CompoundStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          236,
+          271
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "ReturnStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          238,
+          268
+        ],
+        "value": null,
+        "depth": 2
+      },
+      {
+        "kind": "BinaryOperator",
+        "name": "",
+        "type": "int",
+        "operation": "+",
+        "span": [
+          245,
+          268
+        ],
+        "value": null,
+        "depth": 3
+      },
+      {
+        "kind": "CXXStaticCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "NoOp",
+        "span": [
+          245,
+          264
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "IntegralCast",
+        "span": [
+          262,
+          263
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "unsigned int",
+        "operation": "LValueToRValue",
+        "span": [
+          262,
+          263
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "x",
+        "type": "unsigned int",
+        "operation": "",
+        "span": [
+          262,
+          263
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "IntegerLiteral",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          267,
+          268
+        ],
+        "value": "7",
+        "depth": 4
+      },
+      {
+        "kind": "FunctionDecl",
+        "name": "fee",
+        "type": "int (Order, int &, int &)",
+        "operation": "",
+        "span": [
+          272,
+          628
+        ],
+        "value": null,
+        "depth": 0
+      },
+      {
+        "kind": "ParmVarDecl",
+        "name": "order",
+        "type": "Order",
+        "operation": "",
+        "span": [
+          280,
+          291
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "ParmVarDecl",
+        "name": "trace",
+        "type": "int &",
+        "operation": "",
+        "span": [
+          293,
+          303
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "ParmVarDecl",
+        "name": "caught",
+        "type": "int &",
+        "operation": "",
+        "span": [
+          305,
+          316
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "CompoundStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          318,
+          628
+        ],
+        "value": null,
+        "depth": 1
+      },
+      {
+        "kind": "DeclStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          324,
+          346
+        ],
+        "value": null,
+        "depth": 2
+      },
+      {
+        "kind": "VarDecl",
+        "name": "outer",
+        "type": "Guard",
+        "operation": "",
+        "span": [
+          324,
+          345
+        ],
+        "value": null,
+        "depth": 3
+      },
+      {
+        "kind": "InitListExpr",
+        "name": "",
+        "type": "Guard",
+        "operation": "",
+        "span": [
+          335,
+          345
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "trace",
+        "type": "int",
+        "operation": "",
+        "span": [
+          336,
+          341
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "IntegerLiteral",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          343,
+          344
+        ],
+        "value": "1",
+        "depth": 5
+      },
+      {
+        "kind": "CXXTryStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          351,
+          626
+        ],
+        "value": null,
+        "depth": 2
+      },
+      {
+        "kind": "CompoundStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          355,
+          555
+        ],
+        "value": null,
+        "depth": 3
+      },
+      {
+        "kind": "DeclStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          365,
+          387
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "VarDecl",
+        "name": "inner",
+        "type": "Guard",
+        "operation": "",
+        "span": [
+          365,
+          386
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "InitListExpr",
+        "name": "",
+        "type": "Guard",
+        "operation": "",
+        "span": [
+          376,
+          386
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "trace",
+        "type": "int",
+        "operation": "",
+        "span": [
+          377,
+          382
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "IntegerLiteral",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          384,
+          385
+        ],
+        "value": "2",
+        "depth": 7
+      },
+      {
+        "kind": "IfStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          396,
+          423
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "BinaryOperator",
+        "name": "",
+        "type": "bool",
+        "operation": "==",
+        "span": [
+          400,
+          414
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "IntegralCast",
+        "span": [
+          400,
+          409
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "unsigned char",
+        "operation": "LValueToRValue",
+        "span": [
+          400,
+          409
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "MemberExpr",
+        "name": "qty",
+        "type": "unsigned char",
+        "operation": "",
+        "span": [
+          400,
+          409
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "order",
+        "type": "Order",
+        "operation": "",
+        "span": [
+          400,
+          405
+        ],
+        "value": null,
+        "depth": 9
+      },
+      {
+        "kind": "IntegerLiteral",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          413,
+          414
+        ],
+        "value": "0",
+        "depth": 6
+      },
+      {
+        "kind": "CXXThrowExpr",
+        "name": "",
+        "type": "void",
+        "operation": "",
+        "span": [
+          416,
+          423
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "IntegerLiteral",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          422,
+          423
+        ],
+        "value": "9",
+        "depth": 6
+      },
+      {
+        "kind": "DeclStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          433,
+          467
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "VarDecl",
+        "name": "base",
+        "type": "int",
+        "operation": "",
+        "span": [
+          433,
+          466
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "BinaryOperator",
+        "name": "",
+        "type": "int",
+        "operation": "*",
+        "span": [
+          444,
+          466
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "IntegralCast",
+        "span": [
+          444,
+          453
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "unsigned char",
+        "operation": "LValueToRValue",
+        "span": [
+          444,
+          453
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "MemberExpr",
+        "name": "qty",
+        "type": "unsigned char",
+        "operation": "",
+        "span": [
+          444,
+          453
+        ],
+        "value": null,
+        "depth": 9
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "order",
+        "type": "Order",
+        "operation": "",
+        "span": [
+          444,
+          449
+        ],
+        "value": null,
+        "depth": 10
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "IntegralCast",
+        "span": [
+          456,
+          466
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "unsigned char",
+        "operation": "LValueToRValue",
+        "span": [
+          456,
+          466
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "MemberExpr",
+        "name": "unit",
+        "type": "unsigned char",
+        "operation": "",
+        "span": [
+          456,
+          466
+        ],
+        "value": null,
+        "depth": 9
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "order",
+        "type": "Order",
+        "operation": "",
+        "span": [
+          456,
+          461
+        ],
+        "value": null,
+        "depth": 10
+      },
+      {
+        "kind": "ReturnStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          476,
+          548
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "ConditionalOperator",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          483,
+          548
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "bool",
+        "operation": "LValueToRValue",
+        "span": [
+          483,
+          497
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "MemberExpr",
+        "name": "business",
+        "type": "bool",
+        "operation": "",
+        "span": [
+          483,
+          497
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "order",
+        "type": "Order",
+        "operation": "",
+        "span": [
+          483,
+          488
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "CallExpr",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          500,
+          534
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int (*)(unsigned int)",
+        "operation": "FunctionToPointerDecay",
+        "span": [
+          500,
+          505
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "price",
+        "type": "int (unsigned int)",
+        "operation": "",
+        "span": [
+          500,
+          505
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "CXXStaticCastExpr",
+        "name": "",
+        "type": "unsigned int",
+        "operation": "NoOp",
+        "span": [
+          506,
+          533
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "unsigned int",
+        "operation": "IntegralCast",
+        "span": [
+          528,
+          532
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "LValueToRValue",
+        "span": [
+          528,
+          532
+        ],
+        "value": null,
+        "depth": 9
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "base",
+        "type": "int",
+        "operation": "",
+        "span": [
+          528,
+          532
+        ],
+        "value": null,
+        "depth": 10
+      },
+      {
+        "kind": "CallExpr",
+        "name": "",
+        "type": "int",
+        "operation": "",
+        "span": [
+          537,
+          548
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int (*)(int)",
+        "operation": "FunctionToPointerDecay",
+        "span": [
+          537,
+          542
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "price",
+        "type": "int (int)",
+        "operation": "",
+        "span": [
+          537,
+          542
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "LValueToRValue",
+        "span": [
+          543,
+          547
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "base",
+        "type": "int",
+        "operation": "",
+        "span": [
+          543,
+          547
+        ],
+        "value": null,
+        "depth": 8
+      },
+      {
+        "kind": "CXXCatchStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          556,
+          626
+        ],
+        "value": null,
+        "depth": 3
+      },
+      {
+        "kind": "VarDecl",
+        "name": "code",
+        "type": "int",
+        "operation": "",
+        "span": [
+          563,
+          571
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "CompoundStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          573,
+          626
+        ],
+        "value": null,
+        "depth": 4
+      },
+      {
+        "kind": "BinaryOperator",
+        "name": "",
+        "type": "int",
+        "operation": "=",
+        "span": [
+          583,
+          597
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "caught",
+        "type": "int",
+        "operation": "",
+        "span": [
+          583,
+          589
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "LValueToRValue",
+        "span": [
+          592,
+          597
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "trace",
+        "type": "int",
+        "operation": "",
+        "span": [
+          592,
+          597
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "ReturnStmt",
+        "name": "",
+        "type": "",
+        "operation": "",
+        "span": [
+          607,
+          619
+        ],
+        "value": null,
+        "depth": 5
+      },
+      {
+        "kind": "UnaryOperator",
+        "name": "",
+        "type": "int",
+        "operation": "-",
+        "span": [
+          614,
+          619
+        ],
+        "value": null,
+        "depth": 6
+      },
+      {
+        "kind": "ImplicitCastExpr",
+        "name": "",
+        "type": "int",
+        "operation": "LValueToRValue",
+        "span": [
+          615,
+          619
+        ],
+        "value": null,
+        "depth": 7
+      },
+      {
+        "kind": "DeclRefExpr",
+        "name": "code",
+        "type": "int",
+        "operation": "",
+        "span": [
+          615,
+          619
+        ],
+        "value": null,
+        "depth": 8
+      }
+    ],
+    "targets": [
+      "int (unsigned int)",
+      "int (int)"
+    ],
+    "plan": [
+      10,
+      500,
+      3,
+      5,
+      7,
+      1,
+      2,
+      0,
+      9
+    ]
+  },
+  "inputs_sha256": "9d716dc2bc728a5394b9bcd34297a7f6467ef19e6159ed29eefea6c3ed23c76d",
+  "count": 131072,
+  "observations": {
+    "lean": {
+      "count": 131072,
+      "sha256": "6e2511e55a2466345ab750f8e34be0c5c48dacc57e444d8f2716a75e1c45a8ea"
+    },
+    "clang++": {
+      "count": 131072,
+      "sha256": "6e2511e55a2466345ab750f8e34be0c5c48dacc57e444d8f2716a75e1c45a8ea"
+    },
+    "clang++_reverse": {
+      "count": 131072,
+      "sha256": "6e2511e55a2466345ab750f8e34be0c5c48dacc57e444d8f2716a75e1c45a8ea"
+    },
+    "g++": {
+      "count": 131072,
+      "sha256": "6e2511e55a2466345ab750f8e34be0c5c48dacc57e444d8f2716a75e1c45a8ea"
+    },
+    "g++_reverse": {
+      "count": 131072,
+      "sha256": "6e2511e55a2466345ab750f8e34be0c5c48dacc57e444d8f2716a75e1c45a8ea"
+    }
+  },
+  "invalid": [
+    [
+      -1,
+      0,
+      1
+    ],
+    [
+      256,
+      1,
+      0
+    ],
+    [
+      1,
+      -1,
+      0
+    ],
+    [
+      0,
+      256,
+      1
+    ],
+    [
+      1,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      2
+    ]
+  ],
+  "mutants": [
+    {
+      "change": [
+        ">= 500",
+        "> 500"
+      ],
+      "sha256": "76c7a9d39020ffc3b946fa45ca0a80433a3ebb41b39bef75986a4f489d190ce8",
+      "input": [
+        2,
+        250,
+        0
+      ],
+      "expected": "503 21 0",
+      "actual": "505 21 0",
+      "differences": 10
+    },
+    {
+      "change": [
+        "== 0",
+        "!= 0"
+      ],
+      "sha256": "cf9687f3b294130cb2df237cb952d6ac1fd1598e44280995a0c9aac6d9d39135",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "expected": "-9 21 2",
+      "actual": "5 21 0",
+      "differences": 131072
+    },
+    {
+      "change": [
+        "trace, 2",
+        "trace, 3"
+      ],
+      "sha256": "5b8f688479e3dcfe804991c3edd78d5d39f47e8fa20007547135ce08b3ce1b49",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "expected": "-9 21 2",
+      "actual": "-9 31 3",
+      "differences": 131072
+    },
+    {
+      "change": [
+        "caught = trace",
+        "caught = 0"
+      ],
+      "sha256": "269b60bf4816ad11a1564b22e01120a45ea80de6696cea7b3e3e0e117286330e",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "expected": "-9 21 2",
+      "actual": "-9 21 0",
+      "differences": 512
+    },
+    {
+      "change": [
+        "price(base)",
+        "price(static_cast<unsigned>(base))"
+      ],
+      "sha256": "8dc5daff9ed7daf72cdc27571b27a2f9f7777c72dbf2fbb8a05696dbf4b5427c",
+      "input": [
+        1,
+        0,
+        0
+      ],
+      "expected": "5 21 0",
+      "actual": "7 21 0",
+      "differences": 65280
+    },
+    {
+      "change": [
+        "order.qty * order.unit",
+        "static_cast<unsigned char>(order.qty * order.unit)"
+      ],
+      "sha256": "b5f46ba2a3b5139782acd680452f431a3f4ab0d8f3f22f76b30ecd972f2a9145",
+      "input": [
+        2,
+        128,
+        0
+      ],
+      "expected": "261 21 0",
+      "actual": "5 21 0",
+      "differences": 127136
+    }
+  ],
+  "reverse": "struct Order { unsigned char qty; unsigned char unit; bool business; };\nstruct Guard { int& trace; int tag; ~Guard() { trace = trace * 10 + tag; } };\nint price(int x) { return x + (x >= 500 ? 3 : 5); }\nint price(unsigned x) { return static_cast<int>(x) + 7; }\nint fee(Order order, int& trace, int& caught) {\n  Guard outer{trace, 1};\n  try { Guard inner{trace, 2};\n    if (order.qty == 0) throw 9;\n    int base = order.qty * order.unit;\n    return order.business ? price(static_cast<unsigned>(base)) : price(base);\n  } catch (int code) { caught = trace; return -code; }\n}\nstruct Result { int value, trace, caught; };\nResult guarded(long long q, long long u, long long b) {\n  if (q < 0 || q > 255 || u < 0 || u > 255 || b < 0 || b > 1) return {-10, 0, 0};\n  int t = 0, c = 0;\n  int v = fee({static_cast<unsigned char>(q), static_cast<unsigned char>(u), b != 0}, t, c);\n  return {v, t, c};\n}\n",
+  "generated_sha256": "8fd6e337c126f64b977e1e2606047c4c8cf420ab62a61f13939ae8cc92cfb44f",
+  "lifetime_probe": "int main(){volatile int *p; {volatile int v=7; volatile int& r=v; p=&r;} return *p;}",
+  "log": [
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "9c192f0f5e212249ca166df835ed5780c9a9dcc28b5eb7c20c6b0f92d741c8a6",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-dumpfullversion"
+      ],
+      "exit": 0,
+      "stdout": "a60d64d1829618ea9442646fc24fc2ad143a76611d19f2d7d82aff022e0daae9",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "exit": 0,
+      "stdout": "4be292933f7a4bcf51553bf7f02411d51992642660dd6f92de769b8cf3ac5090",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "exit": 0,
+      "stdout": "dc02604dd7c7a9132cfd26565aae74098576e0b478c7098f61dcb28062e7d22c",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "exit": 0,
+      "stdout": "88514889fd521bd4638ed3efc911eeb4ae3ed0436043849bd928dc520c1ed556",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "exit": 0,
+      "stdout": "ca0836851dd7c890b5a2c3dc83ffd6c3eca083e1abd400873ed2551538d519f4",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "-fsyntax-only",
+        "-Xclang",
+        "-ast-dump=json",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "exit": 0,
+      "stdout": "d0f874565e6524871008892f9d2ad45e710c02e30b50425a58441bd420f8d8f7",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "exit": 1,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "55b4d0d9f69f66a95ce655fbe597575de1cd6646b51fa8c8ed294ab5a5267ef2",
+      "diagnostic": "-Wreturn-stack-address"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "exit": 1,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "5db833c36aa2c3ded18ddc6a4d9ffb93be6476af221afa13ddbc22f2c81f933c",
+      "diagnostic": "ambiguous"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "exit": 1,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "08f308fd764d91f0cea78845ad56c1ace5805f9911cdc5f04d78ee391a684acc",
+      "diagnostic": "undeclared identifier"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "-std=c++20",
+        "-O0",
+        "-no-pie",
+        "-fsanitize=address",
+        "-fsanitize-address-use-after-scope",
+        "-x",
+        "c++",
+        "-",
+        "-o",
+        "{tmp}/fault"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "{tmp}/fault"
+      ],
+      "exit": 1,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "a3f5d79a78d8656721952eeda1d36dbf95c2a1c6342a3df3c4c5e4a1b74ea52a",
+      "diagnostic": "stack-use-after-scope"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "{tmp}\\Check.lean",
+        "{tmp}\\out.cpp"
+      ],
+      "exit": 0,
+      "stdout": "923e3c78d1a803fdd943175cc3c377ae2bb006cb8675960ee1244df71a5cef10",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "6e2511e55a2466345ab750f8e34be0c5c48dacc57e444d8f2716a75e1c45a8ea",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "3e96cea7a90d90547bf57383508fb43ba1055c907a3dfb69253cb5cb94d49b62",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "6e2511e55a2466345ab750f8e34be0c5c48dacc57e444d8f2716a75e1c45a8ea",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "3e96cea7a90d90547bf57383508fb43ba1055c907a3dfb69253cb5cb94d49b62",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "afd061bd87964cfd8c91c76beb24cac09d4b38c115d3e9aaf012e85957e7d558",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "00f7b9343272720401bf406de63670bcf8729ee3d32766faa2bc222b81cdd9f3",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "b248c15736a5b0247c53627dbb88f5d3e633d4496e802113af8aa4ebe365347d",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "234100f6dd638517ab9295bb3af652e5e3361f58de831eb0033e005ed229a645",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "cc57d799cbf6fcf49f33560e53db3867e3ca77f822e77240062209fe39a3c0f0",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "98fe311d3ec14a17cf6b74f5ad8d4a7c64a30bb768dfcfa7f86dd0750e396038",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "0aba2072887274a9d7b2d5a63ca1a3941fd821ddcdf26287608eb32e048ee563",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "ad8b76c697895f7fc13269484e8f723eba2a6ddfa3794511187c2c709bfd8420",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "0ed4d21d934ebe505fa1ac82ac011852d6673096c4d3c475792f8a35b1594f58",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "40bb9ad5438f925c332cce40f9bdc50fa2904dab176fad736cf2510a9d164d53",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "LD_LIBRARY_PATH={llvm}/lib/x86_64-linux-gnu",
+        "{llvm}/lib/llvm-21/bin/clang",
+        "--driver-mode=g++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "d02e88bd52448b79b61035e593d041de8a4c2b47e6332f6c9dab229b9e289c8e",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "g++",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-O2",
+        "-fexceptions",
+        "{tmp}/main.cpp",
+        "-o",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "{tmp}/main"
+      ],
+      "exit": 0,
+      "stdout": "234100f6dd638517ab9295bb3af652e5e3361f58de831eb0033e005ed229a645",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "03f209f4cd2d4f3acf61067d25933460a90ac2fb934a5d369088e5b43d42da50",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "files": {
+    "test/fixtures/ml50/cpp112/fee.cpp": "0a8fc7e22676ca600002605b425d02dc6775f1f86fc366215213297bfa914a45",
+    "tools/ml50_cpp.py": "068aab091aee34ee6ad135bb32c9234c6745f1e5e9dfa3aa0b223a14ac466c7d",
+    "tools/ml50_cpp.rb": "3a31f6e5e4975b486249432b9be804d137709c35cf1b65673a0cf3fa1b89957a",
+    "tools/ml50_native_process.py": "d540654ac0a3064d42ad80e661c173c046a90ce0aeb983ce0b49b2f19c89e8a6",
+    "adapters/ml50/cpp/fee.py": "8abc18faf7c19ea5c85b4435fdf98b97cc45b01416666baa2f6cbb2c42ff43da",
+    "adapters/ml50/cpp/fee.ast": "bb8fb4b11b67d7d3bddef801f7dc1cf91a8eb416419071a375601c36e7480ca5",
+    "tools/ml50_cpp.lean.in": "bdd61759621bbd978804310871f0a71344bf89730adabd99499e89318249bc29",
+    "formal/ML50/CppFee.lean": "f978e14d0776d33798f08d6a0cb9832ed1701af5beecfd9702900399fc818e6b"
+  },
+  "axioms": [
+    "'source_matches' does not depend on any axioms",
+    "'ML50.ExtendedIR.CppFee.unwind' depends on axioms: [propext, Quot.sound]",
+    "'ML50.ExtendedIR.CppFee.empty_order' does not depend on any axioms",
+    "'ML50.ExtendedIR.CppFee.fee_correct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.CppFee.promoted_safe' depends on axioms: [propext, Quot.sound]"
+  ],
+  "statements": {
+    "source_matches": "source_matches : lowered = checked",
+    "unwind": "ML50.ExtendedIR.CppFee.unwind (f : Frame) : (leave checked 1 (handle (leave checked 2 f))).trace = f.trace * 100 + 21",
+    "empty_order": "ML50.ExtendedIR.CppFee.empty_order (u : Nat) (b : Bool) :\n  run checked 0 u b = { exit := Exit.returned (-9), trace := 21, caught := 2 }",
+    "fee_correct": "ML50.ExtendedIR.CppFee.fee_correct (q u : Nat) (b : Bool) (nonempty : q ≠ 0) :\n  run checked q u b =\n    { exit := Exit.returned (↑(q * u) + if b = true then 7 else if q * u < 500 then 5 else 3), trace := 21 }",
+    "promoted_safe": "ML50.ExtendedIR.CppFee.promoted_safe (q u : Nat) (hq : q ≤ 255) (hu : u ≤ 255) : q * u + 7 ≤ 2147483647"
+  },
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "tools/ml50_cpp.py"
+  ],
+  "tcb": [
+    "Clang.JSON",
+    "fee.py",
+    "CPython",
+    "GCC",
+    "Clang",
+    "Linux",
+    "Lean.kernel",
+    "Lean.runtime",
+    "Ruby"
+  ],
+  "trust": "local differential, no signed release attestation",
+  "clean_replay": {
+    "build": "lake build ML50",
+    "command": "ruby tools/ml50_cpp.rb",
+    "c_regression": {
+      "command": "ruby tools/ml50_c.rb",
+      "matched": [
+        "inputs",
+        "observations",
+        "expected",
+        "mutants",
+        "invalid",
+        "faults",
+        "statements",
+        "axioms"
+      ]
+    },
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_numeric_test.rb",
+      "test/ml50_functional_test.rb",
+      "test/ml50_synchronous_test.rb",
+      "test/ml50_roundtrip_test.rb",
+      "test/ml50_native_batch_test.rb",
+      "test/ml50_external_test.rb",
+      "test/ml50_extraction_test.rb",
+      "test/ml50_frameworks_test.rb",
+      "test/ml50_language_addition_test.rb",
+      "test/ml50_oracle_receipt_test.rb",
+      "test/ml50_benchmark_test.rb",
+      "test/ml50_policy_test.rb",
+      "test/ml50_examples_test.rb",
+      "test/ml50_capability_test.rb",
+      "test/ml50_cli_test.rb",
+      "test/ml50_toolchain_test.rb",
+      "test/ml50_sdk_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 112\n\n# Running:\n\n......................................................................................................................................................................................................................\n\nFinished in 72.387666s, 2.9563 runs/s, 73.1478 assertions/s.\n\n214 runs, 5295 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

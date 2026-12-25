@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_native_evidence_trust_store",
+  "notes": [
+    "Pinned public keys for neutral native-verifier run attestations.",
+    "The matching private key is intentionally not committed; regenerating evidence requires an out-of-band signing key.",
+    "Trust in this key is a review decision. The Lean kernel does not verify these signatures."
+  ],
+  "keys": [
+    {
+      "key_id": "neutral-native-evidence-2026-12",
+      "principal": "rails-formal-neutral-fixtures",
+      "algorithm": "RSA-SHA256",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAoBc57mFTpyIbfd8AnL7C\nc24HsPIjjJy7wCTs6kDZLOfc/s9PFabBGh0kS6VtDqbrAanImEykII4eCZwCltQp\naI5SG5zxBSpz1IYMNQsnhEO5ofR1GdIFX5nYgEe1ajru9jNHbIUrFJPNqg38iyex\nM66qrGE/BDLWTv0v7fhSdMQnoIFZKdh11EmYIC+nT48Sg9S4TXRsCJc0CuFZYV2f\n0Pez8iKPFZwPl2KUU0MxkUEqEZ88ii/89YLHufoq6BjNCxPgspuiysTOLkyISLRQ\n7h2G6b4tyKiYCFgmNqgVJfaj38DQK5BGufHXIAxAx3CpMC7dPyJISfqZFmUAtLhZ\nndSPbh2BUhYj7I60y84HVs2GK3OHHT36FWVPGnxVQgjeUZz72Qhw5OkvbeBwQXHf\nPsDajLoGtVOt5zDt3VmTu4/3jebyZH/KVrH4NjthcFFc99X5wcnmVDxSw/iTLw9k\nTIjkFTHqR6Ik9k4Poc2f2jwZDwRECq+OrZcO0ObyUGeXAgMBAAE=\n-----END PUBLIC KEY-----\n",
+      "purpose": "native_verifier_attestation",
+      "allowed_tools": [
+        "cbmc",
+        "kani"
+      ],
+      "allowed_languages": [
+        "c",
+        "rust"
+      ],
+      "allowed_scopes": [
+        "neutral_fixture"
+      ],
+      "not_before": "2026-12-01T00:00:00Z",
+      "not_after": "2030-12-31T23:59:59Z"
+    }
+  ]
+}

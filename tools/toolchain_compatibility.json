@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08",
+  "support_policy": "README promises Ruby 3.2+; every matrix leg is supported, but native-gem pins differ when an upstream release raises its minimum Ruby. Unsupported versions must be removed from the matrix and listed in unsupported_ruby, never silently skipped.",
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "source": "lean-toolchain"
+  },
+  "quint": {
+    "version": "0.35.0",
+    "source": "tools/quint/package.json",
+    "node_tar_override": "7.5.24",
+    "note": "The tar override stays inside Quint's declared ^7.5.13 range; tar 8.x changed the extract() API used by quint veil install. npm audit advisories against tar <=8.0.1 are tracked as an upstream dependency risk until Quint supports tar >=8.1.5; the installer is not exposed to untrusted archives in CI."
+  },
+  "veil": {
+    "elan_release": "v4.2.4",
+    "supported_platforms": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "aarch64-apple-darwin",
+      "x86_64-apple-darwin"
+    ],
+    "windows": "unsupported by upstream Veil; run under WSL"
+  },
+  "ruby": [
+    {
+      "version": "3.2",
+      "supported": true,
+      "prism": "1.9.0",
+      "rbs": "4.1.3",
+      "rbs_reason": "RBS 4.2.0 requires Ruby >= 3.3; 4.1.3 is the newest 4.x supporting 3.2"
+    },
+    {
+      "version": "3.3",
+      "supported": true,
+      "prism": "1.9.0",
+      "rbs": "4.2.0"
+    },
+    {
+      "version": "3.4",
+      "supported": true,
+      "prism": "1.9.0",
+      "rbs": "4.2.0"
+    },
+    {
+      "version": "4.0.10",
+      "supported": true,
+      "prism": "1.9.0",
+      "rbs": "4.2.0",
+      "note": "CRuby 4.x is required only for the Level 3 RubyCore path"
+    }
+  ],
+  "bundler": "2.4.19",
+  "unsupported_ruby": ["< 3.2", ">= 4.1"],
+  "rails_lockfile_sha256": "5318e31f262240be49d69ae3899c3d0fac6a3611c51289f72b400a2f14fcdb9d",
+  "rails_lockfile_hash_note": "SHA-256 of rails_example/Gemfile.lock after normalizing CRLF to LF; intentional dependency updates must update this value and the lockfile in the same commit.",
+  "github_actions": {
+    "actions/cache": "v6.1.0"
+  }
+}

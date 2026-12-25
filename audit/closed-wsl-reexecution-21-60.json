@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "checkout": "bbeea75803b14e96918c6cc73375eda8062b9830",
+  "closure_verified": false,
+  "issues": [
+    21,
+    60
+  ],
+  "platform": "Ruby 4.0.10 Windows x64 with WSL Ubuntu",
+  "command": "ruby -w test/native_evidence_reexecution_test.rb --seed 44292 --verbose",
+  "tests": 7,
+  "assertions": 62,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "checks": [
+    "Signed CBMC 6.11.0 and Kani 0.68.0 positive harnesses matched with exit 0.",
+    "Deliberately failing C and Rust harnesses returned their recorded failure exit statuses and were rejected.",
+    "Complete CLI replay, empty replay, duplicate native ID, runner version mismatch and rejected audit."
+  ],
+  "limits": "Local replay using the pinned external tools and repository fixtures. No independent clean hosted runner or Lean kernel validation of external certificates."
+}

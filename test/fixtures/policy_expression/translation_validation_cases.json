@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "role_and_quota",
+      "expression": "quota > 0 and role == \"viewer\"",
+      "variables": ["quota", "role"],
+      "domains": {
+        "quota": [0, 1],
+        "role": ["viewer", "admin"]
+      },
+      "types": {
+        "quota": "int",
+        "role": "str"
+      }
+    },
+    {
+      "id": "string_escaping",
+      "expression": "label == \"a\\\"b\"",
+      "variables": ["label"],
+      "domains": {
+        "label": ["a\"b", "ab"]
+      },
+      "types": {
+        "label": "str"
+      }
+    },
+    {
+      "id": "set_membership",
+      "expression": "grants.contains(7) and grants.size() >= 1",
+      "variables": ["grants"],
+      "domains": {
+        "grants": [[], [7], [7, 7], [8]]
+      },
+      "types": {
+        "grants": "Set[int]"
+      }
+    }
+  ]
+}

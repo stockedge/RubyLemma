@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "kind": "rubycore_method_frontend_coverage",
+  "repository": {
+    "root": ".",
+    "revision": "88e51877fd10fe6c5c6818ecfaac07b315ec88de",
+    "revision_verified": true
+  },
+  "source": "app/models/event.rb",
+  "source_sha256": "c0860615d2b136149c556d732fb58878271c2f11a8f65ea4e54244b850311a9a",
+  "frontend": {
+    "bridge": "ruby-lean",
+    "bridge_sha256": "cbb828e30784d4cb1716cc444de3b16c25316e24f3292a2ee172dd4c62d1d3c0",
+    "ruby": "ruby",
+    "ruby_version": "ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [arm64-darwin25]"
+  },
+  "scope": "Prism-extracted method source passed independently to RubyLean --lean-term",
+  "limitations": [
+    "Accepted means only that RubyLean emitted a Core AST term.",
+    "Method environment, Rails constants and receivers, ActiveRecord queries, effects, and runtime refinement are not checked."
+  ],
+  "summary": {
+    "method_count": 29,
+    "accepted": 29,
+    "rejected": 0
+  },
+  "methods": [
+    {
+      "name": "scheduled?",
+      "line": 100,
+      "source_sha256": "c97f9b4375e46b64e0eaac85bdd682240ab6f0f176c4bf5fcc167ec7c18fa8f0",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "d7e9a1d7fafc7356d9f03ea07f9952fe7c7c8175ab464fab3972fdc7fbd059ef",
+      "diagnostic": null
+    },
+    {
+      "name": "registration_possible?",
+      "line": 104,
+      "source_sha256": "98455a38d80f0e37a942ad139006e872b1bcd4182ae29395e46412135e9cf1bf",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "98c32e6fd09959079304151fca9bc00ccac8dac11a20b48545c8b2d71a30c1f1",
+      "diagnostic": null
+    },
+    {
+      "name": "user_rating",
+      "line": 115,
+      "source_sha256": "8cf670bcd94d578f4b42ea43c53d04965f8ad99bc95611cd37735f00f00a293b",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "d8de8a98a53ed166a1de7b74c4bac664e6a02616422b89e3f2634fbf433194e9",
+      "diagnostic": null
+    },
+    {
+      "name": "voted?",
+      "line": 125,
+      "source_sha256": "072c6048e8cfe6b16e2301405e52c64713b58f9821aecaf820a249c79ebff8d5",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "e8e249f6581b4cdc8379b5aae030e530b3201d273385c706342587673ecb3747",
+      "diagnostic": null
+    },
+    {
+      "name": "average_rating",
+      "line": 131,
+      "source_sha256": "886b0eb5ad7bd535b8a79f5e0164c4946ff61da1ed287f6f2d19302983c6eb50",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "f91b6d4bee1ebd37183f90500722067f671200adab8c768e96bece47a3ae9abe",
+      "diagnostic": null
+    },
+    {
+      "name": "speakers_ordered",
+      "line": 142,
+      "source_sha256": "ecb92a0c02aa9a10f5b00777120a74072842a14aa70763e83f2bda5d7459bf67",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "3809479bc27a84260fa758973e245b806973cf1d72eade7c10a298da0823388f",
+      "diagnostic": null
+    },
+    {
+      "name": "transition_possible?",
+      "line": 152,
+      "source_sha256": "58966fec1074c7a683fa01d5e6c2dd6df9c43cac3706aaeea3d2689b61f9454e",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "da00efdb8f1cd78b397670cb03e5e574618c4e6e3b85951a647b0c7c91c611ba",
+      "diagnostic": null
+    },
+    {
+      "name": "process_confirmation",
+      "line": 156,
+      "source_sha256": "d04d5e883c03e058461a6c9e2b6659c328acc1dc4ec2df91fab631ff0d9e79ae",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "fa8b0e82f870b09a3306c6f4b1923dab76257fa699ee3830780a33ce4d91e9eb",
+      "diagnostic": null
+    },
+    {
+      "name": "process_acceptance",
+      "line": 166,
+      "source_sha256": "ddbabf123fc1d9a442f6502734b43c99755f031de90600fb8109ddfae4acb447",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "3e2773883490fa4c6b7e71705a6e24340e7258e6e4556a8f9a3c50841379a29e",
+      "diagnostic": null
+    },
+    {
+      "name": "process_rejection",
+      "line": 175,
+      "source_sha256": "58267d1b0df54c01d1006322d1e9dce123bfbe7e456fa0287e9bdad40b840adc",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "5a912e9976e9658929041f19df6ca11b2bb6a3bb95a80bef188af62a2114b510",
+      "diagnostic": null
+    },
+    {
+      "name": "abstract_word_count",
+      "line": 184,
+      "source_sha256": "d4ce219c23eb47e8ca1d100a036f1c012e49cfd752feb5b068b1a432d889dc43",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "9c2aea3b985877196a39a9da9d216264c7252a132384beed59b1bd33b201941d",
+      "diagnostic": null
+    },
+    {
+      "name": "get_state_color",
+      "line": 188,
+      "source_sha256": "e0810394fdafb22125ec1ecc7ffb00b7eae3e96e01de6f090ccf62a8e021a883",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "c36af76449dba673932310f224c0f79409a4384ab04c768c3848f4dd330a9df4",
+      "diagnostic": null
+    },
+    {
+      "name": "update_state",
+      "line": 192,
+      "source_sha256": "04dd4f651972d3d785a30e6a6917a04f4a44e0029a855f7a58ab55e932187cb7",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "89d4eac5d0a0fc626fc013ffcd633df05864e0d60ba6e1dd97efe8e60298b301",
+      "diagnostic": null
+    },
+    {
+      "name": "speaker_names",
+      "line": 219,
+      "source_sha256": "0b7153ef670d91f371b4a6e400b855d9e426643a68469decf89aec73c28f056f",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "4e840b156780aa9d07a5bed61763faf364d9903d9051c30f3bb1fb372d248ce5",
+      "diagnostic": null
+    },
+    {
+      "name": "speaker_emails",
+      "line": 224,
+      "source_sha256": "abb6865e2ecbdde5439352473807bf8f662df10405fd844d59095908d8a97d61",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "468b143747af91fac43b3332b5ea77cbfa894e04dd2279cd1547de8fd9dcdf88",
+      "diagnostic": null
+    },
+    {
+      "name": "progress_status",
+      "line": 231,
+      "source_sha256": "e95e08e0389c6a08163126426323488cbc2f69a17fb79f4718e7ab1ef9722423",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "d8e9a4bc7eab7f1e66627a1c87b6df0e2a1590c2fcdc6a9153b754ed3c14dc16",
+      "diagnostic": null
+    },
+    {
+      "name": "calculate_progress",
+      "line": 249,
+      "source_sha256": "ffa42e856c84ea7a4e2d07de8d0e6fb5834da5df59d1e3e354dc260a87d08ca6",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "b128711fdbc9a3eae4b31483cf96185cf761f3e41b2f6065630843cc83338eca",
+      "diagnostic": null
+    },
+    {
+      "name": "room",
+      "line": 257,
+      "source_sha256": "573cde93104ffe41e050813f437caf9b66b4359039308413277ff85aa208ba1e",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "6269cf02fd7bda1f2eaf88a34e6c53e3fcc526d3f5b4d7cf141db36f1f774b38",
+      "diagnostic": null
+    },
+    {
+      "name": "time",
+      "line": 270,
+      "source_sha256": "5851dbc1d824aa5355bce3ffd9ede5ed0a0beb0a5bf247c39fdb1447ce48173b",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "a692f92f70c03d9967aa0a56160072c600df103fecad38662d1d54a1d40dbcc5",
+      "diagnostic": null
+    },
+    {
+      "name": "ended?",
+      "line": 280,
+      "source_sha256": "13ff5507ae547529411b6efbfd50a13c1d4a42f1ec13da027a41557b4b540229",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "b81c8a1bc54760d27ccd8a700489ca966545a0281baab04d587c35299e931d2d",
+      "diagnostic": null
+    },
+    {
+      "name": "conference",
+      "line": 287,
+      "source_sha256": "8b0c5b470c2a33cd859fc2dff73f3da658e21ab32c62ee780b4dd8299edf8a1a",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "fe86bb1b4ea3104bd87de65cb46aae932e2dd4f6e982335f744d3f9727829a60",
+      "diagnostic": null
+    },
+    {
+      "name": "max_attendees_no_more_than_room_size",
+      "line": 295,
+      "source_sha256": "3581bcf36d52626cba83b884497b65a9016a3d8b93b672c66b3b4ecca2f0f4f1",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "93de80fcc0aa671b4a067034477083754f5fb728ebe716d20756bdbfcdd7ee8a",
+      "diagnostic": null
+    },
+    {
+      "name": "abstract_limit",
+      "line": 301,
+      "source_sha256": "a6186af1d758283efb3459ee18fb64af12cb96ea59d53540795213f16e3ee57f",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "aee3633fb1dbbcf1cf8e3e147a1b24fe07a85573a3bf9f7ed85f798cd93e127a",
+      "diagnostic": null
+    },
+    {
+      "name": "generate_guid",
+      "line": 316,
+      "source_sha256": "ca1b23be6b92c8dee9c617426bcbc47feabb49221fe7f441d9250c8593cc2589",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "da5944073d61df107f1c8d93f2378acef88e938e9e68b1a4f9ce05dd042dc4f3",
+      "diagnostic": null
+    },
+    {
+      "name": "set_week",
+      "line": 324,
+      "source_sha256": "86954bd08ef2c946c3cad1dd0b08c53219589e2140ff3e4c2d33e2645ae94dda",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "acd5726364b34a76c17b63c6cccd7f92bdfab48fb6f34edab09add2806b6a4f4",
+      "diagnostic": null
+    },
+    {
+      "name": "before_end_of_conference",
+      "line": 328,
+      "source_sha256": "b96770c515071fd1a8f8f885c3983045e8fe40a8ad1995150112f702531f8315",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "500cfbbf93cef7e52838f3020d80e1f0df715766cb8e2709ed2906975222ea4d",
+      "diagnostic": null
+    },
+    {
+      "name": "conference_id",
+      "line": 334,
+      "source_sha256": "8bb4f95c65f31869946e32512c970ea53f939e1a03df9c54f85842f427006746",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "ceca15abaf33aa04a7e43b0e08f5fad09bb9522bcc2ecb2e4cd478c4badae66e",
+      "diagnostic": null
+    },
+    {
+      "name": "valid_track",
+      "line": 341,
+      "source_sha256": "88473c51b676ff56491a19a8a39ab3ce5d5206c4de7c59456bbbdca7b394ae39",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "1ff0d41ff4bda55ed2985d4655c13abc044413c26cd8ef5e9776ec775ec26ebf",
+      "diagnostic": null
+    },
+    {
+      "name": "selected_schedule_id",
+      "line": 352,
+      "source_sha256": "1116395c31639d75adbe8c72ab722a3da485293810226db247c1ee84b0bbc029",
+      "frontend_status": "accepted",
+      "frontend_exit_status": 0,
+      "ast_term_sha256": "8ce4fd33179f561148f1e720802fc60ef1c293c2f43499f48d33634362d78ccb",
+      "diagnostic": null
+    }
+  ]
+}

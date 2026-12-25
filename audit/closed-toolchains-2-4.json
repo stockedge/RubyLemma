@@ -1,0 +1,99 @@
+{
+  "issues": [
+    2,
+    4
+  ],
+  "checkout": "8d89e17131bb376a3e351b16cbc7e93318a3b87d",
+  "repository": "stockedge/lean-ruby-transpiler",
+  "date": "2026-12-14",
+  "platform": "Windows x64 UCRT",
+  "scope": "Local replay on a shared checkout. The four importer runs used the existing executable directly. The build was verified separately during this batch.",
+  "ruby": [
+    "3.2.11",
+    "3.3.14",
+    "3.4.13",
+    "4.0.10"
+  ],
+  "importer_rbs": [
+    "4.1.3",
+    "4.2.0",
+    "4.2.0",
+    "4.2.0"
+  ],
+  "prism": "1.9.0",
+  "bundler": "2.4.19",
+  "sqlite3": "2.6.0",
+  "lockfile_sha256_lf": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6",
+  "dependencies": "Materialize HEAD:rails_example/Gemfile and Gemfile.lock in an empty directory per Ruby. BUNDLE_FROZEN=true BUNDLE_IGNORE_CONFIG=1 BUNDLE_PATH=<local bundle cache>. Use Bundler 2.4.19 install --local, check, and exec ruby -rsqlite3 to query SELECT 42 against :memory:. All four returned 42 with unchanged lock digests. Ruby 3.4 used the system interpreter with isolated GEM_HOME and GEM_PATH. Ruby 4.0 required -I for the installed gem's extensions/x64-mingw-ucrt/4.0.0/sqlite3-2.6.0 directory after its lib copy failed to load.",
+  "mutations": "ruby scripts/check_importer_mutations.rb <leg> detected lock, RBS and Prism drift on each Ruby.",
+  "compatibility": {
+    "command": "ruby -w test/toolchain_compatibility_test.rb",
+    "runs_per_leg": 13,
+    "assertions": [
+      170,
+      170,
+      170,
+      174
+    ],
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "builds": {
+    "lake build lean_ruby ImportedExamples": 146,
+    "lake build --wfail ML50": 138
+  },
+  "lean_ruby_sha256": "fec97ecb0ad881ab41052e6917df1b800d52f06355cd46ae0da079e453f3c3f1",
+  "veil": {
+    "archives": "python -B scripts/verify_veil_inputs.py --archives .lake/ruby2",
+    "workspace": "workspace-1f711585ad60c8a2",
+    "quint": "0.35.0",
+    "embedding_sha256": "291c1a2a92492a310d4574262bb7b5fe37c99efc809965f5bc47da0d0ed0f24b",
+    "embedding_files": 18,
+    "source": "Compared installer and Lean sources to the npm package after checking SHA-512 integrity from tools/quint/package-lock.json.",
+    "negative_tests": "python -B test/test_veil_inputs.py (4 passed)",
+    "installed_replay": false
+  },
+  "related": [
+    {
+      "tests": [
+        "toolchain_compatibility",
+        "ci_invalidation",
+        "verification_manifest"
+      ],
+      "runs": 44,
+      "assertions": 406,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "tests": [
+        "proof_carrying"
+      ],
+      "runs": 30,
+      "assertions": 357,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "limits": [
+    "No clean checkout rebuild or empty gem cache installation in this run.",
+    "First lake exe attempt failed on disk space. The importer comparison does not certify Lake dependency rebuilding on each leg.",
+    "Hosted workflow 49110039644 failed on e5ef68a8. No hosted pass on local changes."
+  ],
+  "closure_verified": false,
+  "importer_per_leg": {
+    "seed": 20261130,
+    "matching_vectors": 4793,
+    "assertions": 5038,
+    "effect_assertions": 21,
+    "exit_code": 0,
+    "command": "ruby -w -e 'path=ARGV.shift;script=File.read(path,encoding:\"UTF-8\").gsub(%q{\"lake\", \"exe\", \"lean_ruby\"},File.expand_path(\".lake/build/bin/lean_ruby.exe\").inspect);eval(script,TOPLEVEL_BINDING,File.expand_path(path))' <test>",
+    "tests": [
+      "test/effect_import_test.rb",
+      "test/import_ruby_test.rb"
+    ]
+  }
+}

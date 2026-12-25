@@ -1,0 +1,6 @@
+module PaidLeave
+  def self.remaining: (Integer total, Integer used) -> Integer
+  def self.carryover: (Integer remaining_days, Integer cap) -> Integer
+  def self.can_request?: (Integer remaining_days, Integer requested_days, bool blocked) -> bool
+  def self.balance_after_request: (Integer total, Integer used, Integer requested) -> Integer
+end

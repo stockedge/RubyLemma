@@ -1,0 +1,324 @@
+{
+  "toolchain": {
+    "lean": "4.36.0"
+  },
+  "theorems": [
+    {
+      "user_written": true,
+      "type": "∀ (actorId : Nat) (dept : Examples.Authorization.DepartmentId) (owner : Examples.Authorization.LeaveParty),\n  Examples.Authorization.authorizeLeave { employeeId := actorId, role := Examples.Authorization.Role.member dept }\n      Examples.Authorization.LeaveAction.approve owner =\n    false",
+      "name": "Examples.Authorization.leave_member_cannot_approve",
+      "module": "Examples.Authorization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (prog : LeanRuby.CoreToRuby.Prog) (fuel : Nat) (fn : String) (args : List LeanRuby.CoreToRuby.Expr)\n  (v : LeanRuby.CoreToRuby.Val),\n  LeanRuby.CoreToRuby.evalCore prog (fuel + 1) [] (LeanRuby.CoreToRuby.Term.call fn args) = Except.ok v →\n    LeanRuby.CoreToRuby.evalRuby (LeanRuby.CoreToRuby.compileProg prog) (fuel + 1) []\n        (LeanRuby.CoreToRuby.RExpr.send fn (LeanRuby.CoreToRuby.compileExprList args)) =\n      Except.ok (LeanRuby.CoreToRuby.compileVal v)",
+      "name": "LeanRuby.CoreToRuby.compileProg_sound",
+      "module": "LeanRuby.CoreToRuby.Proofs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (prog : LeanRuby.CoreToRuby.Prog) (fuel : Nat) (env : LeanRuby.CoreToRuby.Env) (e : LeanRuby.CoreToRuby.Expr)\n  (value : LeanRuby.CoreToRuby.Val),\n  LeanRuby.CoreToRuby.evalCore prog fuel env e = Except.ok value →\n    LeanRuby.CoreToRuby.ObservationalEq (LeanRuby.CoreToRuby.evalCore prog fuel env e)\n      (LeanRuby.CoreToRuby.evalRuby (LeanRuby.CoreToRuby.compileProg prog) fuel (LeanRuby.CoreToRuby.compileEnv env)\n        (LeanRuby.CoreToRuby.compileExpr e))",
+      "name": "LeanRuby.CoreToRuby.compile_observational",
+      "module": "LeanRuby.CoreToRuby.Proofs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (core : LeanRuby.CoreToRuby.Prog) (reading : LeanRuby.CoreToRuby.RProgram),\n  LeanRuby.CoreToRuby.compileProg core = reading →\n    ∀ (fuel : Nat) (fn : String) (args : List LeanRuby.CoreToRuby.Expr) (v : LeanRuby.CoreToRuby.Val),\n      LeanRuby.CoreToRuby.evalCore core (fuel + 1) [] (LeanRuby.CoreToRuby.Term.call fn args) = Except.ok v →\n        LeanRuby.CoreToRuby.evalRuby reading (fuel + 1) []\n            (LeanRuby.CoreToRuby.RExpr.send fn (LeanRuby.CoreToRuby.compileExprList args)) =\n          Except.ok (LeanRuby.CoreToRuby.compileVal v)",
+      "name": "LeanRuby.RubyImport.imported_sound",
+      "module": "LeanRuby.RubyImport.LiftProofs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (binding : Rails.EffectBridge.WorkflowBinding),\n  Rails.EffectBridge.BindingClosed binding →\n    ∀ (totalDays requestDays requestId : Nat) (key : String)\n      (s : Rails.LeaveApprovalRefinement.ConcreteState totalDays),\n      0 < requestDays →\n        Rails.LeaveApprovalRefinement.createConsistent requestId requestDays key s.world →\n          ∃ finalTrace s' a' effects,\n            have replay :=\n              match Rails.RequestCreation.findByKey key s.world.requests with\n              | some row => decide ((row.id == requestId && row.requestedDays == requestDays) = true)\n              | none => false;\n            have stepResult :=\n              Rails.ApplicationWorld.create\n                (Rails.LeaveApprovalRefinement.fixedCreateConfig totalDays s.world.usedDays requestDays) requestId key\n                s.world;\n            have status := Rails.QuintCorrespondence.applicationStatusNumber stepResult.snd;\n            effects =\n                List.map Rails.LeaveApproval.effectLabel\n                  (Rails.LeaveApproval.creationEffects true true replay\n                    (decide (s.world.usedDays + requestDays ≤ totalDays))) ∧\n              LeanRuby.Effect.run\n                    (fun {α} =>\n                      LeanRuby.Effect.strictTransactionHandler\n                        (Rails.EffectBridge.railsCreateAdapter totalDays requestDays requestId key))\n                    16 (Rails.EffectBridge.railsCreateEffectProgram totalDays s.world.usedDays requestDays replay)\n                    { store := LeanRuby.Effect.TransactionState.outside s.world, trace := [] } =\n                  LeanRuby.Effect.Outcome.returned (status, stepResult.fst.usedDays)\n                    { store := LeanRuby.Effect.TransactionState.outside stepResult.fst, trace := finalTrace } ∧\n                LeanRuby.Effect.transactionSafe false finalTrace = true ∧\n                  List.filterMap Rails.EffectBridge.railsEventLabel finalTrace = effects ∧\n                    Rails.LeaveApprovalRefinement.ConcreteStep totalDays s\n                        (Rails.TraceRefinement.TraceEvent.visible\n                          (Rails.LeaveApprovalRefinement.VisibleEvent.create requestId requestDays key status\n                            stepResult.fst.usedDays effects))\n                        s' ∧\n                      Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.quintSystem totalDays)\n                          [Rails.LeaveApprovalRefinement.VisibleEvent.create requestId requestDays key status\n                              stepResult.fst.usedDays effects]\n                          s.world a' ∧\n                        s'.world = a' ∧\n                          binding = Rails.EffectBridge.reviewedCreateBinding ∧\n                            binding.generatedAstModule ≠ \"\" ∧\n                              binding.abstractionMap ≠ \"\" ∧\n                                Rails.EffectBridge.isSha256 binding.implementationSha256 = true ∧\n                                  Rails.EffectBridge.isSha256 binding.contractSha256 = true ∧\n                                    binding.unsupportedTransitions = []",
+      "name": "Rails.EffectBridge.bounded_create_workflow_conditional",
+      "module": "Rails.EffectBridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (actorId totalDays requestId : Nat) (s : Rails.LeaveApprovalRefinement.ConcreteState totalDays) (msg : String),\n  have stmts := [\"employee_update\", \"request_update\", \"audit_insert\"];\n  ∃ finalTrace,\n    LeanRuby.Effect.run\n          (fun {α} =>\n            LeanRuby.Effect.strictTransactionHandler\n              (Rails.EffectBridge.railsApproveAdapter actorId totalDays requestId))\n          5 (LeanRuby.Effect.rollbackAndRaiseProgram stmts msg)\n          { store := LeanRuby.Effect.TransactionState.outside s.world, trace := [] } =\n        LeanRuby.Effect.Outcome.raised msg\n          { store := LeanRuby.Effect.TransactionState.outside s.world, trace := finalTrace } ∧\n      LeanRuby.Effect.transactionSafe false finalTrace = true ∧\n        ∃ s',\n          s'.world = s.world ∧\n            (Rails.LeaveApprovalRefinement.concreteSystem totalDays).step s Rails.TraceRefinement.TraceEvent.internal s'",
+      "name": "Rails.EffectBridge.railsAbortRollback_restores_world_and_stutters",
+      "module": "Rails.EffectBridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (totalDays requestDays requestId : Nat) (key : String) (s : Rails.LeaveApprovalRefinement.ConcreteState totalDays),\n  0 < requestDays →\n    Rails.LeaveApprovalRefinement.createConsistent requestId requestDays key s.world →\n      have replay :=\n        match Rails.RequestCreation.findByKey key s.world.requests with\n        | some row => decide ((row.id == requestId && row.requestedDays == requestDays) = true)\n        | none => false;\n      have stepResult :=\n        Rails.ApplicationWorld.create\n          (Rails.LeaveApprovalRefinement.fixedCreateConfig totalDays s.world.usedDays requestDays) requestId key\n          s.world;\n      have status := Rails.QuintCorrespondence.applicationStatusNumber stepResult.snd;\n      have effects :=\n        List.map Rails.LeaveApproval.effectLabel\n          (Rails.LeaveApproval.creationEffects true true replay (decide (s.world.usedDays + requestDays ≤ totalDays)));\n      ∃ finalTrace,\n        LeanRuby.Effect.run\n              (fun {α} =>\n                LeanRuby.Effect.strictTransactionHandler\n                  (Rails.EffectBridge.railsCreateAdapter totalDays requestDays requestId key))\n              16 (Rails.EffectBridge.railsCreateEffectProgram totalDays s.world.usedDays requestDays replay)\n              { store := LeanRuby.Effect.TransactionState.outside s.world, trace := [] } =\n            LeanRuby.Effect.Outcome.returned (status, stepResult.fst.usedDays)\n              { store := LeanRuby.Effect.TransactionState.outside stepResult.fst, trace := finalTrace } ∧\n          LeanRuby.Effect.transactionSafe false finalTrace = true ∧\n            List.filterMap Rails.EffectBridge.railsEventLabel finalTrace = effects ∧\n              Rails.LeaveApprovalRefinement.effectTraceClosedAndSafe effects ∧\n                ∃ s',\n                  (Rails.LeaveApprovalRefinement.concreteSystem totalDays).step s\n                    (Rails.TraceRefinement.TraceEvent.visible\n                      (Rails.LeaveApprovalRefinement.VisibleEvent.create requestId requestDays key status\n                        stepResult.fst.usedDays effects))\n                    s'",
+      "name": "Rails.EffectBridge.railsCreateEffectProgram_refines_concreteSystem",
+      "module": "Rails.EffectBridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (authorized alreadyApproved : Bool) (totalDays usedDays requestDays : Nat),\n  Rails.ExtractedEffectTarget.approve.toTargetStmt authorized alreadyApproved totalDays usedDays requestDays =\n    Rails.EffectBridge.targetApproveProgram authorized alreadyApproved totalDays usedDays requestDays",
+      "name": "Rails.EffectTargetBridge.extractedApproveTarget_eq_targetApproveProgram",
+      "module": "Rails.EffectTargetBridge",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (adapter : LeanRuby.Effect.TransactionalAdapter Rails.ApplicationWorld.State) (fuel : Nat)\n  (authorized alreadyApproved : Bool) (totalDays usedDays requestDays : Nat)\n  (env : List (String × LeanRuby.CoreToRuby.Val))\n  (state : LeanRuby.Effect.State (LeanRuby.Effect.TransactionState Rails.ApplicationWorld.State)),\n  Rails.EffectBridge.evalTargetStmt adapter fuel\n      (Rails.ExtractedEffectTarget.approve.toTargetStmt authorized alreadyApproved totalDays usedDays requestDays) env\n      state =\n    Rails.EffectBridge.evalTargetStmt adapter fuel\n      (Rails.EffectBridge.targetApproveProgram authorized alreadyApproved totalDays usedDays requestDays) env state",
+      "name": "Rails.EffectTargetBridge.extractedApproveTarget_runs_as_target",
+      "module": "Rails.EffectTargetBridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (totalDays usedDays requestDays : Nat) (replay : Bool),\n  Rails.ExtractedEffectTarget.create.toTargetStmt totalDays usedDays requestDays replay =\n    Rails.EffectBridge.targetCreateProgram totalDays usedDays requestDays replay",
+      "name": "Rails.EffectTargetBridge.extractedCreateTarget_eq_targetCreateProgram",
+      "module": "Rails.EffectTargetBridge",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (adapter : LeanRuby.Effect.TransactionalAdapter Rails.ApplicationWorld.State)\n  (fuel totalDays usedDays requestDays : Nat) (replay : Bool) (env : List (String × LeanRuby.CoreToRuby.Val))\n  (state : LeanRuby.Effect.State (LeanRuby.Effect.TransactionState Rails.ApplicationWorld.State)),\n  Rails.EffectBridge.evalTargetStmt adapter fuel\n      (Rails.ExtractedEffectTarget.create.toTargetStmt totalDays usedDays requestDays replay) env state =\n    Rails.EffectBridge.evalTargetStmt adapter fuel\n      (Rails.EffectBridge.targetCreateProgram totalDays usedDays requestDays replay) env state",
+      "name": "Rails.EffectTargetBridge.extractedCreateTarget_runs_as_target",
+      "module": "Rails.EffectTargetBridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (totalDays : Nat),\n  Rails.TraceRefinement.WeakForwardSimulation (Rails.LeaveApprovalRefinement.concreteSystem totalDays)\n    (Rails.LeaveApprovalRefinement.quintSystem totalDays) (Rails.LeaveApprovalRefinement.relates totalDays)",
+      "name": "Rails.LeaveApprovalRefinement.railsConcreteRefinesQuint",
+      "module": "Rails.LeaveApprovalRefinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (totalDays : Nat) {events : List (Rails.TraceRefinement.TraceEvent Rails.LeaveApprovalRefinement.VisibleEvent)}\n  {cBefore cAfter : Rails.LeaveApprovalRefinement.ConcreteState totalDays},\n  Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.concreteSystem totalDays) events cBefore cAfter →\n    cAfter.world.usedDays ≤ totalDays ∧\n      ∃ aAfter,\n        Rails.TraceRefinement.Executes (Rails.LeaveApprovalRefinement.quintSystem totalDays)\n            (Rails.TraceRefinement.visibleTrace events) cBefore.world aAfter ∧\n          cAfter.world = aAfter",
+      "name": "Rails.LeaveApprovalRefinement.railsConcrete_preserves_within_balance",
+      "module": "Rails.LeaveApprovalRefinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (env : Rails.PolicyExpression.Env) (types : Rails.PolicyExpression.VarTypes),\n  Rails.PolicyExpression.EnvCompatible env types →\n    ∀ (expression : Rails.PolicyExpression.Expr),\n      Rails.PolicyExpression.WellTyped types expression → ∃ b, Rails.PolicyExpression.evalBool env expression = some b",
+      "name": "Rails.PolicyExpression.evalBool_total_of_wellTyped",
+      "module": "Rails.PolicyExpressionTyping",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (env : Rails.PolicyExpression.Env) (types : Rails.PolicyExpression.VarTypes),\n  Rails.PolicyExpression.EnvCompatible env types →\n    ∀ (expression : Rails.PolicyExpression.Expr) (ty : Rails.PolicyExpression.Ty),\n      Rails.PolicyExpression.typeOf types expression = some ty →\n        ∃ value, Rails.PolicyExpression.eval env expression = some value ∧ Rails.PolicyExpression.Ty.ofValue value = ty",
+      "name": "Rails.PolicyExpression.eval_type_sound",
+      "module": "Rails.PolicyExpressionTyping",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (env : Rails.PolicyExpression.Env) (types : Rails.PolicyExpression.VarTypes),\n  Rails.PolicyExpression.EnvCompatible env types →\n    ∀ (expression : Rails.PolicyExpression.Expr),\n      Rails.PolicyExpression.WellTyped types expression → Rails.PolicyExpression.evalBool env expression ≠ none",
+      "name": "Rails.PolicyExpression.wellTyped_never_none",
+      "module": "Rails.PolicyExpressionTyping",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (steps : List Rails.RSpecMatcherSemantics.RSpecStep) (qSteps : List Rails.RSpecMatcherSemantics.QuintStep),\n  Rails.RSpecMatcherSemantics.compileScenario steps = some qSteps →\n    ∀ (evalAct : Rails.RSpecMatcherSemantics.ActionEval) (env : Rails.RSpecMatcherSemantics.Env),\n      Rails.RSpecMatcherSemantics.evalRSpecScenario evalAct env steps ↔\n        Rails.RSpecMatcherSemantics.evalQuintScenario evalAct env qSteps",
+      "name": "Rails.RSpecMatcherSemantics.compileScenario_sound",
+      "module": "Rails.RSpecMatcherSemantics",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (t : Rails.RSpecMatcherSemantics.RSpecAssertion) (q : Rails.RSpecMatcherSemantics.QuintRunSpec),\n  Rails.RSpecMatcherSemantics.compile t = some q →\n    ∀ (evalAct : Rails.RSpecMatcherSemantics.ActionEval) (env : Rails.RSpecMatcherSemantics.Env),\n      Rails.RSpecMatcherSemantics.evalRSpec evalAct env t ↔ Rails.RSpecMatcherSemantics.evalQuintRun evalAct env q",
+      "name": "Rails.RSpecMatcherSemantics.compile_sound",
+      "module": "Rails.RSpecMatcherSemantics",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (policy : Examples.PaidLeave.LeavePolicy),\n  policy.allowNegative = false →\n    Rails.TraceRefinement.WeakForwardSimulation (Rails.RelationalSqlRefinement.lockedConcurrentSystem policy)\n      (Rails.RelationalSqlRefinement.multiEntitySpecSystem policy) fun c a =>\n      a = Rails.RelationalSqlRefinement.projectSpec c.raw.db",
+      "name": "Rails.RelationalSqlRefinement.lockedConcurrent_refines_sequential",
+      "module": "Rails.RelationalSqlRefinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (policy : Examples.PaidLeave.LeavePolicy) {c c' : Rails.RelationalSqlRefinement.ConcurrentState}\n  {ev : Rails.TraceRefinement.TraceEvent Rails.RelationalSqlRefinement.RelationalAction},\n  Rails.RelationalSqlRefinement.LockInvariant c →\n    Rails.RelationalSqlRefinement.LockedStep policy c ev c' → Rails.RelationalSqlRefinement.LockInvariant c'",
+      "name": "Rails.RelationalSqlRefinement.lockedStep_preserves_lockInvariant",
+      "module": "Rails.RelationalSqlRefinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (policy : Examples.PaidLeave.LeavePolicy),\n  policy.allowNegative = false →\n    Rails.TraceRefinement.WeakForwardSimulation (Rails.RelationalSqlRefinement.relationalSqlSystem policy)\n      (Rails.RelationalSqlRefinement.multiEntitySpecSystem policy) fun c a =>\n      a = Rails.RelationalSqlRefinement.projectSpec c.db",
+      "name": "Rails.RelationalSqlRefinement.relationalSql_refines_multiEntitySpec",
+      "module": "Rails.RelationalSqlRefinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∃ policy db0 cFinal tr,\n  policy.allowNegative = false ∧\n    Rails.RelationalSqlRefinement.DbValid db0 ∧\n      Rails.TraceRefinement.Executes (Rails.RelationalSqlRefinement.unlockedConcurrentSystem policy) tr\n          { db := db0, w0 := Rails.RelationalSqlRefinement.WorkerPhase.idle,\n            w1 := Rails.RelationalSqlRefinement.WorkerPhase.idle, lockOwner := none }\n          cFinal ∧\n        ∃ e, e ∈ cFinal.db.employees ∧ ¬e.leaveUsed ≤ e.annualTotal",
+      "name": "Rails.RelationalSqlRefinement.unlocked_toctou_race_exists",
+      "module": "Rails.RelationalSqlRefinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ (checked : Rails.ScenarioIR.CheckedScenario) (lowered : Rails.ScenarioIR.RunLoweringState),\n  Rails.ScenarioIR.lowerScenarioState checked = Except.ok lowered →\n    ∃ result world,\n      Rails.ScenarioIR.executeScenarioUnchecked checked = Except.ok result ∧\n        Rails.ScenarioIR.executeActions checked.value checked.value.actions\n              (Rails.ScenarioIR.initialState checked.value) [] =\n            Except.ok (world, result.observations) ∧\n          lowered.world = world ∧\n            lowered.observations = result.observations ∧\n              lowered.history.statusHistory =\n                  List.map (fun x => 201) (Rails.ScenarioIR.fixtureRequestIds checked.value.actions) ++\n                    List.map Rails.ScenarioIR.Observation.status result.observations ∧\n                lowered.history.usedHistory =\n                    List.map (fun x => 0) (Rails.ScenarioIR.fixtureRequestIds checked.value.actions) ++\n                      List.map Rails.ScenarioIR.Observation.used result.observations ∧\n                  lowered.history.effectTrace = List.map Rails.LeaveApproval.effectLabel lowered.effects",
+      "name": "Rails.ScenarioIR.lowerScenarioState_refines_checkedScenarioTrace",
+      "module": "Rails.ScenarioIR",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ {Store : Type} (initial outer inner : Store),\n  Rails.TransactionSemantics.runOps (Rails.TransactionSemantics.init initial)\n      [Rails.TransactionSemantics.TxOp.beginTx, Rails.TransactionSemantics.TxOp.write outer,\n        Rails.TransactionSemantics.TxOp.afterCommit \"outer\", Rails.TransactionSemantics.TxOp.savepoint,\n        Rails.TransactionSemantics.TxOp.write inner, Rails.TransactionSemantics.TxOp.afterCommit \"inner\",\n        Rails.TransactionSemantics.TxOp.rollbackTo, Rails.TransactionSemantics.TxOp.commit] =\n    Except.ok ({ committed := outer, working := outer, savepoints := [], callbacks := [], active := false }, [\"outer\"])",
+      "name": "Rails.TransactionSemantics.after_commit_outer_only_after_savepoint_rollback",
+      "module": "Rails.TransactionSemantics",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ {Store : Type} [inst : DecidableEq Store] (initial final : Store) (fired : List String),\n  final ≠ initial →\n    Rails.TransactionSemantics.classifyExternal initial false\n        (Except.ok\n          ({ committed := final, working := final, savepoints := [], callbacks := [], active := false }, fired)) =\n      Rails.TransactionSemantics.ExternalOutcome.unknown \"commit acknowledgement not observed\"",
+      "name": "Rails.TransactionSemantics.lost_acknowledgement_is_unknown",
+      "module": "Rails.TransactionSemantics",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ {Store : Type} (published pending final : Store) (fired : List String),\n  Rails.TransactionSemantics.ExternalOutcome.partiallyCommitted published pending ≠\n    Rails.TransactionSemantics.ExternalOutcome.committed final fired",
+      "name": "Rails.TransactionSemantics.partial_is_not_committed",
+      "module": "Rails.TransactionSemantics",
+      "axioms": []
+    },
+    {
+      "user_written": true,
+      "type": "∀ {Store : Type} (initial stage1 stage2 : Store),\n  Rails.TransactionSemantics.runOps (Rails.TransactionSemantics.init initial)\n      [Rails.TransactionSemantics.TxOp.beginTx, Rails.TransactionSemantics.TxOp.write stage1,\n        Rails.TransactionSemantics.TxOp.write stage2, Rails.TransactionSemantics.TxOp.raise \"stage2 failed\",\n        Rails.TransactionSemantics.TxOp.rollback, Rails.TransactionSemantics.TxOp.beginTx,\n        Rails.TransactionSemantics.TxOp.write stage1, Rails.TransactionSemantics.TxOp.write stage2,\n        Rails.TransactionSemantics.TxOp.commit] =\n    Rails.TransactionSemantics.runOps (Rails.TransactionSemantics.init initial)\n      [Rails.TransactionSemantics.TxOp.beginTx, Rails.TransactionSemantics.TxOp.write stage1,\n        Rails.TransactionSemantics.TxOp.write stage2, Rails.TransactionSemantics.TxOp.commit]",
+      "name": "Rails.TransactionSemantics.retry_after_failed_stage_matches_single_commit",
+      "module": "Rails.TransactionSemantics",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ {Store : Type} (initial outer inner : Store),\n  Rails.TransactionSemantics.runOps (Rails.TransactionSemantics.init initial)\n      [Rails.TransactionSemantics.TxOp.beginTx, Rails.TransactionSemantics.TxOp.write outer,\n        Rails.TransactionSemantics.TxOp.savepoint, Rails.TransactionSemantics.TxOp.write inner,\n        Rails.TransactionSemantics.TxOp.rollbackTo] =\n    Except.ok ({ committed := initial, working := outer, savepoints := [], callbacks := [], active := true }, [])",
+      "name": "Rails.TransactionSemantics.savepoint_rollback_keeps_outer_writes",
+      "module": "Rails.TransactionSemantics",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ {Store : Type} (initial stage1 stage2 : Store),\n  Rails.TransactionSemantics.runOps (Rails.TransactionSemantics.init initial)\n      [Rails.TransactionSemantics.TxOp.beginTx, Rails.TransactionSemantics.TxOp.write stage1,\n        Rails.TransactionSemantics.TxOp.write stage2, Rails.TransactionSemantics.TxOp.rollback] =\n    Except.ok (Rails.TransactionSemantics.init initial, [])",
+      "name": "Rails.TransactionSemantics.transaction_second_stage_failure_is_atomic",
+      "module": "Rails.TransactionSemantics",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "user_written": true,
+      "type": "∀ {Store : Type} (message : String) (final : Store) (fired : List String),\n  Rails.TransactionSemantics.ExternalOutcome.unknown message ≠\n    Rails.TransactionSemantics.ExternalOutcome.committed final fired",
+      "name": "Rails.TransactionSemantics.unknown_is_not_committed",
+      "module": "Rails.TransactionSemantics",
+      "axioms": []
+    },
+    {
+      "user_written": true,
+      "type": "∀ {Store : Type} (initial outer : Store),\n  Rails.TransactionSemantics.runOps (Rails.TransactionSemantics.init initial)\n      [Rails.TransactionSemantics.TxOp.beginTx, Rails.TransactionSemantics.TxOp.write outer,\n        Rails.TransactionSemantics.TxOp.raise \"boom\", Rails.TransactionSemantics.TxOp.rollback] =\n    Except.ok (Rails.TransactionSemantics.init initial, [])",
+      "name": "Rails.TransactionSemantics.unrescued_exception_rollback_publishes_nothing",
+      "module": "Rails.TransactionSemantics",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "kind": "rails_formal_theorem_evidence"
+}

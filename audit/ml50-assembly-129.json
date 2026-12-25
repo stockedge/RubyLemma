@@ -1,0 +1,626 @@
+{
+  "commit": "b311a738c4a6370631f808f7647afed3b54138ff",
+  "sdk": "x86-64 GNU as 2.46 Capstone 5.0.7",
+  "ir": {
+    "profile": "x86_64-range/1",
+    "ops": [
+      {
+        "address": 0,
+        "encoding": "0fb607",
+        "operation": "movzx",
+        "operands": "eax, byte ptr [rdi]",
+        "span": [
+          6,
+          5,
+          29
+        ]
+      },
+      {
+        "address": 3,
+        "encoding": "024701",
+        "operation": "add",
+        "operands": "al, byte ptr [rdi + 1]",
+        "span": [
+          7,
+          5,
+          28
+        ]
+      },
+      {
+        "address": 6,
+        "encoding": "0f924702",
+        "operation": "setb",
+        "operands": "byte ptr [rdi + 2]",
+        "span": [
+          8,
+          5,
+          25
+        ]
+      },
+      {
+        "address": 10,
+        "encoding": "0f904703",
+        "operation": "seto",
+        "operands": "byte ptr [rdi + 3]",
+        "span": [
+          9,
+          5,
+          25
+        ]
+      },
+      {
+        "address": 14,
+        "encoding": "0f944704",
+        "operation": "sete",
+        "operands": "byte ptr [rdi + 4]",
+        "span": [
+          10,
+          5,
+          25
+        ]
+      },
+      {
+        "address": 18,
+        "encoding": "0f984705",
+        "operation": "sets",
+        "operands": "byte ptr [rdi + 5]",
+        "span": [
+          11,
+          5,
+          25
+        ]
+      },
+      {
+        "address": 22,
+        "encoding": "3ce0",
+        "operation": "cmp",
+        "operands": "al, 0xe0",
+        "span": [
+          12,
+          5,
+          15
+        ]
+      },
+      {
+        "address": 24,
+        "encoding": "7c09",
+        "operation": "jl",
+        "operands": "0x23",
+        "span": [
+          13,
+          5,
+          12
+        ]
+      },
+      {
+        "address": 26,
+        "encoding": "3c64",
+        "operation": "cmp",
+        "operands": "al, 0x64",
+        "span": [
+          14,
+          5,
+          15
+        ]
+      },
+      {
+        "address": 28,
+        "encoding": "770b",
+        "operation": "ja",
+        "operands": "0x29",
+        "span": [
+          15,
+          5,
+          13
+        ]
+      },
+      {
+        "address": 30,
+        "encoding": "8807",
+        "operation": "mov",
+        "operands": "byte ptr [rdi], al",
+        "span": [
+          16,
+          5,
+          26
+        ]
+      },
+      {
+        "address": 32,
+        "encoding": "31c0",
+        "operation": "xor",
+        "operands": "eax, eax",
+        "span": [
+          17,
+          5,
+          16
+        ]
+      },
+      {
+        "address": 34,
+        "encoding": "c3",
+        "operation": "ret",
+        "operands": "",
+        "span": [
+          18,
+          5,
+          7
+        ]
+      },
+      {
+        "address": 35,
+        "encoding": "b801000000",
+        "operation": "mov",
+        "operands": "eax, 1",
+        "span": [
+          20,
+          5,
+          14
+        ]
+      },
+      {
+        "address": 40,
+        "encoding": "c3",
+        "operation": "ret",
+        "operands": "",
+        "span": [
+          21,
+          5,
+          7
+        ]
+      },
+      {
+        "address": 41,
+        "encoding": "b802000000",
+        "operation": "mov",
+        "operands": "eax, 2",
+        "span": [
+          23,
+          5,
+          14
+        ]
+      },
+      {
+        "address": 46,
+        "encoding": "c3",
+        "operation": "ret",
+        "operands": "",
+        "span": [
+          24,
+          5,
+          7
+        ]
+      }
+    ],
+    "plan": [
+      224,
+      100
+    ],
+    "memory": [
+      "u8",
+      "u8",
+      "u8",
+      "u8",
+      "u8",
+      "u8"
+    ],
+    "flags": [
+      "CF",
+      "OF",
+      "ZF",
+      "SF"
+    ]
+  },
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "count": 65536,
+  "observations": {
+    "lean": {
+      "count": 65536,
+      "sha256": "cce592bf7ee27b5e49b77e64c536ee3fa3fd167e7a06ccb3ebc1c37269e67907"
+    },
+    "source": {
+      "count": 65536,
+      "sha256": "cce592bf7ee27b5e49b77e64c536ee3fa3fd167e7a06ccb3ebc1c37269e67907"
+    },
+    "reverse": {
+      "count": 65536,
+      "sha256": "cce592bf7ee27b5e49b77e64c536ee3fa3fd167e7a06ccb3ebc1c37269e67907"
+    }
+  },
+  "invalid": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+  ],
+  "mutants": [
+    {
+      "change": [
+        "add al,",
+        "sub al,"
+      ],
+      "input": [
+        0,
+        1
+      ],
+      "expected": "0 1 1 0 0 0 0",
+      "actual": "2 0 1 1 0 0 1",
+      "sha256": "590db62465b9047da9d67b2b1033f1b12759687da573eabed6e5ada5d4743b75",
+      "output_sha256": "fd088eecf79cdbdd7ff70a68177139cea7f6b2dcbd18918231d71fa1936048cf"
+    },
+    {
+      "change": [
+        "setc ",
+        "setnc "
+      ],
+      "input": [
+        0,
+        0
+      ],
+      "expected": "0 0 0 0 0 1 0",
+      "actual": "0 0 0 1 0 1 0",
+      "sha256": "59f5198d95a7d835d6e72b7e63de77d2e26a4b42bd002d90dde073d90352b698",
+      "output_sha256": "5ef06e7bef13a0f557196e3905e55b1eb66e882d6e579752a3682a74e4563b4e"
+    },
+    {
+      "change": [
+        "seto ",
+        "setno "
+      ],
+      "input": [
+        0,
+        0
+      ],
+      "expected": "0 0 0 0 0 1 0",
+      "actual": "0 0 0 0 1 1 0",
+      "sha256": "3ff2b6ebfee9f2cd365a12e19ec3612ade3fb547698deba2c4620dc8d9b94fc0",
+      "output_sha256": "4db94818ec3dd11c5766c8e43eb1489d4557f4b2e312053b5cd3465af0636f9b"
+    },
+    {
+      "change": [
+        "setz ",
+        "setnz "
+      ],
+      "input": [
+        0,
+        0
+      ],
+      "expected": "0 0 0 0 0 1 0",
+      "actual": "0 0 0 0 0 0 0",
+      "sha256": "e4c128df1cbb59e6b92eb8f9d27bf96bc31d40334e4cb562e28607024130211a",
+      "output_sha256": "872d414643721bdde1e752365f3801b02aceb830960706c0cdfd0c2077d1a4d3"
+    },
+    {
+      "change": [
+        "sets ",
+        "setns "
+      ],
+      "input": [
+        0,
+        0
+      ],
+      "expected": "0 0 0 0 0 1 0",
+      "actual": "0 0 0 0 0 1 1",
+      "sha256": "8a9042599938c8adb646347e5ff59a879ba0bba1025acc454c22ef2d6120a945",
+      "output_sha256": "a76674c773027f02cd107f4f35ed2991ebaaf8a989597883f2659219ed2b16bb"
+    },
+    {
+      "change": [
+        "jl ",
+        "jle "
+      ],
+      "input": [
+        0,
+        224
+      ],
+      "expected": "2 0 224 0 0 0 1",
+      "actual": "1 0 224 0 0 0 1",
+      "sha256": "9e11b92990883aff8d20b6dbdff7aa921c4960651970d0e19864f2e805e8e649",
+      "output_sha256": "8fcb3d8be56a3ac2904a65bead543bc447fc5f47a56286a0895295a915049ba9"
+    },
+    {
+      "change": [
+        "ja ",
+        "jae "
+      ],
+      "input": [
+        0,
+        100
+      ],
+      "expected": "0 100 100 0 0 0 0",
+      "actual": "2 0 100 0 0 0 0",
+      "sha256": "b31149e0dbf5ddc2c2711f8fa050e7fdda731c586fffab4c8355ed89e6c5f880",
+      "output_sha256": "99bc5579e7e2b2ec139101d1ffe73173471357d00aa22190006d6391bf3402b7"
+    },
+    {
+      "change": [
+        "mov BYTE PTR [rdi], al",
+        "mov BYTE PTR [rdi], 0"
+      ],
+      "input": [
+        0,
+        1
+      ],
+      "expected": "0 1 1 0 0 0 0",
+      "actual": "0 0 1 0 0 0 0",
+      "sha256": "690c2bf25c2addb6fa7813d88cd06ff488ff986200746f0fd017d4521b3eaca7",
+      "output_sha256": "05211a7b6c624411ce9347edcc8399c82404cd96fa37600886daceb7541b64d8"
+    }
+  ],
+  "add_flags": {
+    "lean": {
+      "count": 65536,
+      "sha256": "dee769ac9c9b54ae91c1dde65ae361df4e6ed28ff54767e60cf4701af171d86b"
+    },
+    "native": {
+      "count": 65536,
+      "sha256": "dee769ac9c9b54ae91c1dde65ae361df4e6ed28ff54767e60cf4701af171d86b"
+    }
+  },
+  "log": [
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "ML50_ASSEMBLY_PACKAGES=/mnt/cHOME/orca/lean-ruby-transpiler/.lake/asm129",
+        "python3",
+        "-I",
+        "-B",
+        "tools/ml50_assembly_native.py"
+      ],
+      "exit": 0,
+      "stdout": "0a17cc6e8ce688732efd94dae74b9f50ec9d507ff50a683405415bc8a6bf1c7e",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "C:\\Users\\issei\\orca\\lean-ruby-transpiler\\.lake\\clean97-0ab243a\\.lake\\tmpr9dzazm_\\Check.lean",
+        "C:\\Users\\issei\\orca\\lean-ruby-transpiler\\.lake\\clean97-0ab243a\\.lake\\tmpr9dzazm_\\reverse.s"
+      ],
+      "exit": 0,
+      "stdout": "ce6553aa3b93a1506c7d18ef19765f18b4c26cbd49b1d12b3f9aa64f7af8bb9a",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "wsl.exe",
+        "-e",
+        "env",
+        "ML50_ASSEMBLY_PACKAGES=/mnt/cHOME/orca/lean-ruby-transpiler/.lake/asm129",
+        "python3",
+        "-I",
+        "-B",
+        "tools/ml50_assembly_native.py",
+        "--campaign"
+      ],
+      "exit": 0,
+      "stdout": "a94659872114e32c5e80e0f3b911c8bd542f1e2394b2011d1b06f35af82cafbf",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "d5c440f5b2a81e978ee947a2ad83a0184e0e3626e31e2b58f919bd11d7ccd548",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "reverse": ".intel_syntax noprefix\n.text\n.globl range_step\n.type range_step, @function\nrange_step:\n    movzx eax, BYTE PTR [rdi]\n    add al, BYTE PTR [rdi+1]\n    setb BYTE PTR [rdi+2]\n    seto BYTE PTR [rdi+3]\n    sete BYTE PTR [rdi+4]\n    sets BYTE PTR [rdi+5]\n    cmp al, -32\n    jl .Lbelow\n    cmp al, 100\n    ja .Labove\n    mov BYTE PTR [rdi], al\n    xor eax, eax\n    ret\n.Lbelow:\n    mov eax, 1\n    ret\n.Labove:\n    mov eax, 2\n    ret\n.size range_step, .-range_step\n.section .note.GNU-stack,\"\",@progbits\n",
+  "reverse_sha256": "7585a5f1eaf86caab06e357d45708f38f5e8d3019483b79b9a3a350cbc3ae9ef",
+  "generated_sha256": "108754cde0ed8dff33c206d37314f448c5794eb2691cb3d59fd4414654107463",
+  "files": {
+    "test/fixtures/ml50/assembly129/range.s": "c003ddfdfde042139e5341293467eac4d88d64ac7db1e88127329a2d0e8a8c1d",
+    "tools/ml50_assembly_native.py": "b4330c4b02d8285e5f370ce646b96ff87bf2e003c9100208b445e2786411997d",
+    "tools/ml50_assembly.py": "0dadd085ef9c6315592274f8dad7c42d8ac0591173aa24f9e6b9256852da77e7",
+    "tools/ml50_assembly_driver.c": "623984e8bcc753637992f4fe9696e18b28ddd20d069b7af2d431f8c38db183d9",
+    "tools/ml50_assembly_flags.c": "78a39ade743e214388ab9f678e234a4f6e424d055e45a8a70e5e145139a40d90",
+    "tools/ml50_native_process.py": "2da341b8fb493f2f20e7d15739bd573d9eacaa794211dcf8a6c51162c6f3b594",
+    "tools/ml50_assembly.lean.in": "8a84895fb44855dc45ab96225f5e52649eb3825bbea8f00335de5438aca64e56",
+    "formal/ML50/Assembly.lean": "61cc1af651b0b877102a819580c634a65f4d8017a5dba72b0a20b4825f295b87",
+    "formal/ML50/ExtendedIR.lean": "f0d171ebf577c898a6fe38cd5c15cca2cc194f3ce924ff19f3ccd71748f7ea5d",
+    "adapters/ml50/assembly/packages.sha256": "2ce2b98c54c95a3ebcdb97580379c1faf95a6ebcb4f6ef406b585e8a9fafd03c"
+  },
+  "axioms": [
+    "'source_matches' does not depend on any axioms",
+    "'ML50.ExtendedIR.Assembly.wrapping' does not depend on any axioms",
+    "'ML50.ExtendedIR.Assembly.carry_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Assembly.overflow_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Assembly.jl_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Assembly.ja_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Assembly.range_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Assembly.write_policy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Assembly.memory_guard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Assembly.auxiliary_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.Assembly.parity_spec' depends on axioms: [propext, Quot.sound]"
+  ],
+  "statements": {
+    "source_matches": "source_matches : lowered = checked",
+    "wrapping": "ML50.ExtendedIR.Assembly.wrapping (a b : Byte) : BitVec.toNat (a + b) = (BitVec.toNat a + BitVec.toNat b) % 256",
+    "carry_spec": "ML50.ExtendedIR.Assembly.carry_spec (a b : Byte) : carry a b = true ↔ BitVec.toNat a + BitVec.toNat b ≥ 256",
+    "overflow_spec": "ML50.ExtendedIR.Assembly.overflow_spec (a b : Byte) :\n  overflow a b = true ↔ signed a + signed b < -128 ∨ signed a + signed b > 127",
+    "jl_spec": "ML50.ExtendedIR.Assembly.jl_spec (x y : Byte) : jl x y = true ↔ signed x < signed y",
+    "ja_spec": "ML50.ExtendedIR.Assembly.ja_spec (x y : Byte) : ja x y = true ↔ BitVec.toNat x > BitVec.toNat y",
+    "range_spec": "ML50.ExtendedIR.Assembly.range_spec (r : Byte) :\n  branch checked r = if signed r < -32 then 1 else if BitVec.toNat r > 100 then 2 else 0",
+    "write_policy": "ML50.ExtendedIR.Assembly.write_policy (p : Plan) (a b : Byte) :\n  List.take 2 (step p a b).snd = [if (step p a b).fst = 0 then a + b else a, b]",
+    "memory_guard": "ML50.ExtendedIR.Assembly.memory_guard (p : Plan) (m : List Byte) : (run p m).isSome = true ↔ m.length = 6",
+    "auxiliary_spec": "ML50.ExtendedIR.Assembly.auxiliary_spec (a b : Byte) :\n  auxiliary a b = true ↔ BitVec.toNat a % 16 + BitVec.toNat b % 16 ≥ 16",
+    "parity_spec": "ML50.ExtendedIR.Assembly.parity_spec (r : Byte) :\n  parity r = true ↔ (List.filter (BitVec.getLsbD r) (List.range 8)).length % 2 = 0"
+  },
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "tools/ml50_assembly.py"
+  ],
+  "tcb": [
+    "GNU-as",
+    "objcopy",
+    "Capstone",
+    "GCC",
+    "x86-64",
+    "CPython",
+    "Lean.kernel",
+    "Lean.runtime",
+    "Ruby"
+  ],
+  "trust": "local differential, no signed release attestation",
+  "criterion_bindings": {
+    "repository": "stockedge/lean-ruby-transpiler",
+    "revision": "I_kwDOWFSSGM8AAAABn6lWjg@2026-12-13T00:57:08Z",
+    "body_sha256": "0b65cd07d6cbd382c9a0636686d5c6a62170cce4b0aa04d182b26578041e05a1",
+    "inputs": {
+      "test/fixtures/ml50/assembly129/range.s": "c003ddfdfde042139e5341293467eac4d88d64ac7db1e88127329a2d0e8a8c1d",
+      "tools/ml50_assembly_native.py": "b4330c4b02d8285e5f370ce646b96ff87bf2e003c9100208b445e2786411997d",
+      "tools/ml50_assembly.py": "0dadd085ef9c6315592274f8dad7c42d8ac0591173aa24f9e6b9256852da77e7",
+      "tools/ml50_assembly_driver.c": "623984e8bcc753637992f4fe9696e18b28ddd20d069b7af2d431f8c38db183d9",
+      "tools/ml50_assembly_flags.c": "78a39ade743e214388ab9f678e234a4f6e424d055e45a8a70e5e145139a40d90",
+      "tools/ml50_native_process.py": "2da341b8fb493f2f20e7d15739bd573d9eacaa794211dcf8a6c51162c6f3b594",
+      "tools/ml50_assembly.lean.in": "8a84895fb44855dc45ab96225f5e52649eb3825bbea8f00335de5438aca64e56",
+      "formal/ML50/Assembly.lean": "61cc1af651b0b877102a819580c634a65f4d8017a5dba72b0a20b4825f295b87",
+      "formal/ML50/ExtendedIR.lean": "f0d171ebf577c898a6fe38cd5c15cca2cc194f3ce924ff19f3ccd71748f7ea5d",
+      "adapters/ml50/assembly/packages.sha256": "2ce2b98c54c95a3ebcdb97580379c1faf95a6ebcb4f6ef406b585e8a9fafd03c",
+      "ml50/github_conditions.json": "b89813109ed824515c66796ab3a14887fb7cbc0f21b78b93442b6033f37ab96f",
+      "lib/ml50/profile_evidence.rb": "d33856f1720e189528d9ab58295f1a442200a25a053392d3788825939a144ecc",
+      "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+      "lib/rails_formal/ml50_evidence.rb": "21a70a30a465d2b3344f55b927ec1c765c7b9b29ee3bef9040225d6eeecc29fa",
+      "tools/ml50_assembly.rb": "1657fc04c33acd7cbf80dfdf43422c1e7fcfb432ed59f03986238b98eff865a2",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "propositions": {
+      "source_matches": "06010ecf5060c3437e5b38bb4b60768b55c9d81e35bfaf1976c5a24d9e8b9954",
+      "wrapping": "383000ee00d72a4dfd39c18fbbdb247568933272daba7b89e8fde1ea5e852ece",
+      "carry_spec": "383ec5ed8831d6e58b8d90e771310a1de5b55a3ce45348b1602c8ce1491cd138",
+      "overflow_spec": "1154346556a242e4728ca5797a2ab48346fc0dd9d2097570fe1b45b5109ae390",
+      "jl_spec": "65f99cc7575f8bd45967f28336d6b810546cb7c3c05776d92704b1d46873aa3b",
+      "ja_spec": "c38dc07c25e016f13a490ed340a4887bb7002d4750209f64d91be9fa4ac39d56",
+      "range_spec": "edb626535ab129079129bfad5b0114ac1ac3bb874c30972434f5101196cb2de0",
+      "write_policy": "da37de44cec4ce3dd07b4a0031f6833ca4f6373dc151ade7e7b7578c964a6e2b",
+      "memory_guard": "ea38e2c68855b9d35d5fd2d7a40e76e77df5175a4cc2729c4460fd67e9785b22",
+      "auxiliary_spec": "55f629039617ab24e8e1495dfad4852254b7266a5ea17f91b42d84bae45dcde8",
+      "parity_spec": "4727aa6598295defb5008ac0deed21684126d3fe9ba8007d14eb1f09a24b4caf"
+    },
+    "conditions": [
+      {
+        "id": "129.C1",
+        "normalized_sha256": "316f3f9e575fa50fbbc842218515bba7ed75edf4d5e95648f05d85db68b03b17",
+        "artifact_digests": {
+          "ir": "d46ace1a0bf41b1c79e6e15084f49f66bf813028070cce05a8c3ac86dc9661f7",
+          "files": "dc165fa62bbc747f21ec03ba77a8969eadc03dbfd1e6ae50096bfa88e3426d5a"
+        },
+        "status": "unverified"
+      },
+      {
+        "id": "129.C2",
+        "normalized_sha256": "4c555ffbc2536238c4f8997b006c678185adf892007ebb81761f69c586370359",
+        "artifact_digests": {
+          "axioms": "c0da22c7beaad828daf3816a9c10005eeb11aa3458f14992f80ec567f6c60ba8",
+          "statements": "b6c3670b27e3b3741ffa6a0573be4eda260cdb164fa110687984df8f72da0752",
+          "observations": "bcd570e963e7ff7be54788fb833ad6b990e8fb5fc416908ba12f0512cf0105db",
+          "add_flags": "b6f73ad09ff25de8f561866b245bee7967de5e3cff0968a261b6ca639391b206"
+        },
+        "status": "unverified"
+      },
+      {
+        "id": "129.C3",
+        "normalized_sha256": "fd02a6421ed3ef0f16c21a99930589627d254e0c7a31f9bd219363ee7606d0b9",
+        "artifact_digests": {
+          "mutants": "c7a8f2a9cc501672a81f6dbd4ef401dcb6684caeed6271c136e761c6ba43cb75",
+          "observations": "bcd570e963e7ff7be54788fb833ad6b990e8fb5fc416908ba12f0512cf0105db"
+        },
+        "status": "unverified"
+      },
+      {
+        "id": "129.C4",
+        "normalized_sha256": "7128ddb3e92606b2b099b61230aa745e4548dbc84582ec6a74ac83dc18a7d500",
+        "artifact_digests": {
+          "reverse": "ffc9e36da770047f1e9a886ecd13c8cfb8144cca99931ea189a38e0646c65770",
+          "invalid": "08c8695f919e1a8738e4bab6a9bd00a75ad59f9f9e8933b49ef1bdd263a457ed",
+          "observations": "bcd570e963e7ff7be54788fb833ad6b990e8fb5fc416908ba12f0512cf0105db"
+        },
+        "status": "unverified"
+      },
+      {
+        "id": "129.C5",
+        "normalized_sha256": "425bf74d6273bef2b0ff10b371628b0453e3436b3691b32d93da1b83617910bf",
+        "artifact_digests": {
+          "commit": "f9b0acce2f313c97f4cbb129e9f01cd031959a8d30b2d445b66b60e5fd0249cf",
+          "tcb": "213294182b68cc96fffbf4b29d43e0d9a500b8a3e3a8d2c9437c581d0e3113d9",
+          "command": "e0e8c9bdbdd52f81b7f22df5326050aa194b35b9d0d53c32121ef0b1184e08b9"
+        },
+        "status": "unverified"
+      }
+    ],
+    "release_eligible": false
+  },
+  "clean_replay": {
+    "build": "lake build ML50",
+    "command": "ruby tools/ml50_assembly.rb",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_concurrency_test.rb",
+      "test/ml50_numeric_test.rb",
+      "test/ml50_functional_test.rb",
+      "test/ml50_synchronous_test.rb",
+      "test/ml50_roundtrip_test.rb",
+      "test/ml50_native_batch_test.rb",
+      "test/ml50_external_test.rb",
+      "test/ml50_extraction_test.rb",
+      "test/ml50_frameworks_test.rb",
+      "test/ml50_language_addition_test.rb",
+      "test/ml50_oracle_receipt_test.rb",
+      "test/ml50_benchmark_test.rb",
+      "test/ml50_policy_test.rb",
+      "test/ml50_examples_test.rb",
+      "test/ml50_capability_test.rb",
+      "test/ml50_cli_test.rb",
+      "test/ml50_toolchain_test.rb",
+      "test/ml50_sdk_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_profile_evidence_test.rb",
+      "test/ml50_release_test.rb",
+      "test/ml50_sql_test.rb",
+      "test/ml50_r_test.rb",
+      "test/ml50_rust_test.rb",
+      "test/ml50_pascal_test.rb",
+      "test/ml50_scratch_test.rb",
+      "test/ml50_php_test.rb",
+      "test/ml50_go_test.rb",
+      "test/ml50_go_fee_test.rb",
+      "test/ml50_fortran_test.rb",
+      "test/ml50_ruby_leave_test.rb",
+      "test/ml50_swift_test.rb",
+      "test/ml50_perl_test.rb",
+      "test/ml50_cobol_test.rb"
+    ],
+    "log": "Run options: --seed 129\n\n# Running:\n\n.......................................................................................................................................................................................................................................................................\n\nFinished in 189.322893s, 1.3892 runs/s, 34.5177 assertions/s.\n\n263 runs, 6535 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

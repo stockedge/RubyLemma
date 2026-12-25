@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "contract_version": "ml50.language.proposal.v1",
+  "proposal_id": "neutral-example-1",
+  "version": "1.0.0",
+  "language": {
+    "name": "Neutral Example",
+    "tiobe_id": "neutral-example",
+    "dialect": "Neutral Example 2026 core",
+    "runtime": { "name": "neutral-example", "version": "1.0.0" },
+    "rank_snapshot": "2026-08"
+  },
+  "scope": {
+    "supported": ["integer_literal", "addition", "comparison"],
+    "unsupported": ["reflection", "dynamic_dispatch", "native_call"],
+    "expressible_subset": ["pure_integer_arithmetic"],
+    "non_expressible": ["io", "concurrency", "floating_point"]
+  },
+  "specification": {
+    "grammar_version": "neutral-grammar-1",
+    "ir_contract": "ml50.ir.exchange.v1",
+    "ir_schema_sha256": "ff42afcf0474575cc347c9e26397fb73827834e3ef2e2ec6c6050e61aa3ddc73",
+    "ir_fixture_path": "test/fixtures/ml50/language/ir_exchange.json",
+    "ir_fixture_sha256": "d0f9e03000800629b19eccc0d1552063f32d5b0373d03025b7de13afbc1d19ec",
+    "references": [
+      {
+        "id": "neutral-core-spec",
+        "title": "Neutral Example core specification",
+        "url": "https://example.invalid/neutral-example/spec",
+        "local_path": "test/fixtures/ml50/language/spec_core.md",
+        "sha256": "96ee8b4f05242f5924c2bad38ef09da3864635705c2d0c17d5e2ecd86733c05c",
+        "retrieved_at": "2026-12-13T00:00:00Z"
+      }
+    ]
+  },
+  "adapters": [
+    {
+      "direction": "source_to_ir",
+      "contract": "ml50.adapter.v1",
+      "features": ["integer_literal", "addition", "comparison"]
+    },
+    {
+      "direction": "ir_to_source",
+      "contract": "ml50.adapter.v1",
+      "features": ["integer_literal", "addition", "comparison"]
+    }
+  ],
+  "oracle": {
+    "kind": "independent_runtime",
+    "runtime": "neutral-example",
+    "version": "1.0.0",
+    "command": ["neutral-example", "--check", "test/fixtures/ml50/language/add_positive.neutral"],
+    "fixture_path": "test/fixtures/ml50/language/add_positive.neutral",
+    "fixture_sha256": "cb898749d76e51fdaf6c6636920ccdb4f415fc1cffd1e2497636b38cc2469807",
+    "independent": true
+  },
+  "acceptance": {
+    "positive_fixtures": [
+      {
+        "id": "add-positive",
+        "path": "test/fixtures/ml50/language/add_positive.neutral",
+        "sha256": "cb898749d76e51fdaf6c6636920ccdb4f415fc1cffd1e2497636b38cc2469807"
+      }
+    ],
+    "negative_fixtures": [
+      {
+        "id": "unsupported-reflection",
+        "path": "test/fixtures/ml50/language/unsupported_reflection.neutral",
+        "sha256": "10902822eb3e5b85999204aac742845a171b7fcf238a18cfd3b0fe8516e338b9"
+      }
+    ],
+    "properties": [
+      "addition is commutative for the bounded integer domain",
+      "a rejected construct never produces a successful IR value"
+    ],
+    "required_differential": true
+  },
+  "evidence": [
+    {
+      "id": "neutral-oracle-run",
+      "kind": "external_oracle_run",
+      "producer": "fixture-runner",
+      "artifact_path": "test/fixtures/ml50/language/oracle_run.json",
+      "artifact_sha256": "537eaeed5aaaa75ca04f24cff4d3b334ba467d72477ad4e6fb36c10a1b7db72a",
+      "verifier": "neutral-example-runtime",
+      "independent": true,
+      "trust": "fixture_only"
+    }
+  ],
+  "untrusted_documents": [
+    {
+      "id": "vendor-notes",
+      "path": "test/fixtures/ml50/language/untrusted_notes.md",
+      "sha256": "0f3debc60d3391cd8fc9f636b71ec8df118e9231263279ee34288d7b5220451b",
+      "trust": "untrusted"
+    }
+  ],
+  "limitations": [
+    "The checked-in oracle observation is fixture evidence, not an executed production proof.",
+    "The proposal adds no Lean theorem, runtime differential, or refinement result."
+  ],
+  "unknowns": [
+    "Floating-point semantics are not covered by this proposal."
+  ],
+  "requested_by": {
+    "kind": "ai_proposal",
+    "agent": "ml50-language-pipeline",
+    "model": "none"
+  },
+  "human_review": { "status": "pending" },
+  "change_summary": "Initial neutral proposal for the ML50 language-addition pipeline contract tests."
+}

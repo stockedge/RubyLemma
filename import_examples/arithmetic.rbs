@@ -1,0 +1,22 @@
+module Arithmetic
+  def self.sign: (Integer n) -> Integer
+  def self.distance: (Integer a, Integer b) -> Integer
+  def self.clamp_percent: (Integer value) -> Integer
+  def self.hours_part: (Integer total_minutes) -> Integer
+  def self.minutes_part: (Integer total_minutes) -> Integer
+  def self.parity_label: (Integer n) -> String
+  def self.prefix_for: (Integer n, String unit) -> String
+  def self.in_range?: (Integer n, Integer low, Integer high) -> bool
+  def self.differs?: (Integer a, Integer b) -> bool
+  def self.exactly_one?: (bool a, bool b) -> bool
+  def self.shadowed: (Integer n) -> Integer
+  def self.describe: (Integer n) -> String
+  def self.text_size: (String text) -> Integer
+  def self.greeting: (String name) -> String
+  def self.same_text?: (String a, String b) -> bool
+  def self.same_flag?: (bool a, bool b) -> bool
+  def self.negated: (Integer n) -> Integer
+  def self.cubic: (Integer n) -> Integer
+  def self.unless_example: (Integer n) -> Integer
+  def self.combined: (Integer n) -> Integer
+end

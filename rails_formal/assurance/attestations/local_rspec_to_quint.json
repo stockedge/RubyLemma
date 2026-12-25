@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/rspec_to_quint.json",
+  "artifact_sha256": "d80abfb01e17055066a3e1bb9b7ac8912344cf14a4b51b23bab3ecd8220aeb4f",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/rspec_to_quint.json",
+    "artifact_sha256": "d80abfb01e17055066a3e1bb9b7ac8912344cf14a4b51b23bab3ecd8220aeb4f",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "ruby -w test/rspec_to_quint_test.rb --exclude /test_reports_missing_source_files/",
+    "commit": "ab4113c3b6b4347c24e7f1a8ac863fd89c9414b5",
+    "exit_code": 0,
+    "input": "test/rspec_to_quint_test.rb",
+    "input_sha256": "e91d3ec282b629b9b423ee42df868ebf8dd8a42bd727c7e034dd97f18ebf31a8",
+    "dependencies": {
+      "tools/rspec_to_quint.rb": "8da3bb9a82aa2fc14f399f8ddb56dbae5707b6d38a38cd18f5917652261a50f8",
+      "Rails/RSpecMatcherSemantics.lean": "d4e2195d9a0fb82c902e10e96fd9fbc9dae803a20f0d1933f38f566d6aa2c0ec",
+      "rails_example/quint/rails_core.qnt": "9a476c21f9d854e4cdc86a9371de225413def00fc66e27ca8d8379320b1bf1a5",
+      "rails_example/app/effects/rails_effect_contract.rb": "2bd3316534ed644db1b2cc8af656caf1a261dfb211f32ec5ecfeb4b8ca87cbe3"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 48,
+      "assertions": 549,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "Xu7VGaOWrUUwgpuJgJM/fHZio04ORuyvJWSseCASnE/WhuvkE6CZx2RSR6br2GHW1eTmSo7JArQhyFBlhq3xCg=="
+}

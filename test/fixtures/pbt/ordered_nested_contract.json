@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "property": "ordered_nested_preservation",
+  "target": {
+    "require": "./ordered_nested",
+    "module": "PbtOrderedNested",
+    "method": "normalize"
+  },
+  "seed": 20261212,
+  "trials": 150,
+  "min_tested": 20,
+  "arguments": [
+    {
+      "name": "tags",
+      "type": "array",
+      "min_items": 0,
+      "max_items": 4,
+      "items": { "name": "tag", "type": "string", "min_length": 1, "max_length": 8 }
+    },
+    {
+      "name": "rows",
+      "type": "array",
+      "min_items": 0,
+      "max_items": 3,
+      "items": {
+        "name": "row",
+        "type": "object",
+        "properties": [
+          { "name": "id", "type": "integer", "min": 0, "max": 100 },
+          { "name": "flags", "type": "array", "min_items": 0, "max_items": 3,
+            "items": { "name": "flag", "type": "bool" } },
+          { "name": "label", "type": "string", "min_length": 0, "max_length": 6 },
+          { "name": "note", "type": "string", "min_length": 0, "max_length": 6,
+            "required": false }
+        ]
+      }
+    }
+  ],
+  "preconditions": [
+    "args[:tags].length <= 4"
+  ],
+  "postconditions": [
+    "result[:tags] == args[:tags]",
+    "result[:rows].length == args[:rows].length",
+    "result[:rows].all? { |row| row[:flags].all? { |flag| flag == true || flag == false } }",
+    "result[:rows].all? { |row| row.key?(:id) }"
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "spec_id": "neutral-create-approve-decision-spec",
+  "claim": {
+    "id": "create-approve-finite-policy-decisions",
+    "property": "For the limited create/approve flow, a positive request that fits the owner balance is accepted without consuming leave on create, a fitting approval consumes exactly the requested days, and a replayed approval consumes nothing again.",
+    "scope": "Finite balance decisions for an already authorized owner/manager in the fixed policy subset. This is not the full controller, ActiveRecord, SQL, or arbitrary Ruby behavior."
+  },
+  "reduced_spec": {
+    "id": "create-approve-reduced",
+    "properties": [
+      {
+        "id": "create-fits",
+        "theorem": "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard"
+      },
+      {
+        "id": "approve-within-total",
+        "theorem": "Examples.PaidLeave.approved_never_exceeds_total"
+      },
+      {
+        "id": "remaining-bounded",
+        "theorem": "Examples.PaidLeave.remainingLeave_le_total"
+      }
+    ]
+  },
+  "paths": {
+    "compiler_free": {
+      "role": "independent hand-written Ruby reference for the same finite create/approve decision",
+      "artifact": "rails_formal/create_approve_reference.rb",
+      "sha256": "317d8290fd6f7503bbcbeab7e74e6ec51836e9b8352ad9e109ec0c0c82cb4e27",
+      "harness": "rails_formal/harness_create_approve_reference.rb",
+      "harness_sha256": "f2ae212f56a8721ed51d338684dd7a2236275b1fa714b7f59038d9d7474ce957",
+      "boundary": "No Lean and no generated code; decisions are computed directly from the reduced spec."
+    },
+    "compiler_backed": {
+      "role": "Lean-authored paid-leave policy core emitted to Ruby and used by the limited create/approve adapter",
+      "artifact": "rails_example/app/verified/paid_leave.rb",
+      "sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+      "harness": "rails_formal/harness_create_approve_generated.rb",
+      "harness_sha256": "e2e4bbf7c8e92ad4f1a30165c5d524a74cd2cda0ed43f3fa8fa13393e1cc6239",
+      "boundary": "Generated Ruby plus LeanRuntime guards; controller, ActiveRecord, database, and arbitrary Ruby remain outside.",
+      "lean_source": "Examples/PaidLeave.lean",
+      "proved_theorems": [
+        "Examples.PaidLeave.remainingLeave_le_total",
+        "Examples.PaidLeave.remainingLeave_zero_when_exceeded",
+        "Examples.PaidLeave.carryoverDays_le_cap",
+        "Examples.PaidLeave.carryoverDays_le_unused",
+        "Examples.PaidLeave.approved_never_exceeds_total",
+        "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard"
+      ]
+    }
+  },
+  "vectors": [
+    {
+      "id": "create-fits",
+      "method": "create_decision",
+      "args": [
+        10,
+        0,
+        3
+      ],
+      "expected": [
+        201,
+        0
+      ]
+    },
+    {
+      "id": "create-over-balance",
+      "method": "create_decision",
+      "args": [
+        2,
+        0,
+        3
+      ],
+      "expected": [
+        422,
+        0
+      ]
+    },
+    {
+      "id": "create-zero-days",
+      "method": "create_decision",
+      "args": [
+        10,
+        0,
+        0
+      ],
+      "expected": [
+        422,
+        0
+      ]
+    },
+    {
+      "id": "approve-fits",
+      "method": "approve_decision",
+      "args": [
+        10,
+        0,
+        3,
+        false
+      ],
+      "expected": [
+        200,
+        3
+      ]
+    },
+    {
+      "id": "approve-over-balance",
+      "method": "approve_decision",
+      "args": [
+        2,
+        0,
+        3,
+        false
+      ],
+      "expected": [
+        422,
+        0
+      ]
+    },
+    {
+      "id": "approve-idempotent-retry",
+      "method": "approve_decision",
+      "args": [
+        10,
+        0,
+        3,
+        true
+      ],
+      "expected": [
+        200,
+        0
+      ]
+    }
+  ],
+  "lean": {
+    "imports": [
+      "Examples.PaidLeave"
+    ],
+    "opens": [
+      "Examples.PaidLeave"
+    ],
+    "files": [
+      "Examples/PaidLeave.lean"
+    ]
+  },
+  "guarantee_scope": {
+    "transformations": [
+      {
+        "id": "core-to-ruby-ast",
+        "status": "proved",
+        "theorem": "LeanRuby.CoreToRuby.compileProg_sound",
+        "scope": "Core AST to Ruby AST only; the printer and generated-artifact sync are tested."
+      },
+      {
+        "id": "generated-artifact-sync",
+        "status": "tested",
+        "scope": "scripts/sync_verified.sh and the CI drift check connect Examples/PaidLeave.lean to rails_example/app/verified/paid_leave.rb."
+      }
+    ],
+    "runtime": [
+      {
+        "id": "lean-runtime-guards",
+        "status": "tested",
+        "scope": "LeanRuntime guards reject wrong types and negative Nat values at the generated boundary."
+      },
+      {
+        "id": "ruby-version",
+        "status": "contract",
+        "scope": "Generated code requires Ruby >= 3.2 and LeanRuntime RUNTIME_VERSION == 3."
+      }
+    ],
+    "dependency_contracts": [
+      {
+        "id": "authorized-caller",
+        "status": "contract",
+        "scope": "The create/approve decision vectors are for an already authorized owner/manager; authorization is covered by the separate authorization reduced spec."
+      },
+      {
+        "id": "controller-and-database",
+        "status": "unverifiable",
+        "scope": "Rails controllers, ActiveRecord persistence, and database engines are outside the modeled decision core."
+      }
+    ],
+    "unsupported": [
+      "arbitrary Ruby dynamic dispatch and metaprogramming",
+      "Rails controllers, callbacks, validations, and ActiveRecord persistence",
+      "database engines, SQL, and concurrent transactions"
+    ]
+  },
+  "correspondence": {
+    "proof_origin": "LeanRuby.Effect.Program starts the composition proof; this dual-path spec exercises the emitted policy decision used by the finite adapter.",
+    "real_ruby_lowering": {
+      "kind": "tested_replay_plus_contract",
+      "theorem": null,
+      "evidence": "rails_example/test/replay_rails_scenario.rb",
+      "note": "Effect.Program-to-controller/database lowering is not proved. The Core-to-Ruby-AST step is proved, while the printer, runtime guards, and real Rails replay are tested or contractual."
+    },
+    "compiler_free_is_not_proof": true
+  },
+  "comparison": {
+    "comprehension": {
+      "status": "not_measured",
+      "note": "Human/agent comprehension remains external."
+    },
+    "assurance_strength": [
+      {
+        "approach": "compiler_free",
+        "level": "S2",
+        "basis": "Independent Ruby reference executed on recorded decision vectors."
+      },
+      {
+        "approach": "compiler_backed",
+        "level": "S3",
+        "basis": "Kernel-checked Lean policy core emitted to Ruby, with tested printer/runtime and explicit contracts."
+      }
+    ],
+    "defect_detection": {
+      "compiler_free": {
+        "status": "not_measured",
+        "basis": "Recorded vectors can refute values but do not enumerate all cases."
+      },
+      "compiler_backed": {
+        "status": "not_measured",
+        "basis": "The Lean core supports general refutation within the model; a mutation study remains external."
+      }
+    }
+  }
+}

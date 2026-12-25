@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/g_gate_sync_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/g_gate_sync_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-12T14:49:03Z",
+  "finished_at": "2026-12-12T14:49:05Z",
+  "duration_seconds": 1.407,
+  "commit": "d06525792dda91a170003526fe9e9d9d4d1cf9d6",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/g_gate_sync_test.rb",
+  "input_sha256": "2b99c0ca3d14b0f2f98bf63b025988d80e3ed345526d8636a71aac966e48342c",
+  "dependencies": {
+    "lib/rails_formal/assurance_sync.rb": "6f4db5e37416fc0c7be80b5d87bb6700b46244d1a25d9cc47881abb88963b310",
+    "lib/rails_formal/assurance_ledger.rb": "ce8a89fa83f73d3033c33c54748d2cfc17a4e18f0093b668bb048265c7eafbda",
+    "rails_formal/assurance/github_issue_state.json": "7ffb9e9363931cfe18f5b8907ee07203f47ab74a25462de338f2bda28f3f3301",
+    "lib/rails_formal/assurance.rb": "eb5f029165d26c50e583bb1bd7b23d0560f2b093960ee08f4561e198be350d40",
+    "lib/rails_formal/proof_carrying.rb": "316ed48a2ffebff35e3729c6790c7841703e56330f0584bf294bccdc5fd97e5b"
+  },
+  "stdout_sha256": "b6ed974a9e8399eb1ee539e6912c99a53a1a06f87ea8db1434e755e4896fe9a9",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 51831\n\n# Running:\n\n.....\n\nFinished in 0.624241s, 8.0097 runs/s, 669.6137 assertions/s.\n\n5 runs, 418 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 5,
+    "assertions": 418,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "tool_versions": {
+    "ruby": "3.4.13",
+    "lean": "4.36.0"
+  },
+  "environment": {}
+}

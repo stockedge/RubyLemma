@@ -1,0 +1,120 @@
+{
+  "issue": 94,
+  "scope": "legacy Ruby regression check and ML50 Ruby adapter migration readiness",
+  "status": "passed_local_replay",
+  "signed": false,
+  "local_replay": true,
+  "commit": "995b3085e644b385dc342d8cd1c97b8a5c6a6598",
+  "generated_at": "2026-12-14T09:09:27Z",
+  "ruby_version": "ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x64-mingw-ucrt]",
+  "seed": 94,
+  "regression_suites": [
+    {
+      "test": "test/policy_expression_test.rb",
+      "sha256": "35d34a7266f59ebabedf382fbcd9b26bd32618ab423876e43b058ed4416dc359",
+      "command": "ruby test/policy_expression_test.rb --seed 94",
+      "exit_code": 0,
+      "passed": true,
+      "runs": 8,
+      "assertions": 26,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary": "8 runs, 26 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "test/rubycore_feature_inventory_test.rb",
+      "sha256": "a162825a50f04a78e3ab5e03d2ffb9241147a5832d122423a1ba87d2d999ab1b",
+      "command": "ruby test/rubycore_feature_inventory_test.rb --seed 94",
+      "exit_code": 0,
+      "passed": true,
+      "runs": 15,
+      "assertions": 96,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary": "15 runs, 96 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "test/ml50_policy_test.rb",
+      "sha256": "8fb1b91062da0c2eb54bd5bdc883aa1810b10c1428f27e106bd35f08e4cd93cb",
+      "command": "ruby test/ml50_policy_test.rb --seed 94",
+      "exit_code": 0,
+      "passed": true,
+      "runs": 7,
+      "assertions": 38,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary": "7 runs, 38 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "test/ml50_policy_exceptions_test.rb",
+      "sha256": "eb2032f8b07125331f14e1caf317623ee21b9f6178b03ffc34a7ee66aa9b5325",
+      "command": "ruby test/ml50_policy_exceptions_test.rb --seed 94",
+      "exit_code": 0,
+      "passed": true,
+      "runs": 3,
+      "assertions": 99,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary": "3 runs, 99 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ml50_ruby_adapter_check": {
+    "adapter_path": "adapters/ml50/ruby/adapter.rb",
+    "adapter_sha256": "1ba33b15c402b10a6cb08018c15b117eef991970d95969148f98186309686c83",
+    "source": "test/fixtures/ml50/positive/arith.rb",
+    "source_sha256": "96930065c68483bab161e8c95a46276e3c5c6df5e957541c37c2bf51c73f84fc",
+    "outcome": "ok",
+    "exit_code": 0,
+    "profile": "ruby-subset/1",
+    "execution_value": 7,
+    "response_sha256": "645288e9071b1b796e2bdde478cc6fc67dc897ec4c648ff8042669859ccf8973"
+  },
+  "legacy_clis": {
+    "tools/rspec_to_quint.rb": {
+      "path": "tools/rspec_to_quint.rb",
+      "sha256": "8da3bb9a82aa2fc14f399f8ddb56dbae5707b6d38a38cd18f5917652261a50f8",
+      "present": true,
+      "syntax_check_exit_code": 0,
+      "syntax_ok": true
+    },
+    "tools/policy_expression_backends.rb": {
+      "path": "tools/policy_expression_backends.rb",
+      "sha256": "c21e9121fab14765ba84bb792aaf65fd0fe2e33e576619a09604ffa8acb5d8b7",
+      "present": true,
+      "syntax_check_exit_code": 0,
+      "syntax_ok": true
+    },
+    "tools/ml50_ruby.rb": {
+      "path": "tools/ml50_ruby.rb",
+      "sha256": "3c0dbbba043b8ea65ea8ff76b4f5e302c15f604c1d638771044c25ef4529e292",
+      "present": true,
+      "syntax_check_exit_code": 0,
+      "syntax_ok": true
+    },
+    "Main.lean": {
+      "path": "Main.lean",
+      "sha256": "47c45230bf5806632fd1700f9c45981b269c9fa37968c1258f7fbdb9b560555d",
+      "present": true
+    }
+  },
+  "migration_doc": {
+    "path": "ml50/ruby-migration.md",
+    "sha256": "ea6fa70deb8137e6df01206d997742dfa251f7a5066214296d7f4c6b4b5d128c"
+  },
+  "related_audits": {
+    "audit/ml50-ruby-125.json": "7b7f50eccbb30c14d7067bc2a48a077762d929ae35f9430fe9f5e10d964cb5a4"
+  },
+  "limitations": [
+    "Local unsigned replay (signed: false, local_replay: true)",
+    "Quint CLI is not installed on this Windows host, so Quint-dependent tests in test/rspec_to_quint_test.rb and test/policy_expression_backends_test.rb are excluded from this Ruby-only regression run",
+    "Full ruby40-leave/1 + RubyCore differential replay is tracked in audit/ml50-ruby-125.json"
+  ]
+}

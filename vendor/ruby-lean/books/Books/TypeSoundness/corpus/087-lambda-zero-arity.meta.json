@@ -1,0 +1,10 @@
+{
+  "id": "lambda-zero-arity",
+  "tier": 9,
+  "description": "The smallest stored callable: `f = lambda { 1 }; f.call`. Creation retains exact ClosureCode and capture types; local-flow facts establish the current capture and native dispatch. The call rechecks the stored body at live local types and projects its output back to the caller.",
+  "expect_sorbet": true,
+  "expect_validate": true,
+  "false_reason": null,
+  "defs": 0,
+  "annotated": false
+}

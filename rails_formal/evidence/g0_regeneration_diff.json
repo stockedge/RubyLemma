@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_g0_regeneration_diff",
+  "generated_at": "2026-12-18",
+  "old_evidence_archived_at": "rails_formal/evidence/legacy/work1_rspec_expectation_ir_pre_g0.json",
+  "files": [
+    {
+      "path": "rails_formal/evidence/legacy/work1_rspec_expectation_ir_pre_g0.json",
+      "sha256": "4ced0e6d3b7b161b098ae26390096dfdc8b34bd69924c519ee632e6a796ce7c3",
+      "role": "archived_legacy_pre_g0"
+    },
+    {
+      "path": "rails_formal/evidence/work1_rspec_expectation_ir.json",
+      "sha256": "f42ad369789fecf759fce993acf29f0796b87e328b7eb90b0692b0eb58eed278",
+      "role": "regenerated_work1_expectation_ir"
+    },
+    {
+      "path": "rails_formal/evidence/work8_end_to_end_demo.json",
+      "sha256": "3391c5a76ce1af77fa87c014b60b1abba3f1b236ff8dea951ebe8a0bf6c063db",
+      "role": "regenerated_spec_only_demo"
+    },
+    {
+      "path": "rails_formal/evidence/work8_understanding_50q_report.json",
+      "sha256": "6fed8bedec38ee97a93a242232ac1412ae367e9fa80f7572736d5fcd8dad01e6",
+      "role": "regenerated_understanding_eval_table"
+    },
+    {
+      "path": "rails_formal/evidence/work8_unseen_rails_spec_eval.json",
+      "sha256": "84e7d506ee4f5da9fe7cbec77b03b89ca651973a1ae865a826f76322715efc9c",
+      "role": "regenerated_inclusion_coverage_report"
+    }
+  ],
+  "work1_counts_diff": {
+    "old": {
+      "total_examples": 4,
+      "total_expectations": 7,
+      "extracted": 6,
+      "unsupported_matcher": 1,
+      "ambiguous_correspondence": 0,
+      "passed": 6,
+      "failed": 0,
+      "pending": 1,
+      "skipped": 0
+    },
+    "new": {
+      "total_examples": 4,
+      "total_expectations": 7,
+      "static_candidates": 7,
+      "runtime_confirmed": 7,
+      "success": 5,
+      "extracted": 6,
+      "unsupported_matcher": 1,
+      "ambiguous_correspondence": 0,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "pending": 1,
+      "skipped": 0,
+      "not_reached": 0,
+      "unknown": 0
+    },
+    "semantic_change": "success is now restricted to extracted+passed+non-hypothesis expectations (5 instead of raw passed 6, excluding the unsupported custom matcher). Runtime evidence, observation status, and trace digest fields were added."
+  },
+  "dependent_artifacts_regenerated": [
+    "work1 RSpec expectation IR",
+    "unseen Rails inclusion/coverage report (39/39 expectations, 0 unsupported)",
+    "spec-only end-to-end demo decision/reverification output",
+    "50-question understanding-debt evaluation table"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/clean/hoare_obligations.json",
+  "artifact_sha256": "889f1ae52746099f0bc8ce12375cc9aced1aa5e5dc6c1e32f317bb41f42737dd",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/clean/hoare_obligations.json",
+    "artifact_sha256": "889f1ae52746099f0bc8ce12375cc9aced1aa5e5dc6c1e32f317bb41f42737dd",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/hoare_obligations_r1_r5_test.rb",
+    "commit": "ab4113c3b6b4347c24e7f1a8ac863fd89c9414b5",
+    "exit_code": 0,
+    "input": "test/hoare_obligations_r1_r5_test.rb",
+    "input_sha256": "c9a340311b1d0745f31a5ce53849323335f0ab167b6f4bb0860e7a6c7ee44d93",
+    "dependencies": {
+      "lib/rails_formal/semantic_diff.rb": "f092f57911a8e28b77fae3ef9d8ef792ec1d15995dd8a0778a43b496c5920c6f",
+      "lib/rails_formal/hoare_oracle.rb": "565332087e8a8c1b147dcde7640bca6ab39acbd0b1ccf0a5a0d41bf0e750d2e6",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+      "tools/extract_theorem_evidence.rb": "c32bc777dbce31139fb04e1a30bbe0dbec18a27546f2f78e472a09aa44da4e6f",
+      "Rails/FiniteExplorer.lean": "1b94412c2f471d1d0f106a95af71d3d338c809c1c59fc2c30c5012d87d2453bf",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "lakefile.toml": "95c7108becd28578c7b8e7a218458584b053ac1ccd39f30ac9dd9e723f72104a"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 13,
+      "assertions": 110,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "c1TDxfoOUL2pfc7nmtE4gqKcnc+vMJ7iFSd1wEBymvlnRFcR4zjJOWmQn/pxQQ9BArkIwulV09ht3B/SCmSDBQ=="
+}

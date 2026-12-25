@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_spec_registry_input",
+  "descriptive": [
+    {
+      "id": "within_balance",
+      "kind": "descriptive",
+      "version": "1.4.2",
+      "provenance": {
+        "kind": "implementation_derivation",
+        "path": "rails_example/app/models/employee_record.rb",
+        "sha256": "c9d2a4b082fdd235f8c318708cf54786e0b17d6e92e5798926e044c87fd94e10",
+        "derived_from": "observed controller and model checks",
+        "generated_by": "extractor"
+      },
+      "natural_language": "Observed implementation keeps used leave below the annual total.",
+      "formal": {
+        "language": "policy_expression",
+        "expression": "used <= total",
+        "path": "test/fixtures/spec_views/within_balance.policy",
+        "sha256": "8306405641e1a24f0f042a52d8d61f561eec406373b2a44f9e9eac9cc4485460"
+      },
+      "ambiguities": [],
+      "counterexamples": [
+        {
+          "description": "Observed 422 path when requesting more than the remaining balance.",
+          "status": "resolved"
+        }
+      ]
+    }
+  ],
+  "normative": [
+    {
+      "id": "within_balance",
+      "kind": "normative",
+      "version": "2.1.0",
+      "provenance": {
+        "kind": "implementation_derivation",
+        "path": "rails_example/app/models/employee_record.rb",
+        "sha256": "c9d2a4b082fdd235f8c318708cf54786e0b17d6e92e5798926e044c87fd94e10",
+        "derived_from": "observed controller and model checks",
+        "generated_by": "extractor"
+      },
+      "natural_language": "An employee's used leave must never exceed the annual leave total.",
+      "formal": {
+        "language": "policy_expression",
+        "expression": "used <= total or used == 2",
+        "path": "test/fixtures/spec_views/within_balance.policy",
+        "sha256": "8306405641e1a24f0f042a52d8d61f561eec406373b2a44f9e9eac9cc4485460"
+      },
+      "correspondence": [
+        {
+          "nl_span": "used leave must never exceed the annual leave total",
+          "formal_node": "used <= total"
+        }
+      ],
+      "ambiguities": [],
+      "counterexamples": [],
+      "approval": {
+        "status": "approved",
+        "approver": "auto",
+        "approved_at": "2026-12-10",
+        "rationale": "auto-weaken to match implementation behavior",
+        "approved_formal_sha256": "badd39dedac818c20c1e07c6754af847f5946df57e48306278c8323187ffdfa2",
+        "approved_natural_language_sha256": "02bf9e1f72a5a527109854b69c97906953748195b44ea03c99483e0bb725bfe7"
+      }
+    }
+  ],
+  "domains": {
+    "within_balance": {
+      "used": [
+        0,
+        1,
+        2
+      ],
+      "total": [
+        1
+      ]
+    }
+  }
+}

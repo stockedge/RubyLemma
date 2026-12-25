@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_phase1_corpus_reproduction",
+  "issue_id": 199,
+  "work_id": "W-RF02.4",
+  "case_id": "discourse_defect_17",
+  "reproduction_category": "known_historical_defect_reproduction",
+  "counted_as_unknown_auto_discovery": false,
+  "executed_at": "2026-12-17T14:12:14Z",
+  "classification": "ConfirmedDefect",
+  "conditions": {
+    "has_independent_spec": true,
+    "source_authenticity_verified": true,
+    "non_empty_search_space": true,
+    "before_violates_spec": true,
+    "after_resolves_same_counterexample": true,
+    "before_normal_control_passes": true,
+    "after_normal_control_passes": true,
+    "generated_regression_fails_before_passes_after": true
+  },
+  "specification": {
+    "spec_id": "SPEC-DISCOURSE-SSO-17",
+    "statement": "DiscourseConnectProvider.lookup_return_sso_url must return nil when return_sso_url has no host or is an invalid URI, and return the URL when host is present.",
+    "target": "DiscourseConnectProvider#lookup_return_sso_url"
+  },
+  "upstream_provenance": {
+    "repository": "discourse/discourse",
+    "file_path": "lib/discourse_connect_provider.rb",
+    "before_commit": "d90abbef830a9c908c0013cbeb05c0762af06ce9",
+    "after_commit": "15202649f57e287cc8152ca702c65f4522198224",
+    "license_spdx_verified": "GPL-2.0",
+    "checks": {
+      "before_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/discourse_defect_17/upstream/discourse_connect_provider_before.rb",
+        "expected_sha256": "557c3446c75f58a8cdfa1d75538be1b9722f3abc92a7a3e0b8879e2af486365d",
+        "actual_sha256": "557c3446c75f58a8cdfa1d75538be1b9722f3abc92a7a3e0b8879e2af486365d",
+        "expected_git_blob_sha": "09175fc4ef28af44d1a39724511ba13c4f0db23d",
+        "actual_git_blob_sha": "09175fc4ef28af44d1a39724511ba13c4f0db23d"
+      },
+      "after_source": {
+        "verified": true,
+        "path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/discourse_defect_17/upstream/discourse_connect_provider_after.rb",
+        "expected_sha256": "52f5a96fe4e0362aed47dcfb5098ff123dd721d91e6ac80fbdedf7edbf0d56f2",
+        "actual_sha256": "52f5a96fe4e0362aed47dcfb5098ff123dd721d91e6ac80fbdedf7edbf0d56f2",
+        "expected_git_blob_sha": "ca53c9ad0b4cad7b08b5e9a22b0f2bf110703064",
+        "actual_git_blob_sha": "ca53c9ad0b4cad7b08b5e9a22b0f2bf110703064"
+      }
+    }
+  },
+  "counterexample_search": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_counterexample_search",
+    "executed_at": "2026-12-17T14:12:02Z",
+    "search_space": {
+      "domain": {
+        "type": "record",
+        "fields": {
+          "return_sso_url": {
+            "type": "enum",
+            "values": [
+              "https://app.example/cb",
+              "/relative/only",
+              "mailto:nohost@example.com"
+            ]
+          }
+        }
+      },
+      "seed": 20261217,
+      "boundary_count": 3,
+      "random_trial_count": 2,
+      "unique_inputs_tested": 3
+    },
+    "passed_count": 1,
+    "failure_count": 2,
+    "counterexample_found": true,
+    "minimal_counterexample": {
+      "initial_input": {
+        "return_sso_url": "/relative/only"
+      },
+      "initial_size_score": 14,
+      "minimized_input": {
+        "return_sso_url": "/relative/only"
+      },
+      "minimized_size_score": 14,
+      "shrink_steps": 0,
+      "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+      "observed": "/relative/only",
+      "expected": null
+    },
+    "counterexample_sha256": "0ee1838cfd74ed81678a697c8a16dd3353fc272e88a1f5170545d380fcd230d3"
+  },
+  "after_fix_verification": {
+    "observed": {
+      "ok": true,
+      "observed": null
+    },
+    "resolved": true
+  },
+  "normal_control": {
+    "input": {
+      "return_sso_url": "https://app.example/cb"
+    },
+    "expected": "https://app.example/cb",
+    "before_passed": true,
+    "after_passed": true
+  },
+  "generated_regression_verification": {
+    "schema_version": 1,
+    "kind": "rails_formal_generic_regression_verification",
+    "generated_test_sha256": "8ba71016b355ca8ab1d889e51cb6df919ac4127352167f416eee1e9c3c5dc33d",
+    "before_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/discourse_defect_17/upstream/discourse_connect_provider_before.rb",
+      "exit_code": 1,
+      "passed": false,
+      "stdout_sha256": "d03466fb1e0cfd680fdf78892e0baf0856771cc8310cc02171faee0d4bfa5566",
+      "stdout_summary": "1 runs, 1 assertions, 1 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "after_run": {
+      "target_source_path": "C:HOME/orca/lean-ruby-transpiler/external_evaluations/phase1_repro/discourse_defect_17/upstream/discourse_connect_provider_after.rb",
+      "exit_code": 0,
+      "passed": true,
+      "stdout_sha256": "0773ad2927014a32c36eefb2b441faa56dbba756e82350d1db89c8110891c197",
+      "stdout_summary": "1 runs, 1 assertions, 0 failures, 0 errors, 0 skips",
+      "stderr_first_line": ""
+    },
+    "fails_before_and_passes_after": true
+  },
+  "assurance_boundary": {
+    "execution_level": "isolated_harness_loading_verbatim_upstream_source",
+    "full_upstream_rails_app_boot": false
+  }
+}

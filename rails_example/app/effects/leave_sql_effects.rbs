@@ -1,0 +1,5 @@
+module LeaveSqlWorkflow
+  def self.request_eligible?: (Integer total_days, Integer used_days, Integer requested_days, Integer tenure_months, Integer min_tenure) -> bool
+  def self.create_request_tx: (Integer emp_id, Integer total_days, Integer used_days, Integer requested_days, Integer tenure_months, Integer min_tenure, String req_key) -> String
+  def self.approve_request_tx: (bool authorized, Integer actor_id, Integer emp_id, Integer req_id, Integer total_days, Integer used_days, Integer requested_days, Integer tenure_months, Integer min_tenure, bool already_approved) -> String
+end

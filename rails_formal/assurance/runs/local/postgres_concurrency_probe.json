@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "ruby rails_example/test/postgres_concurrency_probe.rb",
+  "argv": [
+    "ruby",
+    "rails_example/test/postgres_concurrency_probe.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-10T11:38:05Z",
+  "finished_at": "2026-12-10T11:38:09Z",
+  "duration_seconds": 4.076,
+  "commit": "6e80870634e7f767ed48a4a210907534472ba8a9",
+  "dirty_worktree": true,
+  "input": "rails_example/test/postgres_concurrency_probe.rb",
+  "input_sha256": "ffaf016b8a792c823be8aa90cac0563fefc3638a7c02972f388750f2aa2dabf1",
+  "dependencies": {
+    "rails_example/formal/concurrency_evidence.json": "9c0797cd126fc2ce95905a1cd294b20c8da0aad91519fdf94e8a6a106eeef3ed",
+    "Rails/RelationalSqlRefinement.lean": "8dd263d40cd10a93e974a1f62f6b26060b0ec2ea06e96c2039ce195589ae4ee4"
+  },
+  "stdout_sha256": "86329f212985768e8d2af5abc6748d57f4837aa9f01997d00403ad38ccc92d07",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "{\"status\":\"passed\",\"backend\":\"postgresql\",\"server_version\":\"18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)\",\"scenarios\":[{\"name\":\"row_lock_blocks_second\",\"status\":\"passed\",\"second_wait_sqlstate\":\"55P03\",\"final_used\":1,\"claim\":\"the second writer cannot read the row while the first holds FOR UPDATE\"},{\"name\":\"unique_violation_concurrent\",\"status\":\"passed\",\"observed\":[{\"outcome\":\"committed\"},{\"outcome\":\"unique_violation\",\"sqlstate\":\"23505\"}],\"rows\":1,\"claim\":\"the unique constraint admits exactly one of two concurrent duplicate inserts\"},{\"name\":\"deadlock_detected_then_retry\",\"status\":\"passed\",\"observed\":[{\"worker\":\"left\",\"outcome\":\"deadlock\",\"sqlstate\":\"40P01\"},{\"worker\":\"right\",\"outcome\":\"committed\"}],\"retry_sum_used\":2,\"claim\":\"PostgreSQL aborts one opposite-order transaction (40P01); an ordered retry commits\"},{\"name\":\"lost_update_read_committed\",\"isolation\":\"READ COMMITTED\",\"status\":\"observed\",\"serialization_failure_sqlstate\":null,\"final_used\":1,\"lost_update_observed\":true},{\"name\":\"lost_update_serializable\",\"isolation\":\"SERIALIZABLE\",\"status\":\"aborted\",\"serialization_failure_sqlstate\":\"40001\",\"final_used\":1,\"lost_update_observed\":false}],\"derived\":{\"read_committed_lost_update\":{\"observed\":true,\"interpretation\":\"READ COMMITTED permits the observed blind-write lost update; this is a negative result, not serializability.\"},\"serializable_rejects_lost_update\":{\"observed\":true,\"interpretation\":\"SERIALIZABLE either aborts or preserves both increments; it never silently loses one.\"}},\"failed\":[],\"cross_backend_inference\":false,\"sqlite_note\":\"SQLite is not executed by this probe; SQLite lock/busy behavior is not used to infer PostgreSQL guarantees.\"}\n",
+  "stderr_tail": "",
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "RUBYLIB": "C:\\Ruby34-x64\\lib\\ruby\\gems\\3.4.0\\gems\\sqlite3-2.6.0\\lib"
+  }
+}

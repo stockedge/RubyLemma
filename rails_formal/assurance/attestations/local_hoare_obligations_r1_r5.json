@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json",
+  "artifact_sha256": "57c2a2b999910eff27ebc0c7e19ef4b6cc7efe00ebfa941123fc60dd84ae093a",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json",
+    "artifact_sha256": "57c2a2b999910eff27ebc0c7e19ef4b6cc7efe00ebfa941123fc60dd84ae093a",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:/Ruby34-x64/bin/ruby.exe -w test/hoare_obligations_r1_r5_test.rb",
+    "commit": "ab4113c3b6b4347c24e7f1a8ac863fd89c9414b5",
+    "exit_code": 0,
+    "input": "test/hoare_obligations_r1_r5_test.rb",
+    "input_sha256": "c9a340311b1d0745f31a5ce53849323335f0ab167b6f4bb0860e7a6c7ee44d93",
+    "dependencies": {
+      "test/fixtures/spec_views/hoare/counterexample_a.json": "f0681544c5fffc15be5f757d66b06c3b7eb95cd66fed87b9c752984d0e4c98a6",
+      "test/fixtures/spec_views/hoare/counterexample_b.json": "4158bc4d5d49b8922f0ade053262dc6effca1aabd9589aa34a1eae86020019d0",
+      "test/fixtures/spec_views/hoare/counterexample_c.json": "34606cad8051e5be68017324a6531ddf22ec60683fb08abdade053ee1d6c9bd5",
+      "test/fixtures/spec_views/hoare/initial_out_of_domain.json": "5e82e669be828e189910b3771aa2052e41c312de8c01b6398b2deccd73f0f2ef",
+      "test/fixtures/spec_views/hoare/nondeterministic_violation.json": "29bca3e6aeeacd8376e2a90fbe0b19f0529de2fa2f4cd7872932a73d51a2948c",
+      "test/fixtures/spec_views/hoare/unevaluable_guard.json": "1b15c52dfc7a36e8a223a63d55aab63cee8867b05c64d6ae88eacd347a71fb9c",
+      "lib/rails_formal/semantic_diff.rb": "f092f57911a8e28b77fae3ef9d8ef792ec1d15995dd8a0778a43b496c5920c6f",
+      "lib/rails_formal/hoare_oracle.rb": "565332087e8a8c1b147dcde7640bca6ab39acbd0b1ccf0a5a0d41bf0e750d2e6",
+      "lib/rails_formal/policy_expression.rb": "f7e5fa71cbffd9dc190ecf9cfabb22ffc366e3591c925ff4accf0b73261d86e6",
+      "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+      "tools/extract_theorem_evidence.rb": "c32bc777dbce31139fb04e1a30bbe0dbec18a27546f2f78e472a09aa44da4e6f",
+      "Rails/FiniteExplorer.lean": "1b94412c2f471d1d0f106a95af71d3d338c809c1c59fc2c30c5012d87d2453bf",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "lakefile.toml": "95c7108becd28578c7b8e7a218458584b053ac1ccd39f30ac9dd9e723f72104a"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 13,
+      "assertions": 110,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "FGea/w+ffsPcu58zCwLPBYfGWSseAdI/06KdxtaW+9wDvfSRWQ6Qmb5y/WCKTKw3huLeylFxZ4wOlNxQbcSPBw=="
+}

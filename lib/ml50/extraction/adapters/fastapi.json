@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "contract_version": "ml50.extraction.adapter.v1",
+  "framework": "fastapi",
+  "language": "python",
+  "adapter_version": "1.1.0",
+  "detection": {
+    "markers": ["requirements.txt", "app/main.py"],
+    "source_globs": ["app/**/*.py", "requirements.txt"]
+  },
+  "source_roles": [
+    { "glob": "app/main.py", "role": "controller" },
+    { "glob": "app/**/*.py", "role": "service" }
+  ],
+  "dependency_files": ["requirements.txt"],
+  "dependency_contract": {
+    "contract_id": "fastapi.dependencies.opaque.v1",
+    "reason": "Pinned Python distributions are treated as an opaque dependency frame bound by the requirements digest.",
+    "mode": "digest_pinned_opaque"
+  },
+  "rules": [
+    {
+      "id": "fastapi.validation.field_range",
+      "kind": "input_validation",
+      "regex": "([a-z_]+):\\s*int\\s*=\\s*Field\\(ge=(\\d+),\\s*le=(\\d+)\\)",
+      "expression": "${1} >= ${2} and ${1} <= ${3}",
+      "confidence": 0.95,
+      "unknowns": []
+    },
+    {
+      "id": "fastapi.query.minimum",
+      "kind": "input_validation",
+      "regex": "([a-z_][a-z0-9_]*):\\s*int\\s*=\\s*Query\\([^)]*ge=(\\d+)",
+      "expression": "${1} >= ${2}",
+      "confidence": 0.95,
+      "unknowns": []
+    },
+    {
+      "id": "fastapi.guard.positive_days",
+      "kind": "input_validation",
+      "regex": "^\\s*if\\s+([a-z_][a-z0-9_.]*)\\s*<\\s*(\\d+):",
+      "expression": "${1} >= ${2}",
+      "confidence": 0.9,
+      "unknowns": []
+    },
+    {
+      "id": "fastapi.routes.approve_endpoint",
+      "kind": "endpoint_contract",
+      "regex": "@app\\.(post|put)\\(\\s*[\"']([^\"']+)[\"']",
+      "expression": "endpoint ${2}",
+      "confidence": 0.95,
+      "unknowns": []
+    }
+  ],
+  "unmodeled_markers": [
+    { "construct": "background_task", "regex": "BackgroundTasks|@app\\.on_event" },
+    { "construct": "raw_sql", "regex": "\\.execute\\(|create_engine\\(" }
+  ],
+  "contracts": [],
+  "provenance": {
+    "neutral_fixture": true,
+    "license": "MIT",
+    "origin": "authored for the ML50 neutral fixture set"
+  }
+}

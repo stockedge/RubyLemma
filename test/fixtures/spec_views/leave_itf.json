@@ -1,0 +1,34 @@
+{
+  "states": [
+    {
+      "operationHistory": ["create_request", "approve"],
+      "operationRequestHistory": [
+        { "tag": "first", "value": { "#tup": [] } },
+        { "tag": "first", "value": { "#tup": [] } }
+      ],
+      "operationActorHistory": [
+        { "tag": "owner", "value": { "#tup": [] } },
+        { "tag": "manager", "value": { "#tup": [] } }
+      ],
+      "operationDayHistory": [
+        { "#bigint": "2" },
+        { "#bigint": "2" }
+      ],
+      "statusHistory": [
+        { "#bigint": "201" },
+        { "#bigint": "200" }
+      ],
+      "usedHistory": [
+        { "#bigint": "0" },
+        { "#bigint": "2" }
+      ],
+      "effectTrace": [
+        "employee_read", "transaction_begin", "employee_read", "request_read",
+        "request_insert", "audit_insert", "transaction_commit",
+        "request_read", "employee_read", "transaction_begin", "employee_read",
+        "request_read", "employee_update", "request_update", "audit_insert",
+        "transaction_commit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "issues": [
+    8,
+    9,
+    11
+  ],
+  "revision": "ecfecc61e1ede3bff92351fe655280201bd2925c",
+  "status": "partial_local",
+  "environment": "Windows CRuby 4.0.10, RBS 3.10.0, Prism 1.8.2, Lean 4.36.0, LEAN_NUM_THREADS=1, vendored RubyCore 0.01",
+  "checks": [
+    {
+      "issue": 8,
+      "command": "ruby -w test/import_ruby_test.rb",
+      "assertions": 5038,
+      "vectors": 4793,
+      "seed": 20261130,
+      "negative_cases": [
+        "send",
+        "public_send",
+        "__send__"
+      ]
+    },
+    {
+      "issue": 9,
+      "command": "ruby -w test/frontend_emitter_validation_test.rb --verbose",
+      "tests": 21,
+      "assertions": 168,
+      "negative_cases": [
+        "reversed positional arguments passed before the fix",
+        "worker name mentioned without delegation",
+        "floating point substitution for integer output",
+        "unknown or malformed Option tags"
+      ]
+    },
+    {
+      "issue": 11,
+      "command": "ruby test/rubycore_feature_inventory_test.rb --verbose",
+      "tests": 15,
+      "assertions": 96,
+      "negative_cases": [
+        "timeout counted as measured before the fix",
+        "wrong rejection diagnostic",
+        "unrelated negative fixture",
+        "whitespace and numeric type differences on stdout"
+      ]
+    },
+    {
+      "issue": 11,
+      "command": "ruby tools/rubycore_feature_matrix.rb matrix --ruby <CRuby-4-path> --output matrix.json",
+      "artifact": "audit/rubycore-matrix-11.json",
+      "matched_features": 27,
+      "distinct_negative_fixtures": 27,
+      "grammar_checks": 54,
+      "rejected_boundaries": 10
+    }
+  ],
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "limits": [
+    "Finite differential testing does not prove CRuby semantics. All 27 inventory entries remain unproved against MRI.",
+    "Structural wrapper validation checks delegation, positional arguments and guard dependencies. It does not establish correctness of arbitrary guard expressions or Lean lowering.",
+    "The 27 negative fixtures exercise rejection of an unmodeled library within distinct feature contexts. They do not cover all unsupported operations."
+  ]
+}

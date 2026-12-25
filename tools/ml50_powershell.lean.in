@@ -1,0 +1,13 @@
+import ML50.PowerShell
+open ML50.ExtendedIR.PowerShell
+
+def replay148 (threshold : Int) : IO Unit := do
+  let domain : List Item := [.nullRow,.nullField,.stop,.textNeg,.textTen,
+    .flag false,.flag true,.number 0,.number 9,.number Int32.maxValue,.number Int32.minValue]
+  for a in domain do
+    for b in domain do
+      for c in domain do
+        let s := [a,b,c].foldl step {}
+        let outcome := if s.halted then "halt" else "ok"
+        let accepted := if passed s threshold then 1 else 0
+        IO.println s!"{s.seen} {s.missing} {s.used} {s.total} {s.errors} {outcome} {accepted}"

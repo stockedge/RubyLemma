@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_comprehension_external_evidence",
+  "status": "external_required",
+  "provenance_kind": "protocol_only",
+  "gate_status": "insufficient_evidence",
+  "problems": [
+    "study provenance is \"protocol_only\", not a completed human study",
+    "gate: task t1_approval_balance has no answers for code_only",
+    "gate: task t1_approval_balance has no durations for code_only",
+    "gate: task t1_approval_balance has no answers for spec_view",
+    "gate: task t1_approval_balance has no durations for spec_view",
+    "gate: task t2_denial_effect has no answers for code_only",
+    "gate: task t2_denial_effect has no durations for code_only",
+    "gate: task t2_denial_effect has no answers for spec_view",
+    "gate: task t2_denial_effect has no durations for spec_view",
+    "gate: incident-diagnosis metric is missing"
+  ],
+  "metrics": {
+    "code_only": {
+      "participants": 6,
+      "answers": 0,
+      "comprehension_accuracy": null,
+      "median_comprehension_seconds": null,
+      "change_impact_prediction_accuracy": null,
+      "incident_diagnosis_accuracy": null,
+      "median_incident_diagnosis_seconds": null
+    },
+    "spec_view": {
+      "participants": 6,
+      "answers": 0,
+      "comprehension_accuracy": null,
+      "median_comprehension_seconds": null,
+      "change_impact_prediction_accuracy": null,
+      "incident_diagnosis_accuracy": null,
+      "median_incident_diagnosis_seconds": null
+    }
+  },
+  "comparison": null,
+  "negative_effects": [],
+  "limitations": [
+    "This is a protocol fixture, not a completed human study.",
+    "The lead must record ethical approval, consent, and raw responses before any comprehension claim.",
+    "This gate records external evidence; it cannot manufacture participants, consent, or ethical approval.",
+    "A design-only protocol stays external_required and a results-shaped file without provenance stays insufficient_evidence.",
+    "Proof counts, theorem counts, and line counts are never comprehension metrics."
+  ],
+  "claims_allowed": [
+    "no comprehension claim"
+  ],
+  "human_results_claimed": false,
+  "external_evidence_required": true,
+  "study": "test/fixtures/comprehension/protocol_v1.json",
+  "gate": {
+    "schema_version": 1,
+    "kind": "rails_formal_comprehension_gate",
+    "status": "insufficient_evidence",
+    "problems": [
+      "task t1_approval_balance has no answers for code_only",
+      "task t1_approval_balance has no durations for code_only",
+      "task t1_approval_balance has no answers for spec_view",
+      "task t1_approval_balance has no durations for spec_view",
+      "task t2_denial_effect has no answers for code_only",
+      "task t2_denial_effect has no durations for code_only",
+      "task t2_denial_effect has no answers for spec_view",
+      "task t2_denial_effect has no durations for spec_view",
+      "incident-diagnosis metric is missing"
+    ],
+    "metric_definitions": {
+      "comprehension_accuracy": "Correct answers to business-behaviour questions divided by questions answered.",
+      "change_impact_prediction_accuracy": "Correct predictions of which operations/invariants a change affects divided by predictions.",
+      "median_comprehension_seconds": "Median time to complete comprehension tasks.",
+      "incident_diagnosis_accuracy": "Correct root-cause identifications divided by incident-diagnosis tasks.",
+      "median_incident_diagnosis_seconds": "Median time to identify the root cause in an incident scenario."
+    },
+    "metrics": {
+      "code_only": {
+        "participants": 6,
+        "answers": 0,
+        "comprehension_accuracy": null,
+        "median_comprehension_seconds": null,
+        "change_impact_prediction_accuracy": null,
+        "incident_diagnosis_accuracy": null,
+        "median_incident_diagnosis_seconds": null
+      },
+      "spec_view": {
+        "participants": 6,
+        "answers": 0,
+        "comprehension_accuracy": null,
+        "median_comprehension_seconds": null,
+        "change_impact_prediction_accuracy": null,
+        "incident_diagnosis_accuracy": null,
+        "median_incident_diagnosis_seconds": null
+      }
+    },
+    "comparison": null,
+    "negative_effects": [],
+    "limitations": [
+      "This is a protocol fixture, not a completed human study.",
+      "The lead must record ethical approval, consent, and raw responses before any comprehension claim."
+    ],
+    "claims_allowed": [
+      "no comprehension claim"
+    ],
+    "rules": [
+      "Proof count or specification length is never used as a comprehension metric.",
+      "A result is reported as descriptive unless the protocol provides a controlled comparison.",
+      "Negative or null effects are retained, not filtered.",
+      "A checklist-only review is rejected; the review must be task-based and produce an inspectable artifact."
+    ],
+    "limitations_report": [
+      "This gate validates a study design; it cannot manufacture human participants or external approval.",
+      "Small samples are reported as insufficient rather than significant.",
+      "The study remains external evidence for the comprehension claim.",
+      "The gate cannot detect all demand characteristics or researcher bias."
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+name: ML50 extended IR and framework suites
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extended-ir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '4.0.10'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.10'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.22.12'
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.18.0'
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build: false
+          test: false
+          lint: false
+      - name: Install pinned toolchains and external checkers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends swi-prolog-core iverilog clang z3
+          gem install sqlite3 --version 2.10.2 --no-document
+          rustup toolchain install 1.96.1 --profile minimal
+          echo "RUSTUP_TOOLCHAIN=1.96.1" >> "$GITHUB_ENV"
+          npm ci --prefix tools/quint --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/ts" --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          echo "ML50_TSC_JS=$RUNNER_TEMP/ts/node_modules/typescript/bin/tsc" >> "$GITHUB_ENV"
+          python -m venv "$RUNNER_TEMP/num101"
+          "$RUNNER_TEMP/num101/bin/python" -m pip install --only-binary=:all: --require-hashes -r tools/numeric/requirements.txt
+          echo "ML50_NUMERIC_PYTHON=$RUNNER_TEMP/num101/bin/python" >> "$GITHUB_ENV"
+      - name: Build Lean ML50 extended IR modules
+        run: |
+          lake build \
+            ML50.ControlFlow \
+            ML50.Effects \
+            ML50.Relational \
+            ML50.Memory \
+            ML50.Concurrency \
+            ML50.Numeric \
+            ML50.Functional \
+            ML50.Synchronous \
+            ML50.Policy
+      - name: Run ML50 extended IR and framework test suites with zero-skip check
+        run: |
+          set -euo pipefail
+          mkdir -p extended-ir-logs
+          run_zero_skip() {
+            local file="$1"
+            local seed="$2"
+            local base
+            base="$(basename "$file" .rb)"
+            local log="extended-ir-logs/${base}.log"
+            echo "=== Running ${file} (seed ${seed}) ==="
+            ruby -w "$file" --seed "$seed" 2>&1 | tee "$log"
+            if ! grep -Eq '^[1-9][0-9]* runs, [1-9][0-9]* assertions, 0 failures, 0 errors, 0 skips$' "$log"; then
+              echo "FAIL: ${file} did not produce a zero-skip passing summary" >&2
+              exit 1
+            fi
+          }
+          run_zero_skip test/ml50_control_flow_test.rb 96
+          run_zero_skip test/ml50_effects_test.rb 97
+          run_zero_skip test/ml50_relational_test.rb 98
+          run_zero_skip test/ml50_memory_test.rb 99
+          run_zero_skip test/ml50_concurrency_test.rb 100
+          run_zero_skip test/ml50_numeric_test.rb 101
+          run_zero_skip test/ml50_functional_test.rb 102
+          run_zero_skip test/ml50_synchronous_test.rb 103
+          run_zero_skip test/ml50_external_test.rb 105
+          run_zero_skip test/ml50_language_addition_test.rb 107
+          run_zero_skip test/ml50_benchmark_test.rb 108
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ml50-extended-ir-logs
+          path: extended-ir-logs/
+          if-no-files-found: error

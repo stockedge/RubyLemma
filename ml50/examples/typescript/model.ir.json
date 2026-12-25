@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "language": "typescript",
+  "profile_id": "typescript_5",
+  "source_span": {
+    "start_line": 1,
+    "end_line": 1
+  },
+  "types": {
+    "unit": "int",
+    "qty": "int"
+  },
+  "symbol_resolution": {
+    "unit": {
+      "resolved": true,
+      "scope": "param"
+    },
+    "qty": {
+      "resolved": true,
+      "scope": "param"
+    }
+  },
+  "ir": {
+    "kind": "bin",
+    "op": "add",
+    "lhs": {
+      "kind": "bin",
+      "op": "mul",
+      "lhs": {
+        "kind": "bin",
+        "op": "sub",
+        "lhs": {
+          "kind": "var",
+          "name": "unit"
+        },
+        "rhs": {
+          "kind": "lit",
+          "value": 2
+        }
+      },
+      "rhs": {
+        "kind": "var",
+        "name": "qty"
+      }
+    },
+    "rhs": {
+      "kind": "lit",
+      "value": 3
+    }
+  },
+  "sha256": "712902f11b194c21c7088c38b831bcc2110a4318c3eddae88cc441ac12707b1b"
+}

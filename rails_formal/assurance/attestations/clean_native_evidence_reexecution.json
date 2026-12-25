@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/clean/native_evidence_reexecution.json",
+  "artifact_sha256": "1834a29112a3f66349a5b1f6118e934fa79c8a904fab89025d54f502558c2f26",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/clean/native_evidence_reexecution.json",
+    "artifact_sha256": "1834a29112a3f66349a5b1f6118e934fa79c8a904fab89025d54f502558c2f26",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/native_evidence_reexecution_test.rb",
+    "commit": "56af99e43c2b85c53cbc719e997aa06738968571",
+    "exit_code": 0,
+    "input": "test/native_evidence_reexecution_test.rb",
+    "input_sha256": "1cf7183d4a21f4958c9292bc2223037868e918cf8a50a0a9b7d4bb08935ed0ee",
+    "dependencies": {
+      "lib/rails_formal/dependency_registry.rb": "0ed3f4ee7d04f428c671d11855f36767b9c3e0c17f4e512cdbaada01ac66da01",
+      "lib/rails_formal/native_contract.rb": "79d056a426a1ad233c11b5024974bcea0eab671b36ea62e4d60a53cbf7807881"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": false,
+    "structured_result": {
+      "status": "passed",
+      "runs": 2,
+      "assertions": 17,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "WKRnoVTcw5L52xz+OmISehLH1ybxZ4jJK019J/vhbm/EK2NiKe0bv/19b5hwj6vazC82SPD79F+KN/fsdBTFCA=="
+}

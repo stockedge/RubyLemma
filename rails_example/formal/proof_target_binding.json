@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "issue": 19,
+  "status": "conditional",
+  "workflow": "leave_create_bounded",
+  "lean_module": "Rails.EffectBridge",
+  "lean_theorem": "Rails.EffectBridge.bounded_create_workflow_conditional",
+  "abstraction_map": {
+    "state": "Rails.LeaveApprovalRefinement.relates",
+    "weak_forward_simulation": "Rails.LeaveApprovalRefinement.railsConcreteRefinesQuint",
+    "observations": "HTTP status, used days, request rows, audit rows, ordered effect labels",
+    "safety": "Rails.LeaveApprovalRefinement.railsConcrete_preserves_visible_trace_safety"
+  },
+  "bounds": {
+    "request_days_positive": true,
+    "create_consistent": "Rails.LeaveApprovalRefinement.createConsistent",
+    "fuel": 16,
+    "workflow_length": 1
+  },
+  "files": {
+    "controller_ast": "Rails/ExtractedEffectTarget.lean",
+    "controller_ast_sha256": "bf4a64824bdc0eec01bcc0d7585646c7d01d9b455c084feffddd9a68c609d18c",
+    "generated_ast": "Rails/ImportedLeaveSqlEffects.lean",
+    "generated_ast_sha256": "58f2a382acf8d6e5445aaa12ceafe0a9a4c0dd10e6c6430967683054d2376ac6",
+    "implementation": "rails_example/app/controllers/rails_leave_requests_controller.rb",
+    "implementation_sha256": "10e37f537cbd3ae1f1c7c6b2a73800e7d2322a91cff161b2cb2d8541d5f3ee75",
+    "contract": "rails_example/app/effects/lean_contract.json",
+    "contract_sha256": "657e644f736fa658d5d7129d487bb6ed97a828ad3c709f4d5fe3c87b159e9c89"
+  },
+  "unsupported_transitions": [
+    {
+      "transition": "after_commit job enqueue",
+      "reason": "enqueueJob is fail-closed in strictTransactionHandler and has no target lowering"
+    },
+    {
+      "transition": "ActiveRecord model validation callback",
+      "reason": "validation callbacks are not lowered; only explicit controller checks and DB constraints are modeled"
+    }
+  ],
+  "lost_information": [
+    {
+      "item": "row identity and audit primary keys",
+      "reason": "the abstract ApplicationWorld keeps request rows and effect labels, not concrete audit row ids"
+    },
+    {
+      "item": "HTTP headers and rendering",
+      "reason": "only status and business payload fields are observed"
+    },
+    {
+      "item": "PostgreSQL MVCC snapshots",
+      "reason": "the final theorem is a sequential bounded workflow; concurrency is a separate abstract model"
+    }
+  ]
+}

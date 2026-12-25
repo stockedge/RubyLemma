@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/ml50-tiobe-observation-v1.schema.json",
+  "title": "TIOBE monthly observation",
+  "type": "object",
+  "required": [
+    "schema_version", "snapshot_id", "source_url", "observed_month", "captured_at",
+    "capture_method", "http_status", "raw_html_sha256", "raw_html_bytes",
+    "status", "applied", "approval_issue", "languages", "diff_vs_provisional"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_month": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "captured_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "capture_method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "http_status": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "raw_html_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw_html_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": ["unapproved", "approved"]
+    },
+    "applied": {
+      "type": "boolean"
+    },
+    "approval_issue": {
+      "type": ["integer", "null"]
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["rank", "name", "rating"],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rating": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?%$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "diff_vs_provisional": {
+      "type": "object",
+      "required": ["added", "dropped"],
+      "properties": {
+        "added": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dropped": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

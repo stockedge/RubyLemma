@@ -1,0 +1,2 @@
+# typed: true
+"abc".length

@@ -1,0 +1,243 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/rule-evidence-query-v1.schema.json",
+  "title": "Rails Formal single-rule evidence and change-impact query (Issue #41 RF41.W3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "graph_status",
+    "graph_version",
+    "graph_digest",
+    "rule_resolution",
+    "rule",
+    "rationale",
+    "summary",
+    "change_impact",
+    "related_issues",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "rails_formal_rule_evidence_query" },
+    "status": {
+      "enum": ["valid", "needs_review", "invalid", "unknown_rule", "ambiguous_rule", "invalid_reference", "invalid_graph"]
+    },
+    "graph_status": { "enum": ["valid", "needs_review", "invalid"] },
+    "graph_version": { "type": ["string", "integer", "null"] },
+    "graph_digest": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        { "type": "null" }
+      ]
+    },
+    "rule_resolution": {
+      "type": "object",
+      "required": ["input", "qualified_id", "status", "expected_kind", "candidates"],
+      "properties": {
+        "input": { "type": "string" },
+        "qualified_id": { "type": ["string", "null"] },
+        "status": { "enum": ["resolved", "unknown", "ambiguous", "type_mismatch", "invalid_graph"] },
+        "expected_kind": { "const": "business_rule" },
+        "candidates": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "rule": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "kind",
+            "local_id",
+            "label",
+            "status",
+            "verification_status",
+            "hash",
+            "expected_sha256",
+            "approved",
+            "approval_status",
+            "intent_kind",
+            "basis_kind",
+            "assumptions",
+            "source_span_status",
+            "commit_status"
+          ],
+          "properties": {
+            "id": { "type": "string", "pattern": "^business_rule:.+$" },
+            "kind": { "const": "business_rule" },
+            "local_id": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "rationale": {
+      "type": "object",
+      "required": [
+        "by_kind",
+        "supporting_node_ids",
+        "dependency_node_ids",
+        "trace_node_ids",
+        "missing_trace_node_ids",
+        "edges",
+        "assumptions",
+        "unresolved_contradictions",
+        "approved_information",
+        "inferred_hypotheses",
+        "unverified_approvals",
+        "revoked_approvals",
+        "stale_approvals",
+        "unapproved_requirements",
+        "external_nodes",
+        "unproven_links",
+        "drift",
+        "source_span_drift",
+        "source_span_issues",
+        "cycles",
+        "orphan_rules",
+        "different_commit_evidence",
+        "commit_unbound_nodes",
+        "commit_binding_errors",
+        "mismatched_support",
+        "unsourced_edge_declarations",
+        "stale_links",
+        "graph_limitations"
+      ],
+      "properties": {
+        "by_kind": { "type": "object" },
+        "supporting_node_ids": { "type": "array", "items": { "type": "string" } },
+        "dependency_node_ids": { "type": "array", "items": { "type": "string" } },
+        "trace_node_ids": { "type": "array", "items": { "type": "string" } },
+        "missing_trace_node_ids": { "type": "array", "items": { "type": "string" } },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["edge_id", "from", "to", "kind", "direction", "link_status", "support_status"],
+            "properties": {
+              "edge_id": { "type": "string", "minLength": 1 },
+              "from": { "type": "string", "minLength": 1 },
+              "to": { "type": "string", "minLength": 1 },
+              "kind": { "type": "string", "minLength": 1 },
+              "direction": { "enum": ["forward", "backward"] },
+              "link_status": { "const": "declared" },
+              "support_status": { "enum": ["verified_support", "declared_only", "mismatched_subject", "unverified"] }
+            }
+          }
+        },
+        "assumptions": { "type": "array" },
+        "unresolved_contradictions": { "type": "array" },
+        "approved_information": { "type": "array", "items": { "type": "string" } },
+        "inferred_hypotheses": { "type": "array", "items": { "type": "string" } },
+        "unverified_approvals": { "type": "array", "items": { "type": "string" } },
+        "revoked_approvals": { "type": "array", "items": { "type": "string" } },
+        "stale_approvals": { "type": "array", "items": { "type": "string" } },
+        "unapproved_requirements": { "type": "array", "items": { "type": "string" } },
+        "external_nodes": { "type": "array", "items": { "type": "string" } },
+        "unproven_links": { "type": "array" },
+        "drift": { "type": "array", "items": { "type": "string" } },
+        "source_span_drift": { "type": "array", "items": { "type": "string" } },
+        "source_span_issues": { "type": "array" },
+        "cycles": { "type": "array" },
+        "orphan_rules": { "type": "array", "items": { "type": "string" } },
+        "different_commit_evidence": { "type": "array" },
+        "commit_unbound_nodes": { "type": "array", "items": { "type": "string" } },
+        "commit_binding_errors": { "type": "array" },
+        "mismatched_support": { "type": "array" },
+        "unsourced_edge_declarations": { "type": "array" },
+        "stale_links": { "type": "array" },
+        "graph_limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "graph_status",
+        "graph_version",
+        "graph_digest",
+        "node_count",
+        "edge_count",
+        "evidence_kinds",
+        "support_status_counts",
+        "verification_status_counts",
+        "approval_status_counts",
+        "unproven_link_count",
+        "verified_support_edge_ids",
+        "declared_only_edge_ids"
+      ],
+      "properties": {
+        "graph_status": { "enum": ["valid", "needs_review", "invalid"] },
+        "graph_version": { "type": ["string", "integer", "null"] },
+        "graph_digest": { "type": ["string", "null"] },
+        "node_count": { "type": "integer", "minimum": 0 },
+        "edge_count": { "type": "integer", "minimum": 0 },
+        "evidence_kinds": { "type": "array", "items": { "type": "string" } },
+        "support_status_counts": { "type": "object" },
+        "verification_status_counts": { "type": "object" },
+        "approval_status_counts": { "type": "object" },
+        "unproven_link_count": { "type": "integer", "minimum": 0 },
+        "verified_support_edge_ids": { "type": "array", "items": { "type": "string" } },
+        "declared_only_edge_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "change_impact": {
+      "type": "object",
+      "required": [
+        "changed_paths",
+        "matched_paths",
+        "unmapped_paths",
+        "directly_affected_nodes",
+        "affected_nodes",
+        "affected_rules",
+        "affects_queried_rule",
+        "checks_to_run",
+        "affected_unproven_links",
+        "affected_drift",
+        "affected_source_spans",
+        "rule_change_scope_nodes",
+        "rule_change_scope_edge_ids",
+        "status",
+        "limitations"
+      ],
+      "properties": {
+        "changed_paths": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "matched_paths": { "type": "array" },
+        "unmapped_paths": { "type": "array", "items": { "type": "string" } },
+        "directly_affected_nodes": { "type": "array", "items": { "type": "string" } },
+        "affected_nodes": { "type": "array", "items": { "type": "string" } },
+        "affected_rules": { "type": "array", "items": { "type": "string" } },
+        "affects_queried_rule": { "type": "boolean" },
+        "checks_to_run": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "node_id", "kind", "check", "reason"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "node_id": { "type": "string", "minLength": 1 },
+              "kind": { "type": "string", "minLength": 1 },
+              "check": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "affected_unproven_links": { "type": "array" },
+        "affected_drift": { "type": "array", "items": { "type": "string" } },
+        "affected_source_spans": { "type": "array" },
+        "rule_change_scope_nodes": { "type": "array", "items": { "type": "string" } },
+        "rule_change_scope_edge_ids": { "type": "array", "items": { "type": "string" } },
+        "status": { "enum": ["not_assessed", "complete_for_declared_graph", "partial_unmapped_changes"] },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "related_issues": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^#[0-9]+$" }
+    },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+  }
+}

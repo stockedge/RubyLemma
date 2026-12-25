@@ -1,0 +1,56 @@
+import ML50.JavaScript
+open ML50.ExtendedIR.JavaScript
+
+def lowered : List Guard := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms mixed_ne
+#print axioms nan_ne
+#print axioms signed_zero
+#print axioms short_circuit
+#print axioms mismatch
+#print axioms falsy
+#print axioms malformed
+#print axioms authorization
+#check source_matches
+#check mixed_ne
+#check nan_ne
+#check signed_zero
+#check short_circuit
+#check mismatch
+#check falsy
+#check malformed
+#check authorization
+
+def identityValue (s : String) : Id :=
+  if s == "undef" then .undef else if s == "null" then .null else
+  if s.startsWith "n" then .number (s.drop 1).toString.toNat!.toUInt64
+  else .bigint (s.drop 1).toString.toInt!
+
+def charge : String → Cost
+  | "undef" => .undef
+  | "null" => .null
+  | "empty" => .empty
+  | "space" => .space
+  | "zero" => .zero
+  | "one" => .one
+  | "two" => .two
+  | "negative" => .negative
+  | "malformed" => .malformed
+  | s => .bigint (s.drop 1).toString.toInt!
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [a, i, e, c, q] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "bad input")
+    match run lowered (a == "1") (identityValue i) (identityValue e) (charge c) q.toInt! with
+    | .allow => IO.println "allow"
+    | .deny => IO.println "deny"
+    | .missing => IO.println "missing"
+    | .revoked => IO.println "revoked"
+    | .syntaxError => IO.println "SyntaxError"
+    | .typeError => IO.println "TypeError"

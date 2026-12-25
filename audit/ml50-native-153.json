@@ -1,0 +1,64 @@
+{
+  "issue": 153,
+  "commit": "58d22782ce93085b826f5730ba2800e86edf70a0",
+  "profile": "TypeScript",
+  "command": [
+    "node",
+    "tools/ml50_typescript.cjs"
+  ],
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "host": {
+    "typescript": "5.9.3",
+    "node": "v24.18.0"
+  },
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "build": "Build completed successfully (15 jobs).\n",
+  "sha256": {
+    "formal/ML50/TypeScript.lean": "928c734b2f2944bd8d80159ee8267d90aca6c90198a361f9234998e94869c2e8",
+    "tools/ml50_typescript.cjs": "c373623a2e1cd6cfb27a074f014bdb579d5d12dfe78d5cb85776fa12fb6e3b6e",
+    "tools/ml50_typescript.lean.in": "99441ad9f186f2dd3d16ddcd59490643af14eb223a0a63c514cc32aace352d7e",
+    "tools/ml50_language_replay.rb": "db2be099c3d57499eef7ff02a2af423d6ad73002cfeae02aade10ebaeae32662",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lean-toolchain": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+    "lakefile.toml": "82770dee40fd5317d0cc1ab8422e58674f7d439f8641b3179a4e3c7adfa395bd",
+    "test/fixtures/ml50/typescript153/policy.ts": "798d4e1009e8e090aab15461d883650f816a1aabaefba487c16b712c81343ee6"
+  },
+  "domain": 612,
+  "sampling": "exhaustive fixture domain",
+  "seed": null,
+  "output_sha256": "69cba0149e981bdb105e6ebb8b8c960c65b0febd7e05eb96c3dae3df7723ded2",
+  "log": [
+    "{\"issue\":153,\"revision\":\"58d22782ce93085b826f5730ba2800e86edf70a0\",\"node\":\"v24.18.0\",\"typescript\":\"5.9.3\",\"options\":{\"strict\":true,\"strictNullChecks\":true,\"noImplicitReturns\":true,\"noEmitOnError\":true,\"target\":9,\"module\":1,\"types\":[],\"lib\":[\"lib.es2022.d.ts\"],\"skipLibCheck\":true},\"domain\":612,\"source\":\"ba9adc019e6ec7c84775461524a3fbc987aede797166b68fcbcf67abc8366f87\",\"emitted\":\"722908ccb5d573a3c5a1386904b9c314c77bc4b5866c9b31ceccdbfab8050dae\",\"driver\":\"fb32612c40d1dd76e05eb7a14c221de3e418c9f7088af3c25f5099f1e731a05c\",\"proofs\":\"ML50.ExtendedIR.TypeScript.iff_spec (f : Nat) (r : Role) (c : Int) :\\n  permit f r (some c) = Decision.allow ↔ authorized f r c\\n'ML50.ExtendedIR.TypeScript.iff_spec' depends on axioms: [propext, Quot.sound]\\nML50.ExtendedIR.TypeScript.exactSubtraction (x c : Int) (hx : valid x = true) (hc : valid c = true) :\\n  -safe ≤ x - c ∧ x - c ≤ safe\\n'ML50.ExtendedIR.TypeScript.exactSubtraction' depends on axioms: [propext, Classical.choice, Quot.sound]\\nML50.ExtendedIR.TypeScript.erasedCost (f : Nat) (r : Role) : permit f r none = Decision.invalid\\n'ML50.ExtendedIR.TypeScript.erasedCost' does not depend on any axioms\\nML50.ExtendedIR.TypeScript.nullish (f : Nat) : permit f Role.missing (some 0) ≠ permit f Role.anonymous (some 0)\\n'ML50.ExtendedIR.TypeScript.nullish' depends on axioms: [propext, Classical.choice, Quot.sound]\\nML50.ExtendedIR.TypeScript.precisionBoundary :\\n  permit 10 (Role.admin 9007199254740992 true) (some 0) = Decision.deny ∧\\n    permit 10 (Role.admin 9007199254740993 true) (some 0) = Decision.allow\\n'ML50.ExtendedIR.TypeScript.precisionBoundary' does not depend on any axioms\\n\"}",
+    "{\"floor\":10,\"start\":627,\"end\":629,\"nodes\":[{\"field\":\"kind\",\"type\":\"\\\"guest\\\" | \\\"member\\\" | \\\"admin\\\"\",\"start\":441,\"end\":450},{\"field\":\"credits\",\"type\":\"number\",\"start\":538,\"end\":550},{\"field\":\"credits\",\"type\":\"number\",\"start\":555,\"end\":567},{\"field\":\"credits\",\"type\":\"number\",\"start\":604,\"end\":616},{\"field\":\"quota\",\"type\":\"bigint\",\"start\":685,\"end\":695},{\"field\":\"active\",\"type\":\"boolean\",\"start\":719,\"end\":730},{\"field\":\"active\",\"type\":\"boolean\",\"start\":777,\"end\":788},{\"field\":\"quota\",\"type\":\"bigint\",\"start\":792,\"end\":802}]}",
+    "e243e6619fd84c9b607512eb4d1d7931a56e29d00de649acfa6cda33b030c770 69cba0149e981bdb105e6ebb8b8c960c65b0febd7e05eb96c3dae3df7723ded2",
+    "9abeb8c496e830ba87233cd7ec51507192e63283ee2fd9913c7e8bd1925cacdc 69cba0149e981bdb105e6ebb8b8c960c65b0febd7e05eb96c3dae3df7723ded2",
+    "role === undefined 8 18 anonymous missing",
+    "cost >=  4 239 allow deny",
+    "role.active && 46 443 deny allow",
+    "9007199254740993n 3 426 deny allow",
+    "Number.isSafeInteger(cost) 27 9 invalid missing",
+    "role.credits - cost 40 191 deny allow",
+    "case \"guest\": return \"deny\" 8 35 deny allow"
+  ],
+  "axioms": [
+    "'ML50.ExtendedIR.TypeScript.iff_spec' depends on axioms: [propext, Quot.sound]",
+    "'ML50.ExtendedIR.TypeScript.exactSubtraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.TypeScript.erasedCost' does not depend on any axioms",
+    "'ML50.ExtendedIR.TypeScript.nullish' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ML50.ExtendedIR.TypeScript.precisionBoundary' does not depend on any axioms"
+  ],
+  "types": {
+    "iff_spec": "ML50.ExtendedIR.TypeScript.iff_spec (f : Nat) (r : ML50.ExtendedIR.TypeScript.Role) (c : Int) :\n  ML50.ExtendedIR.TypeScript.permit f r (some c) = ML50.ExtendedIR.TypeScript.Decision.allow ↔\n    ML50.ExtendedIR.TypeScript.authorized f r c",
+    "exactSubtraction": "ML50.ExtendedIR.TypeScript.exactSubtraction (x c : Int) (hx : ML50.ExtendedIR.TypeScript.valid x = true)\n  (hc : ML50.ExtendedIR.TypeScript.valid c = true) :\n  -ML50.ExtendedIR.TypeScript.safe ≤ x - c ∧ x - c ≤ ML50.ExtendedIR.TypeScript.safe",
+    "erasedCost": "ML50.ExtendedIR.TypeScript.erasedCost (f : Nat) (r : ML50.ExtendedIR.TypeScript.Role) :\n  ML50.ExtendedIR.TypeScript.permit f r none = ML50.ExtendedIR.TypeScript.Decision.invalid",
+    "nullish": "ML50.ExtendedIR.TypeScript.nullish (f : Nat) :\n  ML50.ExtendedIR.TypeScript.permit f ML50.ExtendedIR.TypeScript.Role.missing (some 0) ≠\n    ML50.ExtendedIR.TypeScript.permit f ML50.ExtendedIR.TypeScript.Role.anonymous (some 0)",
+    "precisionBoundary": "ML50.ExtendedIR.TypeScript.precisionBoundary :\n  ML50.ExtendedIR.TypeScript.permit 10 (ML50.ExtendedIR.TypeScript.Role.admin 9007199254740992 true) (some 0) =\n      ML50.ExtendedIR.TypeScript.Decision.deny ∧\n    ML50.ExtendedIR.TypeScript.permit 10 (ML50.ExtendedIR.TypeScript.Role.admin 9007199254740993 true) (some 0) =\n      ML50.ExtendedIR.TypeScript.Decision.allow"
+  },
+  "scope": "Unsigned local comparison. No clean checkout, CI or closure attestation.",
+  "tcb": [
+    "Lean kernel",
+    "host runtimes",
+    "source gate",
+    "fixture and differential driver"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-14",
+  "issues": [
+    20,
+    21,
+    60
+  ],
+  "checkout": "e8156a69b6c631b65de9ec74a0e5eaab5fa707aa",
+  "closure_verified": false,
+  "baseline": {
+    "revision": "4a10374",
+    "observed": [
+      "A native record with an empty verification object prepended to the signed CDigest record with the same id was silently shadowed. CDigest remained registered at S4.",
+      "A changed expected_lockfile_sha256 produced version_changed but the CDigest dependency still reported registered at S4."
+    ]
+  },
+  "environment": "Windows x64 UCRT",
+  "rubies": [
+    "3.4.13",
+    "4.0.10"
+  ],
+  "checks_per_ruby": [
+    {
+      "command": "ruby -w test/dependency_registry_test.rb --seed 44292",
+      "runs": 53,
+      "assertions": 465,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "command": "ruby -w test/native_evidence_reexecution_test.rb -n '/empty_replay|rejected_audit|duplicate_native_id|kani_version/' --seed 44292",
+      "runs": 4,
+      "assertions": 37,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "limits": [
+    "The registry conservatively rejects ambiguous builds for registered gems without a platform selection.",
+    "Tests consumed existing signed CBMC and Kani evidence. The three WSL verifier replay tests were excluded with no free disk space. No new native verifier run or kernel certificate verification is claimed."
+  ]
+}

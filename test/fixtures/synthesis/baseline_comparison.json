@@ -1,0 +1,1297 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_synthesis_baseline_comparison",
+  "fixture_count": 3,
+  "fixtures": [
+    {
+      "name": "neutral_owner_relation_vs_sql_trace",
+      "description": "The SQL row-count shortcut fits the training rows and ties on node count, while the domain relation owner_id == viewer_id has lower declared semantic cost.",
+      "training_rows": 4,
+      "holdout_rows": 2,
+      "budget": {
+        "max_size": 6,
+        "max_classes": 400000,
+        "cutoff_max_size": 2
+      },
+      "full_budget": {
+        "status": "synthesized",
+        "expression": "(sql_roles_abc123_row_count > 0)",
+        "recommended_expression": "(owner_id == viewer_id)",
+        "recommended_selection": "semantic_cost_ranking",
+        "size": 3,
+        "candidates": [
+          "(sql_roles_abc123_row_count > 0)",
+          "(owner_id == sql_roles_abc123_row_count)",
+          "(owner_id == viewer_id)",
+          "(sql_roles_abc123_row_count == viewer_id)"
+        ],
+        "semantic_cost_selection": {
+          "name": "semantic_cost_ranking",
+          "expression": "(owner_id == viewer_id)",
+          "status": "ranked",
+          "semantic_cost": 3,
+          "holdout_accuracy": 1.0,
+          "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+          "differs_from_baseline": true,
+          "semantic_cost_delta_vs_baseline": -6
+        },
+        "observational_baseline": {
+          "name": "observational_size_minimal",
+          "expression": "(sql_roles_abc123_row_count > 0)",
+          "status": "synthesized",
+          "size": 3,
+          "semantic_cost": 9,
+          "holdout_accuracy": 0.0,
+          "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+          "search_truncated": false,
+          "reports_truncation_scope": false
+        },
+        "holdout": {
+          "status": "measured",
+          "rows": 2,
+          "baseline_accuracy": 0.0,
+          "semantic_accuracy": 1.0,
+          "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+        },
+        "smt": {
+          "status": "distinguishable",
+          "any_distinguishable": true,
+          "pairs_checked": 6,
+          "verified_pairs": 6,
+          "witnesses": [
+            {
+              "left": "(sql_roles_abc123_row_count > 0)",
+              "right": "(owner_id == sql_roles_abc123_row_count)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "sql_roles_abc123_row_count": 0,
+                "owner_id": 0
+              },
+              "witness_verification": "verified",
+              "script_sha256": "85d222092cfa31dcb6e672f8368fefcb83fa437916ba1dce4f2d62702c1e202d"
+            },
+            {
+              "left": "(sql_roles_abc123_row_count > 0)",
+              "right": "(owner_id == viewer_id)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "sql_roles_abc123_row_count": 0,
+                "owner_id": 0,
+                "viewer_id": 0
+              },
+              "witness_verification": "verified",
+              "script_sha256": "1db3a04f90af51a6778d9a92049574e7a5782aed63d1a71d83d33a513dcabfb4"
+            },
+            {
+              "left": "(sql_roles_abc123_row_count > 0)",
+              "right": "(sql_roles_abc123_row_count == viewer_id)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "sql_roles_abc123_row_count": 0,
+                "viewer_id": 0
+              },
+              "witness_verification": "verified",
+              "script_sha256": "2d2eea107822fd83eb0bfeae6a7ab01fddb8bef656725a12b960960cdae9794b"
+            },
+            {
+              "left": "(owner_id == sql_roles_abc123_row_count)",
+              "right": "(owner_id == viewer_id)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "owner_id": 1,
+                "sql_roles_abc123_row_count": 0,
+                "viewer_id": 1
+              },
+              "witness_verification": "verified",
+              "script_sha256": "2a29a801e62749f62a1ffb79661ef51d5bca081dfa326a0d6f0fecb655a74da8"
+            },
+            {
+              "left": "(owner_id == sql_roles_abc123_row_count)",
+              "right": "(sql_roles_abc123_row_count == viewer_id)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "owner_id": 0,
+                "sql_roles_abc123_row_count": 0,
+                "viewer_id": 1
+              },
+              "witness_verification": "verified",
+              "script_sha256": "74cf4a7ec8b1bd57ad60c755bc211f0ed7cd91efdc85251de28f3ccdc64fb5ae"
+            },
+            {
+              "left": "(owner_id == viewer_id)",
+              "right": "(sql_roles_abc123_row_count == viewer_id)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "owner_id": 1,
+                "viewer_id": 1,
+                "sql_roles_abc123_row_count": 0
+              },
+              "witness_verification": "verified",
+              "script_sha256": "968beb5372f64a9e644660586b115d30446ee8e3d85061a1ebfd8a4d2c14855a"
+            }
+          ]
+        },
+        "sygus": {
+          "status": "unsupported",
+          "solver": null,
+          "expression": null,
+          "reason": "non-boolean grammar cannot be exported to SyGuS",
+          "script_sha256": null
+        },
+        "minimality": {
+          "guarantee": "minimal_within_declared_grammar_and_budget",
+          "search_truncated": false,
+          "scope": "grammar_and_budget",
+          "minimal_size": 3,
+          "max_size": 6
+        },
+        "budget": {
+          "max_expression_size": 6,
+          "max_size": 6,
+          "max_equivalence_classes": 400000,
+          "max_classes": 400000,
+          "observed_rows": 4,
+          "atom_classes_computed": 8,
+          "size_reached": 3,
+          "truncated": false
+        },
+        "grammar": {
+          "atoms": [
+            "bool_variable",
+            "variable == observed_constant",
+            "set.contains(observed_element)",
+            "set.size() > 0",
+            "int_variable == int_variable"
+          ],
+          "connectives": [
+            "not",
+            "and",
+            "or"
+          ],
+          "constants": "observed_values_only",
+          "max_atom_nodes": 7,
+          "max_constants_per_variable": 12
+        },
+        "version_space": "truth_vector_equivalence_classes",
+        "baseline_comparison": {
+          "schema_version": 1,
+          "kind": "rails_formal_synthesis_baseline_comparison",
+          "baseline": {
+            "name": "observational_size_minimal",
+            "expression": "(sql_roles_abc123_row_count > 0)",
+            "status": "synthesized",
+            "size": 3,
+            "semantic_cost": 9,
+            "holdout_accuracy": 0.0,
+            "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+            "search_truncated": false,
+            "reports_truncation_scope": false
+          },
+          "semantic_cost_selection": {
+            "name": "semantic_cost_ranking",
+            "expression": "(owner_id == viewer_id)",
+            "status": "ranked",
+            "semantic_cost": 3,
+            "holdout_accuracy": 1.0,
+            "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+            "differs_from_baseline": true,
+            "semantic_cost_delta_vs_baseline": -6
+          },
+          "holdout": {
+            "status": "measured",
+            "rows": 2,
+            "baseline_accuracy": 0.0,
+            "semantic_accuracy": 1.0,
+            "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+          },
+          "semantic_checks": {
+            "baseline": {
+              "smt": "not_checked_by_baseline",
+              "sygus": "not_checked_by_baseline"
+            },
+            "new": {
+              "smt": "distinguishable",
+              "sygus": "unsupported",
+              "sygus_expression": null
+            }
+          },
+          "constant_and_single_atom_baseline": {
+            "constant_true_accuracy": 0.5,
+            "constant_false_accuracy": 0.5,
+            "majority_constant": true,
+            "majority_accuracy": 0.5,
+            "best_single_atom": {
+              "expression": "(sql_roles_abc123_row_count > 0)",
+              "accuracy": 1.0
+            },
+            "note": "constant/single-atom baselines are computed on the same observed rows; they are not independent validation."
+          },
+          "cutoff": {
+            "baseline_status": "synthesized",
+            "baseline_reason": null,
+            "baseline_reports_search_truncated": false,
+            "baseline_reports_truncation_scope": false,
+            "new_reports_search_truncated": false,
+            "new_guarantee": "minimal_within_declared_grammar_and_budget",
+            "note": "The old API returns no_expression_within_budget but has no explicit guarantee/truncation field; the new report separates a proof within budget from truncation."
+          },
+          "comparable_fields": [
+            "expression",
+            "size",
+            "semantic_cost",
+            "holdout_accuracy",
+            "smt_status",
+            "sygus_status",
+            "search_truncated"
+          ]
+        }
+      },
+      "cutoff": {
+        "status": "no_expression_within_budget",
+        "expression": null,
+        "recommended_expression": null,
+        "recommended_selection": "semantic_cost_ranking",
+        "size": null,
+        "candidates": null,
+        "semantic_cost_selection": {
+          "name": "semantic_cost_ranking",
+          "expression": null,
+          "status": "no_consistent_candidate",
+          "semantic_cost": null,
+          "holdout_accuracy": null,
+          "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+          "differs_from_baseline": false,
+          "semantic_cost_delta_vs_baseline": null
+        },
+        "observational_baseline": {
+          "name": "observational_size_minimal",
+          "expression": null,
+          "status": "no_expression_within_budget",
+          "size": null,
+          "semantic_cost": null,
+          "holdout_accuracy": null,
+          "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+          "search_truncated": true,
+          "reports_truncation_scope": false
+        },
+        "holdout": {
+          "status": "not_supplied",
+          "rows": 0,
+          "baseline_accuracy": null,
+          "semantic_accuracy": null,
+          "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+        },
+        "smt": {
+          "status": "single_candidate",
+          "any_distinguishable": false,
+          "pairs_checked": 0,
+          "verified_pairs": 0,
+          "witnesses": []
+        },
+        "sygus": {
+          "status": "not_requested",
+          "solver": null,
+          "expression": null,
+          "reason": "set check_sygus: true or use SyGuS.solve(facts)",
+          "script_sha256": null
+        },
+        "minimality": {
+          "guarantee": "none_within_budget",
+          "search_truncated": true,
+          "scope": "grammar_and_budget",
+          "reason": "no expression up to size 2",
+          "max_size": 2,
+          "max_classes": 400000
+        },
+        "budget": {
+          "max_expression_size": 2,
+          "max_size": 2,
+          "max_equivalence_classes": 400000,
+          "max_classes": 400000,
+          "observed_rows": 4,
+          "atom_classes_computed": 8,
+          "size_reached": 2,
+          "truncated": true
+        },
+        "grammar": {
+          "atoms": [
+            "bool_variable",
+            "variable == observed_constant",
+            "set.contains(observed_element)",
+            "set.size() > 0",
+            "int_variable == int_variable"
+          ],
+          "connectives": [
+            "not",
+            "and",
+            "or"
+          ],
+          "constants": "observed_values_only",
+          "max_atom_nodes": 7,
+          "max_constants_per_variable": 12
+        },
+        "version_space": "truth_vector_equivalence_classes",
+        "baseline_comparison": {
+          "schema_version": 1,
+          "kind": "rails_formal_synthesis_baseline_comparison",
+          "baseline": {
+            "name": "observational_size_minimal",
+            "expression": null,
+            "status": "no_expression_within_budget",
+            "size": null,
+            "semantic_cost": null,
+            "holdout_accuracy": null,
+            "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+            "search_truncated": true,
+            "reports_truncation_scope": false
+          },
+          "semantic_cost_selection": {
+            "name": "semantic_cost_ranking",
+            "expression": null,
+            "status": "no_consistent_candidate",
+            "semantic_cost": null,
+            "holdout_accuracy": null,
+            "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+            "differs_from_baseline": false,
+            "semantic_cost_delta_vs_baseline": null
+          },
+          "holdout": {
+            "status": "not_supplied",
+            "rows": 0,
+            "baseline_accuracy": null,
+            "semantic_accuracy": null,
+            "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+          },
+          "semantic_checks": {
+            "baseline": {
+              "smt": "not_checked_by_baseline",
+              "sygus": "not_checked_by_baseline"
+            },
+            "new": {
+              "smt": "single_candidate",
+              "sygus": "not_requested",
+              "sygus_expression": null
+            }
+          },
+          "constant_and_single_atom_baseline": {
+            "constant_true_accuracy": 0.5,
+            "constant_false_accuracy": 0.5,
+            "majority_constant": true,
+            "majority_accuracy": 0.5,
+            "best_single_atom": {
+              "expression": "(sql_roles_abc123_row_count > 0)",
+              "accuracy": 1.0
+            },
+            "note": "constant/single-atom baselines are computed on the same observed rows; they are not independent validation."
+          },
+          "cutoff": {
+            "baseline_status": "no_expression_within_budget",
+            "baseline_reason": "no expression up to size 2",
+            "baseline_reports_search_truncated": false,
+            "baseline_reports_truncation_scope": false,
+            "new_reports_search_truncated": true,
+            "new_guarantee": "none_within_budget",
+            "note": "The old API returns no_expression_within_budget but has no explicit guarantee/truncation field; the new report separates a proof within budget from truncation."
+          },
+          "comparable_fields": [
+            "expression",
+            "size",
+            "semantic_cost",
+            "holdout_accuracy",
+            "smt_status",
+            "sygus_status",
+            "search_truncated"
+          ]
+        }
+      },
+      "version_space": {
+        "candidate_expressions": [
+          "(sql_roles_abc123_row_count > 0)",
+          "(owner_id == viewer_id)",
+          "(owner_id == sql_roles_abc123_row_count)",
+          "(sql_roles_abc123_row_count == viewer_id)"
+        ],
+        "status": "unique_cost_minimum",
+        "combined_status": "unique_cost_minimum_but_semantically_distinct",
+        "cost_minimality": {
+          "status": "unique_cost_minimum",
+          "scope": "supplied_candidate_set_only",
+          "guarantee": "guaranteed_minimal_within_supplied_candidates",
+          "minimum_cost": 3,
+          "minimal_candidates": [
+            "(owner_id == viewer_id)"
+          ],
+          "search_truncated": false,
+          "note": "Cost minimality is a comparison among the supplied candidates; it is independent of semantic uniqueness."
+        },
+        "semantic_uniqueness": {
+          "status": "distinguishable_over_allowed_domain",
+          "any_distinguishable": true,
+          "pairs_checked": 6,
+          "pairs_total": 6,
+          "budget_truncated": false,
+          "scope": "supplied_candidates_over_allowed_domain",
+          "pairs": [
+            {
+              "left": "(sql_roles_abc123_row_count > 0)",
+              "right": "(owner_id == viewer_id)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "sql_roles_abc123_row_count": 0,
+                "owner_id": 0,
+                "viewer_id": 0
+              },
+              "witness_verification": "verified",
+              "script_sha256": "1db3a04f90af51a6778d9a92049574e7a5782aed63d1a71d83d33a513dcabfb4"
+            },
+            {
+              "left": "(sql_roles_abc123_row_count > 0)",
+              "right": "(owner_id == sql_roles_abc123_row_count)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "sql_roles_abc123_row_count": 0,
+                "owner_id": 0
+              },
+              "witness_verification": "verified",
+              "script_sha256": "85d222092cfa31dcb6e672f8368fefcb83fa437916ba1dce4f2d62702c1e202d"
+            },
+            {
+              "left": "(sql_roles_abc123_row_count > 0)",
+              "right": "(sql_roles_abc123_row_count == viewer_id)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "sql_roles_abc123_row_count": 0,
+                "viewer_id": 0
+              },
+              "witness_verification": "verified",
+              "script_sha256": "2d2eea107822fd83eb0bfeae6a7ab01fddb8bef656725a12b960960cdae9794b"
+            },
+            {
+              "left": "(owner_id == viewer_id)",
+              "right": "(owner_id == sql_roles_abc123_row_count)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "owner_id": 1,
+                "viewer_id": 1,
+                "sql_roles_abc123_row_count": 0
+              },
+              "witness_verification": "verified",
+              "script_sha256": "7f52e3420dd80d520952f76555492c9fa73b142690ba2998e537768a620ac28e"
+            },
+            {
+              "left": "(owner_id == viewer_id)",
+              "right": "(sql_roles_abc123_row_count == viewer_id)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "owner_id": 1,
+                "viewer_id": 1,
+                "sql_roles_abc123_row_count": 0
+              },
+              "witness_verification": "verified",
+              "script_sha256": "968beb5372f64a9e644660586b115d30446ee8e3d85061a1ebfd8a4d2c14855a"
+            },
+            {
+              "left": "(owner_id == sql_roles_abc123_row_count)",
+              "right": "(sql_roles_abc123_row_count == viewer_id)",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "owner_id": 0,
+                "sql_roles_abc123_row_count": 0,
+                "viewer_id": 1
+              },
+              "witness_verification": "verified",
+              "script_sha256": "74cf4a7ec8b1bd57ad60c755bc211f0ed7cd91efdc85251de28f3ccdc64fb5ae"
+            }
+          ]
+        },
+        "allowed_domain": {
+          "integer_domain": "full",
+          "values": {},
+          "database_constraints": [],
+          "business_assumptions": [],
+          "scope": "unbounded_integers_with_declared_string_and_set_abstraction"
+        },
+        "constraints": [],
+        "assumptions": [],
+        "trust_boundary": [
+          "Booleans range over both values; integers use the declared integer domain; strings include observed and declared values plus one representative unseen value; sets are abstracted to emptiness and named elements.",
+          "The candidate set is supplied by the caller; pairwise equivalence is not a proof of global uniqueness over all expressions.",
+          "A SAT witness is re-evaluated with the Quint evaluator on both candidates; a witness that cannot be made concrete is not counted as a difference."
+        ]
+      },
+      "approach_separation": {
+        "observational_baseline": "size-minimal enumeration over the same grammar and budget; no semantic check",
+        "new_approach": "semantic-cost ranking plus independent SMT and, for boolean fragments, SyGuS cross-checks",
+        "same_expression": false,
+        "baseline_differs_from_semantic_cost": true
+      }
+    },
+    {
+      "name": "neutral_boolean_admin_indistinguishability",
+      "description": "Issue #59 exact regression: admin and admin and active agree on both observed rows; (admin=true, active=false) is outside the observed rows but inside the boolean domain.",
+      "training_rows": 2,
+      "holdout_rows": 2,
+      "budget": {
+        "max_size": 4,
+        "max_classes": 400000,
+        "cutoff_max_size": 1
+      },
+      "full_budget": {
+        "status": "synthesized",
+        "expression": "admin",
+        "recommended_expression": "admin",
+        "recommended_selection": "semantic_cost_ranking",
+        "size": 1,
+        "candidates": [
+          "admin"
+        ],
+        "semantic_cost_selection": {
+          "name": "semantic_cost_ranking",
+          "expression": "admin",
+          "status": "ranked",
+          "semantic_cost": 1,
+          "holdout_accuracy": 1.0,
+          "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+          "differs_from_baseline": false,
+          "semantic_cost_delta_vs_baseline": 0
+        },
+        "observational_baseline": {
+          "name": "observational_size_minimal",
+          "expression": "admin",
+          "status": "synthesized",
+          "size": 1,
+          "semantic_cost": 1,
+          "holdout_accuracy": 1.0,
+          "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+          "search_truncated": false,
+          "reports_truncation_scope": false
+        },
+        "holdout": {
+          "status": "measured",
+          "rows": 2,
+          "baseline_accuracy": 1.0,
+          "semantic_accuracy": 1.0,
+          "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+        },
+        "smt": {
+          "status": "single_candidate",
+          "any_distinguishable": false,
+          "pairs_checked": 0,
+          "verified_pairs": 0,
+          "witnesses": []
+        },
+        "sygus": {
+          "status": "candidate",
+          "solver": "cvc5-wsl",
+          "expression": "admin",
+          "reason": null,
+          "script_sha256": "612ae2798c9ce601114bbd754ea9505e4951074dc7189155007754d2b6b7939f"
+        },
+        "minimality": {
+          "guarantee": "minimal_within_declared_grammar_and_budget",
+          "search_truncated": false,
+          "scope": "grammar_and_budget",
+          "minimal_size": 1,
+          "max_size": 4
+        },
+        "budget": {
+          "max_expression_size": 4,
+          "max_size": 4,
+          "max_equivalence_classes": 400000,
+          "max_classes": 400000,
+          "observed_rows": 2,
+          "atom_classes_computed": 2,
+          "size_reached": 1,
+          "truncated": false
+        },
+        "grammar": {
+          "atoms": [
+            "bool_variable",
+            "variable == observed_constant",
+            "set.contains(observed_element)",
+            "set.size() > 0",
+            "int_variable == int_variable"
+          ],
+          "connectives": [
+            "not",
+            "and",
+            "or"
+          ],
+          "constants": "observed_values_only",
+          "max_atom_nodes": 7,
+          "max_constants_per_variable": 12
+        },
+        "version_space": "truth_vector_equivalence_classes",
+        "baseline_comparison": {
+          "schema_version": 1,
+          "kind": "rails_formal_synthesis_baseline_comparison",
+          "baseline": {
+            "name": "observational_size_minimal",
+            "expression": "admin",
+            "status": "synthesized",
+            "size": 1,
+            "semantic_cost": 1,
+            "holdout_accuracy": 1.0,
+            "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+            "search_truncated": false,
+            "reports_truncation_scope": false
+          },
+          "semantic_cost_selection": {
+            "name": "semantic_cost_ranking",
+            "expression": "admin",
+            "status": "ranked",
+            "semantic_cost": 1,
+            "holdout_accuracy": 1.0,
+            "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+            "differs_from_baseline": false,
+            "semantic_cost_delta_vs_baseline": 0
+          },
+          "holdout": {
+            "status": "measured",
+            "rows": 2,
+            "baseline_accuracy": 1.0,
+            "semantic_accuracy": 1.0,
+            "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+          },
+          "semantic_checks": {
+            "baseline": {
+              "smt": "not_checked_by_baseline",
+              "sygus": "not_checked_by_baseline"
+            },
+            "new": {
+              "smt": "single_candidate",
+              "sygus": "candidate",
+              "sygus_expression": "admin"
+            }
+          },
+          "constant_and_single_atom_baseline": {
+            "constant_true_accuracy": 0.5,
+            "constant_false_accuracy": 0.5,
+            "majority_constant": true,
+            "majority_accuracy": 0.5,
+            "best_single_atom": {
+              "expression": "admin",
+              "accuracy": 1.0
+            },
+            "note": "constant/single-atom baselines are computed on the same observed rows; they are not independent validation."
+          },
+          "cutoff": {
+            "baseline_status": "synthesized",
+            "baseline_reason": null,
+            "baseline_reports_search_truncated": false,
+            "baseline_reports_truncation_scope": false,
+            "new_reports_search_truncated": false,
+            "new_guarantee": "minimal_within_declared_grammar_and_budget",
+            "note": "The old API returns no_expression_within_budget but has no explicit guarantee/truncation field; the new report separates a proof within budget from truncation."
+          },
+          "comparable_fields": [
+            "expression",
+            "size",
+            "semantic_cost",
+            "holdout_accuracy",
+            "smt_status",
+            "sygus_status",
+            "search_truncated"
+          ]
+        }
+      },
+      "cutoff": {
+        "status": "synthesized",
+        "expression": "admin",
+        "recommended_expression": "admin",
+        "recommended_selection": "semantic_cost_ranking",
+        "size": 1,
+        "candidates": [
+          "admin"
+        ],
+        "semantic_cost_selection": {
+          "name": "semantic_cost_ranking",
+          "expression": "admin",
+          "status": "ranked",
+          "semantic_cost": 1,
+          "holdout_accuracy": null,
+          "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+          "differs_from_baseline": false,
+          "semantic_cost_delta_vs_baseline": 0
+        },
+        "observational_baseline": {
+          "name": "observational_size_minimal",
+          "expression": "admin",
+          "status": "synthesized",
+          "size": 1,
+          "semantic_cost": 1,
+          "holdout_accuracy": null,
+          "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+          "search_truncated": false,
+          "reports_truncation_scope": false
+        },
+        "holdout": {
+          "status": "not_supplied",
+          "rows": 0,
+          "baseline_accuracy": null,
+          "semantic_accuracy": null,
+          "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+        },
+        "smt": {
+          "status": "single_candidate",
+          "any_distinguishable": false,
+          "pairs_checked": 0,
+          "verified_pairs": 0,
+          "witnesses": []
+        },
+        "sygus": {
+          "status": "not_requested",
+          "solver": null,
+          "expression": null,
+          "reason": "set check_sygus: true or use SyGuS.solve(facts)",
+          "script_sha256": null
+        },
+        "minimality": {
+          "guarantee": "minimal_within_declared_grammar_and_budget",
+          "search_truncated": false,
+          "scope": "grammar_and_budget",
+          "minimal_size": 1,
+          "max_size": 1
+        },
+        "budget": {
+          "max_expression_size": 1,
+          "max_size": 1,
+          "max_equivalence_classes": 400000,
+          "max_classes": 400000,
+          "observed_rows": 2,
+          "atom_classes_computed": 2,
+          "size_reached": 1,
+          "truncated": false
+        },
+        "grammar": {
+          "atoms": [
+            "bool_variable",
+            "variable == observed_constant",
+            "set.contains(observed_element)",
+            "set.size() > 0",
+            "int_variable == int_variable"
+          ],
+          "connectives": [
+            "not",
+            "and",
+            "or"
+          ],
+          "constants": "observed_values_only",
+          "max_atom_nodes": 7,
+          "max_constants_per_variable": 12
+        },
+        "version_space": "truth_vector_equivalence_classes",
+        "baseline_comparison": {
+          "schema_version": 1,
+          "kind": "rails_formal_synthesis_baseline_comparison",
+          "baseline": {
+            "name": "observational_size_minimal",
+            "expression": "admin",
+            "status": "synthesized",
+            "size": 1,
+            "semantic_cost": 1,
+            "holdout_accuracy": null,
+            "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+            "search_truncated": false,
+            "reports_truncation_scope": false
+          },
+          "semantic_cost_selection": {
+            "name": "semantic_cost_ranking",
+            "expression": "admin",
+            "status": "ranked",
+            "semantic_cost": 1,
+            "holdout_accuracy": null,
+            "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+            "differs_from_baseline": false,
+            "semantic_cost_delta_vs_baseline": 0
+          },
+          "holdout": {
+            "status": "not_supplied",
+            "rows": 0,
+            "baseline_accuracy": null,
+            "semantic_accuracy": null,
+            "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+          },
+          "semantic_checks": {
+            "baseline": {
+              "smt": "not_checked_by_baseline",
+              "sygus": "not_checked_by_baseline"
+            },
+            "new": {
+              "smt": "single_candidate",
+              "sygus": "not_requested",
+              "sygus_expression": null
+            }
+          },
+          "constant_and_single_atom_baseline": {
+            "constant_true_accuracy": 0.5,
+            "constant_false_accuracy": 0.5,
+            "majority_constant": true,
+            "majority_accuracy": 0.5,
+            "best_single_atom": {
+              "expression": "admin",
+              "accuracy": 1.0
+            },
+            "note": "constant/single-atom baselines are computed on the same observed rows; they are not independent validation."
+          },
+          "cutoff": {
+            "baseline_status": "synthesized",
+            "baseline_reason": null,
+            "baseline_reports_search_truncated": false,
+            "baseline_reports_truncation_scope": false,
+            "new_reports_search_truncated": false,
+            "new_guarantee": "minimal_within_declared_grammar_and_budget",
+            "note": "The old API returns no_expression_within_budget but has no explicit guarantee/truncation field; the new report separates a proof within budget from truncation."
+          },
+          "comparable_fields": [
+            "expression",
+            "size",
+            "semantic_cost",
+            "holdout_accuracy",
+            "smt_status",
+            "sygus_status",
+            "search_truncated"
+          ]
+        }
+      },
+      "version_space": {
+        "candidate_expressions": [
+          "admin",
+          "admin and active"
+        ],
+        "status": "unique_cost_minimum",
+        "combined_status": "unique_cost_minimum_but_semantically_distinct",
+        "cost_minimality": {
+          "status": "unique_cost_minimum",
+          "scope": "supplied_candidate_set_only",
+          "guarantee": "guaranteed_minimal_within_supplied_candidates",
+          "minimum_cost": 1,
+          "minimal_candidates": [
+            "admin"
+          ],
+          "search_truncated": false,
+          "note": "Cost minimality is a comparison among the supplied candidates; it is independent of semantic uniqueness."
+        },
+        "semantic_uniqueness": {
+          "status": "distinguishable_over_allowed_domain",
+          "any_distinguishable": true,
+          "pairs_checked": 1,
+          "pairs_total": 1,
+          "budget_truncated": false,
+          "scope": "supplied_candidates_over_allowed_domain",
+          "pairs": [
+            {
+              "left": "admin",
+              "right": "admin and active",
+              "status": "distinguishable",
+              "solver_status": "distinguishable",
+              "witness": {
+                "admin": true,
+                "active": false
+              },
+              "witness_verification": "verified",
+              "script_sha256": "64a94ebae9a16817b01f70618e469e695d3ceb4861f6ab6f38ef60db353434ec"
+            }
+          ]
+        },
+        "allowed_domain": {
+          "integer_domain": "full",
+          "values": {},
+          "database_constraints": [],
+          "business_assumptions": [],
+          "scope": "unbounded_integers_with_declared_string_and_set_abstraction"
+        },
+        "constraints": [],
+        "assumptions": [],
+        "trust_boundary": [
+          "Booleans range over both values; integers use the declared integer domain; strings include observed and declared values plus one representative unseen value; sets are abstracted to emptiness and named elements.",
+          "The candidate set is supplied by the caller; pairwise equivalence is not a proof of global uniqueness over all expressions.",
+          "A SAT witness is re-evaluated with the Quint evaluator on both candidates; a witness that cannot be made concrete is not counted as a difference."
+        ]
+      },
+      "approach_separation": {
+        "observational_baseline": "size-minimal enumeration over the same grammar and budget; no semantic check",
+        "new_approach": "semantic-cost ranking plus independent SMT and, for boolean fragments, SyGuS cross-checks",
+        "same_expression": true,
+        "baseline_differs_from_semantic_cost": false
+      }
+    },
+    {
+      "name": "neutral_parity_cutoff",
+      "description": "Six-variable parity needs more than the cutoff budget; the report must mark truncation instead of claiming no expression exists.",
+      "training_rows": 64,
+      "holdout_rows": 0,
+      "budget": {
+        "max_size": 5,
+        "max_classes": 400000,
+        "cutoff_max_size": 3
+      },
+      "full_budget": {
+        "status": "no_expression_within_budget",
+        "expression": null,
+        "recommended_expression": null,
+        "recommended_selection": "semantic_cost_ranking",
+        "size": null,
+        "candidates": null,
+        "semantic_cost_selection": {
+          "name": "semantic_cost_ranking",
+          "expression": null,
+          "status": "no_consistent_candidate",
+          "semantic_cost": null,
+          "holdout_accuracy": null,
+          "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+          "differs_from_baseline": false,
+          "semantic_cost_delta_vs_baseline": null
+        },
+        "observational_baseline": {
+          "name": "observational_size_minimal",
+          "expression": null,
+          "status": "no_expression_within_budget",
+          "size": null,
+          "semantic_cost": null,
+          "holdout_accuracy": null,
+          "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+          "search_truncated": true,
+          "reports_truncation_scope": false
+        },
+        "holdout": {
+          "status": "not_supplied",
+          "rows": 0,
+          "baseline_accuracy": null,
+          "semantic_accuracy": null,
+          "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+        },
+        "smt": {
+          "status": "single_candidate",
+          "any_distinguishable": false,
+          "pairs_checked": 0,
+          "verified_pairs": 0,
+          "witnesses": []
+        },
+        "sygus": {
+          "status": "not_requested",
+          "solver": null,
+          "expression": null,
+          "reason": "set check_sygus: true or use SyGuS.solve(facts)",
+          "script_sha256": null
+        },
+        "minimality": {
+          "guarantee": "none_within_budget",
+          "search_truncated": true,
+          "scope": "grammar_and_budget",
+          "reason": "no expression up to size 5",
+          "max_size": 5,
+          "max_classes": 400000
+        },
+        "budget": {
+          "max_expression_size": 5,
+          "max_size": 5,
+          "max_equivalence_classes": 400000,
+          "max_classes": 400000,
+          "observed_rows": 64,
+          "atom_classes_computed": 6,
+          "size_reached": 5,
+          "truncated": true
+        },
+        "grammar": {
+          "atoms": [
+            "bool_variable",
+            "variable == observed_constant",
+            "set.contains(observed_element)",
+            "set.size() > 0",
+            "int_variable == int_variable"
+          ],
+          "connectives": [
+            "not",
+            "and",
+            "or"
+          ],
+          "constants": "observed_values_only",
+          "max_atom_nodes": 7,
+          "max_constants_per_variable": 12
+        },
+        "version_space": "truth_vector_equivalence_classes",
+        "baseline_comparison": {
+          "schema_version": 1,
+          "kind": "rails_formal_synthesis_baseline_comparison",
+          "baseline": {
+            "name": "observational_size_minimal",
+            "expression": null,
+            "status": "no_expression_within_budget",
+            "size": null,
+            "semantic_cost": null,
+            "holdout_accuracy": null,
+            "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+            "search_truncated": true,
+            "reports_truncation_scope": false
+          },
+          "semantic_cost_selection": {
+            "name": "semantic_cost_ranking",
+            "expression": null,
+            "status": "no_consistent_candidate",
+            "semantic_cost": null,
+            "holdout_accuracy": null,
+            "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+            "differs_from_baseline": false,
+            "semantic_cost_delta_vs_baseline": null
+          },
+          "holdout": {
+            "status": "not_supplied",
+            "rows": 0,
+            "baseline_accuracy": null,
+            "semantic_accuracy": null,
+            "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+          },
+          "semantic_checks": {
+            "baseline": {
+              "smt": "not_checked_by_baseline",
+              "sygus": "not_checked_by_baseline"
+            },
+            "new": {
+              "smt": "single_candidate",
+              "sygus": "not_requested",
+              "sygus_expression": null
+            }
+          },
+          "constant_and_single_atom_baseline": {
+            "constant_true_accuracy": 0.5,
+            "constant_false_accuracy": 0.5,
+            "majority_constant": true,
+            "majority_accuracy": 0.5,
+            "best_single_atom": {
+              "expression": "v0",
+              "accuracy": 0.5
+            },
+            "note": "constant/single-atom baselines are computed on the same observed rows; they are not independent validation."
+          },
+          "cutoff": {
+            "baseline_status": "no_expression_within_budget",
+            "baseline_reason": "no expression up to size 5",
+            "baseline_reports_search_truncated": false,
+            "baseline_reports_truncation_scope": false,
+            "new_reports_search_truncated": true,
+            "new_guarantee": "none_within_budget",
+            "note": "The old API returns no_expression_within_budget but has no explicit guarantee/truncation field; the new report separates a proof within budget from truncation."
+          },
+          "comparable_fields": [
+            "expression",
+            "size",
+            "semantic_cost",
+            "holdout_accuracy",
+            "smt_status",
+            "sygus_status",
+            "search_truncated"
+          ]
+        }
+      },
+      "cutoff": {
+        "status": "no_expression_within_budget",
+        "expression": null,
+        "recommended_expression": null,
+        "recommended_selection": "semantic_cost_ranking",
+        "size": null,
+        "candidates": null,
+        "semantic_cost_selection": {
+          "name": "semantic_cost_ranking",
+          "expression": null,
+          "status": "no_consistent_candidate",
+          "semantic_cost": null,
+          "holdout_accuracy": null,
+          "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+          "differs_from_baseline": false,
+          "semantic_cost_delta_vs_baseline": null
+        },
+        "observational_baseline": {
+          "name": "observational_size_minimal",
+          "expression": null,
+          "status": "no_expression_within_budget",
+          "size": null,
+          "semantic_cost": null,
+          "holdout_accuracy": null,
+          "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+          "search_truncated": true,
+          "reports_truncation_scope": false
+        },
+        "holdout": {
+          "status": "not_supplied",
+          "rows": 0,
+          "baseline_accuracy": null,
+          "semantic_accuracy": null,
+          "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+        },
+        "smt": {
+          "status": "single_candidate",
+          "any_distinguishable": false,
+          "pairs_checked": 0,
+          "verified_pairs": 0,
+          "witnesses": []
+        },
+        "sygus": {
+          "status": "not_requested",
+          "solver": null,
+          "expression": null,
+          "reason": "set check_sygus: true or use SyGuS.solve(facts)",
+          "script_sha256": null
+        },
+        "minimality": {
+          "guarantee": "none_within_budget",
+          "search_truncated": true,
+          "scope": "grammar_and_budget",
+          "reason": "no expression up to size 3",
+          "max_size": 3,
+          "max_classes": 400000
+        },
+        "budget": {
+          "max_expression_size": 3,
+          "max_size": 3,
+          "max_equivalence_classes": 400000,
+          "max_classes": 400000,
+          "observed_rows": 64,
+          "atom_classes_computed": 6,
+          "size_reached": 3,
+          "truncated": true
+        },
+        "grammar": {
+          "atoms": [
+            "bool_variable",
+            "variable == observed_constant",
+            "set.contains(observed_element)",
+            "set.size() > 0",
+            "int_variable == int_variable"
+          ],
+          "connectives": [
+            "not",
+            "and",
+            "or"
+          ],
+          "constants": "observed_values_only",
+          "max_atom_nodes": 7,
+          "max_constants_per_variable": 12
+        },
+        "version_space": "truth_vector_equivalence_classes",
+        "baseline_comparison": {
+          "schema_version": 1,
+          "kind": "rails_formal_synthesis_baseline_comparison",
+          "baseline": {
+            "name": "observational_size_minimal",
+            "expression": null,
+            "status": "no_expression_within_budget",
+            "size": null,
+            "semantic_cost": null,
+            "holdout_accuracy": null,
+            "selection_rule": "first expression at the smallest node count; id literals and execution-trace variables are allowed",
+            "search_truncated": true,
+            "reports_truncation_scope": false
+          },
+          "semantic_cost_selection": {
+            "name": "semantic_cost_ranking",
+            "expression": null,
+            "status": "no_consistent_candidate",
+            "semantic_cost": null,
+            "holdout_accuracy": null,
+            "selection_rule": "minimum declared semantic cost among the bounded consistent candidate pool",
+            "differs_from_baseline": false,
+            "semantic_cost_delta_vs_baseline": null
+          },
+          "holdout": {
+            "status": "not_supplied",
+            "rows": 0,
+            "baseline_accuracy": null,
+            "semantic_accuracy": null,
+            "note": "Holdout accuracy is independent of the search only when the rows were not supplied to synthesis."
+          },
+          "semantic_checks": {
+            "baseline": {
+              "smt": "not_checked_by_baseline",
+              "sygus": "not_checked_by_baseline"
+            },
+            "new": {
+              "smt": "single_candidate",
+              "sygus": "not_requested",
+              "sygus_expression": null
+            }
+          },
+          "constant_and_single_atom_baseline": {
+            "constant_true_accuracy": 0.5,
+            "constant_false_accuracy": 0.5,
+            "majority_constant": true,
+            "majority_accuracy": 0.5,
+            "best_single_atom": {
+              "expression": "v0",
+              "accuracy": 0.5
+            },
+            "note": "constant/single-atom baselines are computed on the same observed rows; they are not independent validation."
+          },
+          "cutoff": {
+            "baseline_status": "no_expression_within_budget",
+            "baseline_reason": "no expression up to size 3",
+            "baseline_reports_search_truncated": false,
+            "baseline_reports_truncation_scope": false,
+            "new_reports_search_truncated": true,
+            "new_guarantee": "none_within_budget",
+            "note": "The old API returns no_expression_within_budget but has no explicit guarantee/truncation field; the new report separates a proof within budget from truncation."
+          },
+          "comparable_fields": [
+            "expression",
+            "size",
+            "semantic_cost",
+            "holdout_accuracy",
+            "smt_status",
+            "sygus_status",
+            "search_truncated"
+          ]
+        }
+      },
+      "version_space": {
+        "candidate_expressions": [],
+        "status": "not_configured",
+        "combined_status": "not_configured",
+        "cost_minimality": null,
+        "semantic_uniqueness": {
+          "status": "not_configured"
+        },
+        "allowed_domain": null,
+        "constraints": null,
+        "assumptions": null,
+        "trust_boundary": null
+      },
+      "approach_separation": {
+        "observational_baseline": "size-minimal enumeration over the same grammar and budget; no semantic check",
+        "new_approach": "semantic-cost ranking plus independent SMT and, for boolean fragments, SyGuS cross-checks",
+        "same_expression": true,
+        "baseline_differs_from_semantic_cost": false
+      }
+    }
+  ],
+  "environment": {
+    "ruby": "3.4.13",
+    "platform": "mingw32",
+    "z3_version": "Z3 version 4.13.0 - 64 bit",
+    "cvc5_version": "This is cvc5 version 1.2.0 [git tag 1.2.0 branch HEAD]"
+  },
+  "comparable_fields": [
+    "status",
+    "expression",
+    "size",
+    "semantic_cost",
+    "holdout_accuracy",
+    "smt_status",
+    "sygus_status",
+    "search_truncated",
+    "minimality_guarantee"
+  ],
+  "note": "Both approaches receive the same rows, grammar, and budget. Holdout rows are evaluated after synthesis and never used by either search.",
+  "fixtures_file": "test/fixtures/synthesis/baseline_fixtures.json"
+}

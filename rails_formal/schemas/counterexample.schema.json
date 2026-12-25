@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/counterexample-v1.schema.json",
+  "title": "Rails Formal counterexample lifecycle artifact",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "classification",
+    "property",
+    "total_days",
+    "model",
+    "trace",
+    "trace_sha256",
+    "minimization",
+    "replay",
+    "regression"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{24}$"
+    },
+    "classification": {
+      "enum": [
+        "unclassified",
+        "TEST_CONFLICT",
+        "INSUFFICIENT_SPEC",
+        "REACHABLE_VIOLATION",
+        "CTI",
+        "IMPLEMENTATION_MISMATCH",
+        "PROOF_UNKNOWN",
+        "REQUIREMENT_CONFLICT"
+      ]
+    },
+    "property": {
+      "type": "string",
+      "minLength": 1
+    },
+    "total_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seed": {
+      "type": [
+        "string",
+        "integer",
+        "null"
+      ]
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/definitions/digest"
+        }
+      },
+      "additionalProperties": false
+    },
+    "trace": {
+      "type": "object",
+      "required": [
+        "states"
+      ],
+      "properties": {
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "trace_sha256": {
+      "$ref": "#/definitions/digest"
+    },
+    "minimization": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_attempted",
+            "prefix_minimized",
+            "bounded_reduced",
+            "action_minimized",
+            "not_reduced",
+            "unknown",
+            "failed"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "original_state_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retained_state_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "replay_required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "replay": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_run",
+            "reproduced",
+            "not_reproduced",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "regression": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_promoted",
+            "promoted"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "bug_reference": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "differential_oracle": {
+      "type": "object",
+      "required": [
+        "fixed_oracle_command",
+        "oracle_sha256",
+        "fixed_status"
+      ],
+      "properties": {
+        "fixed_oracle_command": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "oracle_sha256": {
+          "$ref": "#/definitions/digest"
+        },
+        "fixed_status": {
+          "const": "not_reproduced"
+        },
+        "checked_at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "definitions": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

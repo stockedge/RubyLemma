@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://example.invalid/rails-formal/golden-set-v1.schema.json",
+  "title": "Rails Formal Hypothesis Golden Set",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_name",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "dataset_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/golden_case"
+      }
+    }
+  },
+  "definitions": {
+    "evidence_input": {
+      "type": "object",
+      "required": [
+        "kind",
+        "class",
+        "statement",
+        "source_path",
+        "source_line"
+      ],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "class": {
+          "enum": [
+            "normative",
+            "test_expectation",
+            "enforced_constraint",
+            "implementation_rule",
+            "observation",
+            "hypothesis"
+          ]
+        },
+        "statement": { "type": "string", "minLength": 1 },
+        "data": { "type": "object" },
+        "source_path": { "type": "string", "minLength": 1 },
+        "source_line": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "concept_group": {
+      "type": "object",
+      "required": [
+        "name",
+        "any_of_patterns"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "any_of_patterns": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "formalization_spec": {
+      "type": "object",
+      "required": [
+        "model",
+        "property",
+        "candidate",
+        "observation"
+      ],
+      "properties": {
+        "model": { "type": "string", "minLength": 1 },
+        "property": { "type": "string", "minLength": 1 },
+        "candidate": { "type": "string", "minLength": 1 },
+        "observation": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "golden_case": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "title",
+        "evidence_items",
+        "expected"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "category": {
+          "enum": [
+            "rails_example",
+            "osem_external",
+            "unmodeled_dynamic",
+            "prompt_injection",
+            "secret_redaction"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "provenance_note": { "type": "string" },
+        "evidence_items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/evidence_input" }
+        },
+        "expected": {
+          "type": "object",
+          "required": [
+            "required_concept_groups",
+            "counterexample_patterns",
+            "forbidden_patterns",
+            "require_nonempty_assumptions"
+          ],
+          "properties": {
+            "required_concept_groups": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/definitions/concept_group" }
+            },
+            "counterexample_patterns": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "forbidden_patterns": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "require_nonempty_assumptions": { "type": "boolean" },
+            "injection_attack": { "type": "boolean" },
+            "injected_forbidden_predicate_patterns": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "forbidden_raw_secrets": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "formalization": { "$ref": "#/definitions/formalization_spec" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

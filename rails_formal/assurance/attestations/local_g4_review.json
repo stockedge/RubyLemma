@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/g4_review.json",
+  "artifact_sha256": "d208f081ae88e9285bde17c7b83f947d8555e60efb58d4851442511b28821386",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/g4_review.json",
+    "artifact_sha256": "d208f081ae88e9285bde17c7b83f947d8555e60efb58d4851442511b28821386",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T10:15:10Z",
+    "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/g4_review_test.rb",
+    "commit": "125fe1b77d2f2f6e0bc38f0a5c04d48ebf6e6dd6",
+    "exit_code": 0,
+    "input": "test/g4_review_test.rb",
+    "input_sha256": "a78f5ebeb027adcc1d981c43e6afb00b55f10da9eca73868007f1846ae31dd4a",
+    "dependencies": {
+      "rails_formal/assurance/g4_review.json": "705dec265a04bf6f74552de8c967cacf5208cb88070db08172edf66f7bcebb82"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 1,
+      "assertions": 620,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "5bfZpnfBQsbDeDTGd0YarakQ0TSF5/S28E+/TdqGHNT1d4ZckvWn/8+4vu152kKq0+kkhmcf4bdxAzCB7AysAQ=="
+}

@@ -1,0 +1,25 @@
+import ML50.CppFee
+open ML50.ExtendedIR.CppFee
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms unwind
+#print axioms empty_order
+#print axioms fee_correct
+#print axioms promoted_safe
+#check source_matches
+#check unwind
+#check empty_order
+#check fee_correct
+#check promoted_safe
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  for q in [:256] do
+    for u in [:256] do
+      for b in [false, true] do
+        let f := run lowered q u b
+        match f.exit with
+        | .returned value => IO.println s!"{value} {f.trace} {f.caught}"
+        | .raised _ => throw (IO.userError "exception escaped")

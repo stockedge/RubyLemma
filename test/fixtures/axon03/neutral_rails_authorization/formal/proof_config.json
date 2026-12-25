@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "axon03_spec_implementation_proof_config",
+  "id": "axon03-neutral-rails-authorization-proof",
+  "version": "1.0.0",
+  "origin": {
+    "kind": "proof_configuration",
+    "generator_id": "proof-checker-v1",
+    "derived_from": ["spec", "implementation"],
+    "authoring_order": 5
+  },
+  "precondition": "true",
+  "observations": ["allowed", "db_writes"],
+  "spec_path": "test/fixtures/axon03/neutral_rails_authorization/spec/authorization_spec.json",
+  "implementation_path": "test/fixtures/axon03/neutral_rails_authorization/app/policies/tenant_authorization_policy.rb"
+}

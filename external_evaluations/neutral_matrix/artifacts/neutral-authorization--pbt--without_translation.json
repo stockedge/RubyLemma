@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_execution_artifact",
+  "application": "neutral-authorization",
+  "application_revision": "neutral-fixture-v1",
+  "method": "pbt",
+  "mode": "without_translation",
+  "seeds": [
+    20261208,
+    20261209
+  ],
+  "tool": {
+    "name": "ruby",
+    "version": "ruby 4.0.10"
+  },
+  "argv": [
+    "ruby",
+    "tools/evaluate_neutral_matrix.rb",
+    "--seed",
+    "20261208",
+    "--seed",
+    "20261209",
+    "--output",
+    "external_evaluations/neutral_matrix"
+  ],
+  "source": {
+    "kind": "neutral_fixture",
+    "name": "test/fixtures/evaluation/neutral/authorization.rb",
+    "path": "test/fixtures/evaluation/neutral/authorization.rb",
+    "sha256": "48a9558a92cb576551cfe97cdd26c4f38a5728ffff38982aa5cce16d0f69f7c8"
+  },
+  "holdout": {
+    "id": "neutral-authorization-holdout",
+    "sha256": "f38ecbfd35f0494e83660ee99cbf869a69898f82e77b234011613bffa1784882"
+  },
+  "mutants": [
+    "auth-m1",
+    "auth-m2",
+    "auth-m3"
+  ],
+  "runs": [
+    {
+      "seed": 20261208,
+      "status": "passed",
+      "defects": [
+        "auth-m1",
+        "auth-m2",
+        "auth-m3"
+      ],
+      "mutants_killed": 3,
+      "mutants_total": 3,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": 1.0,
+      "extraction_accuracy": 1.0,
+      "failures": [],
+      "stdout_sha256": "763b14fc1a1597cadfbb75114012f08cc1eb99699a1339050c116f74c2b2195b",
+      "mutant_results": [
+        {
+          "id": "auth-m1",
+          "outcome": "killed"
+        },
+        {
+          "id": "auth-m2",
+          "outcome": "killed"
+        },
+        {
+          "id": "auth-m3",
+          "outcome": "killed"
+        }
+      ],
+      "failure_results": [
+        {
+          "id": "auth-m1",
+          "passed": false
+        },
+        {
+          "id": "auth-m2",
+          "passed": false
+        },
+        {
+          "id": "auth-m3",
+          "passed": false
+        }
+      ],
+      "exit_status": 0
+    },
+    {
+      "seed": 20261209,
+      "status": "passed",
+      "defects": [],
+      "mutants_killed": 0,
+      "mutants_total": 0,
+      "false_positives": 0,
+      "unknown": 0,
+      "coverage": 1.0,
+      "extraction_accuracy": 1.0,
+      "failures": [],
+      "stdout_sha256": "aaa8508ede68e4dbd49ec136ff6c4cf0ee277fc578313decd49a800cc02c6900",
+      "mutant_results": [],
+      "failure_results": [],
+      "exit_status": 0
+    }
+  ],
+  "result_sha256": "13e107b00a4de5b7f9c071eef68c037e73d1cd94b19945efcbf17d2320ee79e9"
+}

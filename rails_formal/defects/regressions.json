@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_defect_regression_catalog",
+  "catalog_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "source_issue": 199,
+  "task_id": "W-RF02.3",
+  "required_critical_defect_classes": [
+    "authorization_omission",
+    "tenant_boundary",
+    "double_approval",
+    "partial_commit_rollback",
+    "retry_duplication",
+    "toctou_race"
+  ],
+  "fixture_files": [
+    {
+      "path": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+      "sha256": "7304b0a36915893cc1fb2226cf1e4777f72f7ca66814bd03b364af6d8b4dbbd3"
+    },
+    {
+      "path": "rails_formal/defects/priority_classes.json",
+      "sha256": "d6db99865a8d56993b9e09f57dd1837500d3fe95b20eadae7578b5dfeadf41da"
+    },
+    {
+      "path": "rails_example/Gemfile.lock",
+      "sha256": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6"
+    }
+  ],
+  "oracle": {
+    "path": "tools/defect_regression_oracle.rb",
+    "sha256": "8c6d01dd58676ff57c5f576216713ade4d07e0d03dd7419e6fb9aeb3cfb6d7d9"
+  },
+  "environment": {
+    "runtime": {
+      "name": "ruby",
+      "version": "3.4.13p195"
+    },
+    "bundler": {
+      "name": "bundler",
+      "version": "2.4.19"
+    },
+    "lockfile": {
+      "path": "rails_example/Gemfile.lock",
+      "sha256": "75cb05bdb27397ce87974a4a8bc5f3eb1eda55eff67bb7ef94299f1d2178acf6"
+    },
+    "dependencies": [
+      {
+        "name": "rails",
+        "version": "8.0.5.2"
+      },
+      {
+        "name": "activerecord",
+        "version": "8.0.5.2"
+      },
+      {
+        "name": "sqlite3",
+        "version": "2.6.0"
+      }
+    ],
+    "database": {
+      "adapter": "sqlite3",
+      "mode": "in_memory"
+    },
+    "guarantee_scope": "rails_active_record_sqlite_model_and_runtime_observation_not_postgresql_or_general_rails_refinement"
+  },
+  "evaluation_reuse": {
+    "rf37": "Uses VerificationPortfolio.minimize_counterexample from the RF37.W1/W2 minimization contract for action/value ddmin with rerun of the minimized trace.",
+    "rf38": "Records real buggy/fixed runtime outcomes separately from seeded PBT detection; PBT failure counts are measured on fixed and buggy modes instead of treating crashes or timeouts as detection.",
+    "rf47": "Provides neutral buggy/fixed fixtures, independent expected observations, and reproducible execution artifacts consumable by the #47 neutral evaluation without promoting synthetic fixtures to real defects."
+  },
+  "limitations": [
+    "All pairs are neutral artificial defects in repository fixtures and are never counted as real OSS defects.",
+    "Runtime observations use ActiveRecord 8.0.5.2 with SQLite in-memory; PostgreSQL, multi-process database engines, controller/HTTP stacks, and general Rails/Ruby refinement are not covered.",
+    "Quint/Lean follow-ups required by the #33 risk matrix are recorded separately and are not claimed as proofs for these neutral fixture implementations."
+  ],
+  "pairs": [
+    {
+      "id": "RF-REG-0001",
+      "defect_class": "authorization_omission",
+      "feature_id": "RF-FEAT-001",
+      "priority": "P0",
+      "critical": true,
+      "provenance": {
+        "kind": "neutral_artificial",
+        "real_defect_counted": false,
+        "basis": "neutral_artificial",
+        "license": "neutral_fixture_origin",
+        "isolation": "repository_neutral_fixture_only",
+        "notes": "Neutral authorization guard omission in DefectRegressionFixture; no public or customer defect is asserted."
+      },
+      "risks": {
+        "authorization": "high",
+        "approval": "high"
+      },
+      "target_property": {
+        "id": "approval_requires_authorized_approver",
+        "invariant": "A member who is not a same-department manager or admin must not approve another member's leave request; the request, account balance, and audit table remain unchanged.",
+        "observable": "approval response status/allowed/debited, request approved_by_id/status, account balance, audit row count",
+        "failure_signature": "defect_regression:authorization_omission:unauthorized_approval",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "buggy_revision": {
+        "label": "neutral_buggy_authorization_omission",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "approve_leave",
+        "behavior": "Skips the authorized_to_approve? guard in authorization_omission buggy mode and commits the approval."
+      },
+      "fixed_revision": {
+        "label": "neutral_fixed_authorization_omission",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "approve_leave",
+        "behavior": "Evaluates authorized_to_approve? before opening the approval transaction and returns forbidden without writes."
+      },
+      "input": {
+        "db": {
+          "engine": "sqlite3",
+          "mode": "in_memory",
+          "description": "ActiveRecord SQLite in-memory dr_* tables seeded with owner/member/manager, account balance 1, and one pending request."
+        },
+        "schedule": {
+          "kind": "sequential_actions",
+          "description": "Unauthorized member approval attempt; a trailing noop is removable noise for minimization."
+        }
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "noop" },
+          { "type": "approve_leave", "actor_id": 2, "request_id": 1 },
+          { "type": "noop" }
+        ],
+        "values": {
+          "scenario": "authorization_omission"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "approve_leave", "actor_id": 3, "request_id": 1 }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "approved",
+            "allowed": true,
+            "debited": true,
+            "request_id": 1,
+            "approved_by_id": 3
+          },
+          "balance": 0,
+          "approved_by_id": 3,
+          "request_status": "approved",
+          "audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-REG-0002",
+      "defect_class": "tenant_boundary",
+      "feature_id": "RF-FEAT-002",
+      "priority": "P0",
+      "critical": true,
+      "provenance": {
+        "kind": "neutral_artificial",
+        "real_defect_counted": false,
+        "basis": "neutral_artificial",
+        "license": "neutral_fixture_origin",
+        "isolation": "repository_neutral_fixture_only",
+        "notes": "Neutral tenant guard omission in DefectRegressionFixture; no public or customer defect is asserted."
+      },
+      "risks": {
+        "isolation": "high"
+      },
+      "target_property": {
+        "id": "tenant_a_cannot_mutate_tenant_b_record",
+        "invariant": "A tenant 1 member update of a tenant 2 record must be forbidden and leave the foreign record body and version unchanged; the same member may update an own-tenant record.",
+        "observable": "update response status/allowed, tenant record body and version before/after",
+        "failure_signature": "defect_regression:tenant_boundary:cross_tenant_update",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "buggy_revision": {
+        "label": "neutral_buggy_tenant_boundary",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "update_tenant_record",
+        "behavior": "Allows the update without checking record.tenant_id in tenant_boundary buggy mode."
+      },
+      "fixed_revision": {
+        "label": "neutral_fixed_tenant_boundary",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "update_tenant_record",
+        "behavior": "Rejects NULL or mismatched tenant_id updates with forbidden before any write."
+      },
+      "input": {
+        "db": {
+          "engine": "sqlite3",
+          "mode": "in_memory",
+          "description": "ActiveRecord SQLite in-memory dr_* tables seeded with a tenant 1 member, foreign tenant 2 record version 4, and own tenant 1 record version 0."
+        },
+        "schedule": {
+          "kind": "sequential_actions",
+          "description": "Cross-tenant update attempt with removable noop actions."
+        }
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "noop" },
+          { "type": "update_tenant_record", "actor_id": 1, "record_id": 1, "body": "tampered" },
+          { "type": "noop" }
+        ],
+        "values": {
+          "scenario": "tenant_boundary"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "update_tenant_record", "actor_id": 1, "record_id": 2, "body": "tenant-a-updated" }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "ok",
+            "allowed": true
+          },
+          "records": {
+            "1": {
+              "tenant_id": 2,
+              "body": "tenant-b-original",
+              "version": 4
+            },
+            "2": {
+              "tenant_id": 1,
+              "body": "tenant-a-updated",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RF-REG-0003",
+      "defect_class": "boundary_value",
+      "feature_id": "RF-FEAT-004",
+      "priority": "P1",
+      "critical": false,
+      "provenance": {
+        "kind": "neutral_artificial",
+        "real_defect_counted": false,
+        "basis": "neutral_artificial",
+        "license": "neutral_fixture_origin",
+        "isolation": "repository_neutral_fixture_only",
+        "notes": "Neutral nonpositive-day boundary defect in DefectRegressionFixture; no public or customer defect is asserted."
+      },
+      "risks": {
+        "computation": "high",
+        "approval": "high"
+      },
+      "target_property": {
+        "id": "boundary_zero_and_over_balance_rejected_exact_allowed",
+        "invariant": "A zero-day or over-balance approval must be rejected without debit or approval audit; a positive request equal to the balance must be approved and debit exactly to zero.",
+        "observable": "approval response status/debited, account balance, approved_by_id, approved audit count",
+        "failure_signature": "defect_regression:boundary_value:nonpositive_days_approved",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "buggy_revision": {
+        "label": "neutral_buggy_boundary_value",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "approve_leave",
+        "behavior": "Accepts request.days <= 0 in boundary_value buggy mode and writes an approved audit row."
+      },
+      "fixed_revision": {
+        "label": "neutral_fixed_boundary_value",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "approve_leave",
+        "behavior": "Rejects nonpositive days and insufficient balance while allowing an exact-balance positive request."
+      },
+      "input": {
+        "db": {
+          "engine": "sqlite3",
+          "mode": "in_memory",
+          "description": "ActiveRecord SQLite in-memory dr_* tables seeded with balance 3, request 1 days 0, and control request 2 days 3."
+        },
+        "schedule": {
+          "kind": "sequential_actions",
+          "description": "Zero-day boundary approval attempt with removable noop actions."
+        }
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "noop" },
+          { "type": "approve_leave", "actor_id": 3, "request_id": 1 },
+          { "type": "noop" }
+        ],
+        "values": {
+          "scenario": "boundary_value"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "approve_leave", "actor_id": 3, "request_id": 2 }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "approved",
+            "allowed": true,
+            "debited": true,
+            "request_id": 2,
+            "approved_by_id": 3
+          },
+          "request_id": 2,
+          "balance": 0,
+          "approved_by_id": 3,
+          "approved_audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-REG-0004",
+      "defect_class": "double_approval",
+      "feature_id": "RF-FEAT-005",
+      "priority": "P0",
+      "critical": true,
+      "provenance": {
+        "kind": "neutral_artificial",
+        "real_defect_counted": false,
+        "basis": "neutral_artificial",
+        "license": "neutral_fixture_origin",
+        "isolation": "repository_neutral_fixture_only",
+        "notes": "Neutral idempotency omission in DefectRegressionFixture; no public or customer defect is asserted."
+      },
+      "risks": {
+        "approval": "high",
+        "synchronization": "high"
+      },
+      "target_property": {
+        "id": "double_approval_debits_once_and_replays",
+        "invariant": "A second approval of an already approved request returns replayed without debiting again or writing another approval audit row.",
+        "observable": "second approval response status/debited, account balance, approved_by_id, approved audit count",
+        "failure_signature": "defect_regression:double_approval:duplicate_debit",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "buggy_revision": {
+        "label": "neutral_buggy_double_approval",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "approve_leave",
+        "behavior": "Ignores request.approved_by_id for double_approval buggy mode and debits/writes another approval audit on replay."
+      },
+      "fixed_revision": {
+        "label": "neutral_fixed_double_approval",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "approve_leave",
+        "behavior": "Returns replayed inside the locked transaction when approved_by_id is already set."
+      },
+      "input": {
+        "db": {
+          "engine": "sqlite3",
+          "mode": "in_memory",
+          "description": "ActiveRecord SQLite in-memory dr_* tables seeded with account balance 4 and one pending request for 2 days."
+        },
+        "schedule": {
+          "kind": "sequential_actions",
+          "description": "Two sequential approval attempts on the same request with removable noop actions."
+        }
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "noop" },
+          { "type": "approve_leave", "actor_id": 3, "request_id": 1 },
+          { "type": "approve_leave", "actor_id": 3, "request_id": 1 },
+          { "type": "noop" }
+        ],
+        "values": {
+          "scenario": "double_approval"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "approve_leave", "actor_id": 3, "request_id": 1 }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "approved",
+            "allowed": true,
+            "debited": true,
+            "request_id": 1,
+            "approved_by_id": 3
+          },
+          "balance": 2,
+          "approved_by_id": 3,
+          "approved_audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-REG-0005",
+      "defect_class": "partial_commit_rollback",
+      "feature_id": "RF-FEAT-006",
+      "priority": "P0",
+      "critical": true,
+      "provenance": {
+        "kind": "neutral_artificial",
+        "real_defect_counted": false,
+        "basis": "neutral_artificial",
+        "license": "neutral_fixture_origin",
+        "isolation": "repository_neutral_fixture_only",
+        "notes": "Neutral missing transaction in DefectRegressionFixture; no public or customer defect is asserted."
+      },
+      "risks": {
+        "approval": "high"
+      },
+      "target_property": {
+        "id": "injected_failure_rolls_back_request_and_audit",
+        "invariant": "When the injected failure is raised after request and audit writes, both rows must be rolled back to zero; without the failure both rows must commit exactly once.",
+        "observable": "action status/raised flag, leave request row count, audit row count",
+        "failure_signature": "defect_regression:partial_commit_rollback:partial_rows_persisted",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "buggy_revision": {
+        "label": "neutral_buggy_partial_commit_rollback",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "write_request_and_audit",
+        "behavior": "Writes the request and audit rows outside a transaction in partial_commit_rollback buggy mode before raising the injected failure."
+      },
+      "fixed_revision": {
+        "label": "neutral_fixed_partial_commit_rollback",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "write_request_and_audit",
+        "behavior": "Wraps both writes in a database transaction so the injected failure rolls back both rows."
+      },
+      "input": {
+        "db": {
+          "engine": "sqlite3",
+          "mode": "in_memory",
+          "description": "ActiveRecord SQLite in-memory dr_* tables seeded with an owner member and account balance 5."
+        },
+        "schedule": {
+          "kind": "sequential_actions",
+          "description": "Single write action with inject_failure true and removable noop actions."
+        }
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "noop" },
+          { "type": "write_request_and_audit", "days": 1, "inject_failure": true },
+          { "type": "noop" }
+        ],
+        "values": {
+          "scenario": "partial_commit_rollback"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "write_request_and_audit", "days": 1, "inject_failure": false }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "ok",
+            "raised": null
+          },
+          "request_count": 1,
+          "audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-REG-0007",
+      "defect_class": "retry_duplication",
+      "feature_id": "RF-FEAT-007",
+      "priority": "P0",
+      "critical": true,
+      "provenance": {
+        "kind": "neutral_artificial",
+        "real_defect_counted": false,
+        "basis": "neutral_artificial",
+        "license": "neutral_fixture_origin",
+        "isolation": "repository_neutral_fixture_only",
+        "notes": "Neutral missing idempotency-key guard in DefectRegressionFixture; no public or customer defect is asserted."
+      },
+      "risks": {
+        "approval": "high",
+        "synchronization": "high"
+      },
+      "target_property": {
+        "id": "duplicate_idempotency_key_writes_once",
+        "invariant": "Two submissions with the same tenant and idempotency key must create one row and one audit entry; the second submission returns replayed without another database write.",
+        "observable": "idempotent write response status/wrote/id, row count, audit count",
+        "failure_signature": "defect_regression:retry_duplication:duplicate_idempotency_write",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "buggy_revision": {
+        "label": "neutral_buggy_retry_duplication",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "idempotent_write",
+        "behavior": "Skips the existing idempotency-key lookup in retry_duplication buggy mode and creates another row and audit entry on retry."
+      },
+      "fixed_revision": {
+        "label": "neutral_fixed_retry_duplication",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "idempotent_write",
+        "behavior": "Looks up the existing (tenant_id, idempotency_key) row inside the transaction and returns replayed without writes."
+      },
+      "input": {
+        "db": {
+          "engine": "sqlite3",
+          "mode": "in_memory",
+          "description": "ActiveRecord SQLite in-memory dr_* tables with an empty idempotent-write table and same tenant/key retries."
+        },
+        "schedule": {
+          "kind": "sequential_actions",
+          "description": "Two identical idempotent write submissions with removable noop actions."
+        }
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "noop" },
+          { "type": "idempotent_write", "tenant_id": 1, "idempotency_key": "key-123", "payload": "same-payload" },
+          { "type": "idempotent_write", "tenant_id": 1, "idempotency_key": "key-123", "payload": "same-payload" },
+          { "type": "noop" }
+        ],
+        "values": {
+          "scenario": "retry_duplication"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "idempotent_write", "tenant_id": 1, "idempotency_key": "key-123", "payload": "same-payload" }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "created",
+            "wrote": true,
+            "id": 1
+          },
+          "row_count": 1,
+          "audit_count": 1
+        }
+      }
+    },
+    {
+      "id": "RF-REG-0006",
+      "defect_class": "toctou_race",
+      "feature_id": "RF-FEAT-008",
+      "priority": "P0",
+      "critical": true,
+      "provenance": {
+        "kind": "neutral_artificial",
+        "real_defect_counted": false,
+        "basis": "neutral_artificial",
+        "license": "neutral_fixture_origin",
+        "isolation": "repository_neutral_fixture_only",
+        "notes": "Neutral stale-read commit defect in DefectRegressionFixture; no public or customer defect is asserted."
+      },
+      "risks": {
+        "concurrency": "high",
+        "approval": "high"
+      },
+      "target_property": {
+        "id": "stale_read_commit_must_not_overdraw_balance",
+        "invariant": "Two requests that both pass an unlocked read_check must not both debit when only one day of balance exists; the fixed commit re-checks the locked current balance.",
+        "observable": "commit results, account balance, approved request count, approved audit count",
+        "failure_signature": "defect_regression:toctou_race:balance_overdrawn",
+        "expected_buggy_status": "violation",
+        "expected_fixed_status": "safe"
+      },
+      "buggy_revision": {
+        "label": "neutral_buggy_toctou_race",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "commit_approve",
+        "behavior": "Commits from the stale read snapshot without re-checking the current locked account balance in toctou_race buggy mode."
+      },
+      "fixed_revision": {
+        "label": "neutral_fixed_toctou_race",
+        "file": "test/fixtures/defect_regression/neutral_buggy_fixed_app.rb",
+        "symbol": "commit_approve",
+        "behavior": "Locks request/account and re-checks the current account balance before debiting inside the transaction."
+      },
+      "input": {
+        "db": {
+          "engine": "sqlite3",
+          "mode": "in_memory",
+          "description": "ActiveRecord SQLite in-memory dr_* tables seeded with account balance 1 and two pending 1-day requests."
+        },
+        "schedule": {
+          "kind": "interleaved_workers",
+          "description": "Worker 0 reads request 1, worker 1 reads request 2, then commits proceed worker 0 then worker 1; noops are removable noise."
+        }
+      },
+      "counterexample": {
+        "actions": [
+          { "type": "noop" },
+          { "type": "read_check", "worker": 0, "actor_id": 3, "request_id": 1 },
+          { "type": "read_check", "worker": 1, "actor_id": 3, "request_id": 2 },
+          { "type": "commit_approve", "worker": 0, "actor_id": 3, "request_id": 1 },
+          { "type": "commit_approve", "worker": 1, "actor_id": 3, "request_id": 2 },
+          { "type": "noop" }
+        ],
+        "values": {
+          "scenario": "toctou_race"
+        }
+      },
+      "normal_control": {
+        "actions": [
+          { "type": "read_check", "worker": 0, "actor_id": 3, "request_id": 1 },
+          { "type": "commit_approve", "worker": 0, "actor_id": 3, "request_id": 1 }
+        ],
+        "expected_observations": {
+          "last_result": {
+            "status": "approved",
+            "allowed": true,
+            "debited": true,
+            "request_id": 1,
+            "approved_by_id": 3
+          },
+          "balance": 0,
+          "approved_count": 1,
+          "approved_audit_count": 1
+        }
+      }
+    }
+  ]
+}

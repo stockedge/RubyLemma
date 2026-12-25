@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_attestation",
+  "runner_id": "local-windows-ed25519-20261210",
+  "artifact_path": "rails_formal/assurance/runs/local/observation_probe_rails.json",
+  "artifact_sha256": "50cdd50e6444c5593e61356206adcce6381b8a818724daba82536463720a3e80",
+  "payload": {
+    "artifact_path": "rails_formal/assurance/runs/local/observation_probe_rails.json",
+    "artifact_sha256": "50cdd50e6444c5593e61356206adcce6381b8a818724daba82536463720a3e80",
+    "artifact_kind": "rails_formal_run_evidence",
+    "issued_at": "2026-12-13T09:08:21Z",
+    "command": "ruby -w test/rails_formal_test.rb -n /\\^test_runtime_observation_probe_pairs_observer_and_no_observer_on_real_rails\\$/",
+    "commit": "a19ec04c70357be7d97696f270efc44159bc439c",
+    "exit_code": 0,
+    "input": "test/rails_formal_test.rb",
+    "input_sha256": "046f53262f257c05f17d293057d2b09467976db7d3d286137ddc78dc03ea9529",
+    "dependencies": {
+      "lib/rails_formal/validation.rb": "f75e714c8f535051b1b4ecb2c089f3fbb669425b9271234e1cbce077848228dc",
+      "rails_example/test/observation_probe.rb": "4cd2edd8974d90dfbbf8727a5ea3e935d616189fea0c206bd754ca1f79177cb1",
+      "lib/rails_formal/evidence.rb": "9519ecfe01fc2585f4d7fe566e72ecf01731d619101d7ee2768ab7901c12923e",
+      "lib/rails_formal/governance.rb": "2edea8af823597c6c2c1251c271dbf284e2b24c3bc36223ce700b650de2b242c",
+      "lib/rails_formal/openai_hypothesis_provider.rb": "d59e64e4764b3c9084e36cf57b144a6e953af0ab4f4c1de00627f9fbec50f83c",
+      "lib/rails_formal/gemini_hypothesis_provider.rb": "ff7e970e0306fbb3500dd257823764f3f545dfff17271c83816e237e43683110",
+      "lib/rails_formal/golden_set_evaluator.rb": "375b432098e5a69d5fe188504a9c2518442d013d6096cb12e64c6b332a4e4cbe",
+      "lib/rails_formal/semantic_preservation.rb": "14368ee7e97467baac9033fb2cd5f1aa93a3db5cb92f6ce2c57995df28eb0705",
+      "lib/rails_formal/hypothesis_checker.rb": "c709f3b3369f3a493ae0efd0fdc968c05084cb637a2de33b8b92bc3c24382318",
+      "tools/rails_formal.rb": "7735b79b567278d22b4a874dfc8129333097b97487d83745efabe66e8b133246",
+      "tools/rspec_to_quint.rb": "8da3bb9a82aa2fc14f399f8ddb56dbae5707b6d38a38cd18f5917652261a50f8",
+      "tools/rails_ruby_bin.rb": "277187d8cd945bbeb3f578f4687183d5dd3106c782e8c98cc0dc9b1d66522363",
+      "rails_example/app/effects/rails_effect_contract.rb": "2bd3316534ed644db1b2cc8af656caf1a261dfb211f32ec5ecfeb4b8ca87cbe3"
+    },
+    "environment_artifacts": null,
+    "dirty_worktree": true,
+    "structured_result": {
+      "status": "passed",
+      "runs": 1,
+      "assertions": 24,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source": "minitest_summary"
+    }
+  },
+  "signature": "L3KqcePW0/akegc4echd/p2K9Kw5bgwQcffmBq7E/EUyxQoQaNMrbI0Efg9WmORGUGUdrLFUcN0TOptvROR+Bw=="
+}

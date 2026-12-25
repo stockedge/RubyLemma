@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "spec_id": "paid-leave-reduced-spec",
+  "claim": {
+    "id": "paid-leave-calculation",
+    "property": "Remaining leave is non-negative and bounded by the total; carryover is bounded by the cap and unused days; an unblocked request is possible only for a positive request within the remaining balance; the balance after a request never exceeds the previous remaining balance.",
+    "scope": "Neutral paid-leave calculation imported from RBS-typed Ruby; bounded input vectors, no Rails controller, database, or arbitrary Ruby."
+  },
+  "reduced_spec": {
+    "id": "paid-leave-reduced",
+    "properties": [
+      { "id": "remaining-nonnegative", "theorem": "PaidLeave.remaining_nonneg" },
+      { "id": "remaining-bounded", "theorem": "PaidLeave.remaining_le_total" },
+      { "id": "carryover-bounded", "theorem": "PaidLeave.carryover_le_cap" },
+      { "id": "request-within-balance", "theorem": "PaidLeave.can_request_within_balance" },
+      { "id": "balance-after-nonnegative", "theorem": "PaidLeave.balance_after_request_nonneg" }
+    ]
+  },
+  "paths": {
+    "compiler_free": {
+      "role": "original Ruby source executed directly",
+      "artifact": "import_examples/paid_leave.rb",
+      "sha256": "103a07368c05b4bae4a1fdcebd6ad4ac4eba19597020d4f0456ab1ad4cfcead0",
+      "harness": "test/fixtures/evaluation/bidirectional/harness_paid_leave_source.rb",
+      "harness_sha256": "d102d27858ea4cfe22b8f9b17855bfa9c054681d1bbbe9500b7461eb140500a9",
+      "boundary": "No compiler or runtime guard: Ruby receives its normal Integer/Bool arguments."
+    },
+    "compiler_backed": {
+      "role": "Lean-authored core emitted to Ruby by lean_ruby",
+      "artifact": "rails_example/app/verified/paid_leave.rb",
+      "sha256": "258e9ccb101218647179df37432405975c666bb6348fa4377f8ac5a814c9d407",
+      "harness": "test/fixtures/evaluation/bidirectional/harness_paid_leave_generated.rb",
+      "harness_sha256": "8cba7025d13898c9202e8b0a360a2ae50741eb9946510605551e17ad92302ebd",
+      "boundary": "Generated Ruby + LeanRuntime nat!/Data guards; runtime version is checked by the generated file.",
+      "lean_source": "Examples/PaidLeave.lean",
+      "proved_theorems": [
+        "Examples.PaidLeave.remainingLeave_le_total",
+        "Examples.PaidLeave.remainingLeave_zero_when_exceeded",
+        "Examples.PaidLeave.carryoverDays_le_cap",
+        "Examples.PaidLeave.carryoverDays_le_unused",
+        "Examples.PaidLeave.approved_never_exceeds_total",
+        "Examples.PaidLeave.fixed_policy_decision_matches_balance_guard"
+      ]
+    }
+  },
+  "vectors": [
+    { "id": "rem-1", "method": "remaining", "args": [10, 3], "expected": 7, "lean_expr": "remaining 10 3", "expected_lean": "7" },
+    { "id": "rem-2", "method": "remaining", "args": [0, 5], "expected": 0, "lean_expr": "remaining 0 5", "expected_lean": "0" },
+    { "id": "rem-3", "method": "remaining", "args": [7, 7], "expected": 0, "lean_expr": "remaining 7 7", "expected_lean": "0" },
+    { "id": "carry-1", "method": "carryover", "args": [5, 3], "expected": 3, "lean_expr": "carryover 5 3", "expected_lean": "3" },
+    { "id": "carry-2", "method": "carryover", "args": [2, 3], "expected": 2, "lean_expr": "carryover 2 3", "expected_lean": "2" },
+    { "id": "carry-3", "method": "carryover", "args": [0, 3], "expected": 0, "lean_expr": "carryover 0 3", "expected_lean": "0" },
+    { "id": "carry-4", "method": "carryover", "args": [3, 0], "expected": 0, "lean_expr": "carryover 3 0", "expected_lean": "0" },
+    { "id": "request-1", "method": "can_request", "args": [5, 3], "expected": true, "lean_expr": "can_request 5 3 false", "expected_lean": "true" },
+    { "id": "request-2", "method": "can_request", "args": [5, 0], "expected": false, "lean_expr": "can_request 5 0 false", "expected_lean": "false" },
+    { "id": "request-3", "method": "can_request", "args": [5, 6], "expected": false, "lean_expr": "can_request 5 6 false", "expected_lean": "false" },
+    { "id": "request-4", "method": "can_request", "args": [0, 1], "expected": false, "lean_expr": "can_request 0 1 false", "expected_lean": "false" },
+    { "id": "balance-1", "method": "balance_after_request", "args": [10, 3, 4], "expected": 3, "lean_expr": "balance_after_request 10 3 4", "expected_lean": "3" },
+    { "id": "balance-2", "method": "balance_after_request", "args": [10, 8, 5], "expected": 2, "lean_expr": "balance_after_request 10 8 5", "expected_lean": "2" },
+    { "id": "pre-neg-total", "method": "remaining", "args": [-1, 0], "precondition": { "path": "compiler_backed", "error": "ArgumentError" } },
+    { "id": "pre-neg-cap", "method": "carryover", "args": [1, -2], "precondition": { "path": "compiler_backed", "error": "ArgumentError" } },
+    { "id": "pre-float-total", "method": "remaining", "args": [1.5, 0], "precondition": { "path": "compiler_backed", "error": "ArgumentError" } }
+  ],
+  "lean": {
+    "imports": ["ImportedExamples.PaidLeave"],
+    "opens": ["PaidLeave"],
+    "files": ["ImportedExamples/PaidLeaveProofs.lean"]
+  },
+  "guarantee_scope": {
+    "transformations": [
+      { "id": "ruby-to-lean-import", "status": "tested", "theorem": "LeanRuby.RubyImport.imported_sound", "scope": "Prism/RBS frontend; imported_sound is per-module translation validation, not a parser proof." },
+      { "id": "core-to-ruby", "status": "proved", "theorem": "LeanRuby.CoreToRuby.compileProg_sound", "scope": "The Core AST to Ruby AST step; printer output remains tested." }
+    ],
+    "runtime": [
+      { "id": "lean-runtime-guards", "status": "tested", "scope": "LeanRuntime nat!/Data/version guards are boundary tests, not kernel proofs." },
+      { "id": "ruby-version", "status": "contract", "scope": "Generated code requires Ruby >= 3.2 and the generated runtime version 3." }
+    ],
+    "dependency_contracts": [
+      { "id": "rbs-signatures", "status": "tested", "scope": "The importer consumes the checked-in RBS signatures; missing or widened signatures are rejected." }
+    ],
+    "unsupported": [
+      "loops, recursion, exceptions, mutable receiver state, and unmodeled stdlib behavior",
+      "arbitrary CRuby integer/encoding/resource semantics outside the imported subset",
+      "Rails controllers, ActiveRecord, and database behavior"
+    ]
+  },
+  "comparison": {
+    "comprehension": { "status": "not_measured", "note": "A human/agent comprehension study is external; no claim is inferred from artifact size." },
+    "assurance_strength": [
+      { "approach": "compiler_free", "level": "S2", "basis": "Differential execution of the original Ruby on recorded vectors." },
+      { "approach": "compiler_backed", "level": "S3", "basis": "Kernel-checked Lean core plus tested printer/runtime, conditional on the listed contracts." }
+    ],
+    "defect_detection": {
+      "compiler_free": { "status": "not_measured", "basis": "Only recorded vectors; no mutation run is claimed here." },
+      "compiler_backed": { "status": "not_measured", "basis": "Lean can refute the modeled property, but a mutation study is external." }
+    }
+  }
+}

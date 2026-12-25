@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:/Ruby34-x64/bin/ruby.exe -w test/frontend_emitter_validation_test.rb",
+  "argv": [
+    "C:/Ruby34-x64/bin/ruby.exe",
+    "-w",
+    "test/frontend_emitter_validation_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-11T12:04:22Z",
+  "finished_at": "2026-12-11T12:06:02Z",
+  "duration_seconds": 99.767,
+  "commit": "d899d0f0252c4fa316f973e294ace92f8917a38b",
+  "dirty_worktree": false,
+  "worktree": {
+    "before": {
+      "clean": true,
+      "paths": []
+    },
+    "after": {
+      "clean": true,
+      "paths": []
+    }
+  },
+  "input": "test/frontend_emitter_validation_test.rb",
+  "input_sha256": "2de57e4f33495655237ba750eff380913db70be4507ea03e12eb9f3147d2b109",
+  "dependencies": {
+    "rails_formal/assurance/refinement_erasure_contract.json": "122c517413de9d4405c690b41673ad246a04d25b0c6e1e9467beb82b1450a27e",
+    "test/fixtures/evaluation/bidirectional/paid_leave.json": "5de327cda19ae981c71ad74f4d7a1b36e08e987addb167b1cefaeafd6bd8fa16",
+    "LeanRuby/CoreToRuby/RoundTrip.lean": "6b2ead1553a30d9ac38c59e182a3d0f4d2f38110f45180c6deca88b04b2340ab",
+    "LeanRuby/RubyImport/LiftProofs.lean": "12b02d5b46118fc129e29949463883e05324fb1127fdef88155fed3e868d2b94",
+    "tools/frontend_emitter.rb": "d23655659d31ecd882a40bb76b9e859159cd73bb0a08c969948688249a62b56b",
+    "lib/rails_formal/frontend_emitter_validation.rb": "4b93c5f771e68ce8a76b51adc71fa1fead464960ab2af88d482ea062a5600c6c"
+  },
+  "stdout_sha256": "7ea3db0fdd3fb71ec131f6c181b7907e97dfec8298afd6ad974efea4930ad597",
+  "stderr_sha256": "bf8f067e6d39a16dc7e36baf876e1dcc33756be4ca87a01135e88e0c43994dec",
+  "stdout_tail": "Run options: --seed 21641\n\n# Running:\n\n...................\n\nFinished in 99.242346s, 0.1915 runs/s, 1.5417 assertions/s.\n\n19 runs, 153 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "4/arithmetic_rt.rb:320: warning: previous definition of _impl_minutes_part was here\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-c5yf14/arithmetic_rt.rb:326: warning: method redefined; discarding old _impl_sign\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-zfcae4/arithmetic_rt.rb:326: warning: previous definition of _impl_sign was here\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-c5yf14/arithmetic_rt.rb:345: warning: method redefined; discarding old _impl_distance\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-zfcae4/arithmetic_rt.rb:345: warning: previous definition of _impl_distance was here\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-c5yf14/arithmetic_rt.rb:351: warning: method redefined; discarding old _impl_greeting\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-zfcae4/arithmetic_rt.rb:351: warning: previous definition of _impl_greeting was here\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-c5yf14/arithmetic_rt.rb:358: warning: method redefined; discarding old _impl_same_text\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-zfcae4/arithmetic_rt.rb:358: warning: previous definition of _impl_same_text was here\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-c5yf14/arithmetic_rt.rb:362: warning: method redefined; discarding old _impl_arithmetic_clamp_percent_local_1\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-zfcae4/arithmetic_rt.rb:362: warning: previous definition of _impl_arithmetic_clamp_percent_local_1 was here\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-c5yf14/arithmetic_rt.rb:373: warning: method redefined; discarding old _impl_arithmetic_exactly_one_local_1\nC:HOME/AppData/Local/Temp/frontend-roundtrip20261211-10648-zfcae4/arithmetic_rt.rb:373: warning: previous definition of _impl_arithmetic_exactly_one_local_1 was here\n",
+  "structured_result": {
+    "status": "passed",
+    "runs": 19,
+    "assertions": 153,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {
+    "QUINT_BIN": "C:\\Users\\issei\\orca\\lean-ruby-transpiler\\tools\\quint\\node_modules\\.bin\\quint.cmd",
+    "Z3_BIN": "C:\\Users\\issei\\tools\\z3\\z3-4.13.0-x64-win\\bin\\z3.exe",
+    "BUNDLE_GEMFILE": "C:\\Users\\issei\\orca\\workspaces\\lean-ruby-transpiler\\agent-assurance-final2\\rails_example\\Gemfile",
+    "RUBYLIB": "C:\\Ruby34-x64\\lib\\ruby\\gems\\3.4.0\\gems\\sqlite3-2.6.0\\lib"
+  }
+}

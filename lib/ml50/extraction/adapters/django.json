@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "contract_version": "ml50.extraction.adapter.v1",
+  "framework": "django",
+  "language": "python",
+  "adapter_version": "1.0.0",
+  "detection": {
+    "markers": ["manage.py", "requirements.txt"],
+    "source_globs": ["**/*.py", "requirements.txt"]
+  },
+  "source_roles": [
+    { "glob": "**/models.py", "role": "model" },
+    { "glob": "**/views.py", "role": "controller" },
+    { "glob": "**/urls.py", "role": "route" },
+    { "glob": "manage.py", "role": "config" },
+    { "glob": "**/settings.py", "role": "config" }
+  ],
+  "dependency_files": ["requirements.txt"],
+  "dependency_contract": {
+    "contract_id": "django.dependencies.opaque.v1",
+    "reason": "Pinned Python distributions are treated as an opaque dependency frame bound by the requirements digest.",
+    "mode": "digest_pinned_opaque"
+  },
+  "rules": [
+    {
+      "id": "django.validation.min_value",
+      "kind": "input_validation",
+      "regex": "([a-z_][a-z0-9_]*)\\s*=\\s*models\\.\\w+Field\\([^\\n]*MinValueValidator\\((\\d+)\\)",
+      "expression": "${1} >= ${2}",
+      "confidence": 0.95,
+      "unknowns": []
+    },
+    {
+      "id": "django.view.positive_days_guard",
+      "kind": "input_validation",
+      "regex": "^\\s*if\\s+([a-z_][a-z0-9_.]*)\\s*<=\\s*(\\d+):",
+      "expression": "${1} > ${2}",
+      "confidence": 0.9,
+      "unknowns": []
+    },
+    {
+      "id": "django.urls.approve_endpoint",
+      "kind": "endpoint_contract",
+      "regex": "path\\(\\s*[\"']([^\"']+)[\"']",
+      "expression": "endpoint ${1}",
+      "confidence": 0.95,
+      "unknowns": []
+    }
+  ],
+  "unmodeled_markers": [
+    { "construct": "raw_sql", "regex": "\\.objects\\.raw\\(|connection\\.cursor" },
+    { "construct": "signal", "regex": "post_save\\.connect|@receiver\\(" },
+    { "construct": "background_task", "regex": "\\.delay\\(|\\.apply_async\\(" }
+  ],
+  "contracts": [],
+  "provenance": {
+    "neutral_fixture": true,
+    "license": "MIT",
+    "origin": "authored for the ML50 neutral fixture set"
+  }
+}

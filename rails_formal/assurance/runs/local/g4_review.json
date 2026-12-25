@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "C:\\\\Ruby34-x64\\\\bin\\\\ruby.exe -w test/g4_review_test.rb",
+  "argv": [
+    "C:\\Ruby34-x64\\bin\\ruby.exe",
+    "-w",
+    "test/g4_review_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-12T09:22:48Z",
+  "finished_at": "2026-12-12T09:22:49Z",
+  "duration_seconds": 0.86,
+  "commit": "125fe1b77d2f2f6e0bc38f0a5c04d48ebf6e6dd6",
+  "dirty_worktree": true,
+  "worktree": {
+    "before": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/attestations/g_gate_sync.json",
+        "M rails_formal/assurance/runs/local/g_gate_sync.json"
+      ]
+    },
+    "after": {
+      "clean": false,
+      "paths": [
+        "M rails_formal/assurance/attestations/g_gate_sync.json",
+        "M rails_formal/assurance/runs/local/g_gate_sync.json"
+      ]
+    }
+  },
+  "input": "test/g4_review_test.rb",
+  "input_sha256": "a78f5ebeb027adcc1d981c43e6afb00b55f10da9eca73868007f1846ae31dd4a",
+  "dependencies": {
+    "rails_formal/assurance/g4_review.json": "705dec265a04bf6f74552de8c967cacf5208cb88070db08172edf66f7bcebb82"
+  },
+  "stdout_sha256": "f87f36aef885dadf365cd2b0a3f178fb9b05587f750c617a9be184b80939d714",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "Run options: --seed 8885\n\n# Running:\n\n.\n\nFinished in 0.004642s, 215.4476 runs/s, 133577.5072 assertions/s.\n\n1 runs, 620 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr_tail": "",
+  "structured_result": {
+    "status": "passed",
+    "runs": 1,
+    "assertions": 620,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "tool_versions": {},
+  "environment": {}
+}

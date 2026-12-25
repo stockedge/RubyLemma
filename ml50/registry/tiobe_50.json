@@ -1,0 +1,811 @@
+{
+  "schema_version": 1,
+  "kind": "ml50_tiobe_snapshot",
+  "source_url": "https://www.tiobe.com/tiobe-index/",
+  "snapshot_month": "2026-08",
+  "december_reconciliation_status": "provisional_2026_08_pending_2026_12_diff",
+  "captured_at": "2026-12-13T00:00:00Z",
+  "language_count": 50,
+  "languages": [
+    {
+      "id": "python",
+      "issue_number": 110,
+      "priority": "P0",
+      "tiobe_name": "Python",
+      "tiobe_rank": 1,
+      "snapshot_month": "2026-08",
+      "dialect": "CPython AST + 型注釈/Pyright",
+      "oracle_candidate": "CPython",
+      "semantics_focus": "任意精度int、//と%の負数・ゼロ、boolとint、None/truthiness、短絡",
+      "vertical_slice": "型付き認可・料金関数とOptional、list",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "c",
+      "issue_number": 111,
+      "priority": "P1",
+      "tiobe_name": "C",
+      "tiobe_rank": 2,
+      "snapshot_month": "2026-08",
+      "dialect": "Clang AST/LLVM、CompCert等の再利用調査",
+      "oracle_candidate": "Clang/GCC",
+      "semantics_focus": "整数promotion、signed overflow/UB、unsigned wrap、評価順、pointer lifetime",
+      "vertical_slice": "固定幅整数の境界判定と配列bounds",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "cpp",
+      "issue_number": 112,
+      "priority": "P1",
+      "tiobe_name": "C++",
+      "tiobe_rank": 3,
+      "snapshot_month": "2026-08",
+      "dialect": "Clang AST/LLVM",
+      "oracle_candidate": "Clang++",
+      "semantics_focus": "overload、整数promotion、RAII、例外、参照・寿命",
+      "vertical_slice": "値型recordの料金計算とRAII境界",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "java",
+      "issue_number": 113,
+      "priority": "P1",
+      "tiobe_name": "Java",
+      "tiobe_rank": 4,
+      "snapshot_month": "2026-08",
+      "dialect": "javac Tree API/JDT",
+      "oracle_candidate": "OpenJDK",
+      "semantics_focus": "int/long wrap、除算ゼロ、null、virtual dispatch、UTF-16",
+      "vertical_slice": "認可record/enumと例外",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "csharp",
+      "issue_number": 114,
+      "priority": "P1",
+      "tiobe_name": "C#",
+      "tiobe_rank": 5,
+      "snapshot_month": "2026-08",
+      "dialect": "Roslyn semantic model",
+      "oracle_candidate": "dotnet",
+      "semantics_focus": "checked/unchecked、nullable、decimal、LINQ順序",
+      "vertical_slice": "給与・料金decimalとnullable",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "javascript",
+      "issue_number": 115,
+      "priority": "P1",
+      "tiobe_name": "JavaScript",
+      "tiobe_rank": 6,
+      "snapshot_month": "2026-08",
+      "dialect": "TypeScript Compiler API/ESTree",
+      "oracle_candidate": "Node.js",
+      "semantics_focus": "Number/BigInt、NaN、undefined/null、===、truthiness、coercion",
+      "vertical_slice": "明示型契約付き認可と短絡",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "visual_basic",
+      "issue_number": 116,
+      "priority": "P2",
+      "tiobe_name": "Visual Basic",
+      "tiobe_rank": 7,
+      "snapshot_month": "2026-08",
+      "dialect": "Roslyn VB.NET",
+      "oracle_candidate": "dotnet VB",
+      "semantics_focus": "Option Strict、Nothing、Integer overflow、\\ と /、文字列比較",
+      "vertical_slice": "型付き業務判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "sql",
+      "issue_number": 117,
+      "priority": "P1",
+      "tiobe_name": "SQL",
+      "tiobe_rank": 8,
+      "snapshot_month": "2026-08",
+      "dialect": "SQLGlot/Calcite、PostgreSQL方言を明示",
+      "oracle_candidate": "PostgreSQL",
+      "semantics_focus": "NULL三値、bag、join、aggregate、ORDER BY、collation",
+      "vertical_slice": "権限抽出queryと集計",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "r",
+      "issue_number": 118,
+      "priority": "P2",
+      "tiobe_name": "R",
+      "tiobe_rank": 9,
+      "snapshot_month": "2026-08",
+      "dialect": "R parse/AST",
+      "oracle_candidate": "GNU R",
+      "semantics_focus": "NA/NaN、vector recycling、1-based index、integer overflow",
+      "vertical_slice": "ベクトル集計・欠損判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "rust",
+      "issue_number": 119,
+      "priority": "P1",
+      "tiobe_name": "Rust",
+      "tiobe_rank": 10,
+      "snapshot_month": "2026-08",
+      "dialect": "Charon/Aeneas、rustc MIR",
+      "oracle_candidate": "rustc",
+      "semantics_focus": "所有権、borrow、Option/Result、debug/release overflow、panic",
+      "vertical_slice": "安全な料金関数とResult",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "delphi_object_pascal",
+      "issue_number": 120,
+      "priority": "P2",
+      "tiobe_name": "Delphi/Object Pascal",
+      "tiobe_rank": 11,
+      "snapshot_month": "2026-08",
+      "dialect": "Free Pascal AST/文法、Delphi差分契約",
+      "oracle_candidate": "Free Pascal＋Delphi適合性は別検証",
+      "semantics_focus": "range/overflow checks、div/mod、set、nil",
+      "vertical_slice": "record/enum業務計算",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "scratch",
+      "issue_number": 121,
+      "priority": "P2",
+      "tiobe_name": "Scratch",
+      "tiobe_rank": 12,
+      "snapshot_month": "2026-08",
+      "dialect": "SB3 JSON blocks",
+      "oracle_candidate": "Scratch VM",
+      "semantics_focus": "動的coercion、1-based list、broadcast、tick",
+      "vertical_slice": "ブロック状態機械とスコア判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "php",
+      "issue_number": 122,
+      "priority": "P1",
+      "tiobe_name": "PHP",
+      "tiobe_rank": 13,
+      "snapshot_month": "2026-08",
+      "dialect": "nikic PHP-Parser/PHPStan",
+      "oracle_candidate": "PHP CLI",
+      "semantics_focus": "strict_types、==/===、null、配列key、int overflow",
+      "vertical_slice": "型付き料金・認可関数",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "go",
+      "issue_number": 123,
+      "priority": "P0",
+      "tiobe_name": "Go",
+      "tiobe_rank": 14,
+      "snapshot_month": "2026-08",
+      "dialect": "go/ast + go/types + go/ssa",
+      "oracle_candidate": "Go toolchain",
+      "semantics_focus": "int幅、整数除算、nil interface、panic、slice alias",
+      "vertical_slice": "認可と料金の純粋関数",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "fortran",
+      "issue_number": 124,
+      "priority": "P2",
+      "tiobe_name": "Fortran",
+      "tiobe_rank": 15,
+      "snapshot_month": "2026-08",
+      "dialect": "Flang/fparser",
+      "oracle_candidate": "gfortran",
+      "semantics_focus": "kind、1-based配列、column-major、整数除算、浮動小数点",
+      "vertical_slice": "配列集計と範囲判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "ruby",
+      "issue_number": 125,
+      "priority": "P0",
+      "tiobe_name": "Ruby",
+      "tiobe_rank": 16,
+      "snapshot_month": "2026-08",
+      "dialect": "Prism/RBS/RubyCore、#94を利用",
+      "oracle_candidate": "CRuby",
+      "semantics_focus": "floor除算、nil/truthiness、Integer、Date、動的dispatch",
+      "vertical_slice": "RBS付き認可・休暇・料金",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "swift",
+      "issue_number": 126,
+      "priority": "P1",
+      "tiobe_name": "Swift",
+      "tiobe_rank": 17,
+      "snapshot_month": "2026-08",
+      "dialect": "SwiftSyntax/SIL",
+      "oracle_candidate": "Swift toolchain",
+      "semantics_focus": "Optional、Int overflow trap、&+、value/reference semantics",
+      "vertical_slice": "structとenumの判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "perl",
+      "issue_number": 127,
+      "priority": "P2",
+      "tiobe_name": "Perl",
+      "tiobe_rank": 18,
+      "snapshot_month": "2026-08",
+      "dialect": "PPI等＋意味解析",
+      "oracle_candidate": "Perl 5",
+      "semantics_focus": "scalar/list context、undef、数値文字列coercion、eq/==",
+      "vertical_slice": "明示contextの検証関数",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "cobol",
+      "issue_number": 128,
+      "priority": "P2",
+      "tiobe_name": "COBOL",
+      "tiobe_rank": 19,
+      "snapshot_month": "2026-08",
+      "dialect": "GnuCOBOL parser/AST",
+      "oracle_candidate": "GnuCOBOL",
+      "semantics_focus": "PIC、COMP-3、固定小数点、truncation、SIZE ERROR",
+      "vertical_slice": "請求額・丸め計算",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "assembly_language",
+      "issue_number": 129,
+      "priority": "P2",
+      "tiobe_name": "Assembly language",
+      "tiobe_rank": 20,
+      "snapshot_month": "2026-08",
+      "dialect": "明示ISA x86-64、Capstone等",
+      "oracle_candidate": "native x86-64/独立emulator",
+      "semantics_focus": "bitvector、flags、signed/unsigned branch、memory",
+      "vertical_slice": "範囲判定・固定幅演算",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "ada",
+      "issue_number": 130,
+      "priority": "P1",
+      "tiobe_name": "Ada",
+      "tiobe_rank": 21,
+      "snapshot_month": "2026-08",
+      "dialect": "Libadalang/GNAT",
+      "oracle_candidate": "GNAT",
+      "semantics_focus": "range constraints、modular integer、Constraint_Error、契約",
+      "vertical_slice": "subtype境界付き承認",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "classic_visual_basic",
+      "issue_number": 131,
+      "priority": "P2",
+      "tiobe_name": "Classic Visual Basic",
+      "tiobe_rank": 22,
+      "snapshot_month": "2026-08",
+      "dialect": "VB6文法/型解析",
+      "oracle_candidate": "ライセンス済みVB6実行環境",
+      "semantics_focus": "Variant、Null/Empty、On Error、整数幅、ByRef",
+      "vertical_slice": "業務料金・例外判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "objective_c",
+      "issue_number": 132,
+      "priority": "P1",
+      "tiobe_name": "Objective-C",
+      "tiobe_rank": 23,
+      "snapshot_month": "2026-08",
+      "dialect": "Clang AST",
+      "oracle_candidate": "Clang + Objective-C runtime",
+      "semantics_focus": "nil message、NSInteger幅、dynamic dispatch、ARC",
+      "vertical_slice": "値計算とnil境界",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "sas",
+      "issue_number": 133,
+      "priority": "P2",
+      "tiobe_name": "SAS",
+      "tiobe_rank": 24,
+      "snapshot_month": "2026-08",
+      "dialect": "SAS DATA step parser",
+      "oracle_candidate": "ライセンス済みSAS",
+      "semantics_focus": "missing値順序、PDV、retain、BY group、数値精度",
+      "vertical_slice": "グループ集計と欠損判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "matlab",
+      "issue_number": 134,
+      "priority": "P2",
+      "tiobe_name": "MATLAB",
+      "tiobe_rank": 25,
+      "snapshot_month": "2026-08",
+      "dialect": "MATLAB parser/AST",
+      "oracle_candidate": "MATLAB（Octaveは補助のみ）",
+      "semantics_focus": "1-based indexing、column-major、matrix vs elementwise、NaN",
+      "vertical_slice": "行列集計と境界判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "julia",
+      "issue_number": 135,
+      "priority": "P2",
+      "tiobe_name": "Julia",
+      "tiobe_rank": 26,
+      "snapshot_month": "2026-08",
+      "dialect": "JuliaSyntax + typed IR",
+      "oracle_candidate": "Julia",
+      "semantics_focus": "multiple dispatch、Int wrap、missing、broadcast、1-based",
+      "vertical_slice": "型付き数値計算",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "pl_sql",
+      "issue_number": 136,
+      "priority": "P1",
+      "tiobe_name": "PL/SQL",
+      "tiobe_rank": 27,
+      "snapshot_month": "2026-08",
+      "dialect": "Oracle PL/SQL parser",
+      "oracle_candidate": "Oracle DB",
+      "semantics_focus": "NULL/empty string、NUMBER、exception、transaction",
+      "vertical_slice": "承認procedure・rollback",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "kotlin",
+      "issue_number": 137,
+      "priority": "P1",
+      "tiobe_name": "Kotlin",
+      "tiobe_rank": 28,
+      "snapshot_month": "2026-08",
+      "dialect": "Kotlin compiler FIR/IR",
+      "oracle_candidate": "Kotlin/JVM",
+      "semantics_focus": "null safety、Int wrap、smart cast、sealed class、JVM dispatch",
+      "vertical_slice": "権限sealed型とnullable",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "ocaml",
+      "issue_number": 138,
+      "priority": "P2",
+      "tiobe_name": "OCaml",
+      "tiobe_rank": 29,
+      "snapshot_month": "2026-08",
+      "dialect": "compiler-libs typedtree",
+      "oracle_candidate": "OCaml",
+      "semantics_focus": "machine int、pattern matching、exception、評価順",
+      "vertical_slice": "ADT承認判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "transact_sql",
+      "issue_number": 139,
+      "priority": "P1",
+      "tiobe_name": "Transact-SQL",
+      "tiobe_rank": 30,
+      "snapshot_month": "2026-08",
+      "dialect": "ScriptDom",
+      "oracle_candidate": "SQL Server",
+      "semantics_focus": "NULL三値、decimal rounding、collation、transaction/XACT_ABORT",
+      "vertical_slice": "集計procedure・rollback",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "labview",
+      "issue_number": 140,
+      "priority": "P2",
+      "tiobe_name": "LabVIEW",
+      "tiobe_rank": 31,
+      "snapshot_month": "2026-08",
+      "dialect": "VI export/公式API",
+      "oracle_candidate": "ライセンス済みLabVIEW",
+      "semantics_focus": "dataflow token、wire type、error cluster、並列実行",
+      "vertical_slice": "計測閾値と状態遷移",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "dart",
+      "issue_number": 141,
+      "priority": "P1",
+      "tiobe_name": "Dart",
+      "tiobe_rank": 32,
+      "snapshot_month": "2026-08",
+      "dialect": "Dart analyzer/kernel",
+      "oracle_candidate": "Dart VM",
+      "semantics_focus": "null safety、VM vs JS integer、late、async",
+      "vertical_slice": "null-safe料金判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "caml",
+      "issue_number": 142,
+      "priority": "P2",
+      "tiobe_name": "Caml",
+      "tiobe_rank": 33,
+      "snapshot_month": "2026-08",
+      "dialect": "Caml Light等の方言固定（OCamlと区別）",
+      "oracle_candidate": "固定Caml処理系",
+      "semantics_focus": "整数幅、pattern matching、例外、評価順",
+      "vertical_slice": "ADT分類・再帰",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "lua",
+      "issue_number": 143,
+      "priority": "P2",
+      "tiobe_name": "Lua",
+      "tiobe_rank": 34,
+      "snapshot_month": "2026-08",
+      "dialect": "Lua parser/luac",
+      "oracle_candidate": "Lua 5.4",
+      "semantics_focus": "nil、truthiness、integer/float、table holes、multi-return",
+      "vertical_slice": "明示型契約付き判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "gml",
+      "issue_number": 144,
+      "priority": "P2",
+      "tiobe_name": "GML",
+      "tiobe_rank": 35,
+      "snapshot_month": "2026-08",
+      "dialect": "GameMaker Language parser",
+      "oracle_candidate": "GameMaker runtime",
+      "semantics_focus": "undefined/noone、real、instance scope、イベント順",
+      "vertical_slice": "ゲーム状態・スコア判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "vhdl",
+      "issue_number": 145,
+      "priority": "P2",
+      "tiobe_name": "VHDL",
+      "tiobe_rank": 36,
+      "snapshot_month": "2026-08",
+      "dialect": "GHDL AST",
+      "oracle_candidate": "GHDL",
+      "semantics_focus": "std_logic多値、delta cycles、signal vs variable、width",
+      "vertical_slice": "同期カウンタ・安全invariant",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "prolog",
+      "issue_number": 146,
+      "priority": "P2",
+      "tiobe_name": "Prolog",
+      "tiobe_rank": 37,
+      "snapshot_month": "2026-08",
+      "dialect": "SWI-Prolog term parser",
+      "oracle_candidate": "SWI-Prolog",
+      "semantics_focus": "unification、backtracking、cut、negation as failure",
+      "vertical_slice": "権限関係と解集合",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "abap",
+      "issue_number": 147,
+      "priority": "P2",
+      "tiobe_name": "ABAP",
+      "tiobe_rank": 38,
+      "snapshot_month": "2026-08",
+      "dialect": "abaplint＋公式仕様",
+      "oracle_candidate": "SAP ABAP runtime",
+      "semantics_focus": "initial値、packed decimal、internal table key、sy-subrc",
+      "vertical_slice": "業務伝票・料金判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "powershell",
+      "issue_number": 148,
+      "priority": "P2",
+      "tiobe_name": "PowerShell",
+      "tiobe_rank": 39,
+      "snapshot_month": "2026-08",
+      "dialect": "System.Management.Automation AST",
+      "oracle_candidate": "pwsh",
+      "semantics_focus": "pipeline enumeration、$null、coercion、terminating/nonterminating error",
+      "vertical_slice": "オブジェクト集計と判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "lisp",
+      "issue_number": 149,
+      "priority": "P2",
+      "tiobe_name": "Lisp",
+      "tiobe_rank": 40,
+      "snapshot_month": "2026-08",
+      "dialect": "Common Lisp reader/AST",
+      "oracle_candidate": "SBCL",
+      "semantics_focus": "nil、bignum、lexical scope、multiple values、macro境界",
+      "vertical_slice": "リスト再帰と権限判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "zig",
+      "issue_number": 150,
+      "priority": "P1",
+      "tiobe_name": "Zig",
+      "tiobe_rank": 41,
+      "snapshot_month": "2026-08",
+      "dialect": "Zig compiler AST/ZIR",
+      "oracle_candidate": "Zig",
+      "semantics_focus": "safety mode、overflow、error union、optional、pointer",
+      "vertical_slice": "固定幅計算とerror union",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "vbscript",
+      "issue_number": 151,
+      "priority": "P2",
+      "tiobe_name": "VBScript",
+      "tiobe_rank": 42,
+      "snapshot_month": "2026-08",
+      "dialect": "VBScript grammar/COM boundary",
+      "oracle_candidate": "Windows Script Host VBScript（利用可能な環境）",
+      "semantics_focus": "Variant、Null/Empty、ByRef、On Error Resume Next",
+      "vertical_slice": "料金・Null判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "d",
+      "issue_number": 152,
+      "priority": "P1",
+      "tiobe_name": "D",
+      "tiobe_rank": 43,
+      "snapshot_month": "2026-08",
+      "dialect": "DMD AST",
+      "oracle_candidate": "DMD/LDC",
+      "semantics_focus": "整数幅、overflow、slice、@safe、例外",
+      "vertical_slice": "struct料金計算",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "typescript",
+      "issue_number": 153,
+      "priority": "P0",
+      "tiobe_name": "TypeScript",
+      "tiobe_rank": 44,
+      "snapshot_month": "2026-08",
+      "dialect": "TypeScript Compiler API + checker",
+      "oracle_candidate": "Node.js + tsc",
+      "semantics_focus": "型消去、Number/BigInt、undefined/null、strictNullChecks、union narrowing",
+      "vertical_slice": "判別unionによる権限判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "supported_subset"
+      }
+    },
+    {
+      "id": "c_shell",
+      "issue_number": 154,
+      "priority": "P2",
+      "tiobe_name": "C shell",
+      "tiobe_rank": 45,
+      "snapshot_month": "2026-08",
+      "dialect": "csh grammar",
+      "oracle_candidate": "tcsh/csh方言を固定",
+      "semantics_focus": "quoting、glob、exit status、variable expansion、整数評価",
+      "vertical_slice": "隔離ファイルfixtureの条件分岐",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "xpp",
+      "issue_number": 155,
+      "priority": "P2",
+      "tiobe_name": "X++",
+      "tiobe_rank": 46,
+      "snapshot_month": "2026-08",
+      "dialect": "Dynamics X++ parser/metadata",
+      "oracle_candidate": "ライセンス済みDynamics環境",
+      "semantics_focus": "enum、real/decimal、null、table buffer、tts transaction",
+      "vertical_slice": "業務伝票とrollback",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "ladder_logic",
+      "issue_number": 156,
+      "priority": "P2",
+      "tiobe_name": "Ladder Logic",
+      "tiobe_rank": 47,
+      "snapshot_month": "2026-08",
+      "dialect": "IEC 61131-3 PLCopen XML",
+      "oracle_candidate": "対象PLC simulatorを固定",
+      "semantics_focus": "scan cycle、coil/contact、latch、timer、input snapshot",
+      "vertical_slice": "インターロックの状態不変条件",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "haskell",
+      "issue_number": 157,
+      "priority": "P2",
+      "tiobe_name": "Haskell",
+      "tiobe_rank": 48,
+      "snapshot_month": "2026-08",
+      "dialect": "GHC API/Core",
+      "oracle_candidate": "GHC",
+      "semantics_focus": "lazy evaluation、bottom、Int/Integer、pattern matching、typeclass",
+      "vertical_slice": "ADT再帰・判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "scala",
+      "issue_number": 158,
+      "priority": "P1",
+      "tiobe_name": "Scala",
+      "tiobe_rank": 49,
+      "snapshot_month": "2026-08",
+      "dialect": "Scala compiler/TASTy",
+      "oracle_candidate": "Scala/JVM",
+      "semantics_focus": "Int wrap、Option、match、implicit/given、JVM dispatch",
+      "vertical_slice": "case class認可判定",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    },
+    {
+      "id": "foxpro",
+      "issue_number": 159,
+      "priority": "P2",
+      "tiobe_name": "(Visual) FoxPro",
+      "tiobe_rank": 50,
+      "snapshot_month": "2026-08",
+      "dialect": "VFP grammar/DBF adapter",
+      "oracle_candidate": "ライセンス済みVisual FoxPro",
+      "semantics_focus": "NULL、空値、numeric precision、work area、SET EXACT",
+      "vertical_slice": "DBF業務集計・比較",
+      "directions": {
+        "source_to_ir": "supported_subset",
+        "ir_to_source": "documented_boundary"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+class ApprovalRequest
+  attr_reader id: Integer
+  attr_reader amount: Integer
+  attr_reader status: String
+
+  def pending?: () -> bool
+end

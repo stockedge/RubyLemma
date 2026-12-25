@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_evd18_runner_evidence",
+  "origin": "independent_runner",
+  "issue_id": 5,
+  "work_ids": [
+    "GAP.5.1",
+    "GAP.5.2",
+    "GAP.5.3",
+    "E18.5.1"
+  ],
+  "run_id": "run-20261216T084818Z-0a80bb3e",
+  "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+  "environment": {
+    "label": "clean_checkout_1",
+    "ruby_version": "4.0.10",
+    "ruby_platform": "x64-mingw-ucrt"
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "rails_formal_evd18_execution_plan",
+    "issue_id": 5,
+    "work_ids": [
+      "GAP.5.1",
+      "GAP.5.2",
+      "GAP.5.3",
+      "E18.5.1"
+    ],
+    "target_sha": "6043e2d1593d1f185f7941b0760ca29e7b8b0672",
+    "source_files": [
+      "lib/rails_formal/gap_5_ci_recovery.rb",
+      "test/gap_5_ci_test.rb",
+      "tools/gap_5_ci.rb"
+    ],
+    "commands": [
+      {
+        "id": "gap_5_test",
+        "kind": "minitest",
+        "required": true,
+        "argv": [
+          "C:/Ruby40-x64/bin/ruby.exe",
+          "-w",
+          "test/gap_5_ci_test.rb"
+        ],
+        "timeout_seconds": 180.0,
+        "env": {}
+      }
+    ],
+    "unmet_external_requirements": [
+      {
+        "id": "hosted_ci_recovery",
+        "owner_issue": 5,
+        "missing_dependency": "GitHub Actions hosted billing/runner quota",
+        "unblock_condition": "Restore hosted GitHub Actions runner and observe green required jobs on same SHA"
+      }
+    ],
+    "review_status": "not_run",
+    "plan_sha256": "5586e7d475119998b59eb0c63cb752af72b30e42796333b2560ebb68bc2f7644"
+  },
+  "status": "verified_tests_only_unmet_external_requirements",
+  "reason": "all_required_commands_passed_but_external_requirements_unmet",
+  "unit_tests_passed": true,
+  "unmet_external_requirements": [
+    {
+      "id": "hosted_ci_recovery",
+      "owner_issue": 5,
+      "missing_dependency": "GitHub Actions hosted billing/runner quota",
+      "unblock_condition": "Restore hosted GitHub Actions runner and observe green required jobs on same SHA"
+    }
+  ],
+  "input_artifact_hashes": {
+    "lib/rails_formal/gap_5_ci_recovery.rb": "49627736045ffb46a707528e9d4497ee9a39368d645373981ae0bc47d4f53c89",
+    "test/gap_5_ci_test.rb": "85922f0a86dbf97ed502645b5e353d0414815bcaf38bb36d58788c55a2b67654",
+    "tools/gap_5_ci.rb": "47fa29fbf7abebccf9b1446c4a2afd01778f434804079053b04edf5b6a8dd2b8"
+  },
+  "commands": [
+    {
+      "id": "gap_5_test",
+      "kind": "minitest",
+      "required": true,
+      "argv": [
+        "C:/Ruby40-x64/bin/ruby.exe",
+        "-w",
+        "test/gap_5_ci_test.rb"
+      ],
+      "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+      "started_at": "2026-12-16T08:48:18.765Z",
+      "finished_at": "2026-12-16T08:48:20.185Z",
+      "duration_seconds": 1.4199,
+      "execution_status": "completed",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout_log": "run-20261216T084818Z-0a80bb3e_a1_gap_5_test.stdout.log",
+      "stderr_log": "run-20261216T084818Z-0a80bb3e_a1_gap_5_test.stderr.log",
+      "stdout_sha256": "40c37c8cf9da5defdb5852535e0f2e52ab6eee9762c103726fcff3f6b5e34ffc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "metrics": {
+        "metric_type": "minitest",
+        "parsed": true,
+        "runs": 13,
+        "assertions": 337,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "outcome": "passed"
+    }
+  ],
+  "test_counts": {
+    "status": "passed",
+    "runs": 13,
+    "assertions": 337,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "run-20261216T084818Z-0a80bb3e",
+      "recorded_at": "2026-12-16T08:48:20.191Z",
+      "status": "verified_tests_only_unmet_external_requirements",
+      "reason": "all_required_commands_passed_but_external_requirements_unmet",
+      "commands": [
+        {
+          "id": "gap_5_test",
+          "kind": "minitest",
+          "required": true,
+          "argv": [
+            "C:/Ruby40-x64/bin/ruby.exe",
+            "-w",
+            "test/gap_5_ci_test.rb"
+          ],
+          "cwd": "C:HOME/AppData/Roaming/orca/acp-temp/antigravity/run-Nu1UVb/evd18-clean-20261216-27228-7gydcl/checkout",
+          "started_at": "2026-12-16T08:48:18.765Z",
+          "finished_at": "2026-12-16T08:48:20.185Z",
+          "duration_seconds": 1.4199,
+          "execution_status": "completed",
+          "exit_code": 0,
+          "signal": null,
+          "error": null,
+          "stdout_log": "run-20261216T084818Z-0a80bb3e_a1_gap_5_test.stdout.log",
+          "stderr_log": "run-20261216T084818Z-0a80bb3e_a1_gap_5_test.stderr.log",
+          "stdout_sha256": "40c37c8cf9da5defdb5852535e0f2e52ab6eee9762c103726fcff3f6b5e34ffc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "metrics": {
+            "metric_type": "minitest",
+            "parsed": true,
+            "runs": 13,
+            "assertions": 337,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "not_run",
+    "required": true
+  },
+  "signature": {
+    "algorithm": "HMAC-SHA256",
+    "key_id": "evd18-independent-runner-local-v1",
+    "origin": "independent_runner",
+    "payload_sha256": "4334df242470fa5c9de670a7c4e91c538e07375029e88b74d32d179ead567e9e",
+    "hmac_sha256": "acb0473d8c09e6555610bd6648de696a2fe7b6496b23b0725c1294f33626dc18"
+  }
+}

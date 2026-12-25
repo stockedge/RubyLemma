@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# push される各 ref の先端を scripts/check_publish_safety.sh で検査し、違反があれば push を止める。
+# 作業ツリーではなく push 対象のコミットを見るため、手元で消した混入が履歴に残っていても検出できる。
+# 検査対象は先端コミットのツリーと、その祖先全体の author/committer メール。中間コミットのファイル本文までは見ない。
+# 意図して迂回するときだけ `git push --no-verify`。
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # ブランチ削除の push は送るものがない
+  [[ "$local_sha" =~ ^0+$ ]] && continue
+  # 警告 (一時パスの記述) は push のたびに数十行出て違反を埋もれさせるため、フックでは違反だけ表示する。
+  # 警告も見たいときは scripts/check_publish_safety.sh を直接実行する。
+  if ! report="$("$repo_root/scripts/check_publish_safety.sh" --revision "$local_sha" "$repo_root" 2>&1)"; then
+    grep -v '^WARNING' <<<"$report" >&2
+    echo "pre-push: ${local_ref} (${local_sha:0:7}) に公開してはいけない情報が含まれる可能性があるため push を中止した" >&2
+    exit 1
+  fi
+done

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "property": "leave_balance_preservation",
+  "target": {
+    "require": "./leave_balance",
+    "module": "PbtLeaveBalance",
+    "method": "approve"
+  },
+  "seed": 20261208,
+  "trials": 300,
+  "arguments": [
+    { "name": "total", "type": "integer", "min": 0, "max": 40 },
+    { "name": "used", "type": "integer", "min": 0, "max": 40 },
+    { "name": "requested", "type": "integer", "min": 0, "max": 40 }
+  ],
+  "preconditions": [
+    "args[:total] >= args[:used]",
+    "args[:used] >= 0",
+    "args[:requested] >= 0"
+  ],
+  "postconditions": [
+    "result[:used] >= 0",
+    "result[:used] <= args[:total]",
+    "result[:accepted] || result[:used] == args[:used]",
+    "!result[:accepted] || result[:used] == args[:used] + args[:requested]"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "3e25f99bb56e35cf7dff8778cd9be73f7656d5d3",
+  "features": [
+    {
+      "id": "subset.integer_arithmetic",
+      "title": "Representable integer arithmetic",
+      "description": "Source-language integer expressions in the ML50 representable subset are parsed/typed into the shared model and, for the reverse direction, emitted back into executable source. A cell is successful only with a checked evidence record and an observed compatible toolchain.",
+      "directions": ["source_to_model", "model_to_source"]
+    },
+    {
+      "id": "subset.control_flow",
+      "title": "Conditionals and bounded loops",
+      "description": "Conditionals and bounded loops in the ML50 representable subset are represented in the shared model and, for the reverse direction, emitted as executable source. Termination and semantic preservation remain separate claims and are never inferred from a native quickstart.",
+      "directions": ["source_to_model", "model_to_source"]
+    }
+  ],
+  "claims": [],
+  "evidence": []
+}

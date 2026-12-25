@@ -1,0 +1,879 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_spec_workflow_state",
+  "created_at": "2026-12-19T01:40:49Z",
+  "updated_at": "2026-12-19T01:40:52Z",
+  "stages": {
+    "extract": {
+      "stage": "extract",
+      "status": "completed",
+      "completed_at": "2026-12-19T01:40:49Z",
+      "artifact_sha256": "c8b688fba72929f0bb56cc59edef703acba4f78b1d000d1d43ae71af4ec7a806",
+      "artifact": {
+        "schema_version": 1,
+        "kind": "rails_formal_rspec_expectation_ir",
+        "issue_id": 200,
+        "work_id": "W-RF03.1",
+        "extracted_at": "2026-12-19T01:40:49Z",
+        "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+        "spec_path": "test/fixtures/g1_discount/discount_pricing_spec.rb",
+        "source_digest": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+        "target": {
+          "class": "DiscountPricing",
+          "method": "discounted_price"
+        },
+        "spec_execution_status": "executed",
+        "counts": {
+          "total_examples": 1,
+          "total_expectations": 1,
+          "static_candidates": 1,
+          "runtime_confirmed": 1,
+          "success": 1,
+          "extracted": 1,
+          "unsupported_matcher": 0,
+          "ambiguous_correspondence": 0,
+          "passed": 1,
+          "failed": 0,
+          "error": 0,
+          "pending": 0,
+          "skipped": 0,
+          "not_reached": 0,
+          "unknown": 0
+        },
+        "runtime_probe": {
+          "command": "bundle exec rspec --format json -r <observer> discount_pricing_spec.rb",
+          "exit_code": 0,
+          "rspec_summary": {
+            "duration": 0.001471,
+            "example_count": 1,
+            "failure_count": 0,
+            "pending_count": 0,
+            "errors_outside_of_examples_count": 0
+          },
+          "observer_complete": true,
+          "trace_digest": "035c59d6ba9fb0a5a4753e0a2d62aab50eac0bef96495ee27f3e9b85d514f514",
+          "stderr_first_line": ""
+        },
+        "examples": [
+          {
+            "example_id": "discount_pricing_spec.rb:L6:ex1",
+            "runtime_example_id": "test/fixtures/g1_discount/discount_pricing_spec.rb[1:1]",
+            "status": "passed",
+            "observation_complete": true,
+            "static_expectation_count": 1,
+            "observed_expectation_call_count": 1,
+            "exception_class": null,
+            "exception": null,
+            "pending_message": null,
+            "skipped_declared": false
+          }
+        ],
+        "observation_capabilities": {
+          "same_process_sequential": true,
+          "conditional_reachability": true,
+          "loops_multiple_iterations": true,
+          "failure_abort_not_reached": true,
+          "aggregate_failures": true,
+          "pending_and_skip_distinguished": true,
+          "custom_matcher_execution_observed": true,
+          "retry": "unsupported_explicitly_unknown",
+          "parallel_processes": "per_process_observation_only_not_merged",
+          "multi_thread_expectations_within_one_example": "unsupported_explicitly_unknown",
+          "abrupt_process_termination": "missing_observer_output_is_unknown"
+        },
+        "assurance_note": "Work 1 extracts and reconciles RSpec expectations only. It does NOT claim full specification extraction or implementation proof.",
+        "expectations": [
+          {
+            "example_id": "discount_pricing_spec.rb:L6:ex1",
+            "runtime_example_id": "test/fixtures/g1_discount/discount_pricing_spec.rb[1:1]",
+            "example_description": "gives 90 JPY for 100 JPY at 10 percent off",
+            "expectation_id": "discount_pricing_spec.rb:L6:ex1:exp1",
+            "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+            "source_location": {
+              "file": "test/fixtures/g1_discount/discount_pricing_spec.rb",
+              "line": 7,
+              "start_offset": 159,
+              "end_offset": 218
+            },
+            "source_digest": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+            "runtime_trace_digest": "035c59d6ba9fb0a5a4753e0a2d62aab50eac0bef96495ee27f3e9b85d514f514",
+            "setup": [],
+            "input_types_and_units": {
+              "price": {
+                "type": "integer",
+                "unit": "JPY"
+              },
+              "rate": {
+                "type": "integer",
+                "unit": "percent"
+              }
+            },
+            "operation": {
+              "receiver": "DiscountPricing",
+              "method": "discounted_price",
+              "args": [
+                100,
+                10
+              ],
+              "all_args_literal": true,
+              "raw": "DiscountPricing.discounted_price(100, 10)"
+            },
+            "matcher": {
+              "polarity": "to",
+              "name": "eq",
+              "supported": true
+            },
+            "expected_value": 90,
+            "observed_value": 90,
+            "observed_exception": null,
+            "observation_status": "observed",
+            "runtime_match_status": "matched",
+            "runtime_evidence": [
+              {
+                "execution_id": "test/fixtures/g1_discount/discount_pricing_spec.rb[1:1]:discount_pricing_spec.rb:L6:ex1:exp1:call1",
+                "runtime_example_id": "test/fixtures/g1_discount/discount_pricing_spec.rb[1:1]",
+                "example_id": "discount_pricing_spec.rb:L6:ex1",
+                "expectation_id": "discount_pricing_spec.rb:L6:ex1:exp1",
+                "revision": "0b114c9ec028d6423f3e4f0a22c43494d487ad22",
+                "source_digest": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+                "trace_digest": "035c59d6ba9fb0a5a4753e0a2d62aab50eac0bef96495ee27f3e9b85d514f514",
+                "call_site": {
+                  "file": "test/fixtures/g1_discount/discount_pricing_spec.rb",
+                  "line": 7
+                },
+                "syntax_node": {
+                  "id": "discount_pricing_spec.rb:L6:ex1:exp1",
+                  "location": {
+                    "file": "test/fixtures/g1_discount/discount_pricing_spec.rb",
+                    "line": 7,
+                    "start_offset": 159,
+                    "end_offset": 218
+                  }
+                },
+                "attempt": 1,
+                "iteration": 1,
+                "sample": {
+                  "args": [
+                    100,
+                    10
+                  ],
+                  "expected": 90
+                },
+                "verb": "to",
+                "matcher_class": "RSpec::Matchers::BuiltIn::Eq",
+                "target_serializable": true,
+                "observed_value": 90,
+                "returned": true,
+                "aggregated_failure": false,
+                "outcome": "passed",
+                "exception": null
+              }
+            ],
+            "unmatched_runtime_expectation_calls": 0,
+            "observation_differs_from_expectation": false,
+            "state_and_side_effects": {
+              "pure_call_assumed": true,
+              "db_changes_observed": "not_monitored_in_pr1"
+            },
+            "preconditions": [],
+            "stubs_and_mocks": [],
+            "extraction_status": "extracted",
+            "execution_status": "passed",
+            "hypothesis_only": false,
+            "unsupported_reason": null
+          }
+        ]
+      },
+      "source_path": "HOME/lean-ruby-transpiler/test/fixtures/g1_discount/discount_pricing_spec.rb"
+    },
+    "generalize": {
+      "stage": "generalize",
+      "status": "candidates_generated",
+      "completed_at": "2026-12-19T01:40:50Z",
+      "artifact_sha256": "e711986506de92c5684ea963475aad61d4dda28a18a7e4098520f5fd2c42e7ce",
+      "artifact": {
+        "schema_version": 1,
+        "kind": "rails_formal_spec_candidate_set",
+        "domain": "discount",
+        "status": "candidates_generated",
+        "target": {
+          "class": "DiscountPricing",
+          "method": "discounted_price"
+        },
+        "candidates": [
+          {
+            "candidate_id": "discount_A_floor_after",
+            "id": "discount_A_floor_after",
+            "source_kind": "deterministic_synthesis",
+            "domain": "discount",
+            "operation": "DiscountPricing.discounted_price",
+            "types": {
+              "price": "integer>=0 JPY",
+              "rate": "integer 0..100 percent",
+              "return": "integer JPY"
+            },
+            "precondition": "price.is_a?(Integer) && price >= 0 && rate.is_a?(Integer) && rate >= 0 && rate <= 100",
+            "postcondition_expr": "floor(price * (100 - rate) / 100)",
+            "formula": "price * (100 - rate) / 100",
+            "rounding_stage": "floor_after_discount",
+            "label_ja": "支払額切捨て",
+            "evidence_ids": [
+              "discount_pricing_spec.rb:L6:ex1:exp1"
+            ],
+            "includes_training_examples": true,
+            "training_example_coverage": [
+              {
+                "input": {
+                  "price": 100,
+                  "rate": 10
+                },
+                "expected": 90,
+                "observed": 90,
+                "matches": true
+              }
+            ],
+            "exceptions": [
+              "ArgumentError on out-of-domain inputs in fixture implementation"
+            ],
+            "invariants": [
+              "pure deterministic integer function"
+            ],
+            "observed_target": "discounted_price",
+            "assumptions": [
+              "price is non-negative Integer JPY",
+              "rate is Integer percent in 0..100"
+            ],
+            "underspecified_regions": [
+              "inputs where floor after discount differs from floor discount amount"
+            ],
+            "falsifiable_prediction": {
+              "input": {
+                "price": 1,
+                "rate": 1
+              },
+              "predicted_output": 0
+            },
+            "normative_approved": false
+          },
+          {
+            "candidate_id": "discount_B_floor_discount",
+            "id": "discount_B_floor_discount",
+            "source_kind": "deterministic_synthesis",
+            "domain": "discount",
+            "operation": "DiscountPricing.discounted_price",
+            "types": {
+              "price": "integer>=0 JPY",
+              "rate": "integer 0..100 percent",
+              "return": "integer JPY"
+            },
+            "precondition": "price.is_a?(Integer) && price >= 0 && rate.is_a?(Integer) && rate >= 0 && rate <= 100",
+            "postcondition_expr": "price - floor(price * rate / 100)",
+            "formula": "price - ((price * rate) / 100)",
+            "rounding_stage": "floor_discount_amount",
+            "label_ja": "割引額切捨て",
+            "evidence_ids": [
+              "discount_pricing_spec.rb:L6:ex1:exp1"
+            ],
+            "includes_training_examples": true,
+            "training_example_coverage": [
+              {
+                "input": {
+                  "price": 100,
+                  "rate": 10
+                },
+                "expected": 90,
+                "observed": 90,
+                "matches": true
+              }
+            ],
+            "exceptions": [
+              "ArgumentError on out-of-domain inputs in fixture implementation"
+            ],
+            "invariants": [
+              "pure deterministic integer function"
+            ],
+            "observed_target": "discounted_price",
+            "assumptions": [
+              "price is non-negative Integer JPY",
+              "rate is Integer percent in 0..100"
+            ],
+            "underspecified_regions": [
+              "inputs where floor after discount differs from floor discount amount"
+            ],
+            "falsifiable_prediction": {
+              "input": {
+                "price": 1,
+                "rate": 1
+              },
+              "predicted_output": 1
+            },
+            "normative_approved": false
+          }
+        ],
+        "rejected_candidates": [],
+        "surviving_candidate_ids": [
+          "discount_A_floor_after",
+          "discount_B_floor_discount"
+        ],
+        "training_examples_checked": [
+          {
+            "price": 100,
+            "rate": 10,
+            "output": 90,
+            "evidence_ids": [
+              "discount_pricing_spec.rb:L6:ex1:exp1"
+            ]
+          }
+        ],
+        "both_discount_candidates_survive": true,
+        "provenance": {
+          "source_kind": "deterministic_synthesis",
+          "model": "deterministic-discount-candidate-generator-v1",
+          "input_digest": "4bda4b55b3b128701ebcf9b38ec975e7dfe9723b299f249b9c83cab0aa2e8808",
+          "output_digest": "c099d34bcffcd754f3e6378985184a949fefd16bac498865b1af7eda84b0cd89",
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "subsumption": {
+      "stage": "subsumption",
+      "status": "lean_checked",
+      "completed_at": "2026-12-19T01:40:50Z",
+      "artifact_sha256": "12f22b6ca0bca9fa30efc0093c46d1e240bbf5cdcec292ca3f73594b1a1c09e5",
+      "artifact": {
+        "schema_version": 1,
+        "kind": "rails_formal_lean_subsumption_check",
+        "module": "Rails.UnderspecifiedSemantics",
+        "file": "HOME/lean-ruby-transpiler/Rails/UnderspecifiedSemantics.lean",
+        "exists": true,
+        "theorem_names": [
+          "discountA_subsumes_training",
+          "discountB_subsumes_training",
+          "discount_candidates_differ_at_101_10",
+          "discountA_includes_g1_training_example",
+          "discountB_includes_g1_training_example",
+          "discount_candidates_both_include_g1_training_example",
+          "discount_candidates_not_equivalent",
+          "counter_both_match_training_trace",
+          "counter_candidates_differ_on_underflow",
+          "invite_both_match_distinct_owners",
+          "invite_candidates_differ_on_duplicate_owner"
+        ],
+        "assurance_label": "formalized_expectation_subsumption_only",
+        "status": "lean_checked",
+        "lean": {
+          "command": "lean UnderspecifiedSemantics.lean",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "source_path": "HOME/lean-ruby-transpiler/Rails/UnderspecifiedSemantics.lean"
+    },
+    "distinguish": {
+      "stage": "distinguish",
+      "status": "distinguishing_input_found",
+      "completed_at": "2026-12-19T01:40:50Z",
+      "artifact_sha256": "1fd7dcc1bf0c7b4e10953fe4cd4b8634bb77902d08c7098e3106d5d5ff465638",
+      "artifact": {
+        "schema_version": 1,
+        "kind": "rails_formal_distinguishing_input",
+        "status": "distinguishing_input_found",
+        "candidate_a_id": "discount_A_floor_after",
+        "candidate_b_id": "discount_B_floor_discount",
+        "distinguishing_input": {
+          "price": 1,
+          "rate": 1
+        },
+        "output_a": 0,
+        "output_b": 1,
+        "shrink_steps": 2,
+        "search_space": {
+          "domain": {
+            "type": "record",
+            "fields": {
+              "price": {
+                "type": "int",
+                "min": 0,
+                "max": 500
+              },
+              "rate": {
+                "type": "int",
+                "min": 0,
+                "max": 100
+              }
+            }
+          },
+          "seed": 7,
+          "boundary_count": 16,
+          "random_trial_count": 40,
+          "unique_inputs_tested": 56
+        },
+        "distinguishing_sha256": "b05b5a2702dc0beb878df2c8a3348b61564a23b368c945f011a43aa8cc2c3469",
+        "clarification_prompt_ja": "1円を1%引きにした結果は0円と1円のどちらか。端数はどの段階で処理するか"
+      }
+    },
+    "ask": {
+      "stage": "ask",
+      "status": "evidence_stale",
+      "completed_at": "2026-12-19T01:40:52Z",
+      "artifact_sha256": "bb8933a87e3affe87cb38e6fd9e8c1eae36a7902bf3bc38dcb09655b80dc28b4",
+      "artifact": {
+        "schema_version": 1,
+        "kind": "rails_formal_spec_answerability_decision",
+        "status": "evidence_stale",
+        "status_label_ja": "証拠失効",
+        "answer": null,
+        "guarantee_scope": [],
+        "evidence": [
+          "Rails.UnderspecifiedSemantics.discount_candidates_both_include_g1_training_example",
+          "Rails.UnderspecifiedSemantics.discount_candidates_differ_at_101_10",
+          "Rails.UnderspecifiedSemantics.discountA_subsumes_training",
+          "Rails.UnderspecifiedSemantics.discountB_subsumes_training",
+          "Rails.UnderspecifiedSemantics.discountA_includes_g1_training_example",
+          "Rails.UnderspecifiedSemantics.discountB_includes_g1_training_example",
+          "Rails.UnderspecifiedSemantics.discount_candidates_not_equivalent",
+          "Rails.UnderspecifiedSemantics.counter_both_match_training_trace",
+          "Rails.UnderspecifiedSemantics.counter_candidates_differ_on_underflow",
+          "Rails.UnderspecifiedSemantics.invite_both_match_distinct_owners",
+          "Rails.UnderspecifiedSemantics.invite_candidates_differ_on_duplicate_owner"
+        ],
+        "out_of_scope": [
+          "non_integer_or_negative_price",
+          "rate_outside_0_100",
+          "general_business_norm_without_general_rule_approval"
+        ],
+        "minimal_check_needed": "Re-verify changed artifacts: source_sha256",
+        "stale_artifacts": [
+          "source_sha256"
+        ],
+        "domain": "discount",
+        "question_kind": "business_norm",
+        "observed_target": "discounted_price",
+        "input": {
+          "price": 101,
+          "rate": 10
+        },
+        "surviving_candidate_ids": [
+          "discount_A_floor_after"
+        ],
+        "candidate_outputs": []
+      }
+    },
+    "correspond": {
+      "stage": "correspond",
+      "status": "impl_violation_detected",
+      "completed_at": "2026-12-19T01:40:52Z",
+      "artifact_sha256": "13f6537194d7e2656aa972f38e3047dad3fcaa7725c4961e229db371d99fcea8",
+      "artifact": {
+        "schema_version": 1,
+        "kind": "rails_formal_impl_spec_correspondence",
+        "verified_at": "2026-12-19T01:40:52Z",
+        "source_path": "HOME/lean-ruby-transpiler/g1-discount-e2e-20261219-20346-kz1vfp/discount_pricing.rb",
+        "source_sha256": "6f91083c8930fd03fef1e69b14a6c564260e5501ed8ae30b76725d71b1b3b741",
+        "ast_extraction": {
+          "extracted": true,
+          "ast_kind": "symbol_constant",
+          "constant": "ROUNDING_MODE",
+          "symbol": "floor_discount"
+        },
+        "diagnosis": "impl_violates_approved_spec",
+        "impl_matches_spec_on_pbt_and_boundaries": false,
+        "independent_norm_failures": [
+          {
+            "input": {
+              "price": 101,
+              "rate": 10
+            },
+            "impl": 91,
+            "independent_norm_expected": 90
+          }
+        ],
+        "pbt_summary": {
+          "domain": {
+            "type": "record",
+            "fields": {
+              "price": {
+                "type": "int",
+                "min": 0,
+                "max": 500
+              },
+              "rate": {
+                "type": "int",
+                "min": 0,
+                "max": 100
+              }
+            }
+          },
+          "seed": 7,
+          "trials": 60,
+          "unique_inputs_tested": 76,
+          "failure_count": 57,
+          "minimal_counterexample": {
+            "initial_input": {
+              "price": 1,
+              "rate": 1
+            },
+            "initial_size_score": 2,
+            "minimized_input": {
+              "price": 1,
+              "rate": 1
+            },
+            "minimized_size_score": 2,
+            "shrink_steps": 2,
+            "minimality_definition": "local_1step_minimal_under_size_score_within_max_steps",
+            "observed": 1,
+            "expected": 0
+          }
+        },
+        "boundary_mismatches": [
+          {
+            "input": {
+              "price": 101,
+              "rate": 10
+            },
+            "impl": 91,
+            "spec": 90
+          },
+          {
+            "input": {
+              "price": 1,
+              "rate": 1
+            },
+            "impl": 1,
+            "spec": 0
+          },
+          {
+            "input": {
+              "price": 999,
+              "rate": 37
+            },
+            "impl": 630,
+            "spec": 629
+          }
+        ],
+        "concrete_counterexample": {
+          "input": {
+            "price": 1,
+            "rate": 1
+          },
+          "impl": 1,
+          "spec": 0,
+          "location": "pbt_minimal_counterexample"
+        },
+        "assurance_layers": {
+          "lean_model_theorem": "Rails.ImplSpecCorrespondence.impl_spec_bidirectional_equiv",
+          "cruby_pbt_differential_verified": false,
+          "finite_boundary_verified": false,
+          "tcb_unproved_stages": [
+            "Prism Ruby parser & AST-to-PureRubyExpr extraction",
+            "CRuby/MRI interpreter runtime semantics"
+          ],
+          "unconditional_full_ruby_proof_claimed": false
+        },
+        "domain": "discount",
+        "status": "impl_violation_detected",
+        "spec_candidate_id": "discount_A_floor_after",
+        "spec_formula": "price * (100 - rate) / 100",
+        "approved_example": {
+          "input": {
+            "price": 101,
+            "rate": 10
+          },
+          "output": 90
+        },
+        "implementation_file": "HOME/lean-ruby-transpiler/g1-discount-e2e-20261219-20346-kz1vfp/discount_pricing.rb",
+        "implementation_class": "DiscountPricing",
+        "implementation_method": "discounted_price",
+        "ast_mode_matches_candidate": false,
+        "invalidates_prior_correspondence": true
+      },
+      "source_path": "HOME/lean-ruby-transpiler/g1-discount-e2e-20261219-20346-kz1vfp/discount_pricing.rb"
+    },
+    "reverify": {
+      "stage": "reverify",
+      "status": "stale_or_invalidated",
+      "completed_at": "2026-12-19T01:40:51Z",
+      "artifact_sha256": "9b5c0bbec2a4dedab4807524e3835bece068ab021f856b334ee586bda03f0a79",
+      "artifact": {
+        "schema_version": 1,
+        "kind": "rails_formal_workflow_reverification",
+        "status": "stale_or_invalidated",
+        "fresh": false,
+        "stale_artifacts": [
+          "source_sha256"
+        ],
+        "missing_digest_sources": [],
+        "recorded_digests": {
+          "spec_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+          "test_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+          "lean_sha256": "76a42595959775877f850ba5cdee99ac47b2c72a7c624ebe38be0db48ef7bc34",
+          "source_sha256": "af0503991d92e27822e17b2f612fabf688d6942107f42d01a52919b2d63de6c3"
+        },
+        "current_digests": {
+          "spec_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+          "test_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+          "lean_sha256": "76a42595959775877f850ba5cdee99ac47b2c72a7c624ebe38be0db48ef7bc34",
+          "source_sha256": "6f91083c8930fd03fef1e69b14a6c564260e5501ed8ae30b76725d71b1b3b741"
+        },
+        "invalidated_stages": [
+          "correspond",
+          "ask"
+        ],
+        "invalidate_from": null,
+        "checked_at": "2026-12-19T01:40:51Z"
+      }
+    }
+  },
+  "digests": {
+    "spec_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+    "test_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+    "lean_sha256": "76a42595959775877f850ba5cdee99ac47b2c72a7c624ebe38be0db48ef7bc34",
+    "source_sha256": "6f91083c8930fd03fef1e69b14a6c564260e5501ed8ae30b76725d71b1b3b741"
+  },
+  "digest_sources": {
+    "spec_sha256": "HOME/lean-ruby-transpiler/test/fixtures/g1_discount/discount_pricing_spec.rb",
+    "test_sha256": "HOME/lean-ruby-transpiler/test/fixtures/g1_discount/discount_pricing_spec.rb",
+    "lean_sha256": "HOME/lean-ruby-transpiler/Rails/UnderspecifiedSemantics.lean",
+    "source_sha256": "HOME/lean-ruby-transpiler/g1-discount-e2e-20261219-20346-kz1vfp/discount_pricing.rb"
+  },
+  "approval_history": [
+    {
+      "at": "2026-12-19T01:40:51Z",
+      "approval_record": {
+        "approved_at": "2026-12-18T00:00:00Z",
+        "approved_example": {
+          "input": {
+            "price": 101,
+            "rate": 10
+          },
+          "output": 90
+        },
+        "approved_rule_id": null,
+        "approver": "domain_owner",
+        "decision_kind": "single_point_answer",
+        "domain": "discount",
+        "kind": "rails_formal_cli_spec_approval",
+        "opened_eval_ids": [],
+        "rationale": "Independent business approval: round after discount using floor",
+        "schema_version": 1,
+        "subject_binding": {
+          "active_candidate_ids": [
+            "discount_A_floor_after",
+            "discount_B_floor_discount"
+          ],
+          "artifact_digests": {
+            "lean_sha256": "76a42595959775877f850ba5cdee99ac47b2c72a7c624ebe38be0db48ef7bc34",
+            "spec_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+            "test_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22"
+          },
+          "domain": "discount",
+          "schema_version": 1,
+          "subject": "spec_narrowing",
+          "target": {
+            "class": "DiscountPricing",
+            "method": "discounted_price"
+          },
+          "training_examples_sha256": "c2257724e48d8508a4c35b726a5abb3c56139612a529171bda10a3a82987e60e"
+        },
+        "signature": {
+          "kind": "rails_formal_detached_signature",
+          "scheme": "ed25519",
+          "signature_hex": "5a52ca407cf00a9bd77daec244958450a71eac9abaf333a999c363127e0c1211b246bd4656b805d05cbcdd1191778095aa94bef132ceeac0b5245acd03806b09",
+          "payload_sha256": "602b67742e43c42bbdac278dd35bed41993efdccf2681bdc73a29dcffc81cef8",
+          "key_id": "g1-test-domain-owner"
+        },
+        "authenticated": true,
+        "signature_verified": true,
+        "external_signature": {
+          "scheme": "ed25519",
+          "key_id": "g1-test-domain-owner",
+          "payload_sha256": "602b67742e43c42bbdac278dd35bed41993efdccf2681bdc73a29dcffc81cef8",
+          "public_key_sha256": "841127221686b32093f52e4dadda5379cda1d9a513c62be387ef5b10315df09f",
+          "verified_at": "2026-12-19T01:40:51Z"
+        },
+        "approver_authority": null,
+        "reviewer_scope": null
+      },
+      "decision_kind": "single_point_answer",
+      "approved_example": {
+        "input": {
+          "price": 101,
+          "rate": 10
+        },
+        "output": 90
+      },
+      "approved_rule_id": null,
+      "surviving_candidate_ids": [
+        "discount_A_floor_after"
+      ],
+      "rejected_candidates": [
+        {
+          "candidate_id": "discount_B_floor_discount",
+          "rejection_reason": "disagreed_on_approved_input:{\"price\":101,\"rate\":10} (got 91, expected 90)"
+        }
+      ],
+      "general_rule_normatively_approved": false,
+      "excluded_from_future_holdout_eval": [
+        "approved_example:price=101,rate=10"
+      ]
+    }
+  ],
+  "ask_history": [
+    {
+      "at": "2026-12-19T01:40:50Z",
+      "kind": "query",
+      "input": {
+        "price": 101,
+        "rate": 10
+      },
+      "status": "underspecified",
+      "artifact_sha256": "6d676e1d2829f0bd994f8932f998e9db00627ebd93085ac37cbd66e8352065ed"
+    },
+    {
+      "at": "2026-12-19T01:40:51Z",
+      "kind": "narrowing",
+      "decision_kind": "single_point_answer",
+      "approved_example": {
+        "input": {
+          "price": 101,
+          "rate": 10
+        },
+        "output": 90
+      },
+      "surviving_candidate_ids": [
+        "discount_A_floor_after"
+      ]
+    },
+    {
+      "at": "2026-12-19T01:40:52Z",
+      "kind": "query",
+      "input": {
+        "price": 101,
+        "rate": 10
+      },
+      "status": "evidence_stale",
+      "artifact_sha256": "bb8933a87e3affe87cb38e6fd9e8c1eae36a7902bf3bc38dcb09655b80dc28b4"
+    }
+  ],
+  "invalidations": [
+    {
+      "at": "2026-12-19T01:40:51Z",
+      "stale_artifacts": [
+        "source_sha256"
+      ],
+      "invalidated_stages": [
+        "correspond",
+        "ask"
+      ],
+      "invalidate_from": null
+    }
+  ],
+  "active_candidate_ids": [
+    "discount_A_floor_after"
+  ],
+  "narrowing": {
+    "decision_kind": "single_point_answer",
+    "general_rule_normatively_approved": false,
+    "surviving_candidate_ids": [
+      "discount_A_floor_after"
+    ],
+    "rejected_candidates": [
+      {
+        "candidate_id": "discount_B_floor_discount",
+        "rejection_reason": "disagreed_on_approved_input:{\"price\":101,\"rate\":10} (got 91, expected 90)"
+      }
+    ],
+    "excluded_from_future_holdout_eval": [
+      "approved_example:price=101,rate=10"
+    ],
+    "schema_version": 1,
+    "kind": "rails_formal_spec_narrowing",
+    "status": "candidates_narrowed",
+    "domain": "discount",
+    "prior_surviving_candidate_ids": [
+      "discount_A_floor_after",
+      "discount_B_floor_discount"
+    ],
+    "approval_record": {
+      "approved_at": "2026-12-18T00:00:00Z",
+      "approved_example": {
+        "input": {
+          "price": 101,
+          "rate": 10
+        },
+        "output": 90
+      },
+      "approved_rule_id": null,
+      "approver": "domain_owner",
+      "decision_kind": "single_point_answer",
+      "domain": "discount",
+      "kind": "rails_formal_cli_spec_approval",
+      "opened_eval_ids": [],
+      "rationale": "Independent business approval: round after discount using floor",
+      "schema_version": 1,
+      "subject_binding": {
+        "active_candidate_ids": [
+          "discount_A_floor_after",
+          "discount_B_floor_discount"
+        ],
+        "artifact_digests": {
+          "lean_sha256": "76a42595959775877f850ba5cdee99ac47b2c72a7c624ebe38be0db48ef7bc34",
+          "spec_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22",
+          "test_sha256": "de3699d1692739854c83fad65e250edbf740eb6666c827d11da1d9fae5cd3d22"
+        },
+        "domain": "discount",
+        "schema_version": 1,
+        "subject": "spec_narrowing",
+        "target": {
+          "class": "DiscountPricing",
+          "method": "discounted_price"
+        },
+        "training_examples_sha256": "c2257724e48d8508a4c35b726a5abb3c56139612a529171bda10a3a82987e60e"
+      },
+      "signature": {
+        "kind": "rails_formal_detached_signature",
+        "scheme": "ed25519",
+        "signature_hex": "5a52ca407cf00a9bd77daec244958450a71eac9abaf333a999c363127e0c1211b246bd4656b805d05cbcdd1191778095aa94bef132ceeac0b5245acd03806b09",
+        "payload_sha256": "602b67742e43c42bbdac278dd35bed41993efdccf2681bdc73a29dcffc81cef8",
+        "key_id": "g1-test-domain-owner"
+      },
+      "authenticated": true,
+      "signature_verified": true,
+      "external_signature": {
+        "scheme": "ed25519",
+        "key_id": "g1-test-domain-owner",
+        "payload_sha256": "602b67742e43c42bbdac278dd35bed41993efdccf2681bdc73a29dcffc81cef8",
+        "public_key_sha256": "841127221686b32093f52e4dadda5379cda1d9a513c62be387ef5b10315df09f",
+        "verified_at": "2026-12-19T01:40:51Z"
+      },
+      "approver_authority": null,
+      "reviewer_scope": null
+    },
+    "approval_verified": true,
+    "approval_verification": {
+      "verified": true,
+      "method": "ed25519_detached_signature",
+      "external_signature": {
+        "scheme": "ed25519",
+        "key_id": "g1-test-domain-owner",
+        "payload_sha256": "602b67742e43c42bbdac278dd35bed41993efdccf2681bdc73a29dcffc81cef8",
+        "public_key_sha256": "841127221686b32093f52e4dadda5379cda1d9a513c62be387ef5b10315df09f",
+        "verified_at": "2026-12-19T01:40:51Z"
+      }
+    },
+    "approved_example": {
+      "input": {
+        "price": 101,
+        "rate": 10
+      },
+      "output": 90
+    },
+    "single_point_vs_general_rule": "single_point_answer"
+  },
+  "domain": "discount",
+  "target": {
+    "class": "DiscountPricing",
+    "method": "discounted_price"
+  }
+}

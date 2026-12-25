@@ -1,0 +1,2666 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_g4_review",
+  "reviewer": {
+    "identity": "independent-g4-reviewer",
+    "role": "Independent G4 reviewer; did not implement the changes",
+    "worktree": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+    "branch": "agent/g4-review"
+  },
+  "base_commit": "815172e01c1dc029799f7884734664c8c52fbeef",
+  "reviewed_at": "2026-12-12T09:04:21Z",
+  "scope": {
+    "issues": [
+      21,
+      30,
+      31,
+      34,
+      35,
+      49,
+      54,
+      60,
+      62,
+      63
+    ],
+    "criteria_per_issue": 14,
+    "total_criteria": 140,
+    "condition_counts": "C1-C4 + R1-R5 + G1-G5 for each issue; all 140 are mandatory in criterion_contracts.json",
+    "method": "Independent re-execution of representative commands in the review worktree and clean detached worktrees; live GitHub body/condition re-fetch; matrix/attestation/commit/digest verification; Lean theorem type and axiom-closure checks; adversarial condition-weakening review."
+  },
+  "environment": {
+    "ruby": "3.4.13",
+    "rails_bundle": "rails_example/Gemfile",
+    "lean": "4.36.0",
+    "lake": "Lake 5.0.0-src+611c117",
+    "z3": "4.13.0",
+    "quint": "0.35.0",
+    "veil": "0.35.0 (WSL)",
+    "kani": "0.68.0 at /opt/kani/kani-0.68.0/bin (WSL); a separate 0.67.0 binary is visible on the Windows login-shell PATH",
+    "cbmc": "6.11.0",
+    "postgres_dsn": "[REDACTED]"
+  },
+  "commands": [
+    {
+      "id": "g1-matrix",
+      "issues": [
+        21,
+        30,
+        31,
+        34,
+        35,
+        49,
+        54,
+        60,
+        62,
+        63
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/g_gate_matrix_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "Z3_BIN, QUINT_BIN, BUNDLE_GEMFILE, RUBYLIB set as documented",
+      "result": "9 runs, 2622 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Also 9 runs / 2622 assertions / 0 failures in the clean detached worktree at 815172e. The packet measured 2381 assertions at commit be9c888; the assertion count grows when the WSL kani/cbmc/veil versions are observable."
+    },
+    {
+      "id": "g2-old-commit",
+      "issues": [
+        21,
+        30,
+        31,
+        34,
+        35,
+        49,
+        54,
+        60,
+        62,
+        63
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/g_gate_old_commit_repro_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "Z3_BIN, QUINT_BIN, BUNDLE_GEMFILE, RUBYLIB set",
+      "result": "10 runs, 130 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Old defects reproduced in detached worktrees at 2a7f3fa8/a539f5e; old non-termination detected by external timeout; current regression and named mutations run."
+    },
+    {
+      "id": "g5-sync",
+      "issues": [
+        21,
+        30,
+        31,
+        34,
+        35,
+        49,
+        54,
+        60,
+        62,
+        63
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/g_gate_sync_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "Z3_BIN, QUINT_BIN, BUNDLE_GEMFILE, RUBYLIB set",
+      "result": "5 runs, 474 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "The packet measured 528 assertions at commit 51e3c34; the test file is unchanged but the live ledger changed. The audit_findings drift is not detected by this test (see integrity_risks)."
+    },
+    {
+      "id": "assurance-check",
+      "issues": [
+        21,
+        30,
+        31,
+        34,
+        35,
+        49,
+        54,
+        60,
+        62,
+        63
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w tools/assurance.rb check",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "Z3_BIN, QUINT_BIN, BUNDLE_GEMFILE, RUBYLIB set",
+      "result": "63 issues / 645 criteria validated; snapshot 2026-12-12T04:30:52Z complete; close eligibility eligible=0 close_allowed=0 blocked=63",
+      "note": "Offline gate. It verifies the ledger and attestation bindings, not the semantic truth of each criterion."
+    },
+    {
+      "id": "live-sync",
+      "issues": [
+        21,
+        30,
+        31,
+        34,
+        35,
+        49,
+        54,
+        60,
+        62,
+        63
+      ],
+      "command": "gh api repos/stockedge/lean-ruby-transpiler/issues/<n> + RailsFormal::AssuranceSync.body_sha256/parse_conditions",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "All 10 live bodies match the snapshot and catalog; parse_conditions returns 14 IDs per issue; every condition normalized hash matches criterion_contracts; live state is OPEN.",
+      "note": "This independently re-fetched the live GitHub bodies instead of trusting github_issue_state.json."
+    },
+    {
+      "id": "depreg",
+      "issues": [
+        21,
+        60
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/dependency_registry_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "RUBYLIB set",
+      "result": "48 runs, 416 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Includes the old self-declared executed negative, real signed CBMC/Kani S4 positive, failed-CBMC negative, signature/key-scope/version/reuse/mutation negatives."
+    },
+    {
+      "id": "native-reexec",
+      "issues": [
+        21,
+        60
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/native_evidence_reexecution_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "RUBYLIB set",
+      "result": "2 runs, 17 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Really re-executes the attested CBMC and Kani argv under WSL; deliberately failing runs stay failed."
+    },
+    {
+      "id": "native-cbmc-manual",
+      "issues": [
+        21,
+        60
+      ],
+      "command": "wsl -e bash -c \"cd .../test/fixtures/contracts/native_evidence && export PATH=/opt/kani/kani-0.68.0/bin:/usr/local/bin:/usr/bin:/bin && cbmc --function check_fixture_digest_all --unwind 8 --bounds-check --pointer-check c_digest_cbmc_harness.c\"",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "exit 0; /tmp/cbmc_reexec.txt sha256 a5bb5a14943c23e3be0d21cc596cb81680f274c9a7377ad8176ebab68fa78e36 equals c_digest_cbmc_proof.txt; cbmc --version 6.11.0",
+      "note": "Independent manual re-execution outside the test harness."
+    },
+    {
+      "id": "native-kani-manual",
+      "issues": [
+        21,
+        60
+      ],
+      "command": "wsl -e bash -c \"cd .../test/fixtures/contracts/native_evidence && export PATH=/opt/kani/kani-0.68.0/bin:/usr/local/bin:/usr/bin:/bin && export LD_LIBRARY_PATH=/opt/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib RUSTUP_TOOLCHAIN=nightly-2026-08-21 && kani-driver --output-format terse native_auth_kani_proof.rs\"",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "exit 0; Kani Rust Verifier 0.68.0 (standalone); CBMC 6.11.0; VERIFICATION:- SUCCESSFUL",
+      "note": "The Windows login-shell kani is 0.67.0, but the attested runner explicitly prefixes /opt/kani/kani-0.68.0/bin and the re-execution uses that path."
+    },
+    {
+      "id": "native-signature",
+      "issues": [
+        21,
+        60
+      ],
+      "command": "Ruby: RailsFormal::NativeContract.verify_signature(pinned RSA key, attestation, detached .sig)",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "kani signature=true target_commit=635cdb1 tool_version=0.68.0; cbmc signature=true target_commit=635cdb1 tool_version=6.11.0",
+      "note": "RSA-SHA256 over the canonical attestation payload with the pinned neutral-native-evidence-2026-12 key."
+    },
+    {
+      "id": "hoare",
+      "issues": [
+        30
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/hoare_obligations_r1_r5_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "Z3_BIN set",
+      "result": "12 runs, 93 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Fixtures A/B/C, nondeterministic outcome, initial-out-of-domain, unevaluable guard, independent fixed point + Z3, and three mutations. The source comment in lib/rails_formal/hoare_oracle.rb says neither oracle proves refinement."
+    },
+    {
+      "id": "semdiff",
+      "issues": [
+        30
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/semantic_diff_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "Z3_BIN set",
+      "result": "42 runs, 182 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Includes Hoare train/eval separation and circular-argument rejection."
+    },
+    {
+      "id": "updr-preservation",
+      "issues": [
+        31
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/updr_preservation_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "16 runs, 77 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Positive simulation/property implication, structural_only, exhaustive finite preservation, state-space unknown, and all R3 negatives."
+    },
+    {
+      "id": "updr-veil",
+      "issues": [
+        31
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/updr_veil_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "QUINT_BIN, QUINT_CLI_WSL, VEIL_WSL_PATH, VEIL_WSL_HOME set",
+      "result": "6 runs, 102 assertions, 0 failures, 0 errors, 0 skips (349s)",
+      "note": "Real WSL Veil UPDR: init/inductive_closure/safety_implication obligations, kernel_checked certificate, real Quint initial-state check, real CTI/reachable/unknown/unsupported classification."
+    },
+    {
+      "id": "pbt",
+      "issues": [
+        34,
+        54,
+        63
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/pbt_strengthened_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "19 runs, 223 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Measure/termination, 0/-1 cycle, negative floor, huge integers, integer_set/string/DB/PRE, rare PRE 543210, true UNSAT finite enumeration, SAT witness recheck, timeout/unsupported, low acceptance, RSpec wrapper, mutations, Lean PbtShrinkTermination compile."
+    },
+    {
+      "id": "pbt-exception-swap",
+      "issues": [
+        63
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/pbt_exception_swap_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "1 run, 20 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "min=10,max=20; a candidate raising ArgumentError must not replace the original RuntimeError; rejected_signature >= 1; final violation preserved."
+    },
+    {
+      "id": "portfolio",
+      "issues": [
+        34,
+        54,
+        63
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/verification_portfolio_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "QUINT_BIN set",
+      "result": "42 runs, 433 assertions, 0 failures, 0 errors, 0 skips (135s clean)",
+      "note": "Covers original #34 C1-C4: generation, nil/empty/duplicate/huge-int/DB/boundary, shrink domain/PRE/signature, replayable RSpec; also real Quint/Lean adapters."
+    },
+    {
+      "id": "stateful",
+      "issues": [
+        35
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/stateful_harness_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "22 runs, 131 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Operation contract, enabledness, rejection, nondeterminism, abnormal termination, reset, trace/arg shrinking, budget, visited set, final-signature gate, artifact binding, mutation."
+    },
+    {
+      "id": "replay-quint-rails",
+      "issues": [
+        35
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/replay_quint_trace_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "QUINT_BIN, BUNDLE_GEMFILE, RUBYLIB, RAILS_FORMAL_POSTGRES_DSN set",
+      "result": "9 runs, 133 assertions, 0 failures, 0 errors, 0 skips (65s)",
+      "note": "Real Quint ITF generation and real Rails stateful adapter/PBT paths; no fake adapter-only success."
+    },
+    {
+      "id": "proof-composition",
+      "issues": [
+        49
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/proof_composition_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "BUNDLE_GEMFILE, RUBYLIB, RAILS_FORMAL_POSTGRES_DSN set",
+      "result": "19 runs, 231 assertions, 0 failures, 0 errors, 0 skips (233s)",
+      "note": "Real Lean theorem checks, real Action Pack/Rails replay, real PostgreSQL differential, fake dual-report rejection, dependency fail-closed, mutation."
+    },
+    {
+      "id": "evaluation-matrix",
+      "issues": [
+        62
+      ],
+      "command": "C:/Ruby34-x64/bin/ruby.exe -w test/evaluation_matrix_r1_r5_test.rb",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "env": "Z3_BIN set",
+      "result": "9 runs, 100 assertions, 0 failures, 0 errors, 0 skips",
+      "note": "Schema/holdout/recompute negatives pass. The R4 real-execution positive has unrelated Z3/Lean scripts (see 62.C4/R1/R4/R5 findings)."
+    },
+    {
+      "id": "lean-build",
+      "issues": [
+        34,
+        49,
+        63
+      ],
+      "command": "lake build --wfail",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "Build completed successfully (266 jobs)",
+      "note": "The first parallel build hit a transient std::bad_alloc in LeanRuby.Frontend.TypeLower and LeanRuby.Emit.Naming; a clean rerun completed all 266 jobs. Rails.lean imports Rails.PbtShrinkTermination."
+    },
+    {
+      "id": "lean-audit",
+      "issues": [
+        34,
+        49,
+        63
+      ],
+      "command": "lake env lean test/verify_proofs.lean",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "Required audit-root imports verified: [Rails.PolicyExpression]; Verified 903 user-written theorems (+ 5643 compiler-generated lemmas) use only [propext, Classical.choice, Quot.sound].",
+      "note": "Broad Lean audit; the issue-specific theorem closures were also printed directly."
+    },
+    {
+      "id": "lean-axioms",
+      "issues": [
+        34,
+        49,
+        63
+      ],
+      "command": "lake env lean <check file with #check/#print axioms Rails.ProofComposition.* and RailsFormal.PbtShrink.*>",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "limitedSubset_trace_composition / createProgram_end_to_end_safety / approveProgram_end_to_end_safety depend on [propext, Classical.choice, Quot.sound]; no_infinite_decreasing / decreasing_sequence_bounded / runFuel_measure_bound / accepted_steps_bounded depend on [propext, Quot.sound]; no sorryAx.",
+      "note": "The actual theorem types were printed and inspected; names and conclusions match the issue propositions."
+    },
+    {
+      "id": "diff-clean-applicability",
+      "issues": [
+        21,
+        30,
+        31,
+        34,
+        35,
+        49,
+        54,
+        60,
+        62,
+        63
+      ],
+      "command": "git diff --stat 56af99e..HEAD -- test lib tools rails_example/app rails_example/quint Rails",
+      "workdir": "C:HOME/orca/workspaces/lean-ruby-transpiler/agent-g4-review",
+      "result": "Only test/assurance_sync_test.rb, test/assurance_test.rb, test/g_gate_matrix_test.rb, test/pbt_exception_swap_test.rb, tools/assurance_gate_matrix.rb changed (plus assurance metadata). No issue implementation/test changed between 56af99e and HEAD except the #63 exception-swap test added at e394b9e.",
+      "note": "Justifies using the 56af99e clean G3 artifacts for the unchanged issue inputs; #63 exception swap was re-run clean at 815172e."
+    }
+  ],
+  "issues": [
+    {
+      "number": 21,
+      "title": "C/Rust native dependency contracts bound to CBMC/Kani",
+      "verdict": "verified",
+      "criteria": [
+        {
+          "id": "21.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_real_cbmc_and_kani_tool_runs_are_consumed_as_external_s4_evidence, test_a_failed_c_or_rust_verifier_certificate_is_never_a_proof.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_ffi_boundary_must_declare_types_errors_ownership_and_cover_calls, test_effect_frames_must_match_the_declared_normal_exception_effect_nondeterminism_and_callback_contract.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_attestation_signature_and_signature_digest_are_checked, test_certificate_mutation_is_rejected, test_attestation_key_scope_validity_and_identity_are_enforced.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.C4",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the end-to-end/regression path for this criterion; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_a_real_failed_cbmc_run_is_never_a_proof, test_deliberately_failing_runs_stay_failed_on_reexecution.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.R1",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the canonical relation/contract path; the test asserts this R1 behavior with 0 failures/errors/skips. Tests: test_tool_run_output_certificate_source_and_boundary_digests_are_bound, test_target_commit_must_be_pinned_to_the_attested_source_snapshot.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.R2",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the proof/separator/trust path; the test asserts this R2 behavior with 0 failures/errors/skips. For explicit Lean conditions the actual theorem types and axiom closures were independently printed (cmd:lean-axioms). Tests: test_structured_tool_run_certificate_fields_must_match_the_record, test_assumption_and_axiom_closure_is_explicit.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_self_declared_executed_flags_without_signed_attestation_cannot_reach_s4, test_reusing_one_attestation_for_two_dependencies_is_rejected, test_output_scan_rejects_failure_timeout_unknown_and_mixed_logs.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.R4",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the real-tool/real-harness path; the test asserts this R4 behavior with 0 failures/errors/skips. Tests: test_a_failed_c_or_rust_verifier_certificate_is_never_a_proof, test_deliberately_failing_runs_stay_failed_on_reexecution.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.R5",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the mutation/shared-validator path; the test asserts this R5 behavior with 0 failures/errors/skips. Tests: test_dependency_update_invalidates_the_signed_attestation, test_tool_version_must_match_the_verification_and_attestation, test_missing_proof_obligations_are_not_a_proved_contract.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.G1",
+          "verdict": "verified",
+          "reason": "GGateMatrix verify! passed; all 165 evidence executions across 7 commits had matching input/dependency/artifact digests and commits; the matrix binds every condition to command/test/proposition/tool version/log. cmd:g1-matrix is 9 runs/2622 assertions/0 skips. Explicit Lean proofs were independently axiom-checked (cmd:lean-axioms).",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "21.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "21.G3",
+          "verdict": "verified",
+          "reason": "Clean detached worktrees at 56af99e/be9c888 (and 815172e for the #63 exception-swap test added later) re-ran the issue tests with 0 skips; the reviewer independently re-ran representative clean commands. No required test was skipped, timed out, or unknown.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.G4",
+          "verdict": "verified",
+          "reason": "Independent G4 review performed in this artifact: the reviewer inspected evidence, re-ran representative commands, checked digests/commits/attestations, and applied adversarial condition-weakening checks.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "21.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0, commit 70fa8a04)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "number": 30,
+      "title": "General Hoare obligations, non-vacuity, independent evaluation",
+      "verdict": "rejected",
+      "criteria": [
+        {
+          "id": "30.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_hoare_obligations_pass_on_all_outcomes_and_state_predicates.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)"
+          ]
+        },
+        {
+          "id": "30.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_hoare_contradictory_precondition_and_tautological_post_are_not_passes, test_hoare_uncovered_nondeterministic_state_is_not_a_pass.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)"
+          ]
+        },
+        {
+          "id": "30.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_hoare_obligation_fails_when_one_nondeterministic_outcome_breaks_the_postcondition.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)"
+          ]
+        },
+        {
+          "id": "30.C4",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the end-to-end/regression path for this criterion; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_hoare_rejects_same_evidence_for_train_and_eval, test_hoare_detects_circular_argument.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)"
+          ]
+        },
+        {
+          "id": "30.R1",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the canonical relation/contract path; the test asserts this R1 behavior with 0 failures/errors/skips. Tests: test_r1_r3_counterexample_a_reachable_set_is_only_the_initial_state, test_r1_rejects_source_and_pre_omission_mutation.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)"
+          ]
+        },
+        {
+          "id": "30.R2",
+          "verdict": "rejected",
+          "reason": "No Lean theorem and no proof-carrying finite explorer establish termination/completeness of the finite search. lib/rails_formal/hoare_oracle.rb (lines 11-23) explicitly says \"Neither oracle proves that the Ruby implementation refines the model\"; reachable_states is bounded Z3 unrolling plus an independent Ruby fixed point, i.e. trust-the-solver differential testing, not the Lean proof or certified explorer required by 30.R2. The Z3 test is still useful as a negative/differential check and is evidence for 30.R4.",
+          "evidence": [
+            "cmd:hoare",
+            "lib/rails_formal/hoare_oracle.rb:11-23",
+            "test/hoare_obligations_r1_r5_test.rb:105-134"
+          ]
+        },
+        {
+          "id": "30.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_r1_r3_counterexample_a_reachable_set_is_only_the_initial_state, test_r1_r3_counterexample_c_source_state_is_unreachable_and_non_vacuity_fails, test_r2_r3_counterexample_b_reports_out_of_domain_update_without_looping.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)"
+          ]
+        },
+        {
+          "id": "30.R4",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the real-tool/real-harness path; the test asserts this R4 behavior with 0 failures/errors/skips. Tests: test_r4_independent_fixed_point_and_z3_match_state_sets_transitions_and_witnesses, test_r4_normal_example_distinguishes_declared_state_checks_from_reachable_guarantees.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)"
+          ]
+        },
+        {
+          "id": "30.R5",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the mutation/shared-validator path; the test asserts this R5 behavior with 0 failures/errors/skips. Tests: test_r5_rejects_unknown_guard_coerced_to_false_mutation, test_r2_rejects_domain_check_omission_mutation.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)"
+          ]
+        },
+        {
+          "id": "30.G1",
+          "verdict": "rejected",
+          "reason": "30.G1 binds 30.R2 as \"tested\" to the Hoare test although the R2 proof/explorer condition is not established. g_gate_matrix_test.rb only checks the artifact/structured-result/digest/tool-key shape; it does not check a Lean theorem type or axiom closure for 30.R2, and no such theorem exists. The matrix therefore records semantic sufficiency that the evidence does not support.",
+          "evidence": [
+            "cmd:g1-matrix",
+            "rails_formal/assurance/g_gate_matrix.json (30.R2 status=tested)",
+            "tools/assurance_gate_matrix.rb:312-325"
+          ]
+        },
+        {
+          "id": "30.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "30.G3",
+          "verdict": "rejected",
+          "reason": "Hosted CI was not run for the current integration. The only hosted record is run 48170712480 at head 57eec5e (2026-12-10), before the 2026-12-11 reopen and all G-gate changes. Original #30.C4 explicitly requires adding the train/eval separation and circular-argument detection to CI, and 30.G3 says a hosted CI requirement may not be replaced by a local run during a billing outage. The packet itself records \"Hosted CI billing remains a separate limitation\". The clean local hoare/semantic_diff/matrix runs pass but do not satisfy 30.G3.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "rails_formal/assurance/runs/48170712480/run.json",
+            "rails_formal/assurance/g_gate_review_packet.md:71,137-138",
+            ".github/workflows/lean_action_ci.yml:626"
+          ]
+        },
+        {
+          "id": "30.G4",
+          "verdict": "rejected",
+          "reason": "The independent review found unresolved blockers 30.R2, 30.G1, and 30.G3.",
+          "evidence": [
+            "this review artifact"
+          ]
+        },
+        {
+          "id": "30.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:hoare",
+            "cmd:semdiff",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/hoare_obligations_r1_r5.json (12/93/0)",
+            "rails_formal/assurance/runs/local/semantic_diff.json (42/182/0)",
+            "rails_formal/assurance/runs/clean/hoare_obligations.json (12/93/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/semantic_diff.json (42/182/0, commit 56af99e)",
+            "rails_formal/assurance/runs/48170712480/run.json (hosted run 2026-12-10, head 57eec5e, predates this work)",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": [
+        "30.R2: No Lean theorem and no proof-carrying finite explorer establish termination/completeness of the finite search. lib/rails_formal/hoare_oracle.rb (lines 11-23) explicitly says \"Neither oracle proves that the Ruby implementation refines the model\"; reachable_states is bounded Z3 unrolling plus an independent Ruby fixed point, i.e. trust-the-solver differential testing, not the Lean proof or certified explorer required by 30.R2. The Z3 test is still useful as a negative/differential check and is evidence for 30.R4.",
+        "30.G1: 30.G1 binds 30.R2 as \"tested\" to the Hoare test although the R2 proof/explorer condition is not established. g_gate_matrix_test.rb only checks the artifact/structured-result/digest/tool-key shape; it does not check a Lean theorem type or axiom closure for 30.R2, and no such theorem exists. The matrix therefore records semantic sufficiency that the evidence does not support.",
+        "30.G3: Hosted CI was not run for the current integration. The only hosted record is run 48170712480 at head 57eec5e (2026-12-10), before the 2026-12-11 reopen and all G-gate changes. Original #30.C4 explicitly requires adding the train/eval separation and circular-argument detection to CI, and 30.G3 says a hosted CI requirement may not be replaced by a local run during a billing outage. The packet itself records \"Hosted CI billing remains a separate limitation\". The clean local hoare/semantic_diff/matrix runs pass but do not satisfy 30.G3.",
+        "30.G4: The independent review found unresolved blockers 30.R2, 30.G1, and 30.G3."
+      ]
+    },
+    {
+      "number": 31,
+      "title": "Veil UPDR synthesis and reduced-model preservation",
+      "verdict": "verified",
+      "criteria": [
+        {
+          "id": "31.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_real_veil_updr_proves_obligations_and_reduced_model_preservation.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_real_veil_updr_proves_obligations_and_reduced_model_preservation, test_captured_veil_output_parses_to_a_certificate_and_obligations.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_r3_full_x0_to_1_reduced_x0_to_0_is_rejected_even_with_a_valid_reduced_certificate, test_r2_synthesis_promotes_only_the_semantically_checked_finite_reduction.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.C4",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the end-to-end/regression path for this criterion; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_real_veil_cti_and_reachable_violation_are_not_proved, test_unknown_and_unsupported_output_are_kept_separate.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.R1",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the canonical relation/contract path; the test asserts this R1 behavior with 0 failures/errors/skips. Tests: test_r1_positive_initial_simulation_and_property_implication.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.R2",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the proof/separator/trust path; the test asserts this R2 behavior with 0 failures/errors/skips. For explicit Lean conditions the actual theorem types and axiom closures were independently printed (cmd:lean-axioms). Tests: test_r2_structural_mapping_with_a_valid_reduced_proof_is_only_structural, test_r2_synthesis_promotes_only_the_semantically_checked_finite_reduction, test_r2_state_space_limit_is_unknown_not_a_general_preservation_claim.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_r3_full_x0_to_1_reduced_x0_to_0_is_rejected_even_with_a_valid_reduced_certificate, test_r3_both_models_safe_but_not_simulating_is_rejected, test_r3_initial_state_mismatch_is_rejected, test_r3_guard_change_is_rejected, test_r3_erased_variable_that_affects_the_property_is_rejected, test_r3_wrong_stutter_that_changes_the_abstract_state_is_rejected, test_r3_certificate_for_a_different_property_is_rejected.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.R4",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the real-tool/real-harness path; the test asserts this R4 behavior with 0 failures/errors/skips. Tests: test_r4_preservation_failure_is_distinct_from_cti_reachable_unknown_and_unsupported, test_r4_self_declared_reused_and_modified_certificates_are_rejected.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.R5",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the mutation/shared-validator path; the test asserts this R5 behavior with 0 failures/errors/skips. Tests: test_r5_real_fixture_mutation_that_erases_cleanup_is_detected.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.G1",
+          "verdict": "verified",
+          "reason": "GGateMatrix verify! passed; all 165 evidence executions across 7 commits had matching input/dependency/artifact digests and commits; the matrix binds every condition to command/test/proposition/tool version/log. cmd:g1-matrix is 9 runs/2622 assertions/0 skips. Explicit Lean proofs were independently axiom-checked (cmd:lean-axioms).",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "31.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "31.G3",
+          "verdict": "verified",
+          "reason": "Clean detached worktrees at 56af99e/be9c888 (and 815172e for the #63 exception-swap test added later) re-ran the issue tests with 0 skips; the reviewer independently re-ran representative clean commands. No required test was skipped, timed out, or unknown.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.G4",
+          "verdict": "verified",
+          "reason": "Independent G4 review performed in this artifact: the reviewer inspected evidence, re-ran representative commands, checked digests/commits/attestations, and applied adversarial condition-weakening checks.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "31.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:updr-preservation",
+            "cmd:updr-veil",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/updr_preservation.json (16/77/0)",
+            "rails_formal/assurance/runs/local/updr_veil.json (6/102/0)",
+            "rails_formal/assurance/runs/clean/updr_preservation.json (16/77/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/updr_veil.json (6/102/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "number": 34,
+      "title": "Generated Ruby/RSpec property-based testing",
+      "verdict": "rejected",
+      "criteria": [
+        {
+          "id": "34.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_generated_property_test_runs_and_passes.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "34.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_generated_property_test_supports_nil_empty_duplicates_and_large_integers, test_pbt_contract_rejects_unknown_types_and_impossible_unique_sets.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "34.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_generated_property_test_supports_nil_empty_duplicates_and_large_integers, test_generated_property_test_does_not_shrink_into_a_different_exception.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "34.C4",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the end-to-end/regression path for this criterion; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_generated_property_test_reports_a_minimized_counterexample, test_generated_counterexample_is_saved_as_a_replayable_normal_rspec.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "34.R1",
+          "verdict": "rejected",
+          "reason": "The supported argument types are only integer, bool, enum, integer_set, and string (lib/rails_formal/verification_portfolio.rb:1488). There is no ordered-array type and no nested-argument generator/shrinker. 34.R1 explicitly requires \"整数/配列/文字列/Bool/集合・ネストした引数\" with a well-founded measure. The tests cover int/bool/enum/integer_set/string only (test/pbt_strengthened_test.rb:517-551; test/verification_portfolio_test.rb:703-755). This is a narrower scope than the issue condition; integer_set is not evidence for nested arguments.",
+          "evidence": [
+            "lib/rails_formal/verification_portfolio.rb:1488",
+            "test/pbt_strengthened_test.rb:517-551",
+            "test/verification_portfolio_test.rb:703-755",
+            "cmd:pbt",
+            "cmd:portfolio"
+          ]
+        },
+        {
+          "id": "34.R2",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the proof/separator/trust path; the test asserts this R2 behavior with 0 failures/errors/skips. For explicit Lean conditions the actual theorem types and axiom closures were independently printed (cmd:lean-axioms). Tests: test_lean_termination_proof_checks, test_ruby_measure_agrees_with_the_lean_scalar_measure_table.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "34.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_zero_and_minus_one_initial_inputs_terminate_and_converge_without_a_cycle, test_negative_floor_division_and_huge_integers_use_the_same_measure, test_set_string_and_db_constrained_shrinking_preserves_domain_and_preconditions.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "34.R4",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the real-tool/real-harness path; the test asserts this R4 behavior with 0 failures/errors/skips. Tests: test_report_and_regression_spec_bind_seed_hashes_expected_and_shrink_process.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "34.R5",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the mutation/shared-validator path; the test asserts this R5 behavior with 0 failures/errors/skips. Tests: test_removing_the_strict_measure_gate_changes_the_minimized_witness, test_zero_tested_only_unsat_mutation_is_killed_by_the_rare_precondition_test.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "34.G1",
+          "verdict": "verified",
+          "reason": "GGateMatrix verify! passed; all 165 evidence executions across 7 commits had matching input/dependency/artifact digests and commits; the matrix binds every condition to command/test/proposition/tool version/log. cmd:g1-matrix is 9 runs/2622 assertions/0 skips. Explicit Lean proofs were independently axiom-checked (cmd:lean-axioms).",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "34.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "34.G3",
+          "verdict": "verified",
+          "reason": "Clean detached worktrees at 56af99e/be9c888 (and 815172e for the #63 exception-swap test added later) re-ran the issue tests with 0 skips; the reviewer independently re-ran representative clean commands. No required test was skipped, timed out, or unknown.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "34.G4",
+          "verdict": "rejected",
+          "reason": "The independent review found unresolved blocker 34.R1 (array/nested-argument shrinker scope).",
+          "evidence": [
+            "this review artifact"
+          ]
+        },
+        {
+          "id": "34.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": [
+        "34.R1: The supported argument types are only integer, bool, enum, integer_set, and string (lib/rails_formal/verification_portfolio.rb:1488). There is no ordered-array type and no nested-argument generator/shrinker. 34.R1 explicitly requires \"整数/配列/文字列/Bool/集合・ネストした引数\" with a well-founded measure. The tests cover int/bool/enum/integer_set/string only (test/pbt_strengthened_test.rb:517-551; test/verification_portfolio_test.rb:703-755). This is a narrower scope than the issue condition; integer_set is not evidence for nested arguments.",
+        "34.G4: The independent review found unresolved blocker 34.R1 (array/nested-argument shrinker scope)."
+      ]
+    },
+    {
+      "number": 35,
+      "title": "Stateful PBT and Quint model-based tests",
+      "verdict": "verified",
+      "criteria": [
+        {
+          "id": "35.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_sequence_loader_accepts_quint_trace_actions_and_rejects_empty, test_operation_contract_rejects_unknown_enabledness_shapes.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_quint_itf_trace_runs_through_the_real_rails_stateful_adapter, test_stateful_pbt_generation_runs_through_real_rails_and_preserves_seeds.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_rejection_is_a_normal_outcome_and_is_compared, test_nondeterministic_transition_is_not_reported_as_agreement, test_abnormal_termination_records_the_stage_and_remaining_actions, test_reset_runs_before_every_trace_and_reset_failure_is_reported.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.C4",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the end-to-end/regression path for this criterion; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_shrink_retains_seed_and_hashes_and_produces_a_regression_asset, test_shrink_reduces_integer_action_values_within_the_operation_domain.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.R1",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the canonical relation/contract path; the test asserts this R1 behavior with 0 failures/errors/skips. Tests: test_final_replay_agree_is_nondeterministic_not_a_reduced_counterexample, test_final_replay_with_a_different_exception_is_non_reproducible.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.R2",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the proof/separator/trust path; the test asserts this R2 behavior with 0 failures/errors/skips. For explicit Lean conditions the actual theorem types and axiom closures were independently printed (cmd:lean-axioms). Tests: test_regression_artifact_is_bound_to_hashes_and_sequence_digest, test_operation_contract_hash_binds_shrink_and_artifact.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_final_replay_agree_is_nondeterministic_not_a_reduced_counterexample, test_final_reset_failure_is_non_reproducible, test_removing_the_final_replay_signature_gate_is_detected_by_the_regression_test.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.R4",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the real-tool/real-harness path; the test asserts this R4 behavior with 0 failures/errors/skips. Tests: test_shrink_reduces_integer_action_values_within_the_operation_domain, test_budget_exhaustion_is_incomplete_not_reduced.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.R5",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the mutation/shared-validator path; the test asserts this R5 behavior with 0 failures/errors/skips. Tests: test_quint_itf_trace_runs_through_the_real_rails_stateful_adapter, test_stateful_pbt_generation_runs_through_real_rails_and_preserves_seeds, test_real_rails_failure_shrinks_and_binds_final_replay_signature.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.G1",
+          "verdict": "verified",
+          "reason": "GGateMatrix verify! passed; all 165 evidence executions across 7 commits had matching input/dependency/artifact digests and commits; the matrix binds every condition to command/test/proposition/tool version/log. cmd:g1-matrix is 9 runs/2622 assertions/0 skips. Explicit Lean proofs were independently axiom-checked (cmd:lean-axioms).",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "35.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "35.G3",
+          "verdict": "verified",
+          "reason": "Clean detached worktrees at 56af99e/be9c888 (and 815172e for the #63 exception-swap test added later) re-ran the issue tests with 0 skips; the reviewer independently re-ran representative clean commands. No required test was skipped, timed out, or unknown.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.G4",
+          "verdict": "verified",
+          "reason": "Independent G4 review performed in this artifact: the reviewer inspected evidence, re-ran representative commands, checked digests/commits/attestations, and applied adversarial condition-weakening checks.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "35.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:stateful",
+            "cmd:replay-quint-rails",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/stateful_harness.json (22/131/0)",
+            "rails_formal/assurance/runs/local/replay_quint_trace.json (9/133/0)",
+            "rails_formal/assurance/runs/clean/stateful_harness.json (22/131/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/replay_quint_trace.json (9/133/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "number": 49,
+      "title": "Boundary composition of IR/verifiers/compiler",
+      "verdict": "verified",
+      "criteria": [
+        {
+          "id": "49.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_manifest_names_every_layer_and_reports_boundaries_explicitly.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_r4_limited_create_approve_flow_runs_both_paths_with_real_lean, test_r2_real_lean_binds_types_axioms_and_nonempty_input_domains.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_r5_dependencies_are_judged_individually_and_fail_closed.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.C4",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the end-to-end/regression path for this criterion; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_r1_real_same_specification_reexecutes_both_paths_with_real_lean.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.R1",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the canonical relation/contract path; the test asserts this R1 behavior with 0 failures/errors/skips. Tests: test_r1_signed_attestation_binds_spec_properties_input_artifacts_results_and_hashes, test_r1_real_same_specification_reexecutes_both_paths_with_real_lean.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.R2",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the proof/separator/trust path; the test asserts this R2 behavior with 0 failures/errors/skips. For explicit Lean conditions the actual theorem types and axiom closures were independently printed (cmd:lean-axioms). Tests: test_r2_real_lean_binds_types_axioms_and_nonempty_input_domains, test_r2_missing_binding_wrong_kind_and_empty_input_domain_are_rejected.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_r3_fake_dual_report_without_execution_evidence_is_rejected, test_r3_negative_dual_reports_are_rejected, test_r3_same_spec_id_with_different_spec_content_is_rejected.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.R4",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the real-tool/real-harness path; the test asserts this R4 behavior with 0 failures/errors/skips. Tests: test_r4_limited_create_approve_flow_runs_both_paths_with_real_lean, test_r4_real_rails_replay_of_limited_create_approve_flow_when_bundle_available.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.R5",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the mutation/shared-validator path; the test asserts this R5 behavior with 0 failures/errors/skips. Tests: test_r5_dependencies_are_judged_individually_and_fail_closed, test_r5_evidence_verification_mutations_and_whole_program_claims_are_rejected.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.G1",
+          "verdict": "verified",
+          "reason": "GGateMatrix verify! passed; all 165 evidence executions across 7 commits had matching input/dependency/artifact digests and commits; the matrix binds every condition to command/test/proposition/tool version/log. cmd:g1-matrix is 9 runs/2622 assertions/0 skips. Explicit Lean proofs were independently axiom-checked (cmd:lean-axioms).",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "49.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "49.G3",
+          "verdict": "verified",
+          "reason": "Clean detached worktrees at 56af99e/be9c888 (and 815172e for the #63 exception-swap test added later) re-ran the issue tests with 0 skips; the reviewer independently re-ran representative clean commands. No required test was skipped, timed out, or unknown.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.G4",
+          "verdict": "verified",
+          "reason": "Independent G4 review performed in this artifact: the reviewer inspected evidence, re-ran representative commands, checked digests/commits/attestations, and applied adversarial condition-weakening checks.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms"
+          ]
+        },
+        {
+          "id": "49.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:proof-composition",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/proof_composition.json (19/231/0)",
+            "rails_formal/assurance/runs/clean/proof_composition.json (19/231/0, commit 56af99e)",
+            "Rails/ProofComposition.lean theorem types and axiom closures printed by cmd:lean-axioms",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "number": 54,
+      "title": "PBT all-rejected inputs incorrectly pass",
+      "verdict": "verified",
+      "criteria": [
+        {
+          "id": "54.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_generated_property_test_is_incomplete_when_no_input_is_accepted, test_pbt_contract_rejects_zero_trials_and_invalid_min_tested.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_generated_rspec_wrapper_checks_status_trials_and_diagnosis.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_rare_precondition_with_zero_samples_is_not_unsatisfiable, test_true_contradiction_requires_finite_enumeration_result.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.C4",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the end-to-end/regression path for this criterion; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_empty_domains_and_invalid_budgets_are_contract_errors, test_low_acceptance_is_incomplete_and_never_passed, test_generated_property_test_is_incomplete_when_no_input_is_accepted.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.R1",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the canonical relation/contract path; the test asserts this R1 behavior with 0 failures/errors/skips. Tests: test_rare_precondition_with_zero_samples_is_not_unsatisfiable.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.R2",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the proof/separator/trust path; the test asserts this R2 behavior with 0 failures/errors/skips. For explicit Lean conditions the actual theorem types and axiom closures were independently printed (cmd:lean-axioms). Tests: test_true_contradiction_requires_finite_enumeration_result, test_recorded_smt_unsat_is_accepted_only_with_bound_evidence, test_sat_witness_is_rechecked_and_generated_before_random_sampling.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_rare_precondition_with_zero_samples_is_not_unsatisfiable, test_solver_timeout_and_unsupported_status_are_not_unsatisfiable, test_low_acceptance_is_incomplete_and_never_passed.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.R4",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the real-tool/real-harness path; the test asserts this R4 behavior with 0 failures/errors/skips. Tests: test_low_acceptance_is_incomplete_and_never_passed, test_generated_rspec_wrapper_checks_status_trials_and_diagnosis.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.R5",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the mutation/shared-validator path; the test asserts this R5 behavior with 0 failures/errors/skips. Tests: test_zero_tested_only_unsat_mutation_is_killed_by_the_rare_precondition_test.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.G1",
+          "verdict": "verified",
+          "reason": "GGateMatrix verify! passed; all 165 evidence executions across 7 commits had matching input/dependency/artifact digests and commits; the matrix binds every condition to command/test/proposition/tool version/log. cmd:g1-matrix is 9 runs/2622 assertions/0 skips. Explicit Lean proofs were independently axiom-checked (cmd:lean-axioms).",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "54.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "54.G3",
+          "verdict": "verified",
+          "reason": "Clean detached worktrees at 56af99e/be9c888 (and 815172e for the #63 exception-swap test added later) re-ran the issue tests with 0 skips; the reviewer independently re-ran representative clean commands. No required test was skipped, timed out, or unknown.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.G4",
+          "verdict": "verified",
+          "reason": "Independent G4 review performed in this artifact: the reviewer inspected evidence, re-ran representative commands, checked digests/commits/attestations, and applied adversarial condition-weakening checks.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "54.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:portfolio",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/verification_portfolio.json (42/433/0)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/verification_portfolio.json (42/433/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "number": 60,
+      "title": "Native dependency S4 without version/contract/proof binding",
+      "verdict": "verified",
+      "criteria": [
+        {
+          "id": "60.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_missing_or_stale_native_certificate_is_incomplete, test_a_failed_c_or_rust_verifier_certificate_is_never_a_proof.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_native_contract_binds_version_source_and_certificate_but_synthetic_is_not_a_proof, test_tool_run_output_certificate_source_and_boundary_digests_are_bound.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_self_declared_executed_flags_without_signed_attestation_cannot_reach_s4, test_real_cbmc_and_kani_tool_runs_are_consumed_as_external_s4_evidence.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.C4",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the end-to-end/regression path for this criterion; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_dependency_update_invalidates_the_signed_attestation, test_reusing_one_attestation_for_two_dependencies_is_rejected, test_certificate_mutation_is_rejected.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.R1",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the canonical relation/contract path; the test asserts this R1 behavior with 0 failures/errors/skips. Tests: test_self_declared_executed_flags_without_signed_attestation_cannot_reach_s4.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.R2",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the proof/separator/trust path; the test asserts this R2 behavior with 0 failures/errors/skips. For explicit Lean conditions the actual theorem types and axiom closures were independently printed (cmd:lean-axioms). Tests: test_real_cbmc_and_kani_tool_runs_are_consumed_as_external_s4_evidence, test_attestation_signature_and_signature_digest_are_checked.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_structured_tool_run_certificate_fields_must_match_the_record, test_assumption_and_axiom_closure_is_explicit.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.R4",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the real-tool/real-harness path; the test asserts this R4 behavior with 0 failures/errors/skips. Tests: test_output_scan_rejects_failure_timeout_unknown_and_mixed_logs, test_proof_binding_rejects_unchecked_timeout_unknown_and_proposition_drift, test_missing_tool_run_or_non_external_trust_is_not_promoted_to_s4.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.R5",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the mutation/shared-validator path; the test asserts this R5 behavior with 0 failures/errors/skips. Tests: test_reusing_one_attestation_for_two_dependencies_is_rejected, test_dependency_update_invalidates_the_signed_attestation.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.G1",
+          "verdict": "verified",
+          "reason": "GGateMatrix verify! passed; all 165 evidence executions across 7 commits had matching input/dependency/artifact digests and commits; the matrix binds every condition to command/test/proposition/tool version/log. cmd:g1-matrix is 9 runs/2622 assertions/0 skips. Explicit Lean proofs were independently axiom-checked (cmd:lean-axioms).",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "60.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "60.G3",
+          "verdict": "verified",
+          "reason": "Clean detached worktrees at 56af99e/be9c888 (and 815172e for the #63 exception-swap test added later) re-ran the issue tests with 0 skips; the reviewer independently re-ran representative clean commands. No required test was skipped, timed out, or unknown.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.G4",
+          "verdict": "verified",
+          "reason": "Independent G4 review performed in this artifact: the reviewer inspected evidence, re-ran representative commands, checked digests/commits/attestations, and applied adversarial condition-weakening checks.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)"
+          ]
+        },
+        {
+          "id": "60.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:depreg",
+            "cmd:native-reexec",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/dependency_registry.json (48/416/0)",
+            "rails_formal/assurance/runs/local/native_evidence_reexecution.json (2/17/0)",
+            "rails_formal/assurance/runs/clean/dependency_registry.json (48/416/0, commit 56af99e)",
+            "rails_formal/assurance/runs/clean/native_evidence_reexecution.json (2/17/0, commit 56af99e)",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "number": 62,
+      "title": "EvaluationMatrix accepts unknown/failed self-reports",
+      "verdict": "rejected",
+      "criteria": [
+        {
+          "id": "62.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_r1_unrelated_readme_and_handwritten_json_are_rejected, test_r1_artifact_tool_seed_source_and_holdout_bindings_are_checked.",
+          "evidence": [
+            "cmd:evaluation-matrix",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/evaluation_matrix_r1_r5.json (9/100/0)",
+            "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json (9/100/0, commit 56af99e)",
+            "test/fixtures/evaluation/strict/model.smt2 (assert (not (= (* unit quantity) (* unit quantity))))",
+            "test/fixtures/evaluation/strict/theorem.lean (theorem strict_calculator_zero (n : Nat) : n * 0 = 0)"
+          ]
+        },
+        {
+          "id": "62.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_r2_unknown_failed_not_run_timeout_unsupported_synthetic_never_count_as_detections, test_r2_all_skipped_mutants_and_empty_denominator_do_not_count_as_detections.",
+          "evidence": [
+            "cmd:evaluation-matrix",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/evaluation_matrix_r1_r5.json (9/100/0)",
+            "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json (9/100/0, commit 56af99e)",
+            "test/fixtures/evaluation/strict/model.smt2 (assert (not (= (* unit quantity) (* unit quantity))))",
+            "test/fixtures/evaluation/strict/theorem.lean (theorem strict_calculator_zero (n : Nat) : n * 0 = 0)"
+          ]
+        },
+        {
+          "id": "62.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_r3_holdout_train_provenance_and_leakage_are_checked, test_r3_failed_baseline_is_not_comparable_not_zero.",
+          "evidence": [
+            "cmd:evaluation-matrix",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/evaluation_matrix_r1_r5.json (9/100/0)",
+            "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json (9/100/0, commit 56af99e)",
+            "test/fixtures/evaluation/strict/model.smt2 (assert (not (= (* unit quantity) (* unit quantity))))",
+            "test/fixtures/evaluation/strict/theorem.lean (theorem strict_calculator_zero (n : Nat) : n * 0 = 0)"
+          ]
+        },
+        {
+          "id": "62.C4",
+          "verdict": "rejected",
+          "reason": "The neutral strict fixture does not establish the required four-method incremental comparison. The model method runs Z3 on test/fixtures/evaluation/strict/model.smt2, which asserts (not (= (* unit quantity) (* unit quantity))) — a tautological UNSAT unrelated to StrictCalculator.total. The theorem method runs Lean on theorem.lean, which proves n * 0 = 0 — unrelated to the application. Neither command receives the application source, holdout vectors, or a mutant. The test nevertheless asserts model/theorem status \"passed\" and application status \"valid\" (test/evaluation_matrix_r1_r5_test.rb:187-216,336-344). This supports \"generic Z3/Lean scripts ran\", not a four-method incremental evaluation of the neutral fixture. #47 remains open and the packet admits the C4 boundary.",
+          "evidence": [
+            "test/fixtures/evaluation/strict/model.smt2",
+            "test/fixtures/evaluation/strict/theorem.lean",
+            "test/evaluation_matrix_r1_r5_test.rb:187-216",
+            "test/evaluation_matrix_r1_r5_test.rb:336-344",
+            "cmd:evaluation-matrix"
+          ]
+        },
+        {
+          "id": "62.R1",
+          "verdict": "rejected",
+          "reason": "The artifact validator checks schema, path, SHA-256, argv, seed, source revision, holdout, and declared counts, but it does not establish that the artifact content belongs to the application/source revision. In the real positive the model/theorem artifacts are generic scripts with no app source, no calculator function, and no holdout/mutant; the artifact merely self-declares the source hash. This is the same self-declaration pattern the issue is meant to close (the original counterexample used an unrelated README with a correct hash; a valid but unrelated SMT/Lean file passes the same shape check).",
+          "evidence": [
+            "test/evaluation_matrix_r1_r5_test.rb:336-344",
+            "test/fixtures/evaluation/strict/model.smt2",
+            "test/fixtures/evaluation/strict/theorem.lean",
+            "cmd:evaluation-matrix"
+          ]
+        },
+        {
+          "id": "62.R2",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the proof/separator/trust path; the test asserts this R2 behavior with 0 failures/errors/skips. For explicit Lean conditions the actual theorem types and axiom closures were independently printed (cmd:lean-axioms). Tests: test_r2_aggregate_recomputation_rejects_counter_and_denominator_tampering.",
+          "evidence": [
+            "cmd:evaluation-matrix",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/evaluation_matrix_r1_r5.json (9/100/0)",
+            "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json (9/100/0, commit 56af99e)",
+            "test/fixtures/evaluation/strict/model.smt2 (assert (not (= (* unit quantity) (* unit quantity))))",
+            "test/fixtures/evaluation/strict/theorem.lean (theorem strict_calculator_zero (n : Nat) : n * 0 = 0)"
+          ]
+        },
+        {
+          "id": "62.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_r3_holdout_train_provenance_and_leakage_are_checked, test_r3_failed_baseline_is_not_comparable_not_zero.",
+          "evidence": [
+            "cmd:evaluation-matrix",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/evaluation_matrix_r1_r5.json (9/100/0)",
+            "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json (9/100/0, commit 56af99e)",
+            "test/fixtures/evaluation/strict/model.smt2 (assert (not (= (* unit quantity) (* unit quantity))))",
+            "test/fixtures/evaluation/strict/theorem.lean (theorem strict_calculator_zero (n : Nat) : n * 0 = 0)"
+          ]
+        },
+        {
+          "id": "62.R4",
+          "verdict": "rejected",
+          "reason": "The \"real fixture\" positive is vacuous for two of the four methods: model is an unrelated x != x SMT query and theorem is n * 0 = 0. The independent aggregate oracle only recomputes the declared zero rows for those methods, so it cannot detect that they did not evaluate the application. The test therefore does not provide the independent positive oracle required by 62.R4.",
+          "evidence": [
+            "test/evaluation_matrix_r1_r5_test.rb:187-216",
+            "test/evaluation_matrix_r1_r5_test.rb:400-440",
+            "cmd:evaluation-matrix"
+          ]
+        },
+        {
+          "id": "62.R5",
+          "verdict": "rejected",
+          "reason": "The #47 real-data/neutral-fixture four-method comparison is not bound. The strict fixture uses two real app methods (normal/pbt) and two unrelated tool scripts (model/theorem); #47 remains open and the packet explicitly says the C4 boundary is not production data. A synthetic aggregate is rejected by the condition, but real execution of unrelated scripts is not a four-method comparison either.",
+          "evidence": [
+            "test/evaluation_matrix_r1_r5_test.rb:187-216,336-344",
+            "rails_formal/assurance/g_gate_review_packet.md:78,124-130",
+            "cmd:evaluation-matrix"
+          ]
+        },
+        {
+          "id": "62.G1",
+          "verdict": "verified",
+          "reason": "GGateMatrix verify! passed; all 165 evidence executions across 7 commits had matching input/dependency/artifact digests and commits; the matrix binds every condition to command/test/proposition/tool version/log. cmd:g1-matrix is 9 runs/2622 assertions/0 skips. Explicit Lean proofs were independently axiom-checked (cmd:lean-axioms).",
+          "evidence": [
+            "cmd:evaluation-matrix",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/evaluation_matrix_r1_r5.json (9/100/0)",
+            "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json (9/100/0, commit 56af99e)",
+            "test/fixtures/evaluation/strict/model.smt2 (assert (not (= (* unit quantity) (* unit quantity))))",
+            "test/fixtures/evaluation/strict/theorem.lean (theorem strict_calculator_zero (n : Nat) : n * 0 = 0)",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "62.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:evaluation-matrix",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/evaluation_matrix_r1_r5.json (9/100/0)",
+            "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json (9/100/0, commit 56af99e)",
+            "test/fixtures/evaluation/strict/model.smt2 (assert (not (= (* unit quantity) (* unit quantity))))",
+            "test/fixtures/evaluation/strict/theorem.lean (theorem strict_calculator_zero (n : Nat) : n * 0 = 0)",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "62.G3",
+          "verdict": "verified",
+          "reason": "Clean detached worktrees at 56af99e/be9c888 (and 815172e for the #63 exception-swap test added later) re-ran the issue tests with 0 skips; the reviewer independently re-ran representative clean commands. No required test was skipped, timed out, or unknown.",
+          "evidence": [
+            "cmd:evaluation-matrix",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/evaluation_matrix_r1_r5.json (9/100/0)",
+            "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json (9/100/0, commit 56af99e)",
+            "test/fixtures/evaluation/strict/model.smt2 (assert (not (= (* unit quantity) (* unit quantity))))",
+            "test/fixtures/evaluation/strict/theorem.lean (theorem strict_calculator_zero (n : Nat) : n * 0 = 0)"
+          ]
+        },
+        {
+          "id": "62.G4",
+          "verdict": "rejected",
+          "reason": "The independent review found unresolved blockers 62.C4, 62.R1, 62.R4, and 62.R5.",
+          "evidence": [
+            "this review artifact"
+          ]
+        },
+        {
+          "id": "62.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:evaluation-matrix",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/evaluation_matrix_r1_r5.json (9/100/0)",
+            "rails_formal/assurance/runs/clean/evaluation_matrix_r1_r5.json (9/100/0, commit 56af99e)",
+            "test/fixtures/evaluation/strict/model.smt2 (assert (not (= (* unit quantity) (* unit quantity))))",
+            "test/fixtures/evaluation/strict/theorem.lean (theorem strict_calculator_zero (n : Nat) : n * 0 = 0)",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": [
+        "62.C4: The neutral strict fixture does not establish the required four-method incremental comparison. The model method runs Z3 on test/fixtures/evaluation/strict/model.smt2, which asserts (not (= (* unit quantity) (* unit quantity))) — a tautological UNSAT unrelated to StrictCalculator.total. The theorem method runs Lean on theorem.lean, which proves n * 0 = 0 — unrelated to the application. Neither command receives the application source, holdout vectors, or a mutant. The test nevertheless asserts model/theorem status \"passed\" and application status \"valid\" (test/evaluation_matrix_r1_r5_test.rb:187-216,336-344). This supports \"generic Z3/Lean scripts ran\", not a four-method incremental evaluation of the neutral fixture. #47 remains open and the packet admits the C4 boundary.",
+        "62.R1: The artifact validator checks schema, path, SHA-256, argv, seed, source revision, holdout, and declared counts, but it does not establish that the artifact content belongs to the application/source revision. In the real positive the model/theorem artifacts are generic scripts with no app source, no calculator function, and no holdout/mutant; the artifact merely self-declares the source hash. This is the same self-declaration pattern the issue is meant to close (the original counterexample used an unrelated README with a correct hash; a valid but unrelated SMT/Lean file passes the same shape check).",
+        "62.R4: The \"real fixture\" positive is vacuous for two of the four methods: model is an unrelated x != x SMT query and theorem is n * 0 = 0. The independent aggregate oracle only recomputes the declared zero rows for those methods, so it cannot detect that they did not evaluate the application. The test therefore does not provide the independent positive oracle required by 62.R4.",
+        "62.R5: The #47 real-data/neutral-fixture four-method comparison is not bound. The strict fixture uses two real app methods (normal/pbt) and two unrelated tool scripts (model/theorem); #47 remains open and the packet explicitly says the C4 boundary is not production data. A synthetic aggregate is rejected by the condition, but real execution of unrelated scripts is not a four-method comparison either.",
+        "62.G4: The independent review found unresolved blockers 62.C4, 62.R1, 62.R4, and 62.R5."
+      ]
+    },
+    {
+      "number": 63,
+      "title": "PBT shrink leaves the domain and keeps the old result",
+      "verdict": "verified",
+      "criteria": [
+        {
+          "id": "63.C1",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the implementation/fixture path for this original acceptance criterion; the test asserts the criterion behavior and the run recorded 0 failures/errors/skips. Tests: test_shrink_candidates_below_the_precondition_are_rejected_and_counted, test_set_string_and_db_constrained_shrinking_preserves_domain_and_preconditions.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.C2",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the type/generator/boundary/seed/shrinker or equivalent contract path; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_zero_and_minus_one_initial_inputs_terminate_and_converge_without_a_cycle, test_negative_floor_division_and_huge_integers_use_the_same_measure.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.C3",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the negative/failure path for this criterion; the test asserts the required rejection/classification with 0 failures/errors/skips. Tests: test_shrink_rejects_a_candidate_that_changes_the_exception_class.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.C4",
+          "verdict": "verified",
+          "reason": "Executed the issue-specific suite and inspected the end-to-end/regression path for this criterion; the test asserts the criterion behavior with 0 failures/errors/skips. Tests: test_report_and_regression_spec_bind_seed_hashes_expected_and_shrink_process, test_non_reproducible_generated_counterexample_is_incomplete_and_not_saved.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.R1",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the canonical relation/contract path; the test asserts this R1 behavior with 0 failures/errors/skips. Tests: test_zero_and_minus_one_initial_inputs_terminate_and_converge_without_a_cycle, test_negative_floor_division_and_huge_integers_use_the_same_measure, test_set_string_and_db_constrained_shrinking_preserves_domain_and_preconditions.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.R2",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the proof/separator/trust path; the test asserts this R2 behavior with 0 failures/errors/skips. For explicit Lean conditions the actual theorem types and axiom closures were independently printed (cmd:lean-axioms). Tests: test_lean_termination_proof_checks, test_ruby_measure_agrees_with_the_lean_scalar_measure_table.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.R3",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the negative/mutation path; the test asserts this R3 behavior with 0 failures/errors/skips. Tests: test_zero_and_minus_one_initial_inputs_terminate_and_converge_without_a_cycle, test_shrink_rejects_a_candidate_that_changes_the_exception_class.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.R4",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the real-tool/real-harness path; the test asserts this R4 behavior with 0 failures/errors/skips. Tests: test_report_and_regression_spec_bind_seed_hashes_expected_and_shrink_process, test_shrink_rejects_a_candidate_that_changes_the_exception_class.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.R5",
+          "verdict": "verified",
+          "reason": "Executed the strengthened regression and inspected the mutation/shared-validator path; the test asserts this R5 behavior with 0 failures/errors/skips. Tests: test_shrink_rejects_a_candidate_that_changes_the_exception_class, test_zero_tested_only_unsat_mutation_is_killed_by_the_rare_precondition_test.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.G1",
+          "verdict": "verified",
+          "reason": "GGateMatrix verify! passed; all 165 evidence executions across 7 commits had matching input/dependency/artifact digests and commits; the matrix binds every condition to command/test/proposition/tool version/log. cmd:g1-matrix is 9 runs/2622 assertions/0 skips. Explicit Lean proofs were independently axiom-checked (cmd:lean-axioms).",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)",
+            "rails_formal/assurance/g_gate_matrix.json"
+          ]
+        },
+        {
+          "id": "63.G2",
+          "verdict": "verified",
+          "reason": "cmd:g2-old-commit reproduces the old defect in a detached worktree (including external timeout for non-termination), runs the current regression on the same neutral fixture, and runs the named mutation; 10 runs/130 assertions/0 skips.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)",
+            "rails_formal/assurance/runs/local/g_gate_old_commit_repro.json"
+          ]
+        },
+        {
+          "id": "63.G3",
+          "verdict": "verified",
+          "reason": "Clean detached worktrees at 56af99e/be9c888 (and 815172e for the #63 exception-swap test added later) re-ran the issue tests with 0 skips; the reviewer independently re-ran representative clean commands. No required test was skipped, timed out, or unknown.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.G4",
+          "verdict": "verified",
+          "reason": "Independent G4 review performed in this artifact: the reviewer inspected evidence, re-ran representative commands, checked digests/commits/attestations, and applied adversarial condition-weakening checks.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)"
+          ]
+        },
+        {
+          "id": "63.G5",
+          "verdict": "verified",
+          "reason": "Live GitHub re-fetch matched the snapshot and catalog for all 10 issues/14 conditions each; every condition normalized hash matches criterion_contracts; assurance check validates 63 issues/645 criteria and 0 close-eligible. audit_findings remains the pre-G4 partial snapshot (see integrity_risks); the gate conservatively blocks close.",
+          "evidence": [
+            "cmd:pbt",
+            "cmd:pbt-exception-swap",
+            "cmd:portfolio",
+            "cmd:stateful",
+            "cmd:g1-matrix",
+            "cmd:g2-old-commit",
+            "rails_formal/assurance/runs/local/pbt_strengthened.json (19/223/0)",
+            "rails_formal/assurance/runs/local/pbt_exception_swap.json (1/20/0, commit e394b9e)",
+            "rails_formal/assurance/runs/clean/pbt_strengthened.json (19/223/0, commit 56af99e)",
+            "reviewer clean run of pbt_exception_swap_test.rb at 815172e (1/20/0)",
+            "rails_formal/assurance/g_gate_sync.json"
+          ]
+        }
+      ],
+      "blockers": []
+    }
+  ],
+  "summary": {
+    "verified": [
+      21,
+      31,
+      35,
+      49,
+      54,
+      60,
+      63
+    ],
+    "rejected": [
+      30,
+      34,
+      62
+    ],
+    "rejected_criteria": {
+      "30": [
+        "30.R2",
+        "30.G1",
+        "30.G3",
+        "30.G4"
+      ],
+      "34": [
+        "34.R1",
+        "34.G4"
+      ],
+      "62": [
+        "62.C4",
+        "62.R1",
+        "62.R4",
+        "62.R5",
+        "62.G4"
+      ]
+    }
+  },
+  "integrity_risks": [
+    {
+      "id": "IR-1-audit-staleness",
+      "severity": "high",
+      "finding": "audit_findings.json was generated at 2026-12-11T13:14:15Z; its blockers still say the 2026-12-11 reopen added conditions \"with no completed evidence\", while resolution.json at HEAD marks R1-R5/G1-G5 (except G4) as tested. g_gate_sync_test.rb only checks that an audit entry exists and lists G4 in required_to_close; it does not detect this status/text drift. The audit verdict remains partial and the close gate conservatively blocks every issue, so this does not falsely permit a close, but the packet claim that G5 synchronizes audit_findings is not exact. Regenerate audit_findings before close.",
+      "evidence": [
+        "rails_formal/assurance/audit_findings.json",
+        "rails_formal/assurance/resolution.json",
+        "test/g_gate_sync_test.rb:90,142",
+        "cmd:g5-sync"
+      ]
+    },
+    {
+      "id": "IR-2-resolution-notes-stale",
+      "severity": "medium",
+      "finding": "resolution.notes for #21/#30/#31/#34/#35/#49 still say the added R/G conditions are \"not_run until separately evidenced\", and #54/#60/#62/#63 say \"All 14 current conditions are not_run\", while the criteria arrays and matrix mark them tested. This is documentation drift that can mislead a closure reviewer.",
+      "evidence": [
+        "rails_formal/assurance/resolution.json notes for the ten issues"
+      ]
+    },
+    {
+      "id": "IR-3-matrix-head-mismatch",
+      "severity": "medium",
+      "finding": "g_gate_matrix.json records head=e394b9e and branch=agent/g-gates, but its source digests match the 815172e tree and it was committed in 815172e. It was generated from a pre-commit/dirty tree; verify! does not check head or dirty worktree. The content is internally consistent with HEAD, but the provenance field does not identify the commit that contains the matrix.",
+      "evidence": [
+        "rails_formal/assurance/g_gate_matrix.json head/source",
+        "git show 815172e:rails_formal/assurance/g_gate_matrix.json"
+      ]
+    },
+    {
+      "id": "IR-4-packet-counts-stale",
+      "severity": "low",
+      "finding": "The review packet measured G1 as 9 runs/2381 assertions and G5 as 5 runs/528 assertions. At HEAD/with the documented environment, the same tests produce 9/2622 and 5/474. The older run artifacts at be9c888/51e3c34 are valid for their commits, but the packet table is not the current measured result. Assertion counts are not a substitute for semantic evidence.",
+      "evidence": [
+        "rails_formal/assurance/g_gate_review_packet.md:36-39",
+        "cmd:g1-matrix",
+        "cmd:g5-sync"
+      ]
+    },
+    {
+      "id": "IR-5-kani-version-path",
+      "severity": "low",
+      "finding": "The Windows login-shell observes Kani 0.67.0, while the attestation/runner uses /opt/kani/kani-0.68.0/bin and reports 0.68.0. The matrix top-level tool_versions.kani is 0.67.0 (observed) while the evidence rows say 0.68.0; no gate cross-checks the evidence version against the observed version. The clean re-execution explicitly prefixes the 0.68.0 path, and the manual Kani run reports 0.68.0, so the evidence is valid, but the dual observation is an integrity risk.",
+      "evidence": [
+        "cmd:native-kani-manual",
+        "rails_formal/assurance/g_gate_matrix.json tool_versions.kani vs 21.R1 evidence",
+        "cmd:native-signature"
+      ]
+    },
+    {
+      "id": "IR-6-native-external-trust",
+      "severity": "boundary",
+      "finding": "The CBMC/Kani certificates are external-tool trust; the Lean kernel does not replay them. This is explicitly recorded in the attestations and accepted by #21.R2/#21.R4, but it is not a kernel proof and must remain displayed as an external trust boundary.",
+      "evidence": [
+        "test/fixtures/contracts/native_evidence/*_attestation.json trust",
+        "rails_formal/native_evidence_trust.json",
+        "cmd:native-signature",
+        "cmd:native-cbmc-manual",
+        "cmd:native-kani-manual"
+      ]
+    },
+    {
+      "id": "IR-7-clean-evidence-commit",
+      "severity": "low",
+      "finding": "Most clean G3 artifacts are at 56af99e (and be9c888), not the final 815172e. git diff shows no issue implementation/test changes between 56af99e and HEAD except the #63 pbt_exception_swap test added at e394b9e; the reviewer re-ran that test clean at 815172e. The G3 artifacts are applicable to the unchanged inputs, but the artifact commit is not the final integration commit.",
+      "evidence": [
+        "cmd:diff-clean-applicability",
+        "cmd:pbt-exception-swap",
+        "cmd:g1-matrix"
+      ]
+    }
+  ],
+  "residual_boundaries": [
+    "External CBMC/Kani trust: the signed attestations and re-executed argv are checked, but the Lean kernel does not replay the C/Rust proofs. The trusted runner principal/key and the external_verifier_soundness assumption are the trust root.",
+    "Native target_commit binds the reviewed source snapshot (source path digest), not the later harness/certificate/output files; the signed attestation payload binds those by digest. This is the design recorded in native_contract.rb check_target_binding.",
+    "#31 real Veil keeps Rails/ActiveRecord refinement unmodeled; the proof is over the Quint model and its declared finite state/property, as the test asserts (\"unmodeled\" = [\"Rails/ActiveRecord refinement\"]).",
+    "#49 compiler-free path is a hand-written Ruby reference and is \"tested_differential\", not a proof; real Rails replay is \"tested_replay\", not kernel-proved. The manifest and evidence state this explicitly.",
+    "#35 stateful operation argument types are integer/bool/enum; no string/collection/nested argument generator is claimed. R4 only requires the supported operation contracts to keep domain/budget/visited invariants.",
+    "#63 collection shrinking is integer_set (unique or duplicate-capable), not a separately typed ordered array; R1 does not require nested arguments, unlike 34.R1.",
+    "#62 #47 OSS/holdout production evaluation remains open; the strict neutral fixture is the only C4 evidence, and the model/theorem halves are rejected above.",
+    "#30 Hoare obligations are finite-domain only; unbounded universal Hoare correctness is not claimed."
+  ],
+  "notes": "This artifact is the independent G4 review only. It does not modify implementation, contracts, resolution, audit findings, or GitHub issue state. The reviewed branch is agent/g4-review at base 815172e; no push and no issue close/reopen was performed."
+}

@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_rf38_w3_plan",
+  "issue_id": 38,
+  "task_id": "RF38.W3",
+  "feature_id": "RF.38.C1",
+  "criteria": [
+    "38.R1",
+    "38.R2",
+    "38.R3",
+    "38.R4",
+    "38.R5",
+    "38.G1",
+    "38.G2",
+    "38.G3",
+    "38.G4",
+    "38.S1",
+    "RF.38.C1"
+  ],
+  "seed": 38,
+  "language": "ruby",
+  "profile": "neutral_approval_fixture",
+  "cohorts": ["known_defect", "holdout"],
+  "target": {
+    "path": "test/fixtures/evaluation/neutral/approval.rb",
+    "sha256": "c053775ec0f4ba3edea42c1ac73083d6efe80e6f12182e3d5ffc69719846cb22",
+    "issue_47_app_id": "neutral-approval"
+  },
+  "expectation": {
+    "path": "rails_formal/evidence/rf38_w3_expectation.json",
+    "sha256": "aebdaf2b2ca9985a19f4900bcb063a05777a6f009561b6eeb6af061483646e7c",
+    "source_files": [
+      { "path": "test/fixtures/rf38_w3/approval_policy.md", "sha256": "113dba8993c326cce698110013eeaea4c6691855a42d7f9738ddad4e6d935baa" }
+    ]
+  },
+  "probe": {
+    "command": [
+      "ruby",
+      "test/fixtures/rf38_w3/independent_oracle.rb",
+      "{target}",
+      "{expectation}"
+    ],
+    "adapter": "json",
+    "timeout_seconds": 30
+  },
+  "methods": {
+    "normal": {
+      "applicable": true,
+      "adapter": "minitest",
+      "issue_47_method": "normal",
+      "command": ["ruby", "test/fixtures/rf38_w3/neutral_approval_test.rb"],
+      "provenance": {
+        "files": ["test/fixtures/rf38_w3/neutral_approval_test.rb"]
+      },
+      "oracle_implementation": {
+        "id": "rf38-neutral-approval-minitest",
+        "files": ["test/fixtures/rf38_w3/neutral_approval_test.rb"]
+      }
+    },
+    "pbt": {
+      "applicable": true,
+      "adapter": "pbt_json",
+      "issue_47_method": "pbt",
+      "command": [
+        "ruby",
+        "test/fixtures/rf38_w3/run_pbt.rb",
+        "test/fixtures/evaluation/neutral/approval.rb",
+        "test/fixtures/rf38_w3/neutral_approval_contract.json"
+      ],
+      "provenance": {
+        "files": [
+          "test/fixtures/rf38_w3/run_pbt.rb",
+          "test/fixtures/rf38_w3/neutral_approval_contract.json"
+        ]
+      },
+      "oracle_implementation": {
+        "id": "rf38-neutral-approval-pbt-contract",
+        "files": [
+          "test/fixtures/rf38_w3/run_pbt.rb",
+          "test/fixtures/rf38_w3/neutral_approval_contract.json"
+        ]
+      }
+    },
+    "model": {
+      "applicable": false,
+      "adapter": "quint",
+      "issue_47_method": "model",
+      "reason": "RF38.W3 neutral slice does not refine a Quint model; #47 Z3/Quint cells remain separate evidence and are not claimed here."
+    },
+    "theorem": {
+      "applicable": false,
+      "adapter": "lean",
+      "issue_47_method": "theorem",
+      "reason": "RF38.W3 defines no new Lean theorem; mutation witnesses and adapter failures are empirical and are not a Lean proof."
+    }
+  },
+  "mutants": [
+    {
+      "id": "known-auth-m2",
+      "kind": "authorization",
+      "cohort": "known_defect",
+      "file": "test/fixtures/evaluation/neutral/approval.rb",
+      "from": "requester_id == approver_id",
+      "to": "requester_id != approver_id",
+      "occurrences": 1,
+      "seed": 38,
+      "operator": "eq_to_ne",
+      "defect_class": "authorization_predicate_inversion",
+      "issue_47_mutant_id": "appr-m2",
+      "semantic_change": {
+        "defect_class": "authorization_predicate_inversion",
+        "description": "invert the self-approval guard so distinct actors are rejected and self-approval proceeds"
+      },
+      "applicable_methods": ["normal", "pbt"]
+    },
+    {
+      "id": "known-boundary-m3",
+      "kind": "boundary",
+      "cohort": "known_defect",
+      "file": "test/fixtures/evaluation/neutral/approval.rb",
+      "from": "amount_cents <= limit_cents",
+      "to": "amount_cents < limit_cents",
+      "occurrences": 1,
+      "seed": 38,
+      "operator": "le_to_lt",
+      "defect_class": "boundary_le_to_lt",
+      "issue_47_mutant_id": "appr-m3",
+      "semantic_change": {
+        "defect_class": "boundary_le_to_lt",
+        "description": "reject an amount exactly equal to the approval limit"
+      },
+      "applicable_methods": ["normal", "pbt"]
+    },
+    {
+      "id": "known-blocked-m1",
+      "kind": "authorization",
+      "cohort": "known_defect",
+      "file": "test/fixtures/evaluation/neutral/approval.rb",
+      "from": "return false if blocked",
+      "to": "return true if blocked",
+      "occurrences": 1,
+      "seed": 38,
+      "operator": "guard_branch_inversion",
+      "defect_class": "authorization_guard_inversion",
+      "issue_47_mutant_id": "appr-m1",
+      "semantic_change": {
+        "defect_class": "authorization_guard_inversion",
+        "description": "approve blocked requests and reject unblocked requests at the guard"
+      },
+      "applicable_methods": ["normal", "pbt"]
+    },
+    {
+      "id": "known-requester-guard-deleted",
+      "kind": "authorization",
+      "cohort": "known_defect",
+      "file": "test/fixtures/evaluation/neutral/approval.rb",
+      "from": "return false if requester_id == approver_id",
+      "to": "# [mutation] requester guard deleted",
+      "occurrences": 1,
+      "seed": 38,
+      "operator": "delete_authorization_guard",
+      "defect_class": "authorization_guard_deletion",
+      "semantic_change": {
+        "defect_class": "authorization_guard_deletion",
+        "description": "remove the self-approval guard so a requester can approve their own request"
+      },
+      "applicable_methods": ["normal", "pbt"]
+    },
+    {
+      "id": "holdout-negative-guard-relaxed",
+      "kind": "boundary",
+      "cohort": "holdout",
+      "file": "test/fixtures/evaluation/neutral/approval.rb",
+      "from": "return false if amount_cents.negative?",
+      "to": "return false if amount_cents < -100",
+      "occurrences": 1,
+      "seed": 38,
+      "operator": "relax_negative_domain_guard",
+      "defect_class": "boundary_domain_relaxation",
+      "semantic_change": {
+        "defect_class": "boundary_domain_relaxation",
+        "description": "accept small negative amounts instead of rejecting every negative amount"
+      },
+      "applicable_methods": ["normal", "pbt"]
+    },
+    {
+      "id": "holdout-blocked-unless",
+      "kind": "authorization",
+      "cohort": "holdout",
+      "file": "test/fixtures/evaluation/neutral/approval.rb",
+      "from": "return false if blocked",
+      "to": "return false unless blocked",
+      "occurrences": 1,
+      "seed": 38,
+      "operator": "guard_condition_negation",
+      "defect_class": "authorization_guard_inversion",
+      "semantic_change": {
+        "defect_class": "authorization_guard_inversion",
+        "description": "invert the blocked condition so unblocked requests are denied"
+      },
+      "applicable_methods": ["normal", "pbt"]
+    }
+  ],
+  "issue_199": {
+    "issue": 199,
+    "task_id": "W-RF02.2",
+    "catalog_path": "rails_formal/defects/priority_classes.json",
+    "catalog_sha256": "d6db99865a8d56993b9e09f57dd1837500d3fe95b20eadae7578b5dfeadf41da",
+    "registry_path": "rails_formal/defects/registry.json",
+    "registry_sha256": "f018a46455e79d8344f0f9e33ab303a762db11631b099775bd9271d9343c79df",
+    "reviewer_keys_path": "test/fixtures/priority_defects/reviewer_keys.json"
+  },
+  "issue_47": {
+    "issue": 47,
+    "plan_path": "test/fixtures/evaluation/neutral/plan.json",
+    "plan_sha256": "65e5a8068e6e20f6af07ea14a5d4721a16c6356c15c24c2883cefdd308123e83",
+    "app_id": "neutral-approval",
+    "holdout_ids": ["appr-1", "appr-2", "appr-3", "appr-4", "appr-5", "appr-6"]
+  },
+  "assurance": {
+    "issue_84": {
+      "sync_module": "RailsFormal::ReviewRequirementGate",
+      "issue_fixture": "test/fixtures/review/issue_38.json"
+    },
+    "issue_95": {
+      "protocol": "Issue #95 common work protocol",
+      "required_evidence_fields": [
+        "issue_id",
+        "criterion_id",
+        "task_id",
+        "feature_id",
+        "language",
+        "profile",
+        "commit",
+        "commands",
+        "tool_versions",
+        "input_artifact_hashes",
+        "output_artifact_hashes",
+        "proof_name_and_type",
+        "axioms",
+        "assumptions",
+        "TCB",
+        "test_counts",
+        "native_observations",
+        "counterexamples",
+        "status",
+        "reason"
+      ]
+    }
+  },
+  "related_regression_tests": [
+    "test/rf38_mutation_w1_test.rb",
+    "test/rf38_mutation_w2_test.rb"
+  ]
+}

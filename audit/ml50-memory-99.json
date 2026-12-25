@@ -1,0 +1,307 @@
+{
+  "commit": "7b6f54cac3fd1bc65186d1eb5281bcac95000160",
+  "criteria": [
+    "99.C1",
+    "99.C2",
+    "99.C3",
+    "99.C4"
+  ],
+  "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x64-mingw-ucrt]",
+  "versions": {
+    "gcc": "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0",
+    "g++": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0",
+    "rustc": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+    "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "13566912325f87a8035cef33f53e340f65c7dd558bbe37bef9a695d8d83f14b2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2cdeaa6ac3e0ec92e358f14742ef0eeffe8817ca97f0b1ce306fd5d5da9d4ebd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "bce0736e5eb9381ee56dcb67ce8b8dbd949df952a8006a43c8c28d20a3babb59",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2d65913be579a9932e833cc5a9ec9da203ac9b56868eee0f01b450c929001c40",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "ML50.Memory"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e16779f53e68aa5ee9607aa9f61827782a13a38df2facfdf5ec10444c0c60006",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "tools/ml50_memory.lean"
+      ],
+      "exit": 0,
+      "stdout_sha256": "af508227b249eb3dd354cfd31e7c168b469a5061208103c1044f5073f0cbd44e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c17",
+        "test/fixtures/ml50/memory/alias.c",
+        "-o",
+        "$TMP/gcc.exe"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$TMP/gcc.exe"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3297b3cb78429fd50c2317be3f2a9675d21b17345400a1d0dbb992bbe5bb86e0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "g++",
+        "-x",
+        "c++",
+        "-std=c++17",
+        "test/fixtures/ml50/memory/alias.c",
+        "-o",
+        "$TMP/g++.exe"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$TMP/g++.exe"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3297b3cb78429fd50c2317be3f2a9675d21b17345400a1d0dbb992bbe5bb86e0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "test/fixtures/ml50/memory/borrow.rs",
+        "-o",
+        "$TMP/rustc.exe"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$TMP/rustc.exe"
+      ],
+      "exit": 0,
+      "stdout_sha256": "cd8e7663fee3b3ea4bc6ea0b425c0a7cd5397415f51b113b04b5475477dac144",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "--cfg",
+        "conflict",
+        "test/fixtures/ml50/memory/borrow.rs",
+        "-o",
+        "$TMP/conflict.exe"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "28cdb8d39a541064dac397df5720e0669247e79932b2af26cd0117c0c4dd0591"
+    }
+  ],
+  "axioms": [
+    "'ML50.Memory.failed_read' does not depend on any axioms",
+    "'ML50.Memory.failed_write' does not depend on any axioms",
+    "'ML50.Memory.uninitialized_read' does not depend on any axioms",
+    "'ML50.Memory.freed_alias' depends on axioms: [propext, Quot.sound]",
+    "'ML50.Memory.fresh_id' does not depend on any axioms",
+    "'ML50.Memory.other_block' depends on axioms: [propext]",
+    "'ML50.Memory.shared_no_write' depends on axioms: [propext]",
+    "'ML50.Memory.free_invalidates' depends on axioms: [propext, Quot.sound]",
+    "'ML50.Memory.outside' depends on axioms: [propext]",
+    "'ML50.Memory.alias_read_after_write' depends on axioms: [propext, Quot.sound]"
+  ],
+  "statements": {
+    "failed_read": "ML50.Memory.failed_read (h : Heap) (p : Ptr) (e : Fault) (bad : access h p false = Except.error e) :\n  ML50.Memory.read h p = Except.error e",
+    "failed_write": "ML50.Memory.failed_write {v : Int} (h : Heap) (p : Ptr) (e : Fault) (bad : access h p true = Except.error e) :\n  write h p v = Except.error e",
+    "uninitialized_read": "ML50.Memory.uninitialized_read (h : Heap) (p : Ptr) (b : Block) (ok : access h p false = Except.ok b)\n  (empty : b.cells p.offset = none) : ML50.Memory.read h p = Except.error Fault.uninitialized",
+    "freed_alias": "ML50.Memory.freed_alias (h : Heap) (p q : Ptr) (same : p.id = q.id) (live : p.id < h.next) :\n  ML50.Memory.read (put h p.id none) q = Except.error Fault.freed",
+    "fresh_id": "ML50.Memory.fresh_id (h : Heap) (m : Model) (n : Nat) (p : Ptr) (old : p.id < h.next) : (alloc h m n).snd.id ≠ p.id",
+    "other_block": "ML50.Memory.other_block (h : Heap) (i j : Nat) (b : Option Block) (diff : j ≠ i) : (put h i b).blocks j = h.blocks j",
+    "shared_no_write": "ML50.Memory.shared_no_write (b : Block) (p : Ptr) (rust : b.model = Model.rust) (owner : p.loan = none)\n  (active : b.shared.isEmpty = false) : permit b p true = Except.error Fault.conflict",
+    "free_invalidates": "ML50.Memory.free_invalidates (h h' : Heap) (p q : Ptr) (same : p.id = q.id) (ok : free h p = Except.ok h') :\n  ML50.Memory.read h' q = Except.error Fault.freed",
+    "outside": "ML50.Memory.outside (h : Heap) (p : Ptr) (b : Block) (w : Bool) (live : lookup h p = Except.ok b)\n  (allowed : permit b p w = Except.ok ()) (bad : p.offset < 0 ∨ p.offset ≥ ↑b.size) :\n  access h p w = Except.error Fault.bounds",
+    "alias_read_after_write": "ML50.Memory.alias_read_after_write (h : Heap) (p q : Ptr) (b : Block) (v : Int) (same : alias p q)\n  (live : p.id < h.next) (ok : access h p true = Except.ok b) (inside : ¬(q.offset < 0 ∨ q.offset ≥ ↑b.size))\n  (allowed : permit b q false = Except.ok ()) :\n  (do\n      let h' ← write h p v\n      ML50.Memory.read h' q) =\n    Except.ok v"
+  },
+  "enumeration": "fixed operation traces",
+  "fixtures": {
+    "c.uninitialized_read": "ML50.Memory.Fault.uninitialized",
+    "c.negative_offset": "ML50.Memory.Fault.bounds",
+    "c.past_end_write": "ML50.Memory.Fault.bounds",
+    "c.interior_free": "ML50.Memory.Fault.nonBase",
+    "c.wrong_model": "ML50.Memory.Fault.wrongModel",
+    "c.alias_read": "37",
+    "c.untouched_cell": "ML50.Memory.Fault.uninitialized",
+    "c.double_free": "ML50.Memory.Fault.freed",
+    "c.stale_read": "ML50.Memory.Fault.freed",
+    "c.stale_write": "ML50.Memory.Fault.freed",
+    "c.fresh_read": "91",
+    "c.invalid_id": "ML50.Memory.Fault.invalid",
+    "c.zero_size": "ML50.Memory.Fault.bounds",
+    "rust.shared_write": "ML50.Memory.Fault.conflict",
+    "rust.borrowed_free": "ML50.Memory.Fault.conflict",
+    "rust.surviving_reader": "11",
+    "rust.exclusive_conflict": "ML50.Memory.Fault.conflict",
+    "rust.owner_write": "ML50.Memory.Fault.conflict",
+    "rust.double_release": "ML50.Memory.Fault.expired",
+    "rust.exclusive_owner_read": "ML50.Memory.Fault.conflict",
+    "rust.shared_conflict": "ML50.Memory.Fault.conflict",
+    "rust.borrowed_handle_free": "ML50.Memory.Fault.conflict",
+    "rust.unique_read": "42",
+    "rust.stale_read": "ML50.Memory.Fault.expired",
+    "rust.owner_read": "42",
+    "rust.freed": "ML50.Memory.Fault.freed"
+  },
+  "native": {
+    "gcc": {
+      "values": {
+        "c.alias_read": "37",
+        "c.fresh_read": "91"
+      },
+      "sha256": "d4638d45552915aab364c2f0ca01e198cfcd352c03925cb96978c70014016d65"
+    },
+    "g++": {
+      "values": {
+        "c.alias_read": "37",
+        "c.fresh_read": "91"
+      },
+      "sha256": "3edeef0290d030d48f5b4fa074a5b4607ce755aa4f7bc4e80114b48dfb06ccb6"
+    },
+    "rustc": {
+      "values": {
+        "rust.surviving_reader": "11",
+        "rust.unique_read": "42",
+        "rust.owner_read": "42"
+      },
+      "sha256": "c2493f581250c635ae5ef86fae0bddaf2da31bbf56bf03d1060af71e7a656bb1"
+    }
+  },
+  "rejected": "E0502",
+  "files": {
+    "formal/ML50/Memory.lean": "4cdbb4f7d4667c79d909b526718d5dc7c39127336d622f5d7ee17782c497a40b",
+    "tools/ml50_memory.lean": "6d3d3463196102aa4bab9eb5288d02dbaaa5697adaea5f15cf4a756a76d0ebc8",
+    "tools/ml50_memory.rb": "66fab36d2905e885a4083ff747dcc17db63cab246ff6cabd659bbba49b8d1b44",
+    "test/fixtures/ml50/memory/alias.c": "ace938380026191509d9e97e2d3b4f1647568f4d80af24ca1e8bac3a1d4fc5b8",
+    "test/fixtures/ml50/memory/borrow.rs": "420d525716321f8420fefae469999a96bfc7ebb94d461ed0e1794f00c8bd0f2d",
+    "test/ml50_memory_test.rb": "79467a369fc6df24239bfe5f2b86749001b5fbebb25fbdc84ef218fe0bd56279",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lib/ml50/lean_audit.rb": "7ba248385de4b74b79c6dad258f2d4a55c69c5b8feb903ff9c28772324f5bfb4",
+    "lib/ml50/sdk/process_runner.rb": "e4e1315866c405004eaebcc5f3c902d4a80a52c72cbc565fdc9686ff436c26d3",
+    ".github/workflows/ml50-profiles.yml": "0105055bbfce485c1b971a9b23e4147c4454553768525b5eff2cb53b9a406dda"
+  },
+  "assumptions": {
+    "c": [
+      "typed_integer_arrays",
+      "fresh_provenance",
+      "base_free",
+      "raw_aliases"
+    ],
+    "cpp": [
+      "new_array",
+      "delete_array",
+      "trivial_int"
+    ],
+    "rust": [
+      "one_owner",
+      "whole_block_loans",
+      "explicit_release",
+      "unforgeable_handles"
+    ]
+  },
+  "trusted": [
+    "Lean.kernel",
+    "Lean.runtime",
+    "Ruby",
+    "gcc",
+    "g++",
+    "rustc"
+  ],
+  "excluded": [
+    "executing_C_UB",
+    "pointer_casts",
+    "concurrency",
+    "allocation_failure",
+    "reborrowing",
+    "moves",
+    "byte_layout",
+    "lifetime_inference",
+    "compiler_correctness"
+  ],
+  "clean_replay": {
+    "build": "lake build ML50",
+    "tests": [
+      "test/ml50_test.rb",
+      "test/ml50_control_flow_test.rb",
+      "test/ml50_effects_test.rb",
+      "test/ml50_relational_test.rb",
+      "test/ml50_ci_test.rb",
+      "test/ml50_inventory_test.rb",
+      "test/ml50_memory_test.rb",
+      "test/ml50_evidence_test.rb",
+      "test/ml50_release_test.rb"
+    ],
+    "log": "Run options: --seed 99\n\n# Running:\n\n..............................................................\n\nFinished in 13.985112s, 4.4333 runs/s, 56.8462 assertions/s.\n\n62 runs, 795 assertions, 0 failures, 0 errors, 0 skips"
+  }
+}

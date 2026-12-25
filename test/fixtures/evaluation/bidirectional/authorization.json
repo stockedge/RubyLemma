@@ -1,0 +1,625 @@
+{
+  "schema_version": 1,
+  "spec_id": "neutral-authorization-reduced-spec",
+  "claim": {
+    "id": "authorization-decisions",
+    "property": "Document authorization follows the reduced role/action/resource rules, and leave approval excludes self-approval, member approval, and cross-department manager approval.",
+    "scope": "Modeled Role/Action/Resource/LeaveParty values with canonical UTF-8 departments and Nat employee ids; not controllers, ActiveRecord, or arbitrary Ruby."
+  },
+  "reduced_spec": {
+    "id": "authorization-reduced",
+    "properties": [
+      {
+        "id": "admin-read",
+        "theorem": "Examples.Authorization.admin_can_always_read"
+      },
+      {
+        "id": "archived-not-approved",
+        "theorem": "Examples.Authorization.archived_cannot_be_approved"
+      },
+      {
+        "id": "manager-limit",
+        "theorem": "Examples.Authorization.manager_can_approve_up_to_limit"
+      },
+      {
+        "id": "member-cannot-approve",
+        "theorem": "Examples.Authorization.member_cannot_approve"
+      },
+      {
+        "id": "no-self-approval",
+        "theorem": "Examples.Authorization.leave_requester_cannot_approve_own_request"
+      },
+      {
+        "id": "manager-other-department",
+        "theorem": "Examples.Authorization.leave_manager_of_other_department_cannot_approve"
+      }
+    ]
+  },
+  "paths": {
+    "compiler_free": {
+      "role": "independent hand-written Ruby reference",
+      "artifact": "test/fixtures/evaluation/bidirectional/authorization_reference.rb",
+      "sha256": "2b5f40b64346d9c37bb089bc83159272721a33da60307fcaf127bc56d0a473f5",
+      "harness": "test/fixtures/evaluation/bidirectional/harness_authorization_reference.rb",
+      "harness_sha256": "2a8740fb48e33869705d45b3bbc99427119560966be62679072eb9b4abb6f921",
+      "boundary": "No Lean and no generated code; decisions are computed from the reduced spec directly."
+    },
+    "compiler_backed": {
+      "role": "Lean-authored authorization core emitted to Ruby by lean_ruby",
+      "artifact": "rails_example/app/verified/authorization.rb",
+      "sha256": "0a92d84000afcf16c929da6ffb8b9b319cf6adde7aaab1f8b0fc258ad3cada9f",
+      "harness": "test/fixtures/evaluation/bidirectional/harness_authorization_generated.rb",
+      "harness_sha256": "56c7673c8d331de4ea62bb61de7f46b1e03810fee90628e9e220f0324cb06cd6",
+      "boundary": "Generated Ruby + LeanRuntime Data/Nat/String guards; controller and database behavior stay outside this path.",
+      "lean_source": "Examples/Authorization.lean",
+      "proved_theorems": [
+        "Examples.Authorization.admin_can_always_read",
+        "Examples.Authorization.archived_cannot_be_approved",
+        "Examples.Authorization.leave_manager_cannot_approve_manager_or_admin",
+        "Examples.Authorization.leave_manager_of_other_department_cannot_approve",
+        "Examples.Authorization.leave_manager_of_other_department_cannot_view",
+        "Examples.Authorization.leave_member_cannot_approve",
+        "Examples.Authorization.leave_request_only_by_owner",
+        "Examples.Authorization.leave_requester_cannot_approve_own_request",
+        "Examples.Authorization.manager_can_approve_up_to_limit",
+        "Examples.Authorization.manager_cannot_approve_above_limit",
+        "Examples.Authorization.manager_cannot_delete",
+        "Examples.Authorization.manager_of_other_department_is_denied",
+        "Examples.Authorization.member_cannot_approve",
+        "Examples.Authorization.member_cannot_delete",
+        "Examples.Authorization.member_of_other_department_cannot_read"
+      ]
+    }
+  },
+  "vectors": [
+    {
+      "id": "admin-read-archived",
+      "role": {
+        "kind": "admin"
+      },
+      "action": {
+        "kind": "read"
+      },
+      "resource": {
+        "department": "hr",
+        "archived": true,
+        "approval_limit": 0
+      },
+      "expected": true,
+      "lean_expr": "authorize .admin .read ⟨⟨\"hr\"⟩, true, 0⟩",
+      "expected_lean": "true"
+    },
+    {
+      "id": "admin-approve-archived",
+      "role": {
+        "kind": "admin"
+      },
+      "action": {
+        "kind": "approve",
+        "amount": 3
+      },
+      "resource": {
+        "department": "hr",
+        "archived": true,
+        "approval_limit": 5
+      },
+      "expected": false,
+      "lean_expr": "authorize .admin (.approve 3) ⟨⟨\"hr\"⟩, true, 5⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "manager-read-same",
+      "role": {
+        "kind": "manager",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "read"
+      },
+      "resource": {
+        "department": "hr",
+        "archived": false,
+        "approval_limit": 5
+      },
+      "expected": true,
+      "lean_expr": "authorize (.manager ⟨\"hr\"⟩) .read ⟨⟨\"hr\"⟩, false, 5⟩",
+      "expected_lean": "true"
+    },
+    {
+      "id": "manager-read-other",
+      "role": {
+        "kind": "manager",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "read"
+      },
+      "resource": {
+        "department": "eng",
+        "archived": false,
+        "approval_limit": 5
+      },
+      "expected": false,
+      "lean_expr": "authorize (.manager ⟨\"hr\"⟩) .read ⟨⟨\"eng\"⟩, false, 5⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "manager-approve-limit",
+      "role": {
+        "kind": "manager",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "approve",
+        "amount": 5
+      },
+      "resource": {
+        "department": "hr",
+        "archived": false,
+        "approval_limit": 5
+      },
+      "expected": true,
+      "lean_expr": "authorize (.manager ⟨\"hr\"⟩) (.approve 5) ⟨⟨\"hr\"⟩, false, 5⟩",
+      "expected_lean": "true"
+    },
+    {
+      "id": "manager-approve-above-limit",
+      "role": {
+        "kind": "manager",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "approve",
+        "amount": 6
+      },
+      "resource": {
+        "department": "hr",
+        "archived": false,
+        "approval_limit": 5
+      },
+      "expected": false,
+      "lean_expr": "authorize (.manager ⟨\"hr\"⟩) (.approve 6) ⟨⟨\"hr\"⟩, false, 5⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "manager-approve-archived",
+      "role": {
+        "kind": "manager",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "approve",
+        "amount": 1
+      },
+      "resource": {
+        "department": "hr",
+        "archived": true,
+        "approval_limit": 5
+      },
+      "expected": false,
+      "lean_expr": "authorize (.manager ⟨\"hr\"⟩) (.approve 1) ⟨⟨\"hr\"⟩, true, 5⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "member-read-same",
+      "role": {
+        "kind": "member",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "read"
+      },
+      "resource": {
+        "department": "hr",
+        "archived": false,
+        "approval_limit": 0
+      },
+      "expected": true,
+      "lean_expr": "authorize (.member ⟨\"hr\"⟩) .read ⟨⟨\"hr\"⟩, false, 0⟩",
+      "expected_lean": "true"
+    },
+    {
+      "id": "member-read-archived",
+      "role": {
+        "kind": "member",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "read"
+      },
+      "resource": {
+        "department": "hr",
+        "archived": true,
+        "approval_limit": 0
+      },
+      "expected": false,
+      "lean_expr": "authorize (.member ⟨\"hr\"⟩) .read ⟨⟨\"hr\"⟩, true, 0⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "member-approve",
+      "role": {
+        "kind": "member",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "approve",
+        "amount": 1
+      },
+      "resource": {
+        "department": "hr",
+        "archived": false,
+        "approval_limit": 5
+      },
+      "expected": false,
+      "lean_expr": "authorize (.member ⟨\"hr\"⟩) (.approve 1) ⟨⟨\"hr\"⟩, false, 5⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "member-delete",
+      "role": {
+        "kind": "member",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "delete"
+      },
+      "resource": {
+        "department": "hr",
+        "archived": false,
+        "approval_limit": 0
+      },
+      "expected": false,
+      "lean_expr": "authorize (.member ⟨\"hr\"⟩) .delete ⟨⟨\"hr\"⟩, false, 0⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "manager-delete",
+      "role": {
+        "kind": "manager",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "delete"
+      },
+      "resource": {
+        "department": "hr",
+        "archived": false,
+        "approval_limit": 0
+      },
+      "expected": false,
+      "lean_expr": "authorize (.manager ⟨\"hr\"⟩) .delete ⟨⟨\"hr\"⟩, false, 0⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "leave-admin-approves-member",
+      "method": "authorize_leave",
+      "actor": {
+        "employee_id": 1,
+        "role": {
+          "kind": "admin"
+        }
+      },
+      "action": {
+        "kind": "approve"
+      },
+      "owner": {
+        "employee_id": 2,
+        "role": {
+          "kind": "member",
+          "department": "hr"
+        }
+      },
+      "expected": true,
+      "lean_expr": "authorizeLeave ⟨1, .admin⟩ .approve ⟨2, .member ⟨\"hr\"⟩⟩",
+      "expected_lean": "true"
+    },
+    {
+      "id": "leave-no-self-approval",
+      "method": "authorize_leave",
+      "actor": {
+        "employee_id": 1,
+        "role": {
+          "kind": "admin"
+        }
+      },
+      "action": {
+        "kind": "approve"
+      },
+      "owner": {
+        "employee_id": 1,
+        "role": {
+          "kind": "member",
+          "department": "hr"
+        }
+      },
+      "expected": false,
+      "lean_expr": "authorizeLeave ⟨1, .admin⟩ .approve ⟨1, .member ⟨\"hr\"⟩⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "leave-manager-same-dept",
+      "method": "authorize_leave",
+      "actor": {
+        "employee_id": 1,
+        "role": {
+          "kind": "manager",
+          "department": "hr"
+        }
+      },
+      "action": {
+        "kind": "approve"
+      },
+      "owner": {
+        "employee_id": 2,
+        "role": {
+          "kind": "member",
+          "department": "hr"
+        }
+      },
+      "expected": true,
+      "lean_expr": "authorizeLeave ⟨1, .manager ⟨\"hr\"⟩⟩ .approve ⟨2, .member ⟨\"hr\"⟩⟩",
+      "expected_lean": "true"
+    },
+    {
+      "id": "leave-manager-other-dept",
+      "method": "authorize_leave",
+      "actor": {
+        "employee_id": 1,
+        "role": {
+          "kind": "manager",
+          "department": "hr"
+        }
+      },
+      "action": {
+        "kind": "approve"
+      },
+      "owner": {
+        "employee_id": 2,
+        "role": {
+          "kind": "member",
+          "department": "eng"
+        }
+      },
+      "expected": false,
+      "lean_expr": "authorizeLeave ⟨1, .manager ⟨\"hr\"⟩⟩ .approve ⟨2, .member ⟨\"eng\"⟩⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "leave-member-cannot-approve",
+      "method": "authorize_leave",
+      "actor": {
+        "employee_id": 1,
+        "role": {
+          "kind": "member",
+          "department": "hr"
+        }
+      },
+      "action": {
+        "kind": "approve"
+      },
+      "owner": {
+        "employee_id": 2,
+        "role": {
+          "kind": "member",
+          "department": "hr"
+        }
+      },
+      "expected": false,
+      "lean_expr": "authorizeLeave ⟨1, .member ⟨\"hr\"⟩⟩ .approve ⟨2, .member ⟨\"hr\"⟩⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "leave-manager-cannot-approve-manager",
+      "method": "authorize_leave",
+      "actor": {
+        "employee_id": 1,
+        "role": {
+          "kind": "manager",
+          "department": "hr"
+        }
+      },
+      "action": {
+        "kind": "approve"
+      },
+      "owner": {
+        "employee_id": 2,
+        "role": {
+          "kind": "manager",
+          "department": "hr"
+        }
+      },
+      "expected": false,
+      "lean_expr": "authorizeLeave ⟨1, .manager ⟨\"hr\"⟩⟩ .approve ⟨2, .manager ⟨\"hr\"⟩⟩",
+      "expected_lean": "false"
+    },
+    {
+      "id": "leave-owner-view-self",
+      "method": "authorize_leave",
+      "actor": {
+        "employee_id": 1,
+        "role": {
+          "kind": "member",
+          "department": "hr"
+        }
+      },
+      "action": {
+        "kind": "view"
+      },
+      "owner": {
+        "employee_id": 1,
+        "role": {
+          "kind": "member",
+          "department": "hr"
+        }
+      },
+      "expected": true,
+      "lean_expr": "authorizeLeave ⟨1, .member ⟨\"hr\"⟩⟩ .view ⟨1, .member ⟨\"hr\"⟩⟩",
+      "expected_lean": "true"
+    },
+    {
+      "id": "pre-invalid-role",
+      "invalid": "role",
+      "role": {
+        "kind": "admin"
+      },
+      "action": {
+        "kind": "read"
+      },
+      "resource": {
+        "department": "hr",
+        "archived": false,
+        "approval_limit": 0
+      },
+      "precondition": {
+        "path": "compiler_backed",
+        "error": "ArgumentError"
+      }
+    },
+    {
+      "id": "pre-invalid-archived",
+      "role": {
+        "kind": "admin"
+      },
+      "action": {
+        "kind": "read"
+      },
+      "resource": {
+        "department": "hr",
+        "archived": "false",
+        "approval_limit": 0
+      },
+      "precondition": {
+        "path": "compiler_backed",
+        "error": "ArgumentError"
+      }
+    },
+    {
+      "id": "pre-negative-amount",
+      "role": {
+        "kind": "manager",
+        "department": "hr"
+      },
+      "action": {
+        "kind": "approve",
+        "amount": -1
+      },
+      "resource": {
+        "department": "hr",
+        "archived": false,
+        "approval_limit": 5
+      },
+      "precondition": {
+        "path": "compiler_backed",
+        "error": "ArgumentError"
+      }
+    },
+    {
+      "id": "pre-negative-employee-id",
+      "method": "authorize_leave",
+      "actor": {
+        "employee_id": -1,
+        "role": {
+          "kind": "admin"
+        }
+      },
+      "action": {
+        "kind": "approve"
+      },
+      "owner": {
+        "employee_id": 2,
+        "role": {
+          "kind": "member",
+          "department": "hr"
+        }
+      },
+      "precondition": {
+        "path": "compiler_backed",
+        "error": "ArgumentError"
+      }
+    }
+  ],
+  "lean": {
+    "imports": [
+      "Examples.Authorization"
+    ],
+    "opens": [
+      "Examples.Authorization"
+    ],
+    "files": [
+      "Examples/Authorization.lean"
+    ]
+  },
+  "guarantee_scope": {
+    "transformations": [
+      {
+        "id": "lean-core-to-ruby-ast",
+        "status": "proved",
+        "theorem": "LeanRuby.CoreToRuby.compileProg_sound",
+        "scope": "Core AST to Ruby AST; printer and naming are tested, not proved."
+      },
+      {
+        "id": "generated-artifact-sync",
+        "status": "tested",
+        "scope": "scripts/sync_verified.sh and the CI drift diff connect Examples/*.lean to rails_example/app/verified/*.rb."
+      }
+    ],
+    "runtime": [
+      {
+        "id": "lean-runtime-guards",
+        "status": "tested",
+        "scope": "Data/Nat/String/Bool guards reject wrong types and negative Nat values at the Ruby boundary."
+      },
+      {
+        "id": "ruby-version",
+        "status": "contract",
+        "scope": "Generated code requires Ruby >= 3.2 and LeanRuntime RUNTIME_VERSION == 3."
+      }
+    ],
+    "dependency_contracts": [
+      {
+        "id": "department-canonicalization",
+        "status": "contract",
+        "scope": "Callers canonicalize department ids exactly once; the generated code compares strings byte-exactly."
+      },
+      {
+        "id": "controller-and-database",
+        "status": "unverifiable",
+        "scope": "Rails controllers, ActiveRecord, callbacks, and database engines are outside the modeled authorization core."
+      }
+    ],
+    "unsupported": [
+      "dynamic method dispatch and metaprogramming",
+      "arbitrary Ruby exceptions and mutable object state",
+      "database/query behavior and concurrent transactions"
+    ]
+  },
+  "comparison": {
+    "comprehension": {
+      "status": "not_measured",
+      "note": "Human/agent comprehension remains external."
+    },
+    "assurance_strength": [
+      {
+        "approach": "compiler_free",
+        "level": "S2",
+        "basis": "Independent reference plus recorded runtime vectors."
+      },
+      {
+        "approach": "compiler_backed",
+        "level": "S3",
+        "basis": "Kernel-checked Lean core, tested printer/runtime, and explicit caller contracts."
+      }
+    ],
+    "defect_detection": {
+      "compiler_free": {
+        "status": "not_measured",
+        "basis": "Differential vectors can refute values but do not enumerate all cases."
+      },
+      "compiler_backed": {
+        "status": "not_measured",
+        "basis": "The Lean core supports general refutation within the model; mutation study is external."
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+import ML50.RustFee
+open ML50.ExtendedIR.RustFee
+
+def lowered : Plan := -- LOWERED
+theorem source_matches : lowered = checked := by rfl
+#print axioms source_matches
+#print axioms no_reuse
+#print axioms shared_blocks_move
+#print axioms borrow_scope
+#print axioms fee_correct
+#print axioms panic_iff
+#print axioms wrapping
+#check source_matches
+#check no_reuse
+#check shared_blocks_move
+#check borrow_scope
+#check fee_correct
+#check panic_iff
+#check wrapping
+
+def main (args : List String) : IO Unit := do
+  IO.FS.writeFile args.head! (emit lowered source_matches)
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let [x,y] := line.trimAscii.toString.splitOn " "
+      | throw (IO.userError "invalid order")
+    let n := if x == "_" then none else some x.toNat!
+    let price := y.toNat!
+    let result := match fee lowered ⟨n, price⟩ with
+      | .ok v => s!"Ok({v})"
+      | .error e => s!"Err({e})"
+    let a := n.getD 0
+    let dbg := ((debugProbe a price).map toString).getD "panic"
+    IO.println s!"{result} {dbg} {releaseProbe a price}"

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_run_evidence",
+  "command": "ruby -w test/import_ruby_test.rb",
+  "argv": [
+    "ruby",
+    "-w",
+    "test/import_ruby_test.rb"
+  ],
+  "result": "passed",
+  "exit_code": 0,
+  "started_at": "2026-12-10T08:06:50Z",
+  "finished_at": "2026-12-10T08:10:23Z",
+  "duration_seconds": 213.176,
+  "commit": "6cdf12f20adaa4ce61aa5fad4d3e66d31c1f29c1",
+  "dirty_worktree": true,
+  "input": "test/import_ruby_test.rb",
+  "input_sha256": "7d9e108a66437d41ae07cdf0b6cf8b9a50b3f050bb7b4b2bd2052994ce623ed3",
+  "dependencies": {
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lake-manifest.json": "13537aef70e75416cc14b0a976dde1f9a6351a2e738f93980161409ed5245d71",
+    "vendor/ruby-lean/GENERATED_ARTIFACTS.json": "5e99a806c0308e23fe2d52c140529688701af7b4fc2091f5c49987c6f1575128",
+    "ImportedExamples/Arithmetic.lean": "71a150363dbbd0be663646b3cf05fba00738fd94d480bac1bac3fd27eaff8cf0"
+  },
+  "stdout_sha256": "8cf36733021154223b729318d4cad6e51d89a693bbe624d1df35fd267613439e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "random seed: 20261130 (rerun with SEED=20261130)\n[1/5] Checking that ImportedExamples/*.lean is what the importer generates, and that it compiles...\n[2/5] Running the original Ruby and the generated Lean on 120 random + boundary vectors per method...\n[3/5] Checking that unsupported Ruby is rejected, not approximated...\n[4/5] Checking Lean keywords and '?' names, and the generated Lean against Ruby...\n[5/5] Checking exists?/where on Arrays, A::B classes and overrides that are not imported...\n[6/6] Checking extended Ruby syntax & semantics differentially against Ruby...\nALL RUBY -> LEAN IMPORT CHECKS PASSED (5026 assertions; the original Ruby and the generated Lean agreed on 4793 vectors, seed=20261130).\n",
+  "stderr_tail": "",
+  "toolchain": {
+    "ruby": "3.4.13",
+    "platform": "x64-mingw-ucrt",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "environment": {}
+}

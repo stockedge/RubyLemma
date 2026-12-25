@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "seed": 108,
+  "ordinary": [
+    [
+      1,
+      43
+    ],
+    [
+      2,
+      432
+    ],
+    [
+      0,
+      24
+    ],
+    [
+      1,
+      480
+    ]
+  ],
+  "pbt": {
+    "count": 80,
+    "role": [
+      -1,
+      3
+    ],
+    "amount": [
+      -8,
+      760
+    ]
+  },
+  "model": {
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "amount": [
+      0,
+      100
+    ]
+  },
+  "languages": [
+    "ruby",
+    "python",
+    "go",
+    "typescript"
+  ],
+  "fields": [
+    "authorized",
+    "fee",
+    "approved",
+    "net"
+  ],
+  "mutants": [
+    [
+      "deny_first",
+      0,
+      "1 <= amount",
+      "2 <= amount",
+      1,
+      1
+    ],
+    [
+      "permit_zero",
+      0,
+      "1 <= amount",
+      "0 <= amount",
+      2,
+      0
+    ],
+    [
+      "deny_last",
+      0,
+      "amount <= 750",
+      "amount < 750",
+      2,
+      750
+    ],
+    [
+      "surcharge",
+      1,
+      "amount < 375",
+      "amount <= 375",
+      2,
+      375
+    ],
+    [
+      "fee_shift",
+      1,
+      "amount < 375",
+      "amount < 73",
+      1,
+      73
+    ],
+    [
+      "unpriced",
+      1,
+      "amount <= 750",
+      "amount <= 100",
+      2,
+      432
+    ],
+    [
+      "approval_edge",
+      2,
+      "amount <= 250",
+      "amount < 250",
+      1,
+      250
+    ],
+    [
+      "excess",
+      2,
+      "amount <= 250",
+      "amount <= 750",
+      1,
+      251
+    ],
+    [
+      "preapprove",
+      2,
+      "1 <= amount",
+      "0 <= amount",
+      1,
+      0
+    ],
+    [
+      "missing_fee",
+      3,
+      "amount + ",
+      "0 + ",
+      1,
+      43
+    ],
+    [
+      "net_edge",
+      3,
+      "amount <= 250",
+      "amount <= 251",
+      1,
+      251
+    ],
+    [
+      "net_limit",
+      3,
+      "amount <= 750",
+      "amount < 750",
+      2,
+      750
+    ]
+  ]
+}

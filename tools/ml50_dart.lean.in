@@ -1,0 +1,33 @@
+import ML50.Dart
+open ML50.ExtendedIR.Dart
+
+def number : Option Int → String
+  | none => "null"
+  | some v => toString v
+
+def eventName : Event → String
+  | .start => "start"
+  | .pending => "pending"
+  | .resume => "resume"
+  | .read => "read"
+  | .complete => "complete"
+
+def display : Result → String
+  | .missing => "missing"
+  | .reject => "reject"
+  | .uninitialized => "uninitialized"
+  | .quote n => "quote " ++ toString n
+
+def report (target : Target) : IO Unit := do
+  let some x := probe target 9007199254740992 | throw (IO.userError "precision")
+  IO.println s!"precision {x}"
+  if target = .vm then
+    let some y := probe target 9223372036854775807 | throw (IO.userError "overflow")
+    IO.println s!"overflow {y}"
+  let values := [none] ++ ([-9007199254740991,-2,-1,0,1,2,99,100,101,
+    9007199254740989,9007199254740990,9007199254740991,9007199254740992] : List Int).map some
+  for b in values do
+    for d in values do
+      let (trace, result) := run b d
+      let events := String.intercalate "," (trace.map eventName)
+      IO.println s!"{number b} {number d} {events} {display result}"

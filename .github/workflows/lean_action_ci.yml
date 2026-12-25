@@ -1,0 +1,969 @@
+name: Lean & Ruby Transpiler CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Third-party actions are pinned to commit SHAs (tag in the trailing comment) so a moved tag
+# cannot change the code that runs here.
+jobs:
+  # Aggregates the required jobs into one machine-readable release gate. It
+  # runs with `always()` so a failed/skipped dependency is still reported as a
+  # blocker instead of disappearing from the summary.
+  verification-manifest:
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [publish-safety, governance-invalidation, rails-formal-end-to-end, veil-rails-proof, verify]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '3.4.13'
+      - name: Aggregate required job results
+        env:
+          RAILS_FORMAL_INPUTS: ${{ hashFiles('tools/rails_formal.rb', 'lib/rails_formal/**', 'tools/rspec_to_quint.rb', 'tools/verify_rspec_quint.sh', 'tools/replay_leave_trace.rb', 'Rails/**', 'LeanRuby/Effect/**', 'test/scenario_ir_check.lean', 'test/quint_ast_bridge_check.lean', 'rails_example/spec/**', 'rails_example/app/**', 'rails_example/config/**', 'rails_example/test/**', 'rails_example/quint/**', 'rails_example/formal/**', 'rails_example/Gemfile.lock', 'lake-manifest.json', 'lakefile.toml', 'lean-toolchain', 'tools/quint/package-lock.json', '.github/workflows/lean_action_ci.yml', 'tools/toolchain_compatibility.json', 'scripts/verify_veil_inputs.py', 'tools/quint/package.json', 'rails_example/Gemfile') }}
+          RAILS_FORMAL_KEY: ${{ needs.rails-formal-end-to-end.outputs.cache-key }}
+          RAILS_FORMAL_DIGEST: ${{ needs.rails-formal-end-to-end.outputs.cache-digest }}
+          VEIL_INPUTS: ${{ hashFiles('lean-toolchain', 'tools/quint/package.json', 'tools/quint/package-lock.json', 'scripts/verify_veil_inputs.py', '.github/workflows/lean_action_ci.yml', 'tools/toolchain_compatibility.json') }}
+          VEIL_KEY: ${{ needs.veil-rails-proof.outputs.cache-key }}
+          VEIL_DIGEST: ${{ needs.veil-rails-proof.outputs.cache-digest }}
+        run: |
+          ruby tools/write_verification_manifest.rb \
+            --workflow "${{ github.workflow }}" \
+            --run-id "${{ github.run_id }}" \
+            --event "${{ github.event_name }}" \
+            --commit "${{ github.sha }}" \
+            --toolchain "ruby=3.4.13" --toolchain "lean=4.36.0" \
+            --toolchain "quint=0.35.0" --toolchain "os=ubuntu-latest" \
+            --job "publish-safety=${{ needs.publish-safety.result }}" \
+            --job-timeout publish-safety=10 \
+            --job-area publish-safety=publish_safety \
+            --job-toolchain publish-safety=ruby=3.4.13 \
+            --job-toolchain publish-safety=os=ubuntu-latest \
+            --target publish-safety="test/publish_safety_test.sh" \
+            --target publish-safety="scripts/check_publish_safety.sh --revision HEAD" \
+            --job-artifact "publish-safety=publish-safety-diagnostics-${{ github.run_id }}" \
+            --job-diagnostic "publish-safety=publish-safety-diagnostics-${{ github.run_id }}" \
+            --job "governance-invalidation=${{ needs.governance-invalidation.result }}" \
+            --job-timeout governance-invalidation=15 \
+            --job-area governance-invalidation=proof \
+            --job-area governance-invalidation=publish_safety \
+            --job-toolchain governance-invalidation=ruby=3.4.13 \
+            --job-toolchain governance-invalidation=lean=4.36.0 \
+            --job-toolchain governance-invalidation=os=ubuntu-latest \
+            --target governance-invalidation=ci-invalidation-tests \
+            --target governance-invalidation=incremental-measurement \
+            --target governance-invalidation=agent-red-team-permissions \
+            --target governance-invalidation=invalidation-gate \
+            --cache "governance-invalidation=disabled,note=no remote cache; the gate reads committed hashes" \
+            --job-artifact "governance-invalidation=governance-invalidation-${{ github.run_id }}" \
+            --job-diagnostic "governance-invalidation=governance-invalidation-${{ github.run_id }}" \
+            --job "rails-formal-end-to-end=${{ needs.rails-formal-end-to-end.result }}" \
+            --job-timeout rails-formal-end-to-end=90 \
+            --job-area rails-formal-end-to-end=quint \
+            --job-area rails-formal-end-to-end=rails_replay \
+            --job-toolchain rails-formal-end-to-end=ruby=3.4.13 \
+            --job-toolchain rails-formal-end-to-end=lean=4.36.0 \
+            --job-toolchain rails-formal-end-to-end=quint=0.35.0 \
+            --target rails-formal-end-to-end=verify-vendored-ruby-lean-snapshot \
+            --target rails-formal-end-to-end=install-quint-and-prism \
+            --target rails-formal-end-to-end="lake build --wfail" \
+            --target rails-formal-end-to-end=check-counterexample-fixtures \
+            --target rails-formal-end-to-end=run-rails-formal-pipeline \
+            --cache "rails-formal-end-to-end=${{ needs.rails-formal-end-to-end.outputs.cache-mode == 'true' && 'hit' || 'miss' }},key=$RAILS_FORMAL_KEY,components=toolchain+inputs+schema,inputs_sha256=$RAILS_FORMAL_DIGEST,expected_inputs_sha256=$RAILS_FORMAL_INPUTS,observed_toolchain=$RAILS_FORMAL_DIGEST,expected_toolchain=$RAILS_FORMAL_INPUTS" \
+            --job-artifact "rails-formal-end-to-end=rails-formal-evidence-${{ github.run_id }}" \
+            --job-diagnostic "rails-formal-end-to-end=rails-formal-evidence-${{ github.run_id }}" \
+            --job "veil-rails-proof=${{ needs.veil-rails-proof.result }}" \
+            --job-timeout veil-rails-proof=90 \
+            --job-area veil-rails-proof=proof \
+            --job-area veil-rails-proof=quint \
+            --job-toolchain veil-rails-proof=lean=4.36.0 \
+            --job-toolchain veil-rails-proof=ruby=3.4.13 \
+            --job-toolchain veil-rails-proof=quint=0.35.0 \
+            --target veil-rails-proof=verify-vendored-ruby-lean-snapshot \
+            --target veil-rails-proof=install-veil \
+            --target veil-rails-proof=typecheck-rspec-generated-model \
+            --target veil-rails-proof=prove-rspec-projections \
+            --target veil-rails-proof=typecheck-rails-model \
+            --target veil-rails-proof=verify-rails-invariants \
+            --target veil-rails-proof=audit-rails-proofs \
+            --cache "veil-rails-proof=${{ needs.veil-rails-proof.outputs.cache-mode == 'true' && 'hit' || 'miss' }},key=$VEIL_KEY,components=toolchain+inputs+schema,inputs_sha256=$VEIL_DIGEST,expected_inputs_sha256=$VEIL_INPUTS,observed_toolchain=$VEIL_DIGEST,expected_toolchain=$VEIL_INPUTS" \
+            --job-artifact "veil-rails-proof=veil-diagnostics-${{ github.run_id }}" \
+            --job-diagnostic "veil-rails-proof=veil-diagnostics-${{ github.run_id }}" \
+            --job "verify=${{ needs.verify.result }}" \
+            --job-timeout verify=150 \
+            --job-area verify=proof \
+            --job-area verify=rubycore \
+            --job-area verify=rails_replay \
+            --job-area verify=pbt \
+            --job-toolchain verify=lean=4.36.0 \
+            --job-toolchain "verify=ruby=matrix(3.2,3.3,3.4,4.0.10)" \
+            --job-toolchain verify=quint=0.35.0 \
+            --target verify=lake-build-and-test \
+            --target verify=ruby-importer-and-differential-suites \
+            --target verify=rubycore-bridge-and-feature-matrix \
+            --target verify=proof-and-axiom-audit \
+            --target verify=rails-policy-expression-root-import \
+            --target verify=generated-policy-proof-reelaboration \
+            --target verify=generated-proof-audit-fixtures \
+            --target verify=rails-replay-and-quint-scenarios \
+            --target verify=pbt-and-stateful-harness \
+            --target verify=assurance-and-architecture-reports \
+            --target verify=drift-and-regeneration-checks \
+            --cache "verify=disabled,note=matrix cache is used only on the 4.0.10 leg" \
+            --job-artifact "verify=verify-diagnostics-*-${{ github.run_id }}" \
+            --job-diagnostic "verify=verify-diagnostics-*-${{ github.run_id }}" \
+            --limitation "Job results are aggregated from GitHub Actions needs; each job's internal checks remain authoritative." \
+            --limitation "Target status is derived with auto: a failed, skipped, or timed-out job never contributes a passed target. Step-level skips caused by job conditions are not separately observable in this aggregate manifest." \
+            --limitation "A clean-checkout/cache-miss run and a cache-hit run are separate CI executions; this manifest records the cache mode exposed by each non-matrix job and does not aggregate per-matrix cache modes." \
+            --limitation "Hosted availability and branch protection are external to the manifest; only jobs that actually ran are reported. Local scripts/verify_all.sh manifests and test/verification_manifest_test.rb cache/target fixtures are deterministic evidence." \
+            --limitation "The governance-invalidation job re-binds proof-carrying evidence/contract changes and measures incremental verification; a conditional proof is never promoted by these checks." \
+            --limitation "The optional fresh leanchecker replay is bounded and reported as UNKNOWN on an external tool crash or timeout; it is never counted as required proof evidence." \
+            --limitation "Artifact names identify uploads; failure-only diagnostics exist only when the corresponding job failed." \
+            --limitation "A required skip, timeout, unknown target, unverified evidence area, or mismatched cache binding makes the manifest fail." \
+            --output "$RUNNER_TEMP/verification-manifest.json" \
+            --markdown "$RUNNER_TEMP/verification-manifest.md"
+      - name: Publish summary
+        if: always()
+        run: cat "$RUNNER_TEMP/verification-manifest.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: verification-manifest-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/verification-manifest.json
+            ${{ runner.temp }}/verification-manifest.md
+          if-no-files-found: ignore
+
+  # 社内由来の情報 (社名・個人メール・ホームパス・非公開ファイル名) の混入を止める。pre-push フックは
+  # 手元でしか効かず --no-verify で迂回できるため、リモート側でも同じ検査を走らせる。
+  # 履歴上の author/committer メールまで見るので、全履歴を取得する。
+  publish-safety:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test the publish safety checker and pre-push hook
+        run: ./test/publish_safety_test.sh
+      - name: Check the checked-out commit for confidential information
+        run: ./scripts/check_publish_safety.sh --revision HEAD
+      - name: Collect failure diagnostics
+        if: failure()
+        run: |
+          {
+            echo "commit=$(git rev-parse HEAD)"
+            echo "workflow=${{ github.workflow }} run=${{ github.run_id }}"
+            git status --short
+            git log -1 --format='%H %ad %s' --date=iso
+          } > "$RUNNER_TEMP/publish-safety-diagnostics.txt" 2>&1
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publish-safety-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/publish-safety-diagnostics.txt
+          if-no-files-found: ignore
+
+  # Proof-carrying invalidation, measured incremental verification, and the
+  # adversarial agent-permission gate. This job is intentionally independent of
+  # the Lean build so it can run on every pull request while the expensive
+  # proof/model jobs stay unchanged.
+  governance-invalidation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '3.4.13'
+      - name: Test invalidation, measurement, and agent red-team gates
+        run: |
+          ruby -w test/ci_invalidation_test.rb
+          ruby -w test/incremental_measurement_test.rb
+          ruby -w test/agent_red_team_test.rb
+      - name: Measure full and incremental verification
+        run: |
+          ruby scripts/measure_incremental.rb \
+            --properties 8 --work-kb 1024 \
+            --output "$RUNNER_TEMP/incremental-measurement.json" \
+            --markdown "$RUNNER_TEMP/incremental-measurement.md"
+      - name: Re-verify proof-carrying bindings after evidence or contract changes
+        env:
+          INVALIDATION_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+          INVALIDATION_HEAD: ${{ github.sha }}
+        run: |
+          args=(--head "$INVALIDATION_HEAD" --output "$RUNNER_TEMP/ci-invalidation.json" \
+                --markdown "$RUNNER_TEMP/ci-invalidation.md")
+          # A workflow_dispatch has no push/PR base. The script then resolves
+          # HEAD^ or records that no diff was available instead of inventing one.
+          if [ -n "$INVALIDATION_BASE" ] && [ "$INVALIDATION_BASE" != "0000000000000000000000000000000000000000" ]; then
+            args+=(--base "$INVALIDATION_BASE")
+          fi
+          ruby scripts/check_ci_invalidation.rb "${args[@]}"
+          cat "$RUNNER_TEMP/ci-invalidation.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/incremental-measurement.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Collect failure diagnostics
+        if: failure()
+        run: |
+          {
+            echo "commit=$(git rev-parse HEAD)"
+            echo "workflow=${{ github.workflow }} run=${{ github.run_id }}"
+            ruby --version || true
+            git status --short
+            for artifact in ci-invalidation.json incremental-measurement.json; do
+              if [ -s "$RUNNER_TEMP/$artifact" ]; then
+                echo "== $artifact"
+                cat "$RUNNER_TEMP/$artifact"
+              fi
+            done
+          } > "$RUNNER_TEMP/governance-diagnostics.txt" 2>&1
+      - name: Upload governance and measurement artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: governance-invalidation-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/ci-invalidation.json
+            ${{ runner.temp }}/ci-invalidation.md
+            ${{ runner.temp }}/incremental-measurement.json
+            ${{ runner.temp }}/incremental-measurement.md
+            ${{ runner.temp }}/governance-diagnostics.txt
+          if-no-files-found: ignore
+
+  rails-formal-end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      cache-mode: ${{ steps.rails-formal-cache.outputs.cache-hit }}
+      cache-key: ${{ steps.cache-identity.outputs.key }}
+      cache-digest: ${{ steps.cache-identity.outputs.digest }}
+    env:
+      QUINT_HOME: ${{ github.workspace }}/.quint-cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '3.4.13'
+          bundler-cache: true
+          working-directory: rails_example
+      - name: Install Quint and Prism
+        run: |
+          npm ci --prefix tools/quint
+          gem install prism --version 1.9.0 --no-document
+          gem install json-schema --version 6.2.1 --no-document
+      - name: Add Quint to PATH
+        run: echo "$GITHUB_WORKSPACE/tools/quint/node_modules/.bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.quint-cache
+          key: veil-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'tools/quint/package.json', 'tools/quint/package-lock.json', 'scripts/verify_veil_inputs.py', '.github/workflows/lean_action_ci.yml', 'tools/toolchain_compatibility.json') }}
+      - name: Install and build Veil
+        run: |
+          python3 -B test/test_veil_inputs.py
+          python3 scripts/verify_veil_inputs.py
+          quint veil install
+          python3 scripts/verify_veil_inputs.py --installed
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build-args: "--wfail"
+      - name: Record cache identity for the verification manifest
+        id: cache-identity
+        env:
+          CACHE_KEY: rails-formal-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/rails_formal.rb', 'lib/rails_formal/**', 'tools/rspec_to_quint.rb', 'tools/verify_rspec_quint.sh', 'tools/replay_leave_trace.rb', 'Rails/**', 'LeanRuby/Effect/**', 'test/scenario_ir_check.lean', 'test/quint_ast_bridge_check.lean', 'rails_example/spec/**', 'rails_example/app/**', 'rails_example/config/**', 'rails_example/test/**', 'rails_example/quint/**', 'rails_example/formal/**', 'rails_example/Gemfile.lock', 'lake-manifest.json', 'lakefile.toml', 'lean-toolchain', 'tools/quint/package-lock.json', '.github/workflows/lean_action_ci.yml', 'tools/toolchain_compatibility.json', 'scripts/verify_veil_inputs.py', 'tools/quint/package.json', 'rails_example/Gemfile') }}
+        run: |
+          digest="${CACHE_KEY##*-}"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "key=$CACHE_KEY" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: rails-formal-cache
+        with:
+          path: .rails-formal/runs
+          key: ${{ steps.cache-identity.outputs.key }}
+      - run: lake build --wfail Rails.QuintAst
+      - name: Check counterexample regression fixtures
+        run: ruby tools/check_counterexample_fixtures.rb
+      - name: Validate versioned defect registry
+        run: ruby tools/defect_registry.rb verify
+      - name: Run evidence, synthesis, proof-obligation, Rails replay, and report pipeline
+        env:
+          QUINT_BIN: ${{ github.workspace }}/tools/quint/node_modules/.bin/quint
+          RAILS_FORMAL_FORCE: '0'
+        run: ./scripts/run_rails_formal.sh "$RUNNER_TEMP/rails-formal"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: rails-formal-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/rails-formal
+          if-no-files-found: ignore
+
+  veil-rails-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      cache-mode: ${{ steps.veil-cache.outputs.cache-hit }}
+      cache-key: ${{ steps.cache-identity.outputs.key }}
+      cache-digest: ${{ steps.cache-identity.outputs.digest }}
+    env:
+      # Keep the Lean workspace used by the Veil backend inside the checkout so
+      # the cache key and the toolchain are auditable, and reuse it in every
+      # later `quint verify --backend=veil` step.
+      QUINT_HOME: ${{ github.workspace }}/.quint-cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify vendored RubyCore source snapshot
+        run: python3 scripts/verify_ruby_lean_snapshot.py
+      # The proof scripts invoke `lake`; Veil's private elan workspace is not on
+      # PATH for later steps, so install the pinned Lean toolchain here.
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build: false
+          test: false
+          lint: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '3.4.13'
+      - name: Install RSpec parser dependency
+        run: gem install prism --version 1.9.0 --no-document
+      - name: Install Quint
+        run: npm ci --prefix tools/quint
+      - name: Add Quint to PATH
+        run: echo "$GITHUB_WORKSPACE/tools/quint/node_modules/.bin" >> "$GITHUB_PATH"
+      # Veil embeds its own elan/Lean workspace under $QUINT_HOME. The cache key
+      # includes every file that pins that toolchain, so a cache entry is never
+      # reused across Lean or Quint upgrades. The tar override is part of the
+      # key because the installer uses the Node tar implementation.
+      - name: Record cache identity for the verification manifest
+        id: cache-identity
+        env:
+          CACHE_KEY: veil-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'tools/quint/package.json', 'tools/quint/package-lock.json', 'scripts/verify_veil_inputs.py', '.github/workflows/lean_action_ci.yml', 'tools/toolchain_compatibility.json') }}
+        run: |
+          digest="${CACHE_KEY##*-}"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "key=$CACHE_KEY" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: veil-cache
+        with:
+          path: ${{ github.workspace }}/.quint-cache
+          key: ${{ steps.cache-identity.outputs.key }}
+      - name: Install and build Veil
+        run: |
+          python3 -B test/test_veil_inputs.py
+          python3 scripts/verify_veil_inputs.py
+          quint veil install
+          python3 scripts/verify_veil_inputs.py --installed
+          quint veil status
+      - name: Check finite reductions and replay Veil UPDR proofs and counterexamples
+        env:
+          REQUIRE_VEIL: "1"
+          QUINT_BIN: ${{ github.workspace }}/tools/quint/node_modules/.bin/quint
+        run: |
+          ruby -w test/updr_preservation_test.rb
+          ruby scripts/check_updr_mutation.rb
+          ruby -w test/updr_veil_test.rb
+      - name: Typecheck a representative RSpec-generated Rails model
+        run: >-
+          ruby tools/rspec_to_quint.rb --scenario "creates once, approves once, and replays without consuming again"
+          rails_example/spec/rails_leave_approval_spec.rb > "$RUNNER_TEMP/rspec_generated.qnt"
+          && quint typecheck "$RUNNER_TEMP/rspec_generated.qnt"
+      - run: lake build --wfail Rails.QuintAst
+      - name: Prove every RSpec-derived Rails state projection
+        run: |
+          bash tools/verify_rspec_quint_proofs.sh \
+            rails_example/spec/leave_approval_spec.rb \
+            "two requests compete for the remaining balance"
+          bash tools/verify_rspec_quint_proofs.sh \
+            rails_example/spec/leave_approval_spec.rb \
+            "approval retry is idempotent"
+          bash tools/verify_rspec_quint_proofs.sh \
+            rails_example/spec/rails_leave_approval_spec.rb \
+            "creates once, approves once, and replays without consuming again"
+          bash tools/verify_rspec_quint_proofs.sh \
+            rails_example/spec/rails_leave_approval_spec.rb \
+            "creates an idempotent request without duplicating its database row"
+          bash tools/verify_rspec_quint_proofs.sh \
+            rails_example/spec/rails_leave_approval_spec.rb \
+            "forbids a same-department member from approving a leave request"
+          bash tools/verify_rspec_quint_proofs.sh \
+            rails_example/spec/rails_leave_approval_spec.rb \
+            "rejects an over-balance request without creating a row"
+      - name: Typecheck the Rails verification model
+        run: quint typecheck rails_example/quint/rails_core.qnt
+      - name: Exhaustively check Rails model invariants
+        run: >-
+          quint verify rails_example/quint/rails_core.qnt --backend=veil
+          --invariants within_balance approvals_match_usage transactions_closed approved_has_request_row
+      - name: Audit Rails model proofs in Lean
+        run: >-
+          quint verify rails_example/quint/rails_core.qnt --backend=veil
+          --proofs=rails_example/quint/rails_core_proofs.lean
+          --invariants within_balance approvals_match_usage transactions_closed approved_has_request_row
+      - name: Collect failure diagnostics
+        if: failure()
+        run: |
+          {
+            echo "commit=$(git rev-parse HEAD)"
+            echo "workflow=${{ github.workflow }} run=${{ github.run_id }}"
+            lean --version || true
+            lake --version || true
+            node --version || true
+            git status --short
+            find "$RUNNER_TEMP" -maxdepth 3 -type f -printf '%p %s bytes\n' 2>/dev/null || true
+            find "$QUINT_HOME" -maxdepth 3 -type f -printf '%p %s bytes\n' 2>/dev/null | head -200 || true
+          } > "$RUNNER_TEMP/veil-diagnostics.txt" 2>&1
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: veil-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/veil-diagnostics.txt
+          if-no-files-found: ignore
+
+  verify:
+    runs-on: ubuntu-latest
+    # The 4.0 leg additionally builds the pinned RubyCore/BootedHeap bridge,
+    # audits all Lean targets, and makes a bounded fresh-kernel replay. A cold
+    # runner needs well over an hour; the replay is capped separately by
+    # LEANCHECKER_TIMEOUT_SECONDS.
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        # README promises Ruby 3.2+: oldest supported minor, the minors between, and the newest release.
+        ruby: ["3.2", "3.3", "3.4", "4.0.10"]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The assurance check compares attested inputs with blobs at older
+          # commits, so a shallow checkout is not enough.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify vendored RubyCore source snapshot
+        run: python3 scripts/verify_ruby_lean_snapshot.py
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler: '2.4.19'
+      # RBS 4.2 requires Ruby >= 3.3. Ruby 3.2 is still a supported runtime
+      # (README promises 3.2+), so pin the newest RBS that supports it instead
+      # of silently dropping the matrix leg. `tools/toolchain_compatibility.json`
+      # is the machine-readable source of this table and is checked by
+      # test/toolchain_compatibility_test.rb.
+      - name: Install Ruby importer dependencies
+        run: |
+          gem install prism --version 1.9.0 --no-document
+          gem install json-schema --version 6.2.1 --no-document
+          case "${{ matrix.ruby }}" in
+            3.2) gem install rbs --version 4.1.3 --no-document ;;
+            *)   gem install rbs --version 4.2.0 --no-document ;;
+          esac
+          ruby tools/check_importer_toolchain.rb "${{ matrix.ruby }}"
+          ruby scripts/check_importer_mutations.rb "${{ matrix.ruby }}"
+      - name: Install Quint
+        run: npm ci --prefix tools/quint
+      - name: Install Rails sample dependencies
+        working-directory: rails_example
+        run: |
+          # Never rewrite the reviewed cross-platform lock during installation.
+          BUNDLE_GEMFILE=Gemfile BUNDLE_FROZEN=true bundle _2.4.19_ install
+          BUNDLE_GEMFILE=Gemfile BUNDLE_FROZEN=true bundle _2.4.19_ exec ruby -rsqlite3 -e 'abort unless SQLite3::Database.new(":memory:").get_first_value("SELECT 42") == 42'
+          git diff --exit-code HEAD -- Gemfile.lock
+      # Builds the default targets (LeanRuby, Examples, lean_ruby, lean_oracle) and runs `lake test`.
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build-args: "--wfail"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: matrix.ruby == '4.0.10'
+        id: rubylean-cache
+        with:
+          path: |
+            vendor/ruby-lean/ruby-lean/.lake
+            vendor/ruby-lean/books/.lake
+          key: rubylean-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'vendor/ruby-lean/SOURCE_SNAPSHOT.json', 'vendor/ruby-lean/ruby-lean/lake-manifest.json', 'vendor/ruby-lean/ruby-lean/lean-toolchain', 'vendor/ruby-lean/books/lake-manifest.json', 'vendor/ruby-lean/books/lean-toolchain', '.github/workflows/lean_action_ci.yml', 'tools/toolchain_compatibility.json') }}
+      - name: Verify and build pinned RubyCore snapshot
+        if: matrix.ruby == '4.0.10'
+        run: |
+          python3 scripts/verify_ruby_lean_snapshot.py
+          ./scripts/build_ruby_lean_bridge.sh
+          ./test/rubycore_dynamic_bridge_test.sh
+      - name: Test RubyCore coverage and generated-artifact snapshots
+        run: |
+          python3 -m unittest discover -s test -p test_rubycore_coverage.py
+          python3 -m unittest discover -s test -p test_ruby_lean_snapshot.py
+      # The 3-level compiler, bridge and conversion report need CRuby >= 4.0, so they run on one matrix leg.
+      - name: Test 3-level compiler, bridge differential, boundary manifest, and conversion report
+        if: matrix.ruby == '4.0.10'
+        run: |
+          RUBY_BIN="$(command -v ruby)" ruby -w test/cli_3level_compiler_test.rb
+          ruby -w test/gem_contract_test.rb
+          RUBY_BIN="$(command -v ruby)" ruby -w test/ruby_lean_bridge_differential_test.rb
+          python3 -m unittest discover -s test -p test_boundary_manifest.py
+          python3 -m unittest discover -s test -p test_conversion_report.py
+      - name: Run RubyCore feature matrix against CRuby 4.0
+        if: matrix.ruby == '4.0.10'
+        run: ruby -w tools/rubycore_feature_matrix.rb matrix --ruby "$(command -v ruby)"
+      - name: Test proof-audit fail-closed fixtures
+        if: matrix.ruby == '4.0.10'
+        run: ./test/audit_proofs_test.sh
+      - name: Audit proofs and axioms across all Lean targets
+        if: matrix.ruby == '4.0.10'
+        env:
+          # The fresh kernel replay is optional defense-in-depth. Cap it so a
+          # slow or crashing external tool cannot consume the job's budget; a
+          # timeout is reported as UNKNOWN, not as a proof failure.
+          LEANCHECKER_TIMEOUT_SECONDS: "600"
+          # Keep the generated-proof sources and audit JSON for failure triage.
+          PROOF_AUDIT_ARTIFACT_DIR: ${{ runner.temp }}/lean-ruby-generated-proof-audit
+          PROOF_AUDIT_JSON: ${{ runner.temp }}/generated-proof-audit.json
+        run: ./scripts/audit_proofs.sh
+      - name: Conversion range smoke report
+        if: matrix.ruby == '4.0.10'
+        run: |
+          RUBY_BIN="$(command -v ruby)" ./scripts/conversion_report.sh --auto-rbs --summary-only --by-root \
+            --redact-root-labels --diagnostic-families --json \
+            import_examples/paid_leave.rb test/fixtures/level2_effects.rb Examples/rubycore_level3.rb \
+            > "$RUNNER_TEMP/conversion-report.json"
+          python3 -c '
+          import json, sys
+          r = json.load(open(sys.argv[1], encoding="utf-8"))
+          assert r["privacy_mode"] == "summary_only" and "files" not in r
+          assert r["summary"]["routing"]["level1"] == 1 and r["summary"]["routing"]["level2"] == 1 and r["summary"]["routing"]["level3"] == 1
+          ' "$RUNNER_TEMP/conversion-report.json"
+      # Fails on any theorem that uses sorryAx or a non-standard axiom (see the file header).
+      - name: Verify theorem axioms
+        run: |
+          lake build --wfail Rails
+          lake env lean test/verify_proofs.lean
+      - name: Check ML50 dependencies and simulation assumptions
+        run: |
+          ruby test/ml50_test.rb
+          ruby test/ml50_go_test.rb --seed 89
+          ruby test/ml50_sdk_test.rb --seed 89
+          lake env lean test/ml50_simulation.lean
+      - name: Compare ML50 Ruby 4 and CPython 3.12 semantic profiles
+        if: matrix.ruby == '4.0.10'
+        run: PYTHON_BIN=python3.12 ruby test/ml50_profile_test.rb --seed 90
+      - name: Exercise Level 2 effect interpreter
+        run: lake env lean test/effect_ir_test.lean
+      - name: Check Rails effect traces match Lean
+        run: |
+          lake env lean test/rails_effect_oracle.lean > "$RUNNER_TEMP/rails-effect-contract.json"
+          diff -u rails_example/app/effects/lean_contract.json "$RUNNER_TEMP/rails-effect-contract.json"
+      - name: Compare Rails request RSpec expectations with Lean application transitions
+        run: ruby -w test/approval_world_differential_test.rb
+      - name: Check fixture scenario lowering with Lean
+        run: |
+          ruby tools/rspec_to_quint.rb --format json rails_example/spec/leave_approval_spec.rb > "$RUNNER_TEMP/leave-scenarios.json"
+          lake env lean --run test/scenario_ir_check.lean --input "$RUNNER_TEMP/leave-scenarios.json"
+      - name: Check committed Ruby matches transpiler output
+        id: drift
+        run: |
+          regenerated_dir="$RUNNER_TEMP/regenerated"
+          regenerated_repeat="$RUNNER_TEMP/regenerated-repeat"
+          ./scripts/sync_verified.sh "$regenerated_dir"
+          ./scripts/sync_verified.sh "$regenerated_repeat"
+          diff -ru rails_example/app/verified "$regenerated_dir" | tee "$RUNNER_TEMP/drift.diff"
+          test ! -s "$RUNNER_TEMP/drift.diff"
+          diff -ru "$regenerated_dir" "$regenerated_repeat"
+      - name: Upload regenerated Ruby on drift
+        if: failure() && steps.drift.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: regenerated-ruby-${{ matrix.ruby }}
+          path: |
+            ${{ runner.temp }}/regenerated
+            ${{ runner.temp }}/drift.diff
+          if-no-files-found: ignore
+      # The Lean generated from Ruby (import_examples/*.rb) must be what the importer emits today;
+      # `lake build` above has already re-checked the hand-written proofs against it.
+      - name: Check committed imported Lean matches importer output
+        run: |
+          regenerated_dir="$RUNNER_TEMP/regenerated-imported"
+          regenerated_repeat="$RUNNER_TEMP/regenerated-imported-repeat"
+          ./scripts/sync_imported.sh "$regenerated_dir"
+          ./scripts/sync_imported.sh "$regenerated_repeat"
+          diff -ru ImportedExamples "$regenerated_dir" --exclude='*Proofs.lean' --exclude=ImportedExamples.lean
+          diff -ru "$regenerated_dir" "$regenerated_repeat"
+      - name: Run Ruby -> Lean import tests
+        run: ruby -w test/import_ruby_test.rb
+      - name: Run Ruby -> Level 2 effect import tests
+        run: ruby -w test/effect_import_test.rb
+      - name: Run differential, security & property test suite
+        run: ruby -w test/differential_test.rb
+      # Plain Ruby with an ActionController::API shim; no Rails gem is installed.
+      - name: Run controller/model sample tests
+        run: ruby -w rails_example/test/rails_integration_test.rb
+      - name: Test strict RSpec scenario extraction
+        env:
+          QUINT_BIN: ${{ github.workspace }}/tools/quint/node_modules/.bin/quint
+        run: ruby -w test/rspec_to_quint_test.rb
+      - name: Test Quint ITF to Rails replay decoding
+        env:
+          QUINT_BIN: ${{ github.workspace }}/tools/quint/node_modules/.bin/quint
+        run: ruby -w test/replay_quint_trace_test.rb
+      - name: Test Rails Formal extraction, provider contracts, and counterexample minimization
+        env:
+          BUNDLE_GEMFILE: rails_example/Gemfile
+        run: bundle exec ruby -w test/rails_formal_test.rb
+      - name: Test versioned defect registry
+        env:
+          BUNDLE_GEMFILE: rails_example/Gemfile
+        run: bundle exec ruby -w test/defect_registry_test.rb
+      - name: Test priority defect catalog, approvals, and independent feature tests
+        env:
+          BUNDLE_GEMFILE: rails_example/Gemfile
+        run: |
+          bundle exec ruby tools/priority_defects.rb verify --root . --execute
+          bundle exec ruby -w test/priority_defect_features_test.rb
+          bundle exec ruby -w test/priority_defects_catalog_test.rb
+      - name: Test neutral buggy/fixed defect regression pipeline
+        env:
+          BUNDLE_GEMFILE: rails_example/Gemfile
+        run: |
+          bundle exec ruby tools/defect_regression.rb verify --root . --execute --timeout 120
+          bundle exec ruby -w test/defect_regression_test.rb
+      - name: Independently evaluate fixed and unknown holdout defect cohorts
+        env:
+          BUNDLE_GEMFILE: rails_example/Gemfile
+        run: |
+          bundle exec ruby tools/defect_evaluation.rb verify --root . --execute --timeout 120
+          bundle exec ruby -w test/defect_evaluation_test.rb
+      - name: Rebuild Lean refinement modules and verify reviewed Rails and Quint bindings
+        run: ruby tools/check_refinement_contract.rb
+      - name: Test toolchain compatibility, assurance, and verification manifest
+        run: |
+          ruby -w test/toolchain_compatibility_test.rb
+          ruby -w test/verification_manifest_test.rb
+          ruby -w -Itest -e 'require "assurance_import_test"; require "assurance_reconcile_test"; require "assurance_run_integrity_test"; require "assurance_sync_test"'
+          ruby -w test/assurance_test.rb
+          ruby -w test/assurance_contract_test.rb
+          ruby -w test/kernel_replay_classification_test.rb
+      - name: Install Z3 and cvc5 for the SMT backend differential
+        run: |
+          command -v z3 >/dev/null || (sudo apt-get update && sudo apt-get install -y z3)
+          z3 --version
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 -o cvc5.zip https://github.com/cvc5/cvc5/releases/download/cvc5-1.5.0/cvc5-Linux-x86_64-shared.zip
+          echo "33dde02a9bc7c0c7115f8c4ac8df4df3b73497a38bb4538c06e0fa1ecbdca76f  cvc5.zip" | sha256sum -c -
+          unzip -q cvc5.zip
+          "$PWD/cvc5-Linux-x86_64-shared/bin/cvc5" --version
+          echo "$PWD/cvc5-Linux-x86_64-shared/bin" >> "$GITHUB_PATH"
+          echo "CVC5_BIN=$PWD/cvc5-Linux-x86_64-shared/bin/cvc5" >> "$GITHUB_ENV"
+      - name: Replay generated SMT witnesses and interventions against Rails
+        env:
+          BUNDLE_GEMFILE: rails_example/Gemfile
+          RAILS_WITNESS_EVIDENCE: ${{ runner.temp }}/rails-witness.json
+        run: |
+          set -eo pipefail
+          bundle exec ruby -Itest -e 'require "policy_witness_concretizer_rails_test"; require "policy_intervention_rails_test"' -- --verbose | tee "$RUNNER_TEMP/rails-witness.log"
+          grep -Eq '^[1-9][0-9]* runs, [1-9][0-9]* assertions, 0 failures, 0 errors, 0 skips$' "$RUNNER_TEMP/rails-witness.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rails-witness-${{ github.job }}-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/rails-witness.json
+          if-no-files-found: error
+      - name: Test policy expressions, generated Lean proofs, and translation validation
+        run: |
+          lake build --wfail Rails.PolicyTranslation
+          lake build --wfail Rails.PolicyCertificate
+          lake build --wfail Rails.CandidateExchange
+          lake build --wfail Rails.PolicyComposition
+          lake build --wfail Rails.ExternalVerification
+          lake build --wfail Rails.SoundnessGap178
+          lake build --wfail Rails.SharedMisconception
+          ruby -w test/policy_expression_test.rb
+          ruby -w test/policy_expression_typing_test.rb
+          ruby -w test/policy_expression_translation_validation_test.rb
+          ruby -w test/policy_expression_backends_test.rb
+          ruby -w test/policy_expression_lean_test.rb
+          ruby -w test/policy_expression_lean_semantics_test.rb
+          ruby -w test/policy_certificate_test.rb
+          ruby -w test/candidate_exchange_test.rb
+          ruby -w test/policy_composition_test.rb
+          ruby -w test/external_verification_test.rb
+          ruby -w test/gap_178_test.rb
+          ruby -w test/gap_5_ci_test.rb
+          ruby -w test/gap_45_diff_perf_test.rb
+          ruby -w test/gap_50_release_gate_test.rb
+          ruby -w test/gap_211_pbt_test.rb
+          ruby -w test/gap_212_distribution_test.rb
+          ruby -w test/gap_125_ruby_coverage_test.rb
+          ruby -w test/gap_198_rule_completeness_test.rb
+          ruby -w test/gap_199_defect_taxonomy_test.rb
+          ruby -w test/gap_200_sideeffect_equiv_test.rb
+          ruby -w test/gap_29_spec_governance_test.rb
+          ruby -w test/gap_37_model_check_soundness_test.rb
+          ruby -w test/gap_191_native_identity_test.rb
+          ruby -w test/gap_43_five_arm_study_test.rb
+          ruby -w test/gap_47_oss_benchmark_test.rb
+          ruby -w test/gap_47_real_oss_dataset_test.rb
+          ruby -w test/gap_47_independent_audit_test.rb
+          ruby -w test/gap_10_bidir_bounds_test.rb
+          ruby -w test/evd18_runner_and_consistency_test.rb
+          ruby -w test/evd18_ci_and_bridge_test.rb
+          ruby -w test/evd18_migration_ledger_release_test.rb
+          ruby -w test/ruby_mission_audit_test.rb
+          ruby -w test/ruby_vertical_slice_test.rb
+          ruby -w test/cruby_yarv_semantics_test.rb
+          ruby -w test/gem_closure_classifier_test.rb
+          ruby -w test/sql_three_valued_logic_test.rb
+          ruby -w test/cloudflare_pg_and_llvm_evidence_test.rb
+          ruby -w test/lobsters_defect_12_repro_test.rb
+          ruby -w test/generic_counterexample_engine_test.rb
+          ruby -w test/generic_regression_generator_test.rb
+          ruby -w test/rubygems_defect_07_repro_test.rb
+          ruby -w test/gap_47_leak_free_input_test.rb
+          ruby -w test/phase1_corpus_repro_test.rb
+          ruby -w test/generic_semantic_analyzer_test.rb
+          ruby -w test/verification_pipeline_test.rb
+          ruby -w test/gap_47_leak_free_evaluator_test.rb
+          ruby -w test/gem_boundary_verifier_test.rb
+          ruby -w test/holdout_auto_discovery_repro_test.rb
+          ruby -w test/gap_47_controls_100_benchmark_test.rb
+          ruby -w test/gap_47_controls_600_benchmark_test.rb
+          ruby -w test/gap_47_leak_free_ai_run_test.rb
+          ruby -w test/rspec_expectation_extractor_test.rb
+          ruby -w test/rspec_reachability_evidence_test.rb
+          ruby -w test/rspec_g0_observation_matrix_test.rb
+          ruby -w test/rspec_evidence_integrity_test.rb
+          ruby tools/verify_rspec_expectation_evidence.rb --evidence rails_formal/evidence/work1_rspec_expectation_ir.json
+          ruby -w test/spec_candidate_generator_test.rb
+          ruby -w test/lean_test_subsumption_test.rb
+          ruby -w test/underspecified_semantics_extractor_test.rb
+          ruby -w test/impl_spec_correspondence_test.rb
+          ruby -w test/spec_answerability_gate_test.rb
+          ruby -w test/spec_workflow_cli_test.rb
+          ruby -w test/g1_discount_end_to_end_test.rb
+          ruby -w test/g2_ordered_domain_acceptance_matrix_test.rb
+          ruby -w test/refinement_contract_positive_test.rb
+          ruby -w test/understanding_debt_eval_test.rb
+          ruby -w test/rspec_minitest_extended_extractor_test.rb
+          ruby -w test/unseen_rails_app_eval_test.rb
+          ruby -w test/work8_real_ai_eval_test.rb
+          ruby tools/evd18_consistency.rb fixed-negatives
+          ruby tools/gap_178.rb verify
+          ruby -w test/shared_misconception_test.rb
+          ruby -w test/axon05_test.rb
+          ruby tools/axon05.rb compare --raw test/fixtures/axon05/neutral_method_comparison/raw.json \
+            --json-out "$RUNNER_TEMP/axon05-comparison.json" --markdown-out "$RUNNER_TEMP/axon05-comparison.md"
+          ruby tools/axon05.rb economics --input test/fixtures/axon05/neutral_cost_benefit/raw.json \
+            --output "$RUNNER_TEMP/axon05-economics.json" --markdown "$RUNNER_TEMP/axon05-economics.md"
+      - name: Test frontend/emitter and Ruby -> Lean -> Ruby translation validation
+        run: |
+          ruby -w test/frontend_emitter_validation_test.rb
+          ruby -w test/rubycore_feature_inventory_test.rb
+          ruby -w tools/frontend_emitter.rb acceptance --module Examples.Recursion
+          ruby -w tools/frontend_emitter.rb round-trip --trials 20
+          ruby -w tools/rubycore_feature_matrix.rb validate
+      - name: Test generated property tests and stateful/model-based harness
+        run: |
+          ruby -w test/fixtures/pbt/generated_leave_balance_test.rb
+          ruby -w test/fixtures/pbt/generated_leave_authorization_test.rb
+          ruby -w test/fixtures/pbt/generated_edge_domain_test.rb
+          ruby -w test/verification_portfolio_test.rb
+          ruby -w test/pbt_strengthened_test.rb
+          ruby -w test/pbt_exception_swap_test.rb
+          ruby -w test/stateful_harness_test.rb
+          ruby -w test/counterexample_shrinking_rf37_w1_test.rb
+          ruby -w test/counterexample_verification_rf37_w2_test.rb
+          ruby -w test/counterexample_regression_rf37_w3_test.rb
+          ruby -w test/rf38_mutation_w1_test.rb
+          ruby -w test/rf38_mutation_w2_test.rb
+          ruby -w test/rf38_mutation_w3_test.rb
+      - name: Check generated property tests are up to date
+        run: |
+          ruby tools/verification_portfolio.rb pbt \
+            --contract test/fixtures/pbt/leave_balance_contract.json \
+            --output "$RUNNER_TEMP/generated_leave_balance_test.rb"
+          diff -u test/fixtures/pbt/generated_leave_balance_test.rb "$RUNNER_TEMP/generated_leave_balance_test.rb"
+          ruby tools/verification_portfolio.rb pbt \
+            --contract test/fixtures/pbt/leave_authorization_contract.json \
+            --output "$RUNNER_TEMP/generated_leave_authorization_test.rb"
+          diff -u test/fixtures/pbt/generated_leave_authorization_test.rb "$RUNNER_TEMP/generated_leave_authorization_test.rb"
+          ruby tools/verification_portfolio.rb pbt --contract test/fixtures/pbt/edge_domain_contract.json --output "$RUNNER_TEMP/generated_edge_domain_test.rb"
+          diff -u test/fixtures/pbt/generated_edge_domain_test.rb "$RUNNER_TEMP/generated_edge_domain_test.rb"
+      - name: Test spec views, semantic diff, evidence audit, dependencies, and domain synthesis
+        run: |
+          ruby -w test/spec_views_test.rb
+          ruby -w test/rule_evidence_graph_rf41_w1_test.rb
+          ruby -w test/rule_evidence_graph_rf41_w2_test.rb
+          ruby -w test/rule_evidence_graph_rf41_w3_test.rb
+          ruby -w test/semantic_diff_test.rb
+          ruby -w test/rf40_semantic_diff_w2_test.rb
+          ruby -w test/rf40_semantic_diff_w3_test.rb
+          Z3_BIN="$(command -v z3)" ruby -w test/hoare_obligations_r1_r5_test.rb
+          ruby -w test/evidence_audit_test.rb
+          ruby -w test/dependency_registry_test.rb
+          ruby -w test/native_evidence_reexecution_test.rb
+          ruby -w test/domain_synthesis_test.rb
+          # The integrity suite extends both witness and observation tests.
+          ruby -w -Itest -e 'require "policy_witness_concretizer_test"; require "policy_intervention_observations_test"; require "policy_observation_integrity_test"; require "policy_intervention_test"; require "policy_intervention_tools_test"'
+          ruby -w test/policy_synthesis_comparison_test.rb
+          ruby -w test/policy_expression_synthesizer_test.rb
+          ruby -w test/synthesis_closed_loop_test.rb
+          ruby -w test/proof_carrying_test.rb
+          ruby -w test/evaluation_and_architecture_test.rb
+      - name: Check concurrent schedules and proof composition against PostgreSQL
+        run: |
+          set -eo pipefail
+          ruby scripts/update_dual_path_spec_pins.rb --check
+          ruby scripts/update_proof_composition_manifest.rb --check
+          gem install pg --version 1.6.3 --no-document
+          pg_bin="$(pg_config --bindir)"
+          db="$(mktemp -d "$RUNNER_TEMP/composition.XXXXXXXX")"
+          password="$(openssl rand -hex 24)"
+          echo "::add-mask::$password"
+          printf '%s\n' "$password" | "$pg_bin/initdb" -D "$db/data" --username=replay --auth=scram-sha-256 --pwfile=/dev/stdin --locale=C --encoding=UTF8
+          "$pg_bin/pg_ctl" -D "$db/data" -l "$db/server.log" -o "-k $db -h 127.0.0.1 -p 55432" -w start
+          trap '"$pg_bin/pg_ctl" -D "$db/data" -m fast -w stop' EXIT
+          export RAILS_FORMAL_POSTGRES_DSN="postgresql://replay:$password@127.0.0.1:55432/postgres"
+          ruby -w test/rails_formal_test.rb -n '/concurrency_evidence_blocks_cross_backend_inference|sqlite_relational_differential_and_unsupported_sql_rejection/' | tee "$RUNNER_TEMP/concurrency.log"
+          grep -Eq '^2 runs, [1-9][0-9]* assertions, 0 failures, 0 errors, 0 skips$' "$RUNNER_TEMP/concurrency.log"
+          ruby -w test/proof_composition_test.rb | tee "$RUNNER_TEMP/composition.log"
+          grep -Eq '^[1-9][0-9]* runs, [1-9][0-9]* assertions, 0 failures, 0 errors, 0 skips$' "$RUNNER_TEMP/composition.log"
+      - name: Generate and validate the verification plan, spec map, and evidence graph
+        run: |
+          ruby tools/verification_portfolio.rb plan --input rails_formal/assurance/verification_plan.json --output "$RUNNER_TEMP/verification-plan.json"
+          ruby tools/spec_views.rb map --output "$RUNNER_TEMP/spec-map.json" --markdown "$RUNNER_TEMP/spec-map.md"
+          ruby tools/spec_views.rb graph --output "$RUNNER_TEMP/evidence-graph.json" --mermaid "$RUNNER_TEMP/evidence-graph.mmd"
+          ruby tools/assurance.rb check --json "$RUNNER_TEMP/assurance.json" \
+            --markdown "$RUNNER_TEMP/assurance.md"
+          ruby tools/architecture.rb report --output "$RUNNER_TEMP/architecture.json"
+          ruby tools/architecture.rb bidirectional --output "$RUNNER_TEMP/bidirectional.json"
+      - name: Verify RSpec scenarios through Quint and Ruby replay
+        if: matrix.ruby == '3.4'
+        env:
+          QUINT_BIN: ${{ github.workspace }}/tools/quint/node_modules/.bin/quint
+        run: |
+          bash tools/verify_rspec_quint.sh "rails_example/spec/leave_approval_spec.rb" "two requests compete for the remaining balance" "$RUNNER_TEMP/quint-competing"
+          bash tools/verify_rspec_quint.sh "rails_example/spec/leave_approval_spec.rb" "approval retry is idempotent" "$RUNNER_TEMP/quint-retry"
+          bash tools/verify_rspec_quint.sh "rails_example/spec/rails_leave_approval_spec.rb" "creates an idempotent request without duplicating its database row" "$RUNNER_TEMP/quint-rails-create-retry"
+          bash tools/verify_rspec_quint.sh "rails_example/spec/rails_leave_approval_spec.rb" "forbids a same-department member from approving a leave request" "$RUNNER_TEMP/quint-rails-unauthorized"
+          bash tools/verify_rspec_quint.sh "rails_example/spec/rails_leave_approval_spec.rb" "rejects an over-balance request without creating a row" "$RUNNER_TEMP/quint-rails-create-reject"
+          bash tools/verify_rspec_quint.sh "rails_example/spec/rails_leave_approval_spec.rb" "creates once, approves once, and replays without consuming again" "$RUNNER_TEMP/quint-rails-leave"
+      - name: Compare matcher extraction with RSpec runtime behavior
+        if: matrix.ruby == '3.4'
+        run: BUNDLE_GEMFILE=rails_example/Gemfile bundle exec rspec test/rspec_matcher_runtime_spec.rb
+      - name: Run the source RSpec scenarios against Rails
+        if: matrix.ruby == '3.4'
+        working-directory: rails_example
+        run: BUNDLE_GEMFILE=Gemfile bundle exec rspec --require ./spec/rails_helper.rb spec/leave_approval_spec.rb spec/rails_leave_approval_spec.rb
+      - name: Replay a Quint counterexample through Rails
+        if: matrix.ruby == '3.4'
+        env:
+          QUINT_BIN: ${{ github.workspace }}/tools/quint/node_modules/.bin/quint
+        run: |
+          # This deliberately false probe invariant forces a reachable trace for the replay integration.
+          trace="$RUNNER_TEMP/quint-rails-leave/counterexample.itf.json"
+          if "$QUINT_BIN" run --backend=typescript --seed=0x0 --max-steps=5 --max-samples=1000 \
+            --invariant 'used == 0' --out-itf="$trace" \
+            "$RUNNER_TEMP/quint-rails-leave/leave_approval.qnt" > "$RUNNER_TEMP/quint-rails-leave/counterexample.log" 2>&1; then
+            echo "Expected the deliberately false probe invariant to produce a counterexample" >&2
+            exit 1
+          fi
+          grep -q 'Invariant violated' "$RUNNER_TEMP/quint-rails-leave/counterexample.log"
+          test -s "$trace"
+          echo "Quint produced the expected probe counterexample."
+          ruby tools/replay_quint_trace.rb --trace "$trace" --total 4
+          # Authorization failures happen before the transaction and must replay as a read-only 403.
+          unauthorized_trace="$RUNNER_TEMP/quint-rails-unauthorized/unauthorized.itf.json"
+          if "$QUINT_BIN" run --backend=typescript --seed=0x0 --max-steps=5 --max-samples=1000 \
+            --invariant 'lastStatus != 403' --out-itf="$unauthorized_trace" \
+            "$RUNNER_TEMP/quint-rails-unauthorized/leave_approval.qnt" > "$RUNNER_TEMP/quint-rails-unauthorized/unauthorized.log" 2>&1; then
+            echo "Expected the unauthorized approval counterexample" >&2
+            exit 1
+          fi
+          grep -q 'Invariant violated' "$RUNNER_TEMP/quint-rails-unauthorized/unauthorized.log"
+          test -s "$unauthorized_trace"
+          ruby tools/replay_quint_trace.rb --trace "$unauthorized_trace" --total 4
+          # Exercise the rejected-create branch too: it leaves usage and request rows unchanged,
+          # while its 422 status and SQL effect segment must survive ITF decoding and Rails replay.
+          rejected_trace="$RUNNER_TEMP/quint-rails-create-reject/rejected-create.itf.json"
+          if "$QUINT_BIN" run --backend=typescript --seed=0x0 --max-steps=5 --max-samples=1000 \
+            --invariant 'lastStatus != 422' --out-itf="$rejected_trace" \
+            "$RUNNER_TEMP/quint-rails-create-reject/leave_approval.qnt" > "$RUNNER_TEMP/quint-rails-create-reject/rejected-create.log" 2>&1; then
+            echo "Expected an over-balance create counterexample" >&2
+            exit 1
+          fi
+          grep -q 'Invariant violated' "$RUNNER_TEMP/quint-rails-create-reject/rejected-create.log"
+          test -s "$rejected_trace"
+          ruby tools/replay_quint_trace.rb --trace "$rejected_trace" --total 1
+      - name: Simulate Quint model invariants
+        if: matrix.ruby == '3.4'
+        env:
+          QUINT_BIN: ${{ github.workspace }}/tools/quint/node_modules/.bin/quint
+        run: |
+          "$QUINT_BIN" run --backend=typescript --seed=0x0 --max-steps=30 --max-samples=1000 \
+            "$RUNNER_TEMP/quint-rails-leave/leave_approval.qnt" > "$RUNNER_TEMP/quint-invariant-run.log"
+          tail -n 5 "$RUNNER_TEMP/quint-invariant-run.log"
+      - name: Run ActiveRecord Rails request tests
+        if: matrix.ruby == '3.4'
+        working-directory: rails_example
+        env:
+          RAILS_ROLLBACK_TRACE_PATH: ${{ runner.temp }}/rails-rollback-trace.json
+        run: BUNDLE_GEMFILE=Gemfile bundle exec ruby test/active_record_request_test.rb
+      - name: Check observed Rails rollback trace against Lean semantics
+        if: matrix.ruby == '3.4'
+        run: lake env lean --run test/rails_rollback_trace_check.lean "$RUNNER_TEMP/rails-rollback-trace.json"
+      - name: Test ActiveRecord authorization and ID boundaries
+        if: matrix.ruby == '3.4'
+        run: ruby -w rails_example/test/active_record_authorization_test.rb
+      - name: Test Rails effect classification and transaction contract
+        if: matrix.ruby == '3.4'
+        run: ruby -w rails_example/test/leave_effects_test.rb
+      - name: Verify Rails request effect support boundary
+        if: matrix.ruby == '3.4'
+        env:
+          QUINT_BIN: ${{ github.workspace }}/tools/quint/node_modules/.bin/quint
+        run: ruby tools/verify_rails_effects.rb rails_example/spec/rails_leave_approval_spec.rb
+      # Real ActionController::API requests; the gem is installed here because the plain-Ruby
+      # tests above deliberately run without it.
+      - name: Run Action Pack request tests
+        if: matrix.ruby == '3.4'
+        run: BUNDLE_GEMFILE=rails_example/Gemfile bundle exec ruby rails_example/test/action_pack_test.rb
+      - name: Collect failure diagnostics
+        if: failure()
+        run: |
+          {
+            echo "ruby=${{ matrix.ruby }}"
+            ruby -v
+            gem list --local
+            lake --version || true
+            git rev-parse HEAD
+            git status --short
+            find "$RUNNER_TEMP" -maxdepth 3 -type f -printf '%p %s bytes\n' 2>/dev/null || true
+          } > "$RUNNER_TEMP/diagnostics.txt" 2>&1
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verify-diagnostics-${{ matrix.ruby }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/diagnostics.txt
+            ${{ runner.temp }}/generated-proof-audit.json
+            ${{ runner.temp }}/lean-ruby-generated-proof-audit
+          if-no-files-found: ignore

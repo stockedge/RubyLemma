@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ml50/schema/extraction_candidate.v1.json",
+  "title": "ML50 business-rule candidate v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_version",
+    "id",
+    "app",
+    "framework",
+    "rule_id",
+    "kind",
+    "subject",
+    "expression",
+    "span",
+    "evidence",
+    "confidence",
+    "unknowns",
+    "producer"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "contract_version": { "const": "ml50.extraction.candidate.v1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]+$" },
+    "app": { "type": "string", "minLength": 1 },
+    "framework": { "type": "string" },
+    "rule_id": { "type": "string" },
+    "kind": {
+      "enum": ["input_validation", "state_invariant", "authorization", "endpoint_contract", "dependency_contract"]
+    },
+    "subject": { "type": "string", "minLength": 1 },
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "text"],
+      "properties": {
+        "language": { "const": "ml50.business_rule.text.v1" },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "start_line", "end_line", "start_column", "end_column", "line_sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "start_line": { "type": "integer", "minimum": 1 },
+        "end_line": { "type": "integer", "minimum": 1 },
+        "start_column": { "type": "integer", "minimum": 1 },
+        "end_column": { "type": "integer", "minimum": 1 },
+        "line_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "path", "sha256", "adapter_id", "adapter_version"],
+        "properties": {
+          "kind": { "enum": ["source_span"] },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "adapter_id": { "type": "string", "minLength": 1 },
+          "adapter_version": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "method"],
+      "properties": {
+        "score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "method": { "enum": ["static_contract_rule"] }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter_id", "adapter_version", "adapter_sha256"],
+      "properties": {
+        "adapter_id": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 },
+        "adapter_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}
