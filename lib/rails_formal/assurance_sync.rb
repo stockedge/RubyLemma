@@ -18,7 +18,7 @@ module RailsFormal
   module AssuranceSync
     SNAPSHOT_SCHEMA_VERSION = 2
     SNAPSHOT_KIND = "rails_formal_github_issue_state_snapshot"
-    DEFAULT_REPOSITORY = "stockedge/lean-ruby-transpiler"
+    DEFAULT_REPOSITORY = "stockedge/RubyLemma-private"
     DEFAULT_MAX_AGE_HOURS = 168
     COMPLETED_STATUSES = %w[proved model_checked tested translation_validated documented_boundary].freeze
     REQUIRED_SNAPSHOT_FIELDS = %w[

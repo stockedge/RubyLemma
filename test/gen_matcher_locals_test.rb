@@ -21,6 +21,138 @@ class GenMatcherLocalsTest < Minitest::Test
     RailsFormal::GenSourceAudit.new.tap { |s| s.scan(src,"match.rb") }
   end
 
+  def test_predicate_bridge
+    require_relative "../lib/rails_formal/gen_predicate_bridge"
+    require_relative "../lib/rails_formal/gen_auto_matcher"
+
+    source = <<~'RUBY'
+      RSpec::Matchers.define(:below_shifted) do |n,limit|
+        match do |x|
+          -(x - n) <= limit
+        end
+      end
+    RUBY
+
+    audit = scan(source)
+    entry = audit.proofs.first.first
+
+    call = Prism.parse(source).value.statements.body.first
+    loc = call.block.body.body.first.block.location
+    location = [loc.start_line,loc.start_column,loc.end_line,loc.end_column]
+    args = [2,1]
+    extracted = RailsFormal::GenAutoMatcher.decode(call,:below_shifted,args,location)
+    assert_equal "le",extracted.fetch("op")
+
+    theorem = RailsFormal::GenPredicateBridge.theorem(entry,extracted,args)
+    refute_nil theorem
+
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      proof = File.read(File.join(dir,"translation0.lean"), encoding: "UTF-8")
+      result = RailsFormal::GenAudit.verify(dir,"bridge.lean",proof + "\n" + theorem + "\n")
+      assert_equal "proved", result["status"], result.inspect
+
+      mutated = Marshal.load(Marshal.dump(extracted))
+      mutated["op"] = "lt"
+      mutated_theorem = RailsFormal::GenPredicateBridge.theorem(entry,mutated,args)
+      refute_nil mutated_theorem
+      mutated_result = RailsFormal::GenAudit.verify(dir,"bridge_mutated.lean",proof + "\n" + mutated_theorem + "\n")
+      assert_equal "unknown", mutated_result["status"], mutated_result.inspect
+    end
+
+    malformed = Marshal.load(Marshal.dump(extracted))
+    malformed["var"] = "x); sorry --"
+    assert_nil RailsFormal::GenPredicateBridge.theorem(entry,malformed,args)
+
+    invalid_captures = RailsFormal::GenAutoMatcher.decode(call,:below_shifted,[2],location)
+    assert_nil RailsFormal::GenPredicateBridge.theorem(entry,invalid_captures,[2])
+  end
+
+  def test_magnitude_predicate
+    source = <<~RUBY
+      RSpec::Matchers.define(:near_value) do |center,limit|
+        match { |x| (x-center).abs <= limit }
+      end
+      RSpec::Matchers.define(:scaled_distance) do |n|
+        match { |x| (x * 2 - n).abs > 3 }
+      end
+    RUBY
+
+    audit = scan(source)
+    entry, tree = audit.proofs.first
+    Dir.mktmpdir do |dir|
+      report = RailsFormal::GenAudit.source_proof(audit, dir)
+      assert_equal "proved", entry["magnitude_check"], report.inspect
+      assert_equal "proved", audit.proofs.fetch(1).first["magnitude_check"], report.inspect
+      mutated = Marshal.load(Marshal.dump(tree))
+      mutated[1] = "lt"
+      _, statement = RailsFormal::GenMagnitudePredicate.theorem(entry, mutated)
+      refute_nil statement
+      base = File.read(File.join(dir, "translation0.lean"), encoding: "UTF-8")
+      result = RailsFormal::GenAudit.verify(dir, "strict.lean", base + "\n" + statement + "\n")
+      assert_equal "unknown", result["status"]
+      mutated[3] = ["bound", entry.fetch("arity")]
+      assert_nil RailsFormal::GenMagnitudePredicate.theorem(entry, mutated)
+    end
+
+    matcher_class = Class.new do
+      include RSpec::Matchers
+    end
+    matcher_class.class_eval(source)
+    matcher = matcher_class.new
+
+    (-5..5).each do |x|
+      (-2..2).each do |center|
+        (-1..4).each do |limit|
+          expected = x >= center - limit && x <= center + limit
+          assert_equal expected, matcher.near_value(center, limit).matches?(x),
+            "x=#{x}, center=#{center}, limit=#{limit}"
+        end
+      end
+    end
+  end
+
+  def test_negated_integer_expression
+    source = <<~'RUBY'
+      RSpec::Matchers.define(:below_shifted) do |n,limit|
+        match do |x|
+          -(x - n) <= limit
+        end
+      end
+    RUBY
+    audit = scan(source)
+    assert_equal 1,audit.proofs.size
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "proved",audit.proofs.first.first["status"]
+    end
+
+    matcher_class = Class.new do
+      include RSpec::Matchers
+      class_eval(source)
+    end
+    obj = matcher_class.new
+    (-8..8).to_a.product((-3..3).to_a,(-4..4).to_a).each do |x,n,limit|
+      expected = n-x <= limit
+      assert_equal expected,obj.below_shifted(n,limit).matches?(x)
+    end
+
+    require_relative "../lib/rails_formal/gen_auto_matcher"
+    call = Prism.parse(source).value.statements.body.first
+    loc = call.block.body.body.first.block.location
+    location = [loc.start_line,loc.start_column,loc.end_line,loc.end_column]
+    args = [2,1]
+    extracted = RailsFormal::GenAutoMatcher.decode(call,:below_shifted,args,location)
+    assert_equal "le",extracted.fetch("op")
+    assert_equal "sub",extracted.fetch("args").first.fetch("op")
+
+    boolean_source = source.sub("-(x - n) <= limit","-(x > n)")
+    boolean_call = Prism.parse(boolean_source).value.statements.body.first
+    boolean_loc = boolean_call.block.body.body.first.block.location
+    boolean_location = [boolean_loc.start_line,boolean_loc.start_column,boolean_loc.end_line,boolean_loc.end_column]
+    assert_nil RailsFormal::GenAutoMatcher.decode(boolean_call,:below_shifted,args,boolean_location)
+  end
+
   def test_frame_widths_and_reversed_capture_order
     widths = [0,1,2,5]
     source = widths.map do |width|
@@ -135,6 +267,53 @@ class GenMatcherLocalsTest < Minitest::Test
       RailsFormal::GenAudit.source_proof(audit,dir)
       assert_equal "unknown",row["status"]
     end
+  end
+
+  def test_compound_assignment_translation
+    source = <<~'RUBY'
+      RSpec::Matchers.define(:shifted_total) do |base, factor|
+        match { |x| d = x; d -= base; d *= factor; d += x; d > 1 }
+      end
+    RUBY
+    audit = scan(source)
+    assert_equal 1, audit.proofs.size
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit,dir)
+      assert_equal "proved", audit.proofs.first.first["status"]
+      assert_includes File.read(File.join(dir,"translation0.lean")), "theorem rawTranslation0"
+    end
+    obj = Class.new { include RSpec::Matchers; class_eval(source) }.new
+    (-4..4).to_a.product([-2,0,3],[-3,0,2]).each do |x,base,factor|
+      assert_equal (x-base)*factor+x > 1, obj.shifted_total(base,factor).matches?(x)
+    end
+  end
+
+  def test_parallel_assignment_translation
+    source = "RSpec::Matchers.define(:above) { |limit| match { |v| a,b = limit,v; a,b = b,a; a > b } }"
+    audit = scan(source)
+    assert_equal 1, audit.proofs.size
+    Dir.mktmpdir do |dir|
+      RailsFormal::GenAudit.source_proof(audit, dir)
+      assert_equal "proved", audit.proofs.first.first["status"]
+      assert_includes File.read(File.join(dir,"translation0.lean")), "theorem rawTranslation0"
+    end
+  end
+
+  def test_nested_assignment_joint
+    matcher = COMPUTED.sub("d = x - n", "a,(b,c) = x,[n,limit]; d = a - b")
+                      .sub("d * d <= limit", "d * d <= c")
+    check_computed_joint(matcher)
+  end
+
+  def test_parallel_assignment_joint
+    matcher = COMPUTED.sub("d = x - n", "a,b = n,x; a,b = b,a; d = a - b")
+    check_computed_joint(matcher)
+  end
+
+  def test_computed_joint_with_compound_assignment
+    matcher = COMPUTED.sub("d = x - n", "d = x; d -= n").sub("d = d + 1", "d += 1")
+                      .sub("d == 6", "d *= 2; d == 12")
+    check_computed_joint(matcher)
   end
 
   def test_computed_joint

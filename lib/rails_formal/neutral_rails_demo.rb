@@ -382,7 +382,7 @@ module RailsFormal
       spawn_error = nil
       pid = nil
       begin
-        pid = Process.spawn(env, *command, chdir: chdir, in: File::NULL, out: stdout_path, err: stderr_path)
+        pid = Process.spawn(env, *command, unsetenv_others: env.key?("WORKFLOW_ISOLATION"), chdir: chdir, in: File::NULL, out: stdout_path, err: stderr_path)
       rescue SystemCallError => error
         spawn_error = "#{error.class}"
       end
@@ -426,7 +426,7 @@ module RailsFormal
       attr_reader :roots, :workspace, :timeout, :expectations, :expectations_path, :selected_ids
       attr_reader :spec_model, :refinement, :verification_plan_registry, :quint
 
-      def initialize(roots: NeutralRailsDemo.default_roots, workspace:, timeout: 60,
+      def initialize(roots: NeutralRailsDemo.default_roots, workspace:, timeout: 60, real_rails: false,
                      expectations_path: EXPECTATIONS_PATH, selected_ids: [], spec_model: nil,
                      refinement: nil, verification_plan_registry: nil, quint: nil,
                      rule_provenance: nil, rule_id: nil, rule_changed_paths: [], rule_root: nil,
@@ -448,6 +448,7 @@ module RailsFormal
         @rule_now = rule_now
         @rule_expected_commit = rule_expected_commit
 
+        @real_rails = real_rails
         @timeout = timeout
         @workspace = File.expand_path(workspace.to_s)
         ancestor = @workspace
@@ -596,7 +597,8 @@ module RailsFormal
           },
           "assumptions" => [
             "The rails_example pure-Ruby test shim and process-local stores are the executable boundary for the checked-in example in this environment.",
-            "The neutral consumer runs inside an isolated temporary copy with a per-path isolated file-backed transactional database.",
+            (@real_rails ? "The consumer uses Rails, a test actor header and a reset SQLite schema per path." :
+              "The neutral consumer runs inside an isolated temporary copy with a per-path isolated file-backed transactional database."),
             "Network denial is enforced by Ruby socket monkeypatching plus environment deny defaults; it is not an OS firewall.",
             "Source spans bind the selected target files by path, line, symbol, and SHA-256 digest."
           ],
@@ -710,12 +712,22 @@ module RailsFormal
         FileUtils.mkdir_p(isolated)
         FileUtils.mkdir_p(db_dir)
         NeutralRailsDemo.copy_checkout!(root, isolated)
-        database_path = File.join(db_dir, "neutral_demo.json")
+        rack = @real_rails && kind == "neutral_consumer"
+        database_path = rack ? File.join(isolated, "db/neutral_consumer_test.sqlite3") : File.join(db_dir, "neutral_demo.json")
         observations_path = File.join(target_run_root, "observations.json")
         stdout_path = File.join(target_run_root, "stdout.log")
         stderr_path = File.join(target_run_root, "stderr.log")
         env = NeutralRailsDemo.sanitized_environment(target_run_root, isolated, database_path)
         command = [RbConfig.ruby, NeutralRailsDemo::DRIVER_PATH, kind, observations_path]
+        if rack
+          if File.symlink?(File.dirname(database_path)) || File.symlink?(database_path) || File.exist?(database_path)
+            raise InvalidInput, "real Rails requires a fresh isolated SQLite database"
+          end
+          env.delete("DATABASE_URL")
+          env["BUNDLE_GEMFILE"] = File.join(isolated, "Gemfile")
+          env["BUNDLE_FROZEN"] = "true"
+          command << "--real-rails"
+        end
         command_result = NeutralRailsDemo.run_command(
           command, env: env, chdir: isolated,
           stdout_path: stdout_path, stderr_path: stderr_path, timeout: @timeout
@@ -832,7 +844,7 @@ module RailsFormal
               "original_checkout_modified" => mutated,
               "original_tree_sha256_before" => before_tree["tree_sha256"],
               "original_tree_sha256_after" => after_tree["tree_sha256"],
-              "database" => kind == "neutral_consumer" ? "isolated_json_file_transactional_store" : "reset_process_local_fixture_store",
+              "database" => rack ? "isolated_sqlite" : kind == "neutral_consumer" ? "isolated_json_file_transactional_store" : "reset_process_local_fixture_store",
               "database_path" => relative_to_workspace(database_path),
               "network" => "denied_by_default",
               "network_denial_mechanism" => "ruby socket monkeypatch plus DISABLE_NETWORK=1 and loopback proxy (no OS firewall)",

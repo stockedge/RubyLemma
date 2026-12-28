@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "digest"
 require "fileutils"
 require "json"
 require "minitest/autorun"
@@ -11,6 +12,38 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
   FIXTURE = File.join(ROOT, "test/fixtures/ml50/dogfood/ruby")
   PYTHON = ENV.fetch("ML50_DOGFOOD_PYTHON", "python3")
+
+  def consumer_env(consumer)
+    { "BUNDLE_GEMFILE" => File.join(consumer, "Gemfile"), "BUNDLE_FROZEN" => "true" }
+  end
+
+  def test_frozen_consumer_rejects_unlocked_dependency_before_running_policy
+    Dir.mktmpdir("ml50-frozen-consumer-") do |consumer|
+      FileUtils.cp_r("#{FIXTURE}/.", consumer)
+      lock = File.join(consumer, "Gemfile.lock")
+      original = File.binread(lock)
+      assert_equal File.binread(File.join(FIXTURE, "Gemfile.lock")), original
+      assert_match(/^    logger \(1\.7\.0\)\r?$/, original)
+      dependencies = original[/^DEPENDENCIES\r?\n(?:  [^\n]+\n)+/]
+      refute_nil dependencies
+      refute_match(/^  logger\b/, dependencies)
+      env = consumer_env(consumer)
+      command = ["bundle", "exec", "ruby", "run_policy.rb"]
+      out, err, status = Open3.capture3(env, *command, stdin_data: "[[2,375]]", chdir: consumer)
+      assert status.success?, err
+      assert_equal [[2, 375, 1, 1, 40, 415]], JSON.parse(out)
+      assert_equal original, File.binread(lock)
+
+      File.open(File.join(consumer, "Gemfile"), "a") { |file| file.puts "", 'gem "logger", "= 1.7.0"' }
+      out, err, status = Open3.capture3(env, *command, stdin_data: "[[2,375]]", chdir: consumer)
+      refute status.success?
+      assert_empty out
+      assert_includes err, "logger"
+      assert_match(/frozen|deployment/i, err)
+      assert_equal original, File.binread(lock)
+      assert_equal original, File.binread(File.join(FIXTURE, "Gemfile.lock"))
+    end
+  end
 
   def test_clean_temp_consumer_matches_independent_python_oracle_on_the_full_domain
     Dir.mktmpdir("ml50-ruby-consumer-") do |consumer|
@@ -27,7 +60,7 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
       }.each { |input_row, result| assert_equal result, expected_by_input.fetch(input_row) }
 
       input = JSON.generate(expected.map { |row| row.take(2) })
-      env = { "BUNDLE_GEMFILE" => File.join(consumer, "Gemfile") }
+      env = consumer_env(consumer)
       out, err, status = Open3.capture3(env, "bundle", "exec", "ruby", "run_policy.rb",
                                         stdin_data: input, chdir: consumer)
       assert status.success?, err
@@ -52,7 +85,7 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
   def test_clean_temp_consumer_invokes_the_existing_ruby_cli_under_its_lockfile
     Dir.mktmpdir("ml50-ruby-cli-consumer-") do |consumer|
       FileUtils.cp_r("#{FIXTURE}/.", consumer)
-      env = { "BUNDLE_GEMFILE" => File.join(consumer, "Gemfile") }
+      env = consumer_env(consumer)
       out, err, status = Open3.capture3(env, "bundle", "exec", "ruby", File.join(ROOT, "tools/ml50_ruby.rb"),
                                         chdir: ROOT)
       assert status.success?, err
@@ -67,15 +100,20 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
       assert signature_status.success?, signature_err
       assert_empty signatures
       assert_empty signature_err
+      if (output = ENV["ML50_LEAVE_REPORT"])
+        File.open(output, "wbx") { |file| file.write(out) }
+      end
     end
   end
 
   def test_authorization_source_lowers_through_prism_rbs_to_lean_and_matches_oracle
     Dir.mktmpdir("ml50-ruby-ir-consumer-") do |consumer|
       FileUtils.cp_r("#{FIXTURE}/.", consumer)
+      executable = File.join(ROOT, ".lake/build/bin", Gem.win_platform? ? "lean_ruby.exe" : "lean_ruby")
+      compiler_hash = Digest::SHA256.file(executable).hexdigest
       output_path = File.join(consumer, "generated_authorization.lean")
       compile, compile_err, compile_status = Open3.capture3(
-        "lake", "env", "lean_ruby", "compile-ruby",
+        "lake", "env", executable, "compile-ruby",
         "--source", File.join(consumer, "authorization.rb"),
         "--rbs", File.join(consumer, "authorization.rbs"),
         "--level", "1", "--methods", "RubyDogfood::Authorization:allowed?,approved?",
@@ -89,7 +127,7 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
 
       accounting_path = File.join(consumer, "generated_accounting.lean")
       accounting_out, accounting_err, accounting_status = Open3.capture3(
-        "lake", "env", "lean_ruby", "compile-ruby",
+        "lake", "env", executable, "compile-ruby",
         "--source", File.join(consumer, "accounting.rb"),
         "--rbs", File.join(consumer, "accounting.rbs"),
         "--level", "1", "--methods", "RubyDogfood::Accounting:fee,net",
@@ -176,16 +214,152 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
       probe_expected = JSON.parse(probe_oracle_out)
       assert_equal runtime_probes.length, probe_expected.length
 
-      runtime_input = JSON.generate(runtime_probes)
-      env = { "BUNDLE_GEMFILE" => File.join(consumer, "Gemfile") }
+      runtime_input = JSON.generate(expected.map { |row| row.take(2) } + runtime_probes)
+      env = consumer_env(consumer)
       cruby_out, cruby_err, cruby_status = Open3.capture3(
         env, "bundle", "exec", "ruby", "run_policy.rb", stdin_data: runtime_input, chdir: consumer
       )
       assert cruby_status.success?, cruby_err
       assert_empty cruby_err
-      assert_equal probe_expected, JSON.parse(cruby_out)
+      assert_equal expected + probe_expected, JSON.parse(cruby_out)
       assert_equal 4 * 752 + runtime_probes.length, rows.length
       assert_equal expected + probe_expected, rows
+      check_reverse_policy(consumer, rows, executable, compiler_hash)
+    end
+  end
+
+  def check_reverse_policy(consumer, rows, executable, compiler_hash)
+    compile = lambda do |*argv|
+      out, err, status = Open3.capture3({ "LEAN_PATH" => consumer }, *argv, chdir: consumer)
+      assert status.success?, "#{argv.inspect}\n#{out}\n#{err}"
+    end
+    compile.call(executable, "emit-runtime", "--out", "lean_runtime.rb")
+    %w[authorization accounting].each do |name|
+      mod = "generated_#{name}"
+      compile.call("lean", "-o", "#{mod}.olean", "#{mod}.lean")
+      compile.call(executable, "transpile", "--module", mod, "--ruby-module", "Generated#{name.capitalize}",
+                   "--out", "#{mod}.rb")
+    end
+    compile.call(executable, "transpile", "--module", "generated_accounting", "--ruby-module", "Unguarded",
+                 "--no-guards", "--out", "unguarded.rb")
+
+    File.write(File.join(consumer, "reverse.rb"), <<~'RUBY')
+      require "json"
+      require "date"
+      require_relative "accounting"
+      require_relative "generated_authorization"
+      require_relative "generated_accounting"
+      require_relative "unguarded"
+
+      rows = JSON.parse($stdin.read).map do |role, amount|
+        allowed = GeneratedAuthorization.allowed(role, amount)
+        approved = GeneratedAuthorization.approved(role, amount, allowed)
+        fee = GeneratedAccounting.fee(amount)
+        net = GeneratedAccounting.net(amount, approved, fee)
+        abort "expected Boolean decisions" unless [allowed, approved].all? { |v| v.equal?(true) || v.equal?(false) }
+        abort "expected Integer amounts" unless fee.instance_of?(Integer) && net.instance_of?(Integer)
+        [role, amount, allowed ? 1 : 0, approved ? 1 : 0, fee, net]
+      end
+      def observe
+        yield
+      rescue ArgumentError => error
+        error.class.name
+      end
+      guards = [0, nil, "", false, true].map do |value|
+        [RubyDogfood::Accounting.net(10, value, 2), Unguarded.net(10, value, 2),
+         observe { GeneratedAccounting.net(10, value, 2) }]
+      end
+      invalid = [Date.new(2024, 1, 1), "375", 375.0, nil, :fee, Rational(375, 1), Object.new].map do |amount|
+        observe { GeneratedAccounting.fee(amount) }
+      end
+      puts JSON.generate(rows: rows, guards: guards, invalid: invalid)
+    RUBY
+    inputs = JSON.generate(rows.map { |row| row.take(2) })
+    out, err, status = Open3.capture3(consumer_env(consumer), "bundle", "exec", "ruby", "reverse.rb",
+                                      stdin_data: inputs, chdir: consumer)
+    assert status.success?, err
+    result = JSON.parse(out)
+    assert_equal rows, result.fetch("rows")
+    assert_equal [[12, 12, "ArgumentError"], [0, 0, "ArgumentError"], [12, 12, "ArgumentError"],
+                  [0, 0, 0], [12, 12, 12]], result.fetch("guards")
+    assert_equal ["ArgumentError"] * 7, result.fetch("invalid")
+
+    assert_equal compiler_hash, Digest::SHA256.file(executable).hexdigest
+    return unless (output = ENV["ML50_REVERSE_REPORT"])
+
+    files = %w[Gemfile Gemfile.lock authorization.rb authorization.rbs accounting.rb accounting.rbs
+               generated_authorization.lean generated_accounting.lean verified_common_policy.lean
+               generated_authorization.olean generated_accounting.olean lean_runtime.rb
+               generated_authorization.rb generated_accounting.rb unguarded.rb reverse.rb oracle.py]
+    hashes = files.to_h { |name| [name, Digest::SHA256.file(File.join(consumer, name)).hexdigest] }
+    report = result.merge("compiler_sha256" => compiler_hash, "sha256" => hashes, "input_sha256" => Digest::SHA256.hexdigest(inputs),
+                          "runtime_exit" => status.exitstatus, "runtime_stdout_sha256" => Digest::SHA256.hexdigest(out))
+    File.open(output, "wbx") { |file| file.write(JSON.generate(report)) }
+  end
+
+  def test_generated_calendar_matches_date_arithmetic_and_rejects_bad_inputs
+    Dir.mktmpdir("ml50-calendar-") do |consumer|
+      FileUtils.cp_r("#{FIXTURE}/.", consumer)
+      compiler = File.join(ROOT, ".lake/build/bin", Gem.win_platform? ? "lean_ruby.exe" : "lean_ruby")
+      env = consumer_env(consumer).merge("LEAN_PATH" => consumer)
+      run = lambda do |*argv|
+        out, err, status = Open3.capture3(env, *argv, chdir: consumer)
+        assert status.success?, "#{argv.inspect}\n#{out}\n#{err}"
+        out
+      end
+      run.call(compiler, "compile-ruby", "--source", "calendar.rb", "--rbs", "calendar.rbs",
+               "--level", "1", "--methods", "Calendar:shift,retreat", "--out", "Calendar.lean")
+      run.call("lean", "-o", "Calendar.olean", "Calendar.lean")
+      proof = run.call("lean", "CalendarProof.lean")
+      %w[shift_days retreat_days].each do |name|
+        assert_includes proof.lines.map(&:strip), "'Calendar.#{name}' does not depend on any axioms"
+      end
+      %w[retreat_shift shift_retreat].each do |name|
+        assert_includes proof.lines.map(&:strip), "'Calendar.#{name}' depends on axioms: [propext]"
+      end
+      run.call(compiler, "emit-runtime", "--out", "lean_runtime.rb")
+      run.call(compiler, "transpile", "--module", "Calendar", "--ruby-module", "GeneratedCalendar",
+               "--out", "generated_calendar.rb")
+      replay = -> { JSON.parse(run.call("bundle", "exec", "ruby", "run_calendar.rb")) }
+      report = replay.call
+      assert_equal "3.5.1", report.fetch("date_version")
+      assert_equal ["ArgumentError"] * 4, report.fetch("guards")
+      rows = report.fetch("rows")
+      assert_equal 60, rows.size
+      assert_equal 60, rows.map { |row| row.take(3) }.uniq.size
+      rows.each do |row|
+        assert_equal row.slice(4, 2), row.last(2), row.take(3).inspect
+      end
+      boundaries = rows.to_h { |row| [row.take(3), row.fetch(3)] }
+      assert_equal "1582-10-15", boundaries.fetch(["1582-10-04", 1, "shift"])
+      assert_equal "1900-03-01", boundaries.fetch(["1900-02-28", 1, "shift"])
+      assert_equal "2000-02-29", boundaries.fetch(["2000-02-28", 1, "shift"])
+
+      # Corrupt only the emitted Ruby. The original Date oracle stays intact.
+      path = File.join(consumer, "generated_calendar.rb")
+      source = File.binread(path)
+      mutants = {}
+      { "shift" => [" + ", " - "], "retreat" => [" - ", " + "] }.each do |operation, (from, to)|
+        assert_equal 1, source.scan(from).size
+        File.binwrite(path, source.sub(from, to))
+        changed = replay.call.fetch("rows")
+        assert_equal rows.map { |row| row.take(6) }, changed.map { |row| row.take(6) }
+        differences = changed.select { |row| row.slice(4, 2) != row.last(2) }
+        assert_equal 24, differences.size
+        assert_equal rows.select { |row| row[1] != 0 && row[2] == operation }.map { |row| row.take(3) },
+                     differences.map { |row| row.take(3) }
+        mutants[operation] = { sha256: Digest::SHA256.file(path).hexdigest, differences: differences }
+      end
+      File.binwrite(path, source)
+      assert_equal report, replay.call
+      if (output = ENV["ML50_CALENDAR_REPORT"])
+        files = %w[calendar.rb calendar.rbs Calendar.lean Calendar.olean CalendarProof.lean
+                   generated_calendar.rb lean_runtime.rb run_calendar.rb Gemfile Gemfile.lock]
+        hashes = files.to_h { |file| [file, Digest::SHA256.file(File.join(consumer, file)).hexdigest] }
+        evidence = report.merge("mutants" => mutants, "proof" => proof, "sha256" => hashes,
+                                "compiler_sha256" => Digest::SHA256.file(compiler).hexdigest)
+        File.open(output, "wbx") { |file| file.write(JSON.generate(evidence)) }
+      end
     end
   end
 
@@ -196,7 +370,7 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
     ]
     Dir.mktmpdir("ml50-ruby-ir-mutants-") do |consumer|
       FileUtils.cp_r("#{FIXTURE}/.", consumer)
-      env = { "BUNDLE_GEMFILE" => File.join(consumer, "Gemfile") }
+      env = consumer_env(consumer)
       expected_out, expected_err, expected_status = Open3.capture3(PYTHON, "oracle.py", chdir: consumer)
       assert expected_status.success?, expected_err
       expected = JSON.parse(expected_out).to_h { |row| [row.take(2), row.drop(2)] }
@@ -238,27 +412,71 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
 
   def test_threshold_mutants_are_detected_by_the_independent_oracle
     mutations = [
-      ["authorization.rb", "amount <= 250", "amount <= 500"],
-      ["accounting.rb", "amount < 375", "amount < 500"]
+      ["authorization.rb", "amount <= 250", "amount <= 500", [1, 251]],
+      ["accounting.rb", "amount < 375", "amount < 500", [0, 375]]
     ]
     Dir.mktmpdir("ml50-ruby-consumer-mutants-") do |consumer|
       FileUtils.cp_r("#{FIXTURE}/.", consumer)
       oracle_out, oracle_err, oracle_status = Open3.capture3(PYTHON, "oracle.py", chdir: consumer)
       assert oracle_status.success?, oracle_err
       expected = JSON.parse(oracle_out)
-      input = JSON.generate(expected.map { |row| row.take(2) })
-      env = { "BUNDLE_GEMFILE" => File.join(consumer, "Gemfile") }
-
-      mutations.each do |file, before, after|
-        path = File.join(consumer, file)
-        source = File.read(path)
-        assert_equal 1, source.scan(before).length
-        File.write(path, source.sub(before, after))
+      domain = (0..3).to_a.product((0..751).to_a)
+      assert_equal domain, expected.map { |row| row.take(2) }
+      oracle = domain.zip(expected).to_h
+      env = consumer_env(consumer)
+      run = lambda do |inputs|
         out, err, status = Open3.capture3(env, "bundle", "exec", "ruby", "run_policy.rb",
-                                          stdin_data: input, chdir: consumer)
+                                         stdin_data: JSON.generate(inputs), chdir: consumer)
         assert status.success?, err
-        refute_equal expected, JSON.parse(out), "mutant #{file}: #{before} -> #{after} survived"
-        File.write(path, source)
+        rows = JSON.parse(out)
+        assert_equal inputs, rows.map { |row| row.take(2) }
+        rows
+      end
+
+      # Random batch order and duplicate calls must not affect any decision.
+      seed = 125
+      random = Random.new(seed)
+      calls = Array.new(4096) { [random.rand(4), random.rand(752)] }
+      assert_operator calls.uniq.size, :<, calls.size
+      observations = run.call(calls)
+      assert_equal calls.map { |pair| oracle.fetch(pair) }, observations
+      assert_equal expected, run.call(domain)
+      hashes = %w[Gemfile Gemfile.lock oracle.py run_policy.rb accounting.rb authorization.rb].to_h do |file|
+        [file, Digest::SHA256.file(File.join(consumer, file)).hexdigest]
+      end
+      report = { seed: seed, source_sha256: hashes, generated: observations, mutants: [] }
+
+      mutations.each do |file, before, after, minimum|
+        path = File.join(consumer, file)
+        source = File.binread(path)
+        assert_equal 1, source.scan(before).length
+        File.binwrite(path, source.sub(before, after))
+        actual = run.call(domain)
+        refute_equal expected, actual, "mutant #{file}: #{before} -> #{after} survived"
+        differences = domain.zip(actual).reject { |pair, row| row == oracle.fetch(pair) }
+        assert_equal minimum, differences.map(&:first).min
+        # Check the entire changed domain, including net on rejected payments.
+        predicted = expected.map do |role, amount, allowed, approved, fee, net|
+          if file == "authorization.rb" && role == 1 && (251..500).cover?(amount)
+            [role, amount, allowed, 1, fee, amount + fee]
+          elsif file == "accounting.rb" && (375..499).cover?(amount)
+            [role, amount, allowed, approved, fee + 2, approved == 1 ? net + 2 : 0]
+          else
+            [role, amount, allowed, approved, fee, net]
+          end
+        end
+        assert_equal predicted, actual
+        replay = run.call([minimum]).fetch(0)
+        assert_equal differences.first.last, replay
+        refute_equal oracle.fetch(minimum), replay
+        report[:mutants] << { file: file, before: before, after: after, sha256: Digest::SHA256.file(path).hexdigest,
+                              changed_rows: differences.size, minimum: minimum, expected: oracle.fetch(minimum),
+                              observed: replay, full_output_sha256: Digest::SHA256.hexdigest(JSON.generate(actual)) }
+        File.binwrite(path, source)
+        assert_equal [oracle.fetch(minimum)], run.call([minimum])
+      end
+      if (output = ENV["ML50_RUBY_MUTANT_REPORT"])
+        File.open(output, "wbx") { |io| io.write(JSON.generate(report)) }
       end
     end
   end
@@ -266,7 +484,7 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
   def test_consumer_rejects_non_integer_inputs
     Dir.mktmpdir("ml50-ruby-consumer-negative-") do |consumer|
       FileUtils.cp_r("#{FIXTURE}/.", consumer)
-      env = { "BUNDLE_GEMFILE" => File.join(consumer, "Gemfile") }
+      env = consumer_env(consumer)
       out, err, status = Open3.capture3(env, "bundle", "exec", "ruby", "run_policy.rb",
                                         stdin_data: JSON.generate([[1, "375"]]), chdir: consumer)
       refute status.success?
@@ -276,11 +494,14 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
   end
 
   def test_existing_leave_profile_is_not_mistaken_for_the_common_policy
-    env = { "BUNDLE_GEMFILE" => File.join(FIXTURE, "Gemfile") }
     command = ["bundle", "exec", "ruby", "-rjson", "-r", File.join(ROOT, "import_examples/paid_leave.rb"), "-r",
                File.join(ROOT, "test/fixtures/ml50/ruby125/leave.rb"), "-r", "date", "-e",
                'a=Date.new(2024,1,1); p=Employee.new; q=LeaveQuote.quote(p,true,1,0,a,a,375); puts JSON.generate([q[0],q[1],q[4],q[1]==1 ? 375+q[4] : 0])']
-    out, err, status = Open3.capture3(env, *command, chdir: ROOT)
+    out, err, status = Dir.mktmpdir("ml50-legacy-consumer-") do |consumer|
+      FileUtils.cp_r("#{FIXTURE}/.", consumer)
+      env = consumer_env(consumer)
+      Open3.capture3(env, *command, chdir: ROOT)
+    end
     assert status.success?, err
     actual = JSON.parse(out)
     common = [1, 0, 40, 0]

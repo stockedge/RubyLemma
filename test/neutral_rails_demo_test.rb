@@ -119,12 +119,19 @@ class NeutralRailsDemoTest < Minitest::Test
   end
 
   def test_workspace_alias_cannot_create_nested_directories_in_a_target
-    skip "requires symlinks" if Gem.win_platform?
-
     with_temp_dir do |dir|
       consumer = copy_consumer(dir)
       link = File.join(dir, "alias")
-      File.symlink(consumer, link)
+      if Gem.win_platform?
+        # A junction exercises realpath resolution without the symlink privilege.
+        env = { "RF_ALIAS" => link, "RF_TARGET" => consumer }
+        command = "New-Item -ItemType Junction -Path $env:RF_ALIAS -Target $env:RF_TARGET -ErrorAction Stop"
+        _, stderr, status = Open3.capture3(env, "powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command)
+        assert status.success?, stderr
+      else
+        File.symlink(consumer, link)
+      end
+      assert File.identical?(link, consumer)
       assert_raises(D::PolicyViolation) do
         D::Runner.new(roots: { "neutral_consumer" => consumer }, workspace: File.join(link, "new", "run"))
       end
@@ -199,6 +206,16 @@ class NeutralRailsDemoTest < Minitest::Test
           assert_kind_of Hash, path.fetch("observed")
           assert_equal false, path.dig("observed", "network_attempted"), path.fetch("id")
           refute_empty path.fetch("source_spans")
+          approval_conditions = {
+            "consumer_cross_tenant_approve_deny" => "actor.tenant_key == request.tenant_key",
+            "consumer_self_approve_deny" => 'actor.role == "manager"'
+          }
+          if (condition = approval_conditions[path.fetch("id")])
+            assert path.fetch("source_spans").any? { |span|
+              span.fetch("path") == "app/verified/approval_authorization.rb" &&
+                span.fetch("line_text").include?(condition)
+            }, "approval evidence must point to the approval predicate for #{path.fetch('id')}"
+          end
           path.fetch("source_spans").each do |span|
             assert_equal "resolved", span.fetch("status"), "#{kind}/#{path['id']}/#{span['symbol']}"
             file = File.join(expected_roots.fetch(kind), span.fetch("path"))
@@ -343,6 +360,62 @@ class NeutralRailsDemoTest < Minitest::Test
       assert_equal before, D.tree_state(consumer)
       refute File.exist?(trap_marker)
       assert_empty Dir.glob(File.join(selected_workspace, "runs", "**", "executed.marker"))
+    end
+  end
+
+  def test_real_rails_links_sqlite_observations_to_map_and_detects_cross_tenant_write
+    with_temp_dir do |parent|
+      consumer = copy_consumer(parent)
+      policy = File.join(consumer, "app/verified/approval_authorization.rb")
+      %w[original mutated].each do |variant|
+        if variant == "mutated"
+          File.write(policy, File.read(policy).sub("actor.tenant_key == request.tenant_key", "true"))
+        end
+        before = D.tree_state(consumer)
+        workspace = File.join(parent, variant)
+        stdout, stderr, status = run_cli("--workspace", workspace, "--consumer", consumer,
+                                         "--allow-execution", "--real-rails")
+        assert_equal variant == "original" ? 0 : 1, status.exitstatus, "#{stderr} #{stdout[0, 500]}"
+        assert_equal before, D.tree_state(consumer)
+        report = JSON.parse(stdout)
+        target = report.fetch("targets").fetch("neutral_consumer")
+        runtime = target.dig("execution", "runtime")
+        assert_equal "isolated_sqlite", runtime.fetch("database_engine")
+        assert_match(/\A8\./, runtime.fetch("rails_version"))
+        assert runtime.dig("network_probe", "blocked")
+        assert_equal 0, runtime.fetch("network_attempts_after_probe")
+        artifact = target.dig("artifacts", "observations")
+        file = File.join(workspace, artifact.fetch("path"))
+        assert_equal Digest::SHA256.file(file).hexdigest, artifact.fetch("sha256")
+        observations = json(file).fetch("paths").to_h { |row| [row.fetch("path_id"), row] }
+        assert_equal 11, target.fetch("paths").length
+        target.fetch("paths").each do |path|
+          assert_equal observations.fetch(path.fetch("id")), path.fetch("observed")
+          assert_equal report.dig("spec_map", "map_sha256"), path.dig("spec_map_binding", "spec_map_sha256")
+          assert_equal "not_proved", path.dig("spec_map_binding", "proof_status")
+          refute_empty path.dig("spec_map_binding", "unresolved_unknown_ids")
+          missing = path.fetch("source_spans").reject { |span| span["status"] == "resolved" }
+          if variant == "mutated" && path["id"] == "consumer_cross_tenant_approve_deny"
+            assert_equal [["tenant isolation condition", "pattern_not_found"]],
+                         missing.map { |span| span.values_at("symbol", "reason") }
+          else
+            assert_empty missing
+          end
+        end
+        if variant == "original"
+          assert_equal "passed", report.fetch("status")
+          assert_empty report.fetch("counterexamples")
+        else
+          assert_equal "counterexample_found", report.fetch("status")
+          row = target.fetch("paths").find { |path| path["id"] == "consumer_cross_tenant_approve_deny" }
+          assert_equal 403, row.dig("expected", "http_status")
+          assert_equal 200, row.dig("observed", "http_status")
+          assert_equal 1, row.dig("observed", "db_delta", "audit_events", "inserted")
+          assert_includes row.fetch("source_spans").map { |span| span["sha256"] }, Digest::SHA256.file(policy).hexdigest
+          assert_equal report.fetch("counterexamples"), json(File.join(workspace, "counterexamples.json"))
+          assert_includes report.fetch("counterexamples").map { |item| item["path_id"] }, row.fetch("id")
+        end
+      end
     end
   end
 

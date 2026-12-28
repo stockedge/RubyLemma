@@ -11,6 +11,7 @@ module VerificationPortfolioCLI
   def run(argv)
     command = argv.shift
     case command
+    when "request-run" then request_run(argv)
     when "plan" then plan(argv)
     when "ci" then ci(argv)
     when "pbt" then pbt(argv)
@@ -21,7 +22,7 @@ module VerificationPortfolioCLI
     when "mutants" then mutants(argv)
     when "cohort" then cohort(argv)
     else
-      warn "Usage: verification_portfolio.rb {plan|ci|pbt|regress|oracles|exploration|mutate|mutants|cohort} [options]"
+      warn "Usage: verification_portfolio.rb {request-run|plan|ci|pbt|regress|oracles|exploration|mutate|mutants|cohort} [options]"
       2
     end
   rescue OptionParser::ParseError, ArgumentError, KeyError, JSON::ParserError => error
@@ -58,6 +59,23 @@ module VerificationPortfolioCLI
   def write(path, value)
     File.write(path, JSON.pretty_generate(value) + "\n") if path
     puts JSON.pretty_generate(value) unless path
+  end
+
+  def request_run(argv)
+    output = nil
+    OptionParser.new { |opts| opts.on("--output PATH") { |value| output = value } }.parse!(argv)
+    raise ArgumentError, "request-run takes only --output PATH" unless argv.empty?
+
+    require_relative "../lib/rails_formal/request_portfolio"
+    portfolio = RailsFormal::VerificationPortfolio
+    root = File.expand_path("..", __dir__)
+    registry = portfolio.run_request_portfolio
+    report = portfolio.verification_plan(registry, root: root)
+    write(output, report)
+    report.dig("ci", "strict_exit_code")
+  rescue Timeout::Error, SystemCallError => error
+    warn "request-run incomplete: #{error.message}"
+    2
   end
 
   def plan(argv)

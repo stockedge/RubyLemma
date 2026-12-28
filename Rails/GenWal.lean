@@ -11,7 +11,28 @@ def execute (s : State) : Tx → State
   | [] => s
   | (k,d) :: rest => execute (write s k d) rest
 
-def total (keys : List Nat) (s : State) := (keys.map s).sum
+class TotalKey (alpha : Type) where
+  slot : alpha -> Nat
+  coefficient : alpha -> Int
+
+instance : TotalKey Nat where
+  slot := id
+  coefficient := fun _ => 1
+
+instance : TotalKey (Prod Nat Int) where
+  slot := Prod.fst
+  coefficient := Prod.snd
+
+def total {alpha : Type} [TotalKey alpha] (keys : List alpha) (s : State) :=
+  (keys.map (fun k => TotalKey.coefficient k * s (TotalKey.slot k))).sum
+
+theorem total_unit_weights (keys : List Nat) (s : State) :
+    total (keys.map (fun k => (k, (1 : Int)))) s = total keys s ∧
+    total keys s = (keys.map s).sum := by
+  change ((keys.map (fun k => (k, (1 : Int)))).map (fun p => p.2 * s p.1)).sum =
+    (keys.map (fun k => (1 : Int) * s k)).sum ∧
+    (keys.map (fun k => (1 : Int) * s k)).sum = (keys.map s).sum
+  simp [List.map_map, Function.comp_def]
 
 theorem linear (s : State) (tx : Tx) (j : Nat) :
     execute s tx j = s j + execute (fun _ => 0) tx j := by
@@ -22,13 +43,13 @@ theorem linear (s : State) (tx : Tx) (j : Nat) :
     rw [execute, execute, ih (write s k d), ih (write (fun _ => 0) k d)]
     simp [write, Int.add_assoc]
 
-theorem total_change (keys : List Nat) (s : State) (tx : Tx) :
+theorem total_change {alpha : Type} [TotalKey alpha] (keys : List alpha) (s : State) (tx : Tx) :
     total keys (execute s tx) = total keys s + total keys (execute (fun _ => 0) tx) := by
   induction keys with
   | nil => simp [total]
   | cons j rest ih =>
     simp only [total, List.map_cons, List.sum_cons] at ih ⊢
-    rw [linear s tx j, ih]
+    rw [linear s tx (TotalKey.slot j), Int.mul_add, ih]
     omega
 
 def commit (current snapshot : Nat) (s : State) (tx : Tx) : Option State :=
@@ -39,7 +60,7 @@ theorem stale_retry (v : Nat) (s : State) (a b : Tx) :
     commit (v+1) (v+1) (execute s a) b = some (execute (execute s a) b) := by
   simp [commit]
 
-theorem both_commits (keys : List Nat) (s : State) (a b : Tx)
+theorem both_commits {alpha : Type} [TotalKey alpha] (keys : List alpha) (s : State) (a b : Tx)
     (ha : total keys (execute (fun _ => 0) a) = 0)
     (hb : total keys (execute (fun _ => 0) b) = 0) :
     total keys (execute s a) = total keys s ∧
@@ -52,7 +73,7 @@ def history (s : State) : List Tx → List State
   | [] => [s]
   | tx :: txs => s :: history (execute s tx) txs
 
-theorem all_commits (keys : List Nat) (s : State) (txs : List Tx)
+theorem all_commits {alpha : Type} [TotalKey alpha] (keys : List alpha) (s : State) (txs : List Tx)
     (balanced : ∀ tx ∈ txs, total keys (execute (fun _ => 0) tx) = 0) :
     ∀ state ∈ history s txs, total keys state = total keys s := by
   induction txs generalizing s with
@@ -71,11 +92,11 @@ def finish (s : State) : List Tx → State
   | tx :: rest => finish (execute s tx) rest
 
 def delta (k : Nat) (tx : Tx) := execute (fun _ => 0) tx k
-def sumBy (f : Tx → Int) : List Tx → Int
+def sumBy {α : Type} (f : α → Int) : List α → Int
   | [] => 0
   | tx :: rest => f tx + sumBy f rest
 
-theorem sum_perm (f : Tx → Int) {xs ys : List Tx} (p : xs.Perm ys) :
+theorem sum_perm {α : Type} (f : α → Int) {xs ys : List α} (p : xs.Perm ys) :
     sumBy f xs = sumBy f ys := by
   induction p with
   | nil => rfl
@@ -129,7 +150,7 @@ theorem guarded_retry (v : Nat) (old now : State) (test : State → Bool) (tx : 
     commit (v+1) (v+1) now (selectTx test tx now) = some (guarded test tx now) := by
   simp [commit, guarded]
 
-theorem guarded_total (keys : List Nat) (test : State → Bool) (tx : Tx)
+theorem guarded_total {alpha : Type} [TotalKey alpha] (keys : List alpha) (test : State → Bool) (tx : Tx)
     (h : total keys (execute (fun _ => 0) tx) = 0) (s : State) :
     total keys (guarded test tx s) = total keys s := by
   unfold guarded selectTx
@@ -177,11 +198,95 @@ def runPlan : Plan → State → State × List Bool
     let x := if b then runPlan yes s else runPlan no s
     (x.1, b :: x.2)
 
-def balancedPlan (keys : List Nat) : Plan → Bool
+/- Extremes are combined before allowing a whole transaction to be skipped. -/
+def planLow (k : Nat) : Plan → Int
+  | .batch tx => delta k tx
+  | .seq a b => planLow k a + planLow k b
+  | .branch _ a b => min (planLow k a) (planLow k b)
+
+def planHigh (k : Nat) : Plan → Int
+  | .batch tx => delta k tx
+  | .seq a b => planHigh k a + planHigh k b
+  | .branch _ a b => max (planHigh k a) (planHigh k b)
+
+theorem plan_range (k : Nat) (p : Plan) (s : State) :
+    s k + planLow k p ≤ (runPlan p s).1 k ∧
+    (runPlan p s).1 k ≤ s k + planHigh k p := by
+  induction p generalizing s with
+  | batch tx =>
+    simp only [planLow, planHigh, runPlan, delta]
+    rw [linear s tx k]
+    omega
+  | seq a b ha hb =>
+    have h := ha s
+    have g := hb (runPlan a s).1
+    simp only [planLow, planHigh, runPlan]
+    omega
+  | branch test a b ha hb =>
+    have h := ha s
+    have g := hb s
+    cases e : test s <;> simp [planLow, planHigh, runPlan, e] <;> omega
+
+def runPlans (s : State) : List Plan → State
+  | [] => s
+  | p :: ps => runPlans (runPlan p s).1 ps
+
+def loss (k : Nat) (p : Plan) := min 0 (planLow k p)
+def gain (k : Nat) (p : Plan) := max 0 (planHigh k p)
+
+theorem plan_prefix_range (k : Nat) (s : State) (pre post : List Plan) :
+    s k + sumBy (loss k) (pre ++ post) ≤ runPlans s pre k ∧
+    runPlans s pre k ≤ s k + sumBy (gain k) (pre ++ post) := by
+  induction pre generalizing s with
+  | nil =>
+    induction post with
+    | nil => simp [runPlans, sumBy]
+    | cons p ps ih =>
+      simp only [List.nil_append, runPlans, sumBy, loss, gain] at ih ⊢
+      omega
+  | cons p ps ih =>
+    have h := plan_range k p s
+    have g := ih (runPlan p s).1
+    simp only [List.cons_append, sumBy, loss, gain, runPlans]
+    omega
+
+theorem any_plan_order (s : State) (ps : List Plan) (k : Nat) (lo hi : Int)
+    (lower : lo ≤ s k + sumBy (loss k) ps)
+    (upper : s k + sumBy (gain k) ps ≤ hi)
+    (pre post : List Plan) (h : ps.Perm (pre ++ post)) :
+    lo ≤ runPlans s pre k ∧ runPlans s pre k ≤ hi := by
+  rw [sum_perm _ h] at lower upper
+  have bounds := plan_prefix_range k s pre post
+  omega
+
+theorem property_plan_schedule (s : State) (ps : List Plan) (P : State → Prop)
+    (start : P s) (step : ∀ p ∈ ps, ∀ x, P x → P (runPlan p x).1)
+    (pre : List Plan) (allowed : ∀ p ∈ pre, p ∈ ps) : P (runPlans s pre) := by
+  induction pre generalizing s with
+  | nil => exact start
+  | cons p rest ih =>
+    exact ih _ (step p (allowed p (by simp)) s start)
+      (fun a ha => allowed a (List.mem_cons_of_mem _ ha))
+
+theorem property_plan_order (s : State) (ps : List Plan) (P : State → Prop)
+    (start : P s) (step : ∀ p ∈ ps, ∀ x, P x → P (runPlan p x).1)
+    (pre post : List Plan) (h : ps.Perm (pre ++ post)) : P (runPlans s pre) :=
+  property_plan_schedule s ps P start step pre
+    (fun p hp => h.mem_iff.mpr (List.mem_append_left _ hp))
+
+theorem invariant_plan_order (s : State) (ps : List Plan) (k : Nat) (lo hi : Int)
+    (start : lo ≤ s k ∧ s k ≤ hi)
+    (step : ∀ p ∈ ps, ∀ x : State, lo ≤ x k ∧ x k ≤ hi →
+      lo ≤ (runPlan p x).1 k ∧ (runPlan p x).1 k ≤ hi)
+    (pre post : List Plan) (h : ps.Perm (pre ++ post)) :
+    lo ≤ runPlans s pre k ∧ runPlans s pre k ≤ hi := by
+  exact property_plan_order s ps (fun x => lo ≤ x k ∧ x k ≤ hi) start step pre post h
+
+def balancedPlan {alpha : Type} [TotalKey alpha] (keys : List alpha) : Plan → Bool
   | .batch tx => decide (total keys (execute (fun _ => 0) tx) = 0)
   | .seq a b | .branch _ a b => balancedPlan keys a && balancedPlan keys b
 
-theorem plan_preserves (keys : List Nat) (p : Plan) (ok : balancedPlan keys p = true)
+theorem plan_preserves {alpha : Type} [TotalKey alpha] (keys : List alpha) (p : Plan) (ok : balancedPlan keys p = true)
     (s : State) : total keys (runPlan p s).1 = total keys s := by
   induction p generalizing s with
   | batch tx =>
@@ -194,9 +299,24 @@ theorem plan_preserves (keys : List Nat) (p : Plan) (ok : balancedPlan keys p = 
     simp only [balancedPlan, Bool.and_eq_true] at ok
     cases h : test s <;> simp [runPlan, h, hy ok.1, hn ok.2]
 
+theorem total_plan_schedule {α : Type} [TotalKey α] (keys : List α)
+    (s : State) (ps : List Plan) (ok : ps.all (balancedPlan keys) = true)
+    (pre : List Plan) (allowed : ∀ p ∈ pre, p ∈ ps) :
+    total keys (runPlans s pre) = total keys s := by
+  apply property_plan_schedule s ps (fun x => total keys x = total keys s) rfl _ pre allowed
+  intro p hp x hx
+  exact (plan_preserves keys p (List.all_eq_true.mp ok p hp) x).trans hx
+
+/-- Balanced plans preserve the weighted total at every permutation prefix. -/
+theorem total_plan_order {α : Type} [TotalKey α] (keys : List α)
+    (s : State) (ps : List Plan) (ok : ps.all (balancedPlan keys) = true)
+    (pre post : List Plan) (h : ps.Perm (pre ++ post)) :
+    total keys (runPlans s pre) = total keys s :=
+  total_plan_schedule keys s ps ok pre (fun p hp => h.mem_iff.mpr (List.mem_append_left _ hp))
+
 /-- Every prefix of any schedule drawn from the approved actions preserves
     the total, including repeated requests and guard rejections. -/
-theorem schedule_preserves (keys : List Nat) (actions : List (State → State × List Bool))
+theorem schedule_preserves {alpha : Type} [TotalKey alpha] (keys : List alpha) (actions : List (State → State × List Bool))
     (safe : ∀ f ∈ actions, ∀ s, total keys (f s).1 = total keys s)
     (schedule : List (State → State × List Bool)) (allowed : ∀ f ∈ schedule, f ∈ actions)
     (n : Nat) (s : State) :
@@ -239,6 +359,130 @@ theorem writes_correct (p : Plan) (s : State) :
   | seq a b ha hb => simp only [writes, execute_append, ha, hb, runPlan]
   | branch test yes no hy hn =>
     cases h : test s <;> simp [writes, runPlan, h, hy, hn]
+
+/- Include the empty prefix and every intermediate SQL update. -/
+def batchPeaks (k : Nat) : Tx → Int × Int
+  | [] => (0,0)
+  | (j,d) :: rest =>
+    let change := if k = j then d else 0
+    let r := batchPeaks k rest
+    (min 0 (change + r.1), max 0 (change + r.2))
+
+theorem batch_peaks (k : Nat) (tx : Tx) (s : State) (n : Nat) :
+    s k + (batchPeaks k tx).1 ≤ execute s (tx.take n) k ∧
+    execute s (tx.take n) k ≤ s k + (batchPeaks k tx).2 := by
+  induction tx generalizing n s with
+  | nil => simp [batchPeaks, execute]
+  | cons pair rest ih =>
+    obtain ⟨j,d⟩ := pair
+    cases n with
+    | zero => simp [batchPeaks, execute] <;> omega
+    | succ n =>
+      have h := ih (write s j d) n
+      simp only [List.take_succ_cons, execute, batchPeaks, write] at h ⊢
+      omega
+
+def planPeaks (k : Nat) : Plan → Int × Int
+  | .batch tx => batchPeaks k tx
+  | .seq a b =>
+    let x := planPeaks k a
+    let y := planPeaks k b
+    (min x.1 (planLow k a + y.1), max x.2 (planHigh k a + y.2))
+  | .branch _ a b =>
+    let x := planPeaks k a
+    let y := planPeaks k b
+    (min x.1 y.1, max x.2 y.2)
+
+theorem plan_peaks (k : Nat) (p : Plan) (s : State) (n : Nat) :
+    s k + (planPeaks k p).1 ≤ execute s ((writes p s).take n) k ∧
+    execute s ((writes p s).take n) k ≤ s k + (planPeaks k p).2 := by
+  induction p generalizing s n with
+  | batch tx => exact batch_peaks k tx s n
+  | branch test a b ha hb =>
+    have x := ha s n
+    have y := hb s n
+    cases e : test s <;> simp [writes, planPeaks, e] <;> omega
+  | seq a b ha hb =>
+    simp only [writes, planPeaks]
+    by_cases h : n ≤ (writes a s).length
+    · rw [List.take_append_of_le_length h]
+      have x := ha s n
+      omega
+    · rw [List.take_append, List.take_of_length_le (Nat.le_of_not_ge h),
+          execute_append, writes_correct]
+      have x := plan_range k a s
+      have y := hb (runPlan a s).1 (n - (writes a s).length)
+      omega
+
+def fitsInt64 (s : State) (ps : List Plan) (k : Nat) : Bool :=
+  let low := s k + sumBy (loss k) ps
+  let high := s k + sumBy (gain k) ps
+  ps.all fun p => decide
+    (-(2^63 : Int) ≤ low - loss k p + (planPeaks k p).1 ∧
+      high - gain k p + (planPeaks k p).2 < (2^63 : Int))
+
+theorem any_order_int64 (s : State) (ps : List Plan) (k : Nat)
+    (ok : fitsInt64 s ps k = true) (pre post : List Plan) (p : Plan)
+    (h : ps.Perm (pre ++ p :: post)) (n : Nat) :
+    let before := runPlans s pre
+    let value := execute before ((writes p before).take n) k
+    (-(2^63 : Int)) ≤ value ∧ value < (2^63 : Int) := by
+  have perm := h.trans List.perm_middle
+  have member : p ∈ ps := perm.mem_iff.mpr (by simp)
+  unfold fitsInt64 at ok
+  have limits := of_decide_eq_true (List.all_eq_true.mp ok p member)
+  rw [sum_perm _ perm, sum_perm (gain k) perm, sumBy, sumBy] at limits
+  have initial := plan_prefix_range k s pre post
+  have peak := plan_peaks k p (runPlans s pre) n
+  dsimp only
+  omega
+
+def signed64 (v : Int) : Prop := -(2^63 : Int) ≤ v ∧ v < (2^63 : Int)
+
+theorem runPlans_snoc (s : State) (xs : List Plan) (p : Plan) :
+    runPlans s (xs ++ [p]) = (runPlan p (runPlans s xs)).1 := by
+  induction xs generalizing s with
+  | nil => rfl
+  | cons a rest ih => exact ih (runPlan a s).1
+
+/- A guard can use both the possible preceding commits and the fact that
+   previous writes stayed in range. Establish that fact by prefix induction. -/
+theorem guarded_order_int64 (s : State) (ps : List Plan) (k : Nat)
+    (initial : signed64 (s k))
+    (step : ∀ p ∈ ps, ∀ x : State, signed64 (x k) →
+      s k + sumBy (loss k) ps - loss k p ≤ x k →
+      x k ≤ s k + sumBy (gain k) ps - gain k p →
+      ∀ n, signed64 (execute x ((writes p x).take n) k))
+    (pre post : List Plan) (p : Plan)
+    (h : ps.Perm (pre ++ p :: post)) (n : Nat) :
+    let x := runPlans s pre
+    signed64 (execute x ((writes p x).take n) k) := by
+  have advance : ∀ (xs ys : List Plan) (q : Plan), ps.Perm (xs ++ q :: ys) →
+      signed64 (runPlans s xs k) → ∀ m,
+      signed64 (execute (runPlans s xs) ((writes q (runPlans s xs)).take m) k) := by
+    intro xs ys q order safe
+    have perm := order.trans List.perm_middle
+    have bounds := plan_prefix_range k s xs ys
+    apply step q (perm.mem_iff.mpr (by simp)) _ safe
+    · rw [sum_perm _ perm, sumBy]
+      omega
+    · rw [sum_perm _ perm, sumBy]
+      omega
+  have prior : ∀ (rev rest : List Plan), ps.Perm (rev.reverse ++ rest) →
+      signed64 (runPlans s rev.reverse k) := by
+    intro rev
+    induction rev with
+    | nil => exact fun _ _ => initial
+    | cons a tail ih =>
+      intro rest order
+      rw [List.reverse_cons, List.append_assoc, List.singleton_append] at order
+      have ok := advance tail.reverse rest a order (ih _ order)
+        (writes a (runPlans s tail.reverse)).length
+      rw [List.take_length, writes_correct] at ok
+      rw [List.reverse_cons, runPlans_snoc]
+      exact ok
+  apply advance pre post p h _ n
+  simpa using prior pre.reverse (p :: post) (by simpa using h)
 
 -- Only a commit publishes the private state in this transaction model.
 def publish (committed : Bool) (base pending : State) := if committed then pending else base
@@ -497,5 +741,103 @@ theorem retry_converges (f : Nat → Attempt)
   intro e he
   apply (hn t ht).2
   exact List.mem_reverse.mpr (List.mem_map.mpr ⟨e, he, rfl⟩)
+
+-- Move the selected pending revision to the front without reordering the rest.
+def prioritize (queue : List Nat) (rank : Nat) : List Nat :=
+  let i := rank % queue.length
+  match queue.drop i with
+  | [] => queue
+  | v :: tail => v :: (queue.take i ++ tail)
+
+theorem prioritize_perm (queue : List Nat) (rank : Nat) :
+    queue.Perm (prioritize queue rank) := by
+  unfold prioritize
+  dsimp only
+  split
+  · exact List.Perm.refl _
+  · rename_i v tail h
+    have e := List.take_append_drop (rank % queue.length) queue
+    rw [h] at e
+    have perm := List.perm_middle (l₁ := queue.take (rank % queue.length)) (a := v) (l₂ := tail)
+    rw [e] at perm
+    exact perm
+
+abbrev RankedAttempt := Nat × Attempt
+
+def tickAt (q : Transit) (a : RankedAttempt) : Transit :=
+  let next := tick (prioritize q.1 a.1, q.2) a.2
+  (if a.2 = .ok then next.1 else q.1, next.2)
+
+theorem ranked_length (q : Transit) (xs : List RankedAttempt) :
+    (xs.foldl tickAt q).1.length = q.1.length - (xs.map Prod.snd).count .ok := by
+  induction xs generalizing q with
+  | nil => simp
+  | cons a rest ih =>
+    rw [List.foldl_cons, ih]
+    have step := retry_length (prioritize q.1 a.1, q.2) [a.2]
+    simp only [List.foldl_cons, List.foldl_nil, ← (prioritize_perm q.1 a.1).length_eq] at step
+    rcases a with ⟨r,act⟩
+    cases act <;> simp [tickAt] at step ⊢ <;> omega
+
+theorem ranked_keeps (v : Nat) (q : Transit) (xs : List RankedAttempt)
+    (h : v ∈ q.1 ∨ v ∈ q.2) :
+    v ∈ (xs.foldl tickAt q).1 ∨ v ∈ (xs.foldl tickAt q).2 := by
+  induction xs generalizing q with
+  | nil => exact h
+  | cons a rest ih =>
+    apply ih
+    have perm := (prioritize_perm q.1 a.1).mem_iff (a := v)
+    have step := retry_keeps v (prioritize q.1 a.1, q.2) [a.2] (h.imp_left perm.mp)
+    simp only [List.foldl_cons, List.foldl_nil] at step
+    unfold tickAt
+    dsimp only
+    split
+    · exact step
+    · rcases step with hv | hv
+      · left
+        apply perm.mpr
+        cases ha : a.2 <;> cases he : prioritize q.1 a.1 <;> simp_all [tick]
+      · exact Or.inr hv
+
+theorem ranked_converges (s : State) (log : List Change) (xs : List RankedAttempt)
+    (enough : log.length ≤ (xs.map Prod.snd).count .ok) :
+    let q := xs.foldl tickAt ((log.map Prod.fst).reverse, [])
+    q.1 = [] ∧ replayDelta s q.2 log =
+      (finish s (log.map fun e => e.2.1), log.length, (log.filter fun e => e.2.2).length) := by
+  intro q
+  have done : q.1 = [] := by
+    apply List.eq_nil_of_length_eq_zero
+    unfold q
+    rw [ranked_length]
+    simpa using Nat.sub_eq_zero_of_le enough
+  refine ⟨done, replay_complete s _ log ?_⟩
+  intro e he
+  have h : e.1 ∈ q.1 ∨ e.1 ∈ q.2 :=
+    ranked_keeps e.1 _ xs (.inl (List.mem_reverse.mpr (List.mem_map.mpr ⟨e,he,rfl⟩)))
+  simpa [done] using h
+
+def rankedUntil (rank : Nat → Nat) (f : Nat → Attempt) : Nat → List RankedAttempt
+  | 0 => []
+  | n+1 => rankedUntil rank f n ++ [(rank n, f n)]
+
+theorem ranked_outcomes (rank : Nat → Nat) (f : Nat → Attempt) (n : Nat) :
+    (rankedUntil rank f n).map Prod.snd = attemptsUntil f n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [rankedUntil, attemptsUntil, ih]
+
+theorem ranked_eventually (rank : Nat → Nat) (f : Nat → Attempt)
+    (fair : ∀ n, ∃ m ≥ n, f m = .ok) (s : State) (log : List Change) :
+    ∃ n, ∀ t ≥ n,
+      let q := (rankedUntil rank f t).foldl tickAt ((log.map Prod.fst).reverse, [])
+      q.1 = [] ∧ replayDelta s q.2 log =
+        (finish s (log.map fun e => e.2.1), log.length, (log.filter fun e => e.2.2).length) := by
+  obtain ⟨n, hn⟩ := retry_eventually f fair (log.map Prod.fst).reverse
+  refine ⟨n, fun t ht => ranked_converges s log _ ?_⟩
+  rw [ranked_outcomes]
+  have h := congrArg List.length (hn t ht).1
+  rw [retry_length] at h
+  simp at h
+  omega
 
 end GenWal

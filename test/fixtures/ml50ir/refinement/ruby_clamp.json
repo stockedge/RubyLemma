@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "refine-ruby-clamp",
+  "lean_module": "ML50IR.Refinement",
+  "lean_program": "ML50IR.Refinement.clamp",
+  "target": "ruby",
+  "args": [42],
+  "arg_types": ["int"],
+  "result_type": "int",
+  "preconditions": [
+    { "kind": "range", "var": "x", "lo": 0, "hi": 100 }
+  ],
+  "guards": [
+    { "kind": "range", "var": "x", "lo": 0, "hi": 100 }
+  ],
+  "expected_stdout": "10",
+  "theorems": [
+    "ML50IR.Refinement.readback_compile",
+    "ML50IR.Refinement.compile_sound"
+  ],
+  "source_sha256": {
+    "ML50IR/Refinement.lean": "cd161b9e987743ac5ca5e96cd77c458ab0a71b48412c13d9a6c9240cc8b162fb"
+  },
+  "prop_erased": false
+}

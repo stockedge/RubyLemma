@@ -392,59 +392,62 @@ private def lowerFVarRef (fvarId : FVarId) : LowerM CoreToRuby.Expr := do
   | some v => return lowerVarExpr v
   | none => throwError s!"unbound LCNF variable `{fvarId.name}`"
 
-private partial def collectFreeFVarsInCode
+private def collectFreeFVarsInCode
     (bound : Std.HashSet FVarId) (localFuns : Std.HashMap FVarId LoweredFun)
-    (code : Code .pure) : Std.HashSet FVarId :=
-  let addArg (boundVars : Std.HashSet FVarId) (acc : Std.HashSet FVarId) (a : Arg .pure) : Std.HashSet FVarId :=
-    match a with
-    | .fvar fvarId =>
-      if boundVars.contains fvarId then acc
-      else if localFuns.contains fvarId then acc
-      else acc.insert fvarId
-    | _ => acc
-  let addArgs (boundVars : Std.HashSet FVarId) (acc : Std.HashSet FVarId) (args : Array (Arg .pure)) : Std.HashSet FVarId :=
-    args.foldl (addArg boundVars) acc
-  match code with
-  | .return fvarId =>
-    if bound.contains fvarId then {} else ({} : Std.HashSet FVarId).insert fvarId
-  | .unreach _ => {}
-  | .jmp fvarId args =>
-    let acc := addArgs bound {} args
-    match localFuns[fvarId]? with
-    | some localFun =>
-      localFun.capturedFVars.foldl (fun fvars capturedFVar => if bound.contains capturedFVar then fvars else fvars.insert capturedFVar) acc
-    | none => if bound.contains fvarId then acc else acc.insert fvarId
-  | .let decl continuation =>
-    let boundAfterLet := bound.insert decl.fvarId
-    let rhsFvs : Std.HashSet FVarId :=
-      match decl.value with
-      | .lit _ | .erased => {}
-      | .proj _ _ fvarId => if bound.contains fvarId then {} else ({} : Std.HashSet FVarId).insert fvarId
-      | .const _ _ args => addArgs bound {} args
-      | .fvar fvarId args =>
-        let fvars := addArgs bound {} args
-        match localFuns[fvarId]? with
-        | some localFun =>
-          localFun.capturedFVars.foldl (fun acc capturedFVar => if bound.contains capturedFVar then acc else acc.insert capturedFVar) fvars
-        | none => if bound.contains fvarId then fvars else fvars.insert fvarId
-    let contFvs := collectFreeFVarsInCode boundAfterLet localFuns continuation
-    rhsFvs.fold (fun acc x => acc.insert x) contFvs
-  | .fun funDecl continuation | .jp funDecl continuation =>
-    let bInner := funDecl.params.foldl (fun (fvars : Std.HashSet FVarId) (param : Param .pure) => fvars.insert param.fvarId) bound
-    let innerFvs := collectFreeFVarsInCode bInner localFuns funDecl.value
-    let bOuter := bound.insert funDecl.fvarId
-    let outerFvs := collectFreeFVarsInCode bOuter localFuns continuation
-    innerFvs.fold (fun (acc : Std.HashSet FVarId) x => acc.insert x) outerFvs
-  | .cases casesNode =>
-    let init := if bound.contains casesNode.discr then {} else ({} : Std.HashSet FVarId).insert casesNode.discr
-    casesNode.alts.foldl (init := init) fun (acc : Std.HashSet FVarId) alt =>
-      let fvs :=
-        match alt with
-        | .alt _ params altBody =>
-          let boundWithAltParams := params.foldl (fun (fvars : Std.HashSet FVarId) (param : Param .pure) => fvars.insert param.fvarId) bound
-          collectFreeFVarsInCode boundWithAltParams localFuns altBody
-        | .default altBody => collectFreeFVarsInCode bound localFuns altBody
-      fvs.fold (fun (fvars : Std.HashSet FVarId) x => fvars.insert x) acc
+    (code : Code .pure) (maxDepth : Nat := 4096) : Std.HashSet FVarId :=
+  match maxDepth with
+  | 0 => {}
+  | depth + 1 =>
+    let addArg (boundVars : Std.HashSet FVarId) (acc : Std.HashSet FVarId) (a : Arg .pure) : Std.HashSet FVarId :=
+      match a with
+      | .fvar fvarId =>
+        if boundVars.contains fvarId then acc
+        else if localFuns.contains fvarId then acc
+        else acc.insert fvarId
+      | _ => acc
+    let addArgs (boundVars : Std.HashSet FVarId) (acc : Std.HashSet FVarId) (args : Array (Arg .pure)) : Std.HashSet FVarId :=
+      args.foldl (addArg boundVars) acc
+    match code with
+    | .return fvarId =>
+      if bound.contains fvarId then {} else ({} : Std.HashSet FVarId).insert fvarId
+    | .unreach _ => {}
+    | .jmp fvarId args =>
+      let acc := addArgs bound {} args
+      match localFuns[fvarId]? with
+      | some localFun =>
+        localFun.capturedFVars.foldl (fun fvars capturedFVar => if bound.contains capturedFVar then fvars else fvars.insert capturedFVar) acc
+      | none => if bound.contains fvarId then acc else acc.insert fvarId
+    | .let decl continuation =>
+      let boundAfterLet := bound.insert decl.fvarId
+      let rhsFvs : Std.HashSet FVarId :=
+        match decl.value with
+        | .lit _ | .erased => {}
+        | .proj _ _ fvarId => if bound.contains fvarId then {} else ({} : Std.HashSet FVarId).insert fvarId
+        | .const _ _ args => addArgs bound {} args
+        | .fvar fvarId args =>
+          let fvars := addArgs bound {} args
+          match localFuns[fvarId]? with
+          | some localFun =>
+            localFun.capturedFVars.foldl (fun acc capturedFVar => if bound.contains capturedFVar then acc else acc.insert capturedFVar) fvars
+          | none => if bound.contains fvarId then fvars else fvars.insert fvarId
+      let contFvs := collectFreeFVarsInCode boundAfterLet localFuns continuation depth
+      rhsFvs.fold (fun acc x => acc.insert x) contFvs
+    | .fun funDecl continuation | .jp funDecl continuation =>
+      let bInner := funDecl.params.foldl (fun (fvars : Std.HashSet FVarId) (param : Param .pure) => fvars.insert param.fvarId) bound
+      let innerFvs := collectFreeFVarsInCode bInner localFuns funDecl.value depth
+      let bOuter := bound.insert funDecl.fvarId
+      let outerFvs := collectFreeFVarsInCode bOuter localFuns continuation depth
+      innerFvs.fold (fun (acc : Std.HashSet FVarId) x => acc.insert x) outerFvs
+    | .cases casesNode =>
+      let init := if bound.contains casesNode.discr then {} else ({} : Std.HashSet FVarId).insert casesNode.discr
+      casesNode.alts.foldl (init := init) fun (acc : Std.HashSet FVarId) alt =>
+        let fvs :=
+          match alt with
+          | .alt _ params altBody =>
+            let boundWithAltParams := params.foldl (fun (fvars : Std.HashSet FVarId) (param : Param .pure) => fvars.insert param.fvarId) bound
+            collectFreeFVarsInCode boundWithAltParams localFuns altBody depth
+          | .default altBody => collectFreeFVarsInCode bound localFuns altBody depth
+        fvs.fold (fun (fvars : Std.HashSet FVarId) x => fvars.insert x) acc
 
 def lowerLit (literal : LitValue) : CoreToRuby.Lit :=
   match literal with
@@ -763,29 +766,35 @@ private def lowerLetValue (letValue : LetValue .pure) : LowerM CoreToRuby.Expr :
 /-- Next free helper name for a lifted join point / local function of `parent`.
 Why: a user definition may already be called `<parent>__local_<n>`; reusing that name would
 silently merge two different declarations. -/
-private partial def nextLocalName (env : Environment) (parent : Name) (index : Nat) :
-    Nat × String :=
-  let suffix := s!"__local_{index}"
-  let candidate := match parent with
-    | .str namespacePrefix stem => Name.str namespacePrefix (stem ++ suffix)
-    | _ => Name.str parent suffix
-  if (env.find? candidate).isSome then nextLocalName env parent (index + 1)
-  else (index, candidate.toString)
+private def nextLocalName (env : Environment) (parent : Name) (index : Nat)
+    (fuel : Nat := 10000) : Except String (Nat × String) :=
+  match fuel with
+  | 0 => .error s!"failed to allocate fresh local helper name for `{parent}` after exhausting search budget"
+  | rem + 1 =>
+    let suffix := s!"__local_{index}"
+    let candidate := match parent with
+      | .str namespacePrefix stem => Name.str namespacePrefix (stem ++ suffix)
+      | _ => Name.str parent suffix
+    if (env.find? candidate).isSome then nextLocalName env parent (index + 1) rem
+    else .ok (index, candidate.toString)
 
-mutual
-  partial def lowerCode (parentFn : Name) (code : Code .pure) : LowerM CoreToRuby.Expr := do
+def lowerCode (parentFn : Name) (code : Code .pure) (maxDepth : Nat := 4096) :
+    LowerM CoreToRuby.Expr := do
+  match maxDepth with
+  | 0 => throwError s!"LCNF lowering depth limit exceeded while lowering `{parentFn}`"
+  | depth + 1 =>
     match code with
     | .return fvarId => lowerFVarRef fvarId
     | .unreach _ => return .unreach
     | .let decl continuation =>
       if voidOrErased decl.type then
         markErased decl.fvarId
-        lowerCode parentFn continuation
+        lowerCode parentFn continuation depth
       else
         recordFVarInduct decl.fvarId decl.type
         let rhs ← lowerLetValue decl.value
         let vname ← allocVar decl.fvarId decl.binderName decl.type
-        let body ← lowerCode parentFn continuation
+        let body ← lowerCode parentFn continuation depth
         return lowerLetExpr vname rhs body
     | .jp funDecl continuation | .fun funDecl continuation =>
       -- Why: Core has no closures or join points. Each one becomes a top-level helper that takes
@@ -802,7 +811,10 @@ mutual
             | throwError s!"captured variable `{nm}` has no recorded type"
           capVars := capVars.push (nm, ← lowerTyOrThrow env capturedType)
           capFVars := capFVars.push fvarId
-      let (idx, helperName) := nextLocalName env parentFn (lowerState.localCounter + 1)
+      let (idx, helperName) ←
+        match nextLocalName env parentFn (lowerState.localCounter + 1) with
+        | .ok res => pure res
+        | .error msg => throwError msg
       modify fun (state : LowerState) =>
         { state with
           localCounter := idx
@@ -816,7 +828,7 @@ mutual
           recordFVarInduct param.fvarId param.type
           let pName ← allocVar param.fvarId param.binderName param.type
           funParams := funParams.push ⟨pName, ← lowerTyOrThrow env param.type⟩
-      let funBody ← lowerCode parentFn funDecl.value
+      let funBody ← lowerCode parentFn funDecl.value depth
       let rTy ← lowerTyOrThrow env (peelArrowN funDecl.type funDecl.params.size)
       let helperDecl : CoreToRuby.Decl :=
         { name := helperName
@@ -824,7 +836,7 @@ mutual
           retTy := rTy
           body := funBody }
       modify fun (state : LowerState) => { state with extraDecls := state.extraDecls.push helperDecl }
-      lowerCode parentFn continuation
+      lowerCode parentFn continuation depth
     | .jmp fnFv args =>
       let lowerState : LowerState ← get
       match lowerState.localFuns[fnFv]? with
@@ -854,12 +866,11 @@ mutual
               recordFVarInduct param.fvarId param.type
           for param in runtimeCaseParams params do
             binders := binders.push (← allocVar param.fvarId param.binderName param.type)
-          let armBody ← lowerCode parentFn altBody
+          let armBody ← lowerCode parentFn altBody depth
           arms := arms.push ⟨ctorName.toString, binders.toList, armBody⟩
         | .default altBody =>
-          defaultArm? := some (← lowerCode parentFn altBody)
+          defaultArm? := some (← lowerCode parentFn altBody depth)
       return .cases discr arms.toList defaultArm?
-end
 
 /-- Rejects everything the lowering queue can reach that is not an ordinary computable definition. -/
 private def checkLowerable (env : Environment) (fnName : Name) : CoreM Unit := do

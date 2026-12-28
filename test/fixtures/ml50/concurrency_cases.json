@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "kind": "ml50_concurrency_cases",
+  "cases": [
+    {
+      "name": "lost_update",
+      "expected_classification": "property_violation",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_concurrency_program",
+        "name": "lost_update",
+        "memory_model": "sc",
+        "ordering": "no_reordering",
+        "variables": { "x": 0 },
+        "locks": {},
+        "threads": {
+          "t1": [
+            { "op": "read", "var": "x", "reg": "a" },
+            { "op": "local", "reg": "a", "expr": { "add": [{ "reg": "a" }, { "literal": 1 }] } },
+            { "op": "write", "var": "x", "expr": { "reg": "a" } }
+          ],
+          "t2": [
+            { "op": "read", "var": "x", "reg": "b" },
+            { "op": "local", "reg": "b", "expr": { "add": [{ "reg": "b" }, { "literal": 1 }] } },
+            { "op": "write", "var": "x", "expr": { "reg": "b" } }
+          ]
+        },
+        "property": { "kind": "final_equals", "var": "x", "value": 2 }
+      }
+    },
+    {
+      "name": "mutex_protected",
+      "expected_classification": "safe_bounded",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_concurrency_program",
+        "name": "mutex_protected",
+        "memory_model": "sc",
+        "ordering": "no_reordering",
+        "variables": { "x": 0 },
+        "locks": {},
+        "threads": {
+          "t1": [
+            { "op": "lock", "name": "db" },
+            { "op": "read", "var": "x", "reg": "a" },
+            { "op": "local", "reg": "a", "expr": { "add": [{ "reg": "a" }, { "literal": 1 }] } },
+            { "op": "write", "var": "x", "expr": { "reg": "a" } },
+            { "op": "unlock", "name": "db" }
+          ],
+          "t2": [
+            { "op": "lock", "name": "db" },
+            { "op": "read", "var": "x", "reg": "b" },
+            { "op": "local", "reg": "b", "expr": { "add": [{ "reg": "b" }, { "literal": 1 }] } },
+            { "op": "write", "var": "x", "expr": { "reg": "b" } },
+            { "op": "unlock", "name": "db" }
+          ]
+        },
+        "property": { "kind": "final_equals", "var": "x", "value": 2 }
+      }
+    },
+    {
+      "name": "opposite_order_deadlock",
+      "expected_classification": "deadlock",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_concurrency_program",
+        "name": "opposite_order_deadlock",
+        "memory_model": "sc",
+        "variables": {},
+        "locks": {},
+        "threads": {
+          "t1": [
+            { "op": "lock", "name": "account" },
+            { "op": "lock", "name": "request" },
+            { "op": "unlock", "name": "request" },
+            { "op": "unlock", "name": "account" }
+          ],
+          "t2": [
+            { "op": "lock", "name": "request" },
+            { "op": "lock", "name": "account" },
+            { "op": "unlock", "name": "account" },
+            { "op": "unlock", "name": "request" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "ordering_assumption_violation",
+      "expected_classification": "property_violation",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_concurrency_program",
+        "name": "ordering_assumption_violation",
+        "memory_model": "sc",
+        "ordering": "writer_before_reader_assumed",
+        "variables": { "flag": 0, "observed": 0 },
+        "locks": {},
+        "threads": {
+          "writer": [
+            { "op": "write", "var": "flag", "expr": { "literal": 1 } }
+          ],
+          "reader": [
+            { "op": "read", "var": "flag", "reg": "seen" },
+            { "op": "write", "var": "observed", "expr": { "reg": "seen" } }
+          ]
+        },
+        "property": { "kind": "final_equals", "var": "observed", "value": 1 }
+      }
+    },
+    {
+      "name": "relaxed_memory_unknown",
+      "expected_classification": "unknown",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_concurrency_program",
+        "name": "relaxed_memory_unknown",
+        "memory_model": "relaxed",
+        "variables": { "x": 0 },
+        "locks": {},
+        "threads": {
+          "t1": [{ "op": "write", "var": "x", "expr": { "literal": 1 } }],
+          "t2": [{ "op": "read", "var": "x", "reg": "a" }]
+        }
+      }
+    },
+    {
+      "name": "empty_threads",
+      "expected_classification": "empty_domain",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_concurrency_program",
+        "name": "empty_threads",
+        "memory_model": "sc",
+        "variables": {},
+        "locks": {},
+        "threads": {}
+      }
+    }
+  ]
+}

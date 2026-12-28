@@ -56,7 +56,7 @@ module RailsFormal
         if Branch === b
           balanced_steps?(b.yes,slots) && balanced_steps?(b.no,slots)
         else
-          batch.sum { |k,d| slots.include?(k) ? d : 0 }.zero?
+          batch.sum { |k,d| slots.fetch(k,0) * d }.zero?
         end
       end
     end
@@ -81,10 +81,10 @@ module RailsFormal
         @checks.each_with_index do |(slots,_),j|
           next unless balanced_steps?(ops,slots)
           code << <<~LEAN
-            theorem planSum#{i}_#{j} (s : State) : total #{slots.inspect} (act#{i} s).1 = total #{slots.inspect} s := by
+            theorem planSum#{i}_#{j} (s : State) : total #{lean_keys(slots)} (act#{i} s).1 = total #{lean_keys(slots)} s := by
               unfold act#{i}
               split
-              next => exact plan_preserves #{slots.inspect} plan#{i} (by decide +kernel) s
+              next => exact plan_preserves #{lean_keys(slots)} plan#{i} (by decide +kernel) s
               next => rfl
           LEAN
         end

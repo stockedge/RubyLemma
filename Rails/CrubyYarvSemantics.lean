@@ -56,7 +56,55 @@ instance : BEq YarvVal := ⟨yarvValBeq⟩
 @[simp] theorem yarvVal_nilVal_beq :
     (YarvVal.nilVal == YarvVal.nilVal) = true := rfl
 
+inductive ArrayTest where
+  | anyTrue | allTrue | noneTrue | oneTrue
+  deriving BEq, Repr, Inhabited
+
+inductive ArrayCmp where
+  | lt | le | gt | ge | eq | neq
+  deriving BEq, Repr, Inhabited
+
+def ArrayCmp.apply (cmp : ArrayCmp) (bound value : YarvVal) : Option YarvVal :=
+  match value, bound with
+  | .int x, .int y => some (.bool (match cmp with
+    | .lt => decide (x < y)
+    | .le => decide (x ≤ y)
+    | .gt => decide (x > y)
+    | .ge => decide (x ≥ y)
+    | .eq => decide (x = y)
+    | .neq => decide (x ≠ y)))
+  | _, _ => none
+
+inductive ArrayOp where
+  | plus | minus | mult
+  deriving BEq, Repr, Inhabited
+
+inductive ArrayBound where
+  | element
+  | bin (op : ArrayOp) (lhs rhs : ArrayBound)
+  | localSlot (idx : Nat)
+  | literal (n : Int)
+  deriving BEq, Repr, Inhabited
+
+def ArrayBound.read (bound : ArrayBound) (env : Nat → YarvVal) (item : YarvVal) : YarvVal :=
+  match bound with
+  | .element => item
+  | .bin op lhs rhs =>
+    match lhs.read env item, rhs.read env item with
+    | .int x, .int y => .int (match op with
+      | .plus => x + y
+      | .minus => x - y
+      | .mult => x * y)
+    | _, _ => .nilVal
+  | .localSlot idx => env idx
+  | .literal n => .int n
+
+def ArrayCmp.test (cmp : ArrayCmp) (lhs rhs : ArrayBound)
+    (env : Nat → YarvVal) (item : YarvVal) : Option YarvVal :=
+  cmp.apply (rhs.read env item) (lhs.read env item)
+
 inductive YarvInstr where
+  | raiseLiteral (message : List Nat)
   | putobject (v : YarvVal)
   | getlocal (idx : Nat)
   | setlocal (idx : Nat)
@@ -64,6 +112,7 @@ inductive YarvInstr where
   | opt_minus
   | opt_mult
   | opt_div
+  | opt_mod
   | opt_lt
   | opt_le
   | opt_gt
@@ -73,11 +122,17 @@ inductive YarvInstr where
   | opt_not
   | newarray (n : Nat)
   | opt_length
+  | opt_empty_p
+  | arrayInclude (count : Nat)
+  | arrayMember
+  | arrayTest (kind : ArrayTest)
+  | arrayCompare (kind : ArrayTest) (cmp : ArrayCmp) (lhs rhs : ArrayBound)
+  | literalInclude (values : List YarvVal)
   | opt_aref
   | branchunless (target : Nat)
   | branchif (target : Nat)
   | jump (target : Nat)
-  | pop
+  | dup | pop
   | leave
   deriving BEq, Repr, Inhabited
 
@@ -94,12 +149,103 @@ def isTruthy : YarvVal → Bool
   | .bool false => false
   | _ => true
 
+def ArrayTest.eval (kind : ArrayTest) (xs : List YarvVal) : Bool :=
+  match kind with
+  | .anyTrue => xs.any isTruthy
+  | .allTrue => xs.all isTruthy
+  | .noneTrue => !(xs.any isTruthy)
+  | .oneTrue => decide (xs.countP isTruthy = 1)
+
+def ArrayTest.advance (kind : ArrayTest) (hit : Bool) : Sum Bool ArrayTest :=
+  match kind, hit with
+  | .anyTrue, true => .inl true
+  | .allTrue, false | .noneTrue, true => .inl false
+  | .oneTrue, true => .inr .noneTrue
+  | _, _ => .inr kind
+
+-- Count the failing call too. A decisive result never evaluates the tail.
+def ArrayTest.scan (kind : ArrayTest) (f : YarvVal → Option YarvVal) :
+    List YarvVal → Option Bool × Nat
+  | [] => (some (kind.eval []), 0)
+  | x :: xs =>
+    match f x with
+    | none => (none, 1)
+    | some y =>
+      match kind.advance (isTruthy y) with
+      | .inl b => (some b, 1)
+      | .inr k =>
+        let r := k.scan f xs
+        (r.1, r.2 + 1)
+
+private theorem count_zero_any (xs : List YarvVal) :
+    decide (xs.countP isTruthy = 0) = !(xs.any isTruthy) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    cases h : isTruthy x <;> simp [List.any, h] at ih ⊢
+    exact ih
+
+theorem ArrayTest.eval_cons (kind : ArrayTest) (y : YarvVal) (ys : List YarvVal) :
+    kind.eval (y :: ys) = (match kind.advance (isTruthy y) with
+      | .inl b => b
+      | .inr k => k.eval ys) := by
+  cases kind <;> cases h : isTruthy y <;>
+    simp [ArrayTest.advance, ArrayTest.eval, h, List.any, List.all]
+  simpa using count_zero_any ys
+
+theorem ArrayTest.scan_agrees (kind : ArrayTest) (f : YarvVal → Option YarvVal)
+    (xs ys : List YarvVal) (h : xs.mapM f = some ys) :
+    (kind.scan f xs).1 = some (kind.eval ys) := by
+  induction xs generalizing kind ys with
+  | nil =>
+    simp at h
+    subst ys
+    rfl
+  | cons x xs ih =>
+    cases hx : f x <;> cases ht : xs.mapM f <;> simp [List.mapM_cons, hx, ht] at h
+    subst ys
+    rw [ArrayTest.scan, hx, ArrayTest.eval_cons]
+    simp only
+    split <;> simp [ih _ _ ht]
+
+theorem ArrayTest.scan_bound (kind : ArrayTest) (f : YarvVal → Option YarvVal)
+    (xs : List YarvVal) : (kind.scan f xs).2 ≤ xs.length := by
+  induction xs generalizing kind with
+  | nil => exact Nat.le_refl 0
+  | cons x xs ih =>
+    rw [ArrayTest.scan, List.length_cons]
+    split
+    · exact Nat.succ_le_succ (Nat.zero_le _)
+    · split
+      · exact Nat.succ_le_succ (Nat.zero_le _)
+      · exact Nat.succ_le_succ (ih _)
+
+-- Once evaluation has stopped inside a prefix, no extension can change
+-- the outcome or the number of block invocations, even if it would fail.
+theorem ArrayTest.scan_stopped (kind : ArrayTest) (f : YarvVal → Option YarvVal)
+    (xs tail : List YarvVal) (h : (kind.scan f xs).2 < xs.length) :
+    kind.scan f (xs ++ tail) = kind.scan f xs := by
+  induction xs generalizing kind with
+  | nil => simp at h
+  | cons x xs ih =>
+    rw [List.cons_append, ArrayTest.scan, ArrayTest.scan]
+    rw [ArrayTest.scan, List.length_cons] at h
+    cases hx : f x with
+    | none => simp
+    | some y =>
+      cases ha : kind.advance (isTruthy y) with
+      | inl b => simp [ha]
+      | inr k =>
+        simp [hx, ha] at h
+        simp [ha, ih k h]
+
 def updateLocal (locals : Nat → YarvVal) (idx : Nat) (v : YarvVal) : Nat → YarvVal :=
   fun i => if i == idx then v else locals i
 
 def evalYarvStep (instr : YarvInstr) (pc : Nat) (stack : List YarvVal)
     (locals : Nat → YarvVal) : Sum YarvOutcome (Nat × List YarvVal × (Nat → YarvVal)) :=
   match instr with
+  | .raiseLiteral _ => .inl (.raised "RuntimeError")
   | .putobject v => .inr (pc + 1, v :: stack, locals)
   | .getlocal idx => .inr (pc + 1, locals idx :: stack, locals)
   | .setlocal idx =>
@@ -125,6 +271,12 @@ def evalYarvStep (instr : YarvInstr) (pc : Nat) (stack : List YarvVal)
       if b == 0 then .inl (.raised "ZeroDivisionError")
       else .inr (pc + 1, .int (Int.fdiv a b) :: rest, locals)
     | _ => .inl (.typeError "opt_div_type_error")
+  | .opt_mod =>
+    match stack with
+    | .int b :: .int a :: rest =>
+      if b == 0 then .inl (.raised "ZeroDivisionError")
+      else .inr (pc + 1, .int (Int.fmod a b) :: rest, locals)
+    | _ => .inl (.typeError "opt_mod_type_error")
   | .newarray n =>
     if stack.length < n then
       .inl (.typeError "newarray_underflow")
@@ -132,6 +284,37 @@ def evalYarvStep (instr : YarvInstr) (pc : Nat) (stack : List YarvVal)
       let elems := (stack.take n).reverse
       let rest := stack.drop n
       .inr (pc + 1, .arr elems :: rest, locals)
+  | .arrayCompare kind cmp lhs rhs =>
+    match stack with
+    | .arr xs :: rest =>
+      match (kind.scan (cmp.test lhs rhs locals) xs).1 with
+      | some b => .inr (pc+1, .bool b :: rest, locals)
+      | none => .inl (.typeError "array_comparison")
+    | _ => .inl (.typeError "array_test_receiver")
+  | .arrayTest kind =>
+    match stack with
+    | .arr xs :: rest => .inr (pc+1, .bool (kind.eval xs) :: rest, locals)
+    | _ => .inl (.typeError "array_test_receiver")
+  | .arrayMember =>
+    match stack with
+    | needle :: .arr xs :: rest => .inr (pc+1, .bool (xs.any (fun x => x == needle)) :: rest, locals)
+    | _ => .inl (.typeError "array_include_receiver")
+  | .arrayInclude count =>
+    match stack with
+    | needle :: args =>
+      if count ≤ args.length then
+        .inr (pc + 1, .bool ((args.take count).reverse.any (fun x => x == needle)) :: args.drop count, locals)
+      else .inl (.typeError "array_include_underflow")
+    | [] => .inl (.typeError "array_include_underflow")
+  | .literalInclude values =>
+    match stack with
+    | needle :: rest => .inr (pc + 1, .bool (values.any (fun x => x == needle)) :: rest, locals)
+    | [] => .inl (.typeError "literal_include_underflow")
+  | .opt_empty_p =>
+    match stack with
+    | .arr xs :: rest => .inr (pc + 1, .bool xs.isEmpty :: rest, locals)
+    | .str s :: rest => .inr (pc + 1, .bool s.isEmpty :: rest, locals)
+    | _ => .inl (.typeError "opt_empty_p_type_error")
   | .opt_length =>
     match stack with
     | .str s :: rest => .inr (pc + 1, .int (Int.ofNat s.length) :: rest, locals)
@@ -186,6 +369,10 @@ def evalYarvStep (instr : YarvInstr) (pc : Nat) (stack : List YarvVal)
       if isTruthy v then .inr (target, rest, locals) else .inr (pc + 1, rest, locals)
     | [] => .inl (.typeError "branchif_underflow")
   | .jump target => .inr (target, stack, locals)
+  | .dup =>
+    match stack with
+    | v :: rest => .inr (pc + 1, v :: v :: rest, locals)
+    | [] => .inl (.typeError "dup_underflow")
   | .pop =>
     match stack with
     | _ :: rest => .inr (pc + 1, rest, locals)
@@ -251,6 +438,7 @@ theorem evalYarvStep_locals_eq_of_ne_setlocal (instr : YarvInstr) (pc pc' : Nat)
     (hstep : evalYarvStep instr pc stack locals = .inr (pc', stack', locals')) :
     locals' = locals := by
   cases instr with
+  | raiseLiteral _ => simp [evalYarvStep] at hstep
   | setlocal idx => exact absurd rfl (hne idx)
   | putobject _ | getlocal _ | jump _ =>
     simp [evalYarvStep] at hstep
@@ -275,7 +463,7 @@ theorem evalYarvStep_locals_eq_of_ne_setlocal (instr : YarvInstr) (pc pc' : Nat)
           cases a <;> simp [evalYarvStep] at hstep
           exact hstep.2.2.symm
       | bool _ | arr _ | nilVal => simp [evalYarvStep] at hstep
-  | opt_div =>
+  | opt_div | opt_mod =>
     cases stack with
     | nil => simp [evalYarvStep] at hstep
     | cons b rest1 =>
@@ -307,7 +495,33 @@ theorem evalYarvStep_locals_eq_of_ne_setlocal (instr : YarvInstr) (pc pc' : Nat)
     simp only [evalYarvStep] at hstep
     split at hstep <;> simp at hstep
     exact hstep.2.2.symm
-  | opt_length =>
+  | arrayMember =>
+    cases stack with
+    | nil => simp [evalYarvStep] at hstep
+    | cons needle args =>
+      cases args with
+      | nil => simp [evalYarvStep] at hstep
+      | cons a rest =>
+        cases a <;> simp [evalYarvStep] at hstep
+        exact hstep.2.2.symm
+  | arrayInclude n =>
+    cases stack with
+    | nil => simp [evalYarvStep] at hstep
+    | cons needle args =>
+      simp only [evalYarvStep] at hstep
+      split at hstep <;> simp at hstep
+      exact hstep.2.2.symm
+  | literalInclude xs =>
+    cases stack <;> simp [evalYarvStep] at hstep
+    exact hstep.2.2.symm
+  | arrayCompare kind cmp lhs rhs =>
+    cases stack with
+    | nil => simp [evalYarvStep] at hstep
+    | cons a rest =>
+      cases a <;> simp [evalYarvStep] at hstep
+      split at hstep <;> simp at hstep
+      exact hstep.2.2.symm
+  | opt_length | opt_empty_p | arrayTest _ =>
     cases stack with
     | nil => simp [evalYarvStep] at hstep
     | cons a rest =>
@@ -339,7 +553,7 @@ theorem evalYarvStep_locals_eq_of_ne_setlocal (instr : YarvInstr) (pc pc' : Nat)
       | cons a rest2 =>
         simp [evalYarvStep] at hstep
         exact hstep.2.2.symm
-  | opt_not | pop =>
+  | opt_not | dup | pop =>
     cases stack with
     | nil => simp [evalYarvStep] at hstep
     | cons a rest =>
@@ -360,6 +574,7 @@ theorem evalYarvStep_preserves_envAgrees (staticLocals : Nat → Option YarvVal)
     (hstep : evalYarvStep instr pc stack dynLocals = .inr (pc', stack', dynLocals')) :
     envAgrees staticLocals dynLocals' := by
   cases instr with
+  | raiseLiteral _ => simp [evalYarvStep] at hstep
   | setlocal idx =>
     cases stack with
     | nil => simp [evalYarvStep] at hstep
@@ -375,9 +590,10 @@ theorem evalYarvStep_preserves_envAgrees (staticLocals : Nat → Option YarvVal)
         cases hsu
       simp [updateLocal, beq_iff_eq, hne]
       exact hagree i u hsu
-  | putobject _ | getlocal _ | opt_plus | opt_minus | opt_mult | opt_div | opt_lt | opt_le
-  | opt_gt | opt_ge | opt_eq | opt_neq | opt_not | newarray _ | opt_length | opt_aref
-  | branchunless _ | branchif _ | jump _ | pop | leave =>
+  | putobject _ | getlocal _ | opt_plus | opt_minus | opt_mult | opt_div | opt_mod | opt_lt | opt_le
+  | arrayInclude _ | literalInclude _ | arrayMember | arrayTest _ | arrayCompare _ _ _ _
+  | opt_gt | opt_ge | opt_eq | opt_neq | opt_not | newarray _ | opt_length | opt_empty_p | opt_aref
+  | branchunless _ | branchif _ | jump _ | dup | pop | leave =>
     have hloc := evalYarvStep_locals_eq_of_ne_setlocal _ pc pc' stack stack' dynLocals dynLocals'
       (fun _ h => by cases h) hstep
     rw [hloc]
@@ -442,6 +658,8 @@ inductive HighExpr where
   | add (a b : HighExpr)
   | sub (a b : HighExpr)
   | mul (a b : HighExpr)
+  | floorDiv (a b : HighExpr)
+  | floorMod (a b : HighExpr)
   | lt (a b : HighExpr)
   | le (a b : HighExpr)
   | eq (a b : HighExpr)
@@ -473,6 +691,14 @@ def evalHighExpr (env : Nat → YarvVal) : HighExpr → Option YarvVal
   | .mul a b =>
     match evalHighExpr env a, evalHighExpr env b with
     | some (.int x), some (.int y) => some (.int (x * y))
+    | _, _ => none
+  | .floorDiv a b =>
+    match evalHighExpr env a, evalHighExpr env b with
+    | some (.int x), some (.int y) => if y == 0 then none else some (.int (Int.fdiv x y))
+    | _, _ => none
+  | .floorMod a b =>
+    match evalHighExpr env a, evalHighExpr env b with
+    | some (.int x), some (.int y) => if y == 0 then none else some (.int (Int.fmod x y))
     | _, _ => none
   | .lt a b =>
     match evalHighExpr env a, evalHighExpr env b with
@@ -537,6 +763,8 @@ def compileHighExpr : HighExpr → List YarvInstr
   | .var idx => [.getlocal idx]
   | .add a b => compileHighExpr a ++ compileHighExpr b ++ [.opt_plus]
   | .sub a b => compileHighExpr a ++ compileHighExpr b ++ [.opt_minus]
+  | .floorDiv a b => compileHighExpr a ++ compileHighExpr b ++ [.opt_div]
+  | .floorMod a b => compileHighExpr a ++ compileHighExpr b ++ [.opt_mod]
   | .mul a b => compileHighExpr a ++ compileHighExpr b ++ [.opt_mult]
   | .lt a b => compileHighExpr a ++ compileHighExpr b ++ [.opt_lt]
   | .le a b => compileHighExpr a ++ compileHighExpr b ++ [.opt_le]
@@ -589,7 +817,7 @@ theorem compileHighExpr_no_setlocal (e : HighExpr) :
     simp [compileHighExpr] at hi
     subst hi
     intro h; cases h
-  | add a b iha ihb | sub a b iha ihb | mul a b iha ihb
+  | add a b iha ihb | sub a b iha ihb | mul a b iha ihb | floorDiv a b iha ihb | floorMod a b iha ihb
   | lt a b iha ihb | le a b iha ihb | gt a b iha ihb | ge a b iha ihb
   | eq a b iha ihb | neq a b iha ihb | strAppend a b iha ihb
   | arr2 a b iha ihb | arrAref a b iha ihb =>
@@ -699,6 +927,34 @@ theorem compileHighExpr_refines_evalHighExpr (e : HighExpr) (env : Nat → YarvV
             rw [iha stack (.int x) ha]; dsimp only
             rw [ihb (.int x :: stack) (.int y) hb]
             simp [execStraight, evalYarvStep]
+          | bool _ | str _ | arr _ | nilVal => simp [ha, hb] at heval
+      | bool _ | str _ | arr _ | nilVal => simp [ha] at heval
+  | floorDiv a b iha ihb | floorMod a b iha ihb =>
+    simp only [evalHighExpr] at heval
+    cases ha : evalHighExpr env a with
+    | none => simp [ha] at heval
+    | some va =>
+      cases va with
+      | int x =>
+        cases hb : evalHighExpr env b with
+        | none => simp [ha, hb] at heval
+        | some vb =>
+          cases vb with
+          | int y =>
+            by_cases zero : y = 0
+            · simp [ha, hb, zero] at heval
+            simp [ha, hb, zero] at heval; subst heval
+            simp only [compileHighExpr]
+            rw [execStraight_append _ _ _ _ (by
+              intro i hi idx
+              simp only [List.mem_append] at hi
+              rcases hi with h1 | h2
+              · exact compileHighExpr_no_setlocal a i h1 idx
+              · exact compileHighExpr_no_setlocal b i h2 idx)]
+            rw [execStraight_append _ _ _ _ (compileHighExpr_no_setlocal a)]
+            rw [iha stack (.int x) ha]; dsimp only
+            rw [ihb (.int x :: stack) (.int y) hb]
+            simp [execStraight, evalYarvStep, zero]
           | bool _ | str _ | arr _ | nilVal => simp [ha, hb] at heval
       | bool _ | str _ | arr _ | nilVal => simp [ha] at heval
   | lt a b iha ihb =>
@@ -1008,6 +1264,7 @@ def instrIsStraight : YarvInstr → Bool
   | .opt_minus => true
   | .opt_mult => true
   | .opt_div => true
+  | .opt_mod => true
   | .opt_lt => true
   | .opt_le => true
   | .opt_gt => true
@@ -1017,12 +1274,14 @@ def instrIsStraight : YarvInstr → Bool
   | .opt_not => true
   | .newarray _ => true
   | .opt_length => true
+  | .opt_empty_p => true
+  | .arrayInclude _ | .literalInclude _ | .arrayMember | .arrayTest _ | .arrayCompare _ _ _ _ => true
   | .opt_aref => true
   | .branchunless _ => false
   | .branchif _ => false
   | .jump _ => false
-  | .pop => true
-  | .leave => false
+  | .dup | .pop => true
+  | .leave | .raiseLiteral _ => false
 
 theorem compileHighExpr_all_straight (e : HighExpr) :
     ∀ i ∈ compileHighExpr e, instrIsStraight i = true := by
@@ -1032,7 +1291,7 @@ theorem compileHighExpr_all_straight (e : HighExpr) :
     simp [compileHighExpr] at hi
     subst hi
     simp [instrIsStraight]
-  | add a b iha ihb | sub a b iha ihb | mul a b iha ihb
+  | add a b iha ihb | sub a b iha ihb | mul a b iha ihb | floorDiv a b iha ihb | floorMod a b iha ihb
   | lt a b iha ihb | le a b iha ihb | gt a b iha ihb | ge a b iha ihb
   | eq a b iha ihb | neq a b iha ihb | strAppend a b iha ihb
   | arr2 a b iha ihb | arrAref a b iha ihb =>
@@ -1055,7 +1314,7 @@ theorem evalYarvStep_straight_pc (instr : YarvInstr) (pc : Nat) (stack : List Ya
     evalYarvStep instr pc stack locals = .inr (pc + 1, stack', locals) ↔
       evalYarvStep instr 0 stack locals = .inr (1, stack', locals) := by
   cases instr with
-  | setlocal _ | branchunless _ | branchif _ | jump _ | leave =>
+  | setlocal _ | branchunless _ | branchif _ | jump _ | leave | raiseLiteral _ =>
     simp [instrIsStraight] at hstraight
   | opt_aref =>
     cases stack with
@@ -1072,7 +1331,7 @@ theorem evalYarvStep_straight_pc (instr : YarvInstr) (pc : Nat) (stack : List Ya
               simp [evalYarvStep, h1, h2]
           | int _ | bool _ | str _ | nilVal => simp [evalYarvStep]
       | bool _ | str _ | arr _ | nilVal => simp [evalYarvStep]
-  | opt_div =>
+  | opt_div | opt_mod =>
     cases stack with
     | nil => simp [evalYarvStep]
     | cons v rest =>
@@ -1098,7 +1357,7 @@ theorem evalYarvStep_straight_succ (instr : YarvInstr) (pc pc' : Nat)
     (hstep : evalYarvStep instr pc stack locals = .inr (pc', stack', locals')) :
     pc' = pc + 1 := by
   cases instr with
-  | setlocal _ | branchunless _ | branchif _ | jump _ | leave =>
+  | setlocal _ | branchunless _ | branchif _ | jump _ | leave | raiseLiteral _ =>
     simp [instrIsStraight] at hstraight
   | opt_aref =>
     cases stack with
@@ -1121,7 +1380,7 @@ theorem evalYarvStep_straight_succ (instr : YarvInstr) (pc pc' : Nat)
               simp_all
           | int _ | bool _ | str _ | nilVal => simp [evalYarvStep] at hstep
       | bool _ | str _ | arr _ | nilVal => simp [evalYarvStep] at hstep
-  | opt_div =>
+  | opt_div | opt_mod =>
     cases stack with
     | nil => simp [evalYarvStep] at hstep
     | cons v rest =>
@@ -1435,5 +1694,446 @@ theorem compileHighIte_refines_evalHighExpr (c t e : HighExpr) (env : Nat → Ya
 #print axioms compileHighIte_refines_evalHighExpr_true
 #print axioms compileHighIte_refines_evalHighExpr_false
 #print axioms compileHighIte_refines_evalHighExpr
+
+/-- Raw operands for integer and Boolean expression blocks. Call tuples
+    preserve method ID, VM flags and argument count in their original order. -/
+inductive ExpressionInsn where
+  | getlocal_WC_0 (slot : Nat)
+  | putobject (value : YarvVal)
+  | putobject_INT2FIX_0_
+  | putobject_INT2FIX_1_
+  | send (opcode : String) (calls : List (String × Nat × Nat))
+  | leave
+
+def decodeExpressionInsn (arity : Nat) : ExpressionInsn → Option YarvInstr
+  | .getlocal_WC_0 slot =>
+    if 3 ≤ slot ∧ slot ≤ arity + 2 then some (.getlocal (arity + 2 - slot)) else none
+  | .putobject (.int v) => some (.putobject (.int v))
+  | .putobject (.bool b) => some (.putobject (.bool b))
+  | .putobject _ => none
+  | .putobject_INT2FIX_0_ => some (.putobject (.int 0))
+  | .putobject_INT2FIX_1_ => some (.putobject (.int 1))
+  | .send "opt_plus" [("+",16,1)] => some .opt_plus
+  | .send "opt_minus" [("-",16,1)] => some .opt_minus
+  | .send "opt_div" [("/",16,1)] => some .opt_div
+  | .send "opt_mod" [("%",16,1)] => some .opt_mod
+  | .send "opt_mult" [("*",16,1)] => some .opt_mult
+  | .send "opt_lt" [("<",16,1)] => some .opt_lt
+  | .send "opt_le" [("<=",16,1)] => some .opt_le
+  | .send "opt_gt" [(">",16,1)] => some .opt_gt
+  | .send "opt_ge" [(">=",16,1)] => some .opt_ge
+  | .send "opt_eq" [("==",16,1)] => some .opt_eq
+  | .send "opt_neq" [("==",16,1),("!=",16,1)] => some .opt_neq
+  | .send "opt_not" [("!",16,0)] => some .opt_not
+  | .send _ _ => none
+  | .leave => some .leave
+
+/-- Bind the source expression to an independently imported program, including
+    its final return, before applying the expression compiler simulation. -/
+theorem importedExpression_returns (e : HighExpr) (prog : List YarvInstr)
+    (same : prog = compileHighExpr e ++ [.leave]) (env : Nat → YarvVal)
+    (v : YarvVal) (defined : evalHighExpr env e = some v) :
+    evalYarv prog.length prog env = .returned v := by
+  subst prog
+  have h := evalYarvLoop_append_straight [] (compileHighExpr e) [.leave] [] [v] env 1
+    (compileHighExpr_all_straight e) (compileHighExpr_refines_evalHighExpr e env [] v defined)
+  simp only [List.nil_append, List.length_nil, Nat.zero_add] at h
+  simp only [evalYarv, List.length_append, List.length_cons, List.length_nil]
+  rw [h, evalYarvLoop, getElem?_append_length]
+  rfl
+
+theorem floorModuloSpec (x y : Int) :
+    y * x.fdiv y + x.fmod y = x ∧
+    (0 < y → 0 ≤ x.fmod y ∧ x.fmod y < y) ∧
+    (y < 0 → y < x.fmod y ∧ x.fmod y ≤ 0) := by
+  refine ⟨Int.mul_fdiv_add_fmod x y,fun h => ⟨Int.fmod_nonneg_of_pos x h, Int.fmod_lt_of_pos x h⟩,?_⟩
+  intro neg
+  have pos : 0 < -y := by omega
+  have lo := Int.fmod_nonneg_of_pos (-x) pos
+  have hi := Int.fmod_lt_of_pos (-x) pos
+  rw [Int.neg_fmod_neg] at lo hi
+  omega
+
+theorem floorDivisionBounds (x y : Int) :
+    let q := Int.fdiv x y
+    (0 < y → y*q ≤ x ∧ x < y*(q+1)) ∧
+    (y < 0 → y*(q+1) < x ∧ x ≤ y*q) := by
+  intro q
+  obtain ⟨eq,positive,negative⟩ := floorModuloSpec x y
+  change y*q + x.fmod y = x at eq
+  rw [Int.mul_add, Int.mul_one]
+  constructor
+  · intro pos
+    have := positive pos
+    omega
+  · intro neg
+    have := negative neg
+    omega
+
+theorem divisionOutcome (a b : HighExpr) (env : Nat → YarvVal) (x y : Int)
+    (ha : evalHighExpr env a = some (.int x)) (hb : evalHighExpr env b = some (.int y))
+    (prog : List YarvInstr) (same : prog = compileHighExpr (.floorDiv a b) ++ [.leave]) :
+    evalYarv prog.length prog env =
+      if y = 0 then .raised "ZeroDivisionError" else .returned (.int (Int.fdiv x y)) := by
+  by_cases zero : y = 0
+  · subst y
+    subst prog
+    let ops := compileHighExpr a ++ compileHighExpr b
+    have run : execStraight ops [] env = some [.int 0,.int x] := by
+      unfold ops
+      rw [execStraight_append _ _ _ _ (compileHighExpr_no_setlocal a),
+          compileHighExpr_refines_evalHighExpr a env [] _ ha]
+      exact compileHighExpr_refines_evalHighExpr b env [.int x] _ hb
+    have straight : ∀ i ∈ ops, instrIsStraight i = true := by
+      intro i hi
+      rcases List.mem_append.mp hi with l | r
+      · exact compileHighExpr_all_straight a i l
+      · exact compileHighExpr_all_straight b i r
+    have h := evalYarvLoop_append_straight [] ops [.opt_div,.leave] [] _ env 2 straight run
+    simp only [List.nil_append, List.length_nil, Nat.zero_add] at h
+    rw [compileHighExpr, List.append_assoc]
+    change evalYarv (ops ++ [YarvInstr.opt_div,.leave]).length (ops ++ [.opt_div,.leave]) env = _
+    simp only [evalYarv, List.length_append, List.length_cons, List.length_nil]
+    rw [h, evalYarvLoop, getElem?_append_length]
+    rfl
+  · rw [ite_eq_right zero]
+    apply importedExpression_returns _ _ same
+    simp [evalHighExpr, ha, hb, zero]
+
+/-- Source decisions with straight-line tests and result expressions. -/
+inductive ProcValue where
+  | atom (e : HighExpr)
+  | short (onTrue : Bool) (left right : ProcValue)
+
+def ProcValue.eval (env : Nat → YarvVal) : ProcValue → Option YarvVal
+  | .atom e => evalHighExpr env e
+  | .short flag a b => do
+    let x ← a.eval env
+    if isTruthy x = flag then some x else b.eval env
+
+def shortBranch (flag : Bool) (target : Nat) : YarvInstr :=
+  if flag then .branchif target else .branchunless target
+
+def ProcValue.lower : ProcValue → Nat → List YarvInstr
+  | .atom e, _ => compileHighExpr e
+  | .short flag a b, pc =>
+    let l := a.lower pc
+    let next := pc + l.length + 3
+    let r := b.lower next
+    l ++ [.dup, shortBranch flag (next + r.length), .pop] ++ r
+
+
+inductive ProcTree where
+  | storeReturn (idx : Nat) (e : ProcValue)
+  | bind (idx : Nat) (e : ProcValue) (body : ProcTree)
+  | leaf (e : ProcValue)
+  | choose (c : ProcValue) (yes no : ProcTree)
+
+def ProcTree.denote (env : Nat → YarvVal) : ProcTree → Option YarvVal
+  | .storeReturn _ e => e.eval env
+  | .bind idx e body => do
+    let x ← e.eval env
+    body.denote (updateLocal env idx x)
+  | .leaf e => e.eval env
+  | .choose c t e => do
+    let v ← c.eval env
+    if isTruthy v then t.denote env else e.denote env
+
+/-- A forward path needs at most one step per remaining instruction. -/
+def AtPC (prog : List YarvInstr) (env : Nat → YarvVal) (pc : Nat)
+    (stack : List YarvVal) (v : YarvVal) : Prop :=
+  ∀ fuel, prog.length ≤ pc + fuel → evalYarvLoop fuel prog pc stack env = .returned v
+
+def ReturnsAt (prog : List YarvInstr) (env : Nat → YarvVal) (pc : Nat) (t : ProcTree) :=
+  ∃ v, t.denote env = some v ∧ AtPC prog env pc [] v
+
+namespace AtPC
+variable {prog : List YarvInstr} {env : Nat → YarvVal} {pc target : Nat}
+    {stack : List YarvVal} {v : YarvVal}
+
+theorem leave (op : prog[pc]? = some .leave) : AtPC prog env pc [v] v := by
+  intro fuel h
+  obtain ⟨hp, _⟩ := List.getElem?_eq_some_iff.mp op
+  exact evalYarvLoop_step_inl _ _ _ _ _ _ _ (by omega) op rfl
+
+theorem forward (op : prog[pc]? = some (.jump target)) (lt : pc < target)
+    (next : AtPC prog env target stack v) : AtPC prog env pc stack v := by
+  intro fuel h
+  obtain ⟨hp, _⟩ := List.getElem?_eq_some_iff.mp op
+  rw [evalYarvLoop_step_inr fuel prog pc target stack stack env env _ (by omega) op rfl]
+  exact next _ (by omega)
+
+theorem straight (e : HighExpr) (x : YarvVal)
+    (part : prog = prog.take pc ++ compileHighExpr e ++ prog.drop (pc + (compileHighExpr e).length))
+    (valid : pc ≤ prog.length)
+    (value : evalHighExpr env e = some x)
+    (next : AtPC prog env (pc + (compileHighExpr e).length) [x] v) :
+    AtPC prog env pc [] v := by
+  let xs := compileHighExpr e
+  let pre := prog.take pc
+  let suf := prog.drop (pc + xs.length)
+  have len : pre.length = pc := by simp [pre, Nat.min_eq_left valid]
+  have size := congrArg List.length part
+  simp only [List.length_append, List.length_take, Nat.min_eq_left valid] at size
+  intro fuel h
+  obtain ⟨extra, rfl⟩ : ∃ m, fuel = xs.length + m := ⟨fuel - xs.length, by unfold xs; omega⟩
+  have step := evalYarvLoop_append_straight pre xs suf [] [x] env extra
+    (compileHighExpr_all_straight e) (compileHighExpr_refines_evalHighExpr e env [] x value)
+  have eq : pre ++ xs ++ suf = prog := part.symm
+  rw [eq, len] at step
+  rw [step]
+  exact next _ (by unfold xs at h; omega)
+
+def ValueAt (prog : List YarvInstr) (env : Nat → YarvVal) (pc stop : Nat) (e : ProcValue) :=
+  ∃ x, e.eval env = some x ∧ ∀ v, AtPC prog env stop [x] v → AtPC prog env pc [] v
+
+theorem atom (e : HighExpr)
+    (part : prog = prog.take pc ++ compileHighExpr e ++ prog.drop (pc + (compileHighExpr e).length))
+    (valid : pc ≤ prog.length)
+    (defined : ∃ x, evalHighExpr env e = some x) :
+    ValueAt prog env pc (pc + (compileHighExpr e).length) (.atom e) := by
+  obtain ⟨x,hx⟩ := defined
+  exact ⟨x,hx,fun _ => straight e x part valid hx⟩
+
+theorem short (flag : Bool) {a b : ProcValue} (mid stop : Nat)
+    (left : ValueAt prog env pc mid a)
+    (dupOp : prog[mid]? = some .dup)
+    (op : prog[mid+1]? = some (shortBranch flag stop))
+    (popOp : prog[mid+2]? = some .pop)
+    (lt : mid+1 < stop)
+    (right : ValueAt prog env (mid+3) stop b) :
+    ValueAt prog env pc stop (.short flag a b) := by
+  obtain ⟨x,hx,l⟩ := left
+  obtain ⟨y,hy,r⟩ := right
+  obtain ⟨hp,_⟩ := List.getElem?_eq_some_iff.mp popOp
+  by_cases hit : isTruthy x = flag
+  · refine ⟨x,by simp [ProcValue.eval,hx,hit],fun v done => l v ?_⟩
+    intro fuel h
+    rw [evalYarvLoop_step_inr fuel prog mid (mid+1) [x] [x,x] env env _ (by omega) dupOp rfl]
+    rw [evalYarvLoop_step_inr _ prog (mid+1) stop [x,x] [x] env env _ (by omega) op
+      (by cases flag <;> simp [shortBranch,evalYarvStep,hit])]
+    exact done _ (by omega)
+  · refine ⟨y,by simp [ProcValue.eval,hx,hit,hy],fun v done => l v ?_⟩
+    intro fuel h
+    rw [evalYarvLoop_step_inr fuel prog mid (mid+1) [x] [x,x] env env _ (by omega) dupOp rfl]
+    rw [evalYarvLoop_step_inr _ prog (mid+1) (mid+2) [x,x] [x] env env _ (by omega) op
+      (by cases flag <;> cases hx' : isTruthy x <;> simp [shortBranch,evalYarvStep,hx'] <;> simp [hx'] at hit)]
+    rw [evalYarvLoop_step_inr _ prog (mid+2) (mid+3) [x] [] env env _ (by omega) popOp rfl]
+    exact r v done _ (by omega)
+
+
+theorem leaf (e : ProcValue) (stop : Nat)
+    (val : ValueAt prog env pc stop e)
+    (done : ∀ x, AtPC prog env stop [x] x) :
+    ReturnsAt prog env pc (.leaf e) := by
+  obtain ⟨x,hx,l⟩ := val
+  exact ⟨x,hx,l x (done x)⟩
+
+theorem choose (c : ProcValue) {yes no : ProcTree} (branch left right : Nat)
+    (val : ValueAt prog env pc branch c)
+    (op : prog[branch]? = some (.branchunless right))
+    (jump : prog[branch+1]? = some (.jump left))
+    (lt : branch + 1 < left) (rt : branch < right)
+    (t : ReturnsAt prog env left yes) (e : ReturnsAt prog env right no) :
+    ReturnsAt prog env pc (.choose c yes no) := by
+  obtain ⟨x,hx,l⟩ := val
+  obtain ⟨y,hy,ty⟩ := t
+  obtain ⟨z,hz,tz⟩ := e
+  obtain ⟨hp, _⟩ := List.getElem?_eq_some_iff.mp op
+  cases b : isTruthy x with
+  | true =>
+    refine ⟨y, by simp [ProcTree.denote,hx,b,hy], l _ ?_⟩
+    intro fuel h
+    rw [evalYarvLoop_step_inr fuel prog branch (branch+1) [x] [] env env _ (by omega) op
+      (by simp [evalYarvStep,b])]
+    exact forward jump lt ty _ (by omega)
+  | false =>
+    refine ⟨z, by simp [ProcTree.denote,hx,b,hz], l _ ?_⟩
+    intro fuel h
+    rw [evalYarvLoop_step_inr fuel prog branch right [x] [] env env _ (by omega) op
+      (by simp [evalYarvStep,b])]
+    exact tz _ (by omega)
+theorem bind (idx : Nat) (e : ProcValue) {body : ProcTree} (stop : Nat)
+    (val : ValueAt prog env pc stop e)
+    (op : prog[stop]? = some (.setlocal idx))
+    (next : ReturnsAt prog (updateLocal env idx ((e.eval env).getD (.int 0))) (stop+1) body) :
+    ReturnsAt prog env pc (.bind idx e body) := by
+  obtain ⟨x,hx,l⟩ := val
+  rw [hx, Option.getD_some] at next
+  obtain ⟨v,hv,done⟩ := next
+  refine ⟨v, by simp [ProcTree.denote,hx,hv], l v ?_⟩
+  obtain ⟨hp,_⟩ := List.getElem?_eq_some_iff.mp op
+  intro fuel h
+  rw [evalYarvLoop_step_inr fuel prog stop (stop+1) [x] [] env (updateLocal env idx x) _ (by omega) op rfl]
+  exact done _ (by omega)
+
+theorem storeReturn (idx : Nat) (e : ProcValue) (stop : Nat)
+    (val : ValueAt prog env pc stop e)
+    (dupOp : prog[stop]? = some .dup)
+    (write : prog[stop+1]? = some (.setlocal idx))
+    (done : ∀ x, AtPC prog (updateLocal env idx x) (stop+2) [x] x) :
+    ReturnsAt prog env pc (.storeReturn idx e) := by
+  obtain ⟨x,hx,run⟩ := val
+  refine ⟨x,hx,run x ?_⟩
+  obtain ⟨hp,_⟩ := List.getElem?_eq_some_iff.mp write
+  intro fuel h
+  rw [evalYarvLoop_step_inr fuel prog stop (stop+1) [x] [x,x] env env _ (by omega) dupOp rfl]
+  rw [evalYarvLoop_step_inr _ prog (stop+1) (stop+2) [x,x] [x] env (updateLocal env idx x) _
+    (by omega) write rfl]
+  exact done x _ (by omega)
+
+end AtPC
+
+
+
+inductive ProcInsn where
+  | raiseLiteral (message : List Nat)
+  | getlocal_WC_1 (slot : Nat)
+  | setlocal_WC_1 (slot : Nat)
+  | setlocal_WC_0 (slot : Nat)
+  | plain (i : ExpressionInsn)
+  | mark (id : Nat)
+  | nop | dup | pop | putnil | branchif (id : Nat)
+  | branchunless (id : Nat)
+  | jump (id : Nat)
+
+def procLabels : List ProcInsn → Nat → List (Nat × Nat)
+  | [], _ => []
+  | .mark id :: rest, pc => (id,pc) :: procLabels rest pc
+  | .nop :: rest, pc => procLabels rest pc
+  | _ :: rest, pc => procLabels rest (pc+1)
+
+def decodeProc (arity : Nat) (raw : List ProcInsn) : Option (List YarvInstr) := do
+  let labels := procLabels raw 0
+  guard (labels.map Prod.fst).Nodup
+  let ops := raw.filter fun i => match i with
+    | .mark _ | .nop => false
+    | _ => true
+  ops.mapM fun i => match i with
+    | .setlocal_WC_0 slot =>
+      if 3 ≤ slot ∧ slot ≤ arity + 2 then some (.setlocal (arity + 2 - slot)) else none
+    | .plain x => decodeExpressionInsn arity x
+    | .branchunless id => YarvInstr.branchunless <$> labels.lookup id
+    | .jump id => YarvInstr.jump <$> labels.lookup id
+    | .dup => some .dup
+    | .branchif id => YarvInstr.branchif <$> labels.lookup id
+    | .putnil => some (.putobject .nilVal)
+    | .raiseLiteral msg => some (.raiseLiteral msg)
+    | .pop => some .pop
+    | _ => none
+
+/-- Read-only captures precede block locals. Both frames number slots backwards
+    from the end of their own local table. Writes cannot address a capture. -/
+def flattenSlot (outer inner : Nat) : ProcInsn → Option ProcInsn
+  | .setlocal_WC_1 _ => none
+  | .getlocal_WC_1 s =>
+    if 3 ≤ s ∧ s ≤ outer + 2 then some (.plain (.getlocal_WC_0 (s + inner))) else none
+  | .plain (.getlocal_WC_0 s) =>
+    if 3 ≤ s ∧ s ≤ inner + 2 then some (.plain (.getlocal_WC_0 s)) else none
+  | .setlocal_WC_0 s =>
+    if 3 ≤ s ∧ s ≤ inner + 2 then some (.setlocal_WC_0 s) else none
+  | op => some op
+
+def decodeClosure (outer inner : Nat) (raw : List ProcInsn) : Option (List YarvInstr) := do
+  let flat ← raw.mapM (flattenSlot outer inner)
+  decodeProc (outer + inner) flat
+
+-- Only an explicitly writable segment can address the enclosing frame.
+def writableSlot (outer inner : Nat) : ProcInsn → Option ProcInsn
+  | .setlocal_WC_1 s =>
+    if 3 ≤ s ∧ s ≤ outer + 2 then some (.setlocal_WC_0 (s + inner)) else none
+  | op => flattenSlot outer inner op
+
+def decodeWritableClosure (outer inner : Nat) (raw : List ProcInsn) : Option (List YarvInstr) := do
+  let flat ← raw.mapM (writableSlot outer inner)
+  decodeProc (outer + inner) flat
+
+def projectParent (outer : Nat) (env : Nat → YarvVal) : Nat → YarvVal :=
+  fun i => if i < outer then env i else .nilVal
+
+theorem projectParent_update (outer idx : Nat) (env : Nat → YarvVal) (v : YarvVal) :
+    projectParent outer (updateLocal env idx v) =
+      if idx < outer then updateLocal (projectParent outer env) idx v
+      else projectParent outer env := by
+  funext i
+  by_cases h : i = idx
+  · subst i
+    by_cases lt : idx < outer <;> simp [projectParent, updateLocal, lt]
+  · by_cases lt : idx < outer <;> simp [projectParent, updateLocal, lt, h]
+
+theorem parentStoreIndex (outer inner s : Nat) (lo : 3 ≤ s) (hi : s ≤ outer + 2) :
+    decodeWritableClosure outer inner [.setlocal_WC_1 s] =
+      some [.setlocal (outer + 2 - s)] := by
+  have h : 3 ≤ s + inner ∧ s + inner ≤ outer + inner + 2 := by omega
+  have eq : outer + inner + 2 - (s + inner) = outer + 2 - s := by omega
+  simp [decodeWritableClosure, writableSlot, lo, hi, decodeProc, procLabels, h.1, h.2, eq, List.mapM_cons]
+  rfl
+
+theorem captureIndex (outer inner s : Nat) (lo : 3 ≤ s) (hi : s ≤ outer + 2) :
+    (outer + inner + 2 - (s + inner)) = outer + 2 - s ∧
+    outer + inner + 2 - (s + inner) < outer := by omega
+
+theorem innerIndex (outer inner s : Nat) (lo : 3 ≤ s) (hi : s ≤ inner + 2) :
+    outer + inner + 2 - s = outer + (inner + 2 - s) ∧
+    outer ≤ outer + inner + 2 - s ∧ outer + inner + 2 - s < outer + inner := by omega
+
+inductive ProcGuard where
+
+  | atom (e : ProcValue)
+  | both (a b : ProcGuard)
+  | either (a b : ProcGuard)
+
+def ProcGuard.expand (yes no : ProcTree) : ProcGuard -> ProcTree
+  | .atom c => .choose c yes no
+  | .both a b => a.expand (b.expand yes no) no
+  | .either a b => a.expand yes (b.expand yes no)
+
+def ProcGuard.width : ProcGuard -> Nat
+  | .atom c => (c.lower 0).length + 2
+  | .both a b | .either a b => a.width + b.width
+
+def ProcGuard.lower : ProcGuard -> Nat -> Nat -> Nat -> List YarvInstr
+  | .atom c, pc, t, f => c.lower pc ++ [.branchunless f, .jump t]
+  | .both a b, pc, t, f =>
+    let next := pc + a.width
+    a.lower pc next f ++ b.lower next t f
+  | .either a b, pc, t, f =>
+    let next := pc + a.width
+    a.lower pc t next ++ b.lower next t f
+
+theorem ProcValue.lower_length (e : ProcValue) (pc : Nat) : (e.lower pc).length = (e.lower 0).length := by
+  induction e generalizing pc <;> simp_all [lower]
+
+theorem ProcGuard.lower_length (c : ProcGuard) (pc t f : Nat) :
+    (c.lower pc t f).length = c.width := by
+  induction c generalizing pc t f <;> simp_all [lower, width, ProcValue.lower_length]
+
+inductive ProcPlan where
+  | storeReturn (idx : Nat) (e : ProcValue)
+  | bind (idx : Nat) (e : ProcValue) (body : ProcPlan)
+  | leaf (e : ProcValue)
+  | choose (c : ProcGuard) (yes no : ProcPlan)
+
+def ProcPlan.expand : ProcPlan -> ProcTree
+  | .storeReturn idx e => .storeReturn idx e
+  | .bind idx e body => .bind idx e body.expand
+  | .leaf e => .leaf e
+  | .choose c yes no => c.expand yes.expand no.expand
+
+/-- CRuby with peephole optimization disabled jumps to the true arm and
+    leaves a dead pop between the jump over the alternative and its label. -/
+def ProcPlan.lower : ProcPlan → Nat → List YarvInstr
+  | .storeReturn idx e, pc => e.lower pc ++ [.dup, .setlocal idx]
+  | .bind idx e body, pc =>
+    let code := e.lower pc
+    code ++ [.setlocal idx] ++ body.lower (pc + code.length + 1)
+  | .leaf e, pc => e.lower pc
+  | .choose c yes no, pc =>
+    let left := pc + c.width
+    let first := yes.lower left
+    let right := left + first.length + 2
+    let second := no.lower right
+    c.lower pc left right ++ first ++
+      [.jump (right + second.length), .pop] ++ second
 
 end Rails.CrubyYarvSemantics

@@ -1,0 +1,123 @@
+{
+  "seed": 125,
+  "source_sha256": {
+    "Gemfile": "6904870ed66e45dcd9dd720dab152dc3af8e04bfd4fb0389008c24cefac7ef49",
+    "Gemfile.lock": "96c97f5c2169310140b39ca4cd483a5caf200d6b68e6b7230556890cc936ddeb",
+    "oracle.py": "97af0adae4551a8a9bd21d5bf6b6ea2c617a272fc31bc33f0db3e1a62568d988",
+    "run_policy.rb": "592eb260312e60454ddc359f8816f53d5c3f290f05f4230e81947d582b976004",
+    "accounting.rb": "0217c7fcbc1db693cf2e7374346b2d4e9f3a9acf115615e94423da5f79def023",
+    "authorization.rb": "05399661f9d63a522653282f921f9a137e44e730e4385497538b6b01f8c2f6e5"
+  },
+  "mutants": [
+    {
+      "file": "authorization.rb",
+      "before": "amount <= 250",
+      "after": "amount <= 500",
+      "sha256": "f4b8866962317cb2d2c8794b4a2b14529d6539377acf38a6ed46f8bd28b73981",
+      "changed_rows": 250,
+      "minimum": [
+        1,
+        251
+      ],
+      "expected": [
+        1,
+        251,
+        1,
+        0,
+        30,
+        0
+      ],
+      "observed": [
+        1,
+        251,
+        1,
+        1,
+        30,
+        281
+      ],
+      "full_output_sha256": "cb061ea214a92244198471c6abffe806d79092f5002297ad2b95bfaef3044966"
+    },
+    {
+      "file": "accounting.rb",
+      "before": "amount < 375",
+      "after": "amount < 500",
+      "sha256": "683e33d2de18d44e2a73bd448879bdab45a10fedfae3c2686513e400096e936a",
+      "changed_rows": 500,
+      "minimum": [
+        0,
+        375
+      ],
+      "expected": [
+        0,
+        375,
+        0,
+        0,
+        40,
+        0
+      ],
+      "observed": [
+        0,
+        375,
+        0,
+        0,
+        42,
+        0
+      ],
+      "full_output_sha256": "dc33ddba4ad8346e1062dd789a68f3b0de6a4a3abab35281395df9f868da9b77"
+    }
+  ],
+  "task_id": "W125.4",
+  "status": "partial",
+  "approval": "unsigned",
+  "previous": "w125_4_external_consumer.json",
+  "base_commit": "dd1260a2c8389658cc35e6e98960e336f81cb2f0",
+  "checkout": "Working tree with the updated consumer test. Test hashes below identify the executed sources.",
+  "report_sha256": "4f642989daf1321134db24870d3e1dd3fcff83f69b8ddac75fc2c784d0aca03d",
+  "generated_calls": 4096,
+  "distinct_generated_inputs": 2261,
+  "minimum_order": "lexicographic (role, amount) over 0..3 x 0..751",
+  "columns": [
+    "role",
+    "amount",
+    "allowed",
+    "approved",
+    "fee",
+    "net"
+  ],
+  "consumer": {
+    "command": "ruby test/ml50_ruby_dogfood_consumer_test.rb --seed 125",
+    "ruby": "4.0.10",
+    "bundler": "4.1.0",
+    "python": "3.12.10",
+    "lean": "4.36.0",
+    "exit": 0,
+    "runs": 8,
+    "assertions": 125,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "rails": {
+    "command": "ruby test/neutral_rails_real_integration_test.rb --seed 125",
+    "ruby": "3.4.13",
+    "exit": 0,
+    "runs": 1,
+    "assertions": 19,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "scope": "Separate neutral Rails app, Rack requests and SQLite observations for tenant denial, approval, sync, replay and creation."
+  },
+  "proof_scope": "ML50.DogfoodPolicy.correct and generated_eq_model / generated_correct cover mathematical and generated Lean decisions. No universal CRuby, Rails or database refinement claim.",
+  "limitations": [
+    "Finite Ruby comparisons only. Tenant and database checks are separate from the scalar policy.",
+    "Private local report, no signed provenance or independent approval.",
+    "Historical evidence remains tied to its original inputs."
+  ],
+  "next_work_id": "W125.5",
+  "test_sha256": {
+    "test/ml50_ruby_dogfood_consumer_test.rb": "0cbef39e90e8bd198df8baa33b0277fcfec68dbc1cad366d6200060111fff616",
+    "test/neutral_rails_real_integration_test.rb": "f5e4ca9172a77867b9fe50fa23514274241bc83af83b9e9ccbbefdf224cd1ad1",
+    "formal/ML50/DogfoodPolicy.lean": "485471c5481815d04e5c446dddc2c8280a0478effcd0a104b914761aa7beee42"
+  }
+}

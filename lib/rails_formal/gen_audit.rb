@@ -3,15 +3,35 @@ require "optparse"
 require "fileutils"
 require "timeout"
 require "open3"
+require_relative "gen_trim_generalization"
+require_relative "gen_trim_decode"
 require_relative "gen_source_audit"
+require_relative "gen_transaction_proof"
+require_relative "gen_parametric_transaction"
+require_relative "gen_transaction_run_laws"
+require_relative "gen_law_groups"
+require_relative "gen_law_basis"
+require_relative "gen_transaction_agreement"
+require_relative "gen_sqlite_integer"
+require_relative "gen_integer_guard"
+require_relative "gen_guarded_laws"
+require_relative "gen_transaction_proposal"
 require_relative "gen_schedule"
 require_relative "gen_runtime"
 require_relative "gen_eval_binding"
 require_relative "gen_guard_runtime"
 require_relative "gen_eval_scope"
 require_relative "gen_eval_static"
+require_relative "gen_eval_observation"
 require_relative "gen_eval_selection"
+require_relative "gen_trim_observation"
+require_relative "gen_trim_caller"
+require_relative "gen_substitution"
 require_relative "gen_matcher_binding"
+require_relative "gen_predicate_bridge"
+require_relative "gen_magnitude_predicate"
+require_relative "gen_decision_predicate"
+require_relative "gen_auto_matcher"
 
 module RailsFormal
   module GenAudit
@@ -31,14 +51,52 @@ module RailsFormal
       File.read(File.expand_path("../../Rails/#{name}.lean", __dir__), encoding:"UTF-8")
     end
 
+    # Keep adjacent bodies of one matcher in the same Lean translation.
+    def translation_chunks(scan, batch)
+      chunks = []
+      start = 0
+
+      while start < batch.size
+        stop = [start + 32, batch.size].min
+
+        if stop < batch.size
+          left, right = batch[stop - 1].first, batch[stop].first
+          if left["kind"] == "matcher_block" && right["kind"] == "matcher_block"
+            node = scan.matcher_nodes[left["proof_index"]]
+            stop -= 1 if node && node.equal?(scan.matcher_nodes[right["proof_index"]])
+          end
+        end
+
+        chunks << batch[start...stop]
+        start = stop
+      end
+
+      chunks
+    end
+
     def source_proof(scan, dir, runtime = nil)
+      scan.proofs.each do |entry,|
+        next unless entry["kind"] == "matcher_block"
+        entry["static_predicate_check"] = "unknown"
+        entry.delete("static_predicate")
+        entry.delete("static_predicate_certificate")
+        entry["complement_check"] = "unknown"
+        entry.delete("complement_certificate")
+        entry.delete("complement_counterexample")
+        entry["decision_check"] = "unknown"
+        entry.delete("decision_predicate")
+        entry.delete("decision_certificate")
+        entry["magnitude_check"] = "unknown"
+        entry.delete("magnitude_predicate")
+        entry.delete("magnitude_certificate")
+      end
       observations = runtime ? GenMatcherBinding.bind(scan,runtime) : {}
       return {"status"=>"unknown","reason"=>"no supported method"} if scan.proofs.empty?
       results = []
       # A failed progress obligation must not invalidate unrelated translations.
       separate = ->(row) { row[1].first == "loop" && row[1][5].last.last[2].first != "lit" }
       batches = scan.proofs.slice_when { |a,b| separate.call(a) || separate.call(b) }
-      batches.flat_map { |batch| batch.each_slice(32).to_a }.each_with_index do |chunk,index|
+      batches.flat_map { |batch| translation_chunks(scan, batch) }.each_with_index do |chunk,index|
         lines = [base("GenRuby"), base("GenBranch").delete_prefix("import Rails.GenRuby")]
         lines << base("GenLocals").delete_prefix("import Rails.GenRuby") if chunk.any? { |row,t,| %w[locals loop].include?(t.first) || scan.direct_inputs.key?(row["proof_index"]) }
         lines << base("GenLoop").delete_prefix("import Rails.GenLocals") if chunk.any? { |_,t,| t.first == "loop" }
@@ -129,30 +187,68 @@ module RailsFormal
         chunk.each { |entry,| entry.merge!("status"=>proof["status"],"certificate"=>proof["file"]) }
         results << proof
         next unless proof["status"] == "proved"
+        results.concat(GenPredicateBridge.audit_static(scan, chunk, observations, lines, dir, index))
+        results.concat(GenMagnitudePredicate.audit(chunk, lines, dir))
+        results.concat(GenDecisionPredicate.audit(chunk, lines, dir))
         checks = chunk.flat_map do |entry,tree,_|
           i = entry.fetch("proof_index")
           observations.fetch(i,[]).each_with_index.map do |event,j|
             [event,GenMatcherBinding.theorem(i,j,tree,event)]
           end
         end
-        next if checks.empty?
-        instance = verify(dir,"instances#{index}.lean",(lines + checks.map(&:last)).join("\n")+"\n")
-        checks.each do |event,_|
-          event["instance_check"] = instance["status"]
-          event["instance_certificate"] = instance["file"]
+        unless checks.empty?
+          instance = verify(dir,"instances#{index}.lean",(lines + checks.map(&:last)).join("\n")+"\n")
+          checks.each do |event,_|
+            event["instance_check"] = instance["status"]
+            event["instance_certificate"] = instance["file"]
+          end
+          results << instance
+          results.concat(GenPredicateBridge.audit(scan, checks, lines, dir, index)) if instance["status"] == "proved"
+          results.concat(GenPredicateBridge.audit_universal(scan, checks, lines, dir, index)) if instance["status"] == "proved"
         end
-        results << instance
+        results.concat(GenDecisionPredicate.audit_pairs(scan, chunk, lines, dir, observations))
       end
       {"scope"=>scan.proofs.any? { |_,t,| %w[text array].include?(t.first) } ? "paired_typed_methods" : "paired_integer_methods","certificates"=>results}
     end
 
-    def schedule(spec, dir, limit, runtime = nil)
+    def schedule(spec, dir, limit, runtime = nil, wait_catalog: false)
       model = GenSchedule.new(spec, limit: limit)
       result = model.explore.merge("model_sha256"=>Digest::SHA256.hexdigest(JSON.generate(spec)))
+      if wait_catalog
+        snapshots = []
+        controls = []
+        catalog = model.wait_catalog(snapshots:snapshots,controls:controls) do |row,index|
+          cycle = row.fetch("wait_cycle")
+          sql = (cycle + row.fetch("wait_dependents",[])).any? { |e| e["kind"] == "transaction" } ||
+            row["trace"].any? { |_,cmd| GenTraceWitness::TX_OPS.key?(cmd.first) || cmd.first == "db_add" }
+          row["replay"] = sql ? model.sqlite_replay(row) : model.replay(row)
+          witness = model.trace_lean(row,transactions:sql)
+          row["trace_certificate"] = witness ? verify(dir,"catalog_trace_#{index}.lean",witness) :
+            {"status"=>"unknown","reason"=>"unsupported_trace"}
+          row["cycle_certificate"] = cycle.size <= 128 ?
+            verify(dir,"catalog_cycle_#{index}.lean",model.cycle_lean(cycle)) :
+            {"status"=>"unknown","reason"=>"wait_graph_limit"}
+        end
+        catalog["coverage_certificate"] = if catalog["search"] == "exhausted" && snapshots.size == catalog["states"]
+          code,metadata = model.wait_coverage(snapshots,catalog.fetch("cycles"))
+          verify(dir,"wait_coverage.lean",code).merge(metadata)
+        else
+          {"status"=>"unknown","reason"=>catalog["reason"] || "incomplete_snapshots"}
+        end
+        coverage = catalog.fetch("coverage_certificate")
+        catalog["reachability_certificate"] = if coverage["status"] != "proved"
+          {"status"=>"unknown","reason"=>"incomplete_coverage"}
+        elsif (control = model.wait_control(controls,metadata.fetch("resources")))
+          verify(dir,"wait_reachability.lean",code + "\n" + control.first).merge(control.last)
+        else
+          {"status"=>"unknown","reason"=>"unsupported_control"}
+        end
+        result["wait_catalog"] = catalog
+      end
       if spec.fetch("jobs",[]).any? && %w[checked refuted].include?(result["status"])
         result["delivery_witness"] = model.delivery_witness(result,dir)
       end
-      if result["status"] == "refuted" && (result["wait_cycle"] || result["reason"] == "stale_write")
+      if result["status"] == "refuted" && (result["wait_cycle"] || %w[stale_write final_state worker_exception].include?(result["reason"]))
         result["replay"] = model.replay(result)
         witness = model.trace_lean(result)
         result["trace_certificate"] = if witness
@@ -161,12 +257,30 @@ module RailsFormal
           {"status"=>"unknown","reason"=>"unsupported_trace"}
         end
         cycle = result["wait_cycle"]
+        if (groups = result["wait_components"])
+          result["components_certificate"] = if groups.sum { |g| g["cycle"].size + g["dependents"].size } > 128
+            {"status"=>"unknown","reason"=>"wait_graph_limit"}
+          elsif groups.any? { |g| g["cycle"].size < 2 }
+            {"status"=>"unknown","reason"=>"self_wait"}
+          else
+            verify(dir,"wait_components.lean",model.components_lean(groups))
+          end
+        end
+        if (extra = result["wait_dependents"])
+          result["dependent_certificate"] = if cycle.size + extra.size <= 128
+            verify(dir,"wait_dependents.lean",model.dependents_lean(cycle,extra))
+          else
+            {"status"=>"unknown","reason"=>"wait_graph_limit"}
+          end
+        end
         if cycle && cycle.size <= 128
           result["cycle_certificate"] = verify(dir,"wait_cycle.lean",model.cycle_lean(cycle))
         end
       end
       if result["reason"] == "committed_invariant" ||
-         (result["wait_cycle"] && result["wait_cycle"].any? { |e| e["kind"] == "transaction" })
+         (result["reason"] == "worker_exception" && spec.fetch("threads").flatten(1).any? { |cmd| GenThreadFault::DB_OPS.include?(cmd.first) }) ||
+         (Array(result["wait_cycle"]) + Array(result["wait_dependents"])).any? { |e| e["kind"] == "transaction" } ||
+         Array(result["wait_components"]).any? { |g| (g["cycle"] + g["dependents"]).any? { |e| e["kind"] == "transaction" } }
         result["sqlite_replay"] = model.sqlite_replay(result)
         witness = model.trace_lean(result,transactions:true)
         result["transaction_certificate"] = witness ? verify(dir,"transaction_witness.lean",witness) :
@@ -296,15 +410,32 @@ module RailsFormal
 
       opts = {limit: 5000}
       parser = OptionParser.new do |p|
-        p.banner = "gen_audit --app ROOT --out DIR [--runtime] [--model JSON] [--limit N]"
+        p.banner = "gen_audit --app ROOT --out DIR [--runtime] [--model JSON [--wait-catalog]] [--limit N]"
+        p.on("--wait-catalog", "Explore alternate wait cycles in --model") { opts[:wait_catalog] = true }
         p.on("-h","--help") { puts p; return 0 }
         p.on("--app DIR") { |v| opts[:root] = File.realpath(v) }
         p.on("--out DIR") { |v| opts[:dir] = File.expand_path(v) }
         p.on("--runtime", "Execute trusted specs") { opts[:runtime] = true }
         p.on("--model FILE") { |v| opts[:model] = JSON.parse(File.binread(v)) }
+        p.on("--transaction-candidates FILE") do |v|
+          candidates = JSON.parse(File.binread(v))
+          raise ArgumentError, "transaction candidates must be a JSON object" unless candidates.is_a?(Hash)
+          opts[:transaction_candidates] = candidates
+        end
+        p.on("--trim-candidate FILE", "Affine, polynomial or piecewise candidate in JSON") { |v| opts[:trim_candidate] = JSON.parse(File.binread(v)) }
+        p.on("--trim-refinements N", Integer, "Send proved model counterexamples to OpenCode for up to N retries (0..3)") do |n|
+          raise ArgumentError, "expected 0..3 trim refinements" unless (0..3).cover?(n)
+          opts[:trim_refinements] = n
+        end
+        p.on("--trim-provider NAME", ["opencode"], "Send literal inputs and expectations to OpenCode") { opts[:trim_provider] = true }
+        p.on("--transaction-provider NAME", ["opencode"], "Opt in to sending integer expressions and examples externally") { |v| opts[:transaction_provider] = v }
         p.on("--limit N", Integer) { |v| opts[:limit] = v }
       end
       raise ArgumentError, "unexpected arguments" unless parser.parse(argv).empty?
+      raise ArgumentError, "--trim-refinements requires --trim-provider" if opts[:trim_refinements] && !opts[:trim_provider]
+      raise ArgumentError, "choose one trim proposal source" if opts.key?(:trim_candidate) && opts[:trim_provider]
+      raise ArgumentError, "--transaction-candidates and --transaction-provider cannot be used together" if opts[:transaction_candidates] && opts[:transaction_provider]
+      raise ArgumentError, "--wait-catalog requires --model" if opts[:wait_catalog] && !opts.key?(:model)
       root,dir = opts.fetch(:root),opts.fetch(:dir)
       raise ArgumentError, "expected directory" unless File.directory?(root)
       FileUtils.mkdir_p(dir)
@@ -339,11 +470,76 @@ module RailsFormal
       end
       report["eval_frame_candidates"] = candidates unless candidates.empty?
       if opts.key?(:model)
-        report["schedule"] = schedule(opts[:model],dir,opts[:limit],report["runtime"])
+        report["schedule"] = schedule(opts[:model],dir,opts[:limit],report["runtime"],wait_catalog:opts[:wait_catalog])
         report["model_correspondence"] = "unknown"
       end
       scan.units.each_with_index do |unit,i|
         unit["dynamic"].each_with_index do |site,j|
+          if (steps = scan.trim_rows[site.object_id])
+            text = GenTrim.certificate(steps, site, scan.units)
+            site["trim_steps"] = text ? verify(dir, "trim_#{i}_#{j}.lean", text) : {"status"=>"unknown"}
+            chain = GenTrimChain.certificate(steps, scan.trim_links[site.object_id], site, scan.units)
+            site["trim_chain"] = chain ? verify(dir, "trim_chain_#{i}_#{j}.lean", chain) : {"status"=>"unknown"}
+            if (builder = scan.trim_paths[site.object_id])
+              paths = builder.build(site, scan.units, steps, scan.trim_links[site.object_id])
+              site["trim_paths"] = paths ? verify(dir, "trim_paths_#{i}_#{j}.lean", paths) : {"status"=>"unknown"}
+              code = scan.trim_bytecode[site.object_id].build(site, scan.units, steps, scan.trim_links[site.object_id])
+              site["trim_bytecode"] = code ? verify(dir, "trim_bytecode_#{i}_#{j}.lean", code) : {"status"=>"unknown"}
+              raw = code && GenTrimDecode.certificate(scan.trim_bytecode[site.object_id].sequence, code)
+              site["trim_decode"] = raw ? verify(dir, "trim_decode_#{i}_#{j}.lean", raw) : {"status"=>"unknown"}
+              joint = raw && scan.trim_bytecode[site.object_id].correspondence(site, scan.units, steps, scan.trim_links[site.object_id])
+              site["trim_correspondence"] = joint ? verify(dir, "trim_correspondence_#{i}_#{j}.lean", joint) : {"status"=>"unknown"}
+              key = unit.values_at("path", "sha256") + site.values_at("line", "node_id")
+              execution = joint && scan.trim_bytecode[site.object_id].execution(site, scan.units, steps,
+                scan.trim_links[site.object_id], equations.fetch(key, {}))
+              check = execution ? verify(dir, "trim_execution_#{i}_#{j}.lean", execution) : {}
+              site["trim_execution"] = check.merge("model_status" => check.fetch("status", "unknown"),
+                "status" => "unknown", "scope" => "selected_synthetic_integer_block")
+              prefix = scan.trim_prefix[site.object_id].prefix_execution(site, scan.units, steps,
+                scan.trim_links[site.object_id], equations.fetch(key, {}))
+              check = prefix ? verify(dir, "trim_prefix_#{i}_#{j}.lean", prefix) : {}
+              site["trim_prefix"] = check.merge("model_status" => check.fetch("status", "unknown"),
+                "status" => "unknown", "scope" => "integer_prefix_and_selected_block")
+              branch = !prefix && scan.trim_branch[site.object_id].prefix_execution(site, scan.units, steps,
+                scan.trim_links[site.object_id], equations.fetch(key, {}))
+              check = branch ? verify(dir, "trim_branch_#{i}_#{j}.lean", branch) : {}
+              site["trim_branch"] = check.merge("model_status" => check.fetch("status", "unknown"),
+                "status" => "unknown", "scope" => "conditional_integer_prefix_and_selected_block")
+              flow = scan.trim_flow[site.object_id].prefix_execution(site, scan.units, steps,
+                scan.trim_links[site.object_id], equations.fetch(key, {}))
+              check = flow ? verify(dir, "trim_flow_#{i}_#{j}.lean", flow) : {}
+              site["trim_flow"] = check.merge("model_status" => check.fetch("status", "unknown"),
+                "status" => "unknown", "scope" => "statement_integer_prefix_and_selected_block")
+              merge = !flow && scan.trim_merge[site.object_id].prefix_execution(site, scan.units, steps,
+                scan.trim_links[site.object_id], equations.fetch(key, {}))
+              check = merge ? verify(dir, "trim_merge_#{i}_#{j}.lean", merge) : {}
+              site["trim_merge"] = check.merge("model_status" => check.fetch("status", "unknown"),
+                "status" => "unknown", "scope" => "merged_integer_prefix_and_selected_block")
+              models = [["trim_execution", execution, scan.trim_bytecode], ["trim_prefix", prefix, scan.trim_prefix],
+                        ["trim_branch", branch, scan.trim_branch], ["trim_flow", flow, scan.trim_flow],
+                        ["trim_merge", merge, scan.trim_merge]]
+              models.each do |kind, source, builders|
+                next unless source && site.dig(kind, "model_status") == "proved"
+                builder = builders.fetch(site.object_id)
+                rows = scan.trim_examples[builder.method_node]
+                next unless rows
+                site["trim_expectations"] = GenTrimExamples.check_examples(builder, rows, source, dir, "#{i}_#{j}")
+                if opts.key?(:trim_candidate) || opts[:trim_provider]
+                  site["trim_generalization"] = GenTrimGeneralization.check(builder, rows, source, dir, "#{i}_#{j}", opts)
+                end
+                break
+              end
+            end
+          end
+          if (trace = scan.substitution_rows[site.object_id])
+            text = GenSubstitution.certificate(trace, site, scan.units)
+            site["substitution_bytes"] = text ? verify(dir, "substitution_#{i}_#{j}.lean", text) : {"status"=>"unknown"}
+            if (builder = scan.substitution_paths[site.object_id])
+              path_text = builder.build(site,scan.units,trace)
+              site["substitution_paths"] = path_text ? verify(dir,"substitution_paths_#{i}_#{j}.lean",path_text) : {"status"=>"unknown"}
+            end
+            GenSubstitution.observe(scan.units, report["runtime"], site, i) if opts[:runtime]
+          end
           next unless site["candidate_guards"]
           site["guard_correspondence"] = guard_correspondence(scan,site,dir,"#{i}_#{j}")
           site["guard_bytecode"] = guard_bytecode(scan,site,dir,"#{i}_#{j}")
@@ -356,6 +552,12 @@ module RailsFormal
         end
       end
       GenGuardRuntime.bind(scan,report["runtime"]) if opts[:runtime]
+      GenEvalObservation.bind(scan.units,report["runtime"],candidates) if opts[:runtime]
+      if opts[:runtime]
+        GenTrimCaller.bind(scan,report["runtime"],candidates) do |source, key|
+          verify(dir, "trim_selection_#{key}.lean", source)
+        end
+      end
       schedules = []
       scan.units.each_with_index do |unit,index|
         unit.fetch("thread_models",[]).each do |entry|
@@ -363,6 +565,31 @@ module RailsFormal
           target = File.join(dir,folder)
           FileUtils.mkdir_p(target)
           result = schedule(entry.fetch("model"),target,opts[:limit])
+          if entry["transaction_expressions"]
+            result["sqlite_integer"] = GenSqliteInteger.check(target, entry.fetch("model"))
+            result["integer_guard"] = GenIntegerGuard.check(target, entry)
+            generated = GenTransactionProof.generate(entry.fetch("model"),entry.fetch("transaction_expressions"))
+            if generated
+              result["parametric_transaction"] = GenParametricTransaction.check(target,entry)
+              agreement = GenTransactionAgreement.generate(entry.fetch("model"), entry.fetch("transaction_expressions"))
+              result["transaction_agreement"] = agreement ? verify(target,"transaction_agreement.lean",agreement) : {"status"=>"unknown","reason"=>"unsupported_transaction"}
+              result["transaction_agreement"]["scope"] = "concrete_initial_state"
+              text, formulas, laws = generated
+              result["symbolic_transaction"] = verify(target,"transaction_formulas.lean",text).merge("formulas"=>formulas,"variables"=>entry.fetch("model").fetch("db").keys,"scope"=>"integer_model")
+              status = result.fetch("symbolic_transaction").fetch("status")
+              status = laws.nil? ? "unknown" : "no_candidates" if !laws || laws.empty?
+              result["symbolic_transaction"]["conservation"] = {"status"=>status,"candidates"=>laws || []}
+              result["symbolic_transaction"]["proposals"] = GenTransactionProposal.analyze(target, entry.fetch("model"), entry.fetch("transaction_expressions"), text, opts)
+              symbolic = result.fetch("symbolic_transaction")
+              symbolic["run_laws"] = GenTransactionRunLaws.check(target, entry, symbolic.fetch("proposals"))
+              symbolic["guarded_laws"] = GenGuardedLaws.check(target, entry, symbolic.fetch("run_laws"))
+              groups = GenLawGroups.summarize(symbolic.fetch("run_laws"))
+              symbolic["law_groups"] = groups if groups
+              symbolic["law_basis"] = GenLawBasis.check(target, symbolic.fetch("run_laws")) if groups
+            else
+              result["symbolic_transaction"] = {"status"=>"unknown","reason"=>"expression_limit"}
+            end
+          end
           schedules << entry.merge("unit"=>index,"directory"=>folder,"result"=>result)
         end
       end

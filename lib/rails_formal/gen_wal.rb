@@ -4,6 +4,7 @@ require_relative "gen_audit"
 require_relative "gen_wal_guard"
 require_relative "gen_wal_plan"
 require_relative "gen_wal_series"
+require_relative "gen_wal_bounds"
 require_relative "gen_wal_crash"
 require_relative "gen_wal_receipt"
 require_relative "gen_wal_outbox"
@@ -13,6 +14,7 @@ module RailsFormal
   class GenWal
     include GenWalPlan
     include GenWalSeries
+    include GenWalBounds
     include GenWalCrash
     include GenWalReceipt
     include GenWalOutbox
@@ -45,9 +47,17 @@ module RailsFormal
       @checks = checks.map do |item|
         raise ArgumentError unless Array === item && item.size == 2
         keys,value = item
-        raise ArgumentError unless Array === keys && !keys.empty? && keys.uniq == keys
-        slots = keys.map { |k| @keys.index(k) || raise(ArgumentError) }
-        raise ArgumentError unless slots.sum { |i| @initial[i] } == integer(value)
+        if Array === keys
+          raise ArgumentError unless keys.uniq == keys
+          keys = keys.to_h { |key| [key,1] }
+        end
+        raise ArgumentError unless Hash === keys && !keys.empty?
+        slots = keys.to_h do |key,weight|
+          slot = @keys.index(key) || raise(ArgumentError)
+          raise ArgumentError if integer(weight).zero?
+          [slot,weight]
+        end
+        raise ArgumentError unless weighted_total(slots,@initial) == integer(value)
         [slots,value]
       end
       @tx = threads.map do |ops|
@@ -63,7 +73,14 @@ module RailsFormal
       if spec.key?("attempts")
         @attempts = spec.fetch("attempts")
         raise ArgumentError unless @outbox == "delta" && Array === @attempts &&
-          @attempts.size.between?(1,64) && (@attempts - %w[drop lost ok]).empty?
+          @attempts.size.between?(1,64)
+        @attempts = @attempts.map do |entry|
+          entry = [0,entry] if String === entry
+          raise ArgumentError unless Array === entry && entry.size == 2
+          rank,outcome = entry
+          raise ArgumentError if integer(rank).negative? || !%w[drop lost ok].include?(outcome)
+          [rank,outcome]
+        end
       end
       @guards ||= Array.new(@tx.size) if @branching
       ids = @tx.each_index.to_a
@@ -104,7 +121,7 @@ module RailsFormal
         order["violations"] = []
         order.fetch("commits") { [order["fresh"],order["final"]] }.each_with_index do |row,t|
           @checks.each_with_index do |(slots,value),j|
-            order["violations"] << [t,j] unless slots.sum { |k| row.fetch(k) } == value
+            order["violations"] << [t,j] unless weighted_total(slots,row) == value
           end
           @bounds.each do |k,lo,hi|
             breaches << [i,t,@keys[k],row[k]] unless row[k].between?(lo,hi)
@@ -117,6 +134,24 @@ module RailsFormal
       result.merge!("reverse"=>reverse,"bound_violations"=>breaches) if reverse
       cert = GenAudit.verify(dir,"wal.lean",lean(result))
       status = cert["status"]
+      result["any_order_invariants"] = @checks.map do |slots,_|
+        status == "proved" && invariant_preserved?(slots) ? "proved" : "unknown"
+      end
+      result["any_order_int64"] = @keys.each_with_index.to_h do |key,k|
+        [key,status == "proved" && (int64_safe?(k) || guarded_limits(k)) ? "proved" : "unknown"]
+      end
+      repeated = repeated_strategies
+      result["repeated_int64"] = repeated.to_h do |k,proof|
+        [@keys[k],status == "proved" && proof&.fetch(:safe) ? "proved" : "unknown"]
+      end
+      unless @bounds.empty?
+        result["repeated_bounds"] = @bounds.to_h do |k,_,_|
+          [@keys[k],status == "proved" && repeated[k]&.fetch(:bounded) ? "proved" : "unknown"]
+        end
+        result["any_order_bounds"] = bound_strategies.to_h do |k,mode|
+          [@keys[k],status == "proved" && mode ? "proved" : "unknown"]
+        end
+      end
       violations = runs.flat_map { |r| r.fetch("violations") } + breaches
       status = violations.empty? ? "reproduced" : "violated" if status == "proved"
       if @attempts && runs.any? { |r| r.fetch("attempts").last.fetch("pending").positive? }
@@ -153,6 +188,8 @@ module RailsFormal
           code += "theorem retryOrder : commit 1 0 firstCommit tx1 = none /\\ commit 1 1 firstCommit tx1 = some secondCommit := stale_retry 0 initial tx0 tx1\n"
         end
       end
+      code << invariant_prefix_lean
+      code << all_bounds_lean
       return code if @series
       {"stale"=>"initial","fresh"=>"firstCommit","final"=>"secondCommit"}.each do |key,state|
         values = result.fetch(key).map { |v| integer(v) }
@@ -161,12 +198,12 @@ module RailsFormal
       @checks.each_with_index do |(slots,v),i|
         %w[firstCommit secondCommit].each_with_index do |state,t|
           rel = result.fetch("violations").include?([t,i]) ? "!=" : "=="
-          code += "theorem check#{t}_#{i} : (total #{slots.inspect} #{state} #{rel} (#{v} : Int)) = true := by decide +kernel\n"
+          code += "theorem check#{t}_#{i} : (total #{lean_keys(slots)} #{state} #{rel} (#{v} : Int)) = true := by decide +kernel\n"
         end
         next if @guards || result.fetch("violations").any? { |_,j| i == j }
-        code += "theorem balance#{i} (s : State) : total #{slots.inspect} (execute s tx0) = total #{slots.inspect} s /\\ " \
-                "total #{slots.inspect} (execute (execute s tx0) tx1) = total #{slots.inspect} s := by\n" \
-                "  exact both_commits #{slots.inspect} s tx0 tx1 (by decide +kernel) (by decide +kernel)\n"
+        code += "theorem balance#{i} (s : State) : total #{lean_keys(slots)} (execute s tx0) = total #{lean_keys(slots)} s /\\ " \
+                "total #{lean_keys(slots)} (execute (execute s tx0) tx1) = total #{lean_keys(slots)} s := by\n" \
+                "  exact both_commits #{lean_keys(slots)} s tx0 tx1 (by decide +kernel) (by decide +kernel)\n"
       end
       code << bounds_lean(result) if result["reverse"]
       code
@@ -193,9 +230,9 @@ module RailsFormal
                   "  simp [guard#{i}] at enabled <;> omega\n"
         end
         @checks.each_with_index do |(slots,_),j|
-          next unless @tx[i].sum { |slot,d| slots.include?(slot) ? d : 0 }.zero?
-          code << "theorem guardedSum#{i}_#{j} (s : State) : total #{slots.inspect} (guarded guard#{i} tx#{i} s) = total #{slots.inspect} s := by\n" \
-                  "  exact guarded_total #{slots.inspect} guard#{i} tx#{i} (by decide +kernel) s\n"
+          next unless @tx[i].sum { |slot,d| slots.fetch(slot,0) * d }.zero?
+          code << "theorem guardedSum#{i}_#{j} (s : State) : total #{lean_keys(slots)} (guarded guard#{i} tx#{i} s) = total #{lean_keys(slots)} s := by\n" \
+                  "  exact guarded_total #{lean_keys(slots)} guard#{i} tx#{i} (by decide +kernel) s\n"
         end
       end
       [result,result.fetch("reverse")].each_with_index do |row,i|
@@ -222,7 +259,7 @@ module RailsFormal
         code << "theorem reverseRows#{t} : (List.range #{@keys.size}).map #{state} = #{values.inspect} := by decide +kernel\n"
         @checks.each_with_index do |(slots,v),j|
           rel = rev.fetch("violations").include?([t,j]) ? "!=" : "=="
-          code << "theorem revSum#{t}_#{j} : (total #{slots.inspect} #{state} #{rel} (#{v} : Int)) = true := by decide +kernel\n"
+          code << "theorem revSum#{t}_#{j} : (total #{lean_keys(slots)} #{state} #{rel} (#{v} : Int)) = true := by decide +kernel\n"
         end
       end
       @bounds.each do |k,lo,hi|
@@ -240,6 +277,17 @@ module RailsFormal
                 "  exact any_order initial [tx0, tx1] #{k} (#{lo}) (#{hi}) (by decide +kernel) (by decide +kernel) pre post h\n"
       end
       code
+    end
+
+    # Use Ruby and Lean integers for products, never SQLite REAL promotion.
+    def weighted_total(slots,row)
+      slots.sum { |k,w| row.fetch(k) * w }
+    end
+
+    def lean_keys(slots)
+      return "(#{slots.keys.inspect} : List Nat)" if slots.values.all? { |w| w == 1 }
+      terms = slots.map { |k,w| "(#{k},#{w})" }
+      "([#{terms.join(',')}] : List (Prod Nat Int))"
     end
 
     def integer(v)

@@ -1043,7 +1043,8 @@ module RailsFormalCLI
             "Quint bounded simulation did not return a conclusive invariant result.", commands)
         end
 
-        candidates = Dir.glob(File.join(directory, "candidate-#{depth}-*.itf.json")).filter_map do |path|
+        candidates = Dir.glob("candidate-#{depth}-*.itf.json", base: directory).filter_map do |name|
+          path = File.join(directory, name)
           trace = JSON.parse(File.read(path))
           next unless trace.dig("#meta", "status") == "violation"
           next unless trace.dig("#meta", "source") == model_relative

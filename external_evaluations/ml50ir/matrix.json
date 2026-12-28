@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "issue_set": [99, 102, 103, 104, 105],
+  "base_commit": "3e25f99",
+  "criteria": [
+    {
+      "id": "MEM-ALLOC-READ-WRITE-FREE",
+      "issue": 99,
+      "status": "verified",
+      "kind": "kernel-definition + neutral-execution + native-c",
+      "evidence": [
+        "ML50IR/Memory.lean",
+        "lib/ml50ir/memory.rb",
+        "test/fixtures/ml50ir/memory_cases.json",
+        "test/ml50ir_memory_test.rb",
+        "test/fixtures/ml50ir/c/safe.c"
+      ],
+      "commands": [
+        "lake build ML50IR",
+        "ruby -w test/ml50ir_memory_test.rb"
+      ],
+      "notes": "alloc/read/write/free are total with explicit failure; safe C fixture runs under ASan."
+    },
+    {
+      "id": "MEM-ALIAS-BOUNDS",
+      "issue": 99,
+      "status": "verified",
+      "kind": "kernel-theorem + fixtures",
+      "evidence": [
+        "ML50IR/Memory.lean",
+        "test/fixtures/ml50ir/memory_cases.json"
+      ],
+      "commands": ["lake env lean test/ml50ir_lean_check.lean"],
+      "notes": "alias_symmetric proved; overlap/adjacent/distinct-block fixtures."
+    },
+    {
+      "id": "MEM-UAF-OOB-DETECTION",
+      "issue": 99,
+      "status": "verified",
+      "kind": "neutral + native-c",
+      "evidence": [
+        "test/fixtures/ml50ir/c/uaf.c",
+        "test/fixtures/ml50ir/c/oob.c",
+        "test/fixtures/ml50ir/c/double_free.c",
+        "test/ml50ir_memory_test.rb"
+      ],
+      "commands": [
+        "ruby -w test/ml50ir_memory_test.rb",
+        "ruby -w test/ml50ir_external_test.rb"
+      ],
+      "notes": "GCC AddressSanitizer detects heap-use-after-free, heap-buffer-overflow and double-free."
+    },
+    {
+      "id": "MEM-UNINIT-NEUTRAL",
+      "issue": 99,
+      "status": "verified",
+      "kind": "neutral-execution",
+      "evidence": [
+        "ML50IR/Memory.lean",
+        "lib/ml50ir/memory.rb",
+        "test/fixtures/ml50ir/memory_cases.json"
+      ],
+      "commands": ["ruby -w test/ml50ir_memory_test.rb"],
+      "notes": "Neutral IR classifies the uninitialised read as UB."
+    },
+    {
+      "id": "MEM-UNINIT-NATIVE",
+      "issue": 99,
+      "status": "blocked",
+      "kind": "native",
+      "evidence": [
+        "test/fixtures/ml50ir/c/uninit.c",
+        "lib/ml50ir/memory.rb"
+      ],
+      "commands": ["wsl -e bash -lc 'command -v valgrind; command -v clang'"],
+      "reason": "MemorySanitizer/Valgrind are not installed; ASan does not detect uninitialised reads, so no native claim is made."
+    },
+    {
+      "id": "MEM-UB-NOT-ARBITRARY",
+      "issue": 99,
+      "status": "verified",
+      "kind": "kernel-theorem",
+      "evidence": ["ML50IR/Memory.lean", "test/ml50ir_lean_check.lean"],
+      "commands": ["lake env lean test/ml50ir_lean_check.lean"],
+      "notes": "read_ok_implies_initialized proves success => live, in-bounds, initialized; UB is never replaced by a value."
+    },
+    {
+      "id": "MEM-C-RUST-SEPARATE",
+      "issue": 99,
+      "status": "verified",
+      "kind": "kernel-type-separation + native",
+      "evidence": [
+        "ML50IR/Memory.lean",
+        "lib/ml50ir/memory.rb",
+        "test/fixtures/ml50ir/rust/safe_borrow.rs",
+        "test/fixtures/ml50ir/rust/use_after_move.rs"
+      ],
+      "commands": ["ruby -w test/ml50ir_memory_test.rb"],
+      "notes": "C pointer and Rust borrow assumptions are distinct Lean structures and Ruby profiles; rustc rejects use-after-move with E0382."
+    },
+    {
+      "id": "MEM-FAIL-CLOSED-UNMODELED",
+      "issue": 99,
+      "status": "verified",
+      "kind": "kernel-definition + fixtures",
+      "evidence": ["ML50IR/Memory.lean", "test/fixtures/ml50ir/memory_cases.json"],
+      "commands": ["ruby -w test/ml50ir_memory_test.rb"],
+      "notes": "realloc/volatile/atomics/foreign/longjmp/pointer-arith are unsupported, not success."
+    },
+    {
+      "id": "FUN-CAPTURE",
+      "issue": 102,
+      "status": "verified",
+      "kind": "executable-lean + ruby-differential",
+      "evidence": ["ML50IR/Functional.lean", "lib/ml50ir/functional.rb", "test/ml50ir_functional_test.rb"],
+      "commands": ["ruby -w test/ml50ir_functional_test.rb"],
+      "notes": "Shifted substitution keeps the free variable free; naive substitution captures it."
+    },
+    {
+      "id": "FUN-STRATEGY",
+      "issue": 102,
+      "status": "verified",
+      "kind": "executable-lean + ruby-differential",
+      "evidence": ["ML50IR/Functional.lean", "lib/ml50ir/functional.rb"],
+      "commands": ["ruby -w test/ml50ir_functional_test.rb"],
+      "notes": "Omega fixture terminates under CBN and diverges under CBV."
+    },
+    {
+      "id": "FUN-TERMINATION",
+      "issue": 102,
+      "status": "verified",
+      "kind": "executable-lean + ruby-differential",
+      "evidence": ["ML50IR/Functional.lean", "lib/ml50ir/functional.rb"],
+      "commands": ["ruby -w test/ml50ir_functional_test.rb"],
+      "notes": "Cyclic Prolog reaches the fuel bound (exhausted); missing predicate is complete with zero solutions."
+    },
+    {
+      "id": "FUN-PROLOG-SOLUTION-ORDER",
+      "issue": 102,
+      "status": "verified",
+      "kind": "executable-lean + ruby-differential",
+      "evidence": ["ML50IR/Functional.lean", "lib/ml50ir/functional.rb"],
+      "commands": ["ruby -w test/ml50ir_functional_test.rb"],
+      "notes": "Clause order changes [a,b] to [b,a]; occurs check rejects X=f(X)."
+    },
+    {
+      "id": "FUN-LAZY-EAGER-FIXTURE",
+      "issue": 102,
+      "status": "verified",
+      "kind": "kernel-theorem",
+      "evidence": ["ML50IR/Functional.lean", "test/ml50ir_lean_check.lean"],
+      "commands": ["lake env lean test/ml50ir_lean_check.lean"],
+      "notes": "lazy_to_eager_rejected and lazy_to_eager_without_thunks_rejected are kernel-proved."
+    },
+    {
+      "id": "FUN-NATIVE-PROLOG",
+      "issue": 102,
+      "status": "blocked",
+      "kind": "native",
+      "evidence": ["lib/ml50ir/functional.rb"],
+      "commands": ["wsl -e swipl --version"],
+      "reason": "SWI-Prolog is absent; no native Prolog differential was executed."
+    },
+    {
+      "id": "FUN-NATIVE-HASKELL",
+      "issue": 102,
+      "status": "blocked",
+      "kind": "native",
+      "evidence": ["lib/ml50ir/functional.rb"],
+      "commands": ["wsl -e ghc --version", "wsl -e runghc --version"],
+      "reason": "GHC/runghc are absent; no native Haskell differential was executed."
+    },
+    {
+      "id": "HW-MULTIVALUED",
+      "issue": 103,
+      "status": "verified",
+      "kind": "kernel-theorem + executable",
+      "evidence": ["ML50IR/Hardware.lean", "test/fixtures/ml50ir/hardware_cases.json"],
+      "commands": ["lake env lean test/ml50ir_lean_check.lean", "ruby -w test/ml50ir_hardware_test.rb"],
+      "notes": "Four-valued AND/OR/NOT tables with commutativity proofs and X/Z propagation fixtures."
+    },
+    {
+      "id": "HW-DELTA-CYCLE",
+      "issue": 103,
+      "status": "verified",
+      "kind": "neutral-execution",
+      "evidence": ["ML50IR/Hardware.lean", "lib/ml50ir/hardware.rb"],
+      "commands": ["ruby -w test/ml50ir_hardware_test.rb"],
+      "notes": "Acyclic netlist settles to 0/0; combinational loop exhausts fuel and is not success."
+    },
+    {
+      "id": "HW-SCAN-CYCLE",
+      "issue": 103,
+      "status": "verified",
+      "kind": "kernel-theorem + executable",
+      "evidence": ["ML50IR/Hardware.lean", "lib/ml50ir/hardware.rb"],
+      "commands": ["ruby -w test/ml50ir_hardware_test.rb"],
+      "notes": "PLC scan outputs follow the sampled input schedule."
+    },
+    {
+      "id": "HW-STATE-INVARIANT",
+      "issue": 103,
+      "status": "verified",
+      "kind": "kernel-theorem",
+      "evidence": ["ML50IR/Hardware.lean"],
+      "commands": ["lake env lean test/ml50ir_lean_check.lean"],
+      "notes": "scan_preserves_safety_invariant: output true implies input and safety true."
+    },
+    {
+      "id": "HW-UPDATE-ORDER",
+      "issue": 103,
+      "status": "verified",
+      "kind": "executable-lean + ruby-differential",
+      "evidence": ["ML50IR/Hardware.lean", "lib/ml50ir/hardware.rb"],
+      "commands": ["ruby -w test/ml50ir_hardware_test.rb"],
+      "notes": "Synchronous update differs observably from sequential update."
+    },
+    {
+      "id": "HW-TIMING-ND-BOUNDARY",
+      "issue": 103,
+      "status": "verified",
+      "kind": "kernel-definition + fixtures",
+      "evidence": ["ML50IR/Hardware.lean", "test/fixtures/ml50ir/hardware_cases.json"],
+      "commands": ["ruby -w test/ml50ir_hardware_test.rb"],
+      "notes": "Inertial/transport delay, arbitrary interleaving, metastability and multi-clock are explicit unsupported."
+    },
+    {
+      "id": "HW-VENDOR-SIMULATOR",
+      "issue": 103,
+      "status": "blocked",
+      "kind": "native",
+      "evidence": ["lib/ml50ir/hardware.rb"],
+      "commands": ["wsl -e iverilog -V", "wsl -e verilator --version", "wsl -e yosys -V"],
+      "reason": "iverilog/verilator/yosys are absent; only the neutral reference simulator is compared."
+    },
+    {
+      "id": "HW-HARDWARE-IN-THE-LOOP",
+      "issue": 103,
+      "status": "blocked",
+      "kind": "hardware",
+      "evidence": ["ML50IR/Hardware.lean"],
+      "commands": [],
+      "reason": "No hardware-in-the-loop fixture or board is available; hardwareVerified is false."
+    },
+    {
+      "id": "REF-FORWARD-OBS",
+      "issue": 104,
+      "status": "verified",
+      "kind": "kernel-theorem",
+      "evidence": ["ML50IR/Refinement.lean", "test/ml50ir_lean_check.lean"],
+      "commands": ["lake env lean test/ml50ir_lean_check.lean"],
+      "notes": "compile_sound: source evaluation is preserved by the compiled target AST."
+    },
+    {
+      "id": "REF-REVERSE-OBS",
+      "issue": 104,
+      "status": "verified",
+      "kind": "kernel-theorem",
+      "evidence": ["ML50IR/Refinement.lean"],
+      "commands": ["lake env lean test/ml50ir_lean_check.lean"],
+      "notes": "readback_compile: structural readback of every compiled expression."
+    },
+    {
+      "id": "REF-PROP-ERASURE-GUARDS",
+      "issue": 104,
+      "status": "verified",
+      "kind": "kernel-theorem + artifact-check",
+      "evidence": ["ML50IR/Refinement.lean", "lib/ml50ir/refinement.rb"],
+      "commands": ["ruby -w test/ml50ir_refinement_test.rb"],
+      "notes": "Prop fields are erased; a remaining Prop precondition requires a runtime guard."
+    },
+    {
+      "id": "REF-ARTIFACT-RUNTIME",
+      "issue": 104,
+      "status": "verified",
+      "kind": "real-runtime",
+      "evidence": [
+        "test/fixtures/ml50ir/refinement/ruby_add_one.json",
+        "test/fixtures/ml50ir/refinement/c_add_one.json",
+        "test/fixtures/ml50ir/refinement/ruby_clamp.json"
+      ],
+      "commands": ["ruby -w test/ml50ir_refinement_test.rb"],
+      "notes": "Emitted Ruby runs on CRuby; emitted C compiles and runs with GCC/ASan."
+    },
+    {
+      "id": "REF-NONREPRESENTABLE",
+      "issue": 104,
+      "status": "verified",
+      "kind": "kernel-theorem + artifact-check",
+      "evidence": ["ML50IR/Refinement.lean", "test/fixtures/ml50ir/refinement/reject_c_option.json"],
+      "commands": ["ruby -w test/ml50ir_refinement_test.rb"],
+      "notes": "Function/dependent/quotient/Prop and C option/array are rejected with stable codes."
+    },
+    {
+      "id": "REF-HASH-BINDING",
+      "issue": 104,
+      "status": "verified",
+      "kind": "artifact-check",
+      "evidence": ["lib/ml50ir/refinement.rb", "test/fixtures/ml50ir/refinement/reject_stale_hash.json"],
+      "commands": ["ruby -w test/ml50ir_refinement_test.rb"],
+      "notes": "Source SHA256 and required theorem bindings are validated; stale hashes and unknown theorems are rejected."
+    },
+    {
+      "id": "EXT-ADR",
+      "issue": 105,
+      "status": "verified",
+      "kind": "document",
+      "evidence": ["external_evaluations/ml50ir/ADR_105.md"],
+      "commands": [],
+      "notes": "License, version pin, TCB, supported subset, unsupported constructs, timeout and unknown policy are recorded."
+    },
+    {
+      "id": "EXT-EVIDENCE-BINDING",
+      "issue": 105,
+      "status": "verified",
+      "kind": "evidence",
+      "evidence": ["external_evaluations/ml50ir/evidence.json", "lib/ml50ir/external.rb"],
+      "commands": ["ruby -w test/ml50ir_external_test.rb"],
+      "notes": "Each check records command, observed version, exit status, output hash and trust class."
+    },
+    {
+      "id": "EXT-UNKNOWN-PROPAGATION",
+      "issue": 105,
+      "status": "verified",
+      "kind": "real-solver + kernel-theorem",
+      "evidence": ["ML50IR/External.lean", "lib/ml50ir/external.rb"],
+      "commands": ["ruby -w test/ml50ir_external_test.rb", "lake env lean test/ml50ir_lean_check.lean"],
+      "notes": "Z3 returns unknown for a bounded query; gate_not_verified_of_unknown blocks promotion."
+    },
+    {
+      "id": "EXT-TIMEOUT-FAIL-CLOSED",
+      "issue": 105,
+      "status": "verified",
+      "kind": "adapter-timeout + kernel-theorem",
+      "evidence": ["ML50IR/External.lean", "lib/ml50ir/external.rb"],
+      "commands": ["ruby -w test/ml50ir_external_test.rb"],
+      "notes": "Synthetic 1s adapter timeout is recorded as timeout and gate_timeout stays timeout; not a solver claim."
+    },
+    {
+      "id": "EXT-C-INTEGRATION",
+      "issue": 105,
+      "status": "verified",
+      "kind": "native-c",
+      "evidence": ["test/fixtures/ml50ir/c/safe.c", "test/fixtures/ml50ir/c/uaf.c"],
+      "commands": ["ruby -w test/ml50ir_external_test.rb"],
+      "notes": "WSL GCC 15.2.0 with ASan/UBSan is executed for safe and violating fixtures; Windows MinGW GCC 16.1.0 is not used for this evidence."
+    },
+    {
+      "id": "EXT-RUST-INTEGRATION",
+      "issue": 105,
+      "status": "verified",
+      "kind": "native-rust",
+      "evidence": ["test/fixtures/ml50ir/rust/safe_borrow.rs", "test/fixtures/ml50ir/rust/use_after_move.rs"],
+      "commands": ["ruby -w test/ml50ir_external_test.rb"],
+      "notes": "rustc 1.96.1 compiles the safe program and rejects use-after-move with E0382."
+    },
+    {
+      "id": "EXT-AENEAS-CHARON",
+      "issue": 105,
+      "status": "blocked",
+      "kind": "external-proof-tool",
+      "evidence": ["external_evaluations/ml50ir/ADR_105.md"],
+      "commands": ["probe for aeneas/charon"],
+      "reason": "Aeneas/Charon are not installed; evaluated as candidates only."
+    },
+    {
+      "id": "EXT-K-FRAMEWORK",
+      "issue": 105,
+      "status": "blocked",
+      "kind": "external-proof-tool",
+      "evidence": ["external_evaluations/ml50ir/ADR_105.md"],
+      "commands": ["probe for kompile/kprove"],
+      "reason": "K framework is not installed; evaluated as a candidate only."
+    },
+    {
+      "id": "EXT-LLVM",
+      "issue": 105,
+      "status": "blocked",
+      "kind": "external-proof-tool",
+      "evidence": ["external_evaluations/ml50ir/ADR_105.md"],
+      "commands": ["probe for llvm/clang"],
+      "reason": "LLVM tooling is not installed; evaluated as a candidate only."
+    }
+  ],
+  "aggregate": {
+    "status": "incomplete_due_to_blocked_toolchains",
+    "verified_count": 30,
+    "blocked_count": 8,
+    "note": "Blocked criteria are not counted as success. The implemented subsets are verified; absent native toolchains and hardware remain blocked."
+  }
+}

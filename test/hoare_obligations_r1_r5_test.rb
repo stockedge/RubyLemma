@@ -165,6 +165,8 @@ class HoareObligationsR1R5Test < Minitest::Test
       different = '{"created":true,"used":0,"approvedCount":0}'
       duplicate = '{ "approvedCount":0, "created":false, "used":0 }'
       ["", "false", "{}", "{bad", different.sub('"used":0', '"used":0.0'),
+       different.sub('"used":0', '"used":0,"used":0'),
+       different.sub('"used":0', '"used":1,"\u0075sed":0'),
        different.sub('"used":0', '"used":1,"used":0'), [different, duplicate].join("\n")].each do |text|
         File.binwrite(path, text)
         evaluation["sha256"] = Digest::SHA256.hexdigest(text)

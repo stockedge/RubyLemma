@@ -39,6 +39,7 @@ module RailsFormal
       when String then !node.empty? && !node.match?(/[[:space:]:|]/)
       when Array
         op,l,r = node
+        return node.length == 2 && valid?(l) if %w[abs succ next pred ~ +@ -@].include?(op)
         node.length == 3 && %w[+ - * / %].include?(op) &&
           (!%w[/ %].include?(op) || (Integer === r && !r.zero?)) &&
           valid?(l) && valid?(r)
@@ -56,6 +57,11 @@ module RailsFormal
       return "(#{node} : Int)" if Integer === node
       op,l,r = node
       x = lean(l,&input)
+      return "(#{x} #{op == 'pred' ? '-' : '+'} (1 : Int))" if %w[succ next pred].include?(op)
+      return x if op == "+@"
+      return "(-#{x})" if op == "-@"
+      return "(-#{x} - (1 : Int))" if op == "~"
+      return "(Int.ofNat (Int.natAbs #{x}))" if op == "abs"
       if ["/","%"].include?(op) && r.negative?
         term = "((-#{x}) #{op} (#{r.abs} : Int))"
         op == "%" ? "(-#{term})" : term

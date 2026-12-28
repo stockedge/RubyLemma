@@ -125,7 +125,7 @@ class VerificationPortfolio33Test < Minitest::Test
       ]
     }
     report = P.verification_plan(registry, root: ROOT)
-    assert_equal "planned_complete", report.dig("properties", 0, "status")
+    assert_equal "gap", report.dig("properties", 0, "status")
     assert_equal "gap", report.dig("properties", 1, "status")
     assert_equal "unverified", report.dig("properties", 1, "methods", "normal_test")
     reasons = report.dig("properties", 1, "method_results", "normal_test", "rejection_reasons").join("; ")
@@ -171,7 +171,7 @@ class VerificationPortfolio33Test < Minitest::Test
           }
         }]
       }
-      assert_equal "complete", P.verification_plan(registry, root: dir).fetch("status")
+      assert_equal "unverified", P.verification_plan(registry, root: dir).dig("properties", 0, "methods", "normal_test")
 
       # Tamper with artifact file content!
       File.write(target_file, "# tampered content\n")
@@ -204,7 +204,8 @@ class VerificationPortfolio33Test < Minitest::Test
       }]
     }
     report = P.verification_plan(narrow_registry, root: ROOT)
-    assert_equal "review_required", report.fetch("status")
+    assert_equal "gaps", report.fetch("status")
+    assert report.dig("properties", 0, "review_required")
     assert_equal ["authorization"], report.dig("properties", 0, "missing_required_risk_dimensions")
     assert_equal 1, P.verification_ci(narrow_registry, root: ROOT, strict: true).fetch("exit_code")
   end
@@ -258,10 +259,10 @@ class VerificationPortfolio33Test < Minitest::Test
     report = P.verification_plan(unapproved_gap, root: ROOT)
     assert_equal "gaps", report.fetch("status")
     assert_equal ["model_check"], report.dig("properties", 0, "unapproved_gaps")
-    assert_equal ["model_check"], report.dig("properties", 0, "unexpected_gaps")
+    assert_equal %w[normal_test model_check], report.dig("properties", 0, "unexpected_gaps")
   end
 
-  def test_positive_four_method_complete_plan_and_plan_evaluation_separation
+  def test_fabricated_four_method_plan_cannot_pass_strict_evaluation
     ev = valid_four_method_evidence(prop_id: "auth_balance")
     registry = {
       "properties" => [{
@@ -278,15 +279,50 @@ class VerificationPortfolio33Test < Minitest::Test
     assert_equal "rails_formal_verification_plan_declaration", decl.fetch("kind")
     assert_equal %w[model_check normal_test pbt theorem], decl.dig("properties", 0, "required_methods").sort
 
-    # Full evaluation passes strict CI and distinguishes implementation vs model/formal guarantees
     report = P.verification_plan(registry, root: ROOT)
+    assert_equal "gaps", report.fetch("status")
+    decl.dig("properties", 0, "required_methods").each do |method|
+      result = report.dig("properties", 0, "method_results", method)
+      assert_equal "unverified", result.fetch("status")
+      assert_includes result.fetch("rejection_reasons"), "missing bound live execution"
+    end
+    assert_equal 1, P.verification_ci(registry, root: ROOT, strict: true).fetch("exit_code")
+  end
+
+  def test_live_request_run_is_bound_to_executed_inputs
+    require_relative "../lib/rails_formal/request_portfolio"
+    registry = P.run_request_portfolio
+    report = P.verification_plan(registry, root: ROOT)
+    saved = JSON.parse(JSON.generate(registry))
+    assert_equal 1, P.verification_ci(saved, root: ROOT, strict: true).fetch("exit_code")
+    Dir.mktmpdir do |dir|
+      assert_equal 1, P.verification_ci(registry, root: dir, strict: true).fetch("exit_code")
+    end
     assert_equal "complete", report.fetch("status")
     assert_empty report.fetch("gaps")
-    assert_equal %w[normal_test pbt], report.dig("properties", 0, "guarantee_breakdown", "implementation", "passed").sort
-    assert_equal %w[model_check theorem], report.dig("properties", 0, "guarantee_breakdown", "model_or_formal", "passed").sort
+    assert_equal %w[differential normal_test pbt], report.dig("properties", 0, "guarantee_breakdown", "implementation", "passed").sort
+    assert_equal %w[model_check], report.dig("properties", 0, "guarantee_breakdown", "model_or_formal", "passed").sort
 
+    assert_equal "passed", report.dig("properties", 0, "methods", "theorem")
     ci = P.verification_ci(registry, root: ROOT, strict: true)
     assert_equal "passed", ci.fetch("status")
     assert_equal 0, ci.fetch("exit_code")
+
+    property = registry.fetch("properties").first
+    ev = property.fetch("method_evidence")
+    assert_equal 32, ev.dig("pbt", "accepted")
+    assert_equal 160, ev.dig("differential", "cases_executed")
+    assert_equal ev.dig("pbt", "rails_trace_sha256"), ev.dig("differential", "rails_trace_sha256")
+    assert_equal ev.dig("model_check", "quint_states_sha256"), ev.dig("differential", "quint_states_sha256")
+    original = ev.fetch("normal_test")
+    ev["normal_test"] = ev.fetch("pbt")
+    assert_equal 1, P.verification_ci(registry, root: ROOT, strict: true).fetch("exit_code")
+    ev["normal_test"] = original
+    assert_equal 0, P.verification_ci(registry, root: ROOT, strict: true).fetch("exit_code")
+    proof = property.dig("method_evidence", "theorem")
+    assert_equal Digest::SHA256.hexdigest(proof.fetch("statement")), proof.fetch("statement_sha256")
+    proof["statement_sha256"] = "0" * 64
+    assert_equal 1, P.verification_ci(registry, root: ROOT, strict: true).fetch("exit_code")
+    refute P.verification_plan(registry, root: ROOT).dig("properties", 0, "method_results", "theorem", "evidence_valid")
   end
 end

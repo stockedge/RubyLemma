@@ -24,6 +24,7 @@ module RailsFormal
     EVIDENCE_KIND = "rails_formal_gap_211_evidence"
     DEFAULT_SEED = 211
     DEFAULT_REPLAY_COUNT = 10
+    MIN_RSPEC_REPLAY_COUNT = DEFAULT_REPLAY_COUNT
     BIAS_TOTAL_VARIATION_THRESHOLD = 0.20
     REPOSITORY_ROOT = File.expand_path("../..", __dir__)
 
@@ -1378,6 +1379,9 @@ module RailsFormal
               "format" => "rspec",
               "status" => status,
               "rspec_available" => true,
+              "rspec_source_sha256" => Digest::SHA256.hexdigest(source),
+              "subprocess_executed" => result["spawn_error"].nil? && result["pid"].is_a?(Integer) &&
+                                       result["pid"].positive?,
               "exit_code" => result["exit_code"],
               "timed_out" => result["timed_out"],
               "pid" => result["pid"],
@@ -1395,6 +1399,8 @@ module RailsFormal
             "format" => "rspec",
             "status" => syntax_ok ? "syntax_verified" : "failed",
             "rspec_available" => !rspec_bin.nil?,
+            "rspec_source_sha256" => Digest::SHA256.hexdigest(source),
+            "subprocess_executed" => false,
             "exit_code" => syntax["exit_code"],
             "timed_out" => syntax["timed_out"],
             "pid" => syntax["pid"],
@@ -1444,6 +1450,9 @@ module RailsFormal
           signature = "exit_#{result['exit_code']}" if signature.nil? && outcome != "passed"
           {
             "index" => index,
+            "format" => "minitest",
+            "subprocess_executed" => result["spawn_error"].nil? &&
+                                     result["pid"].is_a?(Integer) && result["pid"].positive?,
             "fresh_process" => true,
             "pid" => result["pid"],
             "exit_code" => result["exit_code"],
@@ -1457,22 +1466,406 @@ module RailsFormal
             "duration_seconds" => result["duration_seconds"]
           }
         end
-        classify_replay(runs, replay_count: replay_count, clock_schedule: clock_schedule)
+        report = classify_replay(
+          runs, replay_count: replay_count, clock_schedule: clock_schedule, format: :minitest
+        )
+        report.merge(
+          "subprocess_executed" => runs.all? { |run| run["subprocess_executed"] == true }
+        )
       end
     end
 
-    def classify_replay(runs, replay_count:, clock_schedule: nil)
-      outcomes = runs.map { |run| run["outcome"] }
-      failed_runs = runs.select { |run| run["outcome"] == "failed" && run["property_violation"] }
-      passed_runs = runs.select { |run| run["outcome"] == "passed" }
-      signatures = runs.filter_map { |run| run["signature"] }.uniq
-      all_failed_same = outcomes.uniq == ["failed"] && failed_runs.length == replay_count &&
+    def replay_rspec_counterexample(counterexample, target_source:, replay_count: DEFAULT_REPLAY_COUNT,
+                                    timeout: 30, env: {})
+      raise ArgumentError, "replay_count must be a positive integer" unless
+        replay_count.is_a?(Integer) && replay_count.positive?
+
+      source = generate_regression_test(counterexample, format: :rspec)
+      source_sha256 = Digest::SHA256.hexdigest(source)
+      property = counterexample.fetch("property", REGRESSION_PROPERTY).to_s
+      rspec_bin = begin
+        Gem.bin_path("rspec-core", "rspec")
+      rescue StandardError, LoadError
+        nil
+      end
+      Dir.mktmpdir("gap211-rspec-replay-") do |directory|
+        File.write(File.join(directory, "target.rb"), target_source, encoding: "utf-8")
+        File.write(File.join(directory, "generated_spec.rb"), source, encoding: "utf-8")
+        runs = replay_count.times.map do |index|
+          run_id = "rspec-replay-#{index + 1}-#{Digest::SHA256.hexdigest("#{source_sha256}:#{index}")[0, 12]}"
+          if rspec_bin
+            run_env = {}
+            env.each { |key, value| run_env[key.to_s] = value.to_s }
+            run_env["GAP211_REPLAY_INDEX"] = index.to_s
+            command = [RbConfig.ruby, rspec_bin, "generated_spec.rb"]
+            result = run_subprocess(command, chdir: directory, env: run_env, timeout: timeout)
+            combined = result["stdout"] + result["stderr"]
+            outcome = if result["timed_out"]
+                        "timeout"
+                      elsif result["exit_code"] == 0
+                        "passed"
+                      elsif result["exit_code"] == 1
+                        "failed"
+                      else
+                        "error"
+                      end
+            signature = extract_failure_signature(combined)
+            signature = "exit_#{result['exit_code']}" if signature.nil? && outcome != "passed"
+            subprocess_executed = result["spawn_error"].nil? &&
+                                  result["pid"].is_a?(Integer) && result["pid"].positive?
+            {
+              "run_id" => run_id,
+              "index" => index,
+              "format" => "rspec",
+              "rspec_source_sha256" => source_sha256,
+              "property" => property,
+              "subprocess_executed" => subprocess_executed,
+              "fresh_process" => true,
+              "pid" => result["pid"],
+              "command" => command,
+              "exit_code" => result["exit_code"],
+              "timed_out" => result["timed_out"],
+              "outcome" => outcome,
+              "signature" => signature,
+              "property_violation" => outcome == "failed" && !signature.nil? &&
+                                      signature.include?("property violation"),
+              "stdout_sha256" => result["stdout_sha256"],
+              "stderr_sha256" => result["stderr_sha256"],
+              "duration_seconds" => result["duration_seconds"]
+            }
+          else
+            {
+              "run_id" => run_id,
+              "index" => index,
+              "format" => "rspec",
+              "rspec_source_sha256" => source_sha256,
+              "property" => property,
+              "subprocess_executed" => false,
+              "fresh_process" => true,
+              "pid" => nil,
+              "command" => [],
+              "exit_code" => nil,
+              "timed_out" => false,
+              "outcome" => "not_executed",
+              "signature" => nil,
+              "property_violation" => false,
+              "stdout_sha256" => Digest::SHA256.hexdigest(""),
+              "stderr_sha256" => Digest::SHA256.hexdigest(""),
+              "duration_seconds" => 0.0
+            }
+          end
+        end
+        report = classify_replay(
+          runs,
+          replay_count: replay_count,
+          format: :rspec,
+          rspec_source_sha256: source_sha256,
+          property: property
+        )
+        report.merge(
+          "format" => "rspec",
+          "rspec_source_sha256" => source_sha256,
+          "property" => property,
+          "subprocess_executed" => runs.all? { |run| run["subprocess_executed"] == true },
+          "rspec_binding" => validate_rspec_replay_binding(
+            runs,
+            expected_rspec_source_sha256: source_sha256,
+            expected_property: property,
+            expected_replay_count: replay_count
+          )
+        )
+      end
+    end
+
+    def validate_rspec_replay_binding(replay, expected_rspec_source_sha256: nil, expected_property: nil,
+                                      expected_replay_count: DEFAULT_REPLAY_COUNT,
+                                      rspec_source_sha256: nil, property: nil, replay_count: nil)
+      expected_digest = rspec_source_sha256 || expected_rspec_source_sha256
+      expected_prop = property || expected_property
+      expected_count = replay_count || expected_replay_count
+      errors = []
+      runs = if replay.is_a?(Hash)
+               replay["runs"]
+             elsif replay.is_a?(Array)
+               replay
+             end
+      if replay.is_a?(Hash)
+        if replay.key?("status")
+          status_value = replay["status"].to_s
+          if status_value == "syntax_verified"
+            errors << "legacy_syntax_verified_not_allowed"
+          elsif !status_value.empty? && status_value != "reproduced"
+            errors << "replay_status_not_reproduced:#{status_value}"
+          end
+        end
+        if replay.key?("subprocess_executed") && replay["subprocess_executed"] != true
+          errors << "replay_subprocess_not_executed"
+        end
+        expected_digest = replay["rspec_source_sha256"] if expected_digest.nil?
+        expected_prop = replay["property"] if expected_prop.nil?
+      end
+      unless runs.is_a?(Array)
+        errors << "runs_missing"
+        runs = []
+      end
+      unless expected_count.is_a?(Integer) && expected_count.positive?
+        errors << "invalid_expected_replay_count"
+        expected_count = DEFAULT_REPLAY_COUNT
+      end
+      if expected_count < MIN_RSPEC_REPLAY_COUNT
+        errors << "expected_replay_count_below_minimum:expected_#{expected_count}:minimum_#{MIN_RSPEC_REPLAY_COUNT}"
+      end
+      if replay.is_a?(Hash) && replay.key?("replay_count")
+        replay_count_value = replay["replay_count"]
+        if !replay_count_value.is_a?(Integer) || replay_count_value < MIN_RSPEC_REPLAY_COUNT
+          errors << "replay_count_below_minimum:got_#{replay_count_value.inspect}:minimum_#{MIN_RSPEC_REPLAY_COUNT}"
+        end
+      end
+      if expected_digest.nil?
+        expected_digest = runs.filter_map do |run|
+          run.is_a?(Hash) ? run["rspec_source_sha256"] : nil
+        end.find { |value| !value.to_s.empty? }
+      end
+      if expected_digest.to_s.empty?
+        errors << "missing_expected_rspec_source_sha256"
+      elsif !expected_digest.to_s.match?(/\A[0-9a-f]{64}\z/)
+        errors << "invalid_expected_rspec_source_sha256"
+      end
+      if replay.is_a?(Hash) && replay.key?("rspec_source_sha256")
+        replay_digest = replay["rspec_source_sha256"]
+        if replay_digest.to_s.empty?
+          errors << "replay_missing_rspec_source_sha256"
+        elsif !expected_digest.to_s.empty? && replay_digest != expected_digest
+          errors << "replay_rspec_source_sha256_mismatch"
+        end
+      end
+      if expected_prop.nil?
+        expected_prop = runs.filter_map do |run|
+          run.is_a?(Hash) ? run["property"] : nil
+        end.find { |value| !value.to_s.empty? }
+      end
+      errors << "missing_expected_property" if expected_prop.to_s.empty?
+      if replay.is_a?(Hash) && replay.key?("property")
+        replay_property = replay["property"]
+        if replay_property.to_s.empty?
+          errors << "replay_missing_property"
+        elsif !expected_prop.to_s.empty? && replay_property != expected_prop
+          errors << "replay_property_mismatch"
+        end
+      end
+      if runs.length != expected_count
+        errors << "run_count_mismatch:expected_#{expected_count}:got_#{runs.length}"
+      end
+      if runs.length < MIN_RSPEC_REPLAY_COUNT
+        errors << "run_count_below_minimum:got_#{runs.length}:minimum_#{MIN_RSPEC_REPLAY_COUNT}"
+      end
+
+      seen_ids = {}
+      seen_pids = {}
+      run_signatures = []
+      reference_signature = nil
+      runs.each_with_index do |run, index|
+        unless run.is_a?(Hash)
+          errors << "run_#{index}_not_hash"
+          next
+        end
+        run_id = run["run_id"]
+        if !run_id.is_a?(String) || run_id.strip.empty?
+          errors << "run_#{index}_missing_run_id"
+        elsif seen_ids[run_id]
+          errors << "duplicate_run_id:#{run_id}"
+        else
+          seen_ids[run_id] = true
+        end
+        run_digest = run["rspec_source_sha256"]
+        if run_digest.to_s.empty?
+          errors << "run_#{index}_missing_rspec_source_sha256"
+        elsif run_digest != expected_digest
+          errors << "run_#{index}_rspec_source_sha256_mismatch"
+        end
+        run_property = run["property"]
+        if run_property.to_s.empty?
+          errors << "run_#{index}_missing_property"
+        elsif !expected_prop.to_s.empty? && run_property != expected_prop
+          errors << "run_#{index}_property_mismatch"
+        end
+        unless run["subprocess_executed"] == true
+          errors << "run_#{index}_subprocess_not_executed"
+        end
+        unless run["fresh_process"] == true
+          errors << "run_#{index}_not_fresh_process"
+        end
+        pid = run["pid"]
+        if pid.is_a?(Integer) && pid.positive?
+          if seen_pids.key?(pid)
+            errors << "duplicate_pid:#{pid}:run_#{index}"
+          else
+            seen_pids[pid] = index
+          end
+        else
+          errors << "run_#{index}_invalid_pid"
+        end
+        command = run["command"]
+        command_missing = command.nil? ||
+                          (command.is_a?(String) && command.strip.empty?) ||
+                          (command.respond_to?(:empty?) && !command.is_a?(String) && command.empty?)
+        errors << "run_#{index}_missing_command" if command_missing
+        errors << "run_#{index}_legacy_syntax_verified" if run["status"].to_s == "syntax_verified"
+        errors << "run_#{index}_exit_code_not_1" unless run["exit_code"] == 1
+        errors << "run_#{index}_outcome_not_failed" unless run["outcome"] == "failed"
+        signature = run["signature"].to_s
+        run_signatures << signature
+        if signature.empty?
+          errors << "run_#{index}_missing_signature"
+        elsif !signature.include?("property violation")
+          errors << "run_#{index}_signature_not_property_violation"
+        end
+        unless signature.empty?
+          if reference_signature.nil?
+            reference_signature = signature
+          elsif signature != reference_signature
+            errors << "run_#{index}_signature_mismatch"
+          end
+        end
+        unless run["property_violation"] == true
+          errors << "run_#{index}_property_violation_not_true"
+        end
+        %w[stdout_sha256 stderr_sha256].each do |key|
+          value = run[key]
+          if value.to_s.empty?
+            errors << "run_#{index}_missing_#{key}"
+          elsif !value.to_s.match?(/\A[0-9a-f]{64}\z/)
+            errors << "run_#{index}_invalid_#{key}"
+          end
+        end
+      end
+
+      if run_signatures.uniq.length != 1
+        errors << "inconsistent_violation_signatures:distinct_#{run_signatures.uniq.length}"
+      end
+      distinct_run_ids = seen_ids.keys
+      if distinct_run_ids.length != expected_count
+        errors << "distinct_run_id_count_mismatch:expected_#{expected_count}:got_#{distinct_run_ids.length}"
+      end
+      if distinct_run_ids.length < MIN_RSPEC_REPLAY_COUNT
+        errors << "distinct_run_id_count_below_minimum:got_#{distinct_run_ids.length}:minimum_#{MIN_RSPEC_REPLAY_COUNT}"
+      end
+      distinct_pids = seen_pids.keys
+      if distinct_pids.length != expected_count
+        errors << "distinct_pid_count_mismatch:expected_#{expected_count}:got_#{distinct_pids.length}"
+      end
+      if distinct_pids.length < MIN_RSPEC_REPLAY_COUNT
+        errors << "distinct_pid_count_below_minimum:got_#{distinct_pids.length}:minimum_#{MIN_RSPEC_REPLAY_COUNT}"
+      end
+      valid = errors.empty?
+      {
+        "schema_version" => SCHEMA_VERSION,
+        "kind" => "rails_formal_gap_211_rspec_replay_binding_validation",
+        "criterion_id" => "PBT7.C3",
+        "status" => valid ? "valid" : "rejected",
+        "valid" => valid,
+        "errors" => errors,
+        "run_count" => runs.length,
+        "distinct_run_ids" => distinct_run_ids,
+        "distinct_run_id_count" => distinct_run_ids.length,
+        "distinct_pids" => distinct_pids,
+        "distinct_pid_count" => distinct_pids.length,
+        "expected_replay_count" => expected_count,
+        "expected_rspec_source_sha256" => expected_digest,
+        "expected_property" => expected_prop
+      }
+    end
+
+    def classify_replay(runs, replay_count:, clock_schedule: nil, format: nil,
+                        rspec_source_sha256: nil, property: nil)
+      runs = [] unless runs.is_a?(Array)
+      rspec_binding = nil
+      rspec_binding_valid = true
+      rspec_runs_present = if format.to_s != "minitest"
+                             runs.any? do |run|
+                               run.is_a?(Hash) &&
+                                 (%w[run_id rspec_source_sha256 property subprocess_executed status].any? { |key| run.key?(key) } ||
+                                  run["format"].to_s == "rspec")
+                             end
+                           else
+                             false
+                           end
+      if format.to_s == "rspec" || rspec_runs_present
+        rspec_binding = validate_rspec_replay_binding(
+          runs,
+          expected_rspec_source_sha256: rspec_source_sha256,
+          expected_property: property,
+          expected_replay_count: replay_count
+        )
+        rspec_binding_valid = rspec_binding["valid"] == true
+      end
+
+      integrity_errors = []
+      unless replay_count.is_a?(Integer) && replay_count.positive?
+        integrity_errors << "invalid_replay_count:#{replay_count.inspect}"
+      end
+      if runs.length != replay_count
+        integrity_errors << "run_count_mismatch:expected_#{replay_count}:got_#{runs.length}"
+      end
+      integrity_seen_pids = {}
+      runs.each_with_index do |run, index|
+        unless run.is_a?(Hash)
+          integrity_errors << "run_#{index}_not_hash"
+          next
+        end
+        integrity_errors << "run_#{index}_not_fresh_process" unless run["fresh_process"] == true
+        pid = run["pid"]
+        if pid.is_a?(Integer) && pid.positive?
+          if integrity_seen_pids.key?(pid)
+            integrity_errors << "duplicate_pid:#{pid}:run_#{index}"
+          else
+            integrity_seen_pids[pid] = index
+          end
+        else
+          integrity_errors << "run_#{index}_invalid_pid"
+        end
+        integrity_errors << "run_#{index}_subprocess_not_executed" if run["subprocess_executed"] == false
+        integrity_errors << "run_#{index}_legacy_syntax_verified" if run["status"].to_s == "syntax_verified"
+        if run["timed_out"] != true && !run["exit_code"].is_a?(Integer)
+          integrity_errors << "run_#{index}_missing_exit_code"
+        end
+        %w[stdout_sha256 stderr_sha256].each do |key|
+          value = run[key]
+          if value.to_s.empty?
+            integrity_errors << "run_#{index}_missing_#{key}"
+          elsif !value.to_s.match?(/\A[0-9a-f]{64}\z/)
+            integrity_errors << "run_#{index}_invalid_#{key}"
+          end
+        end
+      end
+      integrity_distinct_pid_count = integrity_seen_pids.keys.length
+      if replay_count.is_a?(Integer) && integrity_distinct_pid_count != replay_count
+        integrity_errors << "distinct_pid_count_mismatch:expected_#{replay_count}:got_#{integrity_distinct_pid_count}"
+      end
+      subprocess_integrity_valid = integrity_errors.empty?
+
+      outcomes = runs.map { |run| run.is_a?(Hash) ? run["outcome"] : nil }
+      failed_runs = runs.select do |run|
+        run.is_a?(Hash) && run["outcome"] == "failed" && run["property_violation"]
+      end
+      passed_runs = runs.select { |run| run.is_a?(Hash) && run["outcome"] == "passed" }
+      signatures = runs.filter_map { |run| run.is_a?(Hash) ? run["signature"] : nil }.uniq
+      comparison_count = replay_count.is_a?(Integer) && replay_count.positive? ? replay_count : runs.length
+      all_failed_same = outcomes.uniq == ["failed"] && failed_runs.length == comparison_count &&
                         signatures.length == 1 && signatures.first.to_s.include?("property violation")
-      all_passed = outcomes.uniq == ["passed"] && passed_runs.length == replay_count
+      all_passed = outcomes.uniq == ["passed"] && passed_runs.length == comparison_count
       flaky = !all_failed_same && !all_passed &&
               (outcomes.uniq.length > 1 || signatures.length > 1 ||
-               failed_runs.length.between?(1, replay_count - 1))
-      status = if all_failed_same
+               failed_runs.length.between?(1, comparison_count - 1))
+      rejected = !rspec_binding_valid || !subprocess_integrity_valid
+      rejection_reasons = []
+      if rspec_binding && rspec_binding["valid"] != true
+        rspec_binding.fetch("errors", []).each { |error| rejection_reasons << "rspec_binding:#{error}" }
+      end
+      integrity_errors.each { |error| rejection_reasons << "subprocess_integrity:#{error}" }
+      status = if rejected
+                 "rejected"
+               elsif all_failed_same
                  "reproduced"
                elsif all_passed
                  "fixed_passed"
@@ -1482,8 +1875,10 @@ module RailsFormal
                  "inconsistent"
                end
       reproduced_count = failed_runs.length
-      rate = replay_count.positive? ? reproduced_count.to_f / replay_count : 0.0
-      isolation = if flaky
+      rate = replay_count.is_a?(Integer) && replay_count.positive? ? reproduced_count.to_f / replay_count : 0.0
+      reported_all_same = !rejected && all_failed_same
+      reported_flaky = !rejected && flaky
+      isolation = if reported_flaky
                     {
                       "isolated" => true,
                       "bucket" => "flaky_quarantine",
@@ -1494,7 +1889,7 @@ module RailsFormal
                   else
                     nil
                   end
-      {
+      report = {
         "schema_version" => SCHEMA_VERSION,
         "kind" => "rails_formal_gap_211_replay_stability",
         "criterion_id" => "PBT7.C3",
@@ -1510,16 +1905,25 @@ module RailsFormal
         "reproduction_rate" => rate,
         "reproduction_fraction" => "#{reproduced_count}/#{replay_count}",
         "reproduction_percent" => "#{(rate * 100).round(2)}%",
-        "all_same_violation" => all_failed_same,
-        "same_violation" => all_failed_same,
+        "all_same_violation" => reported_all_same,
+        "same_violation" => reported_all_same,
         "signature_count" => signatures.length,
         "signatures" => signatures,
         "outcome_counts" => outcomes.tally,
-        "fresh_process_replays" => true,
-        "flaky" => flaky,
+        "fresh_process_replays" => !rejected,
+        "flaky" => reported_flaky,
         "isolated" => isolation,
+        "rejection_reasons" => rejection_reasons,
+        "subprocess_integrity_valid" => subprocess_integrity_valid,
+        "subprocess_integrity" => {
+          "valid" => subprocess_integrity_valid,
+          "errors" => integrity_errors,
+          "distinct_pid_count" => integrity_distinct_pid_count
+        },
         "runs" => runs
       }
+      report["rspec_binding"] = rspec_binding if rspec_binding
+      report
     end
 
     def check_ruby_syntax(source)
@@ -1558,11 +1962,13 @@ module RailsFormal
         counterexample, format: :minitest, target_source: target_source(:fixed)
       )
       rspec_source = generate_regression_test(counterexample, format: :rspec)
+      rspec_source_sha256 = Digest::SHA256.hexdigest(rspec_source)
+      rspec_property = counterexample.fetch("property", REGRESSION_PROPERTY).to_s
       rspec_syntax = check_ruby_syntax(rspec_source)
       rspec_buggy = evaluate_generated_regression(
         counterexample, format: :rspec, target_source: target_source(:buggy)
       )
-      stable = replay_counterexample(
+      stable = replay_rspec_counterexample(
         counterexample, target_source: target_source(:buggy), replay_count: replay_count
       )
       fixed_replay = replay_counterexample(
@@ -1579,7 +1985,26 @@ module RailsFormal
         counterexample, target_source: target_source(:clock_sensitive), replay_count: replay_count,
         clock_schedule: [counterexample.dig("environment", "clock"), "2026-12-17T00:00:00Z"]
       )
-      rspec_buggy_ok = %w[failed syntax_verified].include?(rspec_buggy["status"])
+      rspec_buggy_ok = rspec_buggy["status"] == "failed" &&
+                       rspec_buggy["exit_code"] == 1 &&
+                       rspec_buggy["subprocess_executed"] == true &&
+                       rspec_buggy["rspec_source_sha256"] == rspec_source_sha256 &&
+                       rspec_buggy["pid"].is_a?(Integer) && rspec_buggy["pid"].positive? &&
+                       rspec_buggy["failure_signature"].to_s.include?("property violation")
+      rspec_replay_binding = validate_rspec_replay_binding(
+        stable,
+        expected_rspec_source_sha256: rspec_source_sha256,
+        expected_property: rspec_property,
+        expected_replay_count: replay_count
+      )
+      rspec_replay_binding_ok = rspec_replay_binding["valid"] == true &&
+                                stable["status"] == "reproduced" &&
+                                stable["format"] == "rspec" &&
+                                stable["rspec_source_sha256"] == rspec_source_sha256 &&
+                                stable["property"] == rspec_property &&
+                                stable["subprocess_executed"] == true &&
+                                stable["runs"].length == replay_count &&
+                                rspec_replay_binding["distinct_run_ids"].length == replay_count
       checks = {
         "counterexample_reproduced" => counterexample["reproduced"] == true,
         "minitest_buggy_failed" => minitest_buggy["status"] == "failed" &&
@@ -1590,7 +2015,12 @@ module RailsFormal
         "rspec_generated_syntax_valid" => rspec_syntax["status"] == "passed" &&
                                           rspec_source.include?("RSpec.describe") &&
                                           rspec_buggy_ok,
-        "replay_10_of_10" => stable["status"] == "reproduced" &&
+        "rspec_replay_digest_bound" => replay_count.is_a?(Integer) &&
+                                       replay_count >= DEFAULT_REPLAY_COUNT &&
+                                       rspec_replay_binding_ok,
+        "replay_10_of_10" => replay_count.is_a?(Integer) &&
+                             replay_count >= DEFAULT_REPLAY_COUNT &&
+                             stable["status"] == "reproduced" &&
                              stable["reproduced_count"] == replay_count &&
                              stable["reproduction_fraction"] == "#{replay_count}/#{replay_count}" &&
                              stable["reproduction_rate"] == 1.0 &&
@@ -1619,7 +2049,8 @@ module RailsFormal
           "minitest_fixed" => minitest_fixed.reject { |key, _| key == "generated_source" },
           "rspec_syntax" => rspec_syntax,
           "rspec_buggy" => rspec_buggy.reject { |key, _| key == "generated_source" },
-          "rspec_source_sha256" => Digest::SHA256.hexdigest(rspec_source)
+          "rspec_source_sha256" => rspec_source_sha256,
+          "rspec_replay_binding" => rspec_replay_binding
         },
         "replay" => {
           "stable" => stable,

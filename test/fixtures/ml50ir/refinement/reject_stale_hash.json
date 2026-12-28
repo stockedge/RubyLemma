@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "reject-stale-hash",
+  "lean_module": "ML50IR.Refinement",
+  "lean_program": "ML50IR.Refinement.addOne",
+  "target": "ruby",
+  "args": [41],
+  "arg_types": ["int"],
+  "result_type": "int",
+  "preconditions": [],
+  "guards": [],
+  "expected_stdout": "42",
+  "theorems": [
+    "ML50IR.Refinement.readback_compile",
+    "ML50IR.Refinement.compile_sound"
+  ],
+  "source_sha256": {
+    "ML50IR/Refinement.lean": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "prop_erased": false
+}

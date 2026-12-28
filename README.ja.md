@@ -82,6 +82,24 @@ expect(discount(1000,  0)).to eq(1000)
 RubyLemma はこの曖昧さを検出し、候補同士を区別する入力（101円・10%）を
 提示します。どちらが業務ルールかの最終判断は人間に委ねられます。
 
+### エージェントに推奨仕様を聞く
+
+このリポジトリを Codex で開き、新しいチャットで次のように依頼します。
+別のプロジェクトで使う場合は、先に [rubylemma-spec-advisor フォルダ](.agents/skills/rubylemma-spec-advisor)
+を丸ごと、そのプロジェクトの `.agents/skills/` にコピーしてください。
+
+```text
+$rubylemma-spec-advisor
+101円の10%引きは90円と91円のどちらにすべきですか？
+料金仕様書、テスト、Git履歴を調べ、両案の根拠と回帰テスト案を示してください。
+判断材料が足りなければ、結論を左右する質問を一つに絞ってください。
+```
+
+実際の案件では、対象のメソッド名、テストファイル、OGIS レポートのパスなどを添えます。
+[このスキル](.agents/skills/rubylemma-spec-advisor/SKILL.md) は現行の動作と業務上の根拠を分けて示し、
+回答に応じて推奨案を見直します。個別の例への回答を一般規則の承認とは扱いません。
+仕様への署名やテストの書き込みも自動では行いません。
+
 ## 仕組み
 
 ```mermaid
@@ -97,6 +115,41 @@ flowchart TD
     H --> I[仕様と証拠]
 ```
 
+### Gemで手元のRailsプロジェクトを調べる
+
+Ruby 3.4以上、Prism、RubyGems、Gitを用意します。このリポジトリでGemをビルドして
+ローカルにインストールし、診断対象の外から実行します。
+
+```sh
+gem build rubylemma.gemspec --output rubylemma.gem
+gem install --local --no-document ./rubylemma.gem
+rubylemma diagnose /path/to/rails-app > inventory.json
+rubylemma diagnose /path/to/rails-app --text
+```
+
+出力先も対象の外に置きます。アプリを起動せず、DBに接続せずにファイルを静的に調べ、
+実行前後のファイルとGitの状態を比較します。通信の制限はRubyプロセス内で働きます。
+RBSファイルを含む場合は、事前にローカルキャッシュから `rbs` Gemと依存ライブラリを
+導入してください。未導入の場合、RBSファイルは未解析として記録されます。
+
+終了コード0は解析済みファイルがあり、解析対象内に未解決のファイルが残らなかったことを示します。
+1は解析未完了または安全性チェックの失敗、2は引数や対象の指定エラーです。
+対象外のファイルと制約も確認してください。アプリの動作や仕様との一致は証明しません。
+
+### Railsサンプルで再送時の動作を検証する
+
+信頼できるチェックアウトでLean、[Railsの依存ライブラリ](rails_example/DEPENDENCIES.md)、
+Quintを準備し、環境変数 `QUINT_BIN` にQuintの実行ファイルを指定します。
+
+    ruby tools/verification_portfolio.rb request-run --output request-report.json
+
+一時SQLite上でRSpecの通常例と32通りの再送シナリオを実行します。
+HTTP応答とDB状態を計160操作にわたってQuintと照合し、Leanの2定理の型と依存公理を確認します。
+対象は各シナリオで1人の申請者が同じキーを使って順番に再送する場合です。
+並行実行やRailsとLeanの一般的な同値性は保証しません。
+終了コードと `ci.strict_exit_code` を確認してください。
+保存したJSONだけを `plan` や `ci` に渡しても実行済みとは判定されません。
+
 ## 証明の範囲
 
 候補仕様が既存テストを説明できることの証明は、その仕様が意図された
@@ -105,9 +158,26 @@ flowchart TD
 検証可能な範囲は、対応している言語構成要素・モデル・明示した前提に
 依存します。詳細は [docs/reference.ja.md](docs/reference.ja.md) を参照してください。
 
+## プロジェクトステータス
+
+| 能力 | ステータス |
+|---|---|
+| 制限付き Lean → Ruby コンパイル | **Verified (bounded subset)** — `LeanRuby/` 全 57 ファイル `partial` 0 件、本番 `compileExpr`→`printExpr`/`printExprTail`→パーサ→YARV の E2E 合成証明、CRuby 3.4.13 全 220 命令の `DEFINE_INSN` 直接パーサ・意味論、および高階 `Array#map`/`select`/`reduce`・`Hash#transform_values`・相互再帰トランポリン・辞書渡し多態を証明済。任意 Lean/Ruby・不純クロージャ・C プリプロセッサ／GCC 等の TCB は `unknown` |
+| 多言語 Lean → Python / Java / Kotlin / Rust コンパイル＆深層検証 | **Verified (bounded subset)** — 全域（0 `partial`）5 言語マルチターゲットエミッタ＋**5 言語（CRuby 3.4.13 / CPython 3.12 / OpenJDK 21 / Kotlin 2.2.21 / Rust 1.96.1 `#![forbid(unsafe_code)]`）28/28 差分一致**＋各言語のバイトコード・借用検査（`E0382`/`E0499`）・並行性・FFI 検証スタックを証明・実測済。任意多言語等価性、各コンパイラ/VM/LLVM の TCB、`eval`/Reflection/`unsafe`/不透明 JNI・C 拡張は `unknown` |
+| RSpec 期待値抽出 | **Partial (bounded subset)** — `describe`/`context`・`before`/`after` フック順・静的 `shared_examples`/`it_behaves_like`・`subject`/`let`/`let!`・`FactoryBot` トレイト/上書き・有界スタブ仮定（`AssumedContract → Property`）・Rails リクエスト/コントローラの HTTP ステータス/JSON/DB 件数変化スペック・制限付き独自マッチャーを RSpec 3.13 の 1 対 1 トレース照合＋Lean 証明で検証済。`allow_any_instance_of`・`receive_message_chain`・動的 `include_examples`・実行時 `it` ループ・任意マッチャー・外部 Rack ミドルウェアは `unknown` |
+| Minitest 抽出 | **Partial (bounded subset)** — `setup`/`teardown`・継承・双対性・`assert_*` 群を 1 対 1 トレース再結合＋Lean 証明で検証済。任意拡張は `unknown` |
+| 仕様候補生成 | **Partial (bounded OGIS + CEGIS)** — プロバイダ抽象化 LLM 候補＆一般性質提案ループ＋Lean 4 包摂/区別入力/一般性質証明＋人間対話 disambiguation＆RSpec 回帰テスト自動書き戻し（`bin/rubylemma discover`）、Z3＋実ランタイム CEGIS、および複数メソッド横断 ActiveRecord SQLite WAL の長さ k 区別シーケンス CEGIS を実装済。明示的人間署名のない生存候補は常に非規範（`normative_approved: false`） |
+| 仕様曖昧性検出 | **Partial (extended bounded)** — 1 変数・2 変数整数、丸め・区分線形、Boolean CNF、文字列、`BigDecimal` 丸めモード（`HALF_UP`/`HALF_EVEN`/`FLOOR`）、日時・タイムゾーン境界、Array/Hash 同値性・マージ衝突の全入力同値性／区別反例を Lean 証明済（無界空間の不可能性定理含む）。`NaN`/Infinity・DST/TZDB・独自比較子は `unknown` |
+| 仕様のみからの質問応答＆Spec-to-PBT 同期 | **Partial (typed, digest-bound & 3 実在 OSS 実測)** — 多段契約グラフ、承認済み仕様→実行可能 Ruby PBT 自動生成（500+ 試行＆シュリンク）＋`source_sha256`/`schema_sha256` `stale` 自動再検証＆PR 差分レポート、実 Cloudflare Workers AI GPU ハルシネーション検知、および実在 MIT OSS 3 リポジトリ（`blazer`/`pundit`/`devise`、実測 11,447 行・54 問・ハルシネーション 0 件）のベンチマークを実証済。LLM の確率的一般化は `unknown`、人間被験者評価は `not_run` |
+| Rails / ActiveRecord リプレイ | **Partial (multi-layer & live DBs)** — Rails 8 ActiveRecord（コールバック・楽観ロック・関連・トリガ・Outbox）、実 SQLite WAL、実 PostgreSQL 18.7 SSI (`40001`)、Cloudflare D1/DO/Queues、実在 MIT OSS（`blazer`/`pundit`/`devise`）直接抽出を実証済。未導入の外部 MySQL/Redis/Kafka 実サーバは `blocked_not_installed` |
+| 任意の Rails アプリケーション検証 | **Research** — 固定 7 層 Assume-Guarantee 合成検証と有界 OSS 抽出は実証済だが、仕様・不変条件のない無条件全体検証は原理的に不可能（`unknown`） |
+| 業務ルールの完全自動復元 | **Research** — Ed25519 署名付き人間レビュー束およびバグと意図の識別不能性定理を実装済だが、自動的な規範承認は原理的に不可能（`normative_approved: false`） |
+
 ## 直近の検証済み部分範囲と未証明の限界
 
-W143–W171 の検証済み部分範囲は台帳に記録しており、上記の状態を完了へ引き上げるものではありません。Lean フロントエンドの再帰的な呼び出し引数検査の健全性と `compileExpr_preserves_callsValid`、`PureExpr`/`PureCond`/`PureLet` に限定したプリンタ往復と `evalCore`/`evalRuby`/`execStraight` のスカラー・条件分岐の橋渡し（`LeanRuby.Emit.printExpr` は `partial`/不透明のまま）、LCNF コンストラクタ変換定理と PC 添字付き YARV 制御フロー細化、厳密な 1 対 1 のイベント別トレース再結合を行う `MinitestEvidenceVerifier` と `assert_raises`/`assert_same`/`assert_includes`/`within`/`change_by`/`respond_to`/`have_attributes` の抽出忠実性定理、候補集合が有界な文字列述語・文字列長・列挙メンバーシップの曖昧性検査（`all_strings_lean_checked`）、ノード証拠バインディングと DFS による循環検出、`ask --model-report` の source-root 来歴検証を備えた型付き `Bool`/`String`/`str_length` 契約グラフ、ActiveRecord の `allow_nil`/`other_than` 数値性・ASCII 限定正規化・`dependent: :destroy`/`:restrict_with_error`/`:nullify`/`:delete_all` 削除リプレイ、長さ・包含バリデーション定理、および規範承認を行わない `capability_boundary_summary` が含まれます。W155–W160 では、PR #286 の extras-allowed literal include family と既存の証明・検証器・文書を保持した `origin/main` 同期、`LeanRuntime` の算術・ガード則と配列 YARV 操作および `Lower` の call/ctor/bool-cases 意味論、`or`/`not` 文字列曖昧性の等価定理と `SpecCandidateGenerator` の曖昧性 dispatch、独立証拠検証器に裏付けられた契約グラフバインディング、ActiveRecord の `dependent: :restrict_with_exception` と `has_one` 削除 probe および人間レビュー用バンドル出力（`export_review_bundle`）、`spec_workflow --verify-evidence-integrity` を追加しました。W162–W171 では、末尾ループ・トランポリンと `Option`/`List`/`String` ランタイムガード・cases lowering の証明、制限付き Prism AST 抽出健全性モデルと RSpec トレース 1 対 1 claim 一意性、`SpecAnswerabilityGate` のゼロハルシネーション・逐次消去・witness 絞り込み・矛盾ゲート健全性証明、`eqConst`/長さ/吸収の文字列曖昧性証明と専用テストスイート、アンカー付き完全一致フォーマット・`has_one :restrict_with_exception`・exclusion の ActiveRecord リプレイ、リポジトリルート制限および `source_sha256` バインディング付き `model_replay` 契約グラフ検証、Ed25519 署名付き人間 `review-bundle` の出力・検証・`--diff`・成熟度監査、RubyLemma 名を含む `origin/main` 同期（PR #287–#303）と `Rails.Gen01`/`Rails.Gen04` の証明監査統合、および Windows での生バイト `source_digest`・オブザーバ TracePoint 移植性改善を追加しました。LCNF 変換の細化、`PureExpr`/`PureCond`/`PureLet` を超える完全な Ruby プリンタ、CRuby C VM の内部意味論、任意の Rails アプリケーション検証、自動的な規範業務ルール承認は未証明のままであり、未対応の形式は `unknown` または `unsupported` のままです。
+W143–W242 の検証済み部分範囲はすべて Lean 4 カーネル証明（`sorry`/`admit`/未承認 `axiom` 0 件、標準公理のみ）と実ランタイム検証で裏付けられています。主な到達点は、(1) `LeanRuby/` 配下 **全 57 ファイルの `partial` 0 件化**（`Emit`/`Frontend`/`IR`/`RubyImport`/`MultiTarget`/`RustTarget` 全域化・本番 `compileExpr`→`printExpr`/`printExprTail`→パーサ→YARV の E2E 合成証明および高階関数・相互再帰トランポリン・辞書渡し多態・`Hash#transform_values` 証明）、(2) CRuby 3.4.13 **全 110 基本命令＋110 `trace_*`＝220/220 命令の `DEFINE_INSN` 直接パーサ・操作意味論**、(3) **Python 3.12・Java 21・Kotlin 2.2.21・Rust 1.96.1** ネイティブ 5 言語マルチターゲットエミッタ（5 言語 28/28 差分一致）および各言語のバイトコード・借用検査（`E0382`/`E0499`）・並行性・FFI 深層検証スタック（`tools/polyglot_py_java_kt_audit.rb`, `tools/five_lang_differential.rb`）、(4) Zenn 記事フロー一気通貫（プロバイダ抽象化 LLM 候補＆一般性質提案→Lean 4 包摂/区別入力/一般性質証明→人間 disambiguation＆RSpec 回帰テスト自動書き戻し、`FactoryBot`/`let!`/有界スタブ仮定抽出、承認済み仕様→Ruby PBT 生成＆PR `stale` 自動再検証、実在 MIT OSS 3 リポジトリ 54 問・11,447 行実測ベンチマーク、`bin/rubylemma` CLI & `rubylemma.gemspec`、`tools/zenn_rust_complete_audit.rb`、計 36 定理）、(5) Track A+C 検証群（RSpec 階層＆Rails リクエストスペック・状態遷移 CEGIS・`BigDecimal`/日時/Array・Hash 曖昧性、`tools/track_ac_audit.rb`、計 30 定理）、(6) 実 **PostgreSQL 18.7** SSI（`SQLSTATE 40001`）・実 **Cloudflare D1 / Workers AI / DO / Queues**・9 能力横断監査（`tools/cap_status_audit.rb`）・Ed25519 署名付き人間レビュー束です。
+
+一方で、無制限の任意 Lean/Ruby/Python/Java/Kotlin プログラム一般、各言語コンパイラ・VM・C プリプロセッサ・GCC 等の TCB、ソースのない不透明 C 拡張 / JNI、任意 `eval`/`exec`/動的 Reflection、未導入の外部 MySQL/Redis/Kafka 実サーバ（`blocked_not_installed`）、無仕様の任意 Rails アプリ全体検証、LLM の確率的一般化、実人間被験者による理解度評価（`not_run`）、および業務規範の自動承認（`normative_approved: false`）は未証明・未対応のままであり、常に `unknown` または `unsupported` として扱います。
 
 ## ドキュメント
 

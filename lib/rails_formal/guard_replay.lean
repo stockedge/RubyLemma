@@ -21,7 +21,7 @@ inductive Op where
   | dispatch (table : List (Prod Int Nat)) (other : Nat)
   | plus | minus | mul | quot | rem
   | cmp (rel : Int -> Int -> Prop)
-  | neg
+  | neg | magnitude | successor | predecessor | complement | negate | positive
   | member
   | stringify
   | finishString
@@ -87,6 +87,12 @@ def replay (code : List Op) : Nat -> Nat -> List Nat -> List Value -> List Value
     | some .minus, .num y::.num x::s => next locals (.num (x - y)::s) path
     | some .plus, .bytes y::.bytes x::s => next locals (.bytes (x ++ y)::s) path
     | some (.cmp rel), .num y::.num x::s => next locals (.flag (rel x y)::s) path
+    | some .successor, .num x::s => next locals (.num (x + 1)::s) path
+    | some .predecessor, .num x::s => next locals (.num (x - 1)::s) path
+    | some .negate, .num x::s => next locals (.num (-x)::s) path
+    | some .positive, .num x::s => next locals (.num x::s) path
+    | some .complement, .num x::s => next locals (.num (-x - 1)::s) path
+    | some .magnitude, .num x::s => next locals (.num (Int.ofNat x.natAbs)::s) path
     | some .neg, .flag p::s => next locals (.flag (Not p)::s) path
     | some .member, .num x::.num y::s => next locals (.flag (y = x)::s) path
     | some .member, .num x::.interval a b ex::s =>

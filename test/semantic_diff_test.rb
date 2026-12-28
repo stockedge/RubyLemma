@@ -8,7 +8,10 @@ require "rbconfig"
 require "tmpdir"
 require_relative "../lib/rails_formal/semantic_diff"
 
+require_relative "support/rf40_replay_probe"
+
 class SemanticDiffTest < Minitest::Test
+  include RailsFormal::ReplayProbe
   D = RailsFormal::SemanticDiff
   H = RailsFormal::HoareObligations
   T = RailsFormal::TemporalModel
@@ -147,18 +150,9 @@ class SemanticDiffTest < Minitest::Test
   def test_pr_report_separates_replayed_differences_from_model_only_ones
     old_document = { "operations" => [{ "id" => "approve", "from" => "pending", "to" => "approved", "guard" => "role == \"admin\"", "updates" => { "used" => "used" } }] }
     new_document = { "operations" => [{ "id" => "approve", "from" => "pending", "to" => "approved", "guard" => "role == \"member\"", "updates" => { "used" => "used + 1" } }] }
-    replay = {
-      "performed" => true, "status" => "reproduced",
-      "provenance" => "live_execution",
-      "implementation_commit" => "a" * 40,
-      "model_commit" => "b" * 40,
-      "trace_sha256" => "c" * 64,
-      "command" => ["ruby", "probe.rb"],
-      "diffs" => [{
-        "action" => "approve", "change" => "allow_to_deny", "environment" => { "role" => "admin" },
-        "expected" => true, "actual" => false
-      }]
-    }
+    replay = observe_approval({ "role" => "admin" },
+                              before: ->(env) { env.fetch("role") == "admin" },
+                              after: ->(env) { env.fetch("role") == "member" })
     report = D.pr_report(old_document, new_document, domains: { "role" => %w[admin member], "used" => [0] }, replay: replay)
     assert_equal "performed", report.dig("implementation_replay", "status")
     assert_equal true, report.dig("implementation_replay", "verified")
@@ -356,9 +350,10 @@ class SemanticDiffTest < Minitest::Test
     assert_equal "review_required_unverified_dependencies", report.fetch("status")
     assert_equal 1, report.fetch("unverified_dependencies").length
     assert_equal "actor and owner are distinct", report.dig("assumption_changes", "removed").first
-    assert report.fetch("implementation_confirmed_differences").any?
+    assert_empty report.fetch("implementation_confirmed_differences")
+    refute report.dig("implementation_replay", "verified")
     assert_equal review.fetch("replay").fetch("diffs").first.fetch("environment"),
-                 report.fetch("implementation_confirmed_differences").first.fetch("witness", {})["environment"]
+                 report.dig("implementation_replay", "diffs", 0, "environment")
   end
 
   # #40 R1/R3: an empty or missing domain must not become a no-change result at
@@ -466,14 +461,9 @@ class SemanticDiffTest < Minitest::Test
                                         "guard" => "role == \"admin\"", "updates" => { "used" => "used" } }] }
     new_document = { "operations" => [{ "id" => "approve", "from" => "pending", "to" => "approved",
                                         "guard" => "role == \"member\"", "updates" => { "used" => "used + 1" } }] }
-    replay = {
-      "performed" => true, "status" => "reproduced", "provenance" => "live_execution",
-      "implementation_commit" => "a" * 40, "model_commit" => "b" * 40, "trace_sha256" => "c" * 64,
-      "diffs" => [{
-        "action" => "approve", "change" => "allow_to_deny", "environment" => { "role" => "member" },
-        "expected" => true, "actual" => false
-      }]
-    }
+    replay = observe_approval({ "role" => "member" },
+                              before: ->(env) { env.fetch("role") == "member" },
+                              after: ->(env) { env.fetch("role") == "admin" })
     report = D.pr_report(old_document, new_document,
                          domains: { "role" => %w[admin member], "used" => [0] }, replay: replay)
     assert_equal "performed", report.dig("implementation_replay", "status")
@@ -528,14 +518,9 @@ class SemanticDiffTest < Minitest::Test
                                         "guard" => "role == \"admin\"", "updates" => { "used" => "used" } }] }
     new_document = { "operations" => [{ "id" => "approve", "from" => "pending", "to" => "approved",
                                         "guard" => "role == \"member\"", "updates" => { "used" => "used + 1" } }] }
-    replay = {
-      "performed" => true, "status" => "reproduced", "provenance" => "live_execution",
-      "implementation_commit" => "a" * 40, "model_commit" => "b" * 40, "trace_sha256" => "c" * 64,
-      "diffs" => [{
-        "action" => "approve", "change" => "allow_to_deny", "environment" => { "role" => "admin" },
-        "expected" => true, "actual" => false
-      }]
-    }
+    replay = observe_approval({ "role" => "admin" },
+                              before: ->(env) { env.fetch("role") == "admin" },
+                              after: ->(env) { env.fetch("role") == "member" })
     report = D.pr_report(old_document, new_document,
                          domains: { "role" => %w[admin member], "used" => [0] }, replay: replay)
     assert_equal "review_required_replayed_differences", report.fetch("status")

@@ -211,4 +211,26 @@ theorem duplicate_property_ids_block_closure (plans : List PropertyPlan)
     | true => exact absurd ((hasNoDupIds_iff_nodup _).mp h) hDup
   simp [hFalse]
 
+/-- Strict closure supplies a bound witness for every declared obligation.
+The caller remains responsible for choosing the required methods and collecting real evidence. -/
+theorem strict_closure_evidence_soundness (plans : List PropertyPlan)
+    (records : List TypedEvidence) (passed : strictClosurePassed plans records = true) :
+    plans ≠ [] ∧ (plans.map (·.id)).Nodup ∧
+      ∀ p ∈ plans, ∀ m ∈ p.requiredMethods, ∃ e ∈ records,
+        e.methodKind = m ∧ e.propertyId = p.id ∧ e.specHash = p.specHash ∧
+        e.subjectHash = p.subjectHash ∧ e.artifactHash = e.actualArtifactHash ∧
+        e.result = .passed ∧ metricsValidFor m e.metrics = true := by
+  simp only [strictClosurePassed, Bool.and_eq_true] at passed
+  obtain ⟨⟨nonempty, unique⟩, complete⟩ := passed
+  refine ⟨?_, (hasNoDupIds_iff_nodup _).mp unique, ?_⟩
+  · intro empty
+    simp [empty] at nonempty
+  · intro p hp m hm
+    have allMethods : propertyStrictComplete p records = true :=
+      List.all_eq_true.mp complete p hp
+    have found : hasValidEvidence p m records = true :=
+      List.all_eq_true.mp allMethods m hm
+    obtain ⟨e, member, valid⟩ := List.any_eq_true.mp found
+    exact ⟨e, member, passed_evidence_soundness p m e valid⟩
+
 end Rails.VerificationPortfolio

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "safe-alloc-write-read-free",
+      "steps": [
+        { "op": "alloc", "size": 1 },
+        { "op": "write", "id": 0, "off": 0, "value": 7 },
+        { "op": "read", "id": 0, "off": 0 },
+        { "op": "free", "id": 0 }
+      ],
+      "expected": { "status": "ok" }
+    },
+    {
+      "id": "use-after-free",
+      "steps": [
+        { "op": "alloc", "size": 1 },
+        { "op": "write", "id": 0, "off": 0, "value": 7 },
+        { "op": "free", "id": 0 },
+        { "op": "read", "id": 0, "off": 0 }
+      ],
+      "expected": { "status": "ub", "ub": "use_after_free" }
+    },
+    {
+      "id": "out-of-bounds-write",
+      "steps": [
+        { "op": "alloc", "size": 1 },
+        { "op": "write", "id": 0, "off": 1, "value": 7 }
+      ],
+      "expected": { "status": "ub", "ub": "out_of_bounds" }
+    },
+    {
+      "id": "out-of-bounds-read",
+      "steps": [
+        { "op": "alloc", "size": 1 },
+        { "op": "read", "id": 0, "off": 1 }
+      ],
+      "expected": { "status": "ub", "ub": "out_of_bounds" }
+    },
+    {
+      "id": "uninitialized-read",
+      "steps": [
+        { "op": "alloc", "size": 1 },
+        { "op": "read", "id": 0, "off": 0 }
+      ],
+      "expected": { "status": "ub", "ub": "uninitialized_read" }
+    },
+    {
+      "id": "double-free",
+      "steps": [
+        { "op": "alloc", "size": 1 },
+        { "op": "free", "id": 0 },
+        { "op": "free", "id": 0 }
+      ],
+      "expected": { "status": "ub", "ub": "double_free" }
+    },
+    {
+      "id": "invalid-pointer",
+      "steps": [
+        { "op": "read", "id": 99, "off": 0 }
+      ],
+      "expected": { "status": "ub", "ub": "invalid_pointer" }
+    },
+    {
+      "id": "zero-size-allocation",
+      "steps": [
+        { "op": "alloc", "size": 0 }
+      ],
+      "expected": { "status": "unsupported", "reason": "zero-size allocation is implementation-defined" }
+    },
+    {
+      "id": "over-large-allocation",
+      "steps": [
+        { "op": "alloc", "size": 5000 }
+      ],
+      "expected": { "status": "unsupported", "reason": "allocation exceeds bounded model" }
+    },
+    {
+      "id": "realloc",
+      "op": "realloc",
+      "expected": { "status": "unsupported", "reason": "realloc is outside the bounded allocator model" }
+    },
+    {
+      "id": "volatile-read",
+      "op": "volatile_read",
+      "expected": { "status": "unsupported", "reason": "volatile access is outside the memory model" }
+    },
+    {
+      "id": "pointer-arithmetic",
+      "op": "pointer_arith",
+      "expected": { "status": "unsupported", "reason": "pointer arithmetic is outside the bounded block model" }
+    }
+  ],
+  "alias": [
+    { "id": "same-block-overlap", "args": [0, 0, 4, 0, 2, 4], "expected": true },
+    { "id": "same-block-adjacent", "args": [0, 0, 4, 0, 4, 4], "expected": false },
+    { "id": "different-block", "args": [0, 0, 4, 1, 0, 4], "expected": false }
+  ],
+  "rust": [
+    { "id": "move-twice", "case": "move_twice", "expected_ub": "use_after_move" },
+    { "id": "shared-then-move", "case": "shared_then_move", "expected_ub": "use_after_move" },
+    { "id": "shared-then-mut", "case": "shared_then_mut", "expected_ub": "borrow_conflict" }
+  ],
+  "profiles": {
+    "c_kind": "c-pointer",
+    "rust_kind": "rust-borrow",
+    "c_provenance_modeled": false,
+    "rust_unsafe_modeled": false
+  }
+}

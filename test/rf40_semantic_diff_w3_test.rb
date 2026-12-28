@@ -109,6 +109,9 @@ class Rf40SemanticDiffW3Test < Minitest::Test
     witness = report.fetch("rails_witness")
     assert_equal "performed", witness.fetch("status")
     assert_equal true, witness.fetch("verified")
+    saved = D.normalize_rails_witness(JSON.parse(JSON.generate(witness)))
+    refute saved.fetch("verified")
+    assert_includes saved.fetch("problems"), "missing live execution evidence"
     assert_equal "rails_replay", witness.dig("integrity", "provenance")
     refute_empty witness.dig("integrity", "implementation_commit")
     refute_empty witness.dig("integrity", "model_commit")
@@ -309,12 +312,12 @@ class Rf40SemanticDiffW3Test < Minitest::Test
                                                     "used" => [0], "actor_id" => [4] } },
                          rails_witness: valid_replay,
                          allowed_spec_change: { "allowed" => true, "reason" => "" })
-    assert_equal "review_required_model_only", report.fetch("status")
+    assert_equal "blocked_incomplete", report.fetch("status")
     assert_empty report.fetch("implementation_confirmed_differences")
     refute_empty report.fetch("model_only_differences")
     assert_equal "unassessed", report.dig("spec_change", "status")
     assert_equal false, report.fetch("allowed_spec_change")
-    assert_equal "inspect_and_replay_before_merge", report.fetch("merge_recommendation")
+    assert_equal "blocked", report.fetch("merge_recommendation")
     refute report.fetch("safe_merge_recommended")
     markdown = D.to_markdown(report)
     assert_includes markdown, "Spec change assessment"

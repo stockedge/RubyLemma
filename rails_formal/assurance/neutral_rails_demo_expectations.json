@@ -315,7 +315,7 @@
             { "file": "app/controllers/requests_controller.rb", "pattern": "def approve\\b", "symbol": "RequestsController#approve", "role": "controller" },
             { "file": "app/controllers/requests_controller.rb", "pattern": "return head :forbidden unless ApprovalPolicy\\.can_approve\\?", "symbol": "RequestsController#approve authorization guard", "role": "authorization_guard" },
             { "file": "app/policies/approval_policy.rb", "pattern": "def self\\.can_approve\\?", "symbol": "ApprovalPolicy.can_approve?", "role": "authorization" },
-            { "file": "app/policies/approval_policy.rb", "pattern": "actor\\.tenant_key == request\\.tenant_key", "symbol": "tenant isolation condition", "role": "authorization" }
+            { "file": "app/verified/approval_authorization.rb", "pattern": "actor\\.tenant_key == request\\.tenant_key", "symbol": "tenant isolation condition", "role": "authorization" }
           ]
         },
         {
@@ -334,7 +334,7 @@
           },
           "source_spans": [
             { "file": "app/controllers/requests_controller.rb", "pattern": "return head :forbidden unless ApprovalPolicy\\.can_approve\\?", "symbol": "RequestsController#approve authorization guard", "role": "authorization_guard" },
-            { "file": "app/policies/approval_policy.rb", "pattern": "actor\\.role == \"manager\"", "symbol": "ApprovalPolicy role condition", "role": "authorization" },
+            { "file": "app/verified/approval_authorization.rb", "pattern": "actor\\.role == \"manager\"", "symbol": "ApprovalAuthorization role condition", "role": "authorization" },
             { "file": "app/verified/approval_authorization.rb", "pattern": "actor\\.id != request\\.requester_id", "symbol": "ApprovalAuthorization self-approval condition", "role": "authorization" }
           ]
         },

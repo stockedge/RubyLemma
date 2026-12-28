@@ -656,11 +656,11 @@ class VerificationPortfolioTest < Minitest::Test
     plan = P.verification_plan(registry, root: ROOT)
     assert_equal "gaps", plan.fetch("status")
     assert_equal P::RISK_DIMENSIONS.sort, plan.dig("risk_matrix").keys.sort
-    assert_equal %w[calculation_leave_balance isolation_department_scope], plan.fetch("gaps")
+    assert_equal registry.fetch("properties").map { |row| row.fetch("id") }, plan.fetch("gaps")
     assert_includes plan.fetch("declared_gaps"), "authorization_manager_approval:theorem"
     assert_includes plan.fetch("declared_gaps"), "concurrency_double_approval:model_check"
     assert_equal 1, plan.dig("ci", "exit_code")
-    assert_equal 2, plan.dig("ci", "missing").length
+    assert_equal 18, plan.dig("ci", "missing").length
 
     method_totals = plan.fetch("method_totals")
     P::PLAN_METHODS.each { |method| assert method_totals.fetch(method).key?("passed") }
@@ -669,9 +669,9 @@ class VerificationPortfolioTest < Minitest::Test
 
     ci = P.verification_ci(registry, root: ROOT)
     assert_equal "failed", ci.fetch("status")
-    assert_equal 2, ci.fetch("unexpected_gaps").length
+    assert_equal 18, ci.fetch("unexpected_gaps").length
     strict = P.verification_ci(registry, root: ROOT, strict: true)
-    assert_equal 4, strict.fetch("unexpected_gaps").length + strict.fetch("declared_gaps").length
+    assert_equal 20, strict.fetch("unexpected_gaps").length + strict.fetch("declared_gaps").length
 
     Dir.mktmpdir do |directory|
       output = File.join(directory, "ci.json")
@@ -683,7 +683,7 @@ class VerificationPortfolioTest < Minitest::Test
       assert_equal 1, status.exitstatus
       cli = JSON.parse(File.read(output))
       assert_equal "failed", cli.fetch("status")
-      assert_equal 2, cli.fetch("unexpected_gaps").length
+      assert_equal 18, cli.fetch("unexpected_gaps").length
     end
   end
 
@@ -722,7 +722,8 @@ class VerificationPortfolioTest < Minitest::Test
       }
     }] }
     report = P.verification_plan(registry, root: ROOT)
-    assert_equal "passed", report.dig("properties", 0, "methods", "model_check")
+    assert_equal "unverified", report.dig("properties", 0, "methods", "model_check")
+    assert_includes report.dig("properties", 0, "unexpected_gaps"), "model_check"
     assert_includes report.dig("properties", 0, "unexpected_gaps"), "normal_test"
     assert_includes report.dig("properties", 0, "unexpected_gaps"), "pbt"
     assert_includes report.dig("properties", 0, "unexpected_gaps"), "theorem"

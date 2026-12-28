@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "kind": "ml50_relational_fixture",
+  "name": "ml50_relational_bag_null_differential",
+  "dialect_notes": {
+    "sqlite": "SQLite 3.53 via node:sqlite; ASC NULLS FIRST, DESC NULLS LAST.",
+    "postgresql": "PostgreSQL via the simple query protocol; ASC NULLS LAST, DESC NULLS FIRST.",
+    "rule": "Dialect-sensitive ORDER BY queries are compared only inside their own backend."
+  },
+  "schema": [
+    "CREATE TABLE employees (id INTEGER PRIMARY KEY, annual_total INTEGER NOT NULL, leave_used INTEGER NOT NULL DEFAULT 0)",
+    "CREATE TABLE leave_requests (id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL REFERENCES employees(id), requested_days INTEGER NOT NULL, request_key TEXT, approved_by_id INTEGER, UNIQUE(employee_id, request_key))",
+    "CREATE TABLE tags (id INTEGER PRIMARY KEY, tag TEXT)"
+  ],
+  "tables": {
+    "employees": {
+      "columns": ["id", "annual_total", "leave_used"],
+      "rows": [[1, 10, 3], [2, 12, 4], [3, 8, 0]]
+    },
+    "leave_requests": {
+      "columns": ["id", "employee_id", "requested_days", "request_key", "approved_by_id"],
+      "rows": [[1, 1, 3, "key-a", 10], [2, 1, 2, null, null], [3, 2, 5, "key-b", null], [4, 1, 1, "key-c", null]]
+    },
+    "tags": {
+      "columns": ["id", "tag"],
+      "rows": [[1, "alpha"], [2, "alpha"], [3, "beta"], [4, null]]
+    }
+  },
+  "queries": [
+    {
+      "name": "filter_requests_for_employee",
+      "sql": "SELECT id, employee_id, requested_days, request_key FROM leave_requests WHERE employee_id = 1 ORDER BY id",
+      "expected": [[1, 1, 3, "key-a"], [2, 1, 2, null], [4, 1, 1, "key-c"]],
+      "ordered": true
+    },
+    {
+      "name": "request_by_unique_key",
+      "sql": "SELECT id, employee_id, requested_days FROM leave_requests WHERE employee_id = 1 AND request_key = 'key-a'",
+      "expected": [[1, 1, 3]],
+      "ordered": true
+    },
+    {
+      "name": "null_key_filter",
+      "sql": "SELECT COUNT(*) FROM leave_requests WHERE request_key IS NULL",
+      "expected": [[1]],
+      "ordered": true
+    },
+    {
+      "name": "not_null_filter",
+      "sql": "SELECT id FROM leave_requests WHERE request_key IS NOT NULL ORDER BY id DESC",
+      "expected": [[4], [3], [1]],
+      "ordered": true
+    },
+    {
+      "name": "join_employee",
+      "sql": "SELECT r.id, r.employee_id, e.annual_total FROM leave_requests r INNER JOIN employees e ON e.id = r.employee_id WHERE r.employee_id = 1 ORDER BY r.id",
+      "expected": [[1, 1, 10], [2, 1, 10], [4, 1, 10]],
+      "ordered": true
+    },
+    {
+      "name": "exists_request_key",
+      "sql": "SELECT EXISTS(SELECT 1 FROM leave_requests WHERE employee_id = 1 AND request_key = 'key-b')",
+      "expected": [[0]],
+      "ordered": true
+    },
+    {
+      "name": "count_requests",
+      "sql": "SELECT COUNT(*) FROM leave_requests WHERE employee_id = 1",
+      "expected": [[3]],
+      "ordered": true
+    },
+    {
+      "name": "duplicate_bag_preserved",
+      "sql": "SELECT tag FROM tags ORDER BY id",
+      "expected": [["alpha"], ["alpha"], ["beta"], [null]],
+      "ordered": true
+    },
+    {
+      "name": "distinct_bag_removes_duplicates",
+      "sql": "SELECT DISTINCT tag FROM tags",
+      "expected": [["alpha"], ["beta"], [null]],
+      "ordered": false
+    },
+    {
+      "name": "aggregate_no_group",
+      "sql": "SELECT COUNT(*), SUM(requested_days), AVG(requested_days), MIN(requested_days), MAX(requested_days) FROM leave_requests WHERE employee_id = 1",
+      "expected": [[3, 6, 2.0, 1, 3]],
+      "ordered": true
+    },
+    {
+      "name": "aggregate_count_ignores_null",
+      "sql": "SELECT COUNT(request_key), COUNT(*) FROM leave_requests",
+      "expected": [[3, 4]],
+      "ordered": true
+    },
+    {
+      "name": "group_by_employee",
+      "sql": "SELECT employee_id, COUNT(*), SUM(requested_days) FROM leave_requests GROUP BY employee_id ORDER BY employee_id",
+      "expected": [[1, 3, 6], [2, 1, 5]],
+      "ordered": true
+    },
+    {
+      "name": "three_valued_not_equals",
+      "sql": "SELECT COUNT(*) FROM leave_requests WHERE request_key <> 'key-a'",
+      "expected": [[2]],
+      "ordered": true
+    },
+    {
+      "name": "three_valued_negation",
+      "sql": "SELECT COUNT(*) FROM leave_requests WHERE NOT (request_key = 'key-a')",
+      "expected": [[2]],
+      "ordered": true
+    },
+    {
+      "name": "three_valued_or",
+      "sql": "SELECT COUNT(*) FROM leave_requests WHERE request_key = 'key-a' OR approved_by_id IS NULL",
+      "expected": [[4]],
+      "ordered": true
+    },
+    {
+      "name": "null_equality_is_unknown",
+      "sql": "SELECT COUNT(*) FROM leave_requests WHERE request_key = NULL",
+      "expected": [[0]],
+      "ordered": true
+    },
+    {
+      "name": "dialect_sensitive_null_order",
+      "sql": "SELECT id FROM leave_requests ORDER BY request_key",
+      "expected": [[2], [1], [3], [4]],
+      "ordered": true,
+      "dialect_sensitive": true,
+      "note": "SQLite ASC NULLS FIRST. PostgreSQL default is ASC NULLS LAST, so this query is not compared across backends."
+    }
+  ],
+  "constraint_checks": [
+    {
+      "name": "primary_key_duplicate",
+      "sql": "INSERT INTO employees (id, annual_total, leave_used) VALUES (1, 10, 3)"
+    },
+    {
+      "name": "unique_request_key_duplicate",
+      "sql": "INSERT INTO leave_requests (id, employee_id, requested_days, request_key) VALUES (10, 1, 1, 'key-a')"
+    },
+    {
+      "name": "foreign_key_violation",
+      "sql": "INSERT INTO leave_requests (id, employee_id, requested_days, request_key) VALUES (11, 99, 1, 'key-z')"
+    }
+  ],
+  "unsupported_sql": [
+    "SELECT * FROM employees",
+    "SELECT employees.* FROM employees INNER JOIN leave_requests",
+    "SELECT r.id FROM leave_requests r LEFT JOIN employees e ON e.id = r.employee_id",
+    "SELECT employee_id FROM leave_requests GROUP BY employee_id HAVING COUNT(*) > 1",
+    "SELECT id FROM leave_requests LIMIT 1",
+    "SELECT DISTINCT employee_id FROM leave_requests UNION SELECT id FROM employees",
+    "SELECT requested_days + 1 FROM leave_requests",
+    "SELECT COUNT(SUM(requested_days)) FROM leave_requests",
+    "SELECT id FROM leave_requests WHERE requested_days > (SELECT AVG(requested_days) FROM leave_requests)"
+  ],
+  "scope": {
+    "supported": "single-table SELECT, INNER JOIN with ON, WHERE 3VL predicates, IS NULL, uncorrelated EXISTS, COUNT/SUM/AVG/MIN/MAX, GROUP BY, DISTINCT, ORDER BY projected/source columns",
+    "not_supported": "SELECT *, outer joins, correlated subqueries, HAVING, LIMIT/OFFSET, UNION, arithmetic, nested aggregates, collations, index/planner behavior",
+    "cross_backend_inference": false
+  }
+}

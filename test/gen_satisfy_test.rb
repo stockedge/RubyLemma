@@ -7,6 +7,14 @@ require_relative "../lib/rails_formal/gen_satisfy"
 
 class GenSatisfyTest < Minitest::Test
   DIFFERENTIAL_CASES = [
+    ["d = v; d -= 3; d *= 2; d += v; d > 1", ->(v) { (v - 3) * 2 + v > 1 }],
+    ["d = v + 1; d *= d; d < 10", ->(v) { (v + 1)**2 < 10 }],
+    ["next v > 1", ->(v) { v > 1 }],
+    ["d = v - 2; next d <= 0", ->(v) { v <= 2 }],
+    ["next false if v < 0; next v.even?", ->(v) { v >= 0 && v.even? }],
+    ["-v < 3", ->(v) { -v < 3 }],
+    ["-(v + 2) >= -4", ->(v) { -(v + 2) >= -4 }],
+    ["n = v + 1; -n < 5", ->(v) { n = v + 1; -n < 5 }],
     ["next false if v < 0; next true unless v > 8; v.even?",
      ->(v) { next false if v < 0; next true unless v > 8; v.even? }],
     ["d = v - 3; next d == 0 if d <= 0; d = d + 1; d < 6",
@@ -80,8 +88,94 @@ class GenSatisfyTest < Minitest::Test
     end
   end
 
+  def test_parallel_local_assignments
+    cases = {
+      "a,(b,c) = v,[2,3]; a > 0" => ->(n) { n > 0 },
+      "a,(b,c) = v,[2,3]; a,(b,c) = c,[a,b]; a + b > c" => ->(n) { n > -1 },
+      "(a,(b,c)),d = [[1,[v,3]],4]; a*b+c == d" => ->(n) { n == 1 },
+      "ok,(lo,hi) = v.odd?,[-2,4]; ok && v.between?(lo,hi)" => ->(n) { n.odd? && n.between?(-2,4) },
+      "a,b = v,3; a,b = b,a; a > b" => ->(n) { 3 > n },
+      "a,b,c = v,2,3; a,b,c = b,c,a; a + b == c" => ->(n) { n == 5 },
+      "ok,n = [v >= 0, v - 3]; ok && n < 0" => ->(n) { n.between?(0,2) },
+      "a,b = v,1; a,b = a+b,a-b; a*b > 3" => ->(n) { n*n > 4 }
+    }
+    cases.each do |body, oracle|
+      source = "satisfy { |v| #{body} }"
+      ast = decode_source(source)
+      refute_nil ast, source
+      matcher = eval(source, Object.new.extend(RSpec::Matchers).instance_eval { binding })
+      (-8..8).each do |n|
+        assert_equal oracle.call(n), matcher.matches?(n), source
+        assert_equal oracle.call(n), evaluate(ast,n), source
+      end
+    end
+    ["a,b = v", "a,b = v,2,3", "a,*b = v,2", "a,b = *[v,2]", "a,a = v,2",
+     "a,v = v,2", "a,@b = v,2", "a,b = v,puts(v)", "a,b = v,a",
+     "a,(b,c) = v,2", "a,(b,c) = v,[2]", "a,(b,c) = v,[1,2,3]", "a,(b,*c) = v,[2,3]",
+     "a,(b,a) = v,[2,3]", "a,(b,c) = v,[2,puts(v)]", "a,(b,v) = v,[2,3]",
+     "a,(b,c) = v,[2,*[3]]", "a,(b,@c) = v,[2,3]"].each do |body|
+      assert_nil decode_source("satisfy { |v| #{body}; a > 0 }"), body
+    end
+  end
+
+  def test_parallel_assignment_limits
+    [32,33].each do |size|
+      names = Array.new(size) { |i| "x#{i}" }
+      values = Array.new(size, "v")
+      ast = decode_source("satisfy { |v| #{names.join(',')} = #{values.join(',')}; x0 > 0 }")
+      size == 32 ? assert_equal(decode_expression("v > 0"), ast) : assert_nil(ast)
+    end
+    [31,32].each do |width|
+      names = Array.new(width) { |i| "x#{i}" }.join(",")
+      values = Array.new(width, "v").join(",")
+      ast = decode_source("satisfy { |v| a,(#{names}) = 0,[#{values}]; x0 > a }")
+      width == 31 ? assert_equal(decode_expression("v > 0"), ast) : assert_nil(ast)
+    end
+    parsed = Prism.parse("n = 1; satisfy { |v| n,b = v,2; b > 0 }")
+    assert_nil RailsFormal::GenSatisfy.decode(parsed.value.statements.body.last)
+  end
+
+  def test_implicit_it
+    skip "requires Ruby 3.4+" if (RUBY_VERSION.split(".").first(2).map(&:to_i) <=> [3,4]) < 0
+
+    shadow = Prism.parse("it = 9; satisfy { it > 2 }").value.statements.body.last
+    assert_nil RailsFormal::GenSatisfy.decode(shadow)
+    cases = [
+      ["satisfy { it > 2 }", ->(value) { value > 2 }],
+      ["satisfy { threshold = 2; next it > threshold }", ->(value) { value > 2 }]
+    ]
+
+    cases.each do |source, predicate|
+      ast = decode_source(source)
+      refute_nil ast, "could not decode #{source}"
+
+      matcher = eval(source, Object.new.extend(RSpec::Matchers).instance_eval { binding })
+
+      (-16..16).each do |value|
+        expected = !!matcher.matches?(value)
+        assert_equal predicate.call(value), expected
+        actual = !!evaluate(ast, value)
+        assert_equal expected, actual, "#{source} differed at #{value}"
+      end
+    end
+
+    ["satisfy { it() > 2 }", "satisfy { self.it > 2 }"].each do |source|
+      assert_nil decode_source(source), "unexpectedly decoded #{source}"
+    end
+  end
+
   def test_rejects_unsupported_expressions
     [
+      "satisfy { |v| v += 1; v > 2 }",
+      "satisfy { |v| d += 1; d > 2 }",
+      "satisfy { |v| d = true; d *= v; d > 2 }",
+      "satisfy { |v| d = v; d -= false; d > 2 }",
+      "satisfy { |v| d = v; d /= 2; d > 2 }",
+      "satisfy { |v| d = v; " + "d += d; " * 12 + "d > 2 }",
+      "satisfy { |v| -true }",
+      "satisfy { |v| x = puts(v); x == 0 }",
+      "satisfy { |v| x = x + 1; x > 0 }",
+      "satisfy { |v| puts(v); x = v; x > 0 }",
       "satisfy { |v| next 1 if v < 0; true }",
       "satisfy { |v| next false if unknown(v); true }",
       "satisfy { |v| next false, true if v < 0; true }",

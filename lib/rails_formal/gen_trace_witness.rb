@@ -11,7 +11,7 @@ module RailsFormal
       trace = result.fetch("trace")
       cycle = result.fetch("wait_cycle",[])
       return if trace.size > 256 || @threads.size > 32 || @threads.sum(&:size) > 1024
-      kinds = transactions ? %w[mutex transaction] : %w[mutex]
+      kinds = transactions ? %w[mutex transaction join] : %w[mutex join]
       return if cycle.size > 32 || cycle.any? { |e| !kinds.include?(e["kind"]) }
       db = @initial.fetch("db")
       db_slots = db.keys.each_with_index.to_h
@@ -32,11 +32,62 @@ module RailsFormal
           return ".#{TX_OPS[op]}" if TX_OPS.key?(op) && cmd.one?
           return ".dbAdd #{db_slots.fetch(key)} #{number.call(n) || (return)}" if op == "db_add" && cmd.size == 3
         end
+        if %w[read inc write].include?(op)
+          return unless cmd.size == 2 || (cmd.size == 3 && Integer === n && n.between?(1,255))
+          operand = op == "inc" ? number.call(key) : slots.fetch(key)
+          return unless operand
+          next ".#{op} #{operand} #{n || 0}"
+        end
+        if %w[save_handle copy_handle save_poll branch_saved].include?(op)
+          return unless cmd.size == 3 && Integer === key && Integer === n
+          if op == "copy_handle"
+            return unless key.between?(0,255) && n.between?(0,255)
+            next ".copyHandle #{key} #{n}"
+          end
+          if op == "save_poll" || op == "save_handle"
+            return unless key.between?(0,@threads.size-1) && n.between?(0,255)
+            next ".#{op == 'save_handle' ? 'saveHandle' : 'savePoll'} #{key} #{n}"
+          end
+          return unless key.between?(0,255) && n.between?(1,1024)
+          next ".branchSaved #{key} #{n}"
+        end
+        if op == "guarded_join"
+          return unless cmd.size == 4 && Integer === key && key.between?(0,@threads.size-1) &&
+            [true,false].include?(n) && Hash === cmd[3]
+          routes = cmd[3].sort.map do |name,offset|
+            return unless GenThreadFault::CLASSES.key?(name) && Integer === offset && offset.between?(1,1024)
+            "(#{name.dump},#{offset})"
+          end
+          next ".guardedJoin #{key} #{n} [#{routes.join(',')}]"
+        end
+        if op == "branch_memory"
+          return unless cmd.size == 5 && String === key && slots.key?(key) &&
+            %w[== != < <= > >=].include?(n) && Integer === cmd[4] && cmd[4].positive?
+          cmp = %w[== != < <= > >=].index(n)
+          rhs = number.call(cmd[3])
+          return unless rhs
+          next ".branchMemory #{slots.fetch(key)} #{cmp} #{rhs} #{cmd[4]}"
+        end
+        if op == "join_branch"
+          return unless cmd.size == 3 && Integer === key && key.between?(0,@threads.size-1) &&
+            Integer === n && n.between?(1,1024)
+          next ".branchExit #{key} #{n}"
+        end
         return unless cmd.size == (op == "add" ? 3 : 2)
         case op
+        when "raise"
+          return unless GenThreadFault::CLASSES.key?(key)
+          ".fault #{key.dump}"
+        when "join_saved"
+          return unless Integer === key && key.between?(0,255)
+          ".joinSaved #{key}"
+        when "skip"
+          return unless Integer === key && key.between?(0,1024)
+          ".skip #{key}"
+        when "join","join_poll"
+          return unless Integer === key && key.between?(0,@threads.size-1)
+          ".#{op == 'join' ? 'awaitExit' : 'pollExit'} #{key}"
         when "lock","unlock" then ".#{op} #{locks[key] ||= locks.size}"
-        when "read","write" then ".#{op} #{slots.fetch(key)}"
-        when "inc" then ".inc #{number.call(key) || (return)}"
         when "add" then ".add #{slots.fetch(key)} #{number.call(n) || (return)}"
         else return
         end
@@ -56,7 +107,10 @@ module RailsFormal
         edges = cycle.map do |edge|
           a,b = edge.values_at("waiter","owner")
           return unless [a,b].all? { |i| Integer === i && i.between?(0,@threads.size-1) }
-          resource = if edge["kind"] == "transaction"
+          resource = if edge["kind"] == "join"
+            return unless edge["key"] == b
+            locks.size + 1 + b
+          elsif edge["kind"] == "transaction"
             return unless edge["key"].nil?
             locks.size
           else
@@ -71,6 +125,25 @@ module RailsFormal
           terms = keys.map { |key| "(s.db[#{db_slots.fetch(key)}]?).getD 0" }
           "((#{terms.join(' + ')}) != #{number.call(total) || (return)})"
         end.join(" || ")
+      when "worker_exception"
+        return unless cycle.empty? && GenThreadFault.supported?(@threads,transactions:transactions)
+        return if transactions && result["state"].fetch(:tx) { result["state"].fetch("tx") }
+        failures = result["state"].fetch(:failures) { result["state"].fetch("failures") }
+        return unless Array === failures && failures.size == @threads.size && failures.any?
+        tags = failures.map do |name|
+          next "none" if name.nil?
+          return unless GenThreadFault::CLASSES.key?(name)
+          "some #{name.dump}"
+        end
+        claim = "s.todo.all List.isEmpty && s.locks.all Option.isNone && s.stale.isNone && s.failures == [#{tags.join(',')}]"
+        claim += " && s.saves.isEmpty" if transactions
+      when "final_state"
+        return unless cycle.empty? && !transactions && @jobs.empty? && @final.keys == ["memory"]
+        mismatches = @final.fetch("memory").map do |key,expected|
+          "(s.cells[#{slots.fetch(key)}]?.map Prod.fst != some #{number.call(expected) || (return)})"
+        end
+        return if mismatches.empty?
+        claim = "s.todo.all List.isEmpty && s.locks.all Option.isNone && s.stale.isNone && (#{mismatches.join(' || ')})"
       when "stale_write"
         return unless cycle.empty?
         key = result["state"][:stale] || result["state"]["stale"]

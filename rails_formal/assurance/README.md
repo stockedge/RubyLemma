@@ -388,3 +388,109 @@ checked-in `ruby tools/assurance.rb check` over the real ledger.
   pass. A full fresh replay of `Soundness` exceeds the CI budget, so that module
   remains covered by the build plus axiom audit in
   `check-soundness.sh --proofs-only`.
+
+## Issue 36 local review
+
+The [review packet for 5ef40f4d](reviews/rf36_5ef40f4d.json) indexes the
+17 conditions returned by the #84 parser on 2026-12-28. It is an unsigned
+historical record. It grants no closure credit. The approved catalog at
+that commit has 14 conditions. The snapshot also contains USAP.36.U1,
+USAP.36.U2 and RF.36.C1, and the text of 36.S1 changed.
+
+Each criterion lists relevant run IDs and remaining work. Resolve each ID
+under `runs` for the command, observed counts, source hashes and related PRs.
+The `replay` section records the fixed expectations, observations and one
+witness for each sampled decision. The local runner retains the complete
+logs and input trace. Timestamps, paths and process output can vary across
+runs. Compare the input hashes and decisions when reproducing the sample.
+
+Use a clean checkout of the recorded commit with the [leave replay
+dependencies](../../README.md#replay-a-trusted-leave-policy-with-ruby-quint-and-lean-36).
+Set `QUINT_BIN` to the installed Quint executable. Pass the checkout's
+`test/fixtures/rf36/neutral_policy.rb` to the installed Gem so the target
+can be matched to its Git blob. Keep all output outside the checkout.
+For each run, pass the test file via `--input` and every RF36 fixture file as a separate
+`--dependency` to `tools/assurance_run.rb`, then pass the recorded command
+after `--`. Use `tools/assurance_sync.rb refresh` with a private snapshot
+path and run `check` against that same snapshot before any closure review.
+
+### #36 local replay after PR #380
+
+The [c57a8259 supplement](reviews/rf36_c57a8259.json) records a clean
+Windows checkout and a fresh local install of rubylemma 0.2.0. It is
+unsigned and carries no closure credit. The earlier packet remains a
+historical record.
+
+- **36.R5 and 36.G2** — The Rust boundary mutation in PR #361 denied
+  the exact balance case (10 total, 4 used, 6 requested). The control
+  expected approval. The unmodified Rust, Rails and database decisions
+  agreed on all 13 controls. The generated run retained 2,213 of 4,096
+  attempts. Each retained call was compared in order, including repeats.
+  The packet includes one observation per sampled decision.
+- **USAP.36.U1** — PRs #371–380 cover the installed CLI, supplied
+  policy, isolated RSpec, PBT and service replay. The 2,213 comparisons
+  cover decisions. Database replay used the 13 controls with a synthetic
+  SQLite schema. The four event traces are separate service probes.
+  Arbitrary Rails applications and production transactions remain outside
+  this check.
+- **36.G1, 36.G3 and RF.36.C1** — Each run records its argument vector,
+  exit code, counts and SHA-256 of combined stdout and stderr. Source
+  hashes cover selected checkout bytes. Local logs, binaries and the
+  snapshot remain outside Git. The packet cannot independently authenticate
+  those artifacts. Full dependency and criterion coverage remains open.
+- **36.G4, 36.S1 and USAP.36.U2** — Refresh succeeded, but check exited
+  1. See the seven #36 messages under `sync.blockers`. Independent
+  acceptance review, #161 gate mapping and #84 catalog alignment remain open.
+
+In `Rf36NeutralPolicy`, `approval_iff`, `invalid_iff` and
+`noninteger_request` describe the pure decision model. PR #377 adds
+`ordered_effects` for the two Boolean branches of the pure event model.
+These theorems do not establish equivalence to Ruby or SQL execution.
+
+To repeat the run, build with `gem build rubylemma.gemspec --output FILE`
+and install with `gem install --local --no-document --install-dir DIR FILE`.
+Use the installed gem directory for GEM and a fresh path for OUT in
+`replay.command`. Set `RF36_TEST_CLI` to GEM/bin/rubylemma and configure
+`LEAN_BIN`, `QUINT_BIN` and `Z3_BIN`. Run each `runs[].argv` separately
+from the checkout root. For both `refresh` and `check`, run
+`ruby tools/assurance_sync.rb ACTION --snapshot SNAPSHOT --repository stockedge/RubyLemma-private --json REPORT`
+with the same private snapshot and distinct output reports. Compare
+decisions and counts across runs. Paths, timing and binary hashes can vary.
+
+### RF36.W2 and W3 review against #161
+
+Use this index for USAP.36.U2 review alongside the two historical packets.
+It does not change the approved catalog or authorize closure.
+
+| Gate | Evidence and outstanding check |
+| --- | --- |
+| D01 | The neutral leave rules still require independent approval. |
+| D02 | The installed Gem invokes real tools and SQLite. The supplied service uses a synthetic schema. |
+| D03 | See the 13 controls and sampled witnesses in the c57a8259 packet. They do not exhaust Ruby inputs. |
+| D04 | Run `ruby test/rf36_lean_test.rb --seed 36` with Lean 4.36.0. The kernel checks the pure models only. |
+| D05 | The same run checks four required theorem types and printed dependencies. See the table below. |
+| D06 | Compare the packet's fixed decisions, ordered calls and database observations. No general Ruby-to-Lean refinement proof exists here. |
+| D07 | See the Rust mutation, common error tests and theorem substitutions. Authenticated evidence remains open. |
+| D08 | The packet identifies its checkout. Repeat the suite on the candidate commit before acceptance. |
+| D09 | Input and output hashes identify local artifacts. Signed execution provenance remains open. |
+| D10 | Missing tools and incomplete runs have negative CLI tests. Full coverage of interrupted execution remains unverified. |
+| D11 | The decision and effect models are separate. Composition with arbitrary service code remains unproved. |
+| D12 | A changed theorem type fails at its use site. Independent protection of requirements and checkers remains open. |
+| D13 | The #84 check rejected stale conditions. Dependency alignment remains outstanding. |
+| D14 | Local regressions cover selected mutations. Hosted CI is excluded from this run. Incremental invalidation remains unverified. |
+| D15 | Independent review and human approval remain outstanding. |
+
+Each test mutation substitutes a provable `True` for one theorem in a
+temporary copy. Lean must accept that copy alone and reject its use at
+the required type. The following dependencies are the observed baseline
+for `Rf36NeutralPolicy` on Lean 4.36.0. Review any change to this list.
+
+| Theorem | Reported axioms |
+| --- | --- |
+| `approval_iff` | `propext`, `Classical.choice`, `Quot.sound` |
+| `invalid_iff` | `propext`, `Quot.sound` |
+| `noninteger_request` | `propext` |
+| `ordered_effects` | None |
+
+This regression assumes trusted Lean output and fixture sources. It does
+not authenticate a third-party proof log or grant any D gate approval.

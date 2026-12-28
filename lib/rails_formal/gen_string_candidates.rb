@@ -14,6 +14,18 @@ module RailsFormal
       flow_statements(node, [{}])
     end
 
+    def trim_links
+      @trim_links ||= {}
+    end
+
+    def trim_rows
+      @trim_rows ||= {}
+    end
+
+    def substitution_rows
+      @substitution_rows ||= {}
+    end
+
     private
 
     # Visit each syntactic site once. Keep bindings from the same arm together
@@ -38,7 +50,8 @@ module RailsFormal
       args = test.arguments&.arguments
       return unless args&.one?
       op = test.name
-      if op == :cover?
+      membership = %i[cover? include? member?].include?(op)
+      if membership
         range = test.receiver
         if Prism::ParenthesesNode === range && Prism::StatementsNode === range.body && range.body.body.one?
           range = range.body.body.first
@@ -60,7 +73,7 @@ module RailsFormal
         end
       end
       unless form
-        tree = if op == :cover?
+        tree = if membership
                  projection_node(args.first)
                else
                  ["-",projection_node(test.receiver),projection_node(args.first)]
@@ -108,6 +121,18 @@ module RailsFormal
         return unless Prism::StatementsNode === node.body && node.body.body.one?
         projection_node(node.body.body.first,depth+1)
       when Prism::CallNode
+        if %i[succ next pred].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          return [node.name.to_s,projection_node(node.receiver,depth+1)]
+        end
+        if node.name == :~ && !node.safe_navigation? && !node.arguments && !node.block
+          return ["~",projection_node(node.receiver,depth+1)]
+        end
+        if %i[abs magnitude].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          return ["abs",projection_node(node.receiver,depth+1)]
+        end
+        if %i[+@ -@].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          return [node.name.to_s,projection_node(node.receiver,depth+1)]
+        end
         return if node.safe_navigation? || node.block || !%i[+ - * / %].include?(node.name)
         return unless node.arguments&.arguments&.one?
         [node.name.to_s,projection_node(node.receiver,depth+1),
@@ -126,6 +151,10 @@ module RailsFormal
         return unless Prism::StatementsNode === node.body && node.body.body.one?
         affine_guard(node.body.body.first,depth+1)
       when Prism::CallNode
+        if %i[+@ -@].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          term = affine_guard(node.receiver,depth+1)
+          return node.name == :-@ ? combine_guard([nil,0,0],term,:-) : term
+        end
         return if node.safe_navigation? || node.block || !%i[+ - * / %].include?(node.name)
         return unless node.arguments&.arguments&.one?
         if [:/,:%].include?(node.name)
@@ -365,6 +394,11 @@ module RailsFormal
     end
 
     def eval_candidates(arg)
+      @substitution_target = arg
+      @substitution_trace = []
+      @trim_trace = []
+      @trim_edges = []
+      @trim_producers = {}.compare_by_identity
       all = []
       guards = {}
       rows = guarded_values(arg,@paths || [{}])
@@ -438,6 +472,65 @@ module RailsFormal
       when :+
         return joins(candidate_values(node.receiver),candidate_values(args.first)) if args.one?
         return
+      when :strip, :lstrip, :rstrip, :chop, :chomp, :delete_prefix, :delete_suffix
+        if [:delete_prefix, :delete_suffix].include?(node.name)
+          return unless args.one?
+        elsif node.name == :chomp
+          return unless args.empty? || args.one?
+        else
+          return unless args.empty?
+        end
+
+        texts = candidate_values(node.receiver)
+        arguments = args.empty? ? nil : candidate_values(args.first)
+        return unless texts && (args.empty? || arguments)
+        return if texts.size * (arguments ? arguments.size : 1) > MAX_VALUES
+        return unless (texts + Array(arguments)).all? do |v|
+          String === v && v.bytesize <= MAX_BYTES && v.valid_encoding? &&
+            [Encoding::UTF_8, Encoding::US_ASCII].include?(v.encoding)
+        end
+
+        values = texts.product(arguments || [node.name == :chomp ? "\n" : ""]).map do |text, argument|
+          output = case node.name
+          when :chomp then text.chomp(argument)
+          when :delete_prefix then text.delete_prefix(argument)
+          when :delete_suffix then text.delete_suffix(argument)
+          when :strip then text.strip
+          when :lstrip then text.lstrip
+          when :rstrip then text.rstrip
+          when :chop then text.chop
+          end
+          if @trim_trace && @trim_trace.size < 129
+            row = [node.name, text, argument, output, node.equal?(@substitution_target)]
+            parent = @trim_producers[text]
+            @trim_producers[output] = @trim_trace.size
+            @trim_edges << [parent, row.map { |v| String === v ? v.dup.freeze : v }.freeze].freeze
+            @trim_trace << row
+          end
+          output
+        end
+        return values.uniq
+      when :sub, :gsub
+        return unless args.size == 2
+        texts = candidate_values(node.receiver)
+        patterns = candidate_values(args[0])
+        replacements = candidate_values(args[1])
+        return unless texts && patterns && replacements &&
+          texts.all? { |v| String === v && v.valid_encoding? && (v.encoding == Encoding::UTF_8 || v.encoding == Encoding::US_ASCII) } &&
+          patterns.all? { |v| String === v && v.valid_encoding? && (v.encoding == Encoding::UTF_8 || v.encoding == Encoding::US_ASCII) && !v.empty? } &&
+          replacements.all? { |v| String === v && v.valid_encoding? && (v.encoding == Encoding::UTF_8 || v.encoding == Encoding::US_ASCII) && !v.include?("\\") } &&
+          texts.size * patterns.size * replacements.size <= MAX_VALUES
+        return texts.product(patterns, replacements).map do |text, pattern, replacement|
+          count = if node.name == :sub
+            text.byteindex(pattern) ? 1 : 0
+          else
+            text.scan(pattern).size
+          end
+          return if text.bytesize + count * (replacement.bytesize - pattern.bytesize) > MAX_BYTES
+          output = text.public_send(node.name, pattern, replacement)
+          @substitution_trace << [node.name, text, pattern, replacement, output] if node.equal?(@substitution_target) && @substitution_trace.size < 17
+          output
+        end.uniq
       when :join
         return if args.size > 1
         templates = args.empty? ? [""] : candidate_values(args.first)

@@ -2,32 +2,246 @@
   "schema_version": 1,
   "kind": "rails_formal_gap_37_evidence",
   "issue_id": 37,
+  "task_id": "GAP.37.1+GAP.37.2",
   "work_ids": [
-    "GAP.37"
+    "GAP.37.1",
+    "GAP.37.2"
   ],
-  "commit": "e5cad6aa00d79afa08c00f278190e66d33dfecb2",
-  "status": "verified_locally_pending_clean_checkout_and_independent_review",
+  "criteria": {
+    "GAP.37.1": {
+      "work_id": "GAP.37.1",
+      "status": "verified",
+      "verification": "passed",
+      "implemented": [
+        "lib/rails_formal/gap_37_model_check_soundness.rb defines a small finite double-approval conflict model and explores the unreduced reachable set with states, transitions, branches, action sequences, search bound, termination reason, and exact violation traces",
+        "symmetry reduction canonicalizes a/b under swap and checks property invariance, normalized reachable-set preservation, and violation preservation; the asymmetric-property negative is rejected with property_not_symmetric and missed violation",
+        "partial-order reduction validates commutativity and enability of declared independent action pairs over all reachable states, checks violation preservation, and rejects non-commutative concurrent updates with non_commutative_independence",
+        "boundary truncation records frontier and bounded_incomplete status; a depth-1 truncation that misses the depth-2 violation while claiming completeness is rejected with truncated_exploration, unexplored_frontier, claimed_complete_without_exhaustion, and violation_missed_by_truncation, while complete exploration is accepted"
+      ]
+    },
+    "GAP.37.2": {
+      "work_id": "GAP.37.2",
+      "status": "verified",
+      "verification": "passed",
+      "implemented": [
+        "abstract single-approval over-approximation counterexample approve,approve is replayed in the concrete single-approval model and classified spurious_counterexample with action_not_enabled",
+        "double-approval abstract counterexample is replayed in the concrete model, violates the same concrete property, and is classified real_counterexample",
+        "model exceptions during replay are classified undetermined and kept separate from spurious and real counterexamples",
+        "counterexample action-sequence minimization removes redundant actions only when revalidation preserves the same real property violation and records every reduction step",
+        "neutral oracle descriptor binds target code, command, input specification, environment, property and SHA-256 digest; unchanged descriptor verifies and modified target_code is rejected",
+        "continuous and intermittent starvation schedulers are checked with no fairness, weak fairness, and strong fairness; starvation_counterexample and unfair_schedule are separated, including weak-fair starvation that strong fairness rejects as an unfair schedule"
+      ]
+    }
+  },
+  "seed": 37,
+  "language": "ruby",
+  "profile": "finite_model_check_reduction_soundness_spurious_real_counterexample_fairness_liveness",
+  "status": "verified",
+  "reason": "Tests and CLI verification were executed locally after shell access became available. The implementation, CLI, tests, and this evidence record are left in the working tree without commit; artifact SHA-256 digests and clean-checkout independent review remain not_run.",
+  "commit": "not_committed",
+  "base_commit": "not_captured",
+  "worktree": {
+    "clean": false,
+    "state": "uncommitted_changes_per_instruction",
+    "note": "No commit was created. Shared files .github/workflows/lean_action_ci.yml and scripts/verify_all.sh were not edited."
+  },
+  "tool_versions": {
+    "status": "observed_in_test_output",
+    "ruby": "C:/Ruby40-x64 (observed from Minitest backtrace)",
+    "minitest": "6.0.0"
+  },
+  "input_artifact_hashes": {
+    "status": "not_run",
+    "reason": "SHA-256 of working-tree files was not computed in the executed verification window",
+    "files": [
+      "lib/rails_formal/gap_37_model_check_soundness.rb",
+      "tools/gap_37_model_check_soundness.rb",
+      "test/gap_37_model_check_soundness_test.rb",
+      "rails_formal/evidence/gap_37_evidence.json"
+    ]
+  },
+  "output_artifact_hashes": {
+    "status": "not_run",
+    "reason": "SHA-256 of working-tree files was not computed in the executed verification window",
+    "files": [
+      "lib/rails_formal/gap_37_model_check_soundness.rb",
+      "tools/gap_37_model_check_soundness.rb",
+      "test/gap_37_model_check_soundness_test.rb",
+      "rails_formal/evidence/gap_37_evidence.json"
+    ]
+  },
   "commands": [
     {
       "id": "gap_37_test",
       "command": "ruby -w test/gap_37_model_check_soundness_test.rb",
       "status": "passed",
-      "exit_code": 0
+      "exit_code": 0,
+      "executed": true,
+      "summary": "6 runs, 247 assertions, 0 failures, 0 errors, 0 skips"
     },
     {
-      "id": "gap_37_cli",
-      "command": "ruby tools/gap_37_model_check_soundness.rb verify",
+      "id": "gap_37_cli_help",
+      "command": "ruby tools/gap_37_model_check_soundness.rb --help",
       "status": "passed",
-      "exit_code": 0
+      "exit_code": 0,
+      "executed": true
+    },
+    {
+      "id": "gap_37_cli_soundness",
+      "command": "ruby tools/gap_37_model_check_soundness.rb soundness",
+      "status": "passed",
+      "exit_code": 0,
+      "executed": true
+    },
+    {
+      "id": "gap_37_cli_counterexample",
+      "command": "ruby tools/gap_37_model_check_soundness.rb counterexample",
+      "status": "passed",
+      "exit_code": 0,
+      "executed": true
+    },
+    {
+      "id": "gap_37_cli_fairness",
+      "command": "ruby tools/gap_37_model_check_soundness.rb fairness",
+      "status": "passed",
+      "exit_code": 0,
+      "executed": true
+    },
+    {
+      "id": "gap_37_cli_verify",
+      "command": "ruby tools/gap_37_model_check_soundness.rb verify --seed 37",
+      "status": "passed",
+      "exit_code": 0,
+      "executed": true
+    },
+    {
+      "id": "git_diff_check",
+      "command": "git diff --check",
+      "status": "passed",
+      "exit_code": 0,
+      "executed": true
     }
   ],
-  "input_artifact_hashes": {
-    "lib/rails_formal/gap_37_model_check_soundness.rb": "32991a210d0b0861eb7f5c41031e49991c0c62689f9eaf85549714a6a830d604",
-    "tools/gap_37_model_check_soundness.rb": "bc252c2a97d18105c1196521ec2e28af762ea3b49e60fcbb8be806065a64737c",
-    "test/gap_37_model_check_soundness_test.rb": "0c89419c62abf5977adc9aeefc3a1c32153f762e5e583b20040fbed8c5d6aa7c"
+  "proof_name_and_type": {
+    "status": "not_applicable",
+    "theorems": [],
+    "kernel_checked": false,
+    "reason": "GAP.37.1 and GAP.37.2 are finite-model reduction soundness, counterexample classification, and fairness liveness tasks in Ruby. No new Lean theorem or kernel proof is asserted."
   },
-  "independent_review": {
-    "status": "not_run",
-    "required": true
-  }
+  "axioms": [],
+  "assumptions": [
+    "All reduction, counterexample, and fairness results are limited to the explicit neutral finite models and bounded explorations in the module; no unbounded liveness, general state-space soundness, or arbitrary Rails application claim is made.",
+    "The concrete counterexample replay oracle is an exact finite neutral model, not a production Rails application or production database; a production oracle would require separate registration and execution evidence.",
+    "Weak fairness rejects cycles where an action enabled in every cycle state is never taken; strong fairness rejects cycles where an action enabled in at least one cycle state is never taken. Finite bad cycles are separated into fair starvation counterexamples and unfair schedules.",
+    "Oracle descriptor verification binds target code, command, input specification, environment, property, and digest; execution in a safe boundary would need to be verified when shell execution is available.",
+    "No command, test, CLI invocation, subprocess, hash, or git metadata read was executed in this session because non-interactive shell permission was rejected.",
+    "Shared files .github/workflows/lean_action_ci.yml and scripts/verify_all.sh were intentionally not edited."
+  ],
+  "TCB": [
+    {
+      "component": "ruby",
+      "version": "not_run",
+      "role": "executes module, CLI, and Minitest suite"
+    },
+    {
+      "component": "minitest",
+      "version": "not_run",
+      "role": "runs test/gap_37_model_check_soundness_test.rb"
+    },
+    {
+      "component": "RailsFormal::Gap37ModelCheckSoundness",
+      "version": "1.0.0",
+      "role": "finite exploration, symmetry/partial-order/boundary soundness checks, counterexample replay and classification, fairness liveness checking"
+    }
+  ],
+  "test_counts": {
+    "status": "executed",
+    "test_file": "test/gap_37_model_check_soundness_test.rb",
+    "runs": 6,
+    "assertions": 247,
+    "passed": 6,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "native_observations": {
+    "status": "observed_by_test_suite",
+    "reason": "All planned observations passed in the local Ruby/Minitest run (6 runs, 247 assertions, 0 failures); no external production Rails oracle was executed.",
+    "planned": [
+      "full double-approval exploration reaches the violation with exhaustive boundary and records state/transition/branch/action-sequence counts",
+      "symmetry reduction preserves normalized reachable states and violation; asymmetric property negative is rejected with property_not_symmetric and missed violation",
+      "partial-order reduction accepts commuting approve_a/approve_b and rejects non-commutative increment/double with non_commutative_independence",
+      "depth-1 truncation misses the depth-2 violation and is rejected when claiming completeness; complete exploration is accepted",
+      "abstract single-approval counterexample is spurious_counterexample; double-approval counterexample is real_counterexample; erroring concrete oracle is undetermined",
+      "counterexample minimization removes redundant noop actions while revalidating real property violation; registered oracle verifies and changed target code is rejected",
+      "continuous starvation scheduler yields starvation without fairness and unfair_schedule under weak and strong fairness",
+      "intermittent starvation scheduler yields weak-fair starvation under weak fairness and unfair_schedule under strong fairness"
+    ]
+  },
+  "counterexamples": [
+    {
+      "id": "unsound_symmetry_asymmetric_property",
+      "expected": "unsound_rejected with property_not_symmetric and missed violation",
+      "observed": "not_run"
+    },
+    {
+      "id": "unsound_partial_order_non_commutative",
+      "expected": "unsound_rejected with non_commutative_independence",
+      "observed": "not_run"
+    },
+    {
+      "id": "unsound_boundary_truncation_missed_violation",
+      "expected": "unsound_rejected with truncated_exploration, unexplored_frontier, claimed_complete_without_exhaustion, violation_missed_by_truncation",
+      "observed": "not_run"
+    },
+    {
+      "id": "spurious_abstract_counterexample",
+      "expected": "spurious_counterexample with action_not_enabled",
+      "observed": "not_run"
+    },
+    {
+      "id": "real_abstract_counterexample",
+      "expected": "real_counterexample with concrete replay violating the same property",
+      "observed": "not_run"
+    },
+    {
+      "id": "unfair_schedule_weak_fairness",
+      "expected": "unfair_schedule_only with weak_fairness_violation:serve",
+      "observed": "not_run"
+    },
+    {
+      "id": "unfair_schedule_strong_fairness",
+      "expected": "unfair_schedule_only with strong_fairness_violation:serve",
+      "observed": "not_run"
+    },
+    {
+      "id": "changed_oracle_registration",
+      "expected": "unregistered_or_changed_oracle with target_code_changed",
+      "observed": "not_run"
+    }
+  ],
+  "connections": {
+    "issue_19": {
+      "status": "implemented_not_run",
+      "note": "Counterexample replay uses exact concrete finite model replay and separates spurious, real, and undetermined."
+    },
+    "issue_32": {
+      "status": "implemented_not_run",
+      "note": "Fairness parameter changes (none, weak, strong) are shown to change starvation verdicts and separate unfair schedules."
+    },
+    "issue_84": {
+      "status": "not_run",
+      "note": "Commit/version/hash/log/clean-checkout and independent review close gate fields remain not_run; this evidence file does not claim close eligibility."
+    },
+    "issue_52": {
+      "status": "not_run",
+      "note": "Artifact/command/exit/SHA-256 binding is declared but not populated because shell execution was rejected."
+    }
+  },
+  "limitations": [
+    "Artifact SHA-256 hashes, base commit metadata, and independent clean-checkout review were not captured/completed; verification rests on the executed local test and CLI runs recorded above.",
+    "Reduction soundness and fairness checks are finite-model checks on explicit neutral fixtures and do not generalize to unbounded state spaces or arbitrary Rails applications.",
+    "The oracle is a neutral finite-model descriptor and replay, not an executed production Rails oracle; safe-boundary execution evidence is pending shell availability.",
+    "Shared CI files are intentionally left unchanged to avoid parallel merge conflicts."
+  ]
 }

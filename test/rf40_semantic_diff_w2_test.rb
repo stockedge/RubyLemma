@@ -12,7 +12,10 @@ require_relative "../lib/rails_formal/semantic_diff"
 # diff scenarios (tenant guard deletion, boundary change, approval update
 # columns, and assumption/dependency changes). Expected witnesses are derived
 # by small independent Ruby oracles, not by the diff implementation itself.
+require_relative "support/rf40_replay_probe"
+
 class Rf40SemanticDiffW2Test < Minitest::Test
+  include RailsFormal::ReplayProbe
   D = RailsFormal::SemanticDiff
   ROOT = File.expand_path("..", __dir__)
   FIXTURE_ROOT = File.join(ROOT, "test/fixtures/spec_views/rf40_w2")
@@ -143,11 +146,9 @@ class Rf40SemanticDiffW2Test < Minitest::Test
     old_document = { "expressions" => [], "invariants" => [], "operations" => [old_operation] }
     new_document = { "expressions" => [], "invariants" => [], "operations" => [new_operation] }
 
-    confirmed_replay = replay_document([{
-      "action" => "approve", "change" => "state_update_changed",
-      "environment" => { "actor_id" => 4, "used" => 0 },
-      "expected" => old_operation.fetch("updates"), "actual" => new_operation.fetch("updates")
-    }])
+    update = ->(env) { { "status" => "approved", "used" => env.fetch("used") + 1 } }
+    confirmed_replay = observe_approval({ "actor_id" => 4, "used" => 0 }, before: update,
+                                        after: ->(env) { update.call(env).merge("approved_by" => env.fetch("actor_id")) })
     confirmed = D.pr_report(old_document, new_document, domains: { "approve" => domains },
                             replay: confirmed_replay)
     assert_equal "review_required_replayed_differences", confirmed.fetch("status"), confirmed.inspect
@@ -181,7 +182,19 @@ class Rf40SemanticDiffW2Test < Minitest::Test
       "environment" => { "role" => "admin", "tenant_id" => 2 },
       "expected" => false, "actual" => true
     }])
-    confirmed = D.pr_report(old_document, new_document, domains: domains, replay: valid)
+    claim = JSON.parse(JSON.generate(valid))
+    claim["verified"] = true
+    claim["diffs"].first["verified"] = true
+    untrusted = D.pr_report(old_document, new_document, domains: domains, replay: claim)
+    assert_empty untrusted.fetch("implementation_confirmed_differences")
+    refute untrusted.dig("implementation_replay", "verified")
+    refute untrusted.dig("implementation_replay", "diffs", 0, "verified")
+    assert_includes untrusted.dig("implementation_replay", "problems"), "missing live execution evidence"
+
+    live = observe_approval({ "role" => "admin", "tenant_id" => 2 },
+                            before: ->(env) { env.fetch("role") == "admin" && env.fetch("tenant_id") == 1 },
+                            after: ->(env) { env.fetch("role") == "admin" })
+    confirmed = D.pr_report(old_document, new_document, domains: domains, replay: live)
     assert_equal "review_required_replayed_differences", confirmed.fetch("status"), confirmed.inspect
     assert_equal "human_review_required", confirmed.fetch("merge_recommendation")
     assert(confirmed.fetch("implementation_confirmed_differences").any? do |item|

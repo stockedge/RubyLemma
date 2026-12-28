@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "issue": "ML50-16",
+  "profiles": [
+    {
+      "id": "ruby",
+      "integer_semantics": "arbitrary",
+      "division": "floor",
+      "overflow": "arbitrary",
+      "float_format": "ieee754_binary64"
+    },
+    {
+      "id": "python",
+      "integer_semantics": "arbitrary",
+      "division": "floor",
+      "overflow": "arbitrary",
+      "float_format": "ieee754_binary64"
+    },
+    {
+      "id": "c",
+      "integer_semantics": "twos_complement",
+      "division": "trunc",
+      "overflow": "undefined",
+      "float_format": "ieee754_binary64"
+    },
+    {
+      "id": "java",
+      "integer_semantics": "twos_complement",
+      "division": "trunc",
+      "overflow": "wrap",
+      "float_format": "ieee754_binary64"
+    },
+    {
+      "id": "javascript",
+      "integer_semantics": "arbitrary",
+      "division": "float",
+      "overflow": "arbitrary",
+      "float_format": "ieee754_binary64"
+    }
+  ],
+  "wrap": [
+    { "id": "i32_max_plus_one", "width": 32, "input": 2147483648, "signed": -2147483648, "unsigned": 2147483648, "overflow": true },
+    { "id": "u32_max_plus_one", "width": 32, "input": 4294967296, "signed": 0, "unsigned": 0, "overflow": true },
+    { "id": "i32_min_minus_one", "width": 32, "input": -2147483649, "signed": 2147483647, "unsigned": 2147483647, "overflow": true },
+    { "id": "i64_max_plus_one", "width": 64, "input": 9223372036854775808, "signed": -9223372036854775808, "unsigned": 9223372036854775808, "overflow": true },
+    { "id": "i8_neg_one", "width": 8, "input": -1, "signed": -1, "unsigned": 255, "overflow": false }
+  ],
+  "division": [
+    { "id": "floor_neg7_2", "kind": "floor", "a": -7, "b": 2, "quotient": -4, "remainder": 1, "fault": null },
+    { "id": "trunc_neg7_2", "kind": "trunc", "a": -7, "b": 2, "quotient": -3, "remainder": -1, "fault": null },
+    { "id": "floor_7_neg2", "kind": "floor", "a": 7, "b": -2, "quotient": -4, "remainder": -1, "fault": null },
+    { "id": "trunc_7_neg2", "kind": "trunc", "a": 7, "b": -2, "quotient": -3, "remainder": 1, "fault": null },
+    { "id": "floor_zero", "kind": "floor", "a": 1, "b": 0, "quotient": null, "remainder": null, "fault": "division_by_zero" },
+    { "id": "trunc_zero", "kind": "trunc", "a": -1, "b": 0, "quotient": null, "remainder": null, "fault": "division_by_zero" }
+  ],
+  "profile_checks": [
+    { "id": "ruby_floor", "profile": "ruby", "kind": "floor", "status": "ok", "error": null },
+    { "id": "ruby_trunc", "profile": "ruby", "kind": "trunc", "status": "rejected", "error": "profile_division_kind_mismatch" },
+    { "id": "python_floor", "profile": "python", "kind": "floor", "status": "ok", "error": null },
+    { "id": "c_int32_floor", "profile": "c", "kind": "floor", "status": "rejected", "error": "profile_division_kind_mismatch" },
+    { "id": "c_int32_trunc", "profile": "c", "kind": "trunc", "status": "ok", "error": null },
+    { "id": "js_number_floor", "profile": "javascript", "kind": "floor", "status": "rejected", "error": "profile_division_kind_unsupported" }
+  ],
+  "ieee754": [
+    { "id": "zero_div_zero", "class": "nan", "negative": null, "bits": "0x7ff8000000000000", "is_nan": true, "equals_zero": false },
+    { "id": "one_div_zero", "class": "inf", "negative": false, "bits": "0x7ff0000000000000", "is_nan": false, "equals_zero": false },
+    { "id": "neg_one_div_zero", "class": "inf", "negative": true, "bits": "0xfff0000000000000", "is_nan": false, "equals_zero": false },
+    { "id": "inf_minus_inf", "class": "nan", "negative": null, "bits": "0x7ff8000000000000", "is_nan": true, "equals_zero": false },
+    { "id": "pos_zero", "class": "zero", "negative": false, "bits": "0x0000000000000000", "is_nan": false, "equals_zero": true },
+    { "id": "neg_zero", "class": "zero", "negative": true, "bits": "0x8000000000000000", "is_nan": false, "equals_zero": true },
+    { "id": "nan", "class": "nan", "negative": null, "bits": "0x7ff8000000000000", "is_nan": true, "equals_zero": false },
+    { "id": "one_tenth_plus_two_tenths", "class": "finiteNonzero", "negative": false, "bits": "0x3fd3333333333334", "is_nan": false, "equals_zero": false }
+  ],
+  "decimal": [
+    { "id": "one_tenth_plus_two_tenths", "coeff": 3, "scale": 1, "value": "0.3" },
+    { "id": "one_cent_times_thirty_three_cents", "coeff": 33, "scale": 4, "value": "0.0033" },
+    { "id": "large_exact_add", "coeff": 123456789012345679, "scale": 3, "value": "123456789012345.679" }
+  ],
+  "shapes": [
+    { "id": "in_bounds", "row": 1, "col": 2, "rows": 2, "cols": 3, "index": 5, "size": 6, "status": "ok" },
+    { "id": "oob_row", "row": 2, "col": 0, "rows": 2, "cols": 3, "index": null, "size": 6, "status": "index_out_of_bounds" },
+    { "id": "oob_col", "row": 0, "col": 3, "rows": 2, "cols": 3, "index": null, "size": 6, "status": "index_out_of_bounds" }
+  ],
+  "broadcast": [
+    { "id": "same", "lhs": [2, 3], "rhs": [2, 3], "result": [2, 3] },
+    { "id": "row", "lhs": [1, 3], "rhs": [2, 3], "result": [2, 3] },
+    { "id": "conflict", "lhs": [2, 3], "rhs": [2, 4], "result": null }
+  ],
+  "residual_obligations": [
+    { "id": "IEEE754_FINITE_ROUNDING", "status": "tested", "detail": "Binary64 special values and the 0.1+0.2 bit pattern are compared with real runtimes; the full IEEE-754 finite rounding function is not formalized." },
+    { "id": "RUNTIME_EQUIVALENCE", "status": "tested", "detail": "Ruby, Python, Node, C, and Java oracle execution is evidence for these fixtures, not a universal semantic-preservation theorem." },
+    { "id": "TERMINATION", "status": "undecidable", "detail": "Arbitrary CFG termination is not decided; the IR reports bounded fuel exhaustion and explicit loop divergence only." },
+    { "id": "DECIMAL_DIVISION", "status": "unsupported", "detail": "Exact decimal addition and multiplication are modeled; decimal division/rounding to a requested scale is outside this fixture." },
+    { "id": "GENERAL_ND_ARRAY", "status": "unsupported", "detail": "Only rank-2 row-major indexing and per-dimension broadcast compatibility are proved; arbitrary-rank stride proofs are not claimed." },
+    { "id": "ALIAS_MUTATION", "status": "unsupported", "detail": "Scalar SSA rejects stores; alias-sensitive semantics must use the Memory IR (#99)." }
+  ]
+}

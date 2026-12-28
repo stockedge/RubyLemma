@@ -20,51 +20,113 @@ namespace LeanRuby.Emit
 
 open LeanRuby.CoreToRuby
 
-private partial def hasAnySelfCall (fn : String) : RExpr → Bool
+mutual
+def hasAnySelfCall (fn : String) (e : RExpr) : Bool :=
+  match e with
   | .litInt _ | .litBool _ | .litStr _ | .litNil | .raiseUnreach | .var _ => false
-  | .prim _ args | .dataNew _ _ args => args.any (hasAnySelfCall fn)
+  | .prim _ args | .dataNew _ _ args => hasAnySelfCallList fn args
   | .dataField _ recv => hasAnySelfCall fn recv
   | .localAssign _ rhs body => hasAnySelfCall fn rhs || hasAnySelfCall fn body
   | .caseIn discr arms def? =>
     hasAnySelfCall fn discr ||
-    arms.any (fun a => hasAnySelfCall fn a.body) ||
-    (def?.map (hasAnySelfCall fn) |>.getD false)
-  | .send f args => f == fn || args.any (hasAnySelfCall fn)
+    hasAnySelfCallArms fn arms ||
+    match def? with
+    | some d => hasAnySelfCall fn d
+    | none => false
+  | .send f args => f == fn || hasAnySelfCallList fn args
+termination_by sizeOf e
 
+def hasAnySelfCallList (fn : String) (args : List RExpr) : Bool :=
+  match args with
+  | [] => false
+  | a :: rest => hasAnySelfCall fn a || hasAnySelfCallList fn rest
+termination_by sizeOf args
+
+def hasAnySelfCallArms (fn : String) (arms : List (CaseArm RExpr)) : Bool :=
+  match arms with
+  | [] => false
+  | { body, .. } :: rest => hasAnySelfCall fn body || hasAnySelfCallArms fn rest
+termination_by sizeOf arms
+end
+
+mutual
 /-- All self calls of `fn` are tail calls. A tail call to any other method is an ordinary call from
 inside the loop, so it needs no check here; cycles through other methods are the `trampoline` case
 and are excluded before this is consulted. -/
-private partial def isTailOnlySelfRec (fn : String) : RExpr → Bool
+def isTailOnlySelfRec (fn : String) (e : RExpr) : Bool :=
+  match e with
   | .litInt _ | .litBool _ | .litStr _ | .litNil | .raiseUnreach | .var _ => true
-  | .prim _ args | .dataNew _ _ args => !args.any (hasAnySelfCall fn)
+  | .prim _ args | .dataNew _ _ args => !hasAnySelfCallList fn args
   | .dataField _ recv => !hasAnySelfCall fn recv
   | .localAssign x rhs body =>
-    if body == .var x then isTailOnlySelfRec fn rhs
+    if isVarNamed x body then isTailOnlySelfRec fn rhs
     else !hasAnySelfCall fn rhs && isTailOnlySelfRec fn body
   | .caseIn discr arms def? =>
     !hasAnySelfCall fn discr &&
-    arms.all (fun a => isTailOnlySelfRec fn a.body) &&
-    (def?.map (isTailOnlySelfRec fn) |>.getD true)
-  | .send _ args => !args.any (hasAnySelfCall fn)
+    isTailOnlySelfRecArms fn arms &&
+    match def? with
+    | some d => isTailOnlySelfRec fn d
+    | none => true
+  | .send _ args => !hasAnySelfCallList fn args
+termination_by sizeOf e
 
+def isTailOnlySelfRecArms (fn : String) (arms : List (CaseArm RExpr)) : Bool :=
+  match arms with
+  | [] => true
+  | { body, .. } :: rest => isTailOnlySelfRec fn body && isTailOnlySelfRecArms fn rest
+termination_by sizeOf arms
+end
+
+mutual
 /-- Methods called in tail position (the value of the call becomes the caller's result). -/
-private partial def tailCallTargets : RExpr → List String
+def tailCallTargets (e : RExpr) : List String :=
+  match e with
   | .send f _ => [f]
-  | .localAssign x rhs body => if body == .var x then tailCallTargets rhs else tailCallTargets body
+  | .localAssign x rhs body => if isVarNamed x body then tailCallTargets rhs else tailCallTargets body
   | .caseIn _ arms def? =>
-    arms.flatMap (fun a => tailCallTargets a.body) ++ (def?.map tailCallTargets |>.getD [])
+    tailCallTargetsArms arms ++
+    match def? with
+    | some d => tailCallTargets d
+    | none => []
   | _ => []
+termination_by sizeOf e
 
-private partial def countVar (v : String) : RExpr → Nat
+def tailCallTargetsArms (arms : List (CaseArm RExpr)) : List String :=
+  match arms with
+  | [] => []
+  | { body, .. } :: rest => tailCallTargets body ++ tailCallTargetsArms rest
+termination_by sizeOf arms
+end
+
+mutual
+def countVar (v : String) (e : RExpr) : Nat :=
+  match e with
   | .litInt _ | .litBool _ | .litStr _ | .litNil | .raiseUnreach => 0
   | .var x => if x == v then 1 else 0
-  | .prim _ args | .dataNew _ _ args | .send _ args => (args.map (countVar v)).foldl (· + ·) 0
+  | .prim _ args | .dataNew _ _ args | .send _ args => countVarList v args
   | .dataField _ recv => countVar v recv
   | .localAssign x rhs body => countVar v rhs + (if x == v then 0 else countVar v body)
   | .caseIn discr arms def? =>
     countVar v discr +
-    (arms.map (fun a => if a.binders.contains v then 0 else countVar v a.body)).foldl (· + ·) 0 +
-    (def?.map (countVar v) |>.getD 0)
+    countVarArms v arms +
+    match def? with
+    | some d => countVar v d
+    | none => 0
+termination_by sizeOf e
+
+def countVarList (v : String) (args : List RExpr) : Nat :=
+  match args with
+  | [] => 0
+  | a :: rest => countVar v a + countVarList v rest
+termination_by sizeOf args
+
+def countVarArms (v : String) (arms : List (CaseArm RExpr)) : Nat :=
+  match arms with
+  | [] => 0
+  | { binders, body, .. } :: rest =>
+    (if binders.contains v then 0 else countVar v body) + countVarArms v rest
+termination_by sizeOf arms
+end
 
 /-! #### Loop-owned accumulators
 
@@ -75,71 +137,144 @@ entry and then conses with the amortised O(1) `unshift`. Anything the checks can
 accumulator escaping into a data value, being matched on, or being replaced by an unrelated
 array) keeps the copying `[x, *acc]`. -/
 
+mutual
 /-- Every occurrence of `acc` is the operand of `arrayReverse`, which copies and so cannot alias. -/
-private partial def onlyReversed (acc : String) : RExpr → Bool
+def onlyReversed (acc : String) (e : RExpr) : Bool :=
+  match e with
   | .var x => x != acc
   | .prim .arrayReverse [.var _] => true
-  | .prim _ args | .dataNew _ _ args | .send _ args => args.all (onlyReversed acc)
+  | .prim _ args | .dataNew _ _ args | .send _ args => onlyReversedList acc args
   | .dataField _ recv => onlyReversed acc recv
   | .localAssign x rhs body => x != acc && onlyReversed acc rhs && onlyReversed acc body
   | .caseIn discr arms def? =>
     onlyReversed acc discr &&
-    arms.all (fun a => !a.binders.contains acc && onlyReversed acc a.body) &&
-    (def?.map (onlyReversed acc) |>.getD true)
+    onlyReversedArms acc arms &&
+    match def? with
+    | some d => onlyReversed acc d
+    | none => true
   | _ => true
+termination_by sizeOf e
 
+def onlyReversedList (acc : String) (args : List RExpr) : Bool :=
+  match args with
+  | [] => true
+  | a :: rest => onlyReversed acc a && onlyReversedList acc rest
+termination_by sizeOf args
+
+def onlyReversedArms (acc : String) (arms : List (CaseArm RExpr)) : Bool :=
+  match arms with
+  | [] => true
+  | { binders, body, .. } :: rest =>
+    !binders.contains acc && onlyReversed acc body && onlyReversedArms acc rest
+termination_by sizeOf arms
+end
+
+mutual
 /-- Every self tail call in `e` passes `consed` at `accIdx`. -/
-private partial def selfCallsPassOnly (selfFn consed : String) (accIdx arity : Nat) : RExpr → Bool
-  | .send f args => f != selfFn || (args.length == arity && args[accIdx]? == some (.var consed))
+def selfCallsPassOnly (selfFn consed : String) (accIdx arity : Nat) (e : RExpr) : Bool :=
+  match e with
+  | .send f args =>
+    f != selfFn ||
+      (args.length == arity &&
+        match args[accIdx]? with
+        | some arg => isVarNamed consed arg
+        | none => false)
   | .localAssign x rhs body =>
-    if body == .var x then selfCallsPassOnly selfFn consed accIdx arity rhs
+    if isVarNamed x body then selfCallsPassOnly selfFn consed accIdx arity rhs
     else selfCallsPassOnly selfFn consed accIdx arity body
   | .caseIn _ arms def? =>
-    arms.all (fun a => selfCallsPassOnly selfFn consed accIdx arity a.body) &&
-    (def?.map (selfCallsPassOnly selfFn consed accIdx arity) |>.getD true)
+    selfCallsPassOnlyArms selfFn consed accIdx arity arms &&
+    match def? with
+    | some d => selfCallsPassOnly selfFn consed accIdx arity d
+    | none => true
   | _ => true
+termination_by sizeOf e
 
+def selfCallsPassOnlyArms (selfFn consed : String) (accIdx arity : Nat)
+    (arms : List (CaseArm RExpr)) : Bool :=
+  match arms with
+  | [] => true
+  | { body, .. } :: rest =>
+    selfCallsPassOnly selfFn consed accIdx arity body &&
+    selfCallsPassOnlyArms selfFn consed accIdx arity rest
+termination_by sizeOf arms
+end
+
+mutual
 /-- `e` is a loop body whose accumulator parameter `acc` (argument `accIdx` of the self tail
 calls) is only ever read through `reverse`, returned, handed unchanged to the next iteration, or
 consed once and then handed on as the sole reference. -/
-private partial def accumulatorOwned (selfFn acc : String) (accIdx arity : Nat) : RExpr → Bool
+def accumulatorOwned (selfFn acc : String) (accIdx arity : Nat) (e : RExpr) : Bool :=
+  match e with
   | .send f args =>
     if f == selfFn then
       args.length == arity &&
-      (args.zipIdx.all fun (a, i) => if i == accIdx then a == .var acc else onlyReversed acc a)
-    else args.all (onlyReversed acc)
+      (args.zipIdx.all fun (a, i) => if i == accIdx then isVarNamed acc a else onlyReversed acc a)
+    else onlyReversedList acc args
   | .var _ => true
   | .localAssign x rhs body =>
     if x == acc then false
-    else if body == .var x then accumulatorOwned selfFn acc accIdx arity rhs
+    else if isVarNamed x body then accumulatorOwned selfFn acc accIdx arity rhs
     else
       match rhs with
       | .prim .arrayCons [head, .var tailVar] =>
         if tailVar == acc then
-          countVar acc head == 0 && countVar acc body == 0 && countVar x body ≤ 1 &&
+          countVar acc head == 0 && countVar acc body == 0 && countVar x body <= 1 &&
           selfCallsPassOnly selfFn x accIdx arity body
         else onlyReversed acc rhs && accumulatorOwned selfFn acc accIdx arity body
       | _ => onlyReversed acc rhs && accumulatorOwned selfFn acc accIdx arity body
   | .caseIn discr arms def? =>
     onlyReversed acc discr &&
-    arms.all (fun a => !a.binders.contains acc && accumulatorOwned selfFn acc accIdx arity a.body) &&
-    (def?.map (accumulatorOwned selfFn acc accIdx arity) |>.getD true)
+    accumulatorOwnedArms selfFn acc accIdx arity arms &&
+    match def? with
+    | some d => accumulatorOwned selfFn acc accIdx arity d
+    | none => true
   | e => onlyReversed acc e
+termination_by sizeOf e
 
-private partial def consesOnto (acc : String) : RExpr → Bool
+def accumulatorOwnedArms (selfFn acc : String) (accIdx arity : Nat)
+    (arms : List (CaseArm RExpr)) : Bool :=
+  match arms with
+  | [] => true
+  | { binders, body, .. } :: rest =>
+    !binders.contains acc && accumulatorOwned selfFn acc accIdx arity body &&
+    accumulatorOwnedArms selfFn acc accIdx arity rest
+termination_by sizeOf arms
+end
+
+mutual
+def consesOnto (acc : String) (e : RExpr) : Bool :=
+  match e with
   | .prim .arrayCons [_, .var tailVar] => tailVar == acc
-  | .prim _ args | .dataNew _ _ args | .send _ args => args.any (consesOnto acc)
+  | .prim _ args | .dataNew _ _ args | .send _ args => consesOntoList acc args
   | .dataField _ recv => consesOnto acc recv
   | .localAssign _ rhs body => consesOnto acc rhs || consesOnto acc body
   | .caseIn discr arms def? =>
-    consesOnto acc discr || arms.any (fun a => consesOnto acc a.body) ||
-    (def?.map (consesOnto acc) |>.getD false)
+    consesOnto acc discr ||
+    consesOntoArms acc arms ||
+    match def? with
+    | some d => consesOnto acc d
+    | none => false
   | _ => false
+termination_by sizeOf e
+
+def consesOntoList (acc : String) (args : List RExpr) : Bool :=
+  match args with
+  | [] => false
+  | a :: rest => consesOnto acc a || consesOntoList acc rest
+termination_by sizeOf args
+
+def consesOntoArms (acc : String) (arms : List (CaseArm RExpr)) : Bool :=
+  match arms with
+  | [] => false
+  | { body, .. } :: rest => consesOnto acc body || consesOntoArms acc rest
+termination_by sizeOf arms
+end
 
 /-- Core names of the accumulator parameters of a `selfLoop` method that may be consed in place. -/
 def ownedAccumulatorParams (m : RMethod) : List String :=
   (m.params.zipIdx.filter fun (param, idx) =>
-    consesOnto param.name m.body && accumulatorOwned m.name param.name idx m.params.length m.body).map (·.1.name)
+    consesOnto param.name m.body && accumulatorOwned m.name param.name idx m.params.length m.body).map fun p => p.1.name
 
 inductive TailMode where
   | plain
@@ -150,7 +285,7 @@ inductive TailMode where
 tail-call cycle). Breadth-first; `fuel` bounds the number of dequeued methods. -/
 private def tailReachable (edges : Std.HashMap String (List String)) (start : String) (fuel : Nat) :
     Std.HashSet String :=
-  let rec go : Nat → List String → Std.HashSet String → Std.HashSet String
+  let rec go : Nat -> List String -> Std.HashSet String -> Std.HashSet String
     | 0, _, seen => seen
     | _, [], seen => seen
     | n + 1, current :: rest, seen =>
@@ -182,7 +317,7 @@ def classifyTailModes (methods : List RMethod) : Std.HashMap String TailMode :=
 
 /-- How a tail call to `fn` is printed; `none` leaves it as an ordinary `return`. -/
 structure TailStrategy where
-  rewriteCall : PrintCtx → String → List RExpr → Option String
+  rewriteCall : PrintCtx -> String -> List RExpr -> Option String
 
 def selfLoopStrategy (selfFn : String) (paramNames : List String) : TailStrategy :=
   { rewriteCall := fun ctx fn args =>
@@ -199,7 +334,8 @@ def trampolineStrategy (cycleMembers : Std.HashSet String) : TailStrategy :=
         some s!"return LeanRuntime::TailCall.new(:{step}, [{String.intercalate ", " argStrs}])"
       else none }
 
-partial def printExprTail (ctx : PrintCtx) (strategy : TailStrategy) (e : RExpr) : String :=
+mutual
+def printExprTail (ctx : PrintCtx) (strategy : TailStrategy) (e : RExpr) : String :=
   let emitRet (expr : RExpr) : String :=
     match expr with
     | .raiseUnreach => "raise RuntimeError, \"unreachable Lean branch\""
@@ -210,7 +346,7 @@ partial def printExprTail (ctx : PrintCtx) (strategy : TailStrategy) (e : RExpr)
   match e with
   | .send fn args => (strategy.rewriteCall ctx fn args).getD (emitRet e)
   | .localAssign name rhs body =>
-    if body == .var name then
+    if isVarNamed name body then
       printExprTail ctx strategy rhs
     else
       let rhsStr := printExpr ctx rhs false
@@ -225,28 +361,50 @@ partial def printExprTail (ctx : PrintCtx) (strategy : TailStrategy) (e : RExpr)
     let dStr :=
       let raw := printExpr ctx discr false
       if isBlockExpr discr then s!"begin\n{indentLines 1 raw}\nend" else raw
-    match (isBoolCase arms && default?.isNone),
-          arms.find? (·.ctorName == "Bool.true"),
-          arms.find? (·.ctorName == "Bool.false") with
-    | true, some tArm, some fArm =>
-      let tStr := indentLines 1 (printExprTail ctx strategy tArm.body)
-      let fStr := indentLines 1 (printExprTail ctx strategy fArm.body)
-      s!"if {dStr}\n{tStr}\nelse\n{fStr}\nend"
-    | _, _, _ =>
+    match default? with
+    | none =>
+      match printBoolTailBodies ctx strategy arms with
+      | some (tBody, fBody) =>
+        let tStr := indentLines 1 tBody
+        let fStr := indentLines 1 fBody
+        s!"if {dStr}\n{tStr}\nelse\n{fStr}\nend"
+      | none =>
+        if arms.isEmpty then
+          "raise RuntimeError, \"empty Ruby case..in\""
+        else
+          let armBlocks := printTailArmBlocks ctx strategy arms
+          s!"case {dStr}\n{String.intercalate "\n" armBlocks}\nend"
+    | some d =>
       if arms.isEmpty then
-        match default? with
-        | some d => printExprTail ctx strategy d
-        | none => "raise RuntimeError, \"empty Ruby case..in\""
+        printExprTail ctx strategy d
       else
-        let armBlocks := arms.map fun arm =>
-          let (pattern, ctxArm) := printPattern ctx arm.ctorName arm.binders arm.body
-          let bStr := indentLines 1 (printExprTail ctxArm strategy arm.body)
-          s!"in {pattern}\n{bStr}"
-        let defBlock :=
-          match default? with
-          | some d => [s!"else\n{indentLines 1 (printExprTail ctx strategy d)}"]
-          | none => []
+        let armBlocks := printTailArmBlocks ctx strategy arms
+        let defBlock := [s!"else\n{indentLines 1 (printExprTail ctx strategy d)}"]
         s!"case {dStr}\n{String.intercalate "\n" (armBlocks ++ defBlock)}\nend"
   | _ => emitRet e
+termination_by sizeOf e
+
+def printTailArmBlocks (ctx : PrintCtx) (strategy : TailStrategy) (arms : List (CaseArm RExpr)) :
+    List String :=
+  match arms with
+  | [] => []
+  | { ctorName, binders, body } :: rest =>
+    let (pattern, ctxArm) := printPattern ctx ctorName binders body
+    let bStr := indentLines 1 (printExprTail ctxArm strategy body)
+    s!"in {pattern}\n{bStr}" :: printTailArmBlocks ctx strategy rest
+termination_by sizeOf arms
+
+def printBoolTailBodies (ctx : PrintCtx) (strategy : TailStrategy) (arms : List (CaseArm RExpr)) :
+    Option (Prod String String) :=
+  match arms with
+  | [{ ctorName := c1, body := b1, .. }, { ctorName := c2, body := b2, .. }] =>
+    if c1 == "Bool.true" && c2 == "Bool.false" then
+      some (printExprTail ctx strategy b1, printExprTail ctx strategy b2)
+    else if c1 == "Bool.false" && c2 == "Bool.true" then
+      some (printExprTail ctx strategy b2, printExprTail ctx strategy b1)
+    else none
+  | _ => none
+termination_by sizeOf arms
+end
 
 end LeanRuby.Emit

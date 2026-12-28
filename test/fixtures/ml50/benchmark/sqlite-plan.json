@@ -1,0 +1,12 @@
+{
+  "issue": "W197.4",
+  "scope": "SQLite integer boundary pilot, separate from #108 and #95 development inputs",
+  "independent_holdout": false,
+  "runtimes": ["ruby", "python"],
+  "sql": "SELECT abs(?)",
+  "cases": [
+    {"input": -9223372036854775807, "expected": {"integer": 9223372036854775807}},
+    {"input": -9223372036854775808, "expected": {"error": "integer overflow", "code": 1}}
+  ],
+  "comparison": "Different source IDs or compile options imply separate builds. Matching metadata alone leaves binary identity unknown."
+}

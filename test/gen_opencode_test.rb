@@ -9,6 +9,66 @@ class GenOpencodeTest < Minitest::Test
      "expectations"=>[{"id"=>"private_spec.rb:1", "input"=>[17], "expected"=>18, "positive"=>true}]}
   end
 
+  def test_timeout_releases_worker_directory
+    require "rbconfig"
+    adapter = RailsFormal::GenOpencode.new
+    Dir.mktmpdir do |dir|
+      marker = File.join(dir,"ready")
+      worker = 'File.write(ARGV.fetch(0),Dir.pwd); sleep 5'
+      launcher = 'Process.wait(Process.spawn(RbConfig.ruby,"-e",*ARGV))'
+      command = [RbConfig.ruby,"-e",launcher,worker,marker]
+      error = assert_raises(RailsFormal::GenOpencode::TimeoutError) do
+        adapter.send(:run_provider,"synthetic",command,1.5)
+      end
+      assert_equal "OpenCode timeout",error.message
+      refute File.exist?(File.read(marker))
+    end
+  end
+
+  def test_timeout_does_not_stop_parallel_proposal_or_accept_partial_output
+    require "rbconfig"
+    adapter = RailsFormal::GenOpencode.new
+    slow = [RbConfig.ruby,"-e",'STDOUT.sync=true; puts "{}"; sleep 5']
+    sibling = [RbConfig.ruby,"-e",'sleep 1; print STDIN.read']
+    parallel = Thread.new { adapter.send(:run_provider,"independent",sibling,6) }
+    begin
+      assert_raises(RailsFormal::GenOpencode::TimeoutError) do
+        adapter.send(:run_provider,"partial",slow,0.5)
+      end
+      assert_equal "independent",parallel.value
+    ensure
+      parallel.join
+    end
+    failed = [RbConfig.ruby,"-e",'puts "{}"; exit 1']
+    error = assert_raises(ArgumentError) { adapter.send(:run_provider,"failed",failed,5) }
+    assert_equal "OpenCode failed",error.message
+  end
+
+  def test_interrupted_proposal_reaps_worker_before_cleanup
+    require "rbconfig"
+    Dir.mktmpdir do |dir|
+      marker = File.join(dir,"started")
+      worker = 'File.write(ARGV.fetch(0),Dir.pwd); sleep 5'
+      thread = Thread.new do
+        Thread.current.report_on_exception = false
+        RailsFormal::GenOpencode.new.send(:run_provider,"synthetic",[RbConfig.ruby,"-e",worker,marker],10)
+      end
+      begin
+        150.times do
+          break if File.size?(marker)
+          sleep 0.02
+        end
+        work = File.read(marker)
+        thread.raise(Interrupt,"cancelled")
+        error = assert_raises(Interrupt) { thread.value }
+        assert_equal "cancelled",error.message
+        refute File.exist?(work)
+      ensure
+        thread.kill if thread.alive?
+      end
+    end
+  end
+
   def test_redacted_data_and_reference_binding
     adapter = RailsFormal::GenOpencode.new
     mock = lambda { |text|

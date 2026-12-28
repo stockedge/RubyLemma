@@ -51,7 +51,7 @@ re-check it whenever `lean-toolchain` is bumped).
   `mkSizeOfSpecLemmas`, ...) but not registered anywhere queryable, so they are matched by suffix
   on an inductive type / constructor prefix.
 -/
-private def generatedSuffixes : List String :=
+def generatedSuffixes : List String :=
   ["noConfusionType", "ctorElimType", "inj", "injEq", "sizeOf_spec"]
 
 private def instanceNamesDeclaredIn (env : Environment) (modIdx : ModuleIdx) : Std.HashSet Name :=
@@ -62,10 +62,10 @@ private def instanceNamesDeclaredIn (env : Environment) (modIdx : ModuleIdx) : S
       | some instanceName => names.insert instanceName
       | none => names
 
-private def isGeneratedByEnvPredicate (env : Environment) (nm : Name) : Bool :=
+def isGeneratedByEnvPredicate (env : Environment) (nm : Name) : Bool :=
   Lean.isAuxRecursor env nm || Lean.isNoConfusion env nm || (Lean.isCtorIdxCore? env nm).isSome
 
-private def isGeneratedBySuffix (env : Environment) (nm : Name) : Bool :=
+def isGeneratedBySuffix (env : Environment) (nm : Name) : Bool :=
   match nm with
   | .str parent tail =>
     generatedSuffixes.contains tail &&
@@ -78,11 +78,16 @@ private def isGeneratedBySuffix (env : Environment) (nm : Name) : Bool :=
 prefixes too. A prefix only counts when it is itself a declaration (the matcher `f.match_1`): a user namespace
 that merely happens to be called `match_1` must not hide the definitions inside it. `rawName` is the kernel
 name, because private declarations are registered under the mangled name. -/
-private partial def hasGeneratedComponent (env : Environment) (rawName : Name) : Bool :=
+private def hasGeneratedComponent (env : Environment) (rawName : Name) : Bool :=
   let userFacing (nm : Name) := (privateToUserName? nm).getD nm
   let rec prefixIsGeneratedDeclaration : Name → Bool
     | .anonymous => false
-    | prefixName@(.str parent _) | prefixName@(.num parent _) =>
+    | .str parent tail =>
+      let prefixName := Name.str parent tail
+      ((userFacing prefixName).isInternalDetail && env.contains prefixName) ||
+        prefixIsGeneratedDeclaration parent
+    | .num parent idx =>
+      let prefixName := Name.num parent idx
       ((userFacing prefixName).isInternalDetail && env.contains prefixName) ||
         prefixIsGeneratedDeclaration parent
   (userFacing rawName).isInternalDetail ||
@@ -91,12 +96,19 @@ private partial def hasGeneratedComponent (env : Environment) (rawName : Name) :
   | .anonymous => false
 
 /-- A declaration is generated when it, or any of its namespace prefixes, is compiler-generated or an instance. -/
-private partial def isCompilerGeneratedName
-    (env : Environment) (instanceNames : Std.HashSet Name) (nm : Name) : Bool :=
-  isGeneratedByEnvPredicate env nm || isGeneratedBySuffix env nm || instanceNames.contains nm ||
-  match nm with
-  | .str parent _ | .num parent _ => isCompilerGeneratedName env instanceNames parent
-  | .anonymous => false
+def isCompilerGeneratedName
+    (env : Environment) (instanceNames : Std.HashSet Name) : Name → Bool
+  | .anonymous =>
+    isGeneratedByEnvPredicate env .anonymous || isGeneratedBySuffix env .anonymous ||
+      instanceNames.contains .anonymous
+  | .str parent tail =>
+    let nm := Name.str parent tail
+    isGeneratedByEnvPredicate env nm || isGeneratedBySuffix env nm || instanceNames.contains nm ||
+      isCompilerGeneratedName env instanceNames parent
+  | .num parent idx =>
+    let nm := Name.num parent idx
+    isGeneratedByEnvPredicate env nm || isGeneratedBySuffix env nm || instanceNames.contains nm ||
+      isCompilerGeneratedName env instanceNames parent
 
 private def isNonRuntimeType (ty : Lean.Expr) : MetaM Bool := do
   if ← Meta.isProp ty then

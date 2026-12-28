@@ -249,6 +249,18 @@ module RailsFormal
     end
   end
 
+  # Only the in-process runner issues this after observing both sides.
+  # Reports are snapshots, never credentials for a subsequent invocation.
+  class LiveReplay
+    def initialize(document)
+      @json = JSON.generate(document).freeze
+      freeze
+    end
+
+    def document = JSON.parse(@json)
+  end
+  private_constant :LiveReplay
+
   # Property-level semantic diff. For policy expressions it enumerates the
   # supplied finite domain and returns concrete witnesses; for model documents
   # it reports added/removed/changed transitions and invariants without
@@ -278,35 +290,59 @@ module RailsFormal
         return { "schema_version" => 1, "kind" => "rails_formal_semantic_diff",
                  "old" => old_source, "new" => new_source, "variables" => variables,
                  "domain_size" => 0, "witnesses" => [], "witness_count" => 0,
-                 "status" => "incomplete", "error" => "empty evaluation domain",
-                 "method" => "finite_enumeration",
+                 "evaluation_error_count" => 0,
+                 "row_evaluation_counts" => {
+                   "domain_empty" => true, "both_sides_evaluated" => 0,
+                   "one_side_error" => 0, "both_sides_error" => 0,
+                   "uninspected" => 1
+                 },
+                 "status" => "incomplete", "failure_class" => "empty_domain",
+                 "error" => "empty evaluation domain", "complete" => false,
+                 "method" => "finite_enumeration", "change_counts" => {},
                  "limitations" => ["An empty domain is not evidence of equivalence."] }
       end
 
       errors = 0
+      both_sides_errors = 0
+      one_side_errors = 0
+      normally_evaluated = 0
       witnesses = rows.filter_map do |env|
         left_value = evaluate(left, env)
         right_value = evaluate(right, env)
-        if left_value == :evaluation_error || right_value == :evaluation_error
+        left_error = left_value == :evaluation_error
+        right_error = right_value == :evaluation_error
+        if left_error || right_error
           errors += 1
+          both_sides_errors += 1 if left_error && right_error
+          one_side_errors += 1 unless left_error && right_error
           { "environment" => env, "old" => left_value, "new" => right_value, "change" => "evaluation_error" }
-        elsif left_value == right_value
-          next
         else
-          { "environment" => env, "old" => left_value, "new" => right_value,
-            "change" => classify(left_value, right_value) }
+          normally_evaluated += 1
+          change = classify(left_value, right_value)
+          next if change == "unchanged"
+
+          { "environment" => env, "old" => left_value, "new" => right_value, "change" => change }
         end
       end
+      type_mismatches = witnesses.count { |witness| witness.fetch("change") == "type_mismatch" }
+      unexpected_changes = witnesses.count { |witness| witness.fetch("change") == "other" }
       status = if errors == rows.length
         "incomplete"
-      elsif errors.positive?
+      elsif errors.positive? || type_mismatches.positive? || unexpected_changes.positive?
         "incomparable"
       elsif witnesses.empty?
         "no_observed_difference"
-      elsif witnesses.any? { |witness| witness.fetch("change") == "evaluation_error" }
-        "incomparable"
       else
         "differences_found"
+      end
+      failure_class = if errors == rows.length
+        "evaluation_error"
+      elsif errors.positive?
+        "partial_evaluation_error"
+      elsif type_mismatches.positive?
+        "type_mismatch"
+      elsif unexpected_changes.positive?
+        "unexpected_value_difference"
       end
       report = {
         "schema_version" => 1,
@@ -318,13 +354,16 @@ module RailsFormal
         "witnesses" => witnesses.first(20),
         "witness_count" => witnesses.length,
         "evaluation_error_count" => errors,
+        "row_evaluation_counts" => {
+          "domain_empty" => false,
+          "both_sides_evaluated" => normally_evaluated,
+          "one_side_error" => one_side_errors,
+          "both_sides_error" => both_sides_errors,
+          "uninspected" => 0
+        },
         "method" => smt ? "finite_enumeration_with_smt_request" : "finite_enumeration",
         "status" => status,
-        "failure_class" => if errors == rows.length
-          "evaluation_error"
-        elsif errors.positive?
-          "partial_evaluation_error"
-        end,
+        "failure_class" => failure_class,
         "complete" => %w[differences_found no_observed_difference].include?(status),
         "change_counts" => witnesses.group_by { |witness| witness.fetch("change") }.transform_values(&:length),
         "limitations" => [
@@ -428,8 +467,7 @@ module RailsFormal
     def models(old_model, new_model)
       transitions = transition_diff(old_model, new_model)
       invariants = keyed_diff(old_model.fetch("invariants", []), new_model.fetch("invariants", []), "id")
-      states = keyed_diff(Array(old_model["states"]).map { |state| { "id" => state } },
-                          Array(new_model["states"]).map { |state| { "id" => state } }, "id")
+      states = keyed_diff(state_rows(old_model), state_rows(new_model), "id")
       changed = [states, transitions, invariants].any? { |diff| diff_changed?(diff) }
       {
         "schema_version" => 1,
@@ -437,9 +475,16 @@ module RailsFormal
         "states" => states,
         "transitions" => transitions,
         "invariants" => invariants,
+        "scope" => {
+          "compared_sections" => %w[states transitions invariants],
+          "change_kinds" => %w[added removed changed],
+          "structural_change" => changed,
+          "behavioral_change_evaluated" => false
+        },
         "status" => changed ? "structure_changed" : "no_structural_change",
         "limitations" => [
-          "A structural change is not automatically a behavioral change; replay or model checking is still required.",
+          "The structural comparison covers only added, removed, and changed entries in states, transitions, and invariants; unchanged entries do not cause structure_changed.",
+          "A structural change is not automatically a behavioral change; operation/expression diff, replay, or model checking is still required.",
           "Unmodelled behavior and implementation drift are not detected.",
           "The report lists changes, not a semantic equivalence proof."
         ]
@@ -487,7 +532,10 @@ module RailsFormal
 
         { "operation" => row["operation"], "status" => status }
       end
-      blocking = rows.any? { |row| %w[incomparable guard_unavailable evaluation_error state_update_unverifiable].include?(row.fetch("change")) }
+      blocking = rows.any? do |row|
+        %w[incomparable guard_unavailable evaluation_error state_update_unverifiable
+           type_mismatch other].include?(row.fetch("change"))
+      end
       {
         "schema_version" => 1,
         "kind" => "rails_formal_operation_diff",
@@ -917,6 +965,21 @@ module RailsFormal
     def pr_report(old_document, new_document, domains: {}, dependencies: [], assumptions: { "old" => [], "new" => [] },
                   replay: nil, base: nil, head: nil, smt: false, required_checks: {}, diff: nil,
                   source_spans: nil, rails_witness: nil, allowed_spec_change: nil, unverified_scope: [])
+      docs = [old_document, new_document]
+      explicit_model = diff && diff["kind"] == "rails_formal_model_diff"
+      has_structure = docs.any? do |doc|
+        doc.key?("states") || doc.key?("transitions") ||
+          Array(doc["invariants"]).any? { |row| !row.key?("source") }
+      end
+      model_diff = models(old_document, new_document) if explicit_model || has_structure
+      behavioral_input = docs.any? do |doc|
+        %w[operations expressions].any? { |key| Array(doc[key]).any? } ||
+          Array(doc["invariants"]).any? { |row| row.key?("source") }
+      end
+      if explicit_model || (model_diff && !diff && !behavioral_input)
+        diff = model_diff.merge("incomparable_changes" => [], "incomplete_changes" => [],
+                                "layer_status" => { "structure" => model_diff.fetch("status") })
+      end
       diff ||= documents(old_document, new_document, domains: domains, smt: smt)
       diff_status = diff.fetch("status")
       old_assumptions = Array(assumptions["old"]).map(&:to_s)
@@ -1090,6 +1153,10 @@ module RailsFormal
       end
       scope_entries << { "kind" => "finite_domain",
                          "reason" => "comparison is bounded by the supplied finite domains and supported contract sections; it is not a universal proof" }
+      if model_diff
+        scope_entries << { "kind" => "model_structure", "status" => model_diff.fetch("status"),
+                           "reason" => "Structural comparison does not establish behavioral equivalence." }
+      end
       scope_entries = scope_entries.uniq
 
       status = if diff_status == "incomparable"
@@ -1106,6 +1173,8 @@ module RailsFormal
         "review_required_assumption_changes"
       elsif unverified_smt.any?
         "review_required_unverified_smt"
+      elsif model_diff
+        "review_required_model_structure"
       elsif diff_status == "no_observed_difference"
         "no_semantic_change_observed"
       else
@@ -1135,6 +1204,7 @@ module RailsFormal
         "head" => head,
         "status" => status,
         "semantic_diff" => diff,
+        "model_diff" => model_diff,
         "semantic_changes" => Array(diff.dig("operations", "differences")),
         "incomparable_changes" => diff.fetch("incomparable_changes"),
         "incomplete_changes" => diff.fetch("incomplete_changes"),
@@ -1159,7 +1229,7 @@ module RailsFormal
         "replay_integrity" => replay_doc.fetch("integrity"),
         "checks" => checks,
         "semantic_change_observed" => diff_status == "differences_found",
-        "no_change_proven" => diff_status == "no_observed_difference" &&
+        "no_change_proven" => model_diff.nil? && diff_status == "no_observed_difference" &&
                               checks.fetch("required_checks_met") && !assumption_changed && unverified.empty?,
         "smt_checks" => diff.fetch("expressions", []).to_h { |report| [report.fetch("id"), report["smt"]] }.compact,
         "unverified_smt_checks" => unverified_smt,
@@ -1240,7 +1310,11 @@ module RailsFormal
       if report["witness_count"]
         lines.concat(["- **Domain size**: #{report['domain_size']}", "- **Witnesses**: #{report['witness_count']}", ""])
         if report.fetch("witnesses").empty?
-          lines << "No difference was observed in the supplied domain."
+          if report["status"] == "no_observed_difference"
+            lines << "No difference was observed in the supplied domain."
+          else
+            lines << "No difference conclusion was reached (status: `#{report['status'] || 'unknown'}`)."
+          end
         else
           lines.concat(["| Environment | Old | New | Change |", "|---|---|---|---|"])
           report.fetch("witnesses").each do |witness|
@@ -1248,7 +1322,21 @@ module RailsFormal
           end
         end
       end
-      if report["transitions"]
+      structure = report["kind"] == "rails_formal_model_diff" ? report : report["model_diff"]
+      if structure && structure["scope"].is_a?(Hash)
+        scope = structure.fetch("scope")
+        lines.concat(["", "## Comparison scope", "",
+                      "- **Compared sections**: #{Array(scope['compared_sections']).join(', ')}",
+                      "- **Change kinds**: #{Array(scope['change_kinds']).join(', ')}",
+                      "- **Structural change detected**: `#{scope['structural_change']}`",
+                      "- **Behavioral change evaluated**: `#{scope['behavioral_change_evaluated']}`"])
+      end
+      if structure
+        { "states" => "State changes", "transitions" => "Transition changes",
+          "invariants" => "Invariant changes" }.each do |section, heading|
+          lines.concat(["", "## #{heading}", "", "```json", JSON.pretty_generate(structure.fetch(section)), "```"])
+        end
+      elsif report["transitions"]
         lines.concat(["", "## Transition changes", "", "```json", JSON.pretty_generate(report.fetch("transitions")), "```"])
       end
       if report["differences"]
@@ -1326,14 +1414,36 @@ module RailsFormal
     end
 
     def classify(old_value, new_value)
-      case [old_value, new_value]
-      when [true, false] then "allow_to_deny"
-      when [false, true] then "deny_to_allow"
-      when [:evaluation_error, _] then "evaluation_error"
-      when [_, :evaluation_error] then "evaluation_error"
+      return "evaluation_error" if old_value == :evaluation_error || new_value == :evaluation_error
+
+      case old_value
+      when true, false
+        return "type_mismatch" unless new_value == true || new_value == false
+        return "unchanged" if old_value == new_value
+
+        old_value ? "allow_to_deny" : "deny_to_allow"
+      when Numeric
+        return "type_mismatch" unless new_value.instance_of?(old_value.class)
+
+        old_value == new_value ? "unchanged" : "value_changed"
+      when Set
+        return "type_mismatch" unless new_value.is_a?(Set)
+
+        PE.expect_set(old_value)
+        PE.expect_set(new_value)
+        if !old_value.empty? && !new_value.empty? && PE.set_member_type(old_value.first) != PE.set_member_type(new_value.first)
+          return "type_mismatch"
+        end
+        old_value == new_value ? "unchanged" : "set_changed"
+      when String
+        return "type_mismatch" unless new_value.is_a?(String)
+
+        old_value == new_value ? "unchanged" : "other"
       else
-        old_value.is_a?(Numeric) && new_value.is_a?(Numeric) ? "value_changed" : "other"
+        "other"
       end
+    rescue PE::TypeMismatch
+      "type_mismatch"
     end
 
     def aggregate_layer_status(reports)
@@ -1354,19 +1464,30 @@ module RailsFormal
       %w[added removed changed].any? { |key| Array(diff[key]).any? }
     end
 
+    def state_rows(model)
+      Array(model["states"]).map do |state|
+        state.is_a?(Hash) && state.key?("id") ? state : { "id" => state }
+      end
+    end
+
     def transition_diff(old_model, new_model)
       old_rows = Array(old_model["transitions"])
       new_rows = Array(new_model["transitions"])
+      old_counts = old_rows.tally
+      new_counts = new_rows.tally
       {
-        "added" => new_rows - old_rows,
-        "removed" => old_rows - new_rows,
-        "unchanged" => old_rows & new_rows
+        "added" => new_counts.flat_map { |row, count| [row] * [count - old_counts.fetch(row, 0), 0].max },
+        "removed" => old_counts.flat_map { |row, count| [row] * [count - new_counts.fetch(row, 0), 0].max },
+        "unchanged" => old_counts.flat_map { |row, count| [row] * [count, new_counts.fetch(row, 0)].min }
       }
     end
 
     def keyed_diff(old_rows, new_rows, key)
       old_by_key = old_rows.to_h { |row| [row.fetch(key), row] }
       new_by_key = new_rows.to_h { |row| [row.fetch(key), row] }
+      if old_by_key.size != old_rows.size || new_by_key.size != new_rows.size
+        raise InvalidDiff, "duplicate model #{key} prevents an unambiguous structural comparison"
+      end
       {
         "added" => (new_by_key.keys - old_by_key.keys),
         "removed" => (old_by_key.keys - new_by_key.keys),
@@ -1458,13 +1579,10 @@ module RailsFormal
           witnesses = domain_rows.filter_map do |environment|
             old_value = evaluate(PE.parse(old_guard), environment)
             new_value = evaluate(PE.parse(new_guard), environment)
-            if old_value == :evaluation_error || new_value == :evaluation_error
-              { "environment" => environment, "old" => old_value, "new" => new_value,
-                "change" => "evaluation_error" }
-            elsif old_value != new_value
-              { "environment" => environment, "old" => old_value, "new" => new_value,
-                "change" => classify(old_value, new_value) }
-            end
+            change = classify(old_value, new_value)
+            next if change == "unchanged"
+
+            { "environment" => environment, "old" => old_value, "new" => new_value, "change" => change }
           end
           if smt
             symbolic = smt_difference(old_guard, new_guard, domains)
@@ -1863,6 +1981,7 @@ module RailsFormal
     # a concrete operation sequence, and per-difference input/expected/actual.
     def normalize_rails_witness(witness)
       base = normalize_replay(witness)
+      witness = witness.document if witness.is_a?(LiveReplay)
       return base unless witness.is_a?(Hash)
 
       problems = base.fetch("problems").dup
@@ -1920,6 +2039,8 @@ module RailsFormal
                  "reason" => "no implementation replay was supplied", "diffs" => [],
                  "integrity" => { "claimed_performed" => false, "verified" => false, "problems" => [] } }
       end
+      live = replay.is_a?(LiveReplay)
+      replay = replay.document if live
       unless replay.is_a?(Hash)
         return { "status" => "invalid", "verified" => false, "reason" => "replay is not an object",
                  "diffs" => [], "integrity" => { "claimed_performed" => false, "verified" => false,
@@ -1938,6 +2059,10 @@ module RailsFormal
       problems << "missing execution trace or command" if trace.to_s.strip.empty?
       problems << "provenance is not an execution record" unless REPLAY_PROVENANCE.include?(provenance.to_s)
       diffs = Array(row["diffs"]).map { |item| normalize_replay_item(item) }
+      unless live
+        problems << "missing live execution evidence"
+        diffs.each { |item| item["verified"] = false }
+      end
       problems << "no per-difference evidence" if diffs.empty?
       problems.concat(diffs.flat_map { |item| item.fetch("problems") })
       verified = problems.empty?
@@ -2896,7 +3021,9 @@ module RailsFormal
       raise InvalidModel unless !data.empty? && Digest::SHA256.hexdigest(data) == row["sha256"]
 
       data.each_line.map do |line|
-        state = JSON.parse(line, object_class: Observation)
+        # Recent json versions collapse duplicate keys before calling []=.
+        # Keep Observation for older parsers that ignore allow_duplicate_key.
+        state = JSON.parse(line, object_class: Observation, allow_duplicate_key: false)
         raise InvalidModel unless state.is_a?(Hash) && state.size == domains.size &&
           domains.all? { |key, values| state.key?(key) && values.any? { |v| v.eql?(state[key]) } }
 

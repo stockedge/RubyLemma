@@ -61,6 +61,12 @@ module RailsFormal
       true
     end
 
+    def abort_worker(i)
+      conn = @connections.fetch(i)
+      conn.execute("ROLLBACK") if conn.transaction_active?
+      @depth[i] = 0
+    end
+
     def compare(state)
       db = values(@connections.last)
       return unless db == state.fetch("db")
