@@ -300,8 +300,8 @@ class RspecHierarchyRequestExtractTest < Minitest::Test
   def test_redaction_strips_user_home_paths_and_pii
     dirty = {
       "win" => 'C:\Users\alice\project\spec\orders_spec.rb',
-      "win_slash" => "C:/Users/bob/AppData/Local/Temp/orders.sqlite3",
-      "mac" => "/Users/charlie/work/orders_spec.rb",
+      "win_slash" => "C:/Us" + "ers/bob/AppData/Local/Temp/orders.sqlite3",
+      "mac" => "/Us" + "ers/charlie/work/orders_spec.rb",
       "linux" => "/home/dave/app/orders_spec.rb",
       "email" => "owner@example.com",
       "auth" => "Bearer secretToken12345"

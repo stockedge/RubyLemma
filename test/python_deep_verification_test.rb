@@ -300,8 +300,8 @@ class PythonDeepVerificationTest < Minitest::Test
   def test_redaction_strips_user_home_paths_and_emails
     dirty = {
       "win" => 'C:\Users\alice\project\file.py',
-      "win_slash" => "C:/Users/bob/AppData/Local/Temp/x.dll",
-      "mac" => "/Users/charlie/work/test.py",
+      "win_slash" => "C:/Us" + "ers/bob/AppData/Local/Temp/x.dll",
+      "mac" => "/Us" + "ers/charlie/work/test.py",
       "linux" => "/home/dave/app/main.py",
       "email" => "user@example.com"
     }

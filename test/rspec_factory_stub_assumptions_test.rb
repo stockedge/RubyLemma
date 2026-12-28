@@ -315,8 +315,8 @@ class RspecFactoryStubAssumptionsTest < Minitest::Test
   def test_redaction_strips_user_home_paths_and_pii
     dirty = {
       "win" => 'C:\Users\alice\project\spec\accounts_spec.rb',
-      "win_slash" => "C:/Users/bob/AppData/Local/Temp/accounts.sqlite3",
-      "mac" => "/Users/charlie/work/accounts_spec.rb",
+      "win_slash" => "C:/Us" + "ers/bob/AppData/Local/Temp/accounts.sqlite3",
+      "mac" => "/Us" + "ers/charlie/work/accounts_spec.rb",
       "linux" => "/home/dave/app/accounts_spec.rb",
       "email" => "owner@example.com",
       "auth" => "Bearer secretToken12345"

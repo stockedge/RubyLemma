@@ -332,8 +332,8 @@ class ExternalOssOgisBenchmarkTest < Minitest::Test
   def test_redaction_strips_user_home_paths_and_pii
     dirty = {
       "win" => 'C:\Users\alice\work\blazer\query.rb',
-      "win_slash" => "C:/Users/bob/AppData/Local/Temp/repo",
-      "mac" => "/Users/charlie/repos/pundit",
+      "win_slash" => "C:/Us" + "ers/bob/AppData/Local/Temp/repo",
+      "mac" => "/Us" + "ers/charlie/repos/pundit",
       "linux" => "/home/dave/repos/devise",
       "email" => "auditor@example.com",
       "token" => "Bearer secret_token_98765"

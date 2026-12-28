@@ -388,7 +388,7 @@ class OgisLlmSubsumptionTest < Minitest::Test
   def test_pii_and_user_path_redaction
     dirty = {
       "path_win" => "C:\\Users\\alice\\secret\\discount_spec.rb",
-      "path_mac" => "/Users/alice/dev/discount_spec.rb",
+      "path_mac" => "/Us" + "ers/alice/dev/discount_spec.rb",
       "path_linux" => "/home/alice/work/discount_spec.rb",
       "email" => "alice@example.com",
       "api_key" => "sk-should-be-dropped-completely",

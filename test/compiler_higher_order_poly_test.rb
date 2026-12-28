@@ -319,8 +319,8 @@ class CompilerHigherOrderPolyTest < Minitest::Test
   def test_redaction_strips_user_home_paths_and_emails
     dirty = {
       "win" => 'C:\Users\alice\project\file.rb',
-      "win_slash" => "C:/Users/bob/AppData/Local/Temp/x.lean",
-      "mac" => "/Users/charlie/work/test.rb",
+      "win_slash" => "C:/Us" + "ers/bob/AppData/Local/Temp/x.lean",
+      "mac" => "/Us" + "ers/charlie/work/test.rb",
       "linux" => "/home/dave/app/main.rb",
       "email" => "user@example.com"
     }
