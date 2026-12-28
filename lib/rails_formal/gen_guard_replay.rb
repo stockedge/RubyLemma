@@ -162,11 +162,26 @@ module RailsFormal
           "(#{key},#{@labels.fetch(label)})"
         end
         ".dispatch [#{pairs.join(',')}] #{@labels.fetch(extra)}"
+      when :opt_succ
+        reject unless arg.eql?({mid: :succ,flag:16,orig_argc:0}) && extra.nil?
+        ".successor"
       when :send,:opt_send_without_block
         reject if extra
         case arg.fetch(:mid)
         when @kind then ".invoke"
-        when :===,:cover? then ".member"
+        when :next,:pred
+          reject unless op == :opt_send_without_block && arg.eql?({mid:arg[:mid],flag:16,orig_argc:0}) && extra.nil?
+          arg[:mid] == :pred ? ".predecessor" : ".successor"
+        when :+@,:-@
+          reject unless op == :opt_send_without_block && arg.eql?({mid:arg[:mid],flag:16,orig_argc:0}) && extra.nil?
+          arg[:mid] == :-@ ? ".negate" : ".positive"
+        when :~
+          reject unless op == :opt_send_without_block && arg.eql?({mid: :~,flag:16,orig_argc:0}) && extra.nil?
+          ".complement"
+        when :abs,:magnitude
+          reject unless arg.eql?({mid:arg[:mid],flag:16,orig_argc:0}) && extra.nil?
+          ".magnitude"
+        when :===,:cover?,:include?,:member? then ".member"
         when :+ then ".plus"
         when :- then ".minus"
         when :* then ".mul"

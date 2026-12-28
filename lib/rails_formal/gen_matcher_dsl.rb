@@ -25,6 +25,26 @@ module RailsFormal
       [node.predicate,exit_node.arguments.arguments.first,inverted]
     end
 
+    def terminal_value(node)
+      return unless Prism::StatementsNode === node
+
+      statements = node.body
+      return if statements.empty?
+
+      terminal = statements.last
+      return if Prism::BreakNode === terminal || Prism::ReturnNode === terminal
+
+      if Prism::NextNode === terminal
+        arguments = terminal.arguments&.arguments
+        return unless arguments&.one?
+        expression = arguments.first
+        return if Prism::SplatNode === expression
+        expression
+      else
+        terminal
+      end
+    end
+
     def numbered?(block)
       Prism::NumberedParametersNode === block.parameters &&
         block.parameters.maximum == 1 && block.locals.include?(:_1)

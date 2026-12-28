@@ -5,6 +5,7 @@ require_relative "gen_matcher_dsl"
 
 module RailsFormal
   module GenSatisfy
+    IMPLICIT_IT = Object.new.freeze
     LocalTerm = Struct.new(:decoded)
 
     class << self
@@ -25,7 +26,8 @@ module RailsFormal
         return nil unless parameter
 
         if Prism::StatementsNode === block.body &&
-           block.body.body.any? { |stmt| GenMatcherDsl.early_exit(stmt) }
+           block.body.body.any? { |stmt| GenMatcherDsl.early_exit(stmt) || Prism::NextNode === stmt ||
+             Prism::LocalVariableWriteNode === stmt || Prism::MultiWriteNode === stmt }
           return with_statements(block.body,parameter,{})
         end
         expression = single_expression(block.body)
@@ -71,6 +73,11 @@ module RailsFormal
 
       def plain_parameter_name(block)
         block_parameters = block.parameters
+        # Only satisfy yields the scalar directly. The matcher DSL can wrap it.
+        if defined?(Prism::ItParametersNode) && Prism::ItParametersNode === block_parameters &&
+            (RUBY_VERSION.split(".").first(2).map(&:to_i) <=> [3,4]) >= 0
+          return IMPLICIT_IT
+        end
         return nil unless block_parameters.is_a?(Prism::BlockParametersNode)
         return nil unless block_parameters.locals.empty?
 
@@ -98,6 +105,10 @@ module RailsFormal
       end
 
       def decode_expression(node, parameter)
+        if defined?(Prism::ItLocalVariableReadNode) && Prism::ItLocalVariableReadNode === node
+          return unless parameter.equal?(IMPLICIT_IT) || (Hash === parameter && parameter[IMPLICIT_IT] == :actual)
+          return [variable("y"), :int]
+        end
         case node
         when Prism::CaseNode
           decode_case(node, parameter)
@@ -206,6 +217,36 @@ module RailsFormal
         [binary(op, left[0], right[0]), :bool]
       end
 
+      # Only explicit arrays are destructured: no user-defined to_ary calls.
+      def collect_targets(target, value, pending, depth = 0)
+        return false unless depth < 32 && Prism::ArrayNode === value
+        return false unless !target.rest && target.rights.empty? && target.lefts.size.between?(2,32)
+        return false unless target.lefts.size == value.elements.size
+
+        target.lefts.zip(value.elements).all? do |left, right|
+          if Prism::MultiTargetNode === left
+            collect_targets(left, right, pending, depth + 1)
+          elsif Prism::LocalVariableTargetNode === left && left.depth.zero?
+            name = left.name.to_s
+            next false if pending.size >= 32 || pending.key?(name)
+            pending[name] = right
+          else
+            false
+          end
+        end
+      end
+
+      def parallel_terms(stmt, env, bindings)
+        pending = {}
+        return unless collect_targets(stmt, stmt.value, pending)
+        return if pending.keys.any? { |name| bindings.key?(name) }
+        pending.transform_values do |expr|
+          term = decode_expression(expr, env)
+          return unless term && bounded_term?(term.first)
+          LocalTerm.new(term)
+        end
+      end
+
       def statements_term(body, bindings, allow_next:false)
         return unless Prism::StatementsNode === body && body.body.size.between?(1,64)
         env = bindings.dup
@@ -219,14 +260,29 @@ module RailsFormal
             exits << [guard.first,out.first,inverted]
             next
           end
-          return unless Prism::LocalVariableWriteNode === stmt && stmt.depth.zero?
+          if Prism::MultiWriteNode === stmt
+            updates = parallel_terms(stmt, env, bindings)
+            return unless updates
+            env.merge!(updates)
+            next
+          end
+          compound = Prism::LocalVariableOperatorWriteNode === stmt
+          return unless (compound || Prism::LocalVariableWriteNode === stmt) && stmt.depth.zero?
           name = stmt.name.to_s
           return if bindings.key?(name)
-          term = decode_expression(stmt.value,env)
+          if compound
+            current = env[name]
+            return unless LocalTerm === current && %i[+ - *].include?(stmt.binary_operator)
+            term = decode_arithmetic(stmt.binary_operator.to_s, current.decoded, [stmt.value], env)
+          else
+            term = decode_expression(stmt.value,env)
+          end
           return unless term && bounded_term?(term.first)
           env[name] = LocalTerm.new(term)
         end
-        result = decode_expression(body.body.last,env)
+        terminal = allow_next ? GenMatcherDsl.terminal_value(body) : body.body.last
+        return unless terminal
+        result = decode_expression(terminal,env)
         exits.reverse_each do |guard,out,inverted|
           return unless result&.last == :bool
           yes,no = inverted ? [result.first,out] : [out,result.first]
@@ -262,10 +318,15 @@ module RailsFormal
         if name == "-@"
           return nil unless arguments.empty?
 
-          receiver_node = call.receiver
-          return nil unless receiver_node.is_a?(Prism::IntegerNode) && receiver_node.value >= 0
+          receiver = decode_expression(call.receiver, parameter)
+          return nil unless receiver && receiver[1] == :int
 
-          return [constant(-receiver_node.value), :int]
+          # Preserve constant folding for literal integer receivers.
+          if Prism::IntegerNode === call.receiver
+            return [constant(-call.receiver.value), :int]
+          end
+
+          return [binary("sub", constant(0), receiver[0]), :int]
         end
 
         receiver = decode_expression(call.receiver, parameter)

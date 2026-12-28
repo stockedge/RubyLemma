@@ -81,44 +81,47 @@ private def symbolUnion? (typeJson : Json) : Option (List String) :=
   | _ => none
 
 /-- Resolves a serialised RBS type. `aliases`: non-enum aliases, expanded in place (`depth` stops a
-cycle). -/
-private partial def convertType (path : String) (enums : List RbEnum) (classNames : List String)
+cycle, `fuel` bounds total recursion). -/
+def convertTypeFuel (fuel : Nat) (path : String) (enums : List RbEnum) (classNames : List String)
     (aliases : List (String × Json)) (depth : Nat) (typeJson : Json) : Except String RbType := do
-  if depth > 8 then throw s!"{path}: type aliases nest too deeply (a cycle?)"
-  let kind ← typeJson.getObjValAs? String "k"
-  match kind with
-  | "bool" => pure .bool
-  | "instance" =>
-    let name ← typeJson.getObjValAs? String "name"
-    let args ← typeJson.getObjValAs? (Array Json) "args"
-    if name == "Array" then
-      let [element] := args.toList
-        | throw s!"{path}: `Array` needs one type argument"
-      let inner ← convertType path enums classNames aliases depth element
+  match fuel with
+  | 0 => throw s!"{path}: RBS type nesting depth limit exceeded"
+  | fuel' + 1 =>
+    if depth > 8 then throw s!"{path}: type aliases nest too deeply (a cycle?)"
+    let kind ← typeJson.getObjValAs? String "k"
+    match kind with
+    | "bool" => pure .bool
+    | "instance" =>
+      let name ← typeJson.getObjValAs? String "name"
+      let args ← typeJson.getObjValAs? (Array Json) "args"
+      if name == "Array" then
+        let [element] := args.toList
+          | throw s!"{path}: `Array` needs one type argument"
+        let inner ← convertTypeFuel fuel' path enums classNames aliases depth element
+        match inner with
+        | .list _ => throw s!"{path}: nested arrays are not supported"
+        | _ => return .list inner
+      unless args.isEmpty do
+        throw s!"{path}: unsupported RBS type `{name}[...]` (only `Array[T]` is generic)"
+      if name == "Integer" then pure .integer
+      else if name == "String" then pure .string
+      else if classNames.contains name then pure (.named name)
+      else if name == "Date" then pure (.named "Date")
+      else throw s!"{path}: unsupported RBS type `{name}` (supported: Integer, bool, String, Date, enums, classes of this RBS file, `Array[T]` and `T?`)"
+    | "alias" =>
+      let name ← typeJson.getObjValAs? String "name"
+      if enums.any (·.aliasName == name) then pure (.named name)
+      else match aliases.lookup name with
+        | some target => convertTypeFuel fuel' path enums classNames aliases (depth + 1) target
+        | none => throw s!"{path}: unknown RBS type alias `{name}`"
+    | "optional" =>
+      let inner ← convertTypeFuel fuel' path enums classNames aliases depth (← typeJson.getObjVal? "inner")
       match inner with
-      | .list _ => throw s!"{path}: nested arrays are not supported"
-      | _ => return .list inner
-    unless args.isEmpty do
-      throw s!"{path}: unsupported RBS type `{name}[...]` (only `Array[T]` is generic)"
-    if name == "Integer" then pure .integer
-    else if name == "String" then pure .string
-    else if classNames.contains name then pure (.named name)
-    else if name == "Date" then pure (.named "Date")
-    else throw s!"{path}: unsupported RBS type `{name}` (supported: Integer, bool, String, Date, enums, classes of this RBS file, `Array[T]` and `T?`)"
-  | "alias" =>
-    let name ← typeJson.getObjValAs? String "name"
-    if enums.any (·.aliasName == name) then pure (.named name)
-    else match aliases.lookup name with
-      | some target => convertType path enums classNames aliases (depth + 1) target
-      | none => throw s!"{path}: unknown RBS type alias `{name}`"
-  | "optional" =>
-    let inner ← convertType path enums classNames aliases depth (← typeJson.getObjVal? "inner")
-    match inner with
-    | .option _ => throw s!"{path}: nested optional types are not supported"
-    | _ => pure (.option inner)
-  | _ =>
-    let text := (typeJson.getObjValAs? String "text").toOption.getD kind
-    throw s!"{path}: unsupported RBS type `{text}` (supported: Integer, bool, String, Date, enums, classes of this RBS file, `Array[T]` and `T?`)"
+      | .option _ => throw s!"{path}: nested optional types are not supported"
+      | _ => pure (.option inner)
+    | _ =>
+      let text := (typeJson.getObjValAs? String "text").toOption.getD kind
+      throw s!"{path}: unsupported RBS type `{text}` (supported: Integer, bool, String, Date, enums, classes of this RBS file, `Array[T]` and `T?`)"
 
 private def convertReturnType (_path : String) (convert : Json → Except String RbType) (typeJson : Json) :
     Except String RbType :=
@@ -168,7 +171,7 @@ def parseRbsEnv (path : String) (declarations : Json) : Except String RbsEnv := 
     if enums.any (·.aliasName == nameOf d) then none else (d.getObjVal? "type").toOption.map (nameOf d, ·)
   let containerDecls := decls.filter fun d => kindOf d == "module" || kindOf d == "class"
   let classNames := (containerDecls.filter (kindOf · == "class")).map nameOf
-  let convert := convertType path enums classNames otherAliases 0
+  let convert := convertTypeFuel 4096 path enums classNames otherAliases 0
   let containers ← containerDecls.mapM fun d => do
     let methods ← (← d.getObjValAs? (Array Json) "methods").toList.mapM (convertMethod path convert)
     let attrs ← (← d.getObjValAs? (Array Json) "attrs").toList.mapM fun a => do

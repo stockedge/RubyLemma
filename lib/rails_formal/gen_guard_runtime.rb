@@ -15,7 +15,13 @@ module RailsFormal
           insn[2].first == "YARVInstructionSequence/SimpleDataFormat"
         insn.take(2) + [canonical(insn[2])] + insn.drop(3)
       end
-      seq.take(6) + seq[8..12] + [ops] + seq.drop(14)
+      handlers = seq[12].map do |entry|
+        kind,child = entry
+        next entry unless %i[rescue ensure].include?(kind) && Array === child &&
+          child.first == "YARVInstructionSequence/SimpleDataFormat" && child[9] == kind
+        [kind,canonical(child)] + entry.drop(2)
+      end
+      seq.take(6) + seq[8..11] + [handlers,ops] + seq.drop(14)
     end
 
     def self.digest(seq)
@@ -57,14 +63,38 @@ module RailsFormal
     end
 
     BUILTINS = {
-      Integer => %i[+ - * / % < <= > >= == === <=> to_s],
+      Integer => %i[+ - * / % div modulo & | ^ < <= > >= == === <=> to_s abs magnitude succ next pred ~ -@],
+      Numeric => %i[+@],
       BasicObject => %i[! != instance_eval],
-      Range => %i[cover? ===],
+      Range => %i[cover? include? member? ===],
       String => %i[+ to_s],
       Kernel => %i[eval binding],
       Binding => %i[eval],
       Module => %i[class_eval module_eval]
     }.freeze
+
+    # CRuby can expose numeric operations through an internal builtin delegate.
+    # An application method with a forged source path must not qualify.
+    DELEGATES = {abs: :abs, magnitude: :abs, :~ => :~, :-@ => :-@}.freeze
+
+    def builtin_identity?(impl)
+      return false unless impl && impl.owner.equal?(Numeric) && impl.original_name == :+@ &&
+        impl.source_location&.first == "<internal:numeric>" && defined?(RubyVM::InstructionSequence)
+      seq = RubyVM::InstructionSequence.of(impl)
+      seq && seq.absolute_path.nil? && seq.to_a.fetch(12).empty? &&
+        seq.to_a.fetch(13).grep(Array) == [[:putself],[:leave]]
+    end
+
+    def builtin_integer?(impl,name)
+      return false unless impl && impl.owner.equal?(Integer) && impl.original_name == DELEGATES.fetch(name)
+      return true unless impl.source_location
+      return false unless impl.source_location.first == "<internal:numeric>" && defined?(RubyVM::InstructionSequence)
+      seq = RubyVM::InstructionSequence.of(impl)
+      return false unless seq
+      code = seq.to_a.fetch(13).grep(Array)
+      code.size == 2 && code.last == [:leave] && code.first.first == :opt_invokebuiltin_delegate_leave &&
+        code.first[1].is_a?(Hash) && code.first[1][:argc] == 0 && code.first[2] == 0
+    end
 
     def initialize(plan)
       @plan = plan
@@ -90,10 +120,12 @@ module RailsFormal
             nil
           end
           native = impl && impl.owner.equal?(owner) && impl.original_name == name && !impl.source_location
+          native ||= owner.equal?(Integer) && DELEGATES.key?(name) && builtin_integer?(impl,name)
+          native ||= owner.equal?(Numeric) && name == :+@ && builtin_identity?(impl)
           [name,native ? impl : nil]
         end
       end
-      @dispatch = TracePoint.new(:call,:c_call,:b_call,:return,:b_return,:c_return) { |tp| observe_dispatch(tp) }
+      @dispatch = TracePoint.new(:call,:c_call,:b_call,:return,:b_return,:c_return,:raise) { |tp| observe_dispatch(tp) }
     end
 
     def compiled(seq)
@@ -150,16 +182,60 @@ module RailsFormal
       @hooks << trace
     end
 
-    # Observe actual sends, including lexical refinements invisible to
-    # Integer.instance_method. Stop at eval entry; its payload is a new scope.
+    # The caller and the compiled payload have separate dispatch evidence.
+    PAYLOAD_METHODS = { "add"=>:+, "sub"=>:-, "mul"=>:*, "floorDiv"=>:/, "floorMod"=>:%, "successor"=>:succ,
+      "bitAnd"=>:&, "bitOr"=>:|, "bitXor"=>:^,
+      "absolute"=>:abs, "magnitude"=>:magnitude,
+      "nextInt"=>:next, "predecessor"=>:pred, "positive"=>:+@, "negate"=>:-@, "complement"=>:~ }.freeze
+    Transition = Struct.new(:env,:origin,:scope,:predicted,:calls,:raised)
+
+    # Replay uses floor arithmetic, while TracePoint reports the original send.
+    def payload_method(scope,index,operation)
+      if operation == "floorDiv" || operation == "floorMod"
+        name = operation == "floorDiv" ? :div : :modulo
+        raw = scope.fetch("raw_instructions").fetch(index)
+        return name if raw.eql?(["opt_send_without_block",{"mid"=>name.to_s,"flag"=>16,"orig_argc"=>1}])
+      end
+      PAYLOAD_METHODS[operation]
+    end
+
+    def payload_call?(tp,name)
+      return false unless name && Integer === tp.self && tp.method_id == DELEGATES.fetch(name,name) && tp.callee_id == name
+      owner = name == :+@ ? Numeric : Integer
+      return false unless tp.defined_class.equal?(owner)
+      impl = @baseline.fetch(owner)[name]
+      impl && tp.event == (impl.source_location ? :call : :c_call) && @lookup.bind_call(Integer,name) == impl
+    end
+
     def observe_dispatch(tp)
       active = @active[Fiber.current]&.last
       return unless active
       frame,state = active[3],active[5]
+      if tp.event == :raise
+        transition = state[:transition]
+        if transition && GenEvalReplay::Fault === transition.predicted
+          op = payload_method(transition.scope,transition.predicted.index,transition.predicted.operation)
+          transition.raised = transition.raised.nil? && transition.calls == [] &&
+            tp.defined_class.equal?(Integer) && tp.method_id == op && tp.callee_id == op &&
+            Object.instance_method(:class).bind_call(tp.raised_exception).equal?(ZeroDivisionError)
+        end
+        return
+      end
       pending = state.delete(:pending)
-      if tp.method_id == :eval && state[:transition]
-        transition = state.delete(:transition)
-        finish_eval(transition,tp.return_value) if tp.event == :c_return
+      if (transition = state[:transition])
+        if tp.method_id == :eval && tp.event == :c_return
+          state.delete(:transition)
+          finish_eval(transition,tp.return_value)
+        elsif [:call,:c_call,:b_call].include?(tp.event)
+          # CRuby constructs the exception after the last expected integer send.
+          constructing = GenEvalReplay::Fault === transition.predicted && transition.calls == [] &&
+            transition.raised.nil? && tp.event == :c_call && tp.defined_class.equal?(Exception) &&
+            %i[initialize exception backtrace].include?(tp.method_id)
+          transition.calls = nil unless constructing || (transition.calls && payload_call?(tp,transition.calls.shift))
+          # A nested eval return cannot be paired with the outer payload.
+          state.delete(:transition) if tp.method_id == :eval
+        end
+        return
       end
       if tp.event == :c_return && tp.method_id == :binding && tp.callee_id == :binding &&
          tp.defined_class.equal?(Kernel) && Binding === tp.return_value &&
@@ -184,6 +260,17 @@ module RailsFormal
       return if frame["eval_entry"] || frame["changed_dispatch"]
       owner = tp.defined_class
       mid = tp.method_id
+      if (owner.equal?(Integer) && DELEGATES.key?(tp.callee_id) && mid == DELEGATES[tp.callee_id]) ||
+         (owner.equal?(Numeric) && mid == :+@ && tp.callee_id == mid)
+        name = tp.callee_id
+        expected = @baseline[owner][name]
+        if Integer === tp.self && expected && [:call,:c_call].include?(tp.event) && @lookup.bind_call(Integer,name) == expected
+          frame["dispatch"] |= ["#{@labels.fetch(owner)}##{name}"]
+          return
+        end
+        frame["changed_dispatch"] = true
+        return
+      end
       expected = @baseline[owner]&.fetch(mid,nil)
       unless tp.event == :c_call && expected && tp.callee_id == mid &&
              @lookup.bind_call(owner,mid) == expected
@@ -193,6 +280,7 @@ module RailsFormal
       frame["dispatch"] |= ["#{@labels.fetch(owner)}##{mid}"]
       frame["eval_entry"] = mid.to_s if GenSourceAudit::EVAL.include?(mid)
     rescue StandardError
+      transition.calls = nil if transition
       frame["changed_dispatch"] = true if frame
     end
 
@@ -203,8 +291,12 @@ module RailsFormal
         return Integer === value ? value : nil
       end
       op,l,r = node
-      impl = @baseline[Integer][op.to_sym]
+      impl = @baseline[op == "+@" ? Numeric : Integer][op.to_sym]
       left = projected_integer(binding,l)
+      if %w[abs succ next pred ~ +@ -@].include?(op)
+        return impl.bind_call(left) if impl && left
+        return
+      end
       right = projected_integer(binding,r)
       impl.bind_call(left,right) if impl && left && right
     end
@@ -269,15 +361,42 @@ module RailsFormal
         layout = origin.fetch("layout")
       end
       return unless layout
-      predicted = GenEvalReplay.predict(scope,input,layout)
-      @active.fetch(Fiber.current).last[5][:transition] = [env,origin,scope,predicted]
+      predicted = GenEvalReplay.predict(scope,input,layout,faults:true)
+      code = scope.fetch("code")
+      code = code.take(predicted.index+1) if GenEvalReplay::Fault === predicted
+      calls = code.each_with_index.filter_map { |(op,*),i| payload_method(scope,i,op) }
+      @active.fetch(Fiber.current).last[5][:transition] = Transition.new(env,origin,scope,predicted,calls)
+    end
+
+    def eval_state_matches?(scope,output,after,locals)
+      # Only explicit bindings retain the eval-local frame after return.
+      if scope["explicit"]
+        added = output.first.take(locals.size)
+        return false unless GenEvalScope.layout(added) == scope["inner"]
+        after = [added + after.first,locals + after.last]
+      end
+      GenEvalReplay.matches?(output,after)
     end
 
     def finish_eval(transition,value)
-      env,origin,scope,predicted = transition
+      env,origin,scope,predicted,calls = transition.to_a
       id = origin&.fetch("instance")
       return if id && @records[id-1]["ordinal"] != origin["ordinal"]
       scope["comparison"] = "unavailable"
+      if GenEvalReplay::Fault === predicted
+        scope["exception_comparison"] = "changed_dispatch"
+        return unless calls == []
+        scope["exception_comparison"] = "exception_mismatch"
+        return unless transition.raised && value.nil?
+        scope["exception_comparison"] = "state_mismatch"
+        output = projection(env)
+        return unless output
+        return unless eval_state_matches?(scope,output,predicted.after,predicted.locals)
+        scope["exception_comparison"] = "matched"
+        scope["fault_operation"] = predicted.operation
+        retain_endpoint(id,origin,scope,predicted.locals,output)
+        return
+      end
       return unless predicted && GenEvalReplay.bounded?(value)
       output = projection(env)
       return unless output
@@ -285,16 +404,20 @@ module RailsFormal
       scope["comparison"] = "return_mismatch"
       return unless GenEvalReplay.same?(value,expected)
       scope["comparison"] = "state_mismatch"
-      # Only explicit bindings retain the eval-local frame after return.
-      if scope["explicit"]
-        added = output.first.take(locals.size)
-        return unless GenEvalScope.layout(added) == scope["inner"]
-        after = [added + after.first,locals + after.last]
-      end
-      return unless GenEvalReplay.matches?(output,after)
+      return unless eval_state_matches?(scope,output,after,locals)
+      scope["comparison"] = "changed_dispatch"
+      return unless calls == []
       scope["comparison"] = "matched"
-      @endpoints[id] = output if id
+      retain_endpoint(id,origin,scope,locals,output)
       scope["completed"] = true
+    end
+
+    def retain_endpoint(id,origin,scope,locals,output)
+      if id && scope["explicit"] && !locals.empty?
+        shifted = origin.fetch("layout").map { |row| row.map { |i| i && i + locals.size } }
+        @records[id-1]["layout"] = [locals.each_index.to_a] + shifted
+      end
+      @endpoints[id] = output if id
     end
 
     def projection(env)

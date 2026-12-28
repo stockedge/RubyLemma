@@ -46,25 +46,51 @@ module RailsFormal
       raise ArgumentError, "invalid provider JSON"
     end
 
+    class TimeoutError < ArgumentError; end
+
     def invoke(prompt)
+      exe = Gem.win_platform? ? "opencode.cmd" : "opencode"
+      run_provider(prompt,[exe,"run","-m",MODEL,"--format","json","--archived"],150)
+    end
+
+    private
+
+    def stop_provider(pid)
+      if Gem.win_platform?
+        # The npm .cmd launcher and its worker share the output handle.
+        taskkill = File.join(ENV.fetch("SystemRoot"),"System32","taskkill.exe")
+        return if system(taskkill,"/PID",pid.to_s,"/T","/F",out:File::NULL,err:File::NULL)
+      end
+      Process.kill("KILL",Gem.win_platform? ? pid : -pid)
+    rescue Errno::ESRCH
+      # Process exited between the last poll and termination.
+    end
+
+    def run_provider(prompt,command,timeout)
       Dir.mktmpdir("gen-inference") do |dir|
         input = File.join(dir, "input.txt")
         output = File.join(dir, "events.jsonl")
         File.binwrite(input, prompt)
         env = {"OPENCODE_CONFIG_CONTENT"=>JSON.generate("permission"=>{"*"=>"deny"})}
-        exe = Gem.win_platform? ? "opencode.cmd" : "opencode"
-        pid = Process.spawn(env, exe, "run", "-m", MODEL, "--format", "json", "--archived",
-                            chdir: dir, in: input, out: output, err: File::NULL)
-        deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 150
-        until Process.waitpid(pid, Process::WNOHANG)
-          if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
-            Process.kill("KILL", pid)
-            Process.wait(pid)
-            raise ArgumentError, "OpenCode timeout"
+        options = {chdir: dir, in: input, out: output, err: File::NULL}
+        options[:pgroup] = true unless Gem.win_platform?
+        status = Thread.handle_interrupt(Exception => :never) do
+          pid = Process.spawn(env,*command,**options)
+          begin
+            deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + timeout
+            until (finished = Process.waitpid2(pid,Process::WNOHANG))
+              raise TimeoutError, "OpenCode timeout" if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+              Thread.handle_interrupt(Exception => :immediate) { sleep 0.15 }
+            end
+            finished.last
+          ensure
+            unless finished
+              stop_provider(pid)
+              Process.wait(pid)
+            end
           end
-          sleep 0.15
         end
-        raise ArgumentError, "OpenCode failed" unless $?.success? && File.size(output) < 2_000_000
+        raise ArgumentError, "OpenCode failed" unless status.success? && File.size(output) < 2_000_000
         File.binread(output)
       end
     end

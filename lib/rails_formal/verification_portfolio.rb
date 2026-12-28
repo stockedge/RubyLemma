@@ -378,10 +378,36 @@ module RailsFormal
       verify_method_evidence(method, evidence, property || {}, root: root)[:valid]
     end
 
+    # A serialized report can describe a run, but cannot authorize a pass.
+    # Only the local runner constructs these properties, with the original
+    # declaration, evidence and source snapshot bound together.
+    class ExecutedProperty < Hash
+      def initialize(property, root, snapshot)
+        super()
+        update(property)
+        @root = File.realpath(root).freeze
+        @digest = Digest::SHA256.hexdigest(JSON.generate(self)).freeze
+        @snapshot = snapshot
+      end
+
+      def current?(root, method, evidence)
+        File.realpath(root) == @root && dig("method_evidence", method).equal?(evidence) &&
+          Digest::SHA256.hexdigest(JSON.generate(self)) == @digest && @snapshot.call
+      rescue SystemCallError
+        false
+      end
+
+      private_class_method :new
+    end
+    private_constant :ExecutedProperty
+
     def verify_method_evidence(method, evidence, property, root:, seen_executions: nil)
       reasons = []
       return { valid: false, status: "unverified", reasons: ["missing evidence object"] } unless evidence.is_a?(Hash)
 
+      unless property.instance_of?(ExecutedProperty) && property.current?(root, method, evidence)
+        reasons << "missing bound live execution"
+      end
       path = evidence["path"]
       command = evidence["command"] || (evidence["argv"].is_a?(Array) ? evidence["argv"].join(" ") : nil)
       result = evidence["result"]
@@ -2603,10 +2629,17 @@ module RailsFormal
 
     def oracle_report(properties, options = {})
       root = options.fetch(:root, Dir.pwd)
-      require_execution = options.fetch(:require_execution, false)
+      # Ruby can fold the options into a single hash when braces are omitted.
+      # A document can request stricter checks, never grant itself execution trust.
+      require_execution = options.fetch(:require_execution, false) ||
+                          (properties.is_a?(Hash) && (properties[:require_execution] || properties["require_execution"]) == true)
       raise InvalidOracleReport, "oracle report must be an object" unless properties.is_a?(Hash)
       rows = properties.fetch("properties")
       raise InvalidOracleReport, "properties must be a nonempty array" unless rows.is_a?(Array) && !rows.empty?
+      require_execution ||= rows.any? do |row|
+        row.is_a?(Hash) && row["oracles"].is_a?(Hash) &&
+          row["oracles"].values.any? { |oracle| oracle.is_a?(Hash) && oracle.key?("execution") }
+      end
       reports = rows.map do |property|
         evaluate_oracle_property(property, root: root, require_execution: require_execution)
       end
@@ -2628,7 +2661,7 @@ module RailsFormal
       }
     end
 
-    def evaluate_oracle_property(property, root: Dir.pwd, require_execution: false)
+    def evaluate_oracle_property(property, root: Dir.pwd, require_execution: false, live_results: nil)
       raise InvalidOracleReport, "oracle property must be an object" unless property.is_a?(Hash)
       id = property.fetch("id")
       expectation = property["resolved_expectation"] || property.fetch("expectation")
@@ -2650,6 +2683,7 @@ module RailsFormal
       expected = normalize_expectation(expectation)
       evidence_problems = []
       evidence_problems.concat(Array(property["provenance_problems"]))
+      seen_results = {}
       outcomes = oracles.to_h do |name, oracle|
         kind = oracle["kind"] || targets[name] || "unknown"
         unless ORACLE_KINDS.include?(kind) || kind == "unknown"
@@ -2670,6 +2704,20 @@ module RailsFormal
           outcomes_entry["execution"] = oracle["execution"] if oracle["execution"]
           if require_execution
             problems = oracle_execution_problems(name, oracle, root, expected_commit: property["_expected_commit"])
+            # Only the adapter holds the actual objects from this invocation.
+            # Matching JSON, even with valid file digests, is not an execution.
+            live = live_results && live_results[name]
+            unless live && live["execution"].equal?(oracle["execution"]) && live["observation"].equal?(observation)
+              problems << "oracle #{name} has no live adapter result"
+            end
+            execution = oracle["execution"]
+            if execution.is_a?(Hash) && execution["output_sha256"].to_s.match?(HASH_PATTERN)
+              key = [execution["adapter"], execution["output_sha256"]]
+              if seen_results.key?(key)
+                problems << "oracle #{name} reuses the same execution result as #{seen_results[key]}"
+              end
+              seen_results[key] = name
+            end
             evidence_problems.concat(problems)
             outcomes_entry["evidence_problems"] = problems
             if problems.any? && observation && !%w[not_run missing unsupported skipped].include?(observation["status"])
@@ -3088,7 +3136,7 @@ module RailsFormal
           "provenance_problems" => provenance_problems + property_commit_problems,
           "_expected_commit" => commit
         )
-        report = VerificationPortfolio.evaluate_oracle_property(document, root: root, require_execution: true)
+        report = VerificationPortfolio.evaluate_oracle_property(document, root: root, require_execution: true, live_results: executed)
         report["executions"] = executed.transform_values { |data| data.fetch("execution") }
         report["observations"] = executed.transform_values { |data| data.fetch("observation") }
         report["evidence_problems"] = (report.fetch("evidence_problems") + property_commit_problems).uniq
@@ -5584,30 +5632,34 @@ module RailsFormal
         spawn_options = { chdir: root }
         spawn_options[:pgroup] = true unless Gem.win_platform?
         timed_out = false
+        termination = nil
         signal = nil
-        Open3.popen3(*argv, **spawn_options) do |stdin, out, err, wait|
+        # Block-form popen3 unconditionally joins the child, even after a timeout.
+        stdin, out, err, wait = Open3.popen3(*argv, **spawn_options)
+        readers = []
+        begin
           stdin.close
-          out.set_encoding(Encoding::UTF_8, Encoding::UTF_8, invalid: :replace, undef: :replace)
-          err.set_encoding(Encoding::UTF_8, Encoding::UTF_8, invalid: :replace, undef: :replace)
-          readers = [Thread.new { stdout << out.read }, Thread.new { stderr << err.read }]
-          readers.each { |reader| reader.report_on_exception = false }
-          begin
-            Timeout.timeout(timeout_seconds) do
-              status = wait.value.exitstatus
-              signal = wait.value.termsig
-              readers.each(&:join)
+          [[out, stdout], [err, stderr]].each do |stream, buffer|
+            stream.set_encoding(Encoding::UTF_8, Encoding::UTF_8, invalid: :replace, undef: :replace)
+            readers << Thread.new do
+              buffer << stream.read
+            rescue IOError, SystemCallError
+              raise unless timed_out
             end
-          rescue Timeout::Error
-            timed_out = true
-            terminate_mutation_process(wait.pid, wait)
-            readers.each do |reader|
-              reader.join(1)
-              reader.kill if reader.alive?
-              reader.join
-            end
-          ensure
-            [out, err].each { |stream| stream.close unless stream.closed? }
           end
+          readers.each { |reader| reader.report_on_exception = false }
+          Timeout.timeout(timeout_seconds) do
+            status = wait.value.exitstatus
+            signal = wait.value.termsig
+            readers.each(&:join)
+          end
+        rescue Timeout::Error
+          timed_out = true
+          termination = terminate_mutation_process(wait.pid, wait)
+        ensure
+          [stdin, out, err].each { |stream| stream.close unless stream.closed? }
+          readers.each { |reader| reader.kill if reader.alive? }
+          readers.each { |reader| reader.join(0.25) }
         end
         duration = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
         stdout = stdout.dup.force_encoding(Encoding::UTF_8).scrub
@@ -5619,7 +5671,7 @@ module RailsFormal
         }
         if timed_out
           return base.merge("classification" => "unknown", "reason" => "timeout",
-                            "structured" => { "timed_out" => true })
+                            "structured" => { "timed_out" => true, "termination" => termination })
         end
 
         classification, reason, structured = classify_result(adapter, status, signal, stdout, stderr, baseline: baseline)
@@ -5817,24 +5869,30 @@ module RailsFormal
 
       def terminate_mutation_process(pid, wait_thread)
         if Gem.win_platform?
-          system("taskkill", "/PID", pid.to_s, "/T", "/F", out: File::NULL, err: File::NULL)
-          wait_thread.join
-          return
-        end
+          return "already_exited" if wait_thread.join(0)
 
-        begin
-          Process.kill("TERM", -pid)
-        rescue Errno::ESRCH
-          nil
-        ensure
-          wait_thread.join(0.25)
           begin
-            Process.kill("KILL", -pid)
-          rescue Errno::ESRCH
-            nil
+            helper = Process.spawn("taskkill", "/PID", pid.to_s, "/T", "/F", out: File::NULL, err: File::NULL)
+            helper_wait = Process.detach(helper)
+            Process.kill("KILL", helper) unless helper_wait.join(1)
+          rescue Errno::ENOENT, Errno::EACCES, Errno::EPERM, Errno::ESRCH
+            # A restricted host may still allow termination of our direct child.
           end
-          wait_thread.join
+          Process.kill("KILL", pid) unless wait_thread.join(0)
+        else
+          begin
+            Process.kill("TERM", -pid)
+          rescue Errno::ESRCH
+            return "already_exited"
+          end
+          wait_thread.join(0.25)
+          Process.kill("KILL", -pid)
         end
+        wait_thread.join(1) ? "terminated" : "termination_unconfirmed"
+      rescue Errno::ESRCH
+        "already_exited"
+      rescue Errno::EPERM, Errno::EACCES
+        "permission_denied"
       end
     end
 

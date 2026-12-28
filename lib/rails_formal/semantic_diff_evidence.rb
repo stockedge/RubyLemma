@@ -159,14 +159,15 @@ module RailsFormal
         witness_sides: witness_sides, observations_by_side: observations_by_side,
         clean: witness_clean
       )
-      witness_doc = RailsFormal::SemanticDiff.normalize_rails_witness(witness_doc)
+      witness_input = witness_clean ? LiveReplay.new(witness_doc) : witness_doc
+      witness_doc = RailsFormal::SemanticDiff.normalize_rails_witness(witness_input)
       blockers << "rails witness did not verify: #{witness_doc.fetch('problems').join('; ')}" unless witness_doc["verified"] == true
 
       pr_report = RailsFormal::SemanticDiff.checkouts(
         base_checkout: base_abs, head_checkout: head_abs,
         contract_path: document.fetch("contract_path"), domains: domains,
         smt: false, pr_report: true, dependencies: dependencies,
-        replay: nil, rails_witness: witness_doc,
+        replay: nil, rails_witness: witness_input,
         source_spans: document.fetch("source_spans"),
         allowed_spec_change: document.fetch("spec_change"),
         unverified_scope: document.fetch("unverified_scope"),

@@ -14,6 +14,15 @@ class GenGuardSourceTest < Minitest::Test
     RailsFormal::GenAudit.guard_correspondence(scan,site,dir,0)
   end
 
+  def test_membership_requires_integer_range_and_ordinary_send
+    ['(0..2).include?(x) { true }','[1,2].member?(x)','("a".."z").include?(x)',
+     '(0..2).member?(1.5)','(0..2).include?(x, 2)','(0..2)&.member?(x)'].each do |condition|
+      audit("eval(#{condition} ? 'low' : 'high')") do |scan,site,dir|
+        assert_equal "unknown",check(scan,site,dir)["status"],condition
+      end
+    end
+  end
+
   def test_swapped_branches
     audit('eval(x <= 3 ? "low" : "high")') do |scan,site,dir|
       site["candidate_guards"].reverse!

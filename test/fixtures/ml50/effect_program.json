@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "kind": "ml50_effect_state_program",
+  "name": "leave_approval_effect_program",
+  "variables": {
+    "requests": 0,
+    "next": 0
+  },
+  "store": {
+    "leave_used": 3,
+    "audit_rows": 0
+  },
+  "effects": {
+    "read_balance": {
+      "kind": "db_read",
+      "target": "employees.leave_used",
+      "response": { "kind": "success", "value": 3 }
+    },
+    "write_leave": {
+      "kind": "db_write",
+      "target": "employees.leave_used",
+      "store_delta": { "leave_used": 2 },
+      "response": { "kind": "success", "value": null }
+    },
+    "write_audit": {
+      "kind": "db_write",
+      "target": "audit_rows",
+      "store_delta": { "audit_rows": 1 },
+      "response": { "kind": "success", "value": null }
+    },
+    "http_notify": {
+      "kind": "http_get",
+      "target": "https://example.invalid/notify",
+      "response": { "kind": "success", "value": "ok" }
+    },
+    "clock": {
+      "kind": "clock_read",
+      "response": { "kind": "success", "value": 1700000000 }
+    },
+    "enqueue": {
+      "kind": "enqueue_job",
+      "target": "audit_export",
+      "async": true,
+      "response": { "kind": "success", "value": null }
+    }
+  },
+  "steps": [
+    {
+      "op": "pure_call",
+      "name": "increment_local",
+      "args": { "n": { "literal": 1 } },
+      "output": "next",
+      "body": [
+        { "op": "assign", "target": "n", "expr": { "add": [{ "var": "n" }, { "literal": 1 }] } },
+        { "op": "assign", "target": "next", "expr": { "var": "n" } }
+      ]
+    },
+    { "op": "perform", "effect": "read_balance", "bind": "balance" },
+    {
+      "op": "transaction",
+      "steps": [
+        { "op": "perform", "effect": "write_leave", "bind": "write_ok" },
+        { "op": "perform", "effect": "write_audit", "bind": "audit_ok" },
+        { "op": "perform", "effect": "http_notify", "bind": "notify" },
+        { "op": "assert", "expr": { "eq": [{ "var": "balance" }, { "literal": 3 }] }, "message": "balance guard" }
+      ]
+    },
+    { "op": "perform", "effect": "clock", "bind": "now" },
+    { "op": "perform", "effect": "enqueue", "bind": "job" },
+    { "op": "assert", "expr": { "eq": [{ "var": "next" }, { "literal": 2 }] }, "message": "pure frame result" }
+  ],
+  "expected_effects": [
+    "db.read:employees.leave_used",
+    "transaction.begin",
+    "db.execute:employees.leave_used",
+    "db.execute:audit_rows",
+    "http.get:https://example.invalid/notify",
+    "transaction.commit",
+    "clock.read",
+    "job.enqueue:audit_export"
+  ],
+  "abstract_trace": [
+    "db.read:employees.leave_used",
+    "transaction.begin",
+    "db.execute:employees.leave_used",
+    "db.execute:audit_rows",
+    "http.get:https://example.invalid/notify",
+    "transaction.commit",
+    "clock.read",
+    "job.enqueue:audit_export"
+  ],
+  "boundaries": [
+    "Handler responses replace a real DBMS, HTTP client, wall clock, and job runner.",
+    "The async enqueue is traced but its continuation is not executed."
+  ]
+}

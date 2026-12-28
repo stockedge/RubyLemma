@@ -412,3 +412,35 @@ Inventory reproducibility and release eligibility are separate checks.
 - `synchronize` consumes a snapshot; it does not authenticate GitHub.
 - A `tested` criterion is bounded to its declared inputs and is not a proof over
   all programs.
+
+## Local Ruby and C fee comparison (#95 W95.7, #191 W191.1)
+
+Run from the repository root with Ruby 4.0.10, Fiddle, Python 3, GCC and
+GNU objdump on PATH. Set CC to the full path of the compiler executable.
+For example, on Windows x64 with MinGW-w64, use PowerShell.
+
+~~~
+$env:CC = (Get-Command gcc.exe).Source
+$env:PYTHON_BIN = (Get-Command python.exe).Source
+ruby test/fixtures/ml50/dogfood/native/compare_fee.rb
+ruby test/ml50_native_fee_test.rb --seed 95
+~~~
+
+The first command builds a temporary shared library and calls ml50_fee_v1
+through Fiddle. The C ABI accepts a uint32_t amount and a writable uint32_t
+pointer. Status 0 writes floor(amount / 10) plus 5 below 375 or 3 otherwise.
+For example, 0, 374, 375 and 750 yield 5, 42, 40 and 78. Status 1 leaves
+the output unchanged for amounts above 750. A null pointer takes precedence
+and returns status 2. Callers must supply valid storage and unsigned inputs.
+
+The independent Python oracle checks the Ruby policy for all four roles
+and amounts 0 through 751. Only 3,004 rows share a fee contract with C.
+At 751 Ruby still returns fee 78 with no approval and net 0. C must reject
+all four calls. The JSON reports these differences separately, with build
+metadata and a digest of imported dependency names, not their binary contents.
+The second command also mutates actual C and Ruby source copies and requires
+each mismatch to be detected. Missing tools or failed builds are errors.
+
+This Windows runtime comparison does not establish a Lean proof of the C
+implementation or certify any other language adapter. The next Ruby check
+is to bind these results to clean-checkout evidence under #95 G102.

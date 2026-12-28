@@ -75,12 +75,15 @@ Unfolds `abbrev` / `def` type aliases (`abbrev Idx := Fin 5`) at the head and in
 arguments of `List` / `Option` / `Prod`. LCNF expands aliases before the mono phase, so without this
 the boundary check would miss a `Fin` hidden behind an alias.
 -/
-private partial def expandTypeAliases (ty : Lean.Expr) : MetaM Lean.Expr := do
-  let expanded ← Meta.whnf ty
-  let .const typeName _ := expanded.getAppFn | return expanded
-  if isBuiltinAdtName typeName then
-    return mkAppN expanded.getAppFn (← expanded.getAppArgs.mapM expandTypeAliases)
-  return expanded
+private def expandTypeAliases (ty : Lean.Expr) (maxDepth : Nat := 1024) : MetaM Lean.Expr := do
+  match maxDepth with
+  | 0 => throwError "type alias expansion depth limit exceeded"
+  | depth + 1 =>
+    let expanded ← Meta.whnf ty
+    let .const typeName _ := expanded.getAppFn | return expanded
+    if isBuiltinAdtName typeName then
+      return mkAppN expanded.getAppFn (← expanded.getAppArgs.mapM (expandTypeAliases · depth))
+    return expanded
 
 /-- Single-line rendering so boundary errors stay greppable. -/
 private def typeText (ty : Lean.Expr) : MetaM String :=
@@ -91,29 +94,33 @@ Walks a boundary-visible type (exported parameter or ADT field) and rejects type
 invariant would vanish. Returns the structures that are collapsed by LCNF mono although they
 carry `Prop` fields, so the report can state that those invariants are not enforced in Ruby.
 -/
-private partial def inspectBoundaryType (site : String) (rawType : Lean.Expr) : MetaM (Array Name) := do
-  let ty ← expandTypeAliases rawType
-  let .const typeName _ := ty.getAppFn | return #[]
-  if invariantErasingTypeNames.contains typeName then
-    throwError "{site}: `{(← typeText ty)}` is not supported. LCNF mono represents `{typeName}` as its bare underlying value, so its range/predicate invariant would not be enforced by the Ruby boundary guards. Use a plain type and validate explicitly."
-  if isBuiltinAdtName typeName then
-    let mut found : Array Name := #[]
-    for arg in ty.getAppArgs do
-      found := found ++ (← inspectBoundaryType site arg)
-    return found
-  let some trivial ← hasTrivialStructure? typeName | return #[]
-  let ctorVal ← getCtorInfo (← getEnv) trivial.ctorName
-  let fieldTypeArgs := ty.getAppArgs
-  if fieldTypeArgs.size != trivial.numParams then
-    throwError "{site}: unexpected type arguments in `{(← typeText ty)}`"
-  let fields ← ctorFields ctorVal
-  let ctorInstance ← Meta.instantiateForall ctorVal.type fieldTypeArgs
-  let wrappedType ← Meta.forallTelescopeReducing ctorInstance fun xs _ => do
-    let some x := xs[trivial.fieldIdx]? | throwError "{site}: malformed structure `{typeName}`"
-    Meta.inferType x
-  let carriesProps := fields.any (·.relevance == .proof)
-  let inner ← inspectBoundaryType site wrappedType
-  return if carriesProps then inner.push typeName else inner
+private def inspectBoundaryType (site : String) (rawType : Lean.Expr) (maxDepth : Nat := 1024) :
+    MetaM (Array Name) := do
+  match maxDepth with
+  | 0 => throwError "{site}: boundary type inspection depth limit exceeded"
+  | depth + 1 =>
+    let ty ← expandTypeAliases rawType
+    let .const typeName _ := ty.getAppFn | return #[]
+    if invariantErasingTypeNames.contains typeName then
+      throwError "{site}: `{(← typeText ty)}` is not supported. LCNF mono represents `{typeName}` as its bare underlying value, so its range/predicate invariant would not be enforced by the Ruby boundary guards. Use a plain type and validate explicitly."
+    if isBuiltinAdtName typeName then
+      let mut found : Array Name := #[]
+      for arg in ty.getAppArgs do
+        found := found ++ (← inspectBoundaryType site arg depth)
+      return found
+    let some trivial ← hasTrivialStructure? typeName | return #[]
+    let ctorVal ← getCtorInfo (← getEnv) trivial.ctorName
+    let fieldTypeArgs := ty.getAppArgs
+    if fieldTypeArgs.size != trivial.numParams then
+      throwError "{site}: unexpected type arguments in `{(← typeText ty)}`"
+    let fields ← ctorFields ctorVal
+    let ctorInstance ← Meta.instantiateForall ctorVal.type fieldTypeArgs
+    let wrappedType ← Meta.forallTelescopeReducing ctorInstance fun xs _ => do
+      let some x := xs[trivial.fieldIdx]? | throwError "{site}: malformed structure `{typeName}`"
+      Meta.inferType x
+    let carriesProps := fields.any (·.relevance == .proof)
+    let inner ← inspectBoundaryType site wrappedType depth
+    return if carriesProps then inner.push typeName else inner
 
 /-- Rejects exported signatures that would lose a `Fin` / `Subtype` invariant at the Ruby boundary. -/
 def inspectExportedSignature (declName : Name) : MetaM (Array Name) := do
@@ -175,7 +182,7 @@ def extractAdtInfo (env : Environment) (indName : Name) : MetaM (AdtInfo × Arra
   return ({ name := indName.toString, isStruct := structInfo?.isSome, ctors := ctors.toList },
     propWrappers)
 
-partial def collectAdtsFromTy (acc : OrderedNameSet) : Ty → OrderedNameSet
+def collectAdtsFromTy (acc : OrderedNameSet) : Ty → OrderedNameSet
   | .adt nm => acc.insert nm.toName
   | .list elem => collectAdtsFromTy acc elem
   | .option elem => collectAdtsFromTy acc elem

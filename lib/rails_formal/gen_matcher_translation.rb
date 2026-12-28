@@ -78,7 +78,9 @@ module RailsFormal
         [:early,["early",test,inverted,Prism::TrueNode === result]]
       end
       return unless assignments && frame == names + seq[10].drop(1) && frame.uniq.size == frame.size
-      value = local_predicate(inner.body.body.last,frame)
+      terminal = GenMatcherDsl.terminal_value(inner.body)
+      return unless terminal
+      value = local_predicate(terminal,frame)
       return unless value
       flat = seq.dup
       flat[10] = frame
@@ -96,6 +98,10 @@ module RailsFormal
       local_pair(mapped,flat,assignments,value,original:code,inner:seq[10].size,outer:captures.size)
     rescue KeyError,ArgumentError
       nil
+    end
+
+    def matcher_nodes
+      @matcher_nodes ||= {}
     end
 
     def record_matcher(node)
@@ -123,6 +129,7 @@ module RailsFormal
         @unit["methods"] << row unless i.zero?
         row["method"] = call.name == :match ? "matches?" : "does_not_match?"
         record_matcher_body(outer,call,row)
+        matcher_nodes[row["proof_index"]] = node if row["proof_index"]
       end
     end
 
@@ -146,7 +153,9 @@ module RailsFormal
       end
       return unless seq[10] == actual
       slots = names.each_with_index.to_h { |n,i| [[n,i.zero? ? 0 : 1],i] }
-      tree = GenHash.source(inner.body.body.last,slots) || GenArray.source(inner.body.body.last,slots) || GenText.source(inner.body.body.last,slots) || GenBranch.source(inner.body.body.last,slots,&method(:expression))
+      terminal = GenMatcherDsl.terminal_value(inner.body)
+      return unless terminal
+      tree = GenHash.source(terminal,slots) || GenArray.source(terminal,slots) || GenText.source(terminal,slots) || GenBranch.source(terminal,slots,&method(:expression))
       exits.reverse_each do |predicate,value,inverted|
         out = GenBranch.source(value,slots,&method(:expression))
         return unless tree && out && %w[interval ite not boolean].include?(out.first)

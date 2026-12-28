@@ -97,6 +97,19 @@ module RailsFormal
     def int(node)
       return int(one(node.body)) if Prism::ParenthesesNode === node
       if Prism::CallNode === node
+        if %i[succ next pred].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          return "(#{int(node.receiver)} #{node.name == :pred ? '-' : '+'} (1 : Int))"
+        end
+        if %i[+@ -@].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          term = int(node.receiver)
+          return node.name == :-@ ? "(-#{term})" : term
+        end
+        if node.name == :~ && !node.safe_navigation? && !node.arguments && !node.block
+          return "(-#{int(node.receiver)} - (1 : Int))"
+        end
+        if %i[abs magnitude].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          return "(Int.ofNat (Int.natAbs #{int(node.receiver)}))"
+        end
         reject unless [:+,:-,:*,:/,:%].include?(node.name) && node.arguments&.arguments&.one?
         reject if node.safe_navigation? || node.block
         if [:/,:%].include?(node.name)
@@ -132,7 +145,7 @@ module RailsFormal
         return "(.neg #{test(node.receiver)})" if node.name == :!
         arg = node.arguments.arguments.fetch(0)
         recv = node.receiver
-        if node.name == :cover?
+        if %i[cover? include? member?].include?(node.name)
           recv = one(recv.body) if Prism::ParenthesesNode === recv
           return match_test(recv,int(arg))
         end

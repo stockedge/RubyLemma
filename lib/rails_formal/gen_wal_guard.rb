@@ -6,13 +6,13 @@ module RailsFormal
   class GenWalGuard
     OPS = %w[>= > <= < == !=].freeze
     READ = "(SELECT v FROM cells WHERE id=?)"
-    attr_reader :lean, :lower
+    attr_reader :lean, :lower, :upper
 
     def initialize(keys,tree)
       @keys = keys
       @binds = []
       @remaining = 31
-      @sql,@lean,@predicate,@lower = compile(tree,0)
+      @sql,@lean,@predicate,@lower,@upper = compile(tree,0)
     end
 
     def enabled?(row)
@@ -27,30 +27,54 @@ module RailsFormal
 
     private
 
-    def compile(node,depth)
+    COMPLEMENT = {">="=>"<",">"=>"<=","<="=>">","<"=>">=","=="=>"!=","!="=>"=="}.freeze
+
+    # Polarity affects only the interval hints. Keep the original Boolean
+    # expression for the SQL query, runtime evaluation and Lean proof.
+    def compile(node,depth,negated=false)
       raise ArgumentError unless Array === node && depth <= 8 && (@remaining -= 1) >= 0
       key,op,value = node
-      return comparison(key,op,value) if node.size == 3 && OPS.include?(op)
+      if node.size == 3 && ["between","not between"].include?(op)
+        raise ArgumentError unless Array === value && value.size == 2 &&
+          value.all? { |n| Integer === n && n.between?(-2**63,2**63-1) }
+        lo,hi = value
+        raise ArgumentError if lo > hi
+        k = @keys.index(key) || raise(ArgumentError)
+        @binds.concat([k,lo,hi])
+        outside = op == "not between"
+        sql = outside ? "NOT BETWEEN" : "BETWEEN"
+        term = "((decide (s #{k} >= (#{lo} : Int))) && (decide (s #{k} <= (#{hi} : Int))))"
+        test = ->(row) { row.fetch(k).between?(lo,hi) != outside }
+        # A disjoint exterior supplies no single safe interval.
+        low,high = outside == negated ? [{k=>lo},{k=>hi}] : [{},{}]
+        return ["(#{READ} #{sql} ? AND ?)",outside ? "(!#{term})" : term,test,low,high]
+      end
+      return comparison(key,op,value,negated) if node.size == 3 && OPS.include?(op)
       if key == "not" && node.size == 2
-        sql,term,test, = compile(op,depth+1)
-        return ["(NOT #{sql})","(!#{term})",->(row) { !test.call(row) },{}]
+        sql,term,test,low,high = compile(op,depth+1,!negated)
+        return ["(NOT #{sql})","(!#{term})",->(row) { !test.call(row) },low,high]
       end
       raise ArgumentError unless %w[and or].include?(key) && node.size == 3
-      a,b,c,d = compile(op,depth+1)
-      x,y,z,w = compile(value,depth+1)
-      if key == "and"
+      a,b,c,d,e = compile(op,depth+1,negated)
+      x,y,z,w,u = compile(value,depth+1,negated)
+      if (key == "and") != negated
         lows = d.merge(w) { |_,l,r| [l,r].max }
-        ["(#{a} AND #{x})","(#{b} && #{y})",->(row) { c.call(row) && z.call(row) },lows]
+        highs = e.merge(u) { |_,l,r| [l,r].min }
       else
         lows = (d.keys & w.keys).to_h { |k| [k,[d[k],w[k]].min] }
-        ["(#{a} OR #{x})","(#{b} || #{y})",->(row) { c.call(row) || z.call(row) },lows]
+        highs = (e.keys & u.keys).to_h { |k| [k,[e[k],u[k]].max] }
+      end
+      if key == "and"
+        ["(#{a} AND #{x})","(#{b} && #{y})",->(row) { c.call(row) && z.call(row) },lows,highs]
+      else
+        ["(#{a} OR #{x})","(#{b} || #{y})",->(row) { c.call(row) || z.call(row) },lows,highs]
       end
     end
 
-    def comparison(key,op,value)
+    def comparison(key,op,value,negated)
       k = @keys.index(key) || raise(ArgumentError)
       @binds << k
-      lower = {}
+      lower,upper = {},{}
       if Array === value && value.size == 2 && value.first == "row"
         j = @keys.index(value.last) || raise(ArgumentError)
         @binds << j
@@ -59,11 +83,15 @@ module RailsFormal
         raise ArgumentError unless Integer === value && value.between?(-2**63,2**63-1)
         @binds << value
         rhs,term = "?","(#{value} : Int)"
-        lower[k] = value if op == ">="
+        hint = negated ? COMPLEMENT.fetch(op) : op
+        lower[k] = value if %w[>= ==].include?(hint)
+        lower[k] = value+1 if hint == ">"
+        upper[k] = value if %w[<= ==].include?(hint)
+        upper[k] = value-1 if hint == "<"
       end
       test = ->(row) { row.fetch(k).public_send(op,j ? row.fetch(j) : value) }
       lean = %w[== !=].include?(op) ? "(s #{k} #{op} #{term})" : "(decide (s #{k} #{op} #{term}))"
-      ["(#{READ} #{op} #{rhs})",lean,test,lower]
+      ["(#{READ} #{op} #{rhs})",lean,test,lower,upper]
     end
   end
 end

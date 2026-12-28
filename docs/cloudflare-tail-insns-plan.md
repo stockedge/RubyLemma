@@ -1,0 +1,18 @@
+# Cloudflare Live Infra, Tail/Numeric Printer & `insns.def` Parser Plan (W199–W203)
+
+`feat/cloudflare-tail-insns-cleanup`（ベース: `main` `c85c2b87`、PR #310 マージ済み）
+
+## 目的
+1. **#3 細部深掘り**: `LeanRuby.Emit.Tail.lean` の `printExprTail` 本体から `partial` を除去して全域化し、残り数値 `RPrim`・`selfLoop`/`trampoline` 印刷の直接カーネル証明（W199）と、CRuby 3.4.13 `DEFINE_INSN` (`insns.def`) 直接パーサ＋精密化証明（W200）を追加する。
+2. **#2 実外部インフラ・ライブ AI 検証（Cloudflare）**: 認証済み `wrangler 4.109.0` を活用し、実 Cloudflare D1 エッジ SQLite データベース検証（W201）および実 Cloudflare Workers AI によるライブ LLM 仕様ベース QA 比較検証（W202）を実施・自動化する（アカウント ID・メール・トークン等の個人情報/認証情報は一切リポジトリに含めない）。
+3. **#3 保守**: マージ済み・クリーンな古い worktree および実体消失 worktree のみを安全に整理し、未マージ/変更ありの worktree は保護する。
+
+## 作業分割（OpenCode Go 4 並列実行）
+
+| 作業 ID | 領域 | ブランチ / Worktree | 所有ファイル | 検証対象（Lean + 実ランタイム） | `unknown` / 未実施境界（厳守） |
+|---|---|---|---|---|---|
+| **W199** | `printExprTail` 全域化 & 残り数値 `RPrim` 直接証明 | `cf/w199-tail-num` (`../cf-w199-tail-num`) | `LeanRuby/Emit/Tail.lean`, `LeanRuby/Emit/TailAndNumPrintProofs.lean`, `lib/rails_formal/cap_tail_num_print.rb`, `tools/cap_tail_num_print.rb`, `test/cap_tail_num_print_test.rb` | `printExprTail` の `partial` 除去（`mutual` + `termination_by sizeOf`）、数値 `RPrim`（`natDiv`/`natMod`/`natPow`/`natShr`/`natShl`/`intEdiv`/`intEmod`/`intAbs`/`maxZero`/`maxZeroSub`）および `selfLoop`/`trampoline`/`localAssign`/`Bool caseIn` 末尾印刷の 7 直接カーネル定理＋ライブ Prism & CRuby 3.4.13 実行 | `full_arbitrary_ruby_tail_equivalence`, `unbounded_recursion_termination`, `whole_program_unconditional_decision` |
+| **W200** | CRuby `insns.def` (`DEFINE_INSN`) 直接パーサ & 検証 | `cf/w200-insns-parser` (`../cf-w200-insns-parser`) | `Rails/CrubyInsnsDefParser.lean`, `lib/rails_formal/cruby_insns_def_parser.rb`, `tools/cruby_insns_def_parser.rb`, `test/cruby_insns_def_parser_test.rb` | 実 CRuby `DEFINE_INSN name (ops) (pops) => (pushes) { body }` 構文の直接パーサ＋スタックデルタ・`opt_plus`/`putobject`/`getlocal`/`branchunless`/`leave` 整合・不正定義拒否・未モデル化 C マクロ fail-closed の 6 Lean 定理＋実 CRuby 3.4.13 `RubyVM::INSTRUCTION_NAMES` & `InstructionSequence` 突合 | `full_cruby_c_macro_preprocessor`, `c_compiler_tcb_gcc_clang`, `unmodeled_vm_c_helper_calls` |
+| **W201** | 実 Cloudflare D1 エッジ DB 連携検証 | `cf/w201-cf-d1` (`../cf-w201-cf-d1`) | `Rails/CloudflareD1Sync.lean`, `lib/rails_formal/cloudflare_d1_sync.rb`, `tools/cloudflare_d1_sync.rb`, `test/cloudflare_d1_sync_test.rb` | Cloudflare D1 SQLite エッジバッチ原子性・`BEFORE INSERT` 制約トリガ・`WITH RECURSIVE` CTE・冪等 Inbox・制約違反ロールバック・レプリカ遅延/エッジ障害境界の 6 Lean 定理＋実 `wrangler.cmd d1 execute`（`--local` 再現テスト＋ライブ `--remote` 実測・一時 DB 自動削除・個人情報ゼロ） | `cloudflare_edge_network_partitions`, `d1_read_replica_eventual_consistency`, `live_postgresql_server_execution` (`blocked_not_installed`) |
+| **W202** | 実 Cloudflare Workers AI ライブ LLM 比較 & ゼロ幻覚ゲート | `cf/w202-cf-ai` (`../cf-w202-cf-ai`) | `Rails/CloudflareAiEval.lean`, `lib/rails_formal/cloudflare_ai_eval.rb`, `tools/cloudflare_ai_eval.rb`, `test/cloudflare_ai_eval_test.rb` | 仕様オンリープロンプト非漏洩・決定論的 Lean/Ruby オラクル優先・LLM 幻覚の自動ダウングレード（`unknown`）・オフライン/ライブ区分・人間評価未実施固定・規範非承認の 6 Lean 定理＋実 Cloudflare Workers AI（`env.AI.run`）ライブ比較プローブ（個人情報・アカウント ID 一切非保存） | `human_understanding_evaluation` (`not_run`), `llm_stochastic_generalization` (`unknown`), `normative_approved` (`false`) |
+| **W203** | 統合監査器 & 台帳統合 | `feat/cloudflare-tail-insns-cleanup` | `lib/rails_formal/cloudflare_deep_audit.rb`, `tools/cloudflare_deep_audit.rb`, `test/cloudflare_deep_audit_test.rb`, `LeanRuby.lean`, `Rails.lean`, `README.md`, `GEN_RSPEC.md` | W199–W202 全 4 モジュール・25 コア定理 `#print axioms`（標準公理限定・禁止トークン 0）、`printExprTail` `partial` 0 確認、4 領域ライブプローブ、全境界厳格維持 | 個人情報・アカウント ID 0 件、`human_understanding_evaluation: not_run`、`normative_approved: false` |

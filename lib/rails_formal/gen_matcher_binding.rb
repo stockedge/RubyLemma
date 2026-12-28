@@ -19,6 +19,12 @@ module RailsFormal
       rows.each do |event|
         event.delete("proof_index")
         event.delete("instance_certificate")
+        event["predicate_check"] = "unknown"
+        event.delete("predicate")
+        event.delete("predicate_certificate")
+        event["universal_check"] = "unknown"
+        event.delete("universal_predicate")
+        event.delete("universal_certificate")
         event["instance_check"] = "unknown"
         event["binding"] = "unknown"
       end

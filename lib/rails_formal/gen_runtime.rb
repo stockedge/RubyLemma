@@ -83,7 +83,7 @@ module RailsFormal
       [rows, issues, counts]
     end
 
-    def execute(project, target, semantics: false, audit: false, db_deltas: false, db_snapshots: nil, job_delivery: false, outbox_table: nil, guard_plan: nil)
+    def execute(project, target, semantics: false, audit: false, db_deltas: false, db_snapshots: nil, job_delivery: false, outbox_table: nil, guard_plan: nil, observe_eq: false, observe_locks: false, observe_memory: false)
       Dir.mktmpdir("gen-rspec") do |dir|
         dest = File.join(dir, "observations.json")
         command = [RbConfig.ruby]
@@ -93,6 +93,11 @@ module RailsFormal
           command << "-rbundler/setup"
         end
         hook = audit ? "gen_audit_hook.rb" : "gen_runtime_hook.rb"
+        hook = "yarv_observation_hook.rb" if observe_eq
+        hook = "yarv_lock_hook.rb" if observe_locks
+        hook = "yarv_memory_hook.rb" if observe_memory
+        hook = "yarv_index_hook.rb" if observe_memory == :indexes
+        env["YARV_DB_TARGETS"] = observe_eq && db_snapshots ? JSON.generate(db_snapshots) : nil
         env["GEN_DB_SNAPSHOTS"] = audit && db_snapshots ? JSON.generate(GenDbDelta.snapshot_mapping(db_snapshots)) : nil
         env["GEN_WORKER_RUN"] = env["GEN_WORKER_EXAMPLE"] = nil
         env["GEN_OUTBOX_TABLE"] = audit && GenDbDelta.outbox_target?(outbox_table) ? JSON.generate(outbox_table) : nil
@@ -103,7 +108,7 @@ module RailsFormal
         command.concat(["-S", "rspec", "--require", File.expand_path(hook, __dir__), target])
         pid = Process.spawn(env, *command, chdir: project, out: File::NULL, err: File::NULL, in: File::NULL)
         unless Process.waitpid(pid, Process::WNOHANG)
-          deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 300
+          deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + (observe_locks ? 60 : 300)
           until Process.waitpid(pid, Process::WNOHANG)
             if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
               Process.kill("KILL", pid)

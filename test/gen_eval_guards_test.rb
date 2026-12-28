@@ -21,6 +21,40 @@ class GenEvalGuardsTest < Minitest::Test
     end
   RUBY
 
+  def test_integer_steps_projection
+    check_pair_projection("(x-y).succ.next","y.pred",[-2**80,-3,-1,0,1,4,2**80])
+  end
+
+  def test_complement_projection_against_cruby
+    check_pair_projection("~(x-y)","(~y).succ",[-2**80,-3,-1,0,1,4,2**80])
+    [["~"],["~","x",1],["~",nil]].each do |tree|
+      refute RailsFormal::GenGuardProjection.valid?(tree)
+    end
+  end
+
+  def test_magnitude_projection_against_cruby
+    check_pair_projection("(x-y).abs","(y+1).magnitude",[-2**80,-3,-1,0,1,4,2**80])
+    [["abs"],["abs","x",1],["abs",nil]].each do |tree|
+      refute RailsFormal::GenGuardProjection.valid?(tree)
+    end
+  end
+
+  def test_signed_operand_projection
+    check_pair_projection("+(-(x-y))","-y",[-2**80,-1,0,1,2**80])
+    %w[+@ -@].each do |op|
+      assert RailsFormal::GenGuardProjection.valid?([op,"x"])
+      refute RailsFormal::GenGuardProjection.valid?([op,"x",1])
+    end
+  end
+
+  def test_unary_integer_guards_against_cruby
+    %w[< <= > >= == !=].each do |op|
+      check_partition("-x #{op} 2")
+      check_partition("+(-(x + 2)) #{op} -3")
+      check_partition("-((x + 1) / 3) #{op} 0")
+    end
+  end
+
   def test_affine_partitions_against_cruby
     [-5,-2,0,2,5].product(%w[< <= > >= == !=]).each do |a,op|
       check_partition("(x + 1) * #{a} #{op} 3")

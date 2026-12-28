@@ -12,10 +12,13 @@ module RailsFormal
       exit! (outcome == :new ? 77 : 78)
     RUBY
 
-    def self.pending(source,latest)
+    def self.pending(source,latest,rank=0)
       row = nil
       SQLite3::Database.open(source,readonly:true) do |db|
-        row = db.get_first_row("SELECT id,body FROM outbox WHERE ack=0 ORDER BY rowid #{latest ? "DESC" : "ASC"} LIMIT 1")
+        row = db.get_first_row(<<~SQL,[rank])
+          SELECT id,body FROM outbox WHERE ack=0 ORDER BY rowid #{latest ? "DESC" : "ASC"}
+          LIMIT 1 OFFSET COALESCE(? % (SELECT count(*) FROM outbox WHERE ack=0),0)
+        SQL
       end
       row
     end
@@ -88,8 +91,9 @@ module RailsFormal
 
     def retry_probe(source,target)
       create_receiver(target)
-      @attempts.map do |outcome|
-        message = GenWalOutbox.pending(source,true)
+      @attempts.map do |rank,outcome|
+        message = GenWalOutbox.pending(source,true,rank)
+        selected = JSON.parse(message.last).fetch("revision") if message
         SQLite3::Database.open(source) do |sender|
           if message && outcome != "drop"
             key,body = message
@@ -103,7 +107,8 @@ module RailsFormal
           pending = sender.get_first_value("SELECT count(*) FROM outbox WHERE ack=0")
           SQLite3::Database.open(target,readonly:true) do |db|
             data,effects,revision = db.get_first_row("SELECT data,effects,revision FROM projection")
-            {"outcome"=>outcome,"pending"=>pending,"rows"=>JSON.parse(data),"effects"=>effects,
+            {"rank"=>rank,"selected_revision"=>selected,
+             "outcome"=>outcome,"pending"=>pending,"rows"=>JSON.parse(data),"effects"=>effects,
              "revision"=>revision,"received"=>db.get_first_value("SELECT count(*) FROM inbox")}
           end
         end
@@ -116,9 +121,12 @@ module RailsFormal
         trace = order.fetch("attempts")
         raise ArgumentError unless trace.size == @attempts.size
         prior = "(#{@tx.size.downto(1).to_a.inspect}, [])"
-        @attempts.each_with_index do |outcome,t|
+        @attempts.each_with_index do |(rank,outcome),t|
           event = trace.fetch(t)
-          raise ArgumentError unless event.fetch("outcome") == outcome
+          raise ArgumentError unless event.fetch("outcome") == outcome && event.fetch("rank").eql?(rank)
+          selected = event.fetch("selected_revision")
+          raise ArgumentError unless selected.nil? || integer(selected).positive?
+          selection = selected.nil? ? "none" : "(some #{selected})"
           values = event.fetch("rows").map { |v| integer(v) }
           counts = %w[revision effects received pending].map do |field|
             n = integer(event.fetch(field))
@@ -127,7 +135,8 @@ module RailsFormal
           end
           id = "#{i}_#{t}"
           code << <<~LEAN
-            def transit#{id} : Transit := tick #{prior} .#{outcome}
+            theorem selected#{id} : (prioritize ((#{prior} : Transit).1) #{rank}).head? = #{selection} := by decide +kernel
+            def transit#{id} : Transit := tickAt #{prior} (#{rank}, .#{outcome})
             def applied#{id} := replayDelta initial transit#{id}.2 changesLate#{i}
             theorem attempt#{id} :
                 (rowView applied#{id}.1, applied#{id}.2.1, applied#{id}.2.2,

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "lambda": [
+    { "id": "cbn-terminates-cbv-diverges", "check": "strategy_distinguishes", "expected": true },
+    { "id": "capture-avoidance", "check": "capture_fixture", "expected": true },
+    { "id": "subst-free", "check": "subst_free_fixture", "expected": true },
+    { "id": "subst-bound-untouched", "check": "subst_bound_fixture", "expected": true }
+  ],
+  "lowering": [
+    { "source": "eager", "target": "eager", "thunks": false, "expected": true },
+    { "source": "lazy", "target": "lazy", "thunks": false, "expected": true },
+    { "source": "lazy", "target": "eager", "thunks": false, "expected": false },
+    { "source": "lazy", "target": "eager", "thunks": true, "expected": true },
+    { "source": "eager", "target": "lazy", "thunks": true, "expected": false }
+  ],
+  "prolog": [
+    { "id": "solution-order-a", "check": "solution_order_a", "expected": true },
+    { "id": "solution-order-b", "check": "solution_order_b", "expected": true },
+    { "id": "solution-order-differs", "check": "solution_order_differs", "expected": true },
+    { "id": "occurs-check", "check": "occurrences_check", "expected": true },
+    { "id": "atom-same", "check": "atom_same", "expected": true },
+    { "id": "atom-distinct", "check": "atom_distinct", "expected": true },
+    { "id": "loop-exhausts", "check": "loop_exhausts", "expected": true },
+    { "id": "missing-predicate-complete-empty", "check": "missing_complete_empty", "expected": true }
+  ],
+  "expected_solution_order": {
+    "a": ["a", "b"],
+    "b": ["b", "a"]
+  }
+}

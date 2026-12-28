@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "issue": "ML50-11",
+  "cases": [
+    {
+      "id": "straight_ssa",
+      "kind": "ssa",
+      "cfg": {
+        "entry": 0,
+        "blocks": [
+          {
+            "id": 0,
+            "instrs": [
+              { "op": "const", "dst": 10, "value": 2 },
+              { "op": "const", "dst": 11, "value": 3 },
+              { "op": "bin", "dst": 12, "binop": "add", "lhs": 10, "rhs": 11 },
+              { "op": "copy", "dst": 13, "src": 12 },
+              { "op": "bin", "dst": 14, "binop": "mul", "lhs": 13, "rhs": 10 }
+            ],
+            "term": { "op": "ret", "value": 14 }
+          }
+        ]
+      },
+      "expected": {
+        "cfg_status": "ok",
+        "ssa_status": "ok",
+        "back_edges": [],
+        "outcome": { "tag": "returned", "value": 10 },
+        "has_store": false
+      },
+      "notes": "Versioned destinations; source value 10 is preserved after copy propagation."
+    },
+    {
+      "id": "malformed_entry",
+      "kind": "cfg",
+      "cfg": {
+        "entry": 7,
+        "blocks": [{ "id": 0, "instrs": [], "term": { "op": "halt" } }]
+      },
+      "expected": {
+        "cfg_status": "entry_block_missing",
+        "ssa_status": "ok",
+        "back_edges": [],
+        "outcome": { "tag": "stuck" },
+        "has_store": false
+      }
+    },
+    {
+      "id": "malformed_successor",
+      "kind": "cfg",
+      "cfg": {
+        "entry": 0,
+        "blocks": [{ "id": 0, "instrs": [], "term": { "op": "jump", "target": 9 } }]
+      },
+      "expected": {
+        "cfg_status": "successor_target_missing",
+        "ssa_status": "ok",
+        "back_edges": [],
+        "outcome": { "tag": "stuck" },
+        "has_store": false
+      }
+    },
+    {
+      "id": "duplicate_block",
+      "kind": "cfg",
+      "cfg": {
+        "entry": 0,
+        "blocks": [
+          { "id": 0, "instrs": [], "term": { "op": "jump", "target": 1 } },
+          { "id": 0, "instrs": [], "term": { "op": "halt" } }
+        ]
+      },
+      "expected": {
+        "cfg_status": "duplicate_block_id",
+        "ssa_status": "duplicate_block_id",
+        "back_edges": [],
+        "outcome": { "tag": "stuck" },
+        "has_store": false
+      }
+    },
+    {
+      "id": "ssa_duplicate_def",
+      "kind": "ssa",
+      "cfg": {
+        "entry": 0,
+        "blocks": [
+          {
+            "id": 0,
+            "instrs": [
+              { "op": "const", "dst": 0, "value": 1 },
+              { "op": "const", "dst": 0, "value": 2 }
+            ],
+            "term": { "op": "ret", "value": 0 }
+          }
+        ]
+      },
+      "expected": {
+        "cfg_status": "ok",
+        "ssa_status": "ssa_duplicate_definition",
+        "back_edges": [],
+        "outcome": { "tag": "returned", "value": 2 },
+        "has_store": false
+      },
+      "notes": "Negative SSA test: the scalar evaluator still runs, but the SSA checker rejects the form."
+    },
+    {
+      "id": "ssa_use_before_def",
+      "kind": "ssa",
+      "cfg": {
+        "entry": 0,
+        "blocks": [
+          {
+            "id": 0,
+            "instrs": [{ "op": "bin", "dst": 0, "binop": "add", "lhs": 5, "rhs": 1 }],
+            "term": { "op": "ret", "value": 0 }
+          }
+        ]
+      },
+      "expected": {
+        "cfg_status": "ok",
+        "ssa_status": "ssa_use_before_definition",
+        "back_edges": [],
+        "outcome": { "tag": "returned", "value": 0 },
+        "has_store": false
+      }
+    },
+    {
+      "id": "ssa_phi_undefined",
+      "kind": "ssa",
+      "cfg": {
+        "entry": 0,
+        "blocks": [
+          {
+            "id": 0,
+            "instrs": [{ "op": "phi", "dst": 0, "incoming": [[0, 9]] }],
+            "term": { "op": "ret", "value": 0 }
+          }
+        ]
+      },
+      "expected": {
+        "cfg_status": "ok",
+        "ssa_status": "ssa_phi_incoming_undefined",
+        "back_edges": [],
+        "outcome": { "tag": "returned", "value": 0 },
+        "has_store": false
+      }
+    },
+    {
+      "id": "alias_store",
+      "kind": "ssa",
+      "cfg": {
+        "entry": 0,
+        "blocks": [
+          {
+            "id": 0,
+            "instrs": [{ "op": "store", "base": 0, "index": 1, "value": 2 }],
+            "term": { "op": "halt" }
+          }
+        ]
+      },
+      "expected": {
+        "cfg_status": "ok",
+        "ssa_status": "alias_mutation_requires_memory_ir",
+        "back_edges": [],
+        "outcome": { "tag": "stuck" },
+        "has_store": true
+      },
+      "notes": "Alias mutation is rejected here and must be delegated to the Memory IR (#99)."
+    },
+    {
+      "id": "spin",
+      "kind": "loop",
+      "cfg": {
+        "entry": 0,
+        "blocks": [{ "id": 0, "instrs": [], "term": { "op": "jump", "target": 0 } }]
+      },
+      "expected": {
+        "cfg_status": "ok",
+        "ssa_status": "ok",
+        "back_edges": [[0, 0]],
+        "outcome": { "tag": "timedOut" },
+        "has_store": false
+      },
+      "notes": "Every finite fuel budget is exhausted; the result is never a returned value."
+    },
+    {
+      "id": "counting_loop",
+      "kind": "loop",
+      "cfg": {
+        "entry": 0,
+        "blocks": [
+          {
+            "id": 0,
+            "instrs": [
+              { "op": "const", "dst": 0, "value": 0 },
+              { "op": "const", "dst": 1, "value": 0 },
+              { "op": "const", "dst": 2, "value": 3 },
+              { "op": "const", "dst": 4, "value": 1 }
+            ],
+            "term": { "op": "jump", "target": 1 }
+          },
+          {
+            "id": 1,
+            "instrs": [{ "op": "bin", "dst": 3, "binop": "lt", "lhs": 0, "rhs": 2 }],
+            "term": { "op": "branch", "cond": 3, "then": 2, "else": 3 }
+          },
+          {
+            "id": 2,
+            "instrs": [
+              { "op": "bin", "dst": 1, "binop": "add", "lhs": 1, "rhs": 0 },
+              { "op": "bin", "dst": 0, "binop": "add", "lhs": 0, "rhs": 4 }
+            ],
+            "term": { "op": "jump", "target": 1 }
+          },
+          { "id": 3, "instrs": [], "term": { "op": "ret", "value": 1 } }
+        ]
+      },
+      "expected": {
+        "cfg_status": "ok",
+        "ssa_status": "ssa_duplicate_definition",
+        "back_edges": [[1, 2]],
+        "outcome": { "tag": "returned", "value": 3 },
+        "has_store": false
+      },
+      "notes": "CFG is well formed and finite; it is not SSA because loop variables are redefined."
+    },
+    {
+      "id": "incrementing_loop",
+      "kind": "loop",
+      "cfg": {
+        "entry": 0,
+        "blocks": [
+          {
+            "id": 0,
+            "instrs": [
+              { "op": "const", "dst": 1, "value": 1 },
+              { "op": "bin", "dst": 0, "binop": "add", "lhs": 0, "rhs": 1 }
+            ],
+            "term": { "op": "jump", "target": 0 }
+          }
+        ]
+      },
+      "expected": {
+        "cfg_status": "ok",
+        "ssa_status": "ssa_use_before_definition",
+        "back_edges": [[0, 0]],
+        "outcome": { "tag": "timedOut" },
+        "has_store": false
+      },
+      "notes": "Non-terminating loop with real body arithmetic; only fuel-bounded timeout is claimed."
+    }
+  ],
+  "boundaries": [
+    "Termination of arbitrary CFG is undecidable; this fixture records only fuel-bounded outcomes.",
+    "The dominance relation is a bounded dataflow fixed point, not a path-completeness decision procedure.",
+    "Alias mutation is rejected by scalar SSA and requires the Memory IR (#99).",
+    "The scalar interpreter uses floor div/mod; language profiles must supply their own numeric lowering."
+  ]
+}

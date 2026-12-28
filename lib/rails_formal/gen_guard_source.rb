@@ -145,6 +145,19 @@ module RailsFormal
       tick
       return number(single(node.body)) if Prism::ParenthesesNode === node
       if Prism::CallNode === node
+        if %i[succ next pred].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          return "(#{number(node.receiver)} #{node.name == :pred ? '-' : '+'} (1 : Int))"
+        end
+        if %i[+@ -@].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          term = number(node.receiver)
+          return node.name == :-@ ? "(-#{term})" : term
+        end
+        if node.name == :~ && !node.safe_navigation? && !node.arguments && !node.block
+          return "(-#{number(node.receiver)} - (1 : Int))"
+        end
+        if %i[abs magnitude].include?(node.name) && !node.safe_navigation? && !node.arguments && !node.block
+          return "(Int.ofNat (Int.natAbs #{number(node.receiver)}))"
+        end
         reject if node.safe_navigation? || node.block || ![:+,:-,:*,:/,:%].include?(node.name)
         reject unless node.arguments&.arguments&.one?
         if [:/,:%].include?(node.name)
@@ -184,7 +197,7 @@ module RailsFormal
         reject unless node.arguments&.arguments&.one?
         arg = node.arguments.arguments.first
         obj = node.receiver
-        if node.name == :cover?
+        if %i[cover? include? member?].include?(node.name)
           obj = single(obj.body) if Prism::ParenthesesNode === obj
           return membership(number(arg),obj)
         end

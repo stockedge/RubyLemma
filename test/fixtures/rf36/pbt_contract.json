@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "property": "rf36_tenant_leave_policy_decision",
+  "target": {
+    "require": "./neutral_policy",
+    "module": "Rf36NeutralPolicy",
+    "method": "approve?"
+  },
+  "seed": 36,
+  "trials": 4096,
+  "min_tested": 1800,
+  "arguments": [
+    { "name": "role", "type": "enum", "values": ["manager", "member"] },
+    { "name": "actor_tenant", "type": "enum", "values": ["tenant-a", "tenant-b"] },
+    { "name": "request_tenant", "type": "enum", "values": ["tenant-a", "tenant-b"] },
+    { "name": "actor_id", "type": "integer", "min": 1, "max": 2 },
+    { "name": "requester_id", "type": "integer", "min": 1, "max": 2 },
+    { "name": "total", "type": "integer", "min": 0, "max": 10 },
+    { "name": "used", "type": "integer", "min": 0, "max": 10 },
+    { "name": "requested", "type": "integer", "min": 1, "max": 10 }
+  ],
+  "preconditions": [
+    "args[:used] <= args[:total]"
+  ],
+  "postconditions": [
+    "result == (args[:role] == \"manager\" && args[:actor_tenant] == args[:request_tenant] && args[:actor_id] != args[:requester_id] && args[:requested] <= args[:total] - args[:used])"
+  ]
+}

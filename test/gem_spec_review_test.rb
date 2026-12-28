@@ -1,0 +1,377 @@
+# frozen_string_literal: true
+
+require "digest"
+require "fileutils"
+require "json"
+require "minitest/autorun"
+require "open3"
+require "tmpdir"
+
+class GemSpecReviewTest < Minitest::Test
+  CLI = ENV.fetch("RF33_TEST_CLI", File.expand_path("../bin/rubylemma", __dir__))
+  SAMPLE = File.expand_path("fixtures/rails_demo/neutral_rails_consumer", __dir__)
+
+  def test_japanese_and_acronym_risks_and_rails_names_reach_the_cli_plan
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "consumer")
+      FileUtils.cp_r(SAMPLE, app)
+      File.binwrite(File.join(app, "test/local_test.rb"), <<~RUBY)
+        class LocalTest < Minitest::Test
+          def test_rules
+            assert_equal true, account.別テナントの承認権限あり?
+            assert_equal 0, account.支払後の残高
+            assert_equal false, account.再試行時の競合
+            assert_equal true, DBTransaction.valid?
+            assert_equal true, APIClient.ready?
+            assert_equal true, clock.ready?
+            assert_equal true, actor.authorized?
+            assert_equal true, job.idempotent?
+            assert_equal 0, account.balances.sum
+            assert_equal true, row.foreign_key?
+            assert_equal ActiveRecord::RecordNotUnique, failure.class
+            assert_equal ActiveRecord::StaleObjectError, stale.class
+            assert_equal true, clock.staleness_key?
+            assert_equal true, account.unauthorized?
+            assert_equal true, items.unique_index?
+            assert_equal true, order.state_machine.ready?
+            assert_equal true, device.foreign_keyboard?
+            assert_equal true, unique.index?
+            assert_equal true, items.stale_object_errors?
+          end
+        end
+      RUBY
+      _, err, status = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, "review", chdir: dir)
+      assert_equal 1, status.exitstatus, err
+      registry = JSON.parse(File.binread(File.join(dir, "review/registry.json")))
+      plan = JSON.parse(File.binread(File.join(dir, "review/stages/verification-plan.json")))
+      rows = registry.fetch("properties").select { |r| r.dig("source", "path") == "test/local_test.rb" }
+      assert_equal 19, rows.size
+      {
+        "権限" => [%w[approval authorization isolation], %w[model_check normal_test pbt theorem]],
+        "残高" => [%w[computation], %w[normal_test pbt theorem]],
+        "再試行" => [%w[concurrency synchronization], %w[model_check normal_test]],
+        "DBTransaction" => [%w[crud isolation], %w[differential model_check normal_test]],
+        "APIClient" => [%w[dependency_boundary], %w[contract_test differential normal_test]],
+        "clock.ready" => [[], %w[normal_test]],
+        "actor.authorized" => [%w[authorization], %w[model_check normal_test pbt theorem]],
+        "job.idempotent" => [%w[synchronization], %w[model_check normal_test]],
+        "balances" => [%w[computation], %w[normal_test pbt theorem]],
+        "foreign_key" => [%w[crud], %w[differential normal_test]],
+        "RecordNotUnique" => [%w[crud], %w[differential normal_test]],
+        "StaleObjectError" => [%w[concurrency], %w[model_check normal_test]],
+        "staleness_key" => [[], %w[normal_test]],
+        "unauthorized" => [%w[authorization], %w[model_check normal_test pbt theorem]],
+        "unique_index" => [%w[crud], %w[differential normal_test]],
+        "state_machine" => [%w[approval], %w[model_check normal_test pbt]],
+        "foreign_keyboard" => [[], %w[normal_test]],
+        "unique.index" => [[], %w[normal_test]],
+        "stale_object_errors" => [[], %w[normal_test]]
+      }.each do |term, (dimensions, methods)|
+        row = rows.find { |r| r.fetch("description").include?(term) }
+        assert_equal dimensions, row.fetch("risk_terms").keys.sort, term
+        dimensions.each { |key| assert_equal "high", row.fetch("risks").fetch(key) }
+        assert_includes row.fetch("risk_terms").values.flatten, term if term.match?(/\p{Han}/)
+        assert_equal "pending", row.fetch("risk_review")
+        assert_equal ["not_run"], row.fetch("methods").values.uniq
+        property = plan.dig("plan", "properties").find { |r| r.fetch("id") == row.fetch("id") }
+        assert_equal methods, property.fetch("required_methods").sort, term
+      end
+
+      registry.fetch("properties").each do |row|
+        row["risk_reason"] = "Reviewed local rules"
+        row["risk_assumptions"] = []
+      end
+      rows.find { |r| r.fetch("description").include?("残高") }["risks"]["computation"] = "low"
+      baseline = File.join(dir, "lowered.json")
+      File.binwrite(baseline, JSON.generate(registry))
+      _, err, status = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, "lowered",
+                                      "--risk-baseline", baseline, Digest::SHA256.file(baseline).hexdigest, chdir: dir)
+      assert_equal 2, status.exitstatus, err
+      assert_includes err, "lowered computation risk"
+      refute File.exist?(File.join(dir, "lowered/registry.json"))
+    end
+  end
+
+  def test_review_rejects_duplicate_or_unmatched_property_links
+    require File.expand_path("../lib/rails_formal/spec_review", File.dirname(CLI))
+
+    rows = [{ "id" => "first" }, { "id" => "second" }]
+    valid = { "properties" => rows }
+    [[rows.first, rows.first], rows.reverse + [rows.first], [rows.first], rows + [{ "id" => "extra" }]].each do |items|
+      invalid = { "properties" => items }
+      [[invalid, valid], [valid, invalid]].each do |registry, plan|
+        assert_raises(RailsFormal::Workflow::ManifestError) do
+          RailsFormal::SpecReview.review_expectations(rows, registry, { "plan" => plan })
+        end
+      end
+    end
+  end
+
+  def test_inspect_rules_keeps_static_edges_and_locked_gems_separate
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "consumer")
+      FileUtils.cp_r(SAMPLE, app)
+      File.write(File.join(app, "app/models/sentinel.rb"), "raise 'do not run the target'\n")
+      before = snapshot(app)
+      inspect = lambda do
+        out, err, status = Open3.capture3(RbConfig.ruby, CLI, "inspect-rules", app, chdir: dir)
+        assert_equal 1, status.exitstatus, err
+        JSON.parse(out)
+      end
+      report = inspect.call
+      assert_equal "not_run", report.fetch("execution")
+      assert_equal false, report.fetch("normative_approved")
+      assert_equal "pending_review", report.fetch("status")
+      extraction = report.fetch("extraction")
+      assert_equal "complete_with_unconfirmed", extraction.dig("reuse", "business_rule_inventory", "status")
+      assert extraction.fetch("extracted_rules").any? { |rule| rule["id"] && rule.dig("source", "line") }
+      graph = extraction.fetch("dependency_graph")
+      assert graph.fetch("edges").any? { |edge| edge["kind"] == "policy_delegation" }
+      assert graph.key?("unresolved_edges")
+      lock = report.fetch("lockfiles").fetch(0)
+      assert_equal "Gemfile.lock", lock.fetch("path")
+      assert_equal Digest::SHA256.file(File.join(app, "Gemfile.lock")).hexdigest, lock.fetch("sha256")
+      assert_includes lock.fetch("gems"), { "name" => "actioncable", "version" => "8.0.5.2", "line" => 4 }
+      refute lock.fetch("gems").any? { |gem| gem["version"].start_with?("=") }
+      assert_equal before, snapshot(app)
+      File.write(File.join(app, "Gemfile.lock"), "GEM\n  specs:\n    ok (1.2.3)\n    broken (\n")
+      broken = inspect.call
+      assert_equal "unresolved", broken.fetch("lockfiles").first.fetch("status")
+      assert_equal "incomplete", broken.fetch("status")
+      assert_empty broken.fetch("lockfiles").first.fetch("gems")
+      File.unlink(File.join(app, "Gemfile.lock"))
+      missing = inspect.call
+      assert_empty missing.fetch("lockfiles")
+      assert_equal "incomplete", missing.fetch("status")
+    end
+  end
+
+  def test_review_external_app_without_execution
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "sample app")
+      FileUtils.cp_r(SAMPLE, app)
+      assert system("git", "init", "-q", app)
+      File.write(File.join(app, "app/models/sentinel.rb"), "raise 'never load this model'\n")
+      assert system("git", "add", ".", chdir: app, err: File::NULL)
+      assert system("git", "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+                    "commit", "--no-gpg-sign", "-qm", "fixture", chdir: app)
+      before = snapshot(app)
+      out, err, status = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, "review", chdir: dir)
+      assert_equal 1, status.exitstatus, err
+      summary = JSON.parse(out)
+      assert_equal "pending_review", summary.fetch("status")
+      review = JSON.parse(File.read(File.join(dir, "review/review.json")))
+      assert_equal false, review.fetch("normative_approved")
+      assert_equal "not_run", review.fetch("execution")
+      assert_equal 14, review.fetch("expectations").size
+      assert_equal 4, review.fetch("expectations").count { |r| r["semantic_status"] == "unsupported" }
+      row = review.fetch("expectations").find { |r| r["actual"] == "ApprovalPolicy.can_approve?(manager, pending)" }
+      assert_equal "true", row.fetch("expected")
+      assert_equal "test/approval_test.rb", row.dig("source", "path")
+      assert_equal ["app/policies/approval_policy.rb"], row.fetch("possible_definitions").map { |s| s["path"] }
+      assert_equal Digest::SHA256.file(File.join(dir, "review/review.json")).hexdigest, summary.fetch("review_sha256")
+      assert_equal "gaps", summary.fetch("plan_status")
+      assert_equal 1, summary.fetch("strict_exit_code")
+      workspace = File.join(dir, "review")
+      registry_path = File.join(workspace, "registry.json")
+      registry = JSON.parse(File.read(registry_path))
+      plan = JSON.parse(File.read(File.join(workspace, "stages/verification-plan.json")))
+      manifest = JSON.parse(File.read(File.join(workspace, "manifest.json")))
+      assert_equal manifest.fetch("manifest_checksum"), review.fetch("manifest_checksum")
+      assert_equal "pending_approval", plan.fetch("approval_status")
+      assert_empty plan.fetch("proved_specifications")
+      assert_equal Digest::SHA256.file(registry_path).hexdigest, plan.fetch("registry_sha256")
+      assert_equal manifest.dig("stages", "evidence", "output_sha256"), plan.fetch("evidence_sha256")
+      assert_equal review.fetch("expectations").map { |e| e.fetch("id") },
+                   registry.fetch("properties").map { |e| e.fetch("id") }
+      assert_equal 4, registry.fetch("properties").count { |e| e["semantic_status"] == "unsupported" }
+      property = plan.dig("plan", "properties").find { |e| e["id"] == row["id"] }
+      review.fetch("expectations").each do |expectation|
+        item = expectation.fetch("verification")
+        planned = plan.dig("plan", "properties").find { |entry| entry["id"] == expectation["id"] }
+        %w[required_methods missing_or_incomplete missing_required_risk_dimensions risks out_of_scope].each do |key|
+          assert_equal planned.fetch(key), item.fetch(key)
+        end
+        assert_equal "pending", item.fetch("risk_review")
+        assert_equal planned.fetch("required_methods").sort, item.fetch("method_reasons").keys.sort
+        assert_equal ["always_required"], item.dig("method_reasons", "normal_test")
+        refute item.key?("risk_reason")
+      end
+      assert_includes row.dig("verification", "method_reasons", "theorem"), "authorization"
+      refute_includes row.dig("verification", "method_reasons", "theorem"), "approval"
+      assert_equal "high", property.dig("risks", "authorization")
+      assert_includes property.fetch("required_methods"), "theorem"
+      assert_includes property.fetch("required_methods"), "model_check"
+      assert_equal ["not_run"], property.fetch("methods").values.uniq
+      assert_equal 1, plan.dig("plan", "ci", "strict_exit_code")
+      output, error, planned = Open3.capture3(RbConfig.ruby, CLI, "plan", registry_path, chdir: app)
+      assert_equal 1, planned.exitstatus, error
+      assert_equal plan.dig("plan", "method_totals"), JSON.parse(output).fetch("method_totals")
+      assert_equal before, snapshot(app)
+      _, _, again = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, "review", chdir: dir)
+      assert_equal 2, again.exitstatus
+      _, _, inside = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, File.join(app, "out"), chdir: dir)
+      assert_equal 3, inside.exitstatus
+      assert_equal before, snapshot(app)
+    end
+  end
+
+  def test_no_expectations_and_unborn_git_history_do_not_become_success
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "empty")
+      FileUtils.mkdir_p(File.join(app, "app/models"))
+      File.write(File.join(app, "app/models/minimal.rb"), "class Minimal; end\n")
+      assert system("git", "init", "-q", app)
+      _, err, status = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, "unborn", chdir: dir)
+      assert_equal 2, status.exitstatus
+      assert_includes err, "HEAD"
+      refute File.exist?(File.join(dir, "unborn"))
+      assert system("git", "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+                    "commit", "--allow-empty", "--no-gpg-sign", "-qm", "fixture", chdir: app)
+      out, err, status = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, "review", chdir: dir)
+      assert_equal 1, status.exitstatus, err
+      assert_equal "incomplete", JSON.parse(out).fetch("status")
+      assert_equal 0, JSON.parse(out).fetch("expectations")
+      plan = JSON.parse(File.read(File.join(dir, "review/stages/verification-plan.json")))
+      assert_equal "blocked", plan.fetch("status")
+      assert_equal "blocked", JSON.parse(out).fetch("plan_status")
+      assert_nil plan.fetch("plan")
+    end
+  end
+
+  def test_pinned_risk_baseline_adds_obligations_without_importing_success
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "app")
+      FileUtils.cp_r(SAMPLE, app)
+      _, error, code = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, "first", chdir: dir)
+      assert_equal 1, code.exitstatus, error
+      baseline = JSON.parse(File.read(File.join(dir, "first/registry.json")))
+      baseline.fetch("properties").each do |row|
+        row["risk_reason"] = "Operations may touch an external ledger"
+        row["risk_assumptions"] = ["The ledger runs outside the transaction"]
+        row["risks"]["dependency_boundary"] = "high"
+        row["methods"].transform_values! { "passed" }
+        row["candidate_status"] = "approved"
+      end
+      path = File.join(dir, "baseline.json")
+      File.write(path, JSON.generate(baseline))
+      digest = Digest::SHA256.file(path).hexdigest
+      run = lambda do |output|
+        Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, output, "--risk-baseline", path, digest, chdir: dir)
+      end
+      out, error, code = run.call("second")
+      assert_equal 1, code.exitstatus, error
+      assert_equal digest, JSON.parse(out).fetch("risk_baseline_sha256")
+      registry = JSON.parse(File.read(File.join(dir, "second/registry.json")))
+      assert_equal digest, registry.fetch("risk_baseline_sha256")
+      row = registry.fetch("properties").first
+      assert_equal "descriptive_unapproved", row.fetch("candidate_status")
+      assert_equal ["not_run"], row.fetch("methods").values.uniq
+      assert_equal "pending", row.fetch("risk_review")
+      assert_equal baseline["properties"][0]["risk_reason"], row.fetch("risk_reason")
+      plan = JSON.parse(File.read(File.join(dir, "second/stages/verification-plan.json")))
+      assert_equal "pending_approval", plan.fetch("approval_status")
+      assert_equal 1, plan.dig("plan", "ci", "strict_exit_code")
+      assert plan.dig("plan", "properties").all? { |p| p.fetch("required_methods").include?("contract_test") }
+      review = JSON.parse(File.binread(File.join(dir, "second/review.json")))
+      assert_equal digest, review.fetch("risk_baseline_sha256")
+      item = review.fetch("expectations").find { |entry| entry["id"] == row["id"] }.fetch("verification")
+      assert_equal row.fetch("risk_assumptions"), item.fetch("risk_assumptions")
+      assert_equal row.fetch("risk_reason"), item.fetch("risk_reason")
+      assert_equal ["dependency_boundary"], item.fetch("method_reasons").fetch("contract_test")
+      assert_includes item.fetch("missing_or_incomplete"), "contract_test"
+      assert_equal "pending", item.fetch("risk_review")
+      File.write(path, JSON.generate(baseline) + "\n")
+      _, error, code = run.call("stale")
+      assert_equal 2, code.exitstatus
+      assert_includes error, "digest"
+      refute File.exist?(File.join(dir, "stale"))
+    end
+  end
+
+  def test_same_commit_implementation_changes_invalidate_review_even_outside_extracted_categories
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "consumer")
+      FileUtils.cp_r(SAMPLE, app)
+      assert system("git", "init", "-q", app)
+      assert system("git", "add", ".", chdir: app, err: File::NULL)
+      assert system("git", "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+                    "commit", "--no-gpg-sign", "-qm", "original", chdir: app)
+      _, err, status = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, "initial", chdir: dir)
+      assert_equal 1, status.exitstatus, err
+      baseline = JSON.parse(File.read(File.join(dir, "initial/registry.json")))
+      baseline.fetch("properties").each do |row|
+        row["risk_reason"] = "Review tenant access"
+        row["risk_assumptions"] = []
+      end
+      reviewed = File.join(dir, "reviewed.json")
+      File.binwrite(reviewed, JSON.generate(baseline))
+      digest = Digest::SHA256.file(reviewed).hexdigest
+      failures = []
+      %w[app/policies/approval_policy.rb app/verified/approval_authorization.rb].each_with_index do |path, i|
+        file = File.join(app, path)
+        original = File.binread(file)
+        changed = original.sub("actor.tenant_key == request.tenant_key", "actor.tenant_key != request.tenant_key")
+        refute_equal original, changed
+        File.binwrite(file, changed)
+        _, err, status = Open3.capture3(RbConfig.ruby, CLI, "inspect-specs", app, "changed#{i}",
+                                        "--risk-baseline", reviewed, digest, chdir: dir)
+        File.binwrite(file, original)
+        failures << [path, status.exitstatus, err] unless status.exitstatus == 2 && err.include?("risk baseline inputs")
+      end
+      assert_empty failures
+      2.times { |i| refute File.exist?(File.join(dir, "changed#{i}", "registry.json")) }
+    end
+  end
+
+  def test_missing_lowered_unknown_or_stale_risk_declarations_are_rejected
+    require File.expand_path("../lib/rails_formal/spec_review", File.dirname(CLI))
+    review = RailsFormal::SpecReview
+    row = { "id" => "test", "source" => { "path" => "test/retry_test.rb", "sha256" => "a" * 64 },
+            "statement" => "assert_equal balance, TenantPolicy.transition(transaction)",
+            "semantic_status" => "unknown" }
+    registry = review.registry([row], { "candidates" => [], "commit" => "v1", "evidence_sha256" => "b" * 64 })
+    registry["risk_inputs_sha256"] = "d" * 64
+    expected = %w[approval authorization computation crud isolation synchronization]
+    assert_equal expected, registry.dig("properties", 0, "risks").keys.sort
+    mutations = [
+      ->(doc, _) { doc["commit"] = "other" },
+      ->(doc, _) { doc.delete("risk_inputs_sha256") },
+      ->(doc, _) { doc["evidence_sha256"] = "e" * 64 },
+      ->(doc, _) { doc["properties"].clear },
+      ->(doc, prop) { doc["properties"] << prop.dup },
+      ->(doc, prop) { doc["properties"] << prop.merge("id" => "other") },
+      ->(_, prop) { prop["source"]["sha256"] = "c" * 64 },
+      ->(_, prop) { prop["description"] = "other" },
+      ->(_, prop) { prop["risks"].delete("isolation") },
+      ->(_, prop) { prop["risks"]["authorization"] = "low" },
+      ->(_, prop) { prop["risks"]["crud"] = "unknown" },
+      ->(_, prop) { prop["risks"]["unrecognized"] = "high" },
+      ->(_, prop) { prop["risk_reason"] = " " },
+      ->(_, prop) { prop.delete("risk_assumptions") }
+    ]
+    mutations.each_with_index do |mutate, index|
+      doc = JSON.parse(JSON.generate(registry))
+      prop = doc.fetch("properties").first
+      prop.merge!("risk_reason" => "Tenant authorization", "risk_assumptions" => [])
+      mutate.call(doc, prop)
+      assert_raises(ArgumentError, "mutation #{index}") do
+        review.apply_baseline(JSON.parse(JSON.generate(registry)), doc, "f" * 64)
+      end
+    end
+    Dir.mktmpdir do |dir|
+      file = File.join(dir, "duplicate.json")
+      raw = JSON.generate(registry).sub('"crud":"high"', '"crud":"low","crud":"high"')
+      assert_includes raw, '"crud":"low","crud":"high"'
+      File.binwrite(file, raw)
+      assert_raises(ArgumentError, JSON::ParserError) { review.load_baseline(file, Digest::SHA256.hexdigest(raw)) }
+    end
+  end
+
+  def snapshot(root)
+    Dir.glob("**/*", base: root).sort.filter_map do |path|
+      file = File.join(root, path)
+      [path, Digest::SHA256.file(file).hexdigest] if File.file?(file)
+    end
+  end
+end

@@ -443,7 +443,7 @@ class AssuranceSyncTest < Minitest::Test
     bad = deep_dup(snapshot)
     bad["repository"] = "other/repository"
     error = assert_raises(S::InvalidSnapshot) { S.validate_snapshot!(bad, now: now) }
-    assert_match(/expected stockedge\/lean-ruby-transpiler/, error.message)
+    assert_match(/expected stockedge\/RubyLemma-private/, error.message)
   end
 
   def test_repository_id_mismatch_is_rejected
@@ -793,7 +793,7 @@ class AssuranceSyncTest < Minitest::Test
     )
     assert_equal 1, status.exitstatus
     assert_includes stderr, "issue #25 blocking dependency #22"
-    assert_match(/offline snapshot scope=stockedge\/lean-ruby-transpiler/, stdout)
+    assert_match(/offline snapshot scope=stockedge\/RubyLemma-private/, stdout)
     assert_match(/records=67/, stdout)
     assert_match(/criteria=645/, stdout)
     assert_match(/close_allowed=false/, stdout)

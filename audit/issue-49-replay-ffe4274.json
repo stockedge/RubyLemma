@@ -1,0 +1,167 @@
+{
+  "commit": "ffe427449fb77e9917f76e06c81c040dd2cf347e",
+  "input": "test/proof_composition_test.rb",
+  "input_sha256": "58b7477088e7f87658e00e637ad21bb9cb99dae8784ba10fe97e82de0d8e4ed1",
+  "dependencies": {
+    "lib/rails_formal/architecture.rb": "178687ff0da403f7f1b2f4e62f18b0415c18e3fb65e7b36a74a7f1e320d51851",
+    "lib/rails_formal/proof_composition.rb": "aed018057500cff552895d13b005aeecc06eca9dc0b61b1113b88bbcf3c3e569",
+    "lib/rails_formal/stable_digest.rb": "4770d9c405ac9263d3cb05a2bcba034afa73cb2e9a62a0c41dd95eb2bed0aaf4"
+  },
+  "started_at": "2026-12-13T12:43:25Z",
+  "finished_at": "2026-12-13T12:44:08Z",
+  "result": "passed",
+  "exit_code": 0,
+  "structured_result": {
+    "status": "passed",
+    "runs": 20,
+    "assertions": 273,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "minitest_summary"
+  },
+  "tool_versions": {
+    "ruby": "3.4.13",
+    "lean": "4.36.0",
+    "quint": "0.35.0",
+    "z3": "5.1.0",
+    "kani": "0.68.0",
+    "cbmc": "6.11.0"
+  },
+  "dirty_worktree": false,
+  "inputs_unchanged": true,
+  "stdout_sha256": "706c43827f89fc1c9f597babe9deb77c4c51fe1046100c0cc7d83c27ed1d3953",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "provenance": "Unsigned local execution with a disposable PostgreSQL cluster via TransactionMatrix.with_cluster",
+  "command": "ruby -w test/proof_composition_test.rb",
+  "mutation_command": "ruby scripts/check_issue49_mutations.rb",
+  "mutation_script_sha256": "2e5c3b7d3bfd05e8775bca1a1998246ec46a7853179c66e56116fcdfc561d76b",
+  "mutations": {
+    "test": "test_r3_negative_dual_reports_are_rejected",
+    "validator": "lib/rails_formal/proof_composition.rb",
+    "ruby": "3.4.13",
+    "baseline_exit": 0,
+    "killed": [
+      {
+        "mutation": "ignore_theorem_links",
+        "failed_assertion": "unlinked theorem",
+        "exit_status": 1
+      },
+      {
+        "mutation": "ignore_reported_command",
+        "failed_assertion": "unrelated command",
+        "exit_status": 1
+      },
+      {
+        "mutation": "ignore_runtime_summary",
+        "failed_assertion": "fabricated count",
+        "exit_status": 1
+      }
+    ]
+  },
+  "live_gate": {
+    "number": 49,
+    "state": "CLOSED",
+    "ledger_status": "resolved",
+    "eligible": false,
+    "close_allowed": false,
+    "mode": "live",
+    "criteria": [
+      {
+        "id": "49.C1",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.C2",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.C3",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.C4",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.R1",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.R2",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.R3",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.R4",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.R5",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.G1",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.G2",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.G3",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.G4",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      },
+      {
+        "id": "49.G5",
+        "status": "tested",
+        "ok": true,
+        "reason": "criterion completed as tested"
+      }
+    ],
+    "blockers": [
+      "GitHub issue #49 is already CLOSED",
+      "issue 49: evidence digest is stale: test/proof_composition_test.rb"
+    ],
+    "freshness": {
+      "captured_at": "2026-12-13T12:45:02Z",
+      "age_hours": 0.01,
+      "max_age_hours": 168.0
+    },
+    "snapshot_sha256": "ca2193911feda68984598896a5217abdf233d920e075b4fc0715e5776a2d851c",
+    "evaluated_at": "2026-12-13T12:45:48Z"
+  }
+}

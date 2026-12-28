@@ -190,10 +190,12 @@ class Gap211PbtTest < Minitest::Test
     assert_equal "passed", rspec_syntax.fetch("status"), rspec_syntax.inspect
     assert_equal 0, rspec_syntax.fetch("exit_code")
     rspec_buggy = evaluated.fetch("rspec_buggy")
-    assert_includes %w[failed syntax_verified], rspec_buggy.fetch("status")
-    if rspec_buggy["rspec_available"] && rspec_buggy["status"] != "syntax_verified"
-      assert_equal "failed", rspec_buggy.fetch("status")
-    end
+    assert_equal "failed", rspec_buggy.fetch("status"), rspec_buggy.inspect
+    assert_equal 1, rspec_buggy.fetch("exit_code")
+    assert_equal true, rspec_buggy.fetch("subprocess_executed")
+    assert_equal evaluated.fetch("rspec_source_sha256"), rspec_buggy.fetch("rspec_source_sha256")
+    assert_operator rspec_buggy.fetch("pid"), :>, 0
+    assert_includes rspec_buggy.fetch("failure_signature").to_s, "property violation"
   end
 
   def test_pbt7_c3_fresh_subprocess_replay_10_of_10_and_flaky_clock_isolation
@@ -251,6 +253,456 @@ class Gap211PbtTest < Minitest::Test
     assert_equal 10, clock.fetch("runs").length
     assert_includes clock.fetch("outcome_counts").keys, "failed"
     assert_includes clock.fetch("outcome_counts").keys, "passed"
+  end
+
+  def rspec_binding_fixture
+    regression = self.class.regression_result
+    {
+      "stable" => V.deep_copy(regression.fetch("replay").fetch("stable")),
+      "digest" => regression.dig("generated_regression", "rspec_source_sha256"),
+      "property" => regression.dig("counterexample", "property")
+    }
+  end
+
+  def validate_rspec_binding(stable, digest, property)
+    V.validate_rspec_replay_binding(
+      stable,
+      expected_rspec_source_sha256: digest,
+      expected_property: property,
+      expected_replay_count: 10
+    )
+  end
+
+  def generic_replay_run(index, overrides = {})
+    {
+      "index" => index,
+      "fresh_process" => true,
+      "pid" => 20_000 + index,
+      "exit_code" => 1,
+      "timed_out" => false,
+      "outcome" => "failed",
+      "signature" => "property violation gap211: expected used 0 but got 1",
+      "property_violation" => true,
+      "stdout_sha256" => "a" * 64,
+      "stderr_sha256" => "b" * 64,
+      "subprocess_executed" => true
+    }.merge(overrides)
+  end
+
+  def test_pbt7_c3_rspec_digest_is_bound_to_10_distinct_real_subprocess_records
+    regression = self.class.regression_result
+    assert_equal "verified", regression.fetch("status"), regression.inspect
+    assert_equal true, regression.dig("checks", "rspec_replay_digest_bound")
+
+    counterexample = regression.fetch("counterexample")
+    digest = regression.dig("generated_regression", "rspec_source_sha256")
+    property = counterexample.fetch("property")
+    assert_match(/\A[0-9a-f]{64}\z/, digest)
+    assert_equal V::REGRESSION_PROPERTY, property
+
+    stable = regression.dig("replay", "stable")
+    assert_equal "reproduced", stable.fetch("status"), stable.inspect
+    assert_equal "rspec", stable.fetch("format")
+    assert_equal digest, stable.fetch("rspec_source_sha256")
+    assert_equal property, stable.fetch("property")
+    assert_equal true, stable.fetch("subprocess_executed")
+    assert_equal 10, stable.fetch("runs").length
+
+    runs = stable.fetch("runs")
+    run_ids = runs.map { |run| run.fetch("run_id") }
+    assert_equal 10, run_ids.uniq.length
+    run_ids.each do |run_id|
+      assert_kind_of String, run_id
+      refute_empty run_id.strip
+    end
+    runs.each do |run|
+      assert_equal digest, run.fetch("rspec_source_sha256")
+      assert_equal property, run.fetch("property")
+      assert_equal true, run.fetch("subprocess_executed")
+      assert_equal true, run.fetch("fresh_process")
+      assert_kind_of Integer, run.fetch("pid")
+      assert_operator run.fetch("pid"), :>, 0
+      command = run.fetch("command")
+      assert_kind_of Array, command
+      refute_empty command
+      assert_equal 1, run.fetch("exit_code")
+      assert_equal "failed", run.fetch("outcome")
+      assert_includes run.fetch("signature").to_s, "property violation"
+      assert_equal true, run.fetch("property_violation")
+      assert_match(/\A[0-9a-f]{64}\z/, run.fetch("stdout_sha256"))
+      assert_match(/\A[0-9a-f]{64}\z/, run.fetch("stderr_sha256"))
+    end
+
+    validation = validate_rspec_binding(stable, digest, property)
+    assert_equal true, validation.fetch("valid"), validation.inspect
+    assert_equal "valid", validation.fetch("status")
+    assert_empty validation.fetch("errors")
+    assert_equal 10, validation.fetch("run_count")
+    assert_equal 10, validation.fetch("distinct_run_id_count")
+    assert_equal digest, validation.fetch("expected_rspec_source_sha256")
+    assert_equal property, validation.fetch("expected_property")
+  end
+
+  def test_pbt7_c3_rspec_binding_rejects_duplicate_run_ids_and_fewer_than_10_runs
+    fixture = rspec_binding_fixture
+    stable = fixture.fetch("stable")
+    digest = fixture.fetch("digest")
+    property = fixture.fetch("property")
+
+    duplicate_runs = V.deep_copy(stable.fetch("runs"))
+    duplicate_runs[1]["run_id"] = duplicate_runs[0]["run_id"]
+    duplicate = validate_rspec_binding(stable.merge("runs" => duplicate_runs), digest, property)
+    assert_equal false, duplicate.fetch("valid"), duplicate.inspect
+    assert_equal "rejected", duplicate.fetch("status")
+    assert duplicate.fetch("errors").any? { |error| error.include?("duplicate_run_id") },
+           duplicate.fetch("errors").inspect
+    assert_equal 9, duplicate.fetch("distinct_run_id_count")
+    classified = V.classify_replay(
+      duplicate_runs, replay_count: 10, format: :rspec,
+      rspec_source_sha256: digest, property: property
+    )
+    assert_equal "rejected", classified.fetch("status")
+    assert_equal false, classified.dig("rspec_binding", "valid")
+
+    nine_runs = V.deep_copy(stable.fetch("runs")).first(9)
+    fewer = validate_rspec_binding(stable.merge("runs" => nine_runs), digest, property)
+    assert_equal false, fewer.fetch("valid"), fewer.inspect
+    assert_equal "rejected", fewer.fetch("status")
+    assert_equal 9, fewer.fetch("run_count")
+    assert_equal 9, fewer.fetch("distinct_run_id_count")
+    assert fewer.fetch("errors").any? { |error| error.include?("run_count_mismatch") },
+           fewer.fetch("errors").inspect
+    assert fewer.fetch("errors").any? { |error| error.include?("distinct_run_id_count_mismatch") },
+           fewer.fetch("errors").inspect
+  end
+
+  def test_pbt7_c3_rspec_binding_rejects_property_mismatch
+    fixture = rspec_binding_fixture
+    stable = fixture.fetch("stable")
+    digest = fixture.fetch("digest")
+    property = fixture.fetch("property")
+
+    different_runs = V.deep_copy(stable.fetch("runs"))
+    different_runs[5]["property"] = "different_property"
+    mismatch = validate_rspec_binding(stable.merge("runs" => different_runs), digest, property)
+    assert_equal false, mismatch.fetch("valid"), mismatch.inspect
+    assert_equal "rejected", mismatch.fetch("status")
+    assert mismatch.fetch("errors").any? { |error| error.include?("run_5_property_mismatch") },
+           mismatch.fetch("errors").inspect
+
+    expected_mismatch = validate_rspec_binding(stable, digest, "other_expected_property")
+    assert_equal false, expected_mismatch.fetch("valid"), expected_mismatch.inspect
+    assert expected_mismatch.fetch("errors").any? { |error| error.include?("property_mismatch") },
+           expected_mismatch.fetch("errors").inspect
+  end
+
+  def test_pbt7_c3_rspec_binding_rejects_legacy_success_without_subprocess_execution
+    fixture = rspec_binding_fixture
+    stable = fixture.fetch("stable")
+    digest = fixture.fetch("digest")
+    property = fixture.fetch("property")
+
+    legacy = stable.merge("status" => "syntax_verified", "subprocess_executed" => false)
+    legacy_result = validate_rspec_binding(legacy, digest, property)
+    assert_equal false, legacy_result.fetch("valid"), legacy_result.inspect
+    assert_equal "rejected", legacy_result.fetch("status")
+    assert legacy_result.fetch("errors").any? { |error| error.include?("legacy_syntax_verified") },
+           legacy_result.fetch("errors").inspect
+    assert legacy_result.fetch("errors").any? { |error| error.include?("replay_subprocess_not_executed") },
+           legacy_result.fetch("errors").inspect
+
+    not_executed = V.deep_copy(stable)
+    not_executed["runs"][0]["subprocess_executed"] = false
+    not_executed_result = validate_rspec_binding(not_executed, digest, property)
+    assert_equal false, not_executed_result.fetch("valid"), not_executed_result.inspect
+    assert not_executed_result.fetch("errors").any? { |error| error.include?("run_0_subprocess_not_executed") },
+           not_executed_result.fetch("errors").inspect
+
+    missing_executed = V.deep_copy(stable)
+    missing_executed["runs"][1].delete("subprocess_executed")
+    missing_executed_result = validate_rspec_binding(missing_executed, digest, property)
+    assert_equal false, missing_executed_result.fetch("valid"), missing_executed_result.inspect
+    assert missing_executed_result.fetch("errors").any? { |error| error.include?("run_1_subprocess_not_executed") },
+           missing_executed_result.fetch("errors").inspect
+
+    zero_pid = V.deep_copy(stable)
+    zero_pid["runs"][0]["pid"] = 0
+    zero_pid_result = validate_rspec_binding(zero_pid, digest, property)
+    assert_equal false, zero_pid_result.fetch("valid"), zero_pid_result.inspect
+    assert zero_pid_result.fetch("errors").any? { |error| error.include?("run_0_invalid_pid") },
+           zero_pid_result.fetch("errors").inspect
+
+    missing_pid = V.deep_copy(stable)
+    missing_pid["runs"][1].delete("pid")
+    missing_pid_result = validate_rspec_binding(missing_pid, digest, property)
+    assert_equal false, missing_pid_result.fetch("valid"), missing_pid_result.inspect
+    assert missing_pid_result.fetch("errors").any? { |error| error.include?("run_1_invalid_pid") },
+           missing_pid_result.fetch("errors").inspect
+
+    stale_process = V.deep_copy(stable)
+    stale_process["runs"][0]["fresh_process"] = false
+    stale_process_result = validate_rspec_binding(stale_process, digest, property)
+    assert_equal false, stale_process_result.fetch("valid"), stale_process_result.inspect
+    assert stale_process_result.fetch("errors").any? { |error| error.include?("run_0_not_fresh_process") },
+           stale_process_result.fetch("errors").inspect
+  end
+
+  def test_pbt7_c3_rspec_binding_rejects_missing_or_tampered_rspec_source_sha256
+    fixture = rspec_binding_fixture
+    stable = fixture.fetch("stable")
+    digest = fixture.fetch("digest")
+    property = fixture.fetch("property")
+
+    tampered = V.deep_copy(stable)
+    tampered["runs"][0]["rspec_source_sha256"] = "0" * 64
+    tampered_result = validate_rspec_binding(tampered, digest, property)
+    assert_equal false, tampered_result.fetch("valid"), tampered_result.inspect
+    assert_equal "rejected", tampered_result.fetch("status")
+    assert tampered_result.fetch("errors").any? { |error| error.include?("run_0_rspec_source_sha256_mismatch") },
+           tampered_result.fetch("errors").inspect
+
+    missing = V.deep_copy(stable)
+    missing["runs"][1].delete("rspec_source_sha256")
+    missing_result = validate_rspec_binding(missing, digest, property)
+    assert_equal false, missing_result.fetch("valid"), missing_result.inspect
+    assert missing_result.fetch("errors").any? { |error| error.include?("run_1_missing_rspec_source_sha256") },
+           missing_result.fetch("errors").inspect
+
+    wrong_expected = validate_rspec_binding(stable, "f" * 64, property)
+    assert_equal false, wrong_expected.fetch("valid"), wrong_expected.inspect
+    assert wrong_expected.fetch("errors").any? { |error| error.include?("rspec_source_sha256_mismatch") },
+           wrong_expected.fetch("errors").inspect
+
+    top_level = V.deep_copy(stable)
+    top_level["rspec_source_sha256"] = "e" * 64
+    top_level_result = validate_rspec_binding(top_level, digest, property)
+    assert_equal false, top_level_result.fetch("valid"), top_level_result.inspect
+    assert top_level_result.fetch("errors").any? { |error| error.include?("replay_rspec_source_sha256_mismatch") },
+           top_level_result.fetch("errors").inspect
+  end
+
+  def test_pbt7_c3_review_fix_rejects_explicit_replay_count_below_minimum
+    fixture = rspec_binding_fixture
+    stable = fixture.fetch("stable")
+    digest = fixture.fetch("digest")
+    property = fixture.fetch("property")
+    assert_equal 10, V::MIN_RSPEC_REPLAY_COUNT
+
+    expected_nine = V.validate_rspec_replay_binding(
+      stable,
+      expected_rspec_source_sha256: digest,
+      expected_property: property,
+      expected_replay_count: 9
+    )
+    assert_equal false, expected_nine.fetch("valid"), expected_nine.inspect
+    assert_equal "rejected", expected_nine.fetch("status")
+    assert expected_nine.fetch("errors").any? { |error| error.include?("expected_replay_count_below_minimum") },
+           expected_nine.fetch("errors").inspect
+
+    replay_count_nine = V.validate_rspec_replay_binding(
+      stable,
+      expected_rspec_source_sha256: digest,
+      expected_property: property,
+      replay_count: 9
+    )
+    assert_equal false, replay_count_nine.fetch("valid"), replay_count_nine.inspect
+    assert_equal "rejected", replay_count_nine.fetch("status")
+    assert replay_count_nine.fetch("errors").any? { |error| error.include?("expected_replay_count_below_minimum") },
+           replay_count_nine.fetch("errors").inspect
+
+    hash_nine = validate_rspec_binding(stable.merge("replay_count" => 9), digest, property)
+    assert_equal false, hash_nine.fetch("valid"), hash_nine.inspect
+    assert_equal "rejected", hash_nine.fetch("status")
+    assert hash_nine.fetch("errors").any? { |error| error.include?("replay_count_below_minimum") },
+           hash_nine.fetch("errors").inspect
+
+    nine_runs = V.deep_copy(stable.fetch("runs")).first(9)
+    runs_nine = V.validate_rspec_replay_binding(
+      nine_runs,
+      expected_rspec_source_sha256: digest,
+      expected_property: property,
+      expected_replay_count: 10
+    )
+    assert_equal false, runs_nine.fetch("valid"), runs_nine.inspect
+    assert_equal "rejected", runs_nine.fetch("status")
+    assert runs_nine.fetch("errors").any? { |error| error.include?("run_count_below_minimum") },
+           runs_nine.fetch("errors").inspect
+    assert runs_nine.fetch("errors").any? { |error| error.include?("distinct_run_id_count_below_minimum") },
+           runs_nine.fetch("errors").inspect
+
+    classified_nine = V.classify_replay(
+      V.deep_copy(nine_runs), replay_count: 9, format: :rspec,
+      rspec_source_sha256: digest, property: property
+    )
+    assert_equal "rejected", classified_nine.fetch("status"), classified_nine.inspect
+    assert_equal false, classified_nine.dig("rspec_binding", "valid")
+    assert_equal false, classified_nine.fetch("all_same_violation")
+    assert_equal false, classified_nine.fetch("same_violation")
+    assert_equal false, classified_nine.fetch("flaky")
+    assert_nil classified_nine.fetch("isolated")
+    assert_equal false, classified_nine.fetch("fresh_process_replays")
+    assert classified_nine.fetch("rejection_reasons").any? { |reason| reason.include?("expected_replay_count_below_minimum") },
+           classified_nine.fetch("rejection_reasons").inspect
+
+    counterexample = self.class.regression_result.fetch("counterexample")
+    rspec_nine = V.replay_rspec_counterexample(
+      counterexample, target_source: V.target_source(:buggy), replay_count: 9
+    )
+    assert_equal "rejected", rspec_nine.fetch("status"), rspec_nine.inspect
+    assert_equal false, rspec_nine.dig("rspec_binding", "valid")
+    assert_equal false, rspec_nine.fetch("all_same_violation")
+    assert_equal false, rspec_nine.fetch("same_violation")
+    assert_equal false, rspec_nine.fetch("flaky")
+    assert_nil rspec_nine.fetch("isolated")
+    assert_equal false, rspec_nine.fetch("fresh_process_replays")
+    assert rspec_nine.fetch("rejection_reasons").any? { |reason| reason.include?("expected_replay_count_below_minimum") },
+           rspec_nine.fetch("rejection_reasons").inspect
+
+    regression_nine = V.regression_verification(seed: 211, replay_count: 9)
+    assert_equal "rejected", regression_nine.fetch("status"), regression_nine.inspect
+    assert_equal false, regression_nine.dig("checks", "rspec_replay_digest_bound")
+    assert_equal false, regression_nine.dig("checks", "replay_10_of_10")
+  end
+
+  def test_pbt7_c3_review_fix_rejects_duplicate_pids_with_distinct_run_ids
+    fixture = rspec_binding_fixture
+    stable = fixture.fetch("stable")
+    digest = fixture.fetch("digest")
+    property = fixture.fetch("property")
+
+    duplicate_pid_runs = V.deep_copy(stable.fetch("runs"))
+    assert_equal 10, duplicate_pid_runs.map { |run| run.fetch("run_id") }.uniq.length
+    duplicate_pid_runs[1]["pid"] = duplicate_pid_runs[0]["pid"]
+    validation = validate_rspec_binding(stable.merge("runs" => duplicate_pid_runs), digest, property)
+    assert_equal false, validation.fetch("valid"), validation.inspect
+    assert_equal "rejected", validation.fetch("status")
+    assert validation.fetch("errors").any? { |error| error.include?("duplicate_pid") },
+           validation.fetch("errors").inspect
+    assert_equal 9, validation.fetch("distinct_pid_count")
+    assert validation.fetch("errors").any? { |error| error.include?("distinct_pid_count_mismatch") },
+           validation.fetch("errors").inspect
+    assert validation.fetch("errors").any? { |error| error.include?("distinct_pid_count_below_minimum") },
+           validation.fetch("errors").inspect
+
+    classified = V.classify_replay(
+      duplicate_pid_runs, replay_count: 10, format: :rspec,
+      rspec_source_sha256: digest, property: property
+    )
+    assert_equal "rejected", classified.fetch("status"), classified.inspect
+    assert_equal false, classified.dig("rspec_binding", "valid")
+    assert_equal false, classified.fetch("all_same_violation")
+    assert_equal false, classified.fetch("same_violation")
+    assert_equal false, classified.fetch("flaky")
+    assert_nil classified.fetch("isolated")
+    assert_equal false, classified.fetch("fresh_process_replays")
+    assert classified.fetch("rejection_reasons").any? { |reason| reason.include?("duplicate_pid") },
+           classified.fetch("rejection_reasons").inspect
+
+    generic_runs = Array.new(10) { |index| generic_replay_run(index) }
+    duplicate_generic = V.deep_copy(generic_runs)
+    duplicate_generic[4]["pid"] = duplicate_generic[3]["pid"]
+    generic_classified = V.classify_replay(duplicate_generic, replay_count: 10, format: :minitest)
+    assert_equal "rejected", generic_classified.fetch("status"), generic_classified.inspect
+    assert_nil generic_classified["rspec_binding"]
+    assert_equal false, generic_classified.fetch("all_same_violation")
+    assert_equal false, generic_classified.fetch("same_violation")
+    assert_equal false, generic_classified.fetch("flaky")
+    assert_nil generic_classified.fetch("isolated")
+    assert_equal false, generic_classified.fetch("fresh_process_replays")
+    assert generic_classified.fetch("rejection_reasons").any? { |reason| reason.include?("duplicate_pid") },
+           generic_classified.fetch("rejection_reasons").inspect
+  end
+
+  def test_pbt7_c3_review_fix_rejects_inconsistent_violation_signatures_with_same_property
+    fixture = rspec_binding_fixture
+    stable = fixture.fetch("stable")
+    digest = fixture.fetch("digest")
+    property = fixture.fetch("property")
+
+    differing_runs = V.deep_copy(stable.fetch("runs"))
+    assert_equal [property], differing_runs.map { |run| run.fetch("property") }.uniq
+    differing_runs[4]["signature"] = "property violation gap211-tampered: expected used 0 but got 1"
+    validation = validate_rspec_binding(stable.merge("runs" => differing_runs), digest, property)
+    assert_equal false, validation.fetch("valid"), validation.inspect
+    assert_equal "rejected", validation.fetch("status")
+    assert validation.fetch("errors").any? { |error| error.include?("run_4_signature_mismatch") },
+           validation.fetch("errors").inspect
+    assert validation.fetch("errors").any? { |error| error.include?("inconsistent_violation_signatures") },
+           validation.fetch("errors").inspect
+
+    classified = V.classify_replay(
+      differing_runs, replay_count: 10, format: :rspec,
+      rspec_source_sha256: digest, property: property
+    )
+    assert_equal "rejected", classified.fetch("status"), classified.inspect
+    assert_equal false, classified.dig("rspec_binding", "valid")
+    assert_equal false, classified.fetch("all_same_violation")
+    assert_equal false, classified.fetch("same_violation")
+    assert_equal false, classified.fetch("flaky")
+    assert_nil classified.fetch("isolated")
+    assert_equal false, classified.fetch("fresh_process_replays")
+    assert classified.fetch("rejection_reasons").any? { |reason| reason.include?("inconsistent_violation_signatures") },
+           classified.fetch("rejection_reasons").inspect
+    assert classified.fetch("rejection_reasons").any? { |reason| reason.include?("run_4_signature_mismatch") },
+           classified.fetch("rejection_reasons").inspect
+  end
+
+  def test_pbt7_c3_review_fix_rejects_missing_subprocess_data_even_with_signature
+    forged_run = {
+      "run_id" => "forged-run-id",
+      "outcome" => "failed",
+      "property_violation" => true,
+      "signature" => "property violation gap211-forged: expected used 0 but got 1"
+    }
+
+    shared = Array.new(10) { V.deep_copy(forged_run) }
+    shared_classified = V.classify_replay(shared, replay_count: 10)
+    assert_equal "rejected", shared_classified.fetch("status"), shared_classified.inspect
+    assert_equal false, shared_classified.dig("rspec_binding", "valid")
+    assert_equal false, shared_classified.fetch("all_same_violation")
+    assert_equal false, shared_classified.fetch("same_violation")
+    assert_equal false, shared_classified.fetch("flaky")
+    assert_nil shared_classified.fetch("isolated")
+    assert_equal false, shared_classified.fetch("fresh_process_replays")
+    refute_empty shared_classified.fetch("rejection_reasons")
+    assert shared_classified.fetch("rejection_reasons").any? { |reason| reason.include?("duplicate_run_id") },
+           shared_classified.fetch("rejection_reasons").inspect
+    assert shared_classified.fetch("rejection_reasons").any? { |reason| reason.include?("subprocess_integrity:") },
+           shared_classified.fetch("rejection_reasons").inspect
+
+    distinct = Array.new(10) do |index|
+      V.deep_copy(forged_run).merge("run_id" => "forged-run-id-#{index}")
+    end
+    distinct_classified = V.classify_replay(distinct, replay_count: 10)
+    assert_equal "rejected", distinct_classified.fetch("status"), distinct_classified.inspect
+    assert_equal false, distinct_classified.dig("rspec_binding", "valid")
+    assert_equal false, distinct_classified.fetch("all_same_violation")
+    assert_equal false, distinct_classified.fetch("same_violation")
+    assert_equal false, distinct_classified.fetch("flaky")
+    assert_nil distinct_classified.fetch("isolated")
+    assert_equal false, distinct_classified.fetch("fresh_process_replays")
+    assert distinct_classified.fetch("rejection_reasons").any? { |reason| reason.include?("run_0_subprocess_not_executed") },
+           distinct_classified.fetch("rejection_reasons").inspect
+    assert distinct_classified.fetch("rejection_reasons").any? { |reason| reason.include?("subprocess_integrity:") },
+           distinct_classified.fetch("rejection_reasons").inspect
+
+    missing_generic = Array.new(10) do |index|
+      generic_replay_run(index).reject do |key, _value|
+        %w[pid fresh_process subprocess_executed stdout_sha256 stderr_sha256].include?(key)
+      end
+    end
+    generic_classified = V.classify_replay(missing_generic, replay_count: 10)
+    assert_equal "rejected", generic_classified.fetch("status"), generic_classified.inspect
+    assert_nil generic_classified["rspec_binding"]
+    assert_equal false, generic_classified.fetch("all_same_violation")
+    assert_equal false, generic_classified.fetch("same_violation")
+    assert_equal false, generic_classified.fetch("flaky")
+    assert_nil generic_classified.fetch("isolated")
+    assert_equal false, generic_classified.fetch("fresh_process_replays")
+    assert generic_classified.fetch("rejection_reasons").any? { |reason| reason.include?("run_0_invalid_pid") },
+           generic_classified.fetch("rejection_reasons").inspect
+    assert generic_classified.fetch("rejection_reasons").any? { |reason| reason.include?("run_0_missing_stdout_sha256") },
+           generic_classified.fetch("rejection_reasons").inspect
   end
 
   def test_pbt7_c4_handoff_contains_seed_commands_budget_coverage_diff_and_limits

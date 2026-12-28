@@ -4,7 +4,8 @@ require "json"
 require "rbconfig"
 require "time"
 
-require_relative "neutral_runtime"
+real_rails = ARGV[2] == "--real-rails"
+require_relative(real_rails ? "neutral_runtime_core" : "neutral_runtime")
 
 kind = ARGV[0].to_s
 output_path = ARGV[1].to_s
@@ -12,7 +13,7 @@ raise ArgumentError, "driver requires TARGET_KIND and OUTPUT_PATH" if kind.empty
 
 NeutralRuntime.install_network_denial!
 database_path = ENV.fetch("NEUTRAL_DEMO_DB") { raise "NEUTRAL_DEMO_DB is required" }
-NeutralRuntime.init_database!(database_path)
+NeutralRuntime.init_database!(database_path) unless real_rails
 
 network_probe = begin
   TCPSocket.new("127.0.0.1", 9)
@@ -325,7 +326,12 @@ scenarios = kind == "rails_example" ? RAILS_EXAMPLE_SCENARIOS : CONSUMER_SCENARI
 if kind == "rails_example"
   load_rails_example!
 elsif kind == "neutral_consumer"
-  load_consumer!
+  if real_rails
+    require_relative "neutral_rack"
+    NeutralRack.boot!(database_path)
+  else
+    load_consumer!
+  end
 else
   raise ArgumentError, "unknown target kind: #{kind.inspect}"
 end
@@ -333,6 +339,11 @@ end
 paths = scenarios.map do |path_id, scenario|
   if kind == "rails_example"
     run_rails_example_path(path_id, scenario)
+  elsif real_rails
+    tables = seed_consumer_tables
+    apply_consumer_setup!(tables, scenario.fetch(:setup))
+    result = NeutralRack.execute(scenario, tables)
+    observe_path(path_id, *result)
   else
     run_consumer_path(path_id, scenario)
   end
@@ -347,7 +358,8 @@ observations = {
     "ruby_description" => RUBY_DESCRIPTION,
     "ruby_platform" => RUBY_PLATFORM,
     "network" => "ruby_socket_monkeypatch_plus_environment_deny",
-    "database_engine" => kind == "neutral_consumer" ? "isolated_json_file_transactional_store" : "process_local_fixture_store_reset_per_path",
+    "rails_version" => real_rails ? Rails.version : nil,
+    "database_engine" => real_rails ? "isolated_sqlite" : kind == "neutral_consumer" ? "isolated_json_file_transactional_store" : "process_local_fixture_store_reset_per_path",
     "network_probe" => network_probe,
     "network_attempts_after_probe" => NeutralRuntime::Network.attempts || 0
   },

@@ -1,0 +1,75 @@
+name: Formal Audit Suites (W172-W242)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-formal-audits-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-and-ruby-audits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '3.4.13'
+      - name: Setup Python 3.12, Java 21, and Kotlin 2.2.21 runtime JARs
+        run: |
+          python3 -m pip install --user pytest
+          if [ -n "${JAVA_HOME_21_X64:-}" ]; then
+            echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          fi
+          mkdir -p .lake/kotlin137
+          BASE="https://repo1.maven.org/maven2"
+          curl -fsSL "$BASE/org/jetbrains/annotations/13.0/annotations-13.0.jar" -o .lake/kotlin137/annotations-13.0.jar
+          curl -fsSL "$BASE/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.2.21/kotlin-compiler-embeddable-2.2.21.jar" -o .lake/kotlin137/kotlin-compiler-embeddable-2.2.21.jar
+          curl -fsSL "$BASE/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.2.21/kotlin-daemon-embeddable-2.2.21.jar" -o .lake/kotlin137/kotlin-daemon-embeddable-2.2.21.jar
+          curl -fsSL "$BASE/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.jar" -o .lake/kotlin137/kotlin-reflect-1.6.10.jar
+          curl -fsSL "$BASE/org/jetbrains/kotlin/kotlin-script-runtime/2.2.21/kotlin-script-runtime-2.2.21.jar" -o .lake/kotlin137/kotlin-script-runtime-2.2.21.jar
+          curl -fsSL "$BASE/org/jetbrains/kotlin/kotlin-stdlib/2.2.21/kotlin-stdlib-2.2.21.jar" -o .lake/kotlin137/kotlin-stdlib-2.2.21.jar
+          curl -fsSL "$BASE/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar" -o .lake/kotlin137/kotlinx-coroutines-core-jvm-1.8.0.jar
+      - name: Install elan and Lean toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean libraries and lean_ruby executable
+        run: |
+          lake build LeanRuby Rails ML50IR lean_ruby
+      - name: Run zero-partial, insns.def, and polyglot (Python/Java/Kotlin) audit tests
+        run: |
+          ruby -Itest test/cap_emit_zero_partial_test.rb
+          ruby -Itest test/cap_frontend_zero_partial_test.rb
+          ruby -Itest test/cap_rubyimport_zero_partial_test.rb
+          ruby -Itest test/cruby_insns_def_60_test.rb
+          ruby -Itest test/cruby_insns_def_110_test.rb
+          ruby -Itest test/worktree_hygiene_audit_test.rb
+          ruby -Itest test/opt_track2_audit_test.rb
+          ruby -Itest test/multi_target_emitter_test.rb
+          ruby -Itest test/python_deep_verification_test.rb
+          ruby -Itest test/java_deep_verification_test.rb
+          ruby -Itest test/kotlin_deep_verification_test.rb
+          ruby -Itest test/polyglot_py_java_kt_audit_test.rb
+          ruby -Itest test/e2e_compiler_bridge_test.rb
+          ruby -Itest test/compiler_higher_order_poly_test.rb
+          ruby -Itest test/rspec_hierarchy_request_extract_test.rb
+          ruby -Itest test/stateful_multi_method_cegis_test.rb
+          ruby -Itest test/extended_domain_ambiguity_test.rb
+          ruby -Itest test/track_ac_audit_test.rb
+          ruby -Itest test/ogis_llm_subsumption_test.rb
+          ruby -Itest test/rspec_factory_stub_assumptions_test.rb
+          ruby -Itest test/spec_to_pbt_and_stale_sync_test.rb
+          ruby -Itest test/external_oss_ogis_benchmark_test.rb
+          ruby -Itest test/rust_deep_verification_test.rb
+          ruby -Itest test/five_lang_differential_test.rb
+          ruby -Itest test/zenn_rust_complete_audit_test.rb

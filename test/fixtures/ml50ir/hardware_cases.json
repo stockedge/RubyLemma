@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "logic_table": [
+    { "op": "and", "a": "l1", "b": "lz", "expected": "lx" },
+    { "op": "and", "a": "l0", "b": "lz", "expected": "l0" },
+    { "op": "or", "a": "l0", "b": "lz", "expected": "lx" },
+    { "op": "or", "a": "l1", "b": "lz", "expected": "l1" },
+    { "op": "not", "a": "lz", "expected": "lx" }
+  ],
+  "delta": [
+    { "id": "acyclic-settles", "case": "acyclic", "expected_stabilized": true },
+    { "id": "combinational-loop-does-not-settle", "case": "loop", "expected_stabilized": false }
+  ],
+  "plc": {
+    "inputs": [[true, true], [true, false], [false, true], [true, true]],
+    "expected_outputs": [true, false, false, true],
+    "invariant_expected": true
+  },
+  "update_order": {
+    "sync": { "a": false, "b": true },
+    "async": { "a": false, "b": false }
+  },
+  "unsupported": [
+    "inertial_delay",
+    "transport_delay",
+    "arbitrary_interleaving",
+    "metastability",
+    "multiple_clock_domains",
+    "multiple_drivers"
+  ]
+}

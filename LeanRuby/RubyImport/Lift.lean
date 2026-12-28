@@ -26,7 +26,7 @@ namespace LeanRuby.RubyImport
 
 open LeanRuby.CoreToRuby
 
-partial def tyName : Ty → String
+def tyName : Ty → String
   | .int => "Integer"
   | .bool => "bool"
   | .string => "String"

@@ -93,7 +93,8 @@ module RailsFormal
         check_send(info,:===,1,20)
         return [:bool,"(#{value} = #{x})"] if type == :int
       else
-        check_send(info,:cover?,1)
+        reject unless %i[cover? include? member?].include?(info[:mid])
+        check_send(info,info[:mid],1)
       end
       reject unless type == :range
       conditions = []
@@ -205,7 +206,32 @@ module RailsFormal
           parts = Array.new(count) { take(stack,:text) }.reverse
           reject if parts.sum(&:bytesize) > 262144
           stack << [:text,parts.reduce { |a,b| "(#{a} ++ #{b})" }]
+        when :opt_succ
+          reject unless insn.eql?([:opt_succ,{mid: :succ,flag:16,orig_argc:0}])
+          stack << [:int,"(#{take(stack,:int)} + (1 : Int))"]
         when :opt_send_without_block
+          if %i[next pred].include?(arg[:mid])
+            reject unless insn.eql?([:opt_send_without_block,{mid:arg[:mid],flag:16,orig_argc:0}])
+            stack << [:int,"(#{take(stack,:int)} #{arg[:mid] == :pred ? '-' : '+'} (1 : Int))"]
+            next
+          end
+          if %i[+@ -@].include?(arg[:mid])
+            reject unless insn.eql?([:opt_send_without_block,{mid:arg[:mid],flag:16,orig_argc:0}])
+            term = take(stack,:int)
+            stack << [:int,arg[:mid] == :-@ ? "(-#{term})" : term]
+            next
+          end
+          if arg[:mid] == :~
+            reject unless insn.eql?([:opt_send_without_block,{mid: :~,flag:16,orig_argc:0}])
+            stack << [:int,"(-#{take(stack,:int)} - (1 : Int))"]
+            next
+          end
+          if %i[abs magnitude].include?(arg[:mid])
+            reject unless insn.size == (insn.first == :send ? 3 : 2)
+            check_send(arg,arg[:mid],0)
+            stack << [:int,"(Int.ofNat (Int.natAbs #{take(stack,:int)}))"]
+            next
+          end
           if arg[:mid] == @kind
             check_send(arg,@kind,1,20)
             output = take(stack,:text)

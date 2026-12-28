@@ -75,26 +75,54 @@ module RailsFormal
       i.zero? ? "firstCommit" : "revFirst"
     end
 
-    def series_lean(result)
+    def invariant_preserved?(slots)
+      @tx.all? { |ops| balanced_steps?(ops,slots) }
+    end
+
+    def invariant_prefix_lean
       code = +""
-      code << "def commitOrders : List (List Nat) := #{@orders.inspect}\n"
-      code << "theorem uniqueOrders : commitOrders.Nodup := by decide +kernel\n"
-      if @all_orders
-        code << "theorem orderCount : commitOrders.length = (List.range #{@tx.size}).foldl (fun acc i => acc * (i+1)) 1 := by decide +kernel\n"
+      unless @branching
+        @tx.each_index do |i|
+          guard = @guards ? "guard#{i}" : "(fun _ => true)"
+          code << "def act#{i} (s : State) : State \u00d7 List Bool := (guarded #{guard} tx#{i} s, [])\n"
+        end
       end
       actions = @tx.each_index.map { |i| "act#{i}" }
-      @checks.each_with_index do |(slots,_),j|
-        next unless @tx.all? { |ops| balanced_steps?(ops,slots) }
+      @checks.each_with_index do |(slots,value),j|
+        next unless invariant_preserved?(slots)
+        unless @branching
+          actions.each_index do |i|
+            proof = @guards ? "guardedSum#{i}_#{j} s" : "guarded_total #{lean_keys(slots)} (fun _ => true) tx#{i} (by decide +kernel) s"
+            code << "theorem planSum#{i}_#{j} (s : State) : total #{lean_keys(slots)} (act#{i} s).1 = total #{lean_keys(slots)} s := #{proof}\n"
+          end
+        end
+        code << "theorem initialTotal#{j} : total #{lean_keys(slots)} initial = (#{value} : Int) := by decide +kernel\n"
         code << <<~LEAN
           theorem everyPrefix#{j} (schedule : List (State -> State \u00d7 List Bool))
               (allowed : forall f, f \u2208 schedule -> f \u2208 [#{actions.join(", ")}]) (n : Nat) (s : State) :
-              total #{slots.inspect} ((schedule.take n).foldl (fun a f => (f a).1) s) = total #{slots.inspect} s := by
+              total #{lean_keys(slots)} ((schedule.take n).foldl (fun a f => (f a).1) s) = total #{lean_keys(slots)} s := by
             apply schedule_preserves _ _ _ schedule allowed n s
             intro f hf
             simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
             rcases hf with #{(["rfl"] * actions.size).join(" | ")}
         LEAN
         actions.each_index { |i| code << "  exact planSum#{i}_#{j}\n" }
+        code << <<~LEAN
+          theorem invariantPrefix#{j} (schedule : List (State -> State \u00d7 List Bool))
+              (allowed : forall f, f \u2208 schedule -> f \u2208 [#{actions.join(", ")}]) (n : Nat) :
+              total #{lean_keys(slots)} ((schedule.take n).foldl (fun a f => (f a).1) initial) = (#{value} : Int) :=
+            (everyPrefix#{j} schedule allowed n initial).trans initialTotal#{j}
+        LEAN
+      end
+      code
+    end
+
+    def series_lean(result)
+      code = +""
+      code << "def commitOrders : List (List Nat) := #{@orders.inspect}\n"
+      code << "theorem uniqueOrders : commitOrders.Nodup := by decide +kernel\n"
+      if @all_orders
+        code << "theorem orderCount : commitOrders.length = (List.range #{@tx.size}).foldl (fun acc i => acc * (i+1)) 1 := by decide +kernel\n"
       end
       breaches = []
       ordered_runs(result).each_with_index do |run,i|
@@ -128,9 +156,9 @@ module RailsFormal
             LEAN
           end
           @checks.each_with_index do |(slots,v),j|
-            ok = slots.sum { |k| observed.fetch(k) } == v
+            ok = weighted_total(slots,observed) == v
             violations << [t,j] unless ok
-            code << "theorem check#{tag}_#{j} : (total #{slots.inspect} #{state} == (#{v} : Int)) = #{ok} := by decide +kernel\n"
+            code << "theorem check#{tag}_#{j} : (total #{lean_keys(slots)} #{state} == (#{v} : Int)) = #{ok} := by decide +kernel\n"
           end
           @bounds.each do |k,lo,hi|
             ok = observed.fetch(k).between?(lo,hi)

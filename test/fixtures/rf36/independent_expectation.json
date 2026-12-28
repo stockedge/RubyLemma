@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "kind": "rails_formal_independent_expectation",
+  "id": "rf36_neutral_leave_policy",
+  "approval": {
+    "status": "pending"
+  },
+  "source": {
+    "id": "rf36-neutral-tenant-leave-policy",
+    "kind": "independent_spec"
+  },
+  "provenance": {
+    "files": [
+      "test/fixtures/rf36/REQUIREMENTS.md"
+    ],
+    "derived_from": [
+      "rf36-neutral-tenant-leave-policy"
+    ]
+  },
+  "expectation": {
+    "policy_cases": {
+      "manager_same_tenant_exact_balance": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 6
+        },
+        "expected": {
+          "allowed": true
+        }
+      },
+      "manager_same_tenant_within_balance": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 5
+        },
+        "expected": {
+          "allowed": true
+        }
+      },
+      "manager_same_tenant_over_balance": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 7
+        },
+        "expected": {
+          "allowed": false
+        }
+      },
+      "other_tenant_manager_denied": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-b",
+          "request_tenant": "tenant-a",
+          "actor_id": 4,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "expected": {
+          "allowed": false
+        }
+      },
+      "other_tenant_member_denied": {
+        "call": {
+          "role": "member",
+          "actor_tenant": "tenant-b",
+          "request_tenant": "tenant-a",
+          "actor_id": 4,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "expected": {
+          "allowed": false
+        }
+      },
+      "member_same_tenant_denied": {
+        "call": {
+          "role": "member",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "expected": {
+          "allowed": false
+        }
+      },
+      "self_approval_denied": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 2,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "expected": {
+          "allowed": false
+        }
+      },
+      "unknown_role_denied": {
+        "call": {
+          "role": "auditor",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "expected": {
+          "allowed": false
+        }
+      },
+      "nonpositive_requested_raises": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 0
+        },
+        "expected": {
+          "error_class": "ArgumentError"
+        }
+      },
+      "noninteger_requested_raises": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": "6"
+        },
+        "expected": {
+          "error_class": "ArgumentError"
+        }
+      },
+      "negative_total_raises": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": -1,
+          "used": 0,
+          "requested": 1
+        },
+        "expected": {
+          "error_class": "ArgumentError"
+        }
+      },
+      "used_exceeds_total_raises": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 11,
+          "requested": 1
+        },
+        "expected": {
+          "error_class": "ArgumentError"
+        }
+      },
+      "negative_used_raises": {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": -1,
+          "requested": 1
+        },
+        "expected": {
+          "error_class": "ArgumentError"
+        }
+      }
+    },
+    "method_properties": {
+      "normal_test": {
+        "value": true,
+        "type": "TrueClass"
+      },
+      "property_based": {
+        "value": true,
+        "type": "TrueClass"
+      },
+      "quint_model": {
+        "value": true,
+        "type": "TrueClass"
+      },
+      "lean_proof": {
+        "value": true,
+        "type": "TrueClass"
+      }
+    },
+    "effects": {
+      "approved": [
+        "request_read",
+        "employee_read",
+        "request_update",
+        "audit_insert",
+        "transaction_commit"
+      ],
+      "rejected": [
+        "request_read",
+        "employee_read",
+        "audit_insert",
+        "transaction_rollback"
+      ]
+    },
+    "converter": {
+      "input": {
+        "actor_id": 11,
+        "request_id": 7
+      },
+      "expected": {
+        "actor": 11,
+        "request": 7
+      }
+    },
+    "rails_scenarios": {
+      "other_tenant_manager_denied": {
+        "http_status": 403,
+        "request_status": "pending",
+        "audit_events": []
+      },
+      "same_tenant_manager_allowed": {
+        "http_status": 200,
+        "request_status": "approved",
+        "audit_events": [
+          "approved"
+        ]
+      },
+      "replay_is_idempotent": {
+        "http_statuses": [
+          200,
+          200
+        ],
+        "replayed": true,
+        "audit_events": [
+          "approved"
+        ]
+      },
+      "create_exact_limit_boundary_allowed": {
+        "http_status": 201,
+        "request_count": 2,
+        "audit_events": [
+          "requested"
+        ]
+      },
+      "create_over_limit_boundary_rejected": {
+        "http_status": 422,
+        "request_count": 1,
+        "audit_events": []
+      },
+      "invalid_amount_exception_rescued": {
+        "http_status": 400,
+        "request_count": 1,
+        "audit_events": []
+      },
+      "cross_tenant_create_denied": {
+        "http_status": 403,
+        "request_count": 1,
+        "audit_events": []
+      },
+      "ordered_effects_create_then_approve": {
+        "http_statuses": [
+          201,
+          200
+        ],
+        "request_status": "approved",
+        "audit_events": [
+          "requested",
+          "approved"
+        ]
+      }
+    },
+    "policy_ir": {
+      "status": "translation_validated",
+      "domain_size": 24,
+      "rows": {
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=1;requested=0;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=1;requested=6;remaining=6": true,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=1;requested=7;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=2;requested=0;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=2;requested=6;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=2;requested=7;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=1;requested=0;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=1;requested=6;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=1;requested=7;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=2;requested=0;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=2;requested=6;remaining=6": false,
+        "actor_role=manager;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=2;requested=7;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=1;requested=0;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=1;requested=6;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=1;requested=7;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=2;requested=0;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=2;requested=6;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-a;actor_id=2;requester_id=2;requested=7;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=1;requested=0;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=1;requested=6;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=1;requested=7;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=2;requested=0;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=2;requested=6;remaining=6": false,
+        "actor_role=member;actor_tenant=tenant-a;request_tenant=tenant-b;actor_id=2;requester_id=2;requested=7;remaining=6": false
+      }
+    },
+    "proofs": {
+      "lean_theorems": [
+        "Rf36NeutralPolicy.other_tenant_denied",
+        "Rf36NeutralPolicy.same_tenant_manager_allowed",
+        "Rf36NeutralPolicy.member_denied",
+        "Rf36NeutralPolicy.self_approval_denied",
+        "Rf36NeutralPolicy.exact_boundary_allowed",
+        "Rf36NeutralPolicy.over_balance_denied",
+        "Rf36NeutralPolicy.invalid_request_denied"
+      ],
+      "lean_axioms": [],
+      "lean_theorem_types": {
+        "Rf36NeutralPolicy.other_tenant_denied": "approve true false true true true = false",
+        "Rf36NeutralPolicy.same_tenant_manager_allowed": "approve true true true true true = true",
+        "Rf36NeutralPolicy.member_denied": "approve false true true true true = false",
+        "Rf36NeutralPolicy.self_approval_denied": "approve true true false true true = false",
+        "Rf36NeutralPolicy.exact_boundary_allowed": "approve true true true true true = true",
+        "Rf36NeutralPolicy.over_balance_denied": "approve true true true true false = false",
+        "Rf36NeutralPolicy.invalid_request_denied": "approve true true true false true = false"
+      }
+    }
+  }
+}

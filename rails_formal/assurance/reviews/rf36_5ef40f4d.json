@@ -1,0 +1,1157 @@
+{
+  "kind": "unsigned_local_review",
+  "issue": 36,
+  "commit": "5ef40f4de29577ed6475651df1e6c5ef68f6812b",
+  "approval": "pending",
+  "close_allowed": false,
+  "review_status": "independent_review_required",
+  "snapshot": {
+    "repository_id": "R_kgDOWFSSGA",
+    "captured_at": "2026-12-28T05:27:08Z"
+  },
+  "github": {
+    "state": "OPEN",
+    "revision": "I_kwDOWFSSGM8AAAABmZmbeA@2026-12-14T15:11:49Z",
+    "body_sha256": "00585fe6b8b966987d726cef85249d208a0a397627dc387860ca3c6e62a18775"
+  },
+  "tools": {
+    "ruby": "ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x64-mingw-ucrt]",
+    "quint": "0.35.0",
+    "lean": "4.36.0",
+    "rspec": "3.13.7"
+  },
+  "runs": {
+    "negative": {
+      "command": "ruby test/rf36_negative_test.rb --seed 36",
+      "exit_code": 0,
+      "started_at": "2026-12-28T05:26:15Z",
+      "finished_at": "2026-12-28T05:26:15Z",
+      "input": "test/rf36_negative_test.rb",
+      "input_sha256": "bf6e2b4a41275b87a64e087e82f48562ec9a640b81fe349e8e4eb6d48d2abc5d",
+      "stdout_sha256": "76a3d230c9d4a902db2058d9ec96d61835e16ebbecd5ff1f2ee7b17981982a8b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 6,
+        "assertions": 17,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "record_sha256": "744d0159e052f914f83859bd5a02f175e7c229a06c6666c6725885189bd17b04",
+      "dependencies": [
+        "lib/rails_formal/domain_semantic_verifier.rb",
+        "lib/rails_formal/domain_synthesis.rb",
+        "lib/rails_formal/policy_expression.rb",
+        "lib/rails_formal/policy_expression_distinguisher.rb",
+        "lib/rails_formal/policy_expression_synthesizer.rb",
+        "lib/rails_formal/policy_feature_tier.rb",
+        "lib/rails_formal/proof_carrying.rb",
+        "lib/rails_formal/rails_itf_plan.rb",
+        "lib/rails_formal/replay_evidence.rb",
+        "lib/rails_formal/semantic_diff.rb",
+        "lib/rails_formal/spec_views.rb",
+        "lib/rails_formal/spec_views_render.rb",
+        "lib/rails_formal/transition_verifier.rb",
+        "lib/rails_formal/trusted_approval.rb",
+        "lib/rails_formal/verification_portfolio.rb",
+        "test/fixtures/rf36/NeutralPolicy.lean",
+        "test/fixtures/rf36/REQUIREMENTS.md",
+        "test/fixtures/rf36/find_minimum.rb",
+        "test/fixtures/rf36/independent_expectation.json",
+        "test/fixtures/rf36/leave_policy.qnt",
+        "test/fixtures/rf36/neutral_policy.rb",
+        "test/fixtures/rf36/neutral_policy_test.rb",
+        "test/fixtures/rf36/pbt_contract.json",
+        "test/fixtures/rf36/policy_probe.rb",
+        "test/fixtures/rf36/run_pbt.rb",
+        "test/fixtures/rf36/run_rspec.rb"
+      ],
+      "related_prs": [
+        324
+      ]
+    },
+    "regression": {
+      "command": "ruby test/rf36_regression_test.rb --seed 36",
+      "exit_code": 0,
+      "started_at": "2026-12-28T05:26:37Z",
+      "finished_at": "2026-12-28T05:26:38Z",
+      "input": "test/rf36_regression_test.rb",
+      "input_sha256": "55a3b533cc6c64777e88a0307e3f0505f491f0631ceace1819342017fa3c7633",
+      "stdout_sha256": "c39c7ed3a473e789120aeb8032f8fca3df9ec4f7fd767a7ec06a34eec1dccadf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 5,
+        "assertions": 32,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "record_sha256": "9d83cfbd06a769f7eef3e6526d7357d48351071a536d19d9bf6e6cd04f1a41a9",
+      "dependencies": [
+        "test/fixtures/rf36/NeutralPolicy.lean",
+        "test/fixtures/rf36/REQUIREMENTS.md",
+        "test/fixtures/rf36/find_minimum.rb",
+        "test/fixtures/rf36/independent_expectation.json",
+        "test/fixtures/rf36/leave_policy.qnt",
+        "test/fixtures/rf36/neutral_policy.rb",
+        "test/fixtures/rf36/neutral_policy_test.rb",
+        "test/fixtures/rf36/pbt_contract.json",
+        "test/fixtures/rf36/policy_probe.rb",
+        "test/fixtures/rf36/run_pbt.rb",
+        "test/fixtures/rf36/run_rspec.rb"
+      ],
+      "related_prs": [
+        322
+      ]
+    },
+    "pbt": {
+      "command": "ruby test/rf36_pbt_test.rb --seed 36",
+      "exit_code": 0,
+      "started_at": "2026-12-28T05:26:15Z",
+      "finished_at": "2026-12-28T05:26:19Z",
+      "input": "test/rf36_pbt_test.rb",
+      "input_sha256": "6914aa439d9e94b670e8d38c716910d73251f85e7a95f37f8e07f0d113a6225f",
+      "stdout_sha256": "d6eed2c6e59b41a2b9f634d22fd4ee3a16c228b825e043e6c24ebb37aaaf16e7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 2,
+        "assertions": 52,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "record_sha256": "3f1f4d2813116745942b229594f21a63f327ad9cebfedd31054d642a13734c7e",
+      "dependencies": [
+        "test/fixtures/rf36/NeutralPolicy.lean",
+        "test/fixtures/rf36/REQUIREMENTS.md",
+        "test/fixtures/rf36/find_minimum.rb",
+        "test/fixtures/rf36/independent_expectation.json",
+        "test/fixtures/rf36/leave_policy.qnt",
+        "test/fixtures/rf36/neutral_policy.rb",
+        "test/fixtures/rf36/neutral_policy_test.rb",
+        "test/fixtures/rf36/pbt_contract.json",
+        "test/fixtures/rf36/policy_probe.rb",
+        "test/fixtures/rf36/run_pbt.rb",
+        "test/fixtures/rf36/run_rspec.rb"
+      ],
+      "related_prs": [
+        323
+      ]
+    },
+    "lean": {
+      "command": "ruby test/rf36_lean_test.rb --seed 36",
+      "exit_code": 0,
+      "started_at": "2026-12-28T05:26:15Z",
+      "finished_at": "2026-12-28T05:26:20Z",
+      "input": "test/rf36_lean_test.rb",
+      "input_sha256": "e8607eda68f6959fd10f9badead80d3d3efaf89ecde655ee33d223559d4ae478",
+      "stdout_sha256": "a453a55053f50c4f211230a5357f5a4c602755fd22392ab21b656ef7a23219a0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 3,
+        "assertions": 26,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "record_sha256": "82cc12da5579bd9aa4693fac635dab86d4e7bf72c5fed719bec14344482caddf",
+      "dependencies": [
+        "test/fixtures/rf36/NeutralPolicy.lean",
+        "test/fixtures/rf36/REQUIREMENTS.md",
+        "test/fixtures/rf36/find_minimum.rb",
+        "test/fixtures/rf36/independent_expectation.json",
+        "test/fixtures/rf36/leave_policy.qnt",
+        "test/fixtures/rf36/neutral_policy.rb",
+        "test/fixtures/rf36/neutral_policy_test.rb",
+        "test/fixtures/rf36/pbt_contract.json",
+        "test/fixtures/rf36/policy_probe.rb",
+        "test/fixtures/rf36/run_pbt.rb",
+        "test/fixtures/rf36/run_rspec.rb"
+      ],
+      "related_prs": [
+        325
+      ]
+    },
+    "quint_policy": {
+      "command": "ruby test/rf36_quint_policy_test.rb --seed 36",
+      "exit_code": 0,
+      "started_at": "2026-12-28T05:26:15Z",
+      "finished_at": "2026-12-28T05:26:38Z",
+      "input": "test/rf36_quint_policy_test.rb",
+      "input_sha256": "ad40a1ed0c16f8d23d6199edfc36d3c6d1c73d730baed2252dc316a528e8fa31",
+      "stdout_sha256": "f6381a1efd49ca432191ed089aead0ea0bfdd4fb04f2e75b6c80425cd3e390cd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 3,
+        "assertions": 6730,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "record_sha256": "312bcddf2f5493327572d101f1564cfe8665d03a07776d1c7e545499898c50f6",
+      "dependencies": [
+        "lib/rails_formal/business_rule_inventory.rb",
+        "lib/rails_formal/domain_semantic_verifier.rb",
+        "lib/rails_formal/domain_synthesis.rb",
+        "lib/rails_formal/effect_target_extractor.rb",
+        "lib/rails_formal/evidence.rb",
+        "lib/rails_formal/extraction_candidates.rb",
+        "lib/rails_formal/gemini_hypothesis_provider.rb",
+        "lib/rails_formal/governance.rb",
+        "lib/rails_formal/hypothesis_checker.rb",
+        "lib/rails_formal/openai_hypothesis_provider.rb",
+        "lib/rails_formal/policy_expression.rb",
+        "lib/rails_formal/policy_expression_distinguisher.rb",
+        "lib/rails_formal/policy_expression_synthesizer.rb",
+        "lib/rails_formal/policy_feature_tier.rb",
+        "lib/rails_formal/proof_carrying.rb",
+        "lib/rails_formal/rails_itf_plan.rb",
+        "lib/rails_formal/replay_evidence.rb",
+        "lib/rails_formal/semantic_diff.rb",
+        "lib/rails_formal/semantic_preservation.rb",
+        "lib/rails_formal/spec_views.rb",
+        "lib/rails_formal/spec_views_render.rb",
+        "lib/rails_formal/transition_verifier.rb",
+        "lib/rails_formal/trusted_approval.rb",
+        "lib/rails_formal/validation.rb",
+        "rails_example/app/effects/rails_effect_contract.rb",
+        "test/fixtures/rf36/NeutralPolicy.lean",
+        "test/fixtures/rf36/REQUIREMENTS.md",
+        "test/fixtures/rf36/find_minimum.rb",
+        "test/fixtures/rf36/independent_expectation.json",
+        "test/fixtures/rf36/leave_policy.qnt",
+        "test/fixtures/rf36/neutral_policy.rb",
+        "test/fixtures/rf36/neutral_policy_test.rb",
+        "test/fixtures/rf36/pbt_contract.json",
+        "test/fixtures/rf36/policy_probe.rb",
+        "test/fixtures/rf36/run_pbt.rb",
+        "test/fixtures/rf36/run_rspec.rb",
+        "tools/rails_formal.rb",
+        "tools/rails_ruby_bin.rb",
+        "tools/rspec_to_quint.rb"
+      ],
+      "related_prs": [
+        332,
+        333,
+        358
+      ]
+    },
+    "rspec": {
+      "command": "ruby test/rf36_rspec_test.rb --seed 36",
+      "exit_code": 0,
+      "started_at": "2026-12-28T05:26:15Z",
+      "finished_at": "2026-12-28T05:26:16Z",
+      "input": "test/rf36_rspec_test.rb",
+      "input_sha256": "925bdcae9ad24a1c6aae5e3091b9b1a75505a934eaa2ca2647f0c23683cc29f5",
+      "stdout_sha256": "ddb2a5f61b50c5a4e7a1c444533d25aa0c049267f7837ee7e2f177ba5e741c46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 1,
+        "assertions": 5,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "record_sha256": "af8d73b33a0779cab6097ab2cf3f8ce2ca73cefed9d9181c8680dc7c28602497",
+      "dependencies": [
+        "test/fixtures/rf36/NeutralPolicy.lean",
+        "test/fixtures/rf36/REQUIREMENTS.md",
+        "test/fixtures/rf36/find_minimum.rb",
+        "test/fixtures/rf36/independent_expectation.json",
+        "test/fixtures/rf36/leave_policy.qnt",
+        "test/fixtures/rf36/neutral_policy.rb",
+        "test/fixtures/rf36/neutral_policy_test.rb",
+        "test/fixtures/rf36/pbt_contract.json",
+        "test/fixtures/rf36/policy_probe.rb",
+        "test/fixtures/rf36/run_pbt.rb",
+        "test/fixtures/rf36/run_rspec.rb"
+      ],
+      "related_prs": [
+        358
+      ]
+    },
+    "gem_replay": {
+      "command": "ruby test/rf36_gem_replay_test.rb --seed 36",
+      "exit_code": 0,
+      "started_at": "2026-12-28T05:26:15Z",
+      "finished_at": "2026-12-28T05:27:18Z",
+      "input": "test/rf36_gem_replay_test.rb",
+      "input_sha256": "bd5c5a41e1abae5527fc69ae64909a5dd7806bdc75693ff82885c10acfd177c4",
+      "stdout_sha256": "5c6bd30812c49619732230f3a45bd5e5a1064387d9dda4c217340587d66fa00a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 7,
+        "assertions": 151,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "record_sha256": "eb5ba481ee17128afb637f535acc13ca6c9e3a7c01b7b9cfe3449043bb2e8b83",
+      "dependencies": [
+        "lib/rails_formal/business_rule_inventory.rb",
+        "lib/rails_formal/domain_semantic_verifier.rb",
+        "lib/rails_formal/domain_synthesis.rb",
+        "lib/rails_formal/effect_target_extractor.rb",
+        "lib/rails_formal/evidence.rb",
+        "lib/rails_formal/extraction_candidates.rb",
+        "lib/rails_formal/gemini_hypothesis_provider.rb",
+        "lib/rails_formal/governance.rb",
+        "lib/rails_formal/hypothesis_checker.rb",
+        "lib/rails_formal/leave_model_replay.rb",
+        "lib/rails_formal/leave_replay.rb",
+        "lib/rails_formal/leave_review.rb",
+        "lib/rails_formal/openai_hypothesis_provider.rb",
+        "lib/rails_formal/policy_expression.rb",
+        "lib/rails_formal/policy_expression_distinguisher.rb",
+        "lib/rails_formal/policy_expression_synthesizer.rb",
+        "lib/rails_formal/policy_feature_tier.rb",
+        "lib/rails_formal/proof_carrying.rb",
+        "lib/rails_formal/rails_itf_plan.rb",
+        "lib/rails_formal/replay_evidence.rb",
+        "lib/rails_formal/semantic_diff.rb",
+        "lib/rails_formal/semantic_preservation.rb",
+        "lib/rails_formal/spec_views.rb",
+        "lib/rails_formal/spec_views_render.rb",
+        "lib/rails_formal/transition_verifier.rb",
+        "lib/rails_formal/trusted_approval.rb",
+        "lib/rails_formal/validation.rb",
+        "lib/rails_formal/verification_portfolio.rb",
+        "rails_example/app/effects/rails_effect_contract.rb",
+        "test/fixtures/rf36/NeutralPolicy.lean",
+        "test/fixtures/rf36/REQUIREMENTS.md",
+        "test/fixtures/rf36/find_minimum.rb",
+        "test/fixtures/rf36/independent_expectation.json",
+        "test/fixtures/rf36/leave_policy.qnt",
+        "test/fixtures/rf36/neutral_policy.rb",
+        "test/fixtures/rf36/neutral_policy_test.rb",
+        "test/fixtures/rf36/pbt_contract.json",
+        "test/fixtures/rf36/policy_probe.rb",
+        "test/fixtures/rf36/run_pbt.rb",
+        "test/fixtures/rf36/run_rspec.rb",
+        "tools/rails_formal.rb",
+        "tools/rails_ruby_bin.rb",
+        "tools/rspec_to_quint.rb"
+      ],
+      "related_prs": [
+        350,
+        351,
+        358
+      ]
+    },
+    "itf": {
+      "command": "ruby test/rf36_itf_test.rb --seed 36",
+      "exit_code": 0,
+      "started_at": "2026-12-28T05:26:37Z",
+      "finished_at": "2026-12-28T05:26:41Z",
+      "input": "test/rf36_itf_test.rb",
+      "input_sha256": "da050179387209fd94c636e35bbdc133ef13962c9c72820d7f039609ade91d24",
+      "stdout_sha256": "c3f8d0c303fbb93071822143b5eb36b5f016eed3cec549e8b9937eb517a27db0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 1,
+        "assertions": 12,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "record_sha256": "758daef3476a75c9f4deeabdd0ee35c2c15d0e78d50db980723ba1c315f8b9fa",
+      "dependencies": [
+        "lib/rails_formal/business_rule_inventory.rb",
+        "lib/rails_formal/domain_semantic_verifier.rb",
+        "lib/rails_formal/domain_synthesis.rb",
+        "lib/rails_formal/effect_target_extractor.rb",
+        "lib/rails_formal/evidence.rb",
+        "lib/rails_formal/extraction_candidates.rb",
+        "lib/rails_formal/gemini_hypothesis_provider.rb",
+        "lib/rails_formal/governance.rb",
+        "lib/rails_formal/hypothesis_checker.rb",
+        "lib/rails_formal/openai_hypothesis_provider.rb",
+        "lib/rails_formal/policy_expression.rb",
+        "lib/rails_formal/policy_expression_distinguisher.rb",
+        "lib/rails_formal/policy_expression_synthesizer.rb",
+        "lib/rails_formal/policy_feature_tier.rb",
+        "lib/rails_formal/proof_carrying.rb",
+        "lib/rails_formal/rails_itf_plan.rb",
+        "lib/rails_formal/replay_evidence.rb",
+        "lib/rails_formal/semantic_diff.rb",
+        "lib/rails_formal/semantic_preservation.rb",
+        "lib/rails_formal/spec_views.rb",
+        "lib/rails_formal/spec_views_render.rb",
+        "lib/rails_formal/transition_verifier.rb",
+        "lib/rails_formal/trusted_approval.rb",
+        "lib/rails_formal/validation.rb",
+        "rails_example/app/effects/rails_effect_contract.rb",
+        "test/fixtures/rf36/NeutralPolicy.lean",
+        "test/fixtures/rf36/REQUIREMENTS.md",
+        "test/fixtures/rf36/find_minimum.rb",
+        "test/fixtures/rf36/independent_expectation.json",
+        "test/fixtures/rf36/leave_policy.qnt",
+        "test/fixtures/rf36/neutral_policy.rb",
+        "test/fixtures/rf36/neutral_policy_test.rb",
+        "test/fixtures/rf36/pbt_contract.json",
+        "test/fixtures/rf36/policy_probe.rb",
+        "test/fixtures/rf36/run_pbt.rb",
+        "test/fixtures/rf36/run_rspec.rb",
+        "tools/rails_formal.rb",
+        "tools/rails_ruby_bin.rb",
+        "tools/rspec_to_quint.rb"
+      ],
+      "related_prs": [
+        322
+      ]
+    },
+    "argv": {
+      "command": "ruby test/rf36_argv_test.rb --seed 36",
+      "exit_code": 0,
+      "started_at": "2026-12-28T05:26:37Z",
+      "finished_at": "2026-12-28T05:26:55Z",
+      "input": "test/rf36_argv_test.rb",
+      "input_sha256": "6f073d7fe98ef0ad3ff9af0059a0454439beab852da3fcb0c8678ce742a59786",
+      "stdout_sha256": "7b6851d6478151198669d5d43692f28534ccf9a95ec048477286a64f5c430616",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structured_result": {
+        "status": "passed",
+        "runs": 2,
+        "assertions": 25,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "source": "minitest_summary"
+      },
+      "record_sha256": "f9a751968acb93da22518e0b0c3e4055f561e4ad972eda2a764771636800539f",
+      "dependencies": [
+        "lib/rails_formal/business_rule_inventory.rb",
+        "lib/rails_formal/domain_semantic_verifier.rb",
+        "lib/rails_formal/domain_synthesis.rb",
+        "lib/rails_formal/effect_target_extractor.rb",
+        "lib/rails_formal/evidence.rb",
+        "lib/rails_formal/extraction_candidates.rb",
+        "lib/rails_formal/gemini_hypothesis_provider.rb",
+        "lib/rails_formal/governance.rb",
+        "lib/rails_formal/hypothesis_checker.rb",
+        "lib/rails_formal/openai_hypothesis_provider.rb",
+        "lib/rails_formal/policy_expression.rb",
+        "lib/rails_formal/policy_expression_distinguisher.rb",
+        "lib/rails_formal/policy_expression_synthesizer.rb",
+        "lib/rails_formal/policy_feature_tier.rb",
+        "lib/rails_formal/proof_carrying.rb",
+        "lib/rails_formal/rails_itf_plan.rb",
+        "lib/rails_formal/replay_evidence.rb",
+        "lib/rails_formal/semantic_diff.rb",
+        "lib/rails_formal/semantic_preservation.rb",
+        "lib/rails_formal/spec_views.rb",
+        "lib/rails_formal/spec_views_render.rb",
+        "lib/rails_formal/transition_verifier.rb",
+        "lib/rails_formal/trusted_approval.rb",
+        "lib/rails_formal/validation.rb",
+        "rails_example/app/effects/rails_effect_contract.rb",
+        "test/fixtures/rf36/NeutralPolicy.lean",
+        "test/fixtures/rf36/REQUIREMENTS.md",
+        "test/fixtures/rf36/find_minimum.rb",
+        "test/fixtures/rf36/independent_expectation.json",
+        "test/fixtures/rf36/leave_policy.qnt",
+        "test/fixtures/rf36/neutral_policy.rb",
+        "test/fixtures/rf36/neutral_policy_test.rb",
+        "test/fixtures/rf36/pbt_contract.json",
+        "test/fixtures/rf36/policy_probe.rb",
+        "test/fixtures/rf36/run_pbt.rb",
+        "test/fixtures/rf36/run_rspec.rb",
+        "tools/rails_formal.rb",
+        "tools/rails_ruby_bin.rb",
+        "tools/rspec_to_quint.rb"
+      ],
+      "related_prs": [
+        326
+      ]
+    }
+  },
+  "dependency_sha256": {
+    "test/fixtures/rf36/find_minimum.rb": "952150dec6f95036733b7ae23c4192e155dad3fd739c532c51eac53689b315cd",
+    "test/fixtures/rf36/independent_expectation.json": "440f4af82f97a9c2b0317b9af88d779626514f7b86d5b61a41ee0dd1822c6fcf",
+    "test/fixtures/rf36/leave_policy.qnt": "80523dd9f2fdbf7bb915240a652c0a9433ffbc91c6b1efd5e1c715bd3e50ae4e",
+    "test/fixtures/rf36/NeutralPolicy.lean": "8556bae579063511a3918ec34a2e2039417c1a8bbd5594580fda69b373c24770",
+    "test/fixtures/rf36/neutral_policy.rb": "e9429c13416a81e3fba506a635820468b6a14569e2be8e1bd5017c089b565d10",
+    "test/fixtures/rf36/neutral_policy_test.rb": "51da0cc332b618e0c22e3a217d55ec9de59ca078024b5e4c59d04cb6e3803457",
+    "test/fixtures/rf36/pbt_contract.json": "9c7cb00afe8ac9fe4c74479257090e21c48577df32bb24a8527156ffc5a7a86f",
+    "test/fixtures/rf36/policy_probe.rb": "4780fbe96c2477da34631c98a0c42dd19e7c96be369adb4ad7879fd468c72224",
+    "test/fixtures/rf36/REQUIREMENTS.md": "67c032c3dc804425120e19b5301b4e761a468b69bb944d4a3607588464e6dcac",
+    "test/fixtures/rf36/run_pbt.rb": "ce4545c0588a87a1f8e2432b4a4d0321d53dbc2b498634a0dd615ad769018aa5",
+    "test/fixtures/rf36/run_rspec.rb": "045c940f47fda8bc0c0f5762a13871d295a89bcb8e9b7f126bb090e0ce871fbb",
+    "lib/rails_formal/verification_portfolio.rb": "9c08e2982f14a5e9d1d67331a30bb6e6d26334abddf541c390a0075ca90fb3fb",
+    "lib/rails_formal/domain_synthesis.rb": "682610048dd89d0bc0639f478c71cc93bd0a016e29d799912e7d6c844be22cee",
+    "lib/rails_formal/domain_semantic_verifier.rb": "60447b48c4d4ccbb6599463a7195dca580a0f35e341c34df267de45d29213430",
+    "lib/rails_formal/policy_expression.rb": "fd270750076716cf7a4da2e6461546a0bc26e0af81637c2bddcbd98475e8e66e",
+    "lib/rails_formal/policy_expression_distinguisher.rb": "408ded28ab8a3cf3ed757ecc443461dc69c66b5fa74298611cb81299039f997a",
+    "lib/rails_formal/policy_expression_synthesizer.rb": "ed0dcf54a437072df47b08858a5172a84aeaac8d32a69e17ec873c75c06c01c7",
+    "lib/rails_formal/policy_feature_tier.rb": "6322a8d62e966b7350039d4a85bffe2dbd409fe9c7ca107aace131615bdfdccb",
+    "lib/rails_formal/semantic_diff.rb": "75b3128f3bd8a3a4690c989fc4ede3f632d043cc15e66145f3bca8c78de01f3e",
+    "lib/rails_formal/transition_verifier.rb": "ec53b05d18fb8f5bd2044e3219336035dcc68bf78d91e022c435ee6224f24843",
+    "lib/rails_formal/trusted_approval.rb": "36646de8619a88eb30f2ef43876508909411fbe2f19c3328aaa4bffbb97736cf",
+    "lib/rails_formal/spec_views.rb": "d3f9b763dd5c554ecd858e8a9215a2c80ce53e75539450dfc315e4ec270cf368",
+    "lib/rails_formal/replay_evidence.rb": "d1aa723b06c34c0222bf7d36fe9e08908c7842826b3c8d29ef689615d19198ff",
+    "lib/rails_formal/proof_carrying.rb": "b95901a50de62f03dd1d1caf8427ec9fc8ca48fe7751703563daaa78f10b443f",
+    "lib/rails_formal/spec_views_render.rb": "a66c09c0292afd3f57c64147b13a001f3ce8cf2d0fd19c67ade94a89a2b77629",
+    "lib/rails_formal/rails_itf_plan.rb": "bf76097068f5119308dbf1c39bc58ddd35b0765ca87c707907c9cbe42776f131",
+    "tools/rails_formal.rb": "a5e6cbca7e94313da892354145251e7fbcab91d68f06c523e0ba231c0c47b23b",
+    "lib/rails_formal/evidence.rb": "99a0030ed8f0aa385a61286fa3cb00b94169e9d65f947d06ad28b3132328d5dd",
+    "lib/rails_formal/governance.rb": "2edea8af823597c6c2c1251c271dbf284e2b24c3bc36223ce700b650de2b242c",
+    "lib/rails_formal/validation.rb": "17e1af5c05b6f303d99a661c113ceb9382165e3b41ea4612ca875ad6df0be33e",
+    "lib/rails_formal/openai_hypothesis_provider.rb": "d59e64e4764b3c9084e36cf57b144a6e953af0ab4f4c1de00627f9fbec50f83c",
+    "lib/rails_formal/gemini_hypothesis_provider.rb": "ff7e970e0306fbb3500dd257823764f3f545dfff17271c83816e237e43683110",
+    "lib/rails_formal/semantic_preservation.rb": "a1554703bc3c2d1a18c326d8a34819b687d4e76008900658e2f3eb41d060777f",
+    "lib/rails_formal/hypothesis_checker.rb": "c709f3b3369f3a493ae0efd0fdc968c05084cb637a2de33b8b92bc3c24382318",
+    "tools/rails_ruby_bin.rb": "e2c4a07158780fba7412785f62a87a67cf5fa49f0318e9d0aa8ffb6d1af6e4b4",
+    "lib/rails_formal/business_rule_inventory.rb": "6f907fc99a13a65f10d344e26f5348b6efd079f9216786a98a0b75a16a28d357",
+    "lib/rails_formal/extraction_candidates.rb": "efe1c351ea1bb1377b53078fb680b2ea10216be5a3677613a12edaa749aa9676",
+    "tools/rspec_to_quint.rb": "8da3bb9a82aa2fc14f399f8ddb56dbae5707b6d38a38cd18f5917652261a50f8",
+    "lib/rails_formal/effect_target_extractor.rb": "f149dfee201aedc075369a40012e28a01b271b5f89d4b2ea8ab82bd99caa3768",
+    "rails_example/app/effects/rails_effect_contract.rb": "2bd3316534ed644db1b2cc8af656caf1a261dfb211f32ec5ecfeb4b8ca87cbe3",
+    "lib/rails_formal/leave_review.rb": "f10ddefd918b1afe11d5022721919fb97a9a60ac6d470021533a228094808644",
+    "lib/rails_formal/leave_model_replay.rb": "414ee2ac453b3233336a358003081fec0cd024ac6a1108f8d81040f00d11be95",
+    "lib/rails_formal/leave_replay.rb": "862240335a697f346d44e45ad177bb9cd424e38f06f94d1111c91832eba0a2d9"
+  },
+  "replay": {
+    "target_sha256": "e9429c13416a81e3fba506a635820468b6a14569e2be8e1bd5017c089b565d10",
+    "seed": 36,
+    "approval": "pending",
+    "inputs": {
+      "test/fixtures/rf36/REQUIREMENTS.md": "67c032c3dc804425120e19b5301b4e761a468b69bb944d4a3607588464e6dcac",
+      "test/fixtures/rf36/independent_expectation.json": "440f4af82f97a9c2b0317b9af88d779626514f7b86d5b61a41ee0dd1822c6fcf",
+      "test/fixtures/rf36/leave_policy.qnt": "80523dd9f2fdbf7bb915240a652c0a9433ffbc91c6b1efd5e1c715bd3e50ae4e",
+      "test/fixtures/rf36/NeutralPolicy.lean": "8556bae579063511a3918ec34a2e2039417c1a8bbd5594580fda69b373c24770",
+      "test/fixtures/rf36/pbt_contract.json": "9c7cb00afe8ac9fe4c74479257090e21c48577df32bb24a8527156ffc5a7a86f",
+      "test/fixtures/rf36/find_minimum.rb": "43216744ba206de9a0f9c35fd38da3711e9a12cc9894aa84cefb92f481e20a4d",
+      "test/fixtures/rf36/policy_probe.rb": "4780fbe96c2477da34631c98a0c42dd19e7c96be369adb4ad7879fd468c72224",
+      "test/fixtures/rf36/run_rspec.rb": "045c940f47fda8bc0c0f5762a13871d295a89bcb8e9b7f126bb090e0ce871fbb",
+      "test/fixtures/rf36/run_pbt.rb": "ce4545c0588a87a1f8e2432b4a4d0321d53dbc2b498634a0dd615ad769018aa5",
+      "test/fixtures/rf36/neutral_policy_test.rb": "51da0cc332b618e0c22e3a217d55ec9de59ca078024b5e4c59d04cb6e3803457",
+      "test/rf36_lean_test.rb": "e8607eda68f6959fd10f9badead80d3d3efaf89ecde655ee33d223559d4ae478",
+      "test/rf36_quint_policy_test.rb": "ad40a1ed0c16f8d23d6199edfc36d3c6d1c73d730baed2252dc316a528e8fa31",
+      "tools/rails_formal.rb": "a5e6cbca7e94313da892354145251e7fbcab91d68f06c523e0ba231c0c47b23b",
+      "lib/rails_formal/verification_portfolio.rb": "9c08e2982f14a5e9d1d67331a30bb6e6d26334abddf541c390a0075ca90fb3fb"
+    },
+    "observations_sha256": "ae7b45171b9b73e51ae6987961522e32458a72307c1ee8baf63db81714a32da0",
+    "review_sha256": "7abc890a37956b509eea9108fa58edb2542b60d5a84bea62f0e2f7ae587760d9",
+    "command": "rubylemma replay-leave --allow-execution test/fixtures/rf36/neutral_policy.rb NEW_DIR",
+    "exit_code": 0,
+    "report_sha256": "1fdbba0031842e7270b16936b476b2dfcf692c3dce4cac9b51819423d1467db1",
+    "suites": [
+      {
+        "suite": "normal",
+        "exit": 0,
+        "counts": {
+          "runs": 5,
+          "assertions": 18,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "log_sha256": "366461d04208d38a76f3e85aabd8af11ab5b87cefb2b4a828d384bce5d549d00"
+      },
+      {
+        "suite": "lean",
+        "exit": 0,
+        "counts": {
+          "runs": 3,
+          "assertions": 26,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "log_sha256": "6143278b315c5b96f0c9b5e36fe51ccd9f292e93c5ca8dae6ce35aa093807e69"
+      },
+      {
+        "suite": "differential",
+        "exit": 0,
+        "counts": {
+          "runs": 3,
+          "assertions": 6730,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "log_sha256": "3fb67f47b1f1312efb39576f97e2d15f33aedf6ffad811df41e02be624be9e56"
+      }
+    ],
+    "pbt": {
+      "attempted": 4096,
+      "tested": 2213,
+      "discarded": 1883,
+      "seed": 36
+    },
+    "rspec": {
+      "input_sha256": "2057b0e9b3c474b1d1b932eb338f1599cc74a25abb08873523007d4f1623337e",
+      "example_count": 2213,
+      "failure_count": 0,
+      "pending_count": 0,
+      "exit": 0
+    },
+    "decisions": {
+      "allow": 88,
+      "deny": 2125
+    },
+    "witnesses": [
+      {
+        "call": {
+          "role": "manager",
+          "actor_tenant": "tenant-b",
+          "request_tenant": "tenant-b",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 7,
+          "used": 1,
+          "requested": 4
+        },
+        "result": true,
+        "index": 83,
+        "rspec": true,
+        "lean": "allow",
+        "quint": "allow"
+      },
+      {
+        "call": {
+          "role": "member",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 1,
+          "requester_id": 2,
+          "total": 1,
+          "used": 1,
+          "requested": 1
+        },
+        "result": false,
+        "index": 0,
+        "rspec": false,
+        "lean": "deny",
+        "quint": "deny"
+      }
+    ],
+    "controls": {
+      "manager_same_tenant_exact_balance": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 6
+        },
+        "proposed": {
+          "allowed": true
+        },
+        "observed": {
+          "allowed": true
+        }
+      },
+      "manager_same_tenant_within_balance": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 5
+        },
+        "proposed": {
+          "allowed": true
+        },
+        "observed": {
+          "allowed": true
+        }
+      },
+      "manager_same_tenant_over_balance": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 7
+        },
+        "proposed": {
+          "allowed": false
+        },
+        "observed": {
+          "allowed": false
+        }
+      },
+      "other_tenant_manager_denied": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-b",
+          "request_tenant": "tenant-a",
+          "actor_id": 4,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "proposed": {
+          "allowed": false
+        },
+        "observed": {
+          "allowed": false
+        }
+      },
+      "other_tenant_member_denied": {
+        "input": {
+          "role": "member",
+          "actor_tenant": "tenant-b",
+          "request_tenant": "tenant-a",
+          "actor_id": 4,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "proposed": {
+          "allowed": false
+        },
+        "observed": {
+          "allowed": false
+        }
+      },
+      "member_same_tenant_denied": {
+        "input": {
+          "role": "member",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "proposed": {
+          "allowed": false
+        },
+        "observed": {
+          "allowed": false
+        }
+      },
+      "self_approval_denied": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 2,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "proposed": {
+          "allowed": false
+        },
+        "observed": {
+          "allowed": false
+        }
+      },
+      "unknown_role_denied": {
+        "input": {
+          "role": "auditor",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 1
+        },
+        "proposed": {
+          "allowed": false
+        },
+        "observed": {
+          "allowed": false
+        }
+      },
+      "nonpositive_requested_raises": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": 0
+        },
+        "proposed": {
+          "error_class": "ArgumentError"
+        },
+        "observed": {
+          "error_class": "ArgumentError"
+        }
+      },
+      "noninteger_requested_raises": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 4,
+          "requested": "6"
+        },
+        "proposed": {
+          "error_class": "ArgumentError"
+        },
+        "observed": {
+          "error_class": "ArgumentError"
+        }
+      },
+      "negative_total_raises": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": -1,
+          "used": 0,
+          "requested": 1
+        },
+        "proposed": {
+          "error_class": "ArgumentError"
+        },
+        "observed": {
+          "error_class": "ArgumentError"
+        }
+      },
+      "used_exceeds_total_raises": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": 11,
+          "requested": 1
+        },
+        "proposed": {
+          "error_class": "ArgumentError"
+        },
+        "observed": {
+          "error_class": "ArgumentError"
+        }
+      },
+      "negative_used_raises": {
+        "input": {
+          "role": "manager",
+          "actor_tenant": "tenant-a",
+          "request_tenant": "tenant-a",
+          "actor_id": 2,
+          "requester_id": 1,
+          "total": 10,
+          "used": -1,
+          "requested": 1
+        },
+        "proposed": {
+          "error_class": "ArgumentError"
+        },
+        "observed": {
+          "error_class": "ArgumentError"
+        }
+      },
+      "effects_approved": {
+        "input": {
+          "approved": true
+        },
+        "proposed": [
+          "request_read",
+          "employee_read",
+          "request_update",
+          "audit_insert",
+          "transaction_commit"
+        ],
+        "observed": [
+          "request_read",
+          "employee_read",
+          "request_update",
+          "audit_insert",
+          "transaction_commit"
+        ]
+      },
+      "effects_rejected": {
+        "input": {
+          "approved": false
+        },
+        "proposed": [
+          "request_read",
+          "employee_read",
+          "audit_insert",
+          "transaction_rollback"
+        ],
+        "observed": [
+          "request_read",
+          "employee_read",
+          "audit_insert",
+          "transaction_rollback"
+        ]
+      },
+      "converter": {
+        "input": {
+          "actor_id": 11,
+          "request_id": 7
+        },
+        "proposed": {
+          "actor": 11,
+          "request": 7
+        },
+        "observed": {
+          "actor": 11,
+          "request": 7
+        }
+      }
+    }
+  },
+  "sync": {
+    "command": "ruby tools/assurance_sync.rb check --snapshot SNAPSHOT --repository stockedge/RubyLemma-private",
+    "exit_code": 1,
+    "blockers": [
+      "issue #36 title changed on GitHub; re-audit the scope before closing",
+      "issue #36 body changed since the catalog sync (00585fe6b8b9 != b96a700f24f4); refresh the requirements and invalidate old close tokens",
+      "issue #36 revision changed since the catalog sync; re-fetch and re-audit",
+      "issue #36 has new or unparsed conditions not in the catalog: 36.U1, 36.U2, 36.RF.36.C1",
+      "issue #36 condition 36.S1 text changed; old evidence and close tokens are invalidated",
+      "issue #36 condition 36.S1 contract normalized hash does not match the GitHub body",
+      "issue #36 conditions reference issues outside the catalog: #95, #161, #164, #177, #180"
+    ]
+  },
+  "criteria": {
+    "36.C1": {
+      "body_id": "C1",
+      "normalized_sha256": "ce104c2dfc87c22323315bc03cac630a86a383b7ef9b294531d299d7b71a0526",
+      "in_catalog": true,
+      "runs": [
+        "regression",
+        "lean",
+        "quint_policy"
+      ],
+      "remaining": "Proposed expectations await approval."
+    },
+    "36.C2": {
+      "body_id": "C2",
+      "normalized_sha256": "62a4b6daa00234016b2108da3595b73406262bc9c88e4739d912f519a4a4c137",
+      "in_catalog": true,
+      "runs": [
+        "regression",
+        "quint_policy",
+        "lean"
+      ],
+      "remaining": "Ordered effects and conversion have only Ruby coverage."
+    },
+    "36.C3": {
+      "body_id": "C3",
+      "normalized_sha256": "df15bd7e59cb92d77bfa41f9d810770968e7d3d03e3f5c2c198a3d27a6bdeeb8",
+      "in_catalog": true,
+      "runs": [
+        "regression",
+        "itf",
+        "lean",
+        "rspec"
+      ],
+      "remaining": "Finite mutations only."
+    },
+    "36.C4": {
+      "body_id": "C4",
+      "normalized_sha256": "298e63e9b0006c404544903170234858c4b8e785f2a32b3b612f6ef696105e28",
+      "in_catalog": true,
+      "runs": [
+        "gem_replay",
+        "negative"
+      ],
+      "remaining": "No complete cross-adapter status matrix."
+    },
+    "36.R1": {
+      "body_id": "R1",
+      "normalized_sha256": "ac0633d01f618879d6d04c0ca132b50af97cd5149a9787cac7441730f6665438",
+      "in_catalog": true,
+      "runs": [
+        "quint_policy",
+        "rspec",
+        "pbt",
+        "lean"
+      ],
+      "remaining": "No independent human approval."
+    },
+    "36.R2": {
+      "body_id": "R2",
+      "normalized_sha256": "ffb7a6b2503a5d2274c38bdbb1415593998d29ef3cd4fab170c5e9a4e16716c7",
+      "in_catalog": true,
+      "runs": [
+        "quint_policy",
+        "regression",
+        "argv"
+      ],
+      "remaining": "Sequence replay is separate from decision sampling."
+    },
+    "36.R3": {
+      "body_id": "R3",
+      "normalized_sha256": "f4fcdc205edb6619c6af7e8155313a318ffc272f6f943b5e402c1b0444a370f5",
+      "in_catalog": true,
+      "runs": [
+        "negative"
+      ],
+      "remaining": "Local rejection tests do not attest a trusted runner."
+    },
+    "36.R4": {
+      "body_id": "R4",
+      "normalized_sha256": "99364fa29cd999c8835d24fd62ecf43add7ddd770092be7f64fd487547f490d6",
+      "in_catalog": true,
+      "runs": [
+        "regression",
+        "itf",
+        "lean",
+        "negative",
+        "rspec",
+        "quint_policy"
+      ],
+      "remaining": "Mutation coverage does not prove independence for all adapters."
+    },
+    "36.R5": {
+      "body_id": "R5",
+      "normalized_sha256": "622002d7ff2745b7a57b9a450f37b0ecf2849b26749efa72365ecb39cc3cf264",
+      "in_catalog": true,
+      "runs": [
+        "quint_policy",
+        "gem_replay",
+        "lean",
+        "pbt"
+      ],
+      "remaining": "Finite decision agreement only."
+    },
+    "36.G1": {
+      "body_id": "G1",
+      "normalized_sha256": "735ab8f4fd1b78efd35d20cc357e9a5c30ad11a84a6fc2d0aec785736d897f4e",
+      "in_catalog": true,
+      "runs": [
+        "negative",
+        "regression",
+        "pbt",
+        "lean",
+        "quint_policy",
+        "rspec",
+        "gem_replay",
+        "itf",
+        "argv"
+      ],
+      "remaining": "Unsigned records. No trusted runner attestation."
+    },
+    "36.G2": {
+      "body_id": "G2",
+      "normalized_sha256": "965e9a4d56bdbe2f52f45c390b23e1ff4a8c2249420e4169381ef2ab92e7ff1b",
+      "in_catalog": true,
+      "runs": [
+        "negative",
+        "regression",
+        "gem_replay"
+      ],
+      "remaining": "Historical vulnerable revision was not rerun."
+    },
+    "36.G3": {
+      "body_id": "G3",
+      "normalized_sha256": "92c970b31598e946addd2f24ae1ae510f9bb8ec1058d22e69458cac1e1681c3d",
+      "in_catalog": true,
+      "runs": [
+        "negative",
+        "regression",
+        "pbt",
+        "lean",
+        "quint_policy",
+        "rspec",
+        "gem_replay",
+        "itf",
+        "argv"
+      ],
+      "remaining": "Clean selected suites only. No full mandatory gate run."
+    },
+    "36.G4": {
+      "body_id": "G4",
+      "normalized_sha256": "ff7e4b9c2452635ab2bbfd06935ee6e0dc8c957218469364b9edc94fcfd23e22",
+      "in_catalog": true,
+      "runs": [],
+      "remaining": "Independent review pending."
+    },
+    "36.S1": {
+      "body_id": "S1",
+      "normalized_sha256": "e7a90a3fc3780c80846c6fd9d195848379bd4aca8c6e6e74f3fcf4dee3e65af1",
+      "in_catalog": true,
+      "runs": [],
+      "remaining": "Snapshot differs from ledger. See sync blockers."
+    },
+    "36.U1": {
+      "body_id": "U1",
+      "normalized_sha256": "182449884a43acc4a7beb97395746422ad9121719e1f259299964a621d4a0c5d",
+      "in_catalog": false,
+      "runs": [],
+      "remaining": "Shared faulty model mutation and native oracle evidence missing."
+    },
+    "36.U2": {
+      "body_id": "U2",
+      "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+      "in_catalog": false,
+      "runs": [],
+      "remaining": "No linkage to the applicable D gates."
+    },
+    "36.RF.36.C1": {
+      "body_id": "RF.36.C1",
+      "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+      "in_catalog": false,
+      "runs": [
+        "negative",
+        "regression",
+        "pbt",
+        "lean",
+        "quint_policy",
+        "rspec",
+        "gem_replay",
+        "itf",
+        "argv"
+      ],
+      "remaining": "Missing approved provenance and links to the wider assurance gates."
+    }
+  },
+  "digest_scope": {
+    "dependency_sha256": "ProofCarrying.digest_file normalizes CRLF to LF for text files.",
+    "replay": "Raw bytes from the installed Gem and target checkout.",
+    "record_sha256": "Private assurance_run output before projection. Local paths and environment are omitted here."
+  },
+  "raw_dependency_exceptions": {
+    "test/fixtures/rf36/find_minimum.rb": "43216744ba206de9a0f9c35fd38da3711e9a12cc9894aa84cefb92f481e20a4d",
+    "lib/rails_formal/leave_review.rb": "a334057a5d099ff7b8a4fb97b82ff7858b223ecf66b03ced1321d405587f6d00"
+  },
+  "proof_scope": {
+    "module": "Rf36NeutralPolicy",
+    "theorems": [
+      "approval_iff",
+      "invalid_iff",
+      "noninteger_request"
+    ],
+    "boundary": "The Lean decision model covers integer balances and missing requested input. The Ruby comparison is finite. No theorem establishes Ruby execution or database effects."
+  }
+}

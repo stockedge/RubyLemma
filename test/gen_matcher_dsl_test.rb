@@ -82,6 +82,78 @@ class GenMatcherDslTest < Minitest::Test
     end
   end
 
+  def test_terminal_next_is_modeled
+    Dir.mktmpdir do |dir|
+      Dir.mkdir(File.join(dir, "spec"))
+      File.write(File.join(dir, "spec", "matcher_spec.rb"), <<~'RUBY')
+        RSpec::Matchers.define :near_limit do |limit|
+          match { next _1 > limit }
+          match_when_negated { |actual| next actual <= limit }
+        end
+        RSpec.describe "terminal next" do
+          it { expect(3).to near_limit(2) }
+          it { expect(2).not_to near_limit(2) }
+        end
+      RUBY
+      out = File.join(dir, "out")
+      capture_io { assert_equal 0, RailsFormal::GenAudit.run(["--app", dir, "--runtime", "--out", out]) }
+      doc = JSON.parse(File.binread(File.join(out, "audit.json")))
+      assert_equal 0, doc.dig("runtime", "exit_code")
+
+      rows = doc["units"].first["methods"].select { |m| m["kind"] == "matcher_block" }
+      assert_equal ["proved"] * 2, rows.map { |r| r["status"] }, rows.inspect
+
+      events = doc["runtime"]["events"].select { |e| e["kind"] == "matcher_body" }
+      assert_equal 2, events.length
+      assert_equal ["proved"] * 2, events.map { |e| e["instance_check"] }
+      assert_equal ["unknown"] * 2, events.map { |e| e["semantics"] }
+      assert_equal "unknown", doc["whole_program"]
+    end
+  end
+  def test_terminal_next_joint
+    require_relative "../lib/rails_formal/gen_app"
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir,"rule_spec.rb"), <<~'SPEC')
+        class Scale
+          def self.adjust(x) = x + 4
+        end
+        RSpec::Matchers.define :above do |limit|
+          match { next _1 > limit }
+        end
+        RSpec.describe Scale do
+          it { expect(Scale.adjust(-3)).to above(0) }
+          it { expect(Scale.adjust(2)).not_to above(6) }
+        end
+      SPEC
+      x = {"op"=>"var","name"=>"x"}
+      rule = {"pre"=>{"op"=>"const","value"=>true},
+              "body"=>{"op"=>"add","args"=>[x,{"op"=>"const","value"=>4}]}}
+      report = RailsFormal::GenApp.analyze(dir,{"Scale.adjust"=>rule},nil,runtime:true,semantics:true)
+      assert_equal "proved", report["status"], report["issues"].inspect
+      assert_equal 2, report.dig("counts","proved_assertions")
+      assert_equal "proved", report.dig("joint","status")
+      assert_equal "unknown", report["implementation_equivalence"]
+    end
+  end
+
+  def test_terminal_next_after_local_assignment
+    source = "RSpec::Matchers.define(:sample) { |limit| match { |x| diff = x - limit; next diff <= 0 } }"
+    block = Prism.parse(source).value.statements.body.first.block.body.body.first.block
+    result = RailsFormal::GenMatcherDsl.terminal_value(block.body)
+    assert_equal "diff <= 0", result.slice
+    scan = RailsFormal::GenSourceAudit.new
+    scan.scan(source, "m.rb")
+    assert_equal "unknown", scan.units.first.fetch("methods").first.fetch("status")
+  end
+
+  def test_terminal_next_boundaries
+    ["next", "next x, 1", "next *[x]", "break x", "return x", "next puts(x)", "next x; x > 0"].each do |body|
+      scan = RailsFormal::GenSourceAudit.new
+      scan.scan("RSpec::Matchers.define(:sample) { match { |x| #{body} } }", "m.rb")
+      assert_empty scan.proofs, body
+    end
+  end
+
   def test_ambiguous_parameters_and_dsl_extensions
     ["match { _2 > 0 }", "match { it > 0 }","match { _1 > 0 }; match { _1 < 1 }",
      "chain(:limit) { |x| @n=x }; match { _1 > 0 }",

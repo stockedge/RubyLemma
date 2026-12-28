@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "issues": [96, 101],
+  "artifact_root": "ml50_ir",
+  "lean_modules": [
+    "LeanRuby.IR.Cfg",
+    "LeanRuby.IR.Numeric"
+  ],
+  "proved": [
+    {
+      "criterion": "ML50-11-WF",
+      "theorem": "LeanRuby.IR.CFG.validate_iff_wellFormed",
+      "claim": "The structural validator is equivalent to entry existence, unique block ids, and existing successor targets."
+    },
+    {
+      "criterion": "ML50-11-SSA",
+      "theorem": "LeanRuby.IR.CFG.validateSSA_rejects_store",
+      "claim": "A successful scalar SSA validation implies no memory store is present."
+    },
+    {
+      "criterion": "ML50-11-SSA-CONVERT",
+      "theorem": "LeanRuby.IR.CFG.straightSource_toSSA, straight_ssa_computed_value",
+      "claim": "The straight-line versioning converter produces the expected SSA form, and its computed result is 10, matching the source evaluation."
+    },
+    {
+      "criterion": "ML50-11-FUEL",
+      "theorem": "LeanRuby.IR.CFG.run_returned_mono",
+      "claim": "A returned outcome is stable under any larger fuel budget."
+    },
+    {
+      "criterion": "ML50-11-DIVERGE",
+      "theorem": "LeanRuby.IR.CFG.spin_timedOut",
+      "claim": "A self-loop exhausts every finite fuel budget; timeout is never reported as a value."
+    },
+    {
+      "criterion": "ML50-11-LOOP",
+      "theorem": "LeanRuby.IR.CFG.spin_back_edge, countingLoop_back_edge, countingLoop_header_dominates_body",
+      "claim": "Self-loop and counting-loop back edges are detected, and the loop header dominates its body."
+    },
+    {
+      "criterion": "ML50-11-INVARIANT",
+      "theorem": "LeanRuby.IR.CFG.loopInvariant_init, loopInvariant_preserved, loopInvariant_exit",
+      "claim": "The counting-loop invariant is separately initialized, preserved, and observed at exit."
+    },
+    {
+      "criterion": "ML50-16-WRAP",
+      "theorem": "LeanRuby.IR.Numeric.wrapSigned_ge, wrapSigned_lt, wrapUnsigned_nonneg, wrapUnsigned_lt",
+      "claim": "Wrapping values stay inside their declared width."
+    },
+    {
+      "criterion": "ML50-16-REAL",
+      "theorem": "LeanRuby.IR.Numeric.i32_wrap_is_not_unbounded",
+      "claim": "A concrete wrapping addition differs from the unbounded integer sum, blocking unconditional Int/Real abstraction."
+    },
+    {
+      "criterion": "ML50-16-DIV",
+      "theorem": "LeanRuby.IR.Numeric.floor_div_is_not_trunc",
+      "claim": "Floor and truncating division differ on a negative witness; division by zero is an explicit fault."
+    },
+    {
+      "criterion": "ML50-16-IEEE",
+      "theorem": "LeanRuby.IR.Numeric.addClass_nan_left, divClass_zero_zero, ieee_nan_not_equal",
+      "claim": "NaN propagation, 0/0 = NaN, and NaN != NaN are proved on the symbolic special-value model."
+    },
+    {
+      "criterion": "ML50-16-ROUND",
+      "theorem": "LeanRuby.IR.Numeric.roundShift_error_bound",
+      "claim": "Round-to-nearest-even at a binary scale has a half-ulp error bound."
+    },
+    {
+      "criterion": "ML50-16-DECIMAL",
+      "theorem": "LeanRuby.IR.Numeric.Decimal.add_comm_coeff, decimal_one_tenth_plus_two_tenths",
+      "claim": "Scaled decimal addition is exact and commutative on coefficients."
+    },
+    {
+      "criterion": "ML50-16-SHAPE",
+      "theorem": "LeanRuby.IR.Numeric.flatIndex2_lt, broadcastDim_comm",
+      "claim": "A valid rank-2 row-major index is in bounds; per-dimension broadcast compatibility is symmetric."
+    }
+  ],
+  "tested_not_proved": [
+    {
+      "id": "RUNTIME_RUBY",
+      "detail": "Integer floor division, modulo, Float special values, and BigDecimal exact arithmetic are compared with Ruby 4.0.10."
+    },
+    {
+      "id": "RUNTIME_PYTHON",
+      "detail": "Integer floor division, modulo, Float special values, and decimal.Decimal are compared with Python 3.13."
+    },
+    {
+      "id": "RUNTIME_NODE",
+      "detail": "Number IEEE-754 bit patterns, NaN/Infinity, and BigInt truncating division are compared with Node 24.18."
+    },
+    {
+      "id": "RUNTIME_C",
+      "detail": "i32/u32 wrapping and truncating division are compared with a compiled C program (two's-complement implementation-defined behavior is recorded, not assumed)."
+    },
+    {
+      "id": "RUNTIME_JAVA",
+      "detail": "int/long wrapping and truncating division are compared with OpenJDK 21."
+    }
+  ],
+  "undecidable_or_unbounded": [
+    {
+      "id": "HALTING",
+      "detail": "Termination of arbitrary CFG/programs is undecidable. The IR only reports a returned value within a finite fuel budget or timedOut."
+    },
+    {
+      "id": "DOMINANCE_COMPLETENESS",
+      "detail": "The dominance relation is a bounded dataflow fixed point over the provided block list; no completeness theorem for arbitrary control flow is claimed."
+    },
+    {
+      "id": "ALL_IEEE_ROUNDING",
+      "detail": "The symbolic model covers special-value classes and a half-ulp fixed-scale rounding bound; general binary64 finite rounding is tested against runtimes, not proved end to end."
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "ALIAS_MUTATION",
+      "detail": "Scalar SSA rejects stores (alias_mutation_requires_memory_ir); the Memory IR (#99) is responsible for alias semantics."
+    },
+    {
+      "id": "DECIMAL_DIVISION",
+      "detail": "No decimal division or arbitrary precision rounding mode is implemented in this issue."
+    },
+    {
+      "id": "GENERAL_ND_ARRAY",
+      "detail": "Only rank-2 row-major indexing is proved; arbitrary-rank strides are not claimed."
+    }
+  ],
+  "trusted_base": [
+    "Lean 4.36.0 kernel and core library",
+    "Ruby, Python, Node, C, and Java runtimes used only as independent test oracles",
+    "JSON parser/serializer in the test harness",
+    "The fixture-to-oracle wiring in test/ml50_ir_oracle_test.rb"
+  ],
+  "no_sorry": true,
+  "axiom_policy": "Theorems in the new Lean modules are audited by test/verify_proofs.lean and must stay within propext, Classical.choice, and Quot.sound."
+}

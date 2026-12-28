@@ -52,3 +52,42 @@ operations call the real Rails router and ActiveRecord models. It checks each ob
 sequence against the Lean-generated contract. CI runs these same source examples with RSpec as
 well as extracting them into Quint, so the source scenarios, model tests, Rails responses, and SQL
 effect traces are checked on separate paths.
+
+## RF33.R4 generated request retries
+
+From rails_example, use a fresh, disposable SQLite file. The test setup
+deletes sample records between examples. Never point it at a shared database.
+
+    RAILS_ENV=test DATABASE_URL=sqlite3:rf33-$$.sqlite3 bundle exec rspec spec/rails_leave_approval_spec.rb spec/request_idempotency_property_spec.rb --seed 33
+
+The property spec generates 32 scenarios with a fixed generator seed of 33.
+Each starts with one authorized request and sends two identical and two
+conflicting retries in shuffled order. Key lengths include 1 and 64.
+To replay one failure, run the RSpec example ID printed in the failure report.
+
+Successful inserts and retries use the existing Lean-derived trace contract.
+Conflicts are checked directly against HTTP 409, SQLite rollback, absence of
+writes and persisted state. The successful-operation trace contract does not
+cover rollback. The sample checks sequential requests only. This run does
+not by itself certify the verification portfolio or concurrent behavior.
+
+### Replay the same requests in Quint
+
+From the repository root with the sample bundle installed, set QUINT_BIN to
+the installed Quint executable (on Windows use the absolute path to
+tools/quint/node_modules/.bin/quint.cmd). Run:
+
+    ruby test/rf33_request_replay_test.rb --seed 33
+
+The test starts RSpec with a fresh file-backed SQLite database. It passes
+only the scenario boundaries, keys and requested days to the Quint template
+in rails_example/quint/request_retries.qnt. The template alone has no calls.
+For each of 160 operations it compares the ITF state with the live HTTP
+status, stored key and days, audit count and leave usage. A temporary model
+that accepts conflicting payloads must disagree on all 64 conflicts.
+
+This is deterministic replay for one authorized owner and one key per
+scenario. It does not explore concurrent schedules, multiple keys per
+owner, or invalid requests. The Rails spec separately checks row identity,
+SQL effects and rollback. A passing replay does not authorize a strict
+portfolio verdict.

@@ -39,6 +39,35 @@ class GenExtensionAppTest < Minitest::Test
     {"pre"=>{"op"=>"const","value"=>true},"body"=>{"op"=>"var","name"=>"x"}}
   end
 
+  def test_nested_assignment_predicates
+    body = <<~SPEC
+      it { expect(Ledger.post(4)).to satisfy { |v| a,(b,c) = v,[3,1]; a-b == c } }
+      it { expect(Ledger.post(5)).not_to satisfy { |v| a,(b,c) = v,[3,1]; a-b == c } }
+    SPEC
+    [false,true].each do |runtime|
+      report = run_case(body, runtime: runtime, rules: {"Ledger.post"=>identity})
+      assert_equal "proved", report["status"], report["issues"].inspect
+      assert_equal 2, report.dig("counts","proved_assertions")
+      refute_equal "proved", run_case(body.sub("[3,1]", "[3,2]"), runtime: runtime,
+                                     rules: {"Ledger.post"=>identity})["status"]
+    end
+  end
+
+  def test_satisfy_implicit_it
+    skip "requires Ruby 3.4+" if (RUBY_VERSION.split(".").first(2).map(&:to_i) <=> [3,4]) < 0
+    body = <<~SPEC
+      it { expect(Ledger.post(4)).to satisfy { n = it - 1; next n == 3 } }
+      it { expect(Ledger.post(5)).not_to satisfy { it.even? } }
+    SPEC
+    [false,true].each do |runtime|
+      report = run_case(body, runtime: runtime, rules: {"Ledger.post"=>identity})
+      assert_equal "proved", report["status"], report["issues"].inspect
+      assert_equal 2, report.dig("counts","proved_assertions")
+      refute_equal "proved", run_case(body.sub("== 3", "== 4"), runtime: runtime,
+                                     rules: {"Ledger.post"=>identity})["status"]
+    end
+  end
+
   def test_satisfy_is_a_constraint_on_the_output
     body = <<~SPEC
       it { expect(Ledger.post(4)).to satisfy { |v| v.even? && v >= 2 } }

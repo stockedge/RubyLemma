@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "issue_set": [
+    99,
+    102,
+    103,
+    104,
+    105
+  ],
+  "base_commit": "3e25f99",
+  "commit": "5afdbdebd9874f6b43a828f0afdaf3a7dfb5f0de",
+  "tracked_tree_dirty": false,
+  "generated_at": "2026-12-13T11:12:11Z",
+  "toolchain": {
+    "ruby": {
+      "available": true,
+      "version": "4.0.10",
+      "version_line": "4.0.10",
+      "platform": "x64-mingw-ucrt",
+      "engine": "ruby"
+    },
+    "lean": {
+      "name": "lean",
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "available": true,
+      "status": "ok",
+      "version_line": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "stderr": null,
+      "evidence": {
+        "command": [
+          "lean",
+          "--version"
+        ],
+        "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exitstatus": 0,
+        "timed_out": false,
+        "duration_seconds": 0.375
+      }
+    },
+    "lake": {
+      "name": "lake",
+      "command": [
+        "lake",
+        "--version"
+      ],
+      "available": true,
+      "status": "ok",
+      "version_line": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+      "stderr": null,
+      "evidence": {
+        "command": [
+          "lake",
+          "--version"
+        ],
+        "stdout_sha256": "8c62ce15e83418b092c8f6a95b63dda816652ca483a9052d458cf85fbd21023d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exitstatus": 0,
+        "timed_out": false,
+        "duration_seconds": 0.393
+      }
+    },
+    "rustc": {
+      "name": "rustc",
+      "command": [
+        "rustc",
+        "--version"
+      ],
+      "available": true,
+      "status": "ok",
+      "version_line": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+      "stderr": null,
+      "evidence": {
+        "command": [
+          "rustc",
+          "--version"
+        ],
+        "stdout_sha256": "2d65913be579a9932e833cc5a9ec9da203ac9b56868eee0f01b450c929001c40",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exitstatus": 0,
+        "timed_out": false,
+        "duration_seconds": 0.175
+      }
+    },
+    "windows_gcc": {
+      "name": "windows-gcc",
+      "command": [
+        "gcc",
+        "--version"
+      ],
+      "available": true,
+      "status": "ok",
+      "version_line": "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0",
+      "stderr": null,
+      "evidence": {
+        "command": [
+          "gcc",
+          "--version"
+        ],
+        "stdout_sha256": "9eaa578e330ee4eed357f0a1474867ea6a92a5c0e2a2736d3cd6a645a8f0f1d3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exitstatus": 0,
+        "timed_out": false,
+        "duration_seconds": 0.12
+      }
+    },
+    "wsl": {
+      "available": true
+    },
+    "wsl_gcc": {
+      "name": "wsl-gcc",
+      "command": [
+        "wsl",
+        "-e",
+        "gcc",
+        "--version"
+      ],
+      "available": true,
+      "status": "ok",
+      "version_line": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "stderr": null,
+      "evidence": {
+        "command": [
+          "wsl",
+          "-e",
+          "gcc",
+          "--version"
+        ],
+        "stdout_sha256": "6e876a25bb7fdb71ab2914e8f1eeaa00cc61d20a36a6c2981ab7d4d7ceab42f8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exitstatus": 0,
+        "timed_out": false,
+        "duration_seconds": 0.35
+      }
+    },
+    "wsl_z3": {
+      "name": "wsl-z3",
+      "command": [
+        "wsl",
+        "-e",
+        "z3",
+        "--version"
+      ],
+      "available": true,
+      "status": "ok",
+      "version_line": "Z3 version 4.13.3 - 64 bit",
+      "stderr": null,
+      "evidence": {
+        "command": [
+          "wsl",
+          "-e",
+          "z3",
+          "--version"
+        ],
+        "stdout_sha256": "83a4e37a6e73b423f422a89463ac246254924114f077f4edc22680e0acbafa67",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exitstatus": 0,
+        "timed_out": false,
+        "duration_seconds": 0.332
+      }
+    },
+    "wsl_valgrind": {
+      "name": "wsl-valgrind",
+      "command": [
+        "wsl",
+        "-e",
+        "valgrind",
+        "--version"
+      ],
+      "available": false,
+      "status": "failed",
+      "version_line": null,
+      "stderr": "<3>WSL (275976 - Relay) ERROR: CreateProcessCommon:818: execvpe(valgrind) failed: No such file or directory",
+      "evidence": {
+        "command": [
+          "wsl",
+          "-e",
+          "valgrind",
+          "--version"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "4d33fda6236921bec04483efb87e37a28688034e5ab30f551e04f907ee3d00ce",
+        "exitstatus": 1,
+        "timed_out": false,
+        "duration_seconds": 0.456
+      }
+    },
+    "swipl": {
+      "name": "swipl",
+      "command": [
+        "wsl",
+        "-e",
+        "swipl",
+        "--version"
+      ],
+      "available": false,
+      "status": "failed",
+      "version_line": null,
+      "stderr": "<3>WSL (275980 - Relay) ERROR: CreateProcessCommon:818: execvpe(swipl) failed: No such file or directory",
+      "evidence": {
+        "command": [
+          "wsl",
+          "-e",
+          "swipl",
+          "--version"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e6253d3714c40cbbb0fa076053b927a0c0e378ab8275ce921e12c807b5b4db02",
+        "exitstatus": 1,
+        "timed_out": false,
+        "duration_seconds": 0.609
+      }
+    },
+    "ghc": {
+      "name": "ghc",
+      "command": [
+        "wsl",
+        "-e",
+        "ghc",
+        "--version"
+      ],
+      "available": false,
+      "status": "failed",
+      "version_line": null,
+      "stderr": "<3>WSL (276003 - Relay) ERROR: CreateProcessCommon:818: execvpe(ghc) failed: No such file or directory",
+      "evidence": {
+        "command": [
+          "wsl",
+          "-e",
+          "ghc",
+          "--version"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "80c3c0ec816b8e30f986bf80557e256b29a0852aeeb535cc39ad0740879e8313",
+        "exitstatus": 1,
+        "timed_out": false,
+        "duration_seconds": 0.381
+      }
+    },
+    "runghc": {
+      "name": "runghc",
+      "command": [
+        "wsl",
+        "-e",
+        "runghc",
+        "--version"
+      ],
+      "available": false,
+      "status": "failed",
+      "version_line": null,
+      "stderr": "<3>WSL (276027 - Relay) ERROR: CreateProcessCommon:818: execvpe(runghc) failed: No such file or directory",
+      "evidence": {
+        "command": [
+          "wsl",
+          "-e",
+          "runghc",
+          "--version"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "94a378cca3c3b99b1d3818c8b0dbef5cd51b4de60a8906094d8f23113b7a522f",
+        "exitstatus": 1,
+        "timed_out": false,
+        "duration_seconds": 0.417
+      }
+    },
+    "iverilog": {
+      "name": "iverilog",
+      "command": [
+        "wsl",
+        "-e",
+        "iverilog",
+        "-V"
+      ],
+      "available": false,
+      "status": "failed",
+      "version_line": null,
+      "stderr": "<3>WSL (276030 - Relay) ERROR: CreateProcessCommon:818: execvpe(iverilog) failed: No such file or directory",
+      "evidence": {
+        "command": [
+          "wsl",
+          "-e",
+          "iverilog",
+          "-V"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "f4c9cacb4ba3f04a724e29365f2300f1fc8750ac2d39039de67697b1c7f5e388",
+        "exitstatus": 1,
+        "timed_out": false,
+        "duration_seconds": 0.496
+      }
+    },
+    "verilator": {
+      "name": "verilator",
+      "command": [
+        "wsl",
+        "-e",
+        "verilator",
+        "--version"
+      ],
+      "available": false,
+      "status": "failed",
+      "version_line": null,
+      "stderr": "<3>WSL (276033 - Relay) ERROR: CreateProcessCommon:818: execvpe(verilator) failed: No such file or directory",
+      "evidence": {
+        "command": [
+          "wsl",
+          "-e",
+          "verilator",
+          "--version"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "7318abf15d184a434fa6567e48526449543e73a50f71d2904cce6a4110284184",
+        "exitstatus": 1,
+        "timed_out": false,
+        "duration_seconds": 0.435
+      }
+    },
+    "yosys": {
+      "name": "yosys",
+      "command": [
+        "wsl",
+        "-e",
+        "yosys",
+        "-V"
+      ],
+      "available": false,
+      "status": "failed",
+      "version_line": null,
+      "stderr": "<3>WSL (276036 - Relay) ERROR: CreateProcessCommon:818: execvpe(yosys) failed: No such file or directory",
+      "evidence": {
+        "command": [
+          "wsl",
+          "-e",
+          "yosys",
+          "-V"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "27b96e4b7d8ac00f3e5cf6e4192409a0c6c6a4ce5cd8dfb68c3d9081e72a72c5",
+        "exitstatus": 1,
+        "timed_out": false,
+        "duration_seconds": 0.393
+      }
+    }
+  },
+  "build": {
+    "command": "lake build ML50IR",
+    "status": "passed",
+    "stdout_sha256": "7068e08e4bcd2baf1a8b5903377b38bbda3c179c978e522655b804370da24768",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tests": [
+    {
+      "test": "test/ml50ir_lean_test.rb",
+      "command": "ruby -w test/ml50ir_lean_test.rb",
+      "status": "passed",
+      "exitstatus": 0,
+      "runs": 3,
+      "assertions": 103,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary_line": "3 runs, 103 assertions, 0 failures, 0 errors, 0 skips",
+      "stdout_sha256": "89b727dc98436f0d1c1cdb2a7c39b4f18fada0cae322f687804e43c7dd0db6a0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "test": "test/ml50ir_memory_test.rb",
+      "command": "ruby -w test/ml50ir_memory_test.rb",
+      "status": "passed",
+      "exitstatus": 0,
+      "runs": 8,
+      "assertions": 80,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary_line": "8 runs, 80 assertions, 0 failures, 0 errors, 0 skips",
+      "stdout_sha256": "862c79fcf8df975d60a643677f76f701f7bb0a45021d51a6a8c773aa7afa6668",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "test": "test/ml50ir_functional_test.rb",
+      "command": "ruby -w test/ml50ir_functional_test.rb",
+      "status": "passed",
+      "exitstatus": 0,
+      "runs": 6,
+      "assertions": 42,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary_line": "6 runs, 42 assertions, 0 failures, 0 errors, 0 skips",
+      "stdout_sha256": "a3478f5fd70040de974bd72b6a62de4c23d377c4922c0300aa684fed0520c806",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "test": "test/ml50ir_hardware_test.rb",
+      "command": "ruby -w test/ml50ir_hardware_test.rb",
+      "status": "passed",
+      "exitstatus": 0,
+      "runs": 8,
+      "assertions": 56,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary_line": "8 runs, 56 assertions, 0 failures, 0 errors, 0 skips",
+      "stdout_sha256": "3e3a7c32b1fcb07a1b290ff1773040313c664b815e7e24ba75027a0e80c9cab2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "test": "test/ml50ir_refinement_test.rb",
+      "command": "ruby -w test/ml50ir_refinement_test.rb",
+      "status": "passed",
+      "exitstatus": 0,
+      "runs": 6,
+      "assertions": 54,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary_line": "6 runs, 54 assertions, 0 failures, 0 errors, 0 skips",
+      "stdout_sha256": "eadb9ee64d233b4ebb4f3804de154a868ae0b2058960457eeaaddfb6fab056cc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "test": "test/ml50ir_matrix_test.rb",
+      "command": "ruby -w test/ml50ir_matrix_test.rb",
+      "status": "passed",
+      "exitstatus": 0,
+      "runs": 5,
+      "assertions": 267,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary_line": "5 runs, 267 assertions, 0 failures, 0 errors, 0 skips",
+      "stdout_sha256": "bbbeddb2ec8aea5009c66addbcdaa19fb8e3e7b4c7cdfebf41cfaec51ffaf754",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    {
+      "test": "test/ml50ir_external_test.rb",
+      "command": "ruby -w test/ml50ir_external_test.rb",
+      "status": "passed",
+      "exitstatus": 0,
+      "runs": 9,
+      "assertions": 162,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary_line": "9 runs, 162 assertions, 0 failures, 0 errors, 0 skips",
+      "stdout_sha256": "73aee34a5a6427cd82d52461643a0dd5bd6a72eee472cd2987e1a92fe541b04e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    }
+  ],
+  "external": {
+    "schema_version": 1,
+    "toolchain": {
+      "ruby": {
+        "available": true,
+        "version": "4.0.10",
+        "version_line": "4.0.10",
+        "platform": "x64-mingw-ucrt",
+        "engine": "ruby"
+      },
+      "lean": {
+        "name": "lean",
+        "command": [
+          "lean",
+          "--version"
+        ],
+        "available": true,
+        "status": "ok",
+        "version_line": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "stderr": null,
+        "evidence": {
+          "command": [
+            "lean",
+            "--version"
+          ],
+          "stdout_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exitstatus": 0,
+          "timed_out": false,
+          "duration_seconds": 0.375
+        }
+      },
+      "lake": {
+        "name": "lake",
+        "command": [
+          "lake",
+          "--version"
+        ],
+        "available": true,
+        "status": "ok",
+        "version_line": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+        "stderr": null,
+        "evidence": {
+          "command": [
+            "lake",
+            "--version"
+          ],
+          "stdout_sha256": "8c62ce15e83418b092c8f6a95b63dda816652ca483a9052d458cf85fbd21023d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exitstatus": 0,
+          "timed_out": false,
+          "duration_seconds": 0.393
+        }
+      },
+      "rustc": {
+        "name": "rustc",
+        "command": [
+          "rustc",
+          "--version"
+        ],
+        "available": true,
+        "status": "ok",
+        "version_line": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+        "stderr": null,
+        "evidence": {
+          "command": [
+            "rustc",
+            "--version"
+          ],
+          "stdout_sha256": "2d65913be579a9932e833cc5a9ec9da203ac9b56868eee0f01b450c929001c40",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exitstatus": 0,
+          "timed_out": false,
+          "duration_seconds": 0.175
+        }
+      },
+      "windows_gcc": {
+        "name": "windows-gcc",
+        "command": [
+          "gcc",
+          "--version"
+        ],
+        "available": true,
+        "status": "ok",
+        "version_line": "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0",
+        "stderr": null,
+        "evidence": {
+          "command": [
+            "gcc",
+            "--version"
+          ],
+          "stdout_sha256": "9eaa578e330ee4eed357f0a1474867ea6a92a5c0e2a2736d3cd6a645a8f0f1d3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exitstatus": 0,
+          "timed_out": false,
+          "duration_seconds": 0.12
+        }
+      },
+      "wsl": {
+        "available": true
+      },
+      "wsl_gcc": {
+        "name": "wsl-gcc",
+        "command": [
+          "wsl",
+          "-e",
+          "gcc",
+          "--version"
+        ],
+        "available": true,
+        "status": "ok",
+        "version_line": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "stderr": null,
+        "evidence": {
+          "command": [
+            "wsl",
+            "-e",
+            "gcc",
+            "--version"
+          ],
+          "stdout_sha256": "6e876a25bb7fdb71ab2914e8f1eeaa00cc61d20a36a6c2981ab7d4d7ceab42f8",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exitstatus": 0,
+          "timed_out": false,
+          "duration_seconds": 0.35
+        }
+      },
+      "wsl_z3": {
+        "name": "wsl-z3",
+        "command": [
+          "wsl",
+          "-e",
+          "z3",
+          "--version"
+        ],
+        "available": true,
+        "status": "ok",
+        "version_line": "Z3 version 4.13.3 - 64 bit",
+        "stderr": null,
+        "evidence": {
+          "command": [
+            "wsl",
+            "-e",
+            "z3",
+            "--version"
+          ],
+          "stdout_sha256": "83a4e37a6e73b423f422a89463ac246254924114f077f4edc22680e0acbafa67",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exitstatus": 0,
+          "timed_out": false,
+          "duration_seconds": 0.332
+        }
+      },
+      "wsl_valgrind": {
+        "name": "wsl-valgrind",
+        "command": [
+          "wsl",
+          "-e",
+          "valgrind",
+          "--version"
+        ],
+        "available": false,
+        "status": "failed",
+        "version_line": null,
+        "stderr": "<3>WSL (275976 - Relay) ERROR: CreateProcessCommon:818: execvpe(valgrind) failed: No such file or directory",
+        "evidence": {
+          "command": [
+            "wsl",
+            "-e",
+            "valgrind",
+            "--version"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "4d33fda6236921bec04483efb87e37a28688034e5ab30f551e04f907ee3d00ce",
+          "exitstatus": 1,
+          "timed_out": false,
+          "duration_seconds": 0.456
+        }
+      },
+      "swipl": {
+        "name": "swipl",
+        "command": [
+          "wsl",
+          "-e",
+          "swipl",
+          "--version"
+        ],
+        "available": false,
+        "status": "failed",
+        "version_line": null,
+        "stderr": "<3>WSL (275980 - Relay) ERROR: CreateProcessCommon:818: execvpe(swipl) failed: No such file or directory",
+        "evidence": {
+          "command": [
+            "wsl",
+            "-e",
+            "swipl",
+            "--version"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e6253d3714c40cbbb0fa076053b927a0c0e378ab8275ce921e12c807b5b4db02",
+          "exitstatus": 1,
+          "timed_out": false,
+          "duration_seconds": 0.609
+        }
+      },
+      "ghc": {
+        "name": "ghc",
+        "command": [
+          "wsl",
+          "-e",
+          "ghc",
+          "--version"
+        ],
+        "available": false,
+        "status": "failed",
+        "version_line": null,
+        "stderr": "<3>WSL (276003 - Relay) ERROR: CreateProcessCommon:818: execvpe(ghc) failed: No such file or directory",
+        "evidence": {
+          "command": [
+            "wsl",
+            "-e",
+            "ghc",
+            "--version"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "80c3c0ec816b8e30f986bf80557e256b29a0852aeeb535cc39ad0740879e8313",
+          "exitstatus": 1,
+          "timed_out": false,
+          "duration_seconds": 0.381
+        }
+      },
+      "runghc": {
+        "name": "runghc",
+        "command": [
+          "wsl",
+          "-e",
+          "runghc",
+          "--version"
+        ],
+        "available": false,
+        "status": "failed",
+        "version_line": null,
+        "stderr": "<3>WSL (276027 - Relay) ERROR: CreateProcessCommon:818: execvpe(runghc) failed: No such file or directory",
+        "evidence": {
+          "command": [
+            "wsl",
+            "-e",
+            "runghc",
+            "--version"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "94a378cca3c3b99b1d3818c8b0dbef5cd51b4de60a8906094d8f23113b7a522f",
+          "exitstatus": 1,
+          "timed_out": false,
+          "duration_seconds": 0.417
+        }
+      },
+      "iverilog": {
+        "name": "iverilog",
+        "command": [
+          "wsl",
+          "-e",
+          "iverilog",
+          "-V"
+        ],
+        "available": false,
+        "status": "failed",
+        "version_line": null,
+        "stderr": "<3>WSL (276030 - Relay) ERROR: CreateProcessCommon:818: execvpe(iverilog) failed: No such file or directory",
+        "evidence": {
+          "command": [
+            "wsl",
+            "-e",
+            "iverilog",
+            "-V"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "f4c9cacb4ba3f04a724e29365f2300f1fc8750ac2d39039de67697b1c7f5e388",
+          "exitstatus": 1,
+          "timed_out": false,
+          "duration_seconds": 0.496
+        }
+      },
+      "verilator": {
+        "name": "verilator",
+        "command": [
+          "wsl",
+          "-e",
+          "verilator",
+          "--version"
+        ],
+        "available": false,
+        "status": "failed",
+        "version_line": null,
+        "stderr": "<3>WSL (276033 - Relay) ERROR: CreateProcessCommon:818: execvpe(verilator) failed: No such file or directory",
+        "evidence": {
+          "command": [
+            "wsl",
+            "-e",
+            "verilator",
+            "--version"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "7318abf15d184a434fa6567e48526449543e73a50f71d2904cce6a4110284184",
+          "exitstatus": 1,
+          "timed_out": false,
+          "duration_seconds": 0.435
+        }
+      },
+      "yosys": {
+        "name": "yosys",
+        "command": [
+          "wsl",
+          "-e",
+          "yosys",
+          "-V"
+        ],
+        "available": false,
+        "status": "failed",
+        "version_line": null,
+        "stderr": "<3>WSL (276036 - Relay) ERROR: CreateProcessCommon:818: execvpe(yosys) failed: No such file or directory",
+        "evidence": {
+          "command": [
+            "wsl",
+            "-e",
+            "yosys",
+            "-V"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "27b96e4b7d8ac00f3e5cf6e4192409a0c6c6a4ce5cd8dfb68c3d9081e72a72c5",
+          "exitstatus": 1,
+          "timed_out": false,
+          "duration_seconds": 0.393
+        }
+      }
+    },
+    "checks": [
+      {
+        "id": "z3.range_guard_valid",
+        "tool": "z3",
+        "version": "Z3 version 4.13.3 - 64 bit",
+        "command": "z3 -T:5000 -smt2 query.smt2",
+        "trust": "smtSolver",
+        "verdict": "verified",
+        "timeout_ms": 5000,
+        "output_sha256": "3aa96cd6b47b4b3022ac685e533188a712936fa1464c9668fdee66f142035278",
+        "assumptions": [
+          "SMT-LIB encoding is trusted",
+          "solver soundness is trusted"
+        ],
+        "detail": "solver answer: unsat"
+      },
+      {
+        "id": "z3.false_claim_sat",
+        "tool": "z3",
+        "version": "Z3 version 4.13.3 - 64 bit",
+        "command": "z3 -T:5000 -smt2 query.smt2",
+        "trust": "smtSolver",
+        "verdict": "violated",
+        "timeout_ms": 5000,
+        "output_sha256": "a452d17cba34def5905f5944f7a1a722060327e7d573be64c149aa5c96323812",
+        "assumptions": [
+          "SMT-LIB encoding is trusted",
+          "solver soundness is trusted"
+        ],
+        "detail": "solver answer: sat"
+      },
+      {
+        "id": "z3.unknown_propagation",
+        "tool": "z3",
+        "version": "Z3 version 4.13.3 - 64 bit",
+        "command": "z3 -T:5000 -smt2 query.smt2",
+        "trust": "smtSolver",
+        "verdict": "unknown",
+        "timeout_ms": 5000,
+        "output_sha256": "2da1cc5cae72ed96e954e21eec8bcb95686fa8b56405fa09410d7e3739bbcae8",
+        "assumptions": [
+          "SMT-LIB encoding is trusted",
+          "solver soundness is trusted"
+        ],
+        "detail": "solver answer: unknown"
+      },
+      {
+        "id": "c.safe.asan",
+        "tool": "gcc-asan",
+        "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "command": "gcc -fsanitize=address,undefined ... && ./probe",
+        "trust": "dynamicSanitizer",
+        "verdict": "verified",
+        "timeout_ms": 120000,
+        "output_sha256": "e62853de488331af0e01ff02b3fc6bd7c4de5888c237c9780884bd99fbf50b4e",
+        "assumptions": [
+          "sanitizer instrumentation is trusted",
+          "dynamic run is one input"
+        ],
+        "detail": "expected marker \"safe\"; exit 0"
+      },
+      {
+        "id": "c.uaf.asan",
+        "tool": "gcc-asan",
+        "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "command": "gcc -fsanitize=address,undefined ... && ./probe",
+        "trust": "dynamicSanitizer",
+        "verdict": "verified",
+        "timeout_ms": 120000,
+        "output_sha256": "ec8c7fa46325c92c644732cb10a7da86972b865ab42e478bd4cc2da770d5b8cb",
+        "assumptions": [
+          "sanitizer instrumentation is trusted",
+          "dynamic run is one input"
+        ],
+        "detail": "expected marker \"AddressSanitizer: heap-use-after-free\"; exit 6"
+      },
+      {
+        "id": "c.oob.asan",
+        "tool": "gcc-asan",
+        "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "command": "gcc -fsanitize=address,undefined ... && ./probe",
+        "trust": "dynamicSanitizer",
+        "verdict": "verified",
+        "timeout_ms": 120000,
+        "output_sha256": "f0e2a10d117dd95ff736724d3981372f59dc84a1fcb8a58186d93ebd71987f6f",
+        "assumptions": [
+          "sanitizer instrumentation is trusted",
+          "dynamic run is one input"
+        ],
+        "detail": "expected marker \"AddressSanitizer: heap-buffer-overflow\"; exit 6"
+      },
+      {
+        "id": "c.double_free.asan",
+        "tool": "gcc-asan",
+        "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "command": "gcc -fsanitize=address,undefined ... && ./probe",
+        "trust": "dynamicSanitizer",
+        "verdict": "verified",
+        "timeout_ms": 120000,
+        "output_sha256": "1b11a7651c2ef7cd36ac53dcd24c5b7ae3aabd846ddbb7ba0df8955f02f73cfd",
+        "assumptions": [
+          "sanitizer instrumentation is trusted",
+          "dynamic run is one input"
+        ],
+        "detail": "expected marker \"attempting double-free\"; exit 6"
+      },
+      {
+        "id": "c.uninit.native_detector",
+        "tool": "msan/valgrind",
+        "version": "absent",
+        "command": "command -v valgrind, clang",
+        "trust": "dynamicSanitizer",
+        "verdict": "unavailable",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "no MemorySanitizer/Valgrind available; uninitialised-read detection is only in the neutral IR"
+      },
+      {
+        "id": "rust.safe.compile",
+        "tool": "rustc",
+        "version": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+        "command": "rustc --edition 2021 safe_borrow.rs -o safe_borrow && ./safe_borrow",
+        "trust": "nativeCompiler",
+        "verdict": "verified",
+        "timeout_ms": 120000,
+        "output_sha256": "5187442f4756cc562ca6dd92e7f38ef30edf6712c86b6576e2c528b193f419f4",
+        "assumptions": [
+          "rustc type/borrow checking is trusted",
+          "runtime is one input"
+        ],
+        "detail": "safe borrow program compiles and runs"
+      },
+      {
+        "id": "rust.borrow_rejection",
+        "tool": "rustc",
+        "version": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+        "command": "rustc --edition 2021 use_after_move.rs",
+        "trust": "nativeCompiler",
+        "verdict": "verified",
+        "timeout_ms": 120000,
+        "output_sha256": "21c3d99f2ff021e3583f44bdec2b8165a53261a933e13566435bd5b5807e0a6d",
+        "assumptions": [
+          "rustc borrow checker is trusted",
+          "unsafe code is outside this probe"
+        ],
+        "detail": "expected borrow error code, observed error[E0382]"
+      },
+      {
+        "id": "lean.memory_theorems",
+        "tool": "lean",
+        "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "command": "lake env lean check.lean",
+        "trust": "leanKernel",
+        "verdict": "verified",
+        "timeout_ms": 180000,
+        "output_sha256": "d11ecf7759f7b88979978cd31cf0c9c8ba08f76f3743f985048e9963d514238a",
+        "assumptions": [
+          "Lean kernel",
+          "imported module definitions"
+        ],
+        "detail": "checked 3 theorems"
+      },
+      {
+        "id": "lean.refinement_theorems",
+        "tool": "lean",
+        "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "command": "lake env lean check.lean",
+        "trust": "leanKernel",
+        "verdict": "verified",
+        "timeout_ms": 180000,
+        "output_sha256": "d7679cf863d43735a436c0e14a17b7f32ced24fd22caff24542a57148fde94f3",
+        "assumptions": [
+          "Lean kernel",
+          "imported module definitions"
+        ],
+        "detail": "checked 4 theorems"
+      },
+      {
+        "id": "aeneas.charon.available",
+        "tool": "aeneas",
+        "version": "",
+        "command": "probe",
+        "trust": "externalProofTool",
+        "verdict": "unavailable",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "toolchain absent"
+      },
+      {
+        "id": "swipl.available",
+        "tool": "swipl",
+        "version": "",
+        "command": "wsl -e swipl --version",
+        "trust": "externalProofTool",
+        "verdict": "unavailable",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "toolchain absent"
+      },
+      {
+        "id": "ghc.available",
+        "tool": "ghc",
+        "version": "",
+        "command": "wsl -e ghc --version",
+        "trust": "externalProofTool",
+        "verdict": "unavailable",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "toolchain absent"
+      },
+      {
+        "id": "iverilog.available",
+        "tool": "iverilog",
+        "version": "",
+        "command": "wsl -e iverilog -V",
+        "trust": "externalProofTool",
+        "verdict": "unavailable",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "toolchain absent"
+      },
+      {
+        "id": "verilator.available",
+        "tool": "verilator",
+        "version": "",
+        "command": "wsl -e verilator --version",
+        "trust": "externalProofTool",
+        "verdict": "unavailable",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "toolchain absent"
+      },
+      {
+        "id": "yosys.available",
+        "tool": "yosys",
+        "version": "",
+        "command": "wsl -e yosys -V",
+        "trust": "externalProofTool",
+        "verdict": "unavailable",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "toolchain absent"
+      },
+      {
+        "id": "k.available",
+        "tool": "k",
+        "version": "",
+        "command": "probe",
+        "trust": "externalProofTool",
+        "verdict": "unavailable",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "toolchain absent"
+      },
+      {
+        "id": "llvm.available",
+        "tool": "llvm",
+        "version": "",
+        "command": "probe",
+        "trust": "externalProofTool",
+        "verdict": "unavailable",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "toolchain absent"
+      },
+      {
+        "id": "synthetic.timeout",
+        "tool": "ruby-sleep",
+        "version": "4.0.10",
+        "command": "ruby -e 'sleep 5' (1s adapter timeout)",
+        "trust": "unchecked",
+        "verdict": "timeout",
+        "timeout_ms": 1000,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "adapter wall-clock timeout; synthetic check, not a solver verdict (duration 1.569s)"
+      },
+      {
+        "id": "synthetic.unknown",
+        "tool": "synthetic-verifier",
+        "version": "0",
+        "command": "synthetic adapter returns unknown",
+        "trust": "unchecked",
+        "verdict": "unknown",
+        "timeout_ms": 0,
+        "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "assumptions": [],
+        "detail": "synthetic propagation check; not a claim about a real tool"
+      }
+    ],
+    "gates": {
+      "memory_safe_c": "verified",
+      "memory_uaf_detection": "verified",
+      "memory_uninit_native": "unavailable",
+      "refinement_ruby": "verified",
+      "refinement_c": "verified",
+      "refinement_aeneas": "unavailable",
+      "logic_native_prolog": "unavailable",
+      "logic_native_haskell": "unavailable",
+      "hardware_vendor_simulator": "unavailable",
+      "timeout_propagation": "timeout",
+      "unknown_propagation": "unknown"
+    }
+  },
+  "matrix": {
+    "criteria": 38,
+    "verified": 30,
+    "blocked": 8,
+    "status": "incomplete_due_to_blocked_toolchains",
+    "blocked_ids": [
+      "MEM-UNINIT-NATIVE",
+      "FUN-NATIVE-PROLOG",
+      "FUN-NATIVE-HASKELL",
+      "HW-VENDOR-SIMULATOR",
+      "HW-HARDWARE-IN-THE-LOOP",
+      "EXT-AENEAS-CHARON",
+      "EXT-K-FRAMEWORK",
+      "EXT-LLVM"
+    ]
+  },
+  "status": "incomplete_due_to_blocked_toolchains",
+  "limitations": [
+    "Native Prolog/Haskell differentials are blocked because swipl/ghc/runghc are absent.",
+    "Vendor HDL simulator and hardware-in-the-loop evidence are blocked.",
+    "Uninitialised-read native detection is blocked because MemorySanitizer/Valgrind are absent.",
+    "Aeneas/Charon, K and LLVM are candidates only, not executed.",
+    "ASan/UBSan evidence is dynamic and input-specific, not a proof of absence of UB.",
+    "The Lean printer, CRuby, GCC, rustc and Z3 are trusted/tested boundaries."
+  ]
+}

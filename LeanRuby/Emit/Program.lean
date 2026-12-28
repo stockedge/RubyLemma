@@ -24,7 +24,7 @@ structure EmitOptions where
   unverifiedTheorems : List String := []
   deriving Repr
 
-private def printWorkerMethod (adts : List AdtInfo) (adtConsts : Std.HashMap String String)
+def printWorkerMethod (adts : List AdtInfo) (adtConsts : Std.HashMap String String)
     (ctorConsts : Std.HashMap String String) (adtGuards : Std.HashMap String String)
     (methodNames : Std.HashMap String String) (tailMode : TailMode) (m : RMethod) : String :=
   let initCtx : PrintCtx := { adts, adtConsts, ctorConsts, adtGuards, methodNames }
@@ -65,7 +65,7 @@ private def printExportedWrapper (adts : List AdtInfo) (adtConsts : Std.HashMap 
         (printTypeGuard adtGuards rb rb ty).map fun g => s!"{rb} = {g}"
     else []
   let rbMethodName := methodNames.getD m.name (methodRubyName m.name)
-  let paramList := String.intercalate ", " (rbParams.map (·.1))
+  let paramList := String.intercalate ", " (rbParams.map (fun p => p.1))
   let callLine := s!"_impl_{rbMethodName}({paramList})"
   let fullBody :=
     if guardLines.isEmpty then callLine
@@ -79,58 +79,100 @@ private def printExportedWrapper (adts : List AdtInfo) (adtConsts : Std.HashMap 
 -- the same Lean program always prints the same names, but inserting a declaration can rename
 -- later ones that collide with it.
 private def buildMethodNameMap (methods : List RMethod) : Std.HashMap String String :=
-  let init : Std.HashMap String String × Std.HashSet String := ({}, {})
+  let init : Prod (Std.HashMap String String) (Std.HashSet String) := ({}, {})
   let state := methods.foldl (init := init) fun (m, used) meth =>
     let final := freshName used (methodRubyName meth.name)
     (m.insert meth.name final, used.insert final)
   state.1
 
-private def primArity : RPrim → Nat
+def primArity : RPrim -> Nat
   | .intLit _ | .boolLit _ | .strLit _ | .nilLit | .arrayEmpty | .optNone => 0
   | .neg | .intAbs | .maxZero | .boolNot | .strLen | .strByteSize | .intToStr | .boolToStr
   | .arrayReverse | .arrayLen | .optSome | .identity => 1
   | _ => 2
 
+mutual
 /-- First structural defect in a method body: something the printer would otherwise paper over
 with a made-up Ruby name or a silent `nil` operand. -/
-private partial def findDefect (arities : Std.HashMap String Nat) (bound : Std.HashSet String) :
-    RExpr → Option String
+def findDefect (arities : Std.HashMap String Nat) (bound : Std.HashSet String) (e : RExpr) :
+    Option String :=
+  match e with
   | .litInt _ | .litBool _ | .litStr _ | .litNil | .raiseUnreach => none
   | .var x => if bound.contains x then none else some s!"unbound variable `{x}`"
   | .prim op args =>
     if args.length != primArity op then
       some s!"primitive {repr op} takes {primArity op} operands, got {args.length}"
-    else args.findSome? (findDefect arities bound)
-  | .dataNew _ _ args => args.findSome? (findDefect arities bound)
+    else findDefectList arities bound args
+  | .dataNew _ _ args => findDefectList arities bound args
   | .dataField _ recv => findDefect arities bound recv
   | .localAssign x rhs body =>
-    (findDefect arities bound rhs).orElse fun _ => findDefect arities (bound.insert x) body
+    match findDefect arities bound rhs with
+    | some d => some d
+    | none => findDefect arities (bound.insert x) body
   | .caseIn discr arms def? =>
-    (findDefect arities bound discr).orElse fun _ =>
-      (arms.findSome? fun a => findDefect arities (a.binders.foldl (·.insert ·) bound) a.body).orElse fun _ =>
-        def?.bind (findDefect arities bound)
+    match findDefect arities bound discr with
+    | some d => some d
+    | none =>
+      match findDefectArms arities bound arms with
+      | some d => some d
+      | none => findDefectOpt arities bound def?
   | .send f args =>
     match arities[f]? with
     | none => some s!"call to unknown method `{f}`"
     | some arity =>
       if arity != args.length then some s!"call to `{f}` passes {args.length} arguments, expected {arity}"
-      else args.findSome? (findDefect arities bound)
+      else findDefectList arities bound args
+termination_by sizeOf e
 
-private def firstDuplicateMethodName? (methods : List RMethod) : Option String :=
+def findDefectList (arities : Std.HashMap String Nat) (bound : Std.HashSet String)
+    (args : List RExpr) : Option String :=
+  match args with
+  | [] => none
+  | a :: rest =>
+    match findDefect arities bound a with
+    | some d => some d
+    | none => findDefectList arities bound rest
+termination_by sizeOf args
+
+def findDefectArms (arities : Std.HashMap String Nat) (bound : Std.HashSet String)
+    (arms : List (CaseArm RExpr)) : Option String :=
+  match arms with
+  | [] => none
+  | { binders, body, .. } :: rest =>
+    match findDefect arities (binders.foldl (fun acc b => acc.insert b) bound) body with
+    | some d => some d
+    | none => findDefectArms arities bound rest
+termination_by sizeOf arms
+
+def findDefectOpt (arities : Std.HashMap String Nat) (bound : Std.HashSet String)
+    (def? : Option RExpr) : Option String :=
+  match def? with
+  | none => none
+  | some d => findDefect arities bound d
+termination_by sizeOf def?
+end
+
+def firstDuplicateMethodName? (methods : List RMethod) : Option String :=
   (methods.foldl (init := (({} : Std.HashSet String), (none : Option String))) fun (seen, dup) m =>
     (seen.insert m.name, dup.orElse fun _ => if seen.contains m.name then some m.name else none)).2
+
+private def splitDoubleColonAux (cur : List Char) : List Char -> List (List Char)
+  | [] => [cur.reverse]
+  | ':' :: ':' :: rest => cur.reverse :: splitDoubleColonAux [] rest
+  | c :: rest => splitDoubleColonAux (c :: cur) rest
 
 /-- Matches `^[A-Z]\w*(::[A-Z]\w*)*$` (ASCII only); `A:B` is rejected rather than normalised to `AB`.
 `BEGIN` and `END` are Ruby keywords, so `module BEGIN` is a syntax error. -/
 def isValidRubyModulePath (path : String) : Bool :=
-  path.splitOn "::" |>.all fun segment =>
-    match segment.toList with
+  (splitDoubleColonAux [] path.toList).all fun segment =>
+    match segment with
     | first :: rest =>
-      segment != "BEGIN" && segment != "END" &&
+      let segStr := String.ofList segment
+      segStr != "BEGIN" && segStr != "END" &&
         first.isUpper && rest.all fun c => c.isAlphanum || c == '_'
     | [] => false
 
-private def validateProgram (prog : RProgram) : Except String Unit :=
+def validateProgram (prog : RProgram) : Except String Unit :=
   match firstDuplicateMethodName? prog.methods with
   | some name => .error s!"method `{name}` is defined more than once"
   | none =>
@@ -145,7 +187,7 @@ private def validateProgram (prog : RProgram) : Except String Unit :=
 private def sortedNames (names : List String) : List String :=
   (names.toArray.qsort (fun a b => decide (a < b))).toList
 
-private def printProgramUnchecked (prog : RProgram) (opts : EmitOptions) : String :=
+def printProgramUnchecked (prog : RProgram) (opts : EmitOptions) : String :=
   let methodNames := buildMethodNameMap prog.methods
   let (adtConsts, ctorConsts, adtGuards) := buildAdtTables prog.adts
   let tailModes := classifyTailModes prog.methods
@@ -157,7 +199,7 @@ private def printProgramUnchecked (prog : RProgram) (opts : EmitOptions) : Strin
   let headerLines : List String :=
     [ "# frozen_string_literal: true",
       "# Auto-generated by lean_ruby (Lean 4 -> Ruby transpiler).",
-      "# Core→Ruby AST step proved (compileProg_sound); printer and runtime are tested only, not proved" ] ++
+      "# Core\u2192Ruby AST step proved (compileProg_sound); printer and runtime are tested only, not proved" ] ++
     theoremLine "Verified & erased theorems" opts.erasedTheorems ++
     theoremLine "Unverified theorems, not certified" opts.unverifiedTheorems
   let requireLines : List String :=
@@ -168,7 +210,7 @@ private def printProgramUnchecked (prog : RProgram) (opts : EmitOptions) : Strin
         s!"  raise \"incompatible lean_runtime.rb (RUNTIME_VERSION #\{LeanRuntime::RUNTIME_VERSION}, " ++
         s!"this generated code needs {leanRuntimeVersion})\"\nend" ]
     else []
-  let adtDefs := (prog.adts.map (printAdtDef adtConsts ctorConsts)).filter (!·.isEmpty)
+  let adtDefs := (prog.adts.map (printAdtDef adtConsts ctorConsts)).filter (fun s => !s.isEmpty)
   let exportedMethods := prog.methods.filter fun m =>
     opts.exportedNames.isEmpty || opts.exportedNames.contains m.name
   let wrapperDefs := exportedMethods.map (printExportedWrapper prog.adts adtConsts ctorConsts adtGuards methodNames opts.enforceInputTypes)
@@ -196,7 +238,7 @@ private def printProgramUnchecked (prog : RProgram) (opts : EmitOptions) : Strin
   let wrappedBody :=
     match opts.moduleName with
     | some modNm =>
-      let nameParts := (modNm.splitOn "::").filter (!·.isEmpty)
+      let nameParts := (modNm.splitOn "::").filter (fun s => !s.isEmpty)
       let modParts := if opts.preserveModuleName then nameParts else nameParts.map toConstPart
       match modParts with
       | [] => s!"module LeanMod\n  extend self\n\n{indentLines 1 body}\nend"

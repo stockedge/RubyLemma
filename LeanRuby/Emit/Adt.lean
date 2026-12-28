@@ -14,8 +14,8 @@ namespace LeanRuby.Emit
 open LeanRuby.CoreToRuby
 
 def buildAdtTables (adts : List AdtInfo) :
-    (Std.HashMap String String × Std.HashMap String String × Std.HashMap String String) :=
-  let init : (Std.HashMap String String × Std.HashSet String × Std.HashMap String String × Std.HashMap String String × Std.HashSet String) :=
+    (Prod (Std.HashMap String String) (Prod (Std.HashMap String String) (Std.HashMap String String))) :=
+  let init : (Prod (Std.HashMap String String) (Prod (Std.HashSet String) (Prod (Std.HashMap String String) (Prod (Std.HashMap String String) (Std.HashSet String))))) :=
     ({}, reservedRubyConsts, {}, {}, {})
   let state := adts.foldl (init := init) fun (cMap, usedC, ctorMap, gMap, usedG) adt =>
     if adt.name == "Prod" then
@@ -47,7 +47,7 @@ def buildAdtTables (adts : List AdtInfo) :
           -- Ruby only allows `!` as the last character of a method name, so the numeric suffix of a
           -- collision goes before it (`_guard_foo_bar_2!`), unlike `freshName`.
           let stem := gFull.dropEnd 1 |>.toString
-          (((List.range (usedG.size + 1)).map fun k => s!"{stem}_{k + 2}!").find? (!usedG.contains ·)).getD gFull
+          (((List.range (usedG.size + 1)).map fun k => s!"{stem}_{k + 2}!").find? (fun cand => !usedG.contains cand)).getD gFull
       (cMap.insert adt.name adtConst, usedC', ctorMap', gMap.insert adt.name guardName, usedG.insert guardName)
   (state.1, state.2.2.1, state.2.2.2.1)
 
@@ -58,7 +58,7 @@ def printAdtDef (adtConsts : Std.HashMap String String) (ctorConsts : Std.HashMa
   else
     let adtConst := adtConsts.getD adt.name (toConstPart (shortLeanName adt.name))
     if adt.isStruct then
-      let fields := (adt.ctors[0]?).map (·.fields) |>.getD []
+      let fields := (adt.ctors[0]?).map (fun c => c.fields) |>.getD []
       if fields.isEmpty then
         s!"{adtConst} = Data.define"
       else
@@ -78,7 +78,7 @@ def printAdtDef (adtConsts : Std.HashMap String String) (ctorConsts : Std.HashMa
 /-- Ruby expression that checks and canonicalises `valExpr` as `ty`, or none when no check is needed.
 `boundedAdts` are the recursive ADTs, whose guard inside another bounded guard is the `depth`-counting
 `_bounded_guard_*!` (see `printAdtGuard`); everywhere else they are called through their entry guard. -/
-partial def printTypeGuard (adtGuards : Std.HashMap String String) (valExpr labelInterp : String)
+def printTypeGuard (adtGuards : Std.HashMap String String) (valExpr labelInterp : String)
     (ty : Ty) (depth : Nat := 0) (boundedAdts : Std.HashSet String := {}) : Option String :=
   let labelExpr := s!"\"{labelInterp}\""
   match ty with
@@ -123,7 +123,7 @@ partial def printTypeGuard (adtGuards : Std.HashMap String String) (valExpr labe
   | .unit => none
 
 /-- Names of the guarded ADTs that `ty` mentions, looking through `List`, `Option` and `Prod`. -/
-private def guardedAdtRefs (adtGuards : Std.HashMap String String) : Ty → List String
+private def guardedAdtRefs (adtGuards : Std.HashMap String String) : Ty -> List String
   | .adt nm => if nm != "Prod" && adtGuards.contains nm then [nm] else []
   | .list elem | .option elem => guardedAdtRefs adtGuards elem
   | .prod fstTy sndTy => guardedAdtRefs adtGuards fstTy ++ guardedAdtRefs adtGuards sndTy
@@ -132,12 +132,13 @@ private def guardedAdtRefs (adtGuards : Std.HashMap String String) : Ty → List
 private def adtFieldRefs (adtGuards : Std.HashMap String String) (adt : AdtInfo) : List String :=
   adt.ctors.flatMap fun c => c.fields.flatMap fun f => guardedAdtRefs adtGuards f.ty
 
-private partial def adtsReachableFrom (refsOf : String → List String) (seen : Std.HashSet String) :
-    List String → Std.HashSet String
-  | [] => seen
-  | nm :: rest =>
-    if seen.contains nm then adtsReachableFrom refsOf seen rest
-    else adtsReachableFrom refsOf (seen.insert nm) (refsOf nm ++ rest)
+def adtsReachableFrom (refsOf : String -> List String) :
+    Nat -> Std.HashSet String -> List String -> Std.HashSet String
+  | 0, seen, _ => seen
+  | _, seen, [] => seen
+  | fuel + 1, seen, nm :: rest =>
+    if seen.contains nm then adtsReachableFrom refsOf fuel seen rest
+    else adtsReachableFrom refsOf fuel (seen.insert nm) (refsOf nm ++ rest)
 
 private def adtRefsTable (adtGuards : Std.HashMap String String) (adts : List AdtInfo) :
     Std.HashMap String (List String) :=
@@ -149,18 +150,24 @@ with an explicit stack: Ruby recursion would overflow the VM stack on a deep inp
 def recursiveAdtNames (adtGuards : Std.HashMap String String) (adts : List AdtInfo) : Std.HashSet String :=
   let refs := adtRefsTable adtGuards adts
   let refsOf := fun nm => refs.getD nm []
+  let totalEdges := adts.foldl (fun acc a => acc + (refs.getD a.name []).length) 0
+  let fuel := (adts.length + 1) * (adts.length + 2) + 2 * totalEdges
   Std.HashSet.ofList <| (adts.filter fun adt =>
-    adtGuards.contains adt.name && (adtsReachableFrom refsOf {} (refsOf adt.name)).contains adt.name).map (·.name)
+    adtGuards.contains adt.name &&
+      (adtsReachableFrom refsOf fuel {} (refsOf adt.name)).contains adt.name).map (fun a => a.name)
 
 /-- The recursive ADTs and everything their fields mention: what `GUARD_SCHEMA` has to describe so
 that one walk can check a whole value. -/
 def guardSchemaAdtNames (adtGuards : Std.HashMap String String) (adts : List AdtInfo)
     (recursiveAdts : Std.HashSet String) : Std.HashSet String :=
   let refs := adtRefsTable adtGuards adts
-  adtsReachableFrom (fun nm => refs.getD nm []) {} recursiveAdts.toList
+  let initList := recursiveAdts.toList
+  let totalEdges := adts.foldl (fun acc a => acc + (refs.getD a.name []).length) 0
+  let fuel := (adts.length + 1) * (adts.length + 2) + totalEdges + initList.length
+  adtsReachableFrom (fun nm => refs.getD nm []) fuel {} initList
 
 private def printSchemaType (adtConsts : Std.HashMap String String) (adtGuards : Std.HashMap String String) :
-    Ty → String
+    Ty -> String
   | .nat => ":nat"
   | .int => ":int"
   | .bool => ":bool"
@@ -181,7 +188,7 @@ constants it names. -/
 def printGuardSchema (adtConsts : Std.HashMap String String) (ctorConsts : Std.HashMap String String)
     (adtGuards : Std.HashMap String String) (schemaAdts : Std.HashSet String) (adts : List AdtInfo) :
     Option String :=
-  let entries := adts.filter (schemaAdts.contains ·.name) |>.map fun adt =>
+  let entries := adts.filter (fun a => schemaAdts.contains a.name) |>.map fun adt =>
     let adtConst := adtConsts.getD adt.name (toConstPart (shortLeanName adt.name))
     let ctorLines := adt.ctors.map fun c =>
       let klass :=
@@ -215,7 +222,7 @@ def printAdtGuard (adtConsts : Std.HashMap String String) (ctorConsts : Std.Hash
       (printTypeGuard adtGuards vName s!"#\{name}.{rbF}" f.ty 0 boundedAdts).getD vName
     let body :=
       if adt.isStruct then
-        let fields := (adt.ctors[0]?).map (·.fields) |>.getD []
+        let fields := (adt.ctors[0]?).map (fun c => c.fields) |>.getD []
         let bodyLines :=
           [ s!"unless LeanRuntime::INSTANCE_OF.bind_call(value, {adtConst})",
             s!"  raise ArgumentError, \"#\{name} must be {adtConst}, got #\{LeanRuntime.describe_input(value)}\"",
@@ -228,9 +235,9 @@ def printAdtGuard (adtConsts : Std.HashMap String String) (ctorConsts : Std.Hash
               (vName, fieldGuard rbF vName f)
             let destructLhs :=
               if fieldVars.length == 1 then s!"{fieldVars[0]!.1},"
-              else String.intercalate ", " (fieldVars.map (·.1))
+              else String.intercalate ", " (fieldVars.map (fun fv => fv.1))
             let destructLine := s!"{destructLhs} = LeanRuntime::DATA_DECONSTRUCT.bind_call(value)"
-            let canonArgs := fieldVars.map (·.2)
+            let canonArgs := fieldVars.map (fun fv => fv.2)
             [destructLine, s!"{adtConst}.new({String.intercalate ", " canonArgs})"])
         String.intercalate "\n" bodyLines
       else
@@ -246,9 +253,9 @@ def printAdtGuard (adtConsts : Std.HashMap String String) (ctorConsts : Std.Hash
                 (vName, fieldGuard rbF vName f)
               let destructLhs :=
                 if fieldVars.length == 1 then s!"{fieldVars[0]!.1},"
-                else String.intercalate ", " (fieldVars.map (·.1))
+                else String.intercalate ", " (fieldVars.map (fun fv => fv.1))
               let destructLine := s!"  {destructLhs} = LeanRuntime::DATA_DECONSTRUCT.bind_call(value)"
-              let retLine := s!"  return {fullConst}.new({String.intercalate ", " (fieldVars.map (·.2))})"
+              let retLine := s!"  return {fullConst}.new({String.intercalate ", " (fieldVars.map (fun fv => fv.2))})"
               destructLine ++ "\n" ++ retLine
           checkLine ++ "\n" ++ inner ++ "\nend"
         let fallbackLine := s!"raise ArgumentError, \"#\{name} must be {adtConst}, got #\{LeanRuntime.describe_input(value)}\""

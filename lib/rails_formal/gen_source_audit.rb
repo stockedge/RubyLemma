@@ -1,8 +1,12 @@
 # frozen_string_literal: true
 require "prism"
+require_relative "gen_trim_examples"
 require_relative "gen_guard_source"
+require_relative "gen_substitution_paths"
+require_relative "gen_trim_merge"
 require_relative "gen_locals"
 require_relative "gen_thread_source"
+require_relative "gen_transaction_source"
 require_relative "gen_loop"
 require_relative "gen_text"
 require_relative "gen_array"
@@ -22,11 +26,21 @@ module RailsFormal
     include GenMatcherTranslation
     attr_reader :units, :opcodes, :proofs, :direct_inputs
     EVAL = %i[eval class_eval instance_eval module_eval].freeze
-    attr_reader :guard_sources, :eval_scopes, :binding_origins
+    attr_reader :guard_sources, :eval_scopes, :binding_origins, :eval_handler_sources
+    attr_reader :substitution_paths, :trim_paths, :trim_bytecode, :trim_prefix, :trim_branch, :trim_flow, :trim_merge
     def initialize
+      @trim_index = GenTrimExamples::Index.new
       @direct_inputs = {}
       @guard_sources = {}
+      @substitution_paths = {}
+      @trim_paths = {}
+      @trim_bytecode = {}
+      @trim_prefix = {}
+      @trim_branch = {}
+      @trim_flow = {}
+      @trim_merge = {}
       @eval_scopes = {}
+      @eval_handler_sources = {}
       @binding_origins = {}
       @eval_texts = {}
       @candidate_bytes = {}
@@ -53,6 +67,14 @@ module RailsFormal
        "sha256"=>Digest::SHA256.hexdigest(binary)}
     rescue StandardError, NotImplementedError
       {"status"=>"unknown"}
+    end
+
+    def trim_snapshot
+      @trim_index.snapshot
+    end
+
+    def trim_examples
+      @trim_index.resolved
     end
 
     def scan(source, path, depth = 0, compiled: nil)
@@ -88,6 +110,7 @@ module RailsFormal
       rescue SyntaxError, ArgumentError, EncodingError
         @unit["status"] = "compile_error"
       end
+      @trim_index.add(parsed.value, path, @unit["sha256"]) if @unit["origin"] == "file"
       visit(parsed.value)
     rescue StandardError, SystemStackError => e
       @unit["status"] = "unknown"
@@ -98,9 +121,14 @@ module RailsFormal
 
     def record_threads(node,body)
       model = GenThreadSource.new.extract(body,example: Prism::CallNode === node)
+      parser = GenTransactionSource.new if !model && Prism::CallNode === node
+      model = parser.extract(body) if parser
       return unless model
-      (@unit["thread_models"] ||= []) << {"line"=>node.location.start_line,
+      entry = {"line"=>node.location.start_line,
         "column"=>node.location.start_column,"model"=>model,"model_correspondence"=>"unknown"}
+      entry["transaction_expressions"] = parser.expressions if parser && parser.expressions
+      entry["transaction_deltas"] = parser.deltas if entry["transaction_expressions"]
+      (@unit["thread_models"] ||= []) << entry
     end
 
     def visit_call_node(node)
@@ -120,6 +148,11 @@ module RailsFormal
           scan(arg.unescaped, "#{@unit['path']}@#{row['line']}:#{node.location.start_column}", @depth + 1)
         elsif @depth < 8 && (found = eval_candidates(arg)) && found.first.all?(String)
           values,guards = found
+          if @trim_trace.any?(&:last)
+            trim_rows[row.object_id] = @trim_trace.dup
+            trim_links[row.object_id] = @trim_edges.dup.freeze
+          end
+          substitution_rows[row.object_id] = @substitution_trace unless @substitution_trace.empty?
           row["candidates"] = []
           values.each do |text|
             if @remaining_candidates.zero?
@@ -160,19 +193,26 @@ module RailsFormal
         proofs << [entry, *pair]
       end
       super
-      register_eval_scope(node.body,seq,[]) if seq && @unit["origin"] == "file"
+      register_eval_scope(node.body,seq,[],method_node:node) if seq && @unit["origin"] == "file"
       return unless Prism::StatementsNode === node.body && node.parameters &&
         node.parameters.requireds.all?(Prism::RequiredParameterNode)
       node.body.body.each do |call|
         next unless Prism::CallNode === call && EVAL.include?(call.name) && call.respond_to?(:node_id)
         site = @unit["dynamic"].find { |r| r["node_id"] == call.node_id && r["candidate_guards"] }
         @guard_sources[site.object_id] = GenGuardSource.new(node,call,@candidate_bytes,seq) if site
+        @substitution_paths[site.object_id] = GenSubstitutionPaths.new(node,call,@candidate_bytes,seq) if site && substitution_rows.key?(site.object_id)
+        @trim_paths[site.object_id] = GenTrimPaths.new(node,call,@candidate_bytes,seq) if site && trim_rows.key?(site.object_id)
+        @trim_bytecode[site.object_id] = GenTrimExecution.new(node,call,@candidate_bytes,seq) if site && trim_rows.key?(site.object_id)
+        @trim_prefix[site.object_id] = GenTrimPrefix.new(node,call,@candidate_bytes,seq) if site && trim_rows.key?(site.object_id)
+        @trim_branch[site.object_id] = GenTrimBranch.new(node,call,@candidate_bytes,seq) if site && trim_rows.key?(site.object_id)
+        @trim_flow[site.object_id] = GenTrimFlow.new(node,call,@candidate_bytes,seq) if site && trim_rows.key?(site.object_id)
+        @trim_merge[site.object_id] = GenTrimMerge.new(node,call,@candidate_bytes,seq) if site && trim_rows.key?(site.object_id)
       end
     end
 
     # Frame zero is reserved for the eval program itself. Keep each lexical
     # table separately, even if a block shadows a name from its parent.
-    def register_eval_scope(body,seq,parents)
+    def register_eval_scope(body,seq,parents,method_node:nil)
       return unless seq && body && parents.size < 16 && seq[10].all?(Symbol)
       tables = [seq[10]] + parents
       return if tables.sum(&:size) > 64
@@ -209,6 +249,7 @@ module RailsFormal
           end
           key = [@unit["path"],@unit["sha256"],site["line"],site["node_id"]]
           @eval_scopes[key] = [tables,choices,saved ? env.name.to_s : !!env,!!node.receiver,seq] unless choices.empty?
+          @eval_handler_sources[key] = method_node if method_node && !seq[12].empty? && !choices.empty?
         end
       end
       visit.call(body)

@@ -51,6 +51,7 @@ module RailsFormalDemoCLI
     runner = RailsFormal::NeutralRailsDemo::Runner.new(
       roots: options.fetch(:roots),
       workspace: options.fetch(:workspace),
+      real_rails: options.fetch(:real_rails, false),
       timeout: options.fetch(:timeout),
       expectations_path: options.fetch(:expectations),
       selected_ids: options.fetch(:selected),
@@ -107,6 +108,7 @@ module RailsFormalDemoCLI
       parser.on("--expectations PATH", "Independent expectations JSON") do |value|
         options[:expectations] = File.expand_path(value)
       end
+      parser.on("--real-rails", "Use Rails and SQLite for the neutral consumer") { options[:real_rails] = true }
       parser.on("--allow-execution", "Explicit consent to execute target Ruby in an isolated copy") do
         options[:allow_execution] = true
       end
@@ -183,6 +185,7 @@ module RailsFormalDemoCLI
     puts "  --rails-example PATH        rails_example checkout (default: repo rails_example)"
     puts "  --consumer PATH             neutral consumer checkout (default: repo fixture)"
     puts "  --expectations PATH         independent expectations JSON (versioned schema)"
+    puts "  --real-rails                Boot the neutral consumer with Rails and SQLite"
     puts "  --allow-execution           Explicit consent to execute target Ruby in an isolated copy"
     puts "  --select ID                 Selected path id (repeatable; at least 6 paths required)"
     puts "  --timeout SECONDS           Per-command timeout in seconds (default: 60)"

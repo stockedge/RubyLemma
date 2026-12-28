@@ -930,6 +930,10 @@ module RailsFormal
                        else
                          "no_counterexample"
                        end
+      graph = search.fetch("graph")
+      goal_entered = graph.fetch("order").any? do |key|
+        model.fetch("goal").call(graph.fetch("states").fetch(key))
+      end
       {
         "schema_version" => SCHEMA_VERSION,
         "kind" => "rails_formal_gap_37_liveness_check",
@@ -946,9 +950,7 @@ module RailsFormal
         "unfair_schedules" => unfair_cycles,
         "all_bad_cycles" => cycles,
         "reachable_bad_states" => search.fetch("bad_states"),
-        "goal_state_entered" => search.fetch("graph").fetch("order").any? do |key|
-          model.fetch("goal").call(search.fetch("graph").fetch("states").fetch(key))
-        end
+        "goal_state_entered" => goal_entered
       }
     end
 
@@ -1104,23 +1106,27 @@ module RailsFormal
       intermittent_weak = check_liveness(intermittent, fairness: "weak")
       intermittent_strong = check_liveness(intermittent, fairness: "strong")
 
+      continuous_weak_unfair = continuous_weak.fetch("unfair_schedules").any? do |entry|
+        entry.fetch("classification") == "unfair_schedule" &&
+          entry.fetch("violation_reason").include?("weak_fairness_violation:serve")
+      end
+      continuous_strong_unfair = continuous_strong.fetch("unfair_schedules").any? do |entry|
+        entry.fetch("violation_reason").include?("strong_fairness_violation:serve")
+      end
+      intermittent_strong_unfair = intermittent_strong.fetch("unfair_schedules").any? do |entry|
+        entry.fetch("violation_reason").include?("strong_fairness_violation:serve")
+      end
+
       checks = {
         "continuous_no_fairness_starvation_detected" =>
           continuous_none.fetch("status") == "starvation_counterexample" &&
             !continuous_none.fetch("counterexample").nil?,
         "continuous_weak_fairness_rejects_unfair_schedule" =>
           continuous_weak.fetch("status") == "unfair_schedule_only" &&
-            continuous_weak.fetch("counterexample").nil? &&
-            continuous_weak.fetch("unfair_schedules").any? do |entry|
-              entry.fetch("classification") == "unfair_schedule" &&
-                entry.fetch("violation_reason").include?("weak_fairness_violation:serve")
-            end,
+            continuous_weak.fetch("counterexample").nil? && continuous_weak_unfair,
         "continuous_strong_fairness_rejects_unfair_schedule" =>
           continuous_strong.fetch("status") == "unfair_schedule_only" &&
-            continuous_strong.fetch("counterexample").nil? &&
-            continuous_strong.fetch("unfair_schedules").any? do |entry|
-              entry.fetch("violation_reason").include?("strong_fairness_violation:serve")
-            end,
+            continuous_strong.fetch("counterexample").nil? && continuous_strong_unfair,
         "intermittent_no_fairness_starvation_detected" =>
           intermittent_none.fetch("status") == "starvation_counterexample",
         "intermittent_weak_fairness_has_starvation" =>
@@ -1129,10 +1135,7 @@ module RailsFormal
             intermittent_weak.dig("counterexample", "weakly_fair") == true,
         "intermittent_strong_fairness_rejects_unfair_schedule" =>
           intermittent_strong.fetch("status") == "unfair_schedule_only" &&
-            intermittent_strong.fetch("counterexample").nil? &&
-            intermittent_strong.fetch("unfair_schedules").any? do |entry|
-              entry.fetch("violation_reason").include?("strong_fairness_violation:serve")
-            end
+            intermittent_strong.fetch("counterexample").nil? && intermittent_strong_unfair
       }
       {
         "schema_version" => SCHEMA_VERSION,

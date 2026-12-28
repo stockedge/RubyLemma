@@ -1,0 +1,42 @@
+{
+  "#meta": {
+    "format": "ITF",
+    "format-description": "https://apalache-mc.org/docs/adapter/format_json/",
+    "source": "test/fixtures/ml50/effect_counterexample_mismatch.itf.json",
+    "producer": "ml50_fixture",
+    "claim": "A deliberately mismatching trace used by the negative test."
+  },
+  "vars": ["trace", "store", "status", "phase", "lastAction"],
+  "states": [
+    {
+      "#meta": { "index": 0 },
+      "trace": [],
+      "store": {},
+      "status": "init",
+      "phase": "init"
+    },
+    {
+      "#meta": { "index": 1 },
+      "trace": ["db.read:employees.leave_used"],
+      "store": { "leave_used": 3 },
+      "status": "running",
+      "phase": "read",
+      "lastAction": "read_balance"
+    },
+    {
+      "#meta": { "index": 2 },
+      "trace": ["db.read:employees.leave_used", "db.execute:employees.leave_used"],
+      "store": { "leave_used": 5 },
+      "status": "running",
+      "phase": "write",
+      "lastAction": "write_leave"
+    },
+    {
+      "#meta": { "index": 3 },
+      "trace": ["db.read:employees.leave_used", "db.execute:employees.leave_used", "db.execute:UNEXPECTED"],
+      "store": { "leave_used": 5 },
+      "status": "failed",
+      "phase": "final"
+    }
+  ]
+}

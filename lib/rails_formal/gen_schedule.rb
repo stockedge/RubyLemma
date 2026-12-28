@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require_relative "gen_thread_fault"
 require_relative "gen_job_projection"
 require_relative "gen_wait_cycle"
 require_relative "gen_trace_witness"
@@ -16,6 +17,9 @@ module RailsFormal
     attr_reader :graph
 
     def initialize(spec, limit: 5000)
+      spec = expand_auto_retry(spec) if Hash === spec && %w[auto_retry max_retries restart_after_retry].any? { |k| spec.key?(k) }
+      spec = expand_fifo(spec) if Hash === spec && spec.key?("fifo")
+      spec = expand_rotation(spec) if Hash === spec && spec.key?("round_robin")
       raise ArgumentError, "invalid schedule model" unless Hash === spec &&
         (spec.keys - %w[threads memory db invariants final jobs publication worker_process outbox_table job_classes job_outcomes job_delivery db_operations db_snapshots]).empty? && limit.positive?
       @threads = spec.fetch("threads")
@@ -57,28 +61,64 @@ module RailsFormal
       raise ArgumentError, "invalid invariants" unless Array === @invariants && @invariants.all? { |pair|
         Array === pair && pair.size == 2 && Array === pair[0] && !pair[0].empty? &&
           (pair[0] - @initial["db"].keys).empty? && Integer === pair[1] }
-      @threads.each do |program|
-        program.each do |cmd|
+      @threads.each_with_index do |program,worker|
+        initialized = {}
+        program.each_with_index do |cmd,pc|
           raise ArgumentError, "bad instruction" unless Array === cmd && String === cmd.first
           op, key, value = cmd
           valid = case op
                   when "begin","commit","rollback","savepoint","release","rollback_to" then cmd.size == 1
+                  when "raise" then cmd.size == 2 && GenThreadFault::CLASSES.key?(key)
                   when "lock","unlock" then cmd.size == 2 && String === key
-                  when "read","write" then cmd.size == 2 && @initial["memory"].key?(key)
+                  when "join","join_poll" then cmd.size == 2 && Integer === key &&
+                    key.between?(0,@threads.size-1) && key != worker
+                  when "guarded_join" then cmd.size == 4 && Integer === key &&
+                    key.between?(0,@threads.size-1) && key != worker && [true,false].include?(value) &&
+                    Hash === cmd[3] && cmd[3].all? { |name,n| GenThreadFault::CLASSES.key?(name) &&
+                      Integer === n && n.between?(1,program.size-pc-1) }
+                  when "join_saved" then cmd.size == 2 && Integer === key && key.between?(0,255)
+                  when "copy_handle" then cmd.size == 3 && Integer === key && key.between?(0,255) &&
+                    Integer === value && value.between?(0,255)
+                  when "save_handle","save_poll" then cmd.size == 3 && Integer === key &&
+                    key.between?(0,@threads.size-1) && key != worker &&
+                    Integer === value && value.between?(0,255)
+                  when "branch_memory" then cmd.size == 5 && @initial["memory"].key?(key) &&
+                    %w[== != < <= > >=].include?(value) && Integer === cmd[3] && Integer === cmd[4] &&
+                    cmd[4].between?(1,program.size-pc-1)
+                  when "branch_saved" then cmd.size == 3 && Integer === key &&
+                    key.between?(0,255) && Integer === value && value.between?(1,program.size-pc-1)
+                  when "join_branch" then cmd.size == 3 && Integer === key &&
+                    key.between?(0,@threads.size-1) && key != worker &&
+                    Integer === value && value.between?(1,program.size-pc-1)
+                  when "skip" then cmd.size == 2 && Integer === key && key.between?(0,program.size-pc-1)
+                  when "read","write","inc"
+                    (cmd.size == 2 || (cmd.size == 3 && Integer === value && value.between?(1,255))) &&
+                      (op == "inc" ? Integer === key : @initial["memory"].key?(key))
                   when "add","db_add" then Integer === value &&
                     (@counted && op == "db_add" ? cmd.size == 4 && Integer === cmd[3] && cmd[3] >= 0 : cmd.size == 3) &&
                     @initial[op == "add" ? "memory" : "db"].key?(key)
-                  when "inc" then cmd.size == 2 && Integer === key
                   when "enqueue" then cmd.size == 2 && @jobs.include?(key)
                   when "recover" then @publication == "outbox" && cmd.size == 2 && @jobs.include?(key)
                   when "publish" then @publication && cmd.size == 3 && @jobs.include?(key) &&
                     Array === value && !value.empty? && (value - %w[ok crash]).empty?
                   when "attempt","once" then cmd.size == 3 && @jobs.include?(key) &&
-                    Array === value && !value.empty? && (value - %w[ok retry crash drop]).empty?
+                    Array === value && !value.empty? && (value - %w[ok retry crash drop raise_before raise_after]).empty?
                   end
           raise ArgumentError, "invalid instruction #{op}" unless valid
+          if op == "read"
+            initialized[value] = true
+          elsif %w[inc write].include?(op) && !initialized[value]
+            raise ArgumentError, "uninitialized worker register"
+          end
         end
       end
+    end
+
+    def fail_worker(state,i,name)
+      state[:tx] = nil if state[:tx]&.first == i
+      state[:pc][i] = @threads[i].size
+      state[:locks].delete_if { |_,owner| owner == i }
+      (state[:failures] ||= Array.new(@threads.size))[i] = name
     end
 
     def successors(s, i)
@@ -87,21 +127,58 @@ module RailsFormal
       op, key, value = cmd
       t = Marshal.load(Marshal.dump(s))
       t[:pc][i] += 1
+      if GenThreadFault::TIMED.include?(op) && s.dig(:failures,key)
+        fail_worker(t,i,s[:failures][key])
+        return [[t,[i,cmd]]]
+      end
+      slot = i + (value || 0) * @threads.size if %w[read inc write].include?(op)
       case op
+      when "raise"
+        fail_worker(t,i,key)
+      when "save_handle"
+        (t[:polls] ||= {})[i*256+value] = key
+      when "copy_handle"
+        t.fetch(:polls)[i*256+value] = s.fetch(:polls).fetch(i*256+key)
+      when "save_poll"
+        (t[:polls] ||= {})[i*256+value] = s[:pc][key] == @threads[key].size ? key : nil
+      when "guarded_join"
+        return [] unless value || s[:pc][key] == @threads[key].size
+        name = s.dig(:failures,key)
+        t[:pc][i] += cmd[3].fetch(name) if name
+      when "join_saved"
+        target = s.fetch(:polls).fetch(i*256+key)
+        raise ArgumentError, "nil join receiver" if target.nil?
+        return [] unless s[:pc][target] == @threads[target].size
+        fail_worker(t,i,s[:failures][target]) if s.dig(:failures,target)
+      when "branch_memory"
+        t[:pc][i] += cmd[4] unless s["memory"].fetch(key).public_send(value,cmd[3])
+      when "branch_saved"
+        t[:pc][i] += value unless s.fetch(:polls).fetch(i*256+key)
+      when "join_branch"
+        t[:pc][i] += value unless s[:pc][key] == @threads[key].size
+      when "skip"
+        t[:pc][i] += key
+      when "join"
+        return [] unless s[:pc][key] == @threads[key].size
+        fail_worker(t,i,s[:failures][key]) if s.dig(:failures,key)
+      when "join_poll"
+        # The deadline may expire while the target is still runnable.
+        # Only the caller advances. Other workers can run before this step.
+        return [[t,[i,cmd]]]
       when "lock"
         return [] if t[:locks].key?(key)
         t[:locks][key] = i
       when "unlock"
         raise ArgumentError, "unlock without ownership" unless t[:locks].delete(key) == i
       when "read"
-        t[:reg][i] = t["memory"][key]
-        t[:read][i] = [key,t[:version][key]]
+        t[:reg][slot] = t["memory"][key]
+        t[:read][slot] = [key,t[:version][key]]
       when "write"
-        t[:stale] = key if t[:read].fetch(i).first == key && t[:read][i].last != t[:version][key]
-        t["memory"][key] = t[:reg].fetch(i)
+        t[:stale] = key if t[:read].fetch(slot).first == key && t[:read][slot].last != t[:version][key]
+        t["memory"][key] = t[:reg].fetch(slot)
         t[:version][key] += 1
-        t[:read][i] = [key,t[:version][key]]
-      when "inc" then t[:reg][i] = t[:reg].fetch(i) + key
+        t[:read][slot] = [key,t[:version][key]]
+      when "inc" then t[:reg][slot] = t[:reg].fetch(slot) + key
       when "add"
         t["memory"][key] += value
         t[:version][key] += 1
@@ -156,8 +233,11 @@ module RailsFormal
         if t[:queue][key] == "pending"
           return value.uniq.map do |outcome|
             branch = Marshal.load(Marshal.dump(t))
-            if %w[ok crash].include?(outcome)
-              branch[:effects][key] += 1 unless op == "once" && branch[:effects][key].positive?
+            if %w[ok crash raise_after].include?(outcome)
+              unless op == "once" && branch[:effects][key].positive?
+                branch[:effects][key] += 1
+                @job_deltas&.fetch(key,{})&.each { |cell,delta| branch["db"][cell] += delta }
+              end
             end
             branch[:queue][key] = "ack" if outcome == "ok"
             branch[:queue][key] = "lost" if outcome == "drop"
@@ -182,6 +262,7 @@ module RailsFormal
       owners << s[:tx].first if s[:tx]
       return "unclosed_resource" if owners.any? { |i| s[:pc][i] == @threads[i].size }
       return unless done
+      return "worker_exception" if s[:failures]
       return "unclosed_resource" if s[:tx] || !s[:locks].empty?
       return "delivery_incomplete" unless @jobs.all? { |k| s[:queue][k] == "ack" && s[:effects][k] == 1 }
       return "final_state" unless @final.all? { |key,h| h.all? { |k,v| s[key][k] == v } }
@@ -194,6 +275,10 @@ module RailsFormal
     end
 
     def explore
+      if @threads.any? { |p| p.any? { |cmd| cmd.first == "raise" } } &&
+          !(@jobs.empty? ? GenThreadFault.supported?(@threads,transactions:true) : GenThreadFault.delivery_supported?(@threads))
+        return {"status"=>"unknown","reason"=>"unsupported worker exception context"}
+      end
       initial = initial_state
       states, ids, parents = [initial], {initial=>0}, {}
       @graph = []
@@ -213,7 +298,13 @@ module RailsFormal
             trace.unshift(event)
           end
           failure = {"status"=>"refuted","reason"=>bad,"trace"=>trace,"state"=>s}
-          failure["wait_cycle"] = cycle if cycle
+          if cycle
+            failure["wait_cycle"] = cycle
+            groups = wait_components(s)
+            failure["wait_components"] = groups if groups.size > 1
+            extra = groups.first.fetch("dependents")
+            failure["wait_dependents"] = extra unless extra.empty?
+          end
           return failure
         end
         @attempt_edges[id] = []

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "ml50_effect_failure_cases",
+  "cases": [
+    {
+      "name": "rollback_body_failure",
+      "expected_classification": "rolled_back",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_effect_state_program",
+        "name": "rollback_body_failure",
+        "variables": {},
+        "store": { "leave_used": 3 },
+        "effects": {
+          "write_leave": {
+            "kind": "db_write",
+            "target": "employees.leave_used",
+            "store_delta": { "leave_used": 2 },
+            "response": { "kind": "success", "value": null }
+          },
+          "fail_http": {
+            "kind": "http_get",
+            "target": "https://example.invalid/fail",
+            "response": { "kind": "failure", "message": "notify unavailable" }
+          }
+        },
+        "steps": [
+          {
+            "op": "transaction",
+            "steps": [
+              { "op": "perform", "effect": "write_leave", "bind": "write_ok" },
+              { "op": "perform", "effect": "fail_http", "bind": "notify" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial_autocommit_failure",
+      "expected_classification": "partially_committed",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_effect_state_program",
+        "name": "partial_autocommit_failure",
+        "variables": {},
+        "store": { "leave_used": 3 },
+        "effects": {
+          "write_leave": {
+            "kind": "db_write",
+            "target": "employees.leave_used",
+            "store_delta": { "leave_used": 1 },
+            "response": { "kind": "success", "value": null }
+          },
+          "fail_http": {
+            "kind": "http_get",
+            "target": "https://example.invalid/fail",
+            "response": { "kind": "failure", "message": "notify unavailable" }
+          }
+        },
+        "steps": [
+          { "op": "autocommit", "steps": [
+            { "op": "perform", "effect": "write_leave", "bind": "write_ok" }
+          ] },
+          { "op": "perform", "effect": "fail_http", "bind": "notify" }
+        ]
+      }
+    },
+    {
+      "name": "unknown_commit_ack",
+      "expected_classification": "unknown",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_effect_state_program",
+        "name": "unknown_commit_ack",
+        "variables": {},
+        "store": { "leave_used": 3 },
+        "effects": {
+          "write_leave": {
+            "kind": "db_write",
+            "target": "employees.leave_used",
+            "store_delta": { "leave_used": 2 },
+            "response": { "kind": "success", "value": null }
+          }
+        },
+        "steps": [
+          {
+            "op": "transaction",
+            "commit_failure": { "message": "connection lost after COMMIT" },
+            "steps": [
+              { "op": "perform", "effect": "write_leave", "bind": "write_ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "outside_transaction_write",
+      "expected_classification": "committed",
+      "program": {
+        "schema_version": 1,
+        "kind": "ml50_effect_state_program",
+        "name": "outside_transaction_write",
+        "variables": {},
+        "store": { "leave_used": 3 },
+        "effects": {
+          "write_leave": {
+            "kind": "db_write",
+            "target": "employees.leave_used",
+            "store_delta": { "leave_used": 1 },
+            "response": { "kind": "success", "value": null }
+          }
+        },
+        "steps": [
+          { "op": "perform", "effect": "write_leave", "bind": "write_ok" }
+        ]
+      }
+    }
+  ]
+}
