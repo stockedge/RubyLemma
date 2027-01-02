@@ -158,4 +158,6 @@ status = report.fetch("status")
 failing = %w[incomparable incomplete blocked_incomparable blocked_incomplete review_required_unverified_dependencies
              review_required_model_only review_required_replayed_differences review_required_unverified_smt
              review_required_assumption_changes]
-exit(failing.include?(status) ? 3 : 0)
+contract_changed = report.dig("scope", "comparison_contract_changed") == true ||
+                   report.dig("model_diff", "scope", "comparison_contract_changed") == true
+exit(failing.include?(status) || contract_changed ? 3 : 0)

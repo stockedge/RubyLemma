@@ -363,6 +363,43 @@ class NeutralRailsDemoTest < Minitest::Test
     end
   end
 
+  def test_installed_neutral_demo_uses_real_rails_and_detects_tenant_drift
+    cli = ENV.fetch("RF198_TEST_CLI", File.join(ROOT, "bin/rubylemma"))
+    with_temp_dir do |parent|
+      run = lambda do |*args|
+        Open3.capture3(RbConfig.ruby, cli, "neutral-demo", *args, chdir: parent)
+      end
+      _, _, refused = run.call("--workspace", "refused")
+      assert_equal 3, refused.exitstatus
+      consumer = copy_consumer(parent)
+      policy = File.join(consumer, "app/verified/approval_authorization.rb")
+      File.write(policy, File.read(policy).sub("actor.tenant_key == request.tenant_key", "true"))
+      [[], ["--consumer", consumer]].each_with_index do |args, index|
+        out, err, status = run.call("--allow-execution", "--workspace", "demo#{index}", *args)
+        assert_equal index, status.exitstatus, "#{err} #{out[0, 400]}"
+        report = JSON.parse(out)
+        target = report.fetch("targets").fetch("neutral_consumer")
+        assert_equal "isolated_sqlite", target.dig("execution", "runtime", "database_engine")
+        assert target.dig("execution", "runtime", "network_probe", "blocked")
+        assert_equal 11, target.fetch("paths").size
+        assert_equal "complete", report.dig("spec_map", "status")
+        target.fetch("paths").each do |path|
+          assert_equal "not_proved", path.dig("spec_map_binding", "proof_status")
+          refute_empty path.dig("spec_map_binding", "unresolved_unknown_ids")
+          assert path.fetch("source_spans").all? { |span| span["status"] == "resolved" } if index.zero?
+        end
+        denial = target.fetch("paths").find { |p| p["id"] == "consumer_cross_tenant_approve_deny" }
+        assert_equal 403, denial.dig("expected", "http_status")
+        assert_equal [403, 200][index], denial.dig("observed", "http_status")
+        if index.zero?
+          assert_equal({}, denial.fetch("observed").fetch("db_delta"))
+        else
+          assert_equal 1, denial.dig("observed", "db_delta", "audit_events", "inserted")
+        end
+      end
+    end
+  end
+
   def test_real_rails_links_sqlite_observations_to_map_and_detects_cross_tenant_write
     with_temp_dir do |parent|
       consumer = copy_consumer(parent)

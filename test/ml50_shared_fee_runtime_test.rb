@@ -2,6 +2,7 @@
 
 require "digest"
 require "fiddle"
+require "fileutils"
 require "json"
 require "minitest/autorun"
 require "open3"
@@ -15,7 +16,16 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
   AMOUNTS = (0..751).to_a + [0xFFFFFFFF]
 
   def test_one_binary_two_runtimes_and_independent_oracle
-    with_library(File.join(ROOT, "native/fee.c")) { |path| compare_runtime(path) }
+    source = File.join(ROOT, "native/fee.c")
+    with_library(source) do |path, flags|
+      build = c_fee_build(source, path, flags)
+      report = compare_runtime(path)
+      assert_equal build.fetch(:shared_library_sha256), report.fetch(:library_sha256)
+      assert_equal build.fetch(:linked_dependencies).uniq, build.fetch(:loaded_dependencies).keys
+      if (output = ENV["ML50_C_FEE_REPORT"])
+        File.open(output, "wbx") { |file| file.write(JSON.generate(report.merge(build: build))) }
+      end
+    end
   end
 
   def test_kotlin_jvm_loads_the_same_fee_binaries
@@ -26,11 +36,13 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
       _, err, status = Open3.capture3(*compiler)
       assert status.success?, err
       runner.insert(1, "--enable-preview", "--enable-native-access=ALL-UNNAMED")
-      run = lambda do |path|
+      run = lambda do |path, record = nil|
         out, errors, result = Open3.capture3(*runner, path, stdin_data: AMOUNTS.join("\n") + "\n")
         assert result.success?, errors
         data = out.lines
-        assert_equal Digest::SHA256.file(path).hexdigest, data.shift&.strip
+        observed_sha = data.shift&.strip
+        assert_equal Digest::SHA256.file(path).hexdigest, observed_sha
+        record[:kotlin_library_sha256] = observed_sha if record
         data.map { |line| JSON.parse(line) }
       end
       extension = Gem.win_platform? ? ".dll" : ".so"
@@ -41,7 +53,7 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
       observations = {}
       { c: c, rust: rust }.each do |language, path|
         report = compare_runtime(path)
-        report[:kotlin] = run.call(path)
+        report[:kotlin] = run.call(path, report)
         assert_equal report[:ruby], report[:kotlin]
         observations[language] = report
       end
@@ -56,7 +68,7 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
       assert_equal expected, actual
       observations[:mutant] = { library_sha256: Digest::SHA256.file(mutant).hexdigest, kotlin: actual }
       renamed = File.join(dir, "renamed" + extension)
-      File.write(changed, File.read(File.join(ROOT, "native/fee.c")).sub("ml50_fee_v1", "ml50_fee_v2"))
+      File.write(changed, File.read(File.join(ROOT, "native/fee.c")).gsub("ml50_fee_v1", "ml50_fee_v2"))
       compile(changed, renamed)
       failures = {}
       [[renamed, "375", "NoSuchElementException"], [c, "-1", "NumberFormatException"],
@@ -77,15 +89,106 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
       assert_equal drift[:ruby], drift[:kotlin]
       observations[:rust_mutant] = drift
 
-      renamed_source = rust_source.sub("ml50_fee_v1", "ml50_fee_v2")
+      # Keep the Rust identifier used by the compile-time ABI check intact.
+      renamed_source = rust_source.sub('#[no_mangle]', '#[export_name = "ml50_fee_v2"]')
       refute_equal rust_source, renamed_source
       renamed_rust = compile_rust(dir, "renamed_rust", renamed_source)
+      handle = Fiddle::Handle.new(renamed_rust)
+      begin
+        assert_operator handle["ml50_fee_v2"], :>, 0
+      ensure
+        handle.close
+      end
       failures[:rust_export] = check_missing_export(renamed_rust, runner).merge(
         source_sha256: Digest::SHA256.hexdigest(renamed_source)
       )
       observations[:failures] = failures
-      if (output = ENV["ML50_KOTLIN_FEE_REPORT"])
-        File.open(output, "wbx") { |file| file.write(JSON.generate(observations)) }
+      output = ENV.fetch("ML50_KOTLIN_FEE_REPORT") { File.join(dir, "fee-contracts.json") }
+      File.open(output, "wbx") { |file| file.write(JSON.generate(observations)) }
+      cli = ENV.fetch("ML50_FEE_CLI", File.expand_path("../bin/rubylemma", __dir__))
+      out, err, code = Open3.capture3(RbConfig.ruby, cli, "fee-contracts", output)
+      assert_equal 1, code.exitstatus, err
+      summary = JSON.parse(out)
+      assert_equal false, summary.fetch("normative_approved")
+      %w[c rust].each do |name|
+        backend = summary.fetch("backends").fetch(name)
+        assert_equal backend.fetch("library_sha256"), backend.fetch("kotlin_library_sha256")
+        %w[ruby python rails].each do |caller|
+          policy = backend.fetch("policy").fetch(caller)
+          assert_equal 3008, policy.fetch("count")
+          assert_empty policy.fetch("differences")
+          assert_equal (0..3).map { |role| [role, 751, 0, 0, 78, 0] }, policy.fetch("at_751")
+        end
+        %w[ruby python kotlin_jvm rails].each do |caller|
+          abi = backend.fetch("abi").fetch(caller)
+          assert_empty abi.fetch("differences")
+          assert_equal (caller == "rails" ? 3008 : 754), abi.fetch("count")
+          assert_equal [751, 1, SENTINEL], abi.fetch("at_751").first.last(3)
+        end
+      end
+
+      require_relative "../lib/rails_formal/fee_contract_review"
+      review = RailsFormal::FeeContractReview
+      data = JSON.parse(File.binread(output))
+      assert_raises(ArgumentError) { review.run(data.merge("rust" => data.fetch("c"))) }
+      rust = data.fetch("rust")
+      rust.delete("ruby_policy")
+      rust.fetch("kotlin")[751] = [751, 0, 78]
+      drift = review.run(data).fetch(:backends)
+      assert_equal "not_recorded", drift.dig("rust", :policy, :ruby, :status)
+      assert_empty drift.dig("c", :abi, :kotlin_jvm, :differences)
+      assert_equal [{ expected: [751, 1, SENTINEL], observed: [751, 0, 78] }],
+                   drift.dig("rust", :abi, :kotlin_jvm, :differences)
+      rust.fetch("kotlin").pop
+      assert_raises(ArgumentError) { review.run(data) }
+    end
+  end
+
+  def test_c_fee_rejects_abi_drift_before_loading
+    source = File.binread(File.join(ROOT, "native/fee.c"))
+    compiler = ENV.fetch("CC", "gcc")
+    variants = {
+      "result_sign" => source.sub("int32_t ml50_fee_v1", "uint32_t ml50_fee_v1"),
+      "input_width" => source.sub("uint32_t amount", "uint64_t amount"),
+      "input_sign" => source.sub("uint32_t amount", "int32_t amount"),
+      "output_width" => source.sub("uint32_t *fee_out", "uint64_t *fee_out")
+    }
+    target, err, status = Open3.capture3(compiler, "-dumpmachine")
+    assert status.success?, err
+    if target.start_with?("x86_64-")
+      alternate = target.match?(/mingw|windows/) ? "sysv_abi" : "ms_abi"
+      variants["calling_convention"] = source.sub("int32_t ml50_fee_v1", "int32_t __attribute__((#{alternate})) ml50_fee_v1")
+    end
+    Dir.mktmpdir do |dir|
+      variants.each do |name, changed|
+        refute_equal source, changed
+        file = File.join(dir, "#{name}.c")
+        File.binwrite(file, changed)
+        _, diagnostics, result = Open3.capture3(compiler, "-std=c11", "-fsyntax-only", file)
+        refute result.success?, name
+        assert_includes diagnostics, "fee ABI mismatch", name
+      end
+    end
+  end
+
+  def test_rust_fee_rejects_abi_drift_before_loading
+    source = File.binread(File.join(ROOT, "native/fee.rs"))
+    variants = {
+      "calling_convention" => source.sub('extern "C" fn ml50_fee_v1', 'extern "Rust" fn ml50_fee_v1'),
+      "result_sign" => source.sub("-> i32 {", "-> u32 {"),
+      "input_width" => source.sub("amount: u32", "amount: u64").sub("amount / 10", "(amount as u32) / 10"),
+      "pointer" => source.sub("output: *mut u32", "output: *const u32").sub("output.write", "output.cast_mut().write")
+    }
+    Dir.mktmpdir do |dir|
+      variants.each do |name, changed|
+        refute_equal source, changed
+        file = File.join(dir, "#{name}.rs")
+        File.binwrite(file, changed)
+        _, err, result = Open3.capture3(ENV.fetch("RUSTC", "rustc"), "--edition=2021", "--crate-type=cdylib",
+                                        "--emit=metadata", "--out-dir", dir, file)
+        refute result.success?, name
+        assert_includes err, "E0308", name
+        assert_includes err, "ml50_fee_v1", name
       end
     end
   end
@@ -94,16 +197,73 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
     source = File.join(ROOT, "native/fee.rs")
     Dir.mktmpdir do |dir|
       original = File.read(source)
-      report = compare_runtime(compile_rust(dir, "original", original))
+      report = rust_fee_run(dir, "original", original) { |path| compare_runtime(path) }
       mutant = original.sub("< 375", "<= 375")
       refute_equal original, mutant
-      drift = compare_rust_drift(compile_rust(dir, "changed", mutant), report)
+      drift = rust_fee_run(dir, "changed", mutant) { |path| compare_rust_drift(path, report) }
+      refute_equal report[:source_sha256], drift[:source_sha256]
+      assert_equal report[:build][:target], drift[:build][:target]
+      assert_equal report[:build][:compiler], drift[:build][:compiler]
+      assert_equal report[:build][:rust_archives_sha256], drift[:build][:rust_archives_sha256]
+      assert_equal report[:build][:loaded_dependencies], drift[:build][:loaded_dependencies]
+      report[:changed] = drift
       if (output = ENV["ML50_RUST_FEE_REPORT"])
-        report[:source_sha256] = Digest::SHA256.hexdigest(original)
-        report[:changed] = drift.merge(source_sha256: Digest::SHA256.hexdigest(mutant))
         File.open(output, "wbx") { |file| file.write(JSON.generate(report)) }
       end
     end
+  end
+
+  %w[c rs].each do |extension|
+    define_method("test_#{extension}_null_output_precedes_range_error") do
+      Dir.mktmpdir do |dir|
+        source = File.binread(File.join(ROOT, "native/fee.#{extension}"))
+        # Both branches return before touching the pointer, including in the mutant.
+        if extension == "c"
+          wrong = source.sub("return 2;", "return amount > 750U ? 1 : 2;")
+          src = File.join(dir, "wrong.c")
+          File.binwrite(src, wrong)
+          path = File.join(dir, Gem.win_platform? ? "wrong.dll" : "wrong.so")
+          compile(src, path)
+        else
+          wrong = source.sub("return 2;", "return if amount > 750 { 1 } else { 2 };")
+          path = compile_rust(dir, "wrong_priority", wrong)
+        end
+        refute_equal source, wrong
+        failure = assert_raises(Minitest::Assertion) { ruby_calls(path) }
+        assert_includes failure.message, "NULL output at 751"
+      end
+    end
+  end
+
+  def test_lean_abi_model_and_native_binaries
+    root = File.expand_path("..", __dir__)
+    model = "formal/ML50/DogfoodPolicy.lean"
+    out, err, status = Open3.capture3("lake", "env", "lean", "--run", model, "--abi", chdir: root)
+    assert status.success?, out + err
+    refute_includes out, "sorryAx"
+    %w[null_output range_preserves shared_fee incompatible_751 fallback_correct word_refines].each do |name|
+      assert_includes out, "'ML50.DogfoodPolicy.#{name}'"
+    end
+    expected = out.lines.grep(/^\[/).map { |line| JSON.parse(line) }
+    assert_equal AMOUNTS + [nil], expected.map(&:first)
+    assert_equal [[374, 0, 42], [375, 0, 40]], expected[374, 2]
+    assert_equal [[751, 1, SENTINEL], [0xFFFFFFFF, 1, SENTINEL], [nil, 2, nil]], expected.last(3)
+
+    with_library(File.join(ROOT, "native/fee.c")) { |path| assert_equal expected, ruby_calls(path) }
+    Dir.mktmpdir do |dir|
+      rust = File.read(File.join(ROOT, "native/fee.rs"))
+      assert_equal expected, ruby_calls(compile_rust(dir, "rust_abi", rust))
+      mutant = ruby_calls(compile_rust(dir, "wrong_abi", rust.sub("< 375", "<= 375")))
+      assert_equal [[375, 0, 42]], mutant - expected
+      assert_equal [[375, 0, 40]], expected - mutant
+    end
+    source = File.read(File.join(root, model), encoding: "UTF-8")
+    wrong = source.sub("amount \u2264 374", "amount \u2264 375")
+    refute_equal source, wrong
+    errors, diagnostics, result = Open3.capture3("lake", "env", "lean", "--stdin",
+                                                  stdin_data: wrong, chdir: root)
+    refute result.success?
+    assert_match(/error:.*(?:omega|unsolved goals|failed)/i, errors + diagnostics)
   end
 
   def test_751_is_a_contract_difference_for_every_role
@@ -150,7 +310,7 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
   def test_both_consumers_reject_a_renamed_export
     Dir.mktmpdir do |dir|
       source = File.join(dir, "fee.c")
-      File.write(source, File.read(File.join(ROOT, "native/fee.c")).sub("ml50_fee_v1", "ml50_fee_v2"))
+      File.write(source, File.read(File.join(ROOT, "native/fee.c")).gsub("ml50_fee_v1", "ml50_fee_v2"))
       with_library(source) do |path|
         assert_raises(Fiddle::DLError) { ruby_calls(path) }
         out, err, status = Open3.capture3(PYTHON, File.join(ROOT, "native/call_fee.py"), path,
@@ -182,6 +342,73 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
           assert_includes err, reason
         end
       end
+    end
+  end
+
+  def test_same_front_with_replaced_rust_backend
+    inputs = (0..3).to_a.product((0..751).to_a)
+    oracle = rows(PYTHON, "ruby/oracle.py", inputs)
+    assert_equal inputs, oracle.map { |row| row.take(2) }
+    source = File.binread(File.join(ROOT, "native/fee.rs"))
+    assert_equal 1, source.scan("fn ml50_fee_v1").size
+    source = source.gsub(/\bml50_fee_v1\b/, "ml50_backend")
+    assert_equal 1, source.scan("amount < 375").size
+    forward = File.join(ROOT, "native/fee_forward.c")
+    Dir.mktmpdir do |dir|
+      front = File.join(dir, Gem.win_platform? ? "fee.dll" : "fee.so")
+      flags = command = nil
+      runs = [source, source.sub("amount < 375", "amount <= 375")].map.with_index do |code, index|
+        build = {}
+        stage = File.join(dir, "build#{index}")
+        Dir.mkdir(stage)
+        compiled = compile_rust(stage, "libml50_backend", code, build: build, symbol: "ml50_backend")
+        backend = File.join(dir, File.basename(compiled))
+        FileUtils.cp(compiled, backend)
+        assert_equal build.fetch(:shared_library_sha256), Digest::SHA256.file(backend).hexdigest
+        if index.zero?
+          link = ["-L#{dir}", "-lml50_backend"]
+          link << '-Wl,-rpath,$ORIGIN' unless Gem.win_platform?
+          flags = compile(forward, front, *link) { |argv| command = argv }
+        end
+        begin
+          handle = Fiddle.dlopen(backend)
+          assert_operator handle[build.fetch(:exported_symbol)], :>, 0
+          build[:loaded_dependencies] = loaded_fee_dependencies(build.fetch(:linked_dependencies))
+          wrapper = c_fee_build(forward, front, flags).merge(command: command)
+          assert_equal build.fetch(:shared_library_sha256),
+                       wrapper.fetch(:loaded_dependencies).fetch(File.basename(backend)).fetch(:sha256)
+          assert_includes wrapper.fetch(:linked_dependencies), File.basename(backend)
+          sha = wrapper.fetch(:shared_library_sha256)
+          ruby, python = observe_pair(front, backend, sha)
+          assert_equal ruby, python
+          assert_equal AMOUNTS + [nil], ruby.map(&:first)
+          assert_equal [[751, 1, SENTINEL], [0xFFFFFFFF, 1, SENTINEL], [nil, 2, nil]], ruby.last(3)
+          rails = native_quote(front, backend, inputs)
+          expected = oracle.map do |row|
+            role, amount, allowed, approved = row
+            next row unless index == 1 && amount == 375
+
+            [role, amount, allowed, approved, 42, approved == 1 ? 417 : 0]
+          end
+          assert_equal expected, rails.fetch("decisions")
+          assert_equal [2, 751, 0, 0, 78, 0], rails.fetch("decisions").fetch(2 * 752 + 751)
+          assert_equal expected.take(751).map { |row| [row[1], 0, row[4]] }, ruby.take(751)
+          { front: wrapper, backend: build, ruby: ruby, python: python, rails: rails }
+        ensure
+          handle&.close
+        end
+      end
+      assert_equal 1, runs.map { |run| run.dig(:front, :shared_library_sha256) }.uniq.size
+      assert_equal 2, runs.map { |run| run.dig(:backend, :shared_library_sha256) }.uniq.size
+      before, after = runs.map { |run| run[:rails].fetch("decisions") }
+      differences = before.zip(after).reject { |a, b| a == b }
+      assert_equal (0..3).map { |role| [role, 375] }, differences.map { |a, _| a.take(2) }
+      assert_equal [[2, 375, 1, 1, 40, 415], [2, 375, 1, 1, 42, 417]], differences.fetch(2)
+      return unless (output = ENV["ML50_RUST_DEPENDENCY_REPORT"])
+
+      report = { task: "W95.3", runs: runs, oracle: oracle, differences: differences,
+                 oracle_sha256: Digest::SHA256.file(File.join(ROOT, "ruby/oracle.py")).hexdigest }
+      File.open(output, "wbx") { |file| file.write(JSON.generate(report)) }
     end
   end
 
@@ -354,6 +581,29 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
       assert_equal (0..3).map { |role| [role, 375] }, saved.map { |row| row.fetch("expected").take(2) }
 
       cli = File.expand_path("../bin/rubylemma", __dir__)
+      if upgrade
+        text, errors, status = Open3.capture3(RbConfig.ruby, cli, "quote-impact", "--runtime-replay", output)
+        assert_equal 1, status.exitstatus, errors
+        review = JSON.parse(text)
+        assert_empty review.fetch("issues")
+        assert_equal %w[upgrade rollback restoration], review.fetch("comparisons").keys
+        assert_empty review.dig("comparisons", "restoration", "recheck", "runtime", "changed_dependencies")
+        review.fetch("comparisons").each_value do |step|
+          assert_empty step.fetch("differences")
+          assert_equal 0, step.dig("recheck", "runtime_evidence_reused")
+        end
+
+        altered = JSON.parse(File.binread(output))
+        restored = altered.fetch("runtime_replay").fetch("rollback")
+        restored.fetch("runtime")["executable_sha256"] = Digest::SHA256.hexdigest("different executable")
+        restored.fetch("rejections")[0] = 200
+        restored.fetch("decisions")[375][4] += 2
+        drift = RailsFormal::QuoteImpact.runtime_replay(altered)
+        assert_includes drift[:issues], "runtime_not_restored"
+        assert_includes drift[:issues], "rollback_rejections_mismatch"
+        assert_equal [[0, 375]], drift.dig(:comparisons, :restoration, :differences).map { |row| row[:input] }
+        assert_includes drift.dig(:comparisons, :restoration, :reasons), "head_reference_mismatch"
+      end
       stdout, stderr, result = Open3.capture3(RbConfig.ruby, cli, "quote-impact", output)
       assert_equal 1, result.exitstatus, stderr
       impact = JSON.parse(stdout)
@@ -437,13 +687,123 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
 
   private
 
-  def compile_rust(dir, name, source)
+  def c_fee_build(source, path, flags)
+    compiler = ENV.fetch("CC", "gcc")
+    version, target = %w[--version -dumpmachine].map do |option|
+      text, err, status = Open3.capture3(compiler, option)
+      assert status.success?, err
+      refute_empty text.strip
+      text.strip
+    end
+    inspect_command = [ENV.fetch("OBJDUMP", "objdump"), "-f", "-p", path]
+    imports, err, status = Open3.capture3(*inspect_command)
+    assert status.success?, err
+    architecture = imports[/architecture:\s*([^,]+)/, 1]
+    refute_nil architecture
+    dependencies = imports.scan(/(?:DLL Name:|NEEDED)\s*(\S+)/).flatten.sort
+    # A freestanding arithmetic function can link without any ELF imports.
+    refute_empty dependencies if Gem.win_platform?
+    handle = Fiddle.dlopen(path)
+    assert_operator handle["ml50_fee_v1"], :>, 0
+    {
+      task: "W191.1", compiler: version, target: target, architecture: architecture,
+      compile_flags: flags, command: [compiler, *flags, source, "-o", path],
+      inspect_command: inspect_command, imports_sha256: Digest::SHA256.hexdigest(imports),
+      dependency_scope: "direct_import_names_and_ruby_process_modules",
+      linked_dependencies: dependencies, loaded_dependencies: loaded_fee_dependencies(dependencies),
+      dependency_list_sha256: Digest::SHA256.hexdigest(JSON.generate(dependencies)),
+      abi: "C11 (uint32_t, uint32_t*) -> int32_t", exported_symbol: "ml50_fee_v1",
+      source_sha256: Digest::SHA256.file(source).hexdigest, shared_library_sha256: Digest::SHA256.file(path).hexdigest
+    }
+  ensure
+    handle&.close
+  end
+
+  def rust_fee_run(dir, name, source)
+    build = {}
+    path = compile_rust(dir, name, source, build: build)
+    handle = Fiddle.dlopen(path)
+    assert_operator handle[build.fetch(:exported_symbol)], :>, 0
+    build[:loaded_dependencies] = loaded_fee_dependencies(build.fetch(:linked_dependencies))
+    report = yield path
+    assert_equal build.fetch(:shared_library_sha256), report.fetch(:library_sha256)
+    assert_equal Digest::SHA256.hexdigest(source), build.fetch(:source_sha256)
+    report.merge(build: build, source_sha256: build.fetch(:source_sha256))
+  ensure
+    handle&.close
+  end
+
+  # Resolve direct imports while the tested cdylib is loaded in the Ruby process.
+  # Windows API-set aliases can resolve to the same backing DLL.
+  def loaded_fee_dependencies(names)
+    if Gem.win_platform?
+      kernel = Fiddle.dlopen("kernel32.dll")
+      ptr = Fiddle::TYPE_VOIDP
+      lookup = Fiddle::Function.new(kernel["GetModuleHandleW"], [ptr], ptr)
+      filename = Fiddle::Function.new(kernel["GetModuleFileNameW"], [ptr, ptr, Fiddle::TYPE_LONG], Fiddle::TYPE_LONG)
+    else
+      assert File.readable?("/proc/self/maps"), "Native dependency reporting requires Windows or Linux with /proc/self/maps"
+      mapped = File.readlines("/proc/self/maps").filter_map { |line| line[%r{(/.*)$}, 1] }.uniq
+    end
+    names.to_h do |name|
+      if kernel
+        mod = lookup.call((name + "\0").encode("UTF-16LE"))
+        refute mod.null?, name
+        buffer = "\0".b * 65_536
+        size = filename.call(mod, buffer, 32_768)
+        assert_includes 1...32_768, size
+        path = buffer.byteslice(0, size * 2).force_encoding("UTF-16LE").encode("UTF-8")
+      else
+        matches = mapped.select { |candidate| File.basename(candidate) == name }
+        assert_equal 1, matches.size, "missing or ambiguous loaded dependency #{name}"
+        path = matches.first
+      end
+      [name, { path: path, sha256: Digest::SHA256.file(path).hexdigest }]
+    end
+  ensure
+    kernel&.close
+  end
+
+  def compile_rust(dir, name, source, build: nil, symbol: "ml50_fee_v1")
     src = File.join(dir, "#{name}.rs")
     File.binwrite(src, source)
     path = File.join(dir, name + (Gem.win_platform? ? ".dll" : ".so"))
-    _, err, status = Open3.capture3(ENV.fetch("RUSTC", "rustc"), "--edition=2021", "--crate-type=cdylib",
-                                   "-O", src, "-o", path)
+    rustc = ENV.fetch("RUSTC", "rustc")
+    flags = %w[--edition=2021 --crate-type=cdylib -O]
+    if build
+      refute File.exist?(path), "expected a clean Rust output path"
+      version, err, status = Open3.capture3(rustc, "-vV")
+      assert status.success?, err
+      target = version[/^host: (\S+)/, 1]
+      refute_nil target
+      flags += ["--target", target, "--print", "link-args"]
+    end
+    link, err, status = Open3.capture3(rustc, *flags, src, "-o", path)
     assert status.success?, err
+    return path unless build
+
+    assert File.size?(path), "rustc must link the requested cdylib"
+
+    # Inspect the cdylib actually used by Fiddle, ctypes and the Rails request.
+    inspect_command = [ENV.fetch("OBJDUMP", "objdump"), "-p", path]
+    imports, diagnostic, inspected = Open3.capture3(*inspect_command)
+    assert inspected.success?, diagnostic
+    dependencies = imports.scan(/(?:DLL Name:|NEEDED)\s*(\S+)/).flatten.sort
+    refute_empty dependencies
+    archives = link.scan(/"(?:\\.|[^"\\])*\.rlib"/).map { |quoted| JSON.parse(quoted) }
+    refute_empty archives
+    assert_equal link.scan(/\.rlib\b/).length, archives.length
+    hashes = archives.uniq.to_h { |archive| [archive, Digest::SHA256.file(archive).hexdigest] }
+    build.merge!(
+      task: "W191.1", dependency_scope: "direct_import_names_and_ruby_process_modules",
+      compiler: version.strip, target: target, compile_flags: flags,
+      command: [rustc, *flags, src, "-o", path], exit: status.exitstatus,
+      link_args: link, link_args_sha256: Digest::SHA256.hexdigest(link), rust_archives_sha256: hashes,
+      inspect_command: inspect_command, inspect_exit: inspected.exitstatus, imports_sha256: Digest::SHA256.hexdigest(imports),
+      linked_dependencies: dependencies, dependency_list_sha256: Digest::SHA256.hexdigest(JSON.generate(dependencies)),
+      abi: "extern C (uint32_t, uint32_t*) -> int32_t", exported_symbol: symbol,
+      source_sha256: Digest::SHA256.file(src).hexdigest, shared_library_sha256: Digest::SHA256.file(path).hexdigest
+    )
     path
   end
 
@@ -453,7 +813,8 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
     expected = report[:ruby].map(&:dup)
     assert_equal [375, 0, 40], expected[375]
     expected[375] = [375, 0, 42]
-    actual = ruby_calls(changed)
+    null_calls = nil
+    actual = ruby_calls(changed) { |calls| null_calls = calls }
     assert_equal expected, actual
     python = rows(PYTHON, "native/call_fee.py", AMOUNTS, changed)
     assert_equal sha, python.fetch("library_sha256")
@@ -466,7 +827,7 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
     assert_equal 0, rails.dig("database", "changes")
     assert_empty rails.dig("database", "statements")
     assert_equal sha, Digest::SHA256.file(changed).hexdigest
-    { library_sha256: sha, ruby: actual, python: python, rails: rails }
+    { library_sha256: sha, ruby: actual, ruby_null_calls: null_calls, python: python, rails: rails }
   end
 
   def check_missing_export(path, runner)
@@ -495,11 +856,13 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
     inputs = (0..3).to_a.product((0..751).to_a)
     oracle = rows(PYTHON, "ruby/oracle.py", inputs)
     assert_equal inputs, oracle.map { |row| row.take(2) }
-    assert_equal oracle, rows(RbConfig.ruby, "ruby/run_policy.rb", inputs)
+    ruby_policy = rows(RbConfig.ruby, "ruby/run_policy.rb", inputs)
+    assert_equal oracle, ruby_policy
     expected = oracle.first(751).map { |_, amount, _, _, fee, _| [amount, 0, fee] }
     expected.concat([[751, 1, SENTINEL], [0xFFFFFFFF, 1, SENTINEL], [nil, 2, nil]])
     sha = Digest::SHA256.file(path).hexdigest
-    actual = ruby_calls(path)
+    null_calls = nil
+    actual = ruby_calls(path) { |calls| null_calls = calls }
     assert_equal expected, actual
     python = rows(PYTHON, "native/call_fee.py", AMOUNTS, path)
     assert_equal sha, python.fetch("library_sha256")
@@ -512,7 +875,8 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
     assert_equal 0, rails.dig("database", "changes")
     assert_empty rails.dig("database", "statements")
     assert_equal sha, Digest::SHA256.file(path).hexdigest
-    { library_sha256: sha, oracle: oracle, ruby: actual, python: python, rails: rails }
+    { library_sha256: sha, oracle: oracle, ruby_policy: ruby_policy, ruby: actual, ruby_null_calls: null_calls,
+      python: python, rails: rails }
   end
 
 
@@ -535,7 +899,7 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
     assert_equal Digest::SHA256.file(backend).hexdigest, report.dig("native", "dependency_sha256")
     assert_equal 4, report.dig("sources", "fee", "calls")
     assert_equal inputs.size, report.dig("sources", "quote_fee", "calls")
-    assert_equal [422] * 6, report.fetch("rejections")
+    assert report.fetch("rejections").eql?([422] * 7)
     calls = report.dig("native", "calls")
     assert_equal inputs, calls.map { |row| row.take(2) }
     report.fetch("decisions").zip(calls).each do |decision, call|
@@ -577,7 +941,9 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
   def compile(source, path, *extra)
     flags = %w[-std=c11 -shared -O2 -Wall -Werror]
     flags << "-fPIC" unless Gem.win_platform?
-    _, err, status = Open3.capture3(ENV.fetch("CC", "gcc"), *flags, source, *extra, "-o", path)
+    argv = [ENV.fetch("CC", "gcc"), *flags, source, *extra, "-o", path]
+    _, err, status = Open3.capture3(*argv)
+    yield argv if block_given?
     assert status.success?, err
     flags + extra
   end
@@ -591,8 +957,8 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
   def with_library(source)
     Dir.mktmpdir do |dir|
       path = File.join(dir, Gem.win_platform? ? "fee.dll" : "fee.so")
-      compile(source, path)
-      yield path
+      flags = compile(source, path)
+      yield path, flags
     end
   end
 
@@ -600,6 +966,12 @@ class ML50SharedFeeRuntimeTest < Minitest::Test
     handle = Fiddle.dlopen(path)
     function = Fiddle::Function.new(handle["ml50_fee_v1"], [Fiddle::TYPE_UINT, Fiddle::TYPE_VOIDP], Fiddle::TYPE_INT)
     value = Fiddle::Pointer.malloc(4, Fiddle::RUBY_FREE)
+    null_calls = AMOUNTS.map do |amount|
+      status = function.call(amount, Fiddle::Pointer.new(0))
+      assert_equal 2, status, "NULL output at #{amount}"
+      [amount, status]
+    end
+    yield null_calls if block_given?
     (AMOUNTS + [nil]).map do |amount|
       value[0, 4] = [SENTINEL].pack("L")
       status = function.call(amount || 0, amount ? value : Fiddle::Pointer.new(0))

@@ -417,7 +417,42 @@ class DefectRegressionTest < Minitest::Test
       assert_equal 0, fixed.fetch("failures")
       assert_equal 0, fixed.fetch("errors")
       assert_equal 0, fixed.fetch("exit_status")
+      wrong = Marshal.load(Marshal.dump(pair))
+      wrong.fetch("target_property")["failure_signature"] = "unrelated"
+      File.binwrite(spec_path, D.generate_rspec(wrong, actions))
+      other = D.run_rspec!(root: ROOT, spec_path: spec_path, mode: "buggy", timeout: 60, runner: nil)
+      assert_equal 1, other.fetch("exit_status")
+      assert_equal "unexpected", other.fetch("classification")
     end
+  end
+
+  def test_pending_or_unrelated_failure_is_not_a_regression_result
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "pending_spec.rb")
+      File.write(path, 'RSpec.describe("pending") { it("does nothing") { skip "no replay" } }')
+      result = D.run_rspec!(root: ROOT, spec_path: path, mode: "fixed", timeout: 60, runner: nil)
+      assert_equal "unexpected", result.fetch("classification")
+      assert_equal 1, result.fetch("pending")
+    end
+  end
+
+  def test_text_and_unrelated_errors_do_not_count_as_the_bug
+    text = "1 example, 1 failure\nexpected: \"safe\"\n got: \"violation\""
+    runner = ->(*) { [text, "", FakeStatus.new(1)] }
+    result = D.run_rspec!(root: ROOT, spec_path: "spec.rb", mode: "buggy", timeout: 5, runner: runner)
+    assert_equal "unexpected", result.fetch("classification")
+    row = { "status" => "failed", "file_path" => "spec.rb",
+            "exception" => { "class" => "RuntimeError", "message" => text } }
+    summary = { "example_count" => 1, "failure_count" => 1, "pending_count" => 0,
+                "errors_outside_of_examples_count" => 0 }
+    runner = ->(*) { [JSON.generate("summary" => summary, "examples" => [row]), "", FakeStatus.new(1)] }
+    result = D.run_rspec!(root: ROOT, spec_path: "spec.rb", mode: "buggy", timeout: 5, runner: runner)
+    assert_equal "unexpected", result.fetch("classification")
+    row.merge!("status" => "passed", "file_path" => "another_spec.rb", "exception" => nil)
+    summary["failure_count"] = 0
+    runner = ->(*) { [JSON.generate("summary" => summary, "examples" => [row]), "", FakeStatus.new(0)] }
+    result = D.run_rspec!(root: ROOT, spec_path: "spec.rb", mode: "fixed", timeout: 5, runner: runner)
+    assert_equal "unexpected", result.fetch("classification")
   end
 
   def test_run_rspec_classifies_timeout_and_unexpected_output

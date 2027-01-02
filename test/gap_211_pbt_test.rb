@@ -39,6 +39,7 @@ class Gap211PbtTest < Minitest::Test
 
     suite = self.class.audit_result
     assert_equal "verified", suite.fetch("status"), suite.inspect
+    assert_equal "verified", suite.fetch("status_category"), suite.inspect
     assert_equal 211, suite.fetch("issue_id")
     assert_equal "PBT7.C1", suite.fetch("criterion_id")
     assert_equal V::DOMAIN_NAMES.sort, suite.fetch("domains").keys.sort
@@ -723,6 +724,7 @@ class Gap211PbtTest < Minitest::Test
       assert_includes command, "gap_211_pbt.rb"
       assert_includes command, "--seed 211"
     end
+    commands.each_value { |command| refute_includes command, "--trials" }
     assert_equal 60, handoff.dig("budget", "coverage_budget")
     assert_equal 10, handoff.dig("budget", "replay_count")
     assert_equal coverage.dig("random", "total_coverage"),
@@ -739,6 +741,29 @@ class Gap211PbtTest < Minitest::Test
     assert_equal "not_verified", handoff.dig("unverified", "arbitrary_rails_applications")
     refute_empty handoff.dig("environment", "ruby").to_s
     refute_empty handoff.dig("environment", "platform").to_s
+  end
+
+  def test_handoff_preserves_an_insufficient_trial_budget_when_replayed
+    audit = V.generation_audit_suite(seed: 211, trials: 1)
+    assert_equal "rejected", audit.fetch("status")
+    assert_equal "rejected", audit.fetch("status_category")
+    assert_equal V::DOMAIN_NAMES.to_h { |domain| [domain, false] }, audit.fetch("checks")
+    V::DOMAIN_NAMES.each do |domain|
+      assert_equal "rejected", audit.dig("domains", domain, "status"), domain
+    end
+    handoff = V.handoff_report(seed: 211, trials: 1, audit: audit,
+                               coverage: self.class.coverage_result, metamorphic: self.class.metamorphic_result,
+                               regression: self.class.regression_result)
+    commands = handoff.fetch("reproduction_commands")
+    executable, *args = commands.fetch("audit").split
+    assert_equal "ruby", executable
+    out, err, status = Open3.capture3(RbConfig.ruby, *args, chdir: ROOT)
+    assert_equal 1, status.exitstatus, err
+    replay = JSON.parse(out)
+    assert_equal "rejected", replay.fetch("status")
+    assert_equal audit.fetch("domains"), replay.fetch("domains")
+    assert_equal %w[ruby tools/gap_211_pbt.rb verify --seed 211 --budget 60 --replay-count 10 --trials 1],
+                 commands.fetch("verify").split
   end
 
   def test_cli_help_validation_audit_coverage_and_evidence_record

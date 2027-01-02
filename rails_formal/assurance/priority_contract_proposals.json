@@ -1,0 +1,685 @@
+{
+  "kind": "contract_proposals",
+  "repository_id": "R_kgDOWFSSGA",
+  "close_allowed": false,
+  "commands": {
+    "rf33_portfolio": "ruby test/verification_portfolio_33_test.rb --seed 33",
+    "rf33_gate_binding": "ruby test/g_gate_execution_binding_test.rb --seed 33",
+    "rf33_request_replay": "ruby test/rf33_request_replay_test.rb --seed 33",
+    "rf33_concurrent": "ruby test/rf33_concurrent_request_test.rb --seed 33",
+    "rf33_mutation": "ruby test/rf33_ruby_mutation_test.rb --seed 33",
+    "rf33_independent_contract": "ruby test/rf33_independent_contract_test.rb --seed 33",
+    "rf36_gem_replay": "ruby test/rf36_gem_replay_test.rb --seed 36",
+    "rf36_negative": "ruby test/rf36_negative_test.rb --seed 36",
+    "rf36_native_cli": "ruby test/rf36_native_cli_test.rb --seed 36",
+    "rf36_effects_cli": "ruby test/rf36_effects_cli_test.rb --seed 36",
+    "rf36_real_rails_d11": "bundle exec ruby rails_example/test/active_record_request_test.rb",
+    "ml50_contract": "ruby test/ml50_payment_contract_test.rb --seed 95",
+    "ml50_boundary": "ruby test/ml50_payment_boundary_test.rb --seed 95",
+    "ml50_boundary_evidence": "ruby test/ml50_payment_boundary_evidence_test.rb --seed 95",
+    "ml50_recheck": "ruby test/ml50_payment_recheck_test.rb --seed 95",
+    "ml50_packets": "ruby test/ml50_payment_packets_test.rb --seed 95",
+    "ml50_summary": "ruby test/ml50_payment_summary_test.rb --seed 95"
+  },
+  "issues": {
+    "33": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmTig@2026-12-14T15:11:46Z",
+      "body_sha256": "7bc6c068e994ebb052f5ac551aaa19127313cc89fb8fdb63962254e4168a54bc",
+      "criteria": {
+        "33.G5": {
+          "request": {
+            "body_id": "G5",
+            "normalized_sha256": "c913b5be57ff7291ef7311c55b7d0dc6338364bfc3c9b058dbbe2404ab6f6451",
+            "depends_on": [
+              84
+            ],
+            "mandatory": true,
+            "reason": "criterion_changed",
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Match each current requirement and its digest to resolution, finding, evidence and attestation before eligibility.",
+          "negative_control": "Replay a signed catalog from before G5.",
+          "remaining_work": "Rebuild the current #84 ledger and independently attest all rows.",
+          "checks": [
+            "test/assurance_sync_test.rb",
+            "test/g_gate_sync_test.rb"
+          ]
+        },
+        "33.RF.33.C1": {
+          "request": {
+            "body_id": "RF.33.C1",
+            "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+            "depends_on": [
+              84,
+              95
+            ],
+            "mandatory": true,
+            "reason": "missing_contract",
+            "status": "requires_independent_contract"
+          },
+          "acceptance_expectation": {
+            "oracle": "request call and durable row relation, independently derived from implementation output",
+            "scope": {
+              "seed": 33,
+              "histories": 32,
+              "calls_per_history": 5,
+              "requested_days": [1, 2, 3, 4]
+            },
+            "status_counts": { "201": 32, "200": 64, "409": 64 },
+            "durable_invariants": {
+              "request_rows_per_key": 1,
+              "audit_rows_per_key": 1,
+              "leave_used_after_history": 0,
+              "same_payload_retry_reuses_created_row": true,
+              "different_payload_conflict_preserves_created_row": true
+            },
+            "lean_theorems": [
+              "Rails.RequestCreation.retry_does_not_add_row",
+              "Rails.RequestCreation.payload_conflict_preserves_existing_rows"
+            ]
+          },
+          "expected_proposition": "For the same pinned request histories, independently derive retry and conflict outcomes across the Rails replay, PBT, Quint and Lean work in W1-W3. Bind each method's result to its exact commit, input digest, seed or trial budget, command exit and observed rows; agreement between methods alone is insufficient.",
+          "negative_control": "Change the executed Lake manifest, reuse another input digest, omit one method, report an empty PBT domain as success, or make all methods share the same wrong retry expectation. The independent oracle must reject or expose the divergence.",
+          "remaining_work": "Keep the proposal pending until evidence is reviewed for all W1-W3 methods, actual request and database observations, proof assumptions, dependency digests, and every unsupported or not-run scope item.",
+          "evidence_requirements": [
+            "Bind issue 33, criterion RF.33.C1, current revision and normalized body digest to each evidence record.",
+            "Record exact seeded test commands, exit codes, runtime versions, input and output SHA-256 values, trial and coverage counts, and artifact paths.",
+            "Store the expected retry and conflict outcomes independently from the implementation and include actual durable row observations.",
+            "Name Lean theorems and assumptions and list missing methods, unknown results, skips, and unverified inputs without promoting them."
+          ],
+          "checks": [
+            "rf33_portfolio",
+            "rf33_gate_binding",
+            "rf33_request_replay",
+            "rf33_concurrent",
+            "rf33_mutation",
+            "rf33_independent_contract"
+          ]
+        },
+        "33.U1": {
+          "request": {
+            "body_id": "U1",
+            "normalized_sha256": "62f622a851cb01d932576a36e7203ef9ceba94b4050e76cbdb89f12138734e14",
+            "depends_on": [
+              176,
+              177,
+              180
+            ],
+            "mandatory": true,
+            "reason": "missing_contract",
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "For each property select supplementary methods by applicability and compare to an independent business oracle.",
+          "negative_control": "Give all methods the same wrong retry rule and require a disagreement with the oracle.",
+          "remaining_work": "Map #176 #177 #180 analysis, symbolic execution, fuzzing and certificate coverage per property.",
+          "checks": [
+            "test/verification_portfolio_33_test.rb"
+          ]
+        },
+        "33.U2": {
+          "request": {
+            "body_id": "U2",
+            "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+            "depends_on": [
+              84,
+              161
+            ],
+            "mandatory": true,
+            "reason": "missing_contract",
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Join #33 supplemental artifacts, proofs, tests, gaps and trusted components to applicable #161 D gates and current #84 conditions.",
+          "negative_control": "Promote a successful subset while omitting a required D gate for #33.",
+          "remaining_work": "Obtain current independent review of each applicable gate and its evidence.",
+          "checks": [
+            "test/assurance_contract_test.rb",
+            "test/assurance_sync_test.rb"
+          ]
+        }
+      }
+    },
+    "36": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmbeA@2026-12-14T15:11:49Z",
+      "body_sha256": "00585fe6b8b966987d726cef85249d208a0a397627dc387860ca3c6e62a18775",
+      "criteria": {
+        "36.RF.36.C1": {
+          "request": {
+            "body_id": "RF.36.C1",
+            "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+            "depends_on": [
+              84,
+              95
+            ],
+            "mandatory": true,
+            "reason": "missing_contract",
+            "status": "requires_independent_contract"
+          },
+          "acceptance_expectation": {
+            "policy_decision_oracle": {
+              "file": "test/fixtures/rf36/independent_expectation.json",
+              "scope": "neutral policy input to expected allow/error result"
+            },
+            "synthetic_installed_gem_database_probe": {
+              "probe_file": "test/fixtures/rf36/database_probe.rb",
+              "service_file": "test/fixtures/rf36/leave_service.rb",
+              "row_and_sql_oracle_file": "lib/rails_formal/leave_database_effects.rb",
+              "database_expectation_file": "test/fixtures/rf36/database_expectation.json",
+              "database_expectation_sha256": "e6a2b5551aee8b4855587ee6cc96c30d722f31ecbabb76b5e6ff16d321a7fde0",
+              "independent_oracle_test_command_id": "rf36_effects_cli",
+              "independent_oracle_test_command": "ruby test/rf36_effects_cli_test.rb --seed 36",
+              "request_employee_pairs": [[17, 42], [17, 43], [18, 42], [18, 43]],
+              "service_input_values": [true, false],
+              "audit_columns": ["request_id", "approved"],
+              "true_input_effects": {
+                "target_request_approved_value": 1,
+                "other_request_unchanged": true,
+                "employee_rows_unchanged": true,
+                "audit_row": ["request_id", 1],
+                "transaction_event": "transaction_commit"
+              },
+              "false_input_effects": {
+                "request_rows_unchanged": true,
+                "employee_rows_unchanged": true,
+                "audit_rows_unchanged": true,
+                "transaction_event": "transaction_rollback"
+              }
+            },
+            "real_rails_d11_observation": {
+              "command_id": "rf36_real_rails_d11",
+              "command": "bundle exec ruby rails_example/test/active_record_request_test.rb",
+              "environment": {
+                "BUNDLE_GEMFILE": "rails_example/Gemfile",
+                "BUNDLE_PATH": "external Rails bundle directory"
+              },
+              "harness_and_assertions_file": "rails_example/test/active_record_request_test.rb",
+              "lean_finite_model_file": "test/fixtures/rf36/RailsD03.lean",
+              "request_owner_pairs": [[17001, 42001], [17002, 42002], [17003, 42001], [17004, 42002]],
+              "audit_identity_fields": ["event", "actor_id", "employee_id", "request_id"],
+              "retry_effect": "business and audit rows unchanged",
+              "policy_rejection_effect": "business rows unchanged; one attributed rejection audit commits",
+              "injected_exception_effect": "after audit insert, employee/request/audit snapshots restore"
+            },
+            "limits": [
+              "The installed-gem probe is a synthetic schema and does not exercise Rails associations, actor identity, employee counters, or Rails retries.",
+              "The Rails D11 run is a local sample-app observation on private SQLite; it is not an independent normative policy oracle or proof for arbitrary apps, database backends, or concurrent schedules.",
+              "The Rails identity Lean equations check generated finite observations and do not authenticate rows or prove a general SQL refinement."
+            ],
+            "installed_cli_report_required": true
+          },
+          "expected_proposition": "For the synthetic installed-gem lane, the independently sourced policy oracle, four request/employee pairs, boolean service inputs and row/SQL oracle are checked as one finite probe. Separately, the named local Rails D11 command observes the stated request-owner and audit identities, retries, committed policy rejection and injected rollback. These are distinct schemas and evidence lanes; neither result is substituted for the other.",
+          "negative_control": "Misassociate a request and employee in the synthetic probe, collapse distinct synthetic request IDs, alter a Rails audit actor/employee/request identity, reuse a prior run from another commit, or treat installed CLI output as proof of unobserved Rails rows. Each must fail its named comparison or remain unverified.",
+          "remaining_work": "Keep the proposal pending until the installed-gem probe and named Rails D11 command are independently reviewed with exact command environments, source/input/output digests, row evidence, theorem assumptions and gaps for each W1-W3 path.",
+          "evidence_requirements": [
+            "Bind issue 36, criterion RF.36.C1, current revision and normalized body digest to each evidence record.",
+            "For the synthetic installed-gem lane, record the isolated gem path and lock digest, source commit, fixed request/employee ID pairs, seeded commands, exit codes, and input and output SHA-256 values.",
+            "For real Rails D11, record the named command and environment, source commit, route observations and exact employee/request/audit rows for first attempt, retry, committed rejection and injected rollback.",
+            "Keep policy input expectations, synthetic SQL/row expectations, and real Rails route observations attributed to their named files; retain negative-control output.",
+            "State theorem names and assumptions, runtime/tool versions, and any missing, skipped, unknown or not-run behavior."
+          ],
+          "checks": [
+            "rf36_gem_replay",
+            "rf36_negative",
+            "rf36_native_cli",
+            "rf36_effects_cli",
+            "rf36_real_rails_d11"
+          ]
+        },
+        "36.S1": {
+          "request": {
+            "body_id": "S1",
+            "normalized_sha256": "e7a90a3fc3780c80846c6fd9d195848379bd4aca8c6e6e74f3fcf4dee3e65af1",
+            "depends_on": [
+              52,
+              84
+            ],
+            "mandatory": true,
+            "reason": "criterion_changed",
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Recompute eligibility for the original four conditions plus R, G, S1 and subsequent additions against the current body.",
+          "negative_control": "Remove S1 while retaining an old successful finding.",
+          "remaining_work": "Reconcile all live decisions and evidence before checking eligibility again.",
+          "checks": [
+            "test/assurance_sync_test.rb",
+            "test/g_gate_sync_test.rb"
+          ]
+        },
+        "36.U1": {
+          "request": {
+            "body_id": "U1",
+            "normalized_sha256": "182449884a43acc4a7beb97395746422ad9121719e1f259299964a621d4a0c5d",
+            "depends_on": [
+              164,
+              177,
+              180
+            ],
+            "mandatory": true,
+            "reason": "missing_contract",
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Use independent leave rules to expose shared role, self-approval and other native evaluator faults across four mutation classes and five witnesses.",
+          "negative_control": "Mutate both evaluators to permit an employee approving their own request.",
+          "remaining_work": "Trace each actual native artifact and reference rule to #164 #177 #180.",
+          "checks": [
+            "test/rf36_shared_error_test.rb",
+            "test/rf36_native_cli_test.rb"
+          ]
+        },
+        "36.U2": {
+          "request": {
+            "body_id": "U2",
+            "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+            "depends_on": [
+              84,
+              161
+            ],
+            "mandatory": true,
+            "reason": "missing_contract",
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Join #36 supplemental artifacts, proofs, tests, gaps and trusted components to applicable #161 D gates and current #84 conditions.",
+          "negative_control": "Promote a successful subset while omitting a required D gate for #36.",
+          "remaining_work": "Obtain current independent review of each applicable gate and its evidence.",
+          "checks": [
+            "test/assurance_contract_test.rb",
+            "test/assurance_sync_test.rb"
+          ]
+        }
+      }
+    },
+    "95": {
+      "revision": "I_kwDOWFSSGM8AAAABn6j2nA@2026-12-16T11:29:00Z",
+      "body_sha256": "e4f5ce9b2302dda02747a873cc552022399a90c7e906b2e16cddb1303f5ad6dc",
+      "criteria": {
+        "95.C1": {
+          "request": {
+            "body_id": "C1",
+            "normalized_sha256": "84a9a358e7a7281be15673b85c3e19909394695b0f95065b58868dc885aa9297",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Compare authorization, fee and approval state to independent vectors for Rust, Python, Ruby and Kotlin.",
+          "negative_control": "Replace a denied transition with success in one consumer.",
+          "remaining_work": "Collect fresh native results for all three operations per language.",
+          "checks": [
+            "test/ml50_policy_consumers_test.rb",
+            "test/ml50_payment_recheck_test.rb"
+          ]
+        },
+        "95.C2": {
+          "request": {
+            "body_id": "C2",
+            "normalized_sha256": "5ddcb13e75a6f8b3e085cded6f59dc97831f90e10d49341f09924cd28e35d1db",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Check the independent Lean policy and replay minimized discrepancies in each runtime.",
+          "negative_control": "Change the fee threshold at 375 in one implementation.",
+          "remaining_work": "Audit proposition types, axioms and applicability beyond the fee domain.",
+          "checks": [
+            "test/ml50_fee_proof_test.rb",
+            "test/ml50_fee_model_replay_test.rb"
+          ]
+        },
+        "95.C3": {
+          "request": {
+            "body_id": "C3",
+            "normalized_sha256": "473b06082e3116ce40edb008ee50b872821679c50560a378be4f4444f3192f8a",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Record each runtime's type, operator and exception outcomes against language-specific expectations.",
+          "negative_control": "Apply truncation where floor division is required for negative operands.",
+          "remaining_work": "Extend mixed-type coverage beyond Ruby and Python scalars and signed integer division. Review exception abstraction per runtime.",
+          "checks": [
+            "test/ml50_mixed_operands_test.rb",
+            "test/ml50_signed_division_test.rb",
+            "test/ml50_policy_exceptions_test.rb",
+            "test/ml50_numeric_test.rb"
+          ]
+        },
+        "95.C4": {
+          "request": {
+            "body_id": "C4",
+            "normalized_sha256": "a9c4f0ebbfab143b9667b524c724208594823968ce7a0fd334b4a2cb065b80ba",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Require a versioned breaking change and a successful compatibility gate before downstream work.",
+          "negative_control": "Supply an unknown schema with an otherwise valid node.",
+          "remaining_work": "Verify migration and long-tail scheduling against the release gate.",
+          "checks": [
+            "test/ml50_sdk_test.rb",
+            "test/ml50_release_test.rb"
+          ]
+        },
+        "95.C5": {
+          "request": {
+            "body_id": "C5",
+            "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+            "depends_on": [
+              52,
+              53,
+              84
+            ],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Bind every criterion to main, command, tool versions, seed, input and output hashes and logs.",
+          "negative_control": "Swap the output for a different build with the same declared status.",
+          "remaining_work": "Validate provenance and relevance against #52 #53 #84.",
+          "checks": [
+            "test/ml50_payment_boundary_evidence_test.rb",
+            "test/assurance_run_integrity_test.rb"
+          ]
+        },
+        "95.C6": {
+          "request": {
+            "body_id": "C6",
+            "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Require fresh clean positive, negative and regression runs with nonempty domains and kernel checks of claimed types and axioms.",
+          "negative_control": "Submit a skipped proof or a successful empty result.",
+          "remaining_work": "Run all suites in isolated checkouts and classify timeouts and unknowns separately.",
+          "checks": [
+            "test/ml50_payment_recheck_test.rb",
+            "test/ml50_contract_proof_test.rb"
+          ]
+        },
+        "95.C7": {
+          "request": {
+            "body_id": "C7",
+            "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Account for gaps, assumptions, trusted components and exclusions per original condition in sanitized records.",
+          "negative_control": "Drop an unsupported range while keeping the same total.",
+          "remaining_work": "Review disclosure safety and compare all original obligations.",
+          "checks": [
+            "test/ml50_contract_ledger_test.rb",
+            "test/ml50_payment_summary_test.rb"
+          ]
+        },
+        "95.DF.95.C1": {
+          "request": {
+            "body_id": "DF.95.C1",
+            "normalized_sha256": "c2ad32f3e76f0224062e3a15ef813ef519fc7e3f366c31780b316afe651de261",
+            "depends_on": [
+              86
+            ],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Match lane A priorities, features, use cases and prerequisite order to #86 and issue metadata.",
+          "negative_control": "Schedule a slice before its required adapter.",
+          "remaining_work": "Reconcile the dependency graph and recorded integration order.",
+          "checks": [
+            "test/ml50_inventory_test.rb",
+            "test/ml50_capability_test.rb"
+          ]
+        },
+        "95.DF.95.C2": {
+          "request": {
+            "body_id": "DF.95.C2",
+            "normalized_sha256": "19177ef089e7f31cdc28718ee9ffb5d925c0e52d68c962b9d4ce8bd922260255",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Install external consumers using Cargo lock, Python packaging, Bundler and Gradle and compare policy transitions.",
+          "negative_control": "Resolve the source tree instead of the installed package.",
+          "remaining_work": "Capture clean package resolution and actual use per runtime.",
+          "checks": [
+            "test/ml50_policy_consumers_test.rb",
+            "test/ml50_ruby_dogfood_consumer_test.rb"
+          ]
+        },
+        "95.DF.95.C3": {
+          "request": {
+            "body_id": "DF.95.C3",
+            "normalized_sha256": "457b5938fbce51619978c393a8f1d9f2f7577c34d799b1a48ee3a172d53b9fe3",
+            "depends_on": [
+              191,
+              192,
+              193,
+              196,
+              197
+            ],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Compare #191 W191.1 ABI results to each caller and track compiler and JVM evidence separately.",
+          "negative_control": "Substitute C output for an unexecuted Kotlin call.",
+          "remaining_work": "Document proof reuse boundaries and outstanding extension and compiler dependencies.",
+          "checks": [
+            "test/ml50_shared_fee_runtime_test.rb",
+            "test/ml50_native_fee_test.rb"
+          ]
+        },
+        "95.DF.95.C4": {
+          "request": {
+            "body_id": "DF.95.C4",
+            "normalized_sha256": "c4e76323e9a35ab60e0fe91cc3fbb441e2728680e8bda06182f22cd1e855326b",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Require authorized isolated read-only analysis and sanitized public output.",
+          "negative_control": "Insert a synthetic secret or absolute private path in a diagnostic.",
+          "remaining_work": "Verify isolation and redaction before sharing any evidence.",
+          "checks": [
+            "test/ml50_payment_packets_test.rb"
+          ]
+        },
+        "95.DF.95.C5": {
+          "request": {
+            "body_id": "DF.95.C5",
+            "normalized_sha256": "5625ccda91dea9192dc2ad07bc40059cec50b7cb75dd0dab104f69c1f7c14185",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Report installation and execution times, coverage denominators, proof ranges, unknowns and replay outcomes separately per language.",
+          "negative_control": "Remove failed inputs from the coverage denominator.",
+          "remaining_work": "Collect adoption and repair frequency and distinguish unavailable CI timings.",
+          "checks": [
+            "test/ml50_payment_summary_test.rb",
+            "test/ml50_benchmark_test.rb"
+          ]
+        },
+        "95.DF.95.C6": {
+          "request": {
+            "body_id": "DF.95.C6",
+            "normalized_sha256": "cd9a2e7d22c6e51d3b64ddd160786ebc3f899480df3150fdfb40bcebbb44b9b6",
+            "depends_on": [
+              84,
+              161
+            ],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Keep Go, TypeScript and the complete ML50 obligations visible through the #84 and #161 gates.",
+          "negative_control": "Declare global completion from lane A alone.",
+          "remaining_work": "Review remaining lane B requirements and global dependencies.",
+          "checks": [
+            "test/ml50_go_fee_test.rb",
+            "test/ml50_inventory_test.rb"
+          ]
+        },
+        "95.DF.95.WG1": {
+          "request": {
+            "body_id": "DF.95.WG1",
+            "normalized_sha256": "546f2e0efdb55858607f78b22960efd5a9331e079e73d7d1a59903c39d056645",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Resume each work ID from its own inputs, dependency results and artifact paths with fixed acceptance rules.",
+          "negative_control": "Resume with a missing prerequisite packet.",
+          "remaining_work": "Exercise independent restart for every work ID.",
+          "checks": [
+            "test/ml50_payment_packets_test.rb",
+            "test/ml50_payment_recheck_test.rb"
+          ]
+        },
+        "95.DF.95.WG2": {
+          "request": {
+            "body_id": "DF.95.WG2",
+            "normalized_sha256": "2b6dc393d9a9633bea25e58ad0ad9335cd488ef17ffb93f4abf3378511952c06",
+            "depends_on": [
+              84,
+              178,
+              181
+            ],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Recompute observations with a separate runner and compare actual proofs, tools, artifacts and domains.",
+          "negative_control": "Forge success, alter the oracle, omit proof or inject sensitive diagnostic text.",
+          "remaining_work": "Extend tamper and redaction checks to all packet types.",
+          "checks": [
+            "test/ml50_payment_recheck_test.rb",
+            "test/ml50_payment_boundary_evidence_test.rb"
+          ]
+        },
+        "95.G101": {
+          "request": {
+            "body_id": "G101",
+            "normalized_sha256": "51f53da7df5416ea3d6507539bc20958b441fde01b57dce66850b7cfc98a6a55",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "acceptance_expectation": {
+            "oracle": "test/ml50_payment_contract_test.rb expected_payment",
+            "languages": ["kotlin", "python", "ruby", "rust"],
+            "role_indices": [0, 1, 2, 3],
+            "amount_range_inclusive": [0, 750],
+            "boundary_amount": 751,
+            "rows_per_language": 3008,
+            "role_ceilings": [0, 250, 750, 0],
+            "fee_rule": { "divisor": 10, "threshold": 375, "below_addend": 5, "at_or_above_addend": 3 },
+            "allowed_rule": { "requires_positive_role_ceiling": true, "amount_min": 1, "amount_max": 750 },
+            "approved_rule": { "amount_min": 1, "amount_at_most_role_ceiling": true },
+            "net_rule": { "if_approved": "amount_plus_fee", "otherwise": 0 },
+            "at_751": { "allowed": false, "approved": false, "fee": 78, "net": 0, "native_status": 1 }
+          },
+          "expected_proposition": "For each of the four roles, compare amounts 0 through 750 against the independently stated shared-domain expectation. At amount 751, each consumer reports fee 78, denies and returns net zero, while the shared API rejects the request without writing output. Preserve all 4 by 752 role/amount cases and identify the contract used by each language.",
+          "negative_control": "Drop any role or amount 751 row, change the shared upper bound to 751, accept a shared API write at 751, or substitute another language's receipt. The complete domain and boundary mismatch must remain visible.",
+          "remaining_work": "Keep the proposal pending until independent expectations and per-language executions are reviewed, including build and toolchain scope, receipt paths, and the consumer/API difference at 751.",
+          "evidence_requirements": [
+            "Bind issue 95, criterion G101, current revision and normalized body digest to each language result.",
+            "Record all 3,008 role/amount inputs, expected and observed outputs, exact commands and exits, tool versions, and input/output SHA-256 values.",
+            "Identify each language package and shared API build by checkout-relative path and digest; keep each language's evidence separate.",
+            "Retain the amount-751 negative result and state that recheck observations do not authenticate the original execution or grant close permission."
+          ],
+          "checks": [
+            "ml50_contract",
+            "ml50_boundary",
+            "ml50_boundary_evidence",
+            "ml50_recheck"
+          ]
+        },
+        "95.G102": {
+          "request": {
+            "body_id": "G102",
+            "normalized_sha256": "08579af929d2cc9f81db4448c14daba80406433d60d91f1f399d28eca77eb40c",
+            "depends_on": [],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "acceptance_expectation": {
+            "packet_ids": ["W95.2.kotlin", "W95.2.python", "W95.2.ruby", "W95.2.rust"],
+            "prerequisites_by_language": {
+              "kotlin": ["ruby", "python3", "lake", "formal/ML50/DogfoodPolicy.lean", "test/fixtures/ml50/dogfood/ruby/oracle.py", "JDK21", "gradle", "adapters/ml50/kotlin/packages.sha256"],
+              "python": ["ruby", "python3", "lake", "formal/ML50/DogfoodPolicy.lean", "test/fixtures/ml50/dogfood/ruby/oracle.py", "venv", "pip", "flit_core==3.12.0"],
+              "ruby": ["ruby", "python3", "lake", "formal/ML50/DogfoodPolicy.lean", "test/fixtures/ml50/dogfood/ruby/oracle.py", "bundler", "Gemfile.lock", "lean_ruby"],
+              "rust": ["ruby", "python3", "lake", "formal/ML50/DogfoodPolicy.lean", "test/fixtures/ml50/dogfood/ruby/oracle.py", "rustc", "cargo", "Cargo.lock"]
+            },
+            "required_packet_fields": ["head", "command", "exit", "result", "dependencies", "tests", "runner_sha256", "suite_sha256", "packet_sha256", "artifact_sha256", "next_work_id"],
+            "result_on_complete_recheck": "executed",
+            "cross_language_receipt_reuse_allowed": false
+          },
+          "expected_proposition": "Each language work packet records its own inputs, outputs, prerequisites, exact execution, negative results, gaps and next work ID. A packet's lineage follows the language's own source and build artifacts through the recheck.",
+          "negative_control": "Copy a common C receipt into a Rust or Kotlin result, remove a prerequisite or output digest, or resolve an old absolute path against a different checkout. The recheck must reject the mismatch or report it as unreproduced.",
+          "remaining_work": "Keep the proposal pending until packet lineage and all dependency edges are reviewed independently for every language. Retain build-byte/path differences and unresolved work as explicit gaps.",
+          "evidence_requirements": [
+            "Record a separate packet per language with issue/criterion identity, revision, commit, input/output digests, relative paths, prerequisites, command, exit and tool versions.",
+            "Include the independent expected result, negative-control result, observed status, unresolved differences, and next work ID for each packet.",
+            "Recheck each packet using its own language artifacts and reject cross-language receipt reuse or path rebinding.",
+            "Do not infer authentication, approval or closure from successful local replay."
+          ],
+          "checks": [
+            "ml50_packets",
+            "ml50_summary",
+            "ml50_recheck"
+          ]
+        },
+        "95.RF.95.C1": {
+          "request": {
+            "body_id": "RF.95.C1",
+            "normalized_sha256": "f9b609fd0c58f0e99711852a0bffe7d83c350a9e7e257a556603165b26cf39cd",
+            "depends_on": [
+              50
+            ],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Count RF.50.C1-C4 separately from four-language DF results in an isolated environment without private source export.",
+          "negative_control": "Credit a Rails-only result to ML50 or USAP.",
+          "remaining_work": "Audit isolation and publish only separate sanitized totals.",
+          "checks": [
+            "test/ml50_rails_payment_test.rb",
+            "test/ml50_payment_summary_test.rb"
+          ]
+        },
+        "95.U1": {
+          "request": {
+            "body_id": "U1",
+            "normalized_sha256": "92765da0374f0cf8ac2ad6d9dae5e81827d3d84acbb290476bbfcd8c53a47e66",
+            "depends_on": [
+              197
+            ],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Preserve four-language results and measure shared adapter reuse against explicit totals for #197.",
+          "negative_control": "Count a one-function example as a framework application.",
+          "remaining_work": "Plan native, multi-module and framework evaluations with independent denominators.",
+          "checks": [
+            "test/ml50_frameworks_test.rb",
+            "test/ml50_policy_consumers_test.rb"
+          ]
+        },
+        "95.U2": {
+          "request": {
+            "body_id": "U2",
+            "normalized_sha256": "b1630b73e1888062b64a6002fd6205ddc139834513b0cf5c82652add32bcb7b6",
+            "depends_on": [
+              84,
+              161
+            ],
+            "mandatory": true,
+            "status": "requires_independent_contract"
+          },
+          "expected_proposition": "Join #95 supplemental artifacts, proofs, tests, gaps and trusted components to applicable #161 D gates and current #84 conditions.",
+          "negative_control": "Promote a successful subset while omitting a required D gate for #95.",
+          "remaining_work": "Obtain current independent review of each applicable gate and its evidence.",
+          "checks": [
+            "test/assurance_contract_test.rb",
+            "test/assurance_sync_test.rb"
+          ]
+        }
+      }
+    }
+  }
+}

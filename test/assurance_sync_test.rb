@@ -5,6 +5,8 @@ require "minitest/autorun"
 require "open3"
 require "rbconfig"
 require "time"
+require "tmpdir"
+require_relative "support/assurance_snapshot"
 require_relative "../lib/rails_formal/assurance_sync"
 require_relative "../lib/rails_formal/assurance_ledger"
 
@@ -12,6 +14,8 @@ require_relative "../lib/rails_formal/assurance_ledger"
 # derived from the checked-in snapshot or an in-memory fake `gh api` response;
 # no test performs network I/O.
 class AssuranceSyncTest < Minitest::Test
+  include AssuranceSnapshot
+
   ROOT = File.expand_path("..", __dir__)
   S = RailsFormal::AssuranceSync
   MAX_AGE = 168
@@ -25,7 +29,7 @@ class AssuranceSyncTest < Minitest::Test
   end
 
   def snapshot
-    @snapshot ||= S.catalog_file(File.join(ROOT, "rails_formal/assurance/github_issue_state.json"))
+    @snapshot ||= historical_snapshot(File.join(__dir__, "fixtures/assurance/github-issues-81785e5e.json"), catalog)
   end
 
   def catalog
@@ -745,6 +749,29 @@ class AssuranceSyncTest < Minitest::Test
     refute rejected.key?("resolution")
   end
 
+  def test_mandatory_flags_must_match_the_body_even_when_both_ledgers_agree
+    original = blockers
+    refute original.any? { |message| message.include?("mandatory flag") }
+    changed = deep_dup(catalog)
+    definitions = deep_dup(contracts)
+    [33, 36].each do |number|
+      conditions = record(changed, number).fetch("requirements").fetch("criteria")
+      conditions.find { |item| item["id"] == "#{number}.C1" }["mandatory"] = false
+      definitions.fetch("criteria").fetch("#{number}.C1")["mandatory"] = false
+    end
+    record(changed, 33).fetch("requirements").fetch("criteria").find { |c| c["id"] == "33.C2" }.delete("mandatory")
+    definitions.fetch("criteria").fetch("36.C2")["mandatory"] = "true"
+
+    errors = blockers(catalog: changed, contracts: definitions) - original
+    [33, 36].each do |number|
+      %w[catalog contract].each do |source|
+        assert_includes errors, "issue ##{number} condition #{number}.C1 #{source} mandatory flag differs from GitHub"
+      end
+    end
+    assert_includes errors, "issue #33 condition 33.C2 catalog mandatory flag differs from GitHub"
+    assert_includes errors, "issue #36 condition 36.C2 contract mandatory flag differs from GitHub"
+  end
+
   def test_sync_rejects_placeholder_contracts_even_with_matching_body_hashes
     copy = JSON.parse(JSON.generate(contracts))
     definitions = copy.fetch("criteria")
@@ -786,16 +813,29 @@ class AssuranceSyncTest < Minitest::Test
   end
 
   def test_offline_cli_reports_snapshot_scope_and_refuses_close_permission
-    ruby = RbConfig.ruby
-    stdout, stderr, status = Open3.capture3(
-      ruby, "tools/assurance_sync.rb", "check", "--max-snapshot-age-hours", "100000",
-      chdir: ROOT
-    )
+    stdout, stderr, status = Dir.mktmpdir do |dir|
+      path = File.join(dir, "snapshot.json")
+      File.binwrite(path, JSON.generate(snapshot))
+      Open3.capture3(RbConfig.ruby, "tools/assurance_sync.rb", "check", "--snapshot", path,
+                     "--max-snapshot-age-hours", "100000", chdir: ROOT)
+    end
     assert_equal 1, status.exitstatus
     assert_includes stderr, "issue #25 blocking dependency #22"
     assert_match(/offline snapshot scope=stockedge\/RubyLemma-private/, stdout)
     assert_match(/records=67/, stdout)
     assert_match(/criteria=645/, stdout)
     assert_match(/close_allowed=false/, stdout)
+  end
+
+  def test_default_cli_rejects_current_snapshot_drift_from_historical_catalog
+    stdout, stderr, status = Open3.capture3(
+      RbConfig.ruby, "tools/assurance_sync.rb", "check", "--max-snapshot-age-hours", "100000", chdir: ROOT
+    )
+    assert_equal 1, status.exitstatus
+    assert_includes stdout, "records=191"
+    assert_includes stdout, "close_allowed=false"
+    assert_includes stderr, "issue #36 body changed since the catalog sync"
+    assert_includes stderr, "issue #36 revision changed since the catalog sync"
+    assert_includes stderr, "36.U1, 36.U2, 36.RF.36.C1"
   end
 end

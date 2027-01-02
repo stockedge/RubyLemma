@@ -13,6 +13,7 @@ module ML50
     class SchemaViolation < AdapterError; end
 
     SCHEMA_VERSION = 1
+    LOCAL_TIMEOUT_FACTOR_ENV = "ML50_LOCAL_TIMEOUT_FACTOR".freeze
     ALLOWED_TYPES = %w[int bool str option_int list_int].freeze
     ALLOWED_OPS = %w[add sub mul div mod eq lt le and or].freeze
     ALLOWED_DIV_MODES = %w[floor trunc binary64].freeze
@@ -318,7 +319,13 @@ module ML50
           end
           return { "status" => "ok", "value" => nil } if b.zero? && prof["id"] == "sqlite_3"
           return { "status" => "err", "kind" => "div_by_zero" } if b.zero?
-          r = prof["div_mode"] == "floor" ? (a % b) : (a - trunc_div(a, b) * b)
+          return normalize_int(a % b, prof) if prof["div_mode"] == "floor"
+          q = trunc_div(a, b)
+          if prof["div_mode"] == "trunc"
+            quotient = normalize_int(q, prof)
+            return quotient if quotient["status"] == "err"
+          end
+          r = a - q * b
           normalize_int(r, prof)
         end
       when "ite"
@@ -394,7 +401,32 @@ module ML50
       end
     end
 
-    def run_sandboxed(argv, timeout_seconds: 10, stdin_data: nil)
+    def local_timeout_factor
+      raw = ENV.fetch(LOCAL_TIMEOUT_FACTOR_ENV, "1")
+      raise ArgumentError, "#{LOCAL_TIMEOUT_FACTOR_ENV} must be an integer from 1 through 10" unless
+        raw.match?(/\A(?:[1-9]|10)\z/)
+
+      raw.to_i
+    end
+
+    def implicit_timeout_seconds(default_seconds)
+      default_seconds * local_timeout_factor
+    end
+
+    def implicit_timeout_ms(default_ms)
+      default_ms * local_timeout_factor
+    end
+
+    def resolve_timeout_seconds(timeout_seconds, default_seconds:)
+      timeout_seconds.nil? ? implicit_timeout_seconds(default_seconds) : timeout_seconds
+    end
+
+    def resolve_timeout_ms(timeout_ms, default_ms:)
+      timeout_ms.nil? ? implicit_timeout_ms(default_ms) : timeout_ms
+    end
+
+    def run_sandboxed(argv, timeout_seconds: nil, stdin_data: nil)
+      timeout_seconds = resolve_timeout_seconds(timeout_seconds, default_seconds: 10)
       Timeout.timeout(timeout_seconds) do
         out, err, status = Open3.capture3(*argv, stdin_data: stdin_data)
         { "status" => status.success? ? "ok" : "error", "exit_code" => status.exitstatus, "stdout" => out, "stderr" => err }

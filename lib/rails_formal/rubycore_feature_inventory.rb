@@ -250,7 +250,7 @@ module RailsFormal
           "PATH" => [File.expand_path("~/.elan/bin"), ENV.fetch("PATH", "")].join(File::PATH_SEPARATOR),
           "RUBYCORE_BIN" => rubycore_executable(root)
         }
-        capture_with_timeout(seconds, env, "lake", "exe", "lean_ruby", "import-ruby-dynamic",
+        capture_with_timeout(seconds, env, "lake", "-q", "exe", "lean_ruby", "import-ruby-dynamic",
                              "--source", path, "--ruby", ruby_bin, "--fuel", fuel.to_s, "--run", chdir: root)
       end
     end

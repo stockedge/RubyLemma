@@ -112,6 +112,7 @@ module RailsFormal
       end
       {
         "schema_version" => 1, "kind" => "rails_formal_property_registry",
+        "plan_input" => "extracted_test_expectations",
         "commit" => description.fetch("commit"), "evidence_sha256" => description.fetch("evidence_sha256"),
         "require_all_risk_dimensions" => true, "properties" => properties
       }
@@ -206,7 +207,7 @@ module RailsFormal
       registry["risk_baseline_sha256"] = digest
     end
 
-    def plan(runner, rows, description, inventory, baseline, digest)
+    def plan(runner, rows, description, inventory, baseline, digest, risk_baseline_path: nil)
       path = File.join(runner.workspace, "registry.json")
       document = registry(rows, description)
       document["risk_inputs_sha256"] = risk_inputs_sha256(runner.root, inventory)
@@ -217,12 +218,58 @@ module RailsFormal
       unless stages.dig("approval", "status") == "pending_approval"
         raise Workflow::ManifestError, "expected pending approval for static inspection"
       end
-      runner.run_stage("verification-plan", property_registry: path)
+      risk_baseline = baseline ? { path: risk_baseline_path, digest: digest } : nil
+      runner.run_stage("verification-plan", property_registry: path, risk_baseline: risk_baseline)
       expected = rows.empty? ? "blocked" : "complete"
       unless runner.manifest.dig("stages", "verification-plan", "status") == expected
         raise Workflow::ManifestError, "verification planning did not finish"
       end
       [runner.load_existing_manifest!, document]
+    end
+
+    # RF33.W3 / U1. Keep proposals outside the execution and closure methods.
+    SUPPLEMENTS = {
+      "abstract_interpretation" => [
+        %w[computation crud synchronization],
+        "Infer numeric or state bounds before enumerating paths.",
+        "Check inferred bounds against boundary values from an independent ledger or database trace."
+      ],
+      "symbolic_execution" => [
+        %w[authorization isolation approval synchronization concurrency],
+        "Explore competing guards and state transitions.",
+        "Replay a solver witness against Rails with independently chosen identities or event order."
+      ],
+      "fuzzing" => [
+        %w[computation dependency_boundary concurrency crud],
+        "Exercise boundary inputs, encodings and event sequences.",
+        "Use a separately authored corpus and oracle. Retain a minimized input that kills a real mutant."
+      ],
+      "external_certificate" => [
+        %w[theorem],
+        "Check the proof obligation outside the producing engine.",
+        "Compare the proposition and assumptions with the source rule and reject a changed conclusion."
+      ]
+    }.freeze
+
+    def supplemental_review(risks, required)
+      high = risks.select { |_, level| level == "high" }.keys
+      triggers = high + (required & ["theorem"])
+      recommendations = {}
+      SUPPLEMENTS.each do |method, (conditions, reason, check)|
+        matches = conditions & triggers
+        next if matches.empty?
+
+        recommendations[method] = { "triggers" => matches, "reason" => reason,
+                                    "independent_check" => check, "execution" => "not_run" }
+      end
+      selection = if risks.empty?
+                    "unknown"
+                  elsif recommendations.empty?
+                    "no_trigger"
+                  else
+                    "proposed"
+                  end
+      { "selection" => selection, "related_issues" => [176, 177, 180], "recommendations" => recommendations }
     end
 
     def review_expectations(rows, registry, planning)
@@ -255,7 +302,9 @@ module RailsFormal
         verification = plan.slice("risks", "required_methods", "missing_or_incomplete",
                                   "missing_required_risk_dimensions", "out_of_scope", "rationale")
         verification.merge!(property.slice("scenario_ids", "risk_terms", "risk_review", "risk_reason", "risk_assumptions"))
-        row.merge("verification" => verification.merge("method_reasons" => reasons))
+        verification["method_reasons"] = reasons
+        verification["supplemental_review"] = supplemental_review(risks, plan.fetch("required_methods"))
+        row.merge("verification" => verification)
       end
     end
 
@@ -280,7 +329,8 @@ module RailsFormal
       description = read.call("descriptive")
       rows = expectations(read.call("evidence").fetch("evidence"))
       inventory = read.call("inventory")
-      manifest, document = plan(runner, rows, description, inventory, baseline, digest)
+      manifest, document = plan(runner, rows, description, inventory, baseline, digest,
+                                risk_baseline_path: risk_baseline)
       planning = read.call("verification-plan")
       status = rows.empty? ? "incomplete" : "pending_review"
       review = {

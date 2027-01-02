@@ -37,9 +37,9 @@ module RailsFormal
   module GenAudit
     module_function
 
-    def verify(dir, filename, text)
+    def verify(dir, filename, text, env: {}, chdir: nil)
       File.binwrite(File.join(dir,filename), text)
-      out, err, status, timeout = Gen05.run_lean(text)
+      out, err, status, timeout = Gen05.run_lean(text, env: env, chdir: chdir)
       result = {"file"=>filename,"sha256"=>Digest::SHA256.hexdigest(text)}
       return result.merge("status"=>"blocked") unless status
       result["status"] = status.success? && !timeout && !out.include?("declaration uses 'sorry'") ? "proved" : "unknown"

@@ -676,6 +676,10 @@ class PbtStrengthenedTest < Minitest::Test
     assert_equal failure.dig("shrink", "stop_reason"), failure.dig("replay", "shrink", "stop_reason")
     assert_equal failure.dig("shrink", "budget"), failure.dig("replay", "shrink", "budget")
 
+    tampered_elapsed = JSON.parse(JSON.generate(failure))
+    tampered_elapsed.dig("replay", "shrink")["elapsed_seconds"] += 0.000001
+    assert_raises(P::InvalidContract) { P.generate_regression_spec(c, [tampered_elapsed]) }
+
     spec = P.generate_regression_spec(c, report.fetch("failures"))
     %w[GENERATOR_SHA256 GENERATOR_COMMIT SPEC_SHA256 TARGET_SHA256 VIOLATIONS ORIGINAL_INPUTS SHRINK_PROCESS SEED].each do |name|
       assert_includes spec, name
@@ -695,6 +699,38 @@ class PbtStrengthenedTest < Minitest::Test
       corrupt["replay_sha256"] = Digest::SHA256.hexdigest(JSON.generate(P.canonical_pbt_hash(corrupt["replay"])))
       assert_raises(P::InvalidContract) { P.generate_regression_spec(c, [corrupt]) }
     end
+  end
+
+  def test_pbt_replay_digest_is_stable_across_json_versions_without_losing_float_bits
+    digest_for = lambda do |json_version, replay_json|
+      script = <<~'RUBY'
+        gem "json", ARGV.fetch(0) unless ARGV.fetch(0) == "default"
+        require "json"
+        require "digest"
+        require_relative "lib/rails_formal/verification_portfolio"
+        replay = JSON.parse(STDIN.read)
+        puts Digest::SHA256.hexdigest(JSON.generate(RailsFormal::VerificationPortfolio.canonical_pbt_replay(replay)))
+      RUBY
+      stdout, stderr, status = Open3.capture3(
+        { "GEM_PATH" => Gem.path.join(File::PATH_SEPARATOR) }, RbConfig.ruby, "-e", script, json_version,
+        stdin_data: replay_json, chdir: ROOT
+      )
+      assert status.success?, stderr
+      stdout.strip
+    end
+
+    wire_forms = [
+      '{"shrink":{"elapsed_seconds":1.0e-06}}',
+      '{"shrink":{"elapsed_seconds":0.000001}}'
+    ]
+    available_versions = Gem::Specification.find_all_by_name("json").map { |spec| spec.version.to_s }.uniq
+    versions = (["default"] + available_versions).uniq
+    digests = versions.product(wire_forms).map { |version, wire| digest_for.call(version, wire) }
+    assert_equal 1, digests.uniq.length, "JSON version and float spelling must not affect replay binding"
+    refute_equal digests.first, Digest::SHA256.hexdigest(
+      JSON.generate(P.canonical_pbt_replay("shrink" => { "elapsed_seconds" => 0.000002 }))
+    )
+    assert_raises(ArgumentError) { P.canonical_pbt_replay("elapsed_seconds" => 1.0, elapsed_seconds: 1.0) }
   end
 
   def test_rehashed_shrink_history_must_agree_with_the_accepted_execution

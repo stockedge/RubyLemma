@@ -368,3 +368,16 @@ into executed adapters. Check `executed_languages` and `blocked_languages` expli
 - No OS-level sandbox or untrusted-code containment is claimed.
 - Cross-language arithmetic is only compared on the checked-in non-negative-integer fixtures.
   Division/modulo conventions are documented subset behavior.
+## Local timeout scaling
+
+Slow hosts can opt in to a bounded multiplier for implicit local execution
+deadlines by setting `ML50_LOCAL_TIMEOUT_FACTOR` to an integer from `1` through
+`10`. The default is `1`. It scales the AdapterSDK sandbox default of 10
+seconds and the ML50 native batch default of 60 seconds. Native batch command
+records include the actual per-command `timeout_ms` budget and the factor when
+the multiplier is greater than one.
+
+Explicit timeout arguments are used as supplied. This setting does not change
+intentional timeout cases, evidence or pin checks, or other assurance gates.
+The runner reads the setting for each operation and does not modify the process
+environment.

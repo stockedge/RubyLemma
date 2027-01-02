@@ -1947,6 +1947,26 @@ class RailsFormalTest < Minitest::Test
     end
   end
 
+  def assert_commit_failure_observation(backend)
+    scenario = backend.fetch("scenarios").fetch("commit_failure")
+    assert_equal "rolled_back", scenario.fetch("classification")
+    assert_equal "ActiveRecord::InvalidForeignKey", scenario.fetch("failure_class")
+    assert_equal({ "parents" => [], "children" => [] }, scenario.fetch("initial_rows"))
+    assert_equal({ "parents" => [], "children" => [] }, scenario.fetch("final_rows"))
+    assert_equal %w[begin write_parent write_child commit_attempt rollback], scenario.fetch("effects")
+  end
+
+  def assert_after_commit_job_failure_observation(backend)
+    scenario = backend.fetch("scenarios").fetch("after_commit_job_failure")
+    assert_equal "committed", scenario.fetch("classification")
+    assert_equal "failed", scenario.fetch("job_status")
+    assert_equal "RuntimeError", scenario.fetch("failure_class")
+    assert_equal [], scenario.fetch("initial_rows")
+    assert_equal [[1, "committed"]], scenario.fetch("final_rows")
+    assert_equal %w[begin write_row commit_attempt after_commit job_dispatch_attempt job_failure],
+                 scenario.fetch("effects")
+  end
+
   public
 
   def test_effect_target_generation_rejects_semantic_drift
@@ -2219,6 +2239,8 @@ class RailsFormalTest < Minitest::Test
     result = JSON.parse(stdout.lines.last)
     backends = result.fetch("backends").to_h { |entry| [entry.fetch("backend"), entry] }
     assert_equal "passed", backends.fetch("sqlite").fetch("status")
+    assert_commit_failure_observation(backends.fetch("sqlite"))
+    assert_after_commit_job_failure_observation(backends.fetch("sqlite"))
     assert_equal %w[committed partially_committed rolled_back unknown].sort,
                  backends.fetch("sqlite").fetch("classifications").values.uniq.sort
     if ENV["RAILS_FORMAL_POSTGRES_DSN"].to_s.empty?
@@ -2231,6 +2253,8 @@ class RailsFormalTest < Minitest::Test
       assert_equal 0, status.exitstatus, "#{result.to_json}\n#{stderr}"
       assert_equal "passed", result.fetch("status"), result.to_json
       assert_equal "passed", backends.fetch("postgresql").fetch("status")
+      assert_commit_failure_observation(backends.fetch("postgresql"))
+      assert_after_commit_job_failure_observation(backends.fetch("postgresql"))
       assert_equal %w[committed partially_committed rolled_back unknown].sort,
                    backends.fetch("postgresql").fetch("classifications").values.uniq.sort
       assert_equal true, backends.fetch("postgresql").dig("scenarios", "unknown", "committed_observed")

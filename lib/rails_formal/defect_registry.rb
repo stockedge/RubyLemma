@@ -68,6 +68,14 @@ module RailsFormal
       counts = CLASSIFICATIONS.to_h do |classification|
         [classification, entries.count { |entry| entry.fetch("classification") == classification }]
       end
+      passed = entries.count { |entry| entry.dig("replay", "status") == "passed" }
+      replay_execution = if passed.zero?
+                           "not_run"
+                         elsif passed == entries.size
+                           "executed"
+                         else
+                           "partial"
+                         end
       counts["total"] = entries.length
       counts["verified"] = counts.fetch("real_defect") + counts.fetch("synthetic_mutation")
 
@@ -81,7 +89,7 @@ module RailsFormal
         "real_defect_ids" => entries.select { |entry| entry["classification"] == "real_defect" }.map { |entry| entry.fetch("id") },
         "synthetic_mutation_ids" => entries.select { |entry| entry["classification"] == "synthetic_mutation" }.map { |entry| entry.fetch("id") },
         "unverified_ids" => entries.select { |entry| entry["classification"] == "unverified" }.map { |entry| entry.fetch("id") },
-        "replay_execution" => execute ? "executed" : "not_run",
+        "replay_execution" => replay_execution,
         "defects" => entries
       }
     end
@@ -109,6 +117,7 @@ module RailsFormal
       end
 
       if derived == "unverified"
+        check_artifact_digest!(root, id, defect) if defect.key?("artifact")
         return {
           "id" => id,
           "classification" => derived,
@@ -232,15 +241,25 @@ module RailsFormal
       end
     end
 
-    def validate_artifact!(root, id, defect)
+    def check_artifact_digest!(root, id, defect)
       artifact_ref = defect.fetch("artifact")
       artifact_abs = repository_file!(root, artifact_ref.fetch("path"), "#{id}: artifact path")
       raise InvalidRegistry, "#{id}: artifact file is missing" unless File.file?(artifact_abs)
 
+      unless File.realpath(artifact_abs).start_with?(File.realpath(root) + "/")
+        raise InvalidRegistry, "#{id}: artifact resolves outside root"
+      end
       actual_sha = Digest::SHA256.file(artifact_abs).hexdigest
       expected_sha = artifact_ref.fetch("sha256")
       raise InvalidRegistry, "#{id}: artifact digest mismatch" unless actual_sha == expected_sha
 
+      [artifact_abs, actual_sha]
+    end
+
+    def validate_artifact!(root, id, defect)
+      artifact_abs, actual_sha = check_artifact_digest!(root, id, defect)
+      artifact_ref = defect.fetch("artifact")
+      expected_sha = artifact_ref.fetch("sha256")
       regression = defect.fetch("regression")
       raise InvalidRegistry, "#{id}: regression artifact path differs from artifact path" unless regression["artifact_path"] == artifact_ref["path"]
       raise InvalidRegistry, "#{id}: regression artifact digest differs from artifact digest" unless regression["artifact_sha256"] == expected_sha

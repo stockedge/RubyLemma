@@ -8,6 +8,7 @@ require "open3"
 require "rbconfig"
 require "rubygems/package"
 require "tmpdir"
+require_relative "support/local_gem_dependencies"
 require_relative "../lib/rails_formal/zenn_rust_complete_audit"
 
 class ZennRustCompleteAuditTest < Minitest::Test
@@ -109,7 +110,20 @@ class ZennRustCompleteAuditTest < Minitest::Test
     Dir.mktmpdir("w242_cli_") do |dir|
       disc_out, disc_err, disc_st = Open3.capture3(RbConfig.ruby, BIN_CLI, "discover", File.join(dir, "disc"))
       assert_equal 0, disc_st.exitstatus, "stdout=#{disc_out}\nstderr=#{disc_err}"
-      assert_equal "checked", JSON.parse(disc_out)["status"]
+      discovered = JSON.parse(disc_out)
+      assert_equal "checked", discovered["status"]
+      assert_equal "proved", discovered.dig("certificate", "status")
+      assert_equal false, discovered["human_signed"]
+      assert_equal false, discovered["normative_approved"]
+      assert_equal true, discovered.dig("human_disambiguation", "signed")
+      assert_equal true, discovered["demo_only"]
+      assert_equal "scripted_demo_fixture", discovered["choice_source"]
+      assert_equal true, discovered.dig("demo_fixture", "human_signed")
+      assert_equal true, discovered.dig("demo_fixture", "normative_approved")
+      assert_equal ["concreteZennDiscountFullOgisAndWriteback"],
+                   discovered.dig("certificate", "theorem_names")
+      assert_equal discovered,
+                   JSON.parse(File.binread(File.join(dir, "disc", "ogis_llm_subsumption.json")))
 
       out, err, status = Open3.capture3(RbConfig.ruby, TOOL, File.join(dir, "audit"))
       assert_equal 0, status.exitstatus, "stdout=#{out}\nstderr=#{err}"
@@ -144,6 +158,10 @@ class ZennRustCompleteAuditTest < Minitest::Test
       assert_equal "checked", result["status"]
       assert_equal true, result["human_signed"]
       assert_equal true, result["normative_approved"]
+      assert_equal true, result["demo_only"]
+      assert_equal "scripted_demo_fixture", result["choice_source"]
+      assert_equal true, result.dig("demo_fixture", "human_signed")
+      assert_equal true, result.dig("demo_fixture", "normative_approved")
       assert_equal "proved", result.dig("certificate", "status")
       assert_equal true, result.dig("human_disambiguation", "signed")
       assert_equal "discount_a_mul_remaining_div_100", result.dig("human_disambiguation", "winning_candidate", "id")
@@ -170,9 +188,16 @@ class ZennRustCompleteAuditTest < Minitest::Test
       assert_includes Gem::Package.new(built).spec.files, "lib/rails_formal/guard_replay.lean"
 
       packaged = Gem::Package.new(built).spec.files
+      %w[Rails/OgisLlmSubsumption.lean Rails/RspecFactoryStubAssumptions.lean].each do |source|
+        assert_includes packaged, source
+      end
+      refute packaged.any? { |path| path.end_with?(".olean") }
       assert_includes packaged, ".agents/skills/rubylemma-spec-advisor/SKILL.md"
       assert_includes packaged, ".agents/skills/rubylemma-spec-advisor/agents/openai.yaml"
       assert_includes packaged, "test/fixtures/rf36/policy_probe.rb"
+      assert_includes packaged, "test/fixtures/rf36/RailsD03.lean"
+      assert_includes packaged, "test/fixtures/rf36/database_expectation.json"
+      assert_includes packaged, "tools/rf36_quint_evaluator.cjs"
       assert_includes packaged, "lib/rails_formal/spec_review.rb"
       %w[read-only-inventory workflow-manifest evidence].each do |schema|
         assert_includes packaged, "rails_formal/schemas/#{schema}.schema.json"
@@ -181,12 +206,12 @@ class ZennRustCompleteAuditTest < Minitest::Test
       gem_home = File.join(dir, "gemhome")
       bin_dir = File.join(dir, "bin")
       env = { "GEM_HOME" => gem_home, "GEM_PATH" => gem_home }
-      install_out, install_err, install_status = Open3.capture3(
-        env, RbConfig.ruby, "-S", "gem", "install", "--local", "--no-document",
-        "--install-dir", gem_home, "--bindir", bin_dir, built
-      )
+      local_repo = File.join(dir, "local_repo")
+      staged = LocalGemDependencies.stage!(package: built, local_repo: local_repo, env: env)
+      assert_equal 0, staged.fetch(:status).exitstatus, "stdout=#{staged.fetch(:stdout)}\nstderr=#{staged.fetch(:stderr)}"
+      install_out, install_err, install_status = LocalGemDependencies.install!(package: built, gem_home: gem_home,
+                                                                              bindir: bin_dir, local_repo: local_repo, env: env)
       assert_equal 0, install_status.exitstatus, "stdout=#{install_out}\nstderr=#{install_err}"
-
       wrapper = File.join(bin_dir, "rubylemma")
       ver_out, ver_err, ver_status = Open3.capture3(env, RbConfig.ruby, wrapper, "--version")
       assert_equal 0, ver_status.exitstatus, "stdout=#{ver_out}\nstderr=#{ver_err}"
@@ -198,7 +223,49 @@ class ZennRustCompleteAuditTest < Minitest::Test
       assert_includes help_out, "rubylemma diagnose"
 
       clean = env.merge("RUBYLIB" => nil, "RUBYOPT" => nil, "BUNDLE_GEMFILE" => nil)
-      cli = ->(*args) { Open3.capture3(clean, RbConfig.ruby, wrapper, *args, chdir: dir) }
+      demo_env = clean.merge("GEM_PATH" => ([gem_home] + Gem.path).uniq.join(File::PATH_SEPARATOR))
+      spec_out, spec_err, spec_status = Open3.capture3(
+        demo_env, RbConfig.ruby, "-e",
+        "puts Gem::Specification.find_by_name('rubylemma', '0.2.0').full_gem_path", chdir: dir
+      )
+      assert_equal 0, spec_status.exitstatus, "stdout=#{spec_out}\nstderr=#{spec_err}"
+      assert_equal File.realpath(File.join(gem_home, "gems", "rubylemma-0.2.0")),
+                   File.realpath(spec_out.strip)
+      cli = ->(*args) { Open3.capture3(demo_env, RbConfig.ruby, wrapper, *args, chdir: dir) }
+      _, missing_discover_err, missing_discover = cli.call("discover")
+      assert_equal 2, missing_discover.exitstatus
+      assert_includes missing_discover_err, "usage: rubylemma discover <output_dir>"
+      _, missing_factory_err, missing_factory = cli.call("factory")
+      assert_equal 2, missing_factory.exitstatus
+      assert_includes missing_factory_err, "usage: rubylemma factory <output_dir>"
+
+      discover_out, discover_err, discover_status = cli.call("discover", "discover")
+      assert_equal 0, discover_status.exitstatus, "stdout=#{discover_out}\nstderr=#{discover_err}"
+      discover = JSON.parse(discover_out)
+      assert_equal "checked", discover["status"]
+      assert_equal "proved", discover.dig("certificate", "status")
+      assert_equal false, discover["human_signed"]
+      assert_equal false, discover["normative_approved"]
+      assert_equal true, discover["demo_only"]
+      assert_equal "scripted_demo_fixture", discover["choice_source"]
+      assert_equal true, discover.dig("demo_fixture", "human_signed")
+      assert_equal true, discover.dig("demo_fixture", "normative_approved")
+      assert_equal ["concreteZennDiscountFullOgisAndWriteback"],
+                   discover.dig("certificate", "theorem_names")
+      assert_equal discover,
+                   JSON.parse(File.binread(File.join(dir, "discover", "ogis_llm_subsumption.json")))
+
+      factory_out, factory_err, factory_status = cli.call("factory", "factory")
+      assert_equal 0, factory_status.exitstatus, "stdout=#{factory_out}\nstderr=#{factory_err}"
+      factory = JSON.parse(factory_out)
+      assert_equal "checked", factory["status"]
+      assert_equal "proved", factory.dig("certificate", "status")
+      assert_equal false, factory["normative_approved"]
+      assert_equal ["concreteFactoryTraitsAndLetBangExtraction"],
+                   factory.dig("certificate", "theorem_names")
+      assert_equal factory,
+                   JSON.parse(File.binread(File.join(dir, "factory", "rspec_factory_stub_assumptions_result.json")))
+
       registry = { "properties" => [{ "id" => "auth", "description" => "auth",
                                       "risks" => { "authorization" => "high" },
                                       "methods" => { "normal_test" => "passed" } }] }

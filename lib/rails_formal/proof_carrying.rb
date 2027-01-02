@@ -40,6 +40,7 @@ module RailsFormal
     ].freeze
     HASH_PATTERN = /\A[0-9a-f]{64}\z/
     COMMIT_PATTERN = /\A[0-9a-f]{7,40}\z/
+    PROJECT_TRUST_ROOT = File.expand_path("../..", __dir__).freeze
     TEXT_EXTENSIONS = %w[.rb .json .md .lean .yml .yaml .lock .txt .py .qnt .toml .rbs .sh .mmd .c .h].freeze
     EQUIVALENCE_CLAIM_KIND = "rails_formal_equivalence_claim"
     EQUIVALENCE_CLAIM_SCHEMA = 1
@@ -142,6 +143,134 @@ module RailsFormal
         "kernel_log_sha256" => kernel_log_digest(property),
         "implementation_files" => implementation_hashes
       }
+    end
+
+    # JSON.parse on older supported json gems accepts duplicate keys and keeps
+    # one value. Security-sensitive run and trust inputs must be unambiguous.
+    def parse_unique_json(bytes, label)
+      text = bytes.dup.force_encoding(Encoding::UTF_8)
+      raise InvalidSpec, "#{label} is not valid UTF-8" unless text.valid_encoding?
+
+      scopes = []
+      index = 0
+      while index < text.length
+        char = text[index]
+        if char == '"'
+          finish = index + 1
+          escaped = false
+          while finish < text.length
+            current = text[finish]
+            if escaped
+              escaped = false
+            elsif current == "\\"
+              escaped = true
+            elsif current == '"'
+              break
+            end
+            finish += 1
+          end
+          token_end = [finish + 1, text.length].min
+          following = token_end
+          following += 1 while following < text.length && text[following].match?(/\s/)
+          if text[following] == ":" && !scopes.empty?
+            key = JSON.parse(text[index...token_end])
+            keys = scopes.last
+            raise InvalidSpec, "#{label} contains duplicate JSON key #{key.inspect}" if keys.key?(key)
+
+            keys[key] = true
+          end
+          index = token_end
+          next
+        elsif char == "{"
+          scopes << {}
+        elsif char == "}"
+          scopes.pop
+        end
+        index += 1
+      end
+      JSON.parse(text)
+    rescue JSON::ParserError => error
+      raise InvalidSpec, "#{label} is invalid JSON: #{error.message}"
+    end
+
+    def strict_json_file(path, label)
+      raise InvalidSpec, "#{label} is missing: #{path}" unless File.file?(path) && !File.symlink?(path)
+      absolute = File.expand_path(path)
+      raise InvalidSpec, "#{label} resolves through a link" unless File.realpath(absolute) == absolute
+
+      parse_unique_json(File.binread(absolute), label)
+    rescue SystemCallError => error
+      raise InvalidSpec, "cannot read #{label}: #{error.message}"
+    end
+
+    # The trust root is located beside this library in the checked-in project.
+    # A caller-supplied evidence root, spec, or run record cannot replace it.
+    def project_trusted_runner_policy
+      path = File.join(PROJECT_TRUST_ROOT, "rails_formal/assurance/trusted_runners.json")
+      policy = strict_json_file(path, "project trusted-runner policy")
+      unless policy.is_a?(Hash) && policy["schema_version"] == 1 &&
+             policy["kind"] == "rails_formal_trusted_runners" && policy["runners"].is_a?(Array) &&
+             !policy["runners"].empty? && policy["runners"].all? do |runner|
+               runner.is_a?(Hash) && runner["id"].is_a?(String) && !runner["id"].empty? &&
+                 runner["public_key"].is_a?(String) && runner["allowed_evidence_kinds"].is_a?(Array)
+             end && policy["runners"].map { |runner| runner["id"] }.uniq.length == policy["runners"].length
+        raise InvalidSpec, "project trusted-runner policy has an unsupported schema"
+      end
+      policy
+    end
+
+    def resolve_local_run_file(path, root, label)
+      raise InvalidSpec, "#{label} path must be a nonempty string" unless path.is_a?(String) && !path.empty?
+      root_path = File.realpath(root)
+      absolute = File.expand_path(path, root_path)
+      raise InvalidSpec, "#{label} escapes the evidence root" unless absolute.start_with?("#{root_path}/")
+      raise InvalidSpec, "#{label} is missing or a symlink: #{path}" unless File.file?(absolute) && !File.symlink?(absolute)
+      raise InvalidSpec, "#{label} resolves through a link: #{path}" unless File.realpath(absolute) == absolute
+
+      absolute
+    rescue SystemCallError => error
+      raise InvalidSpec, "cannot resolve #{label}: #{error.message}"
+    end
+
+    def ruby_test_argv?(record)
+      argv = record["argv"]
+      return false unless argv.is_a?(Array) && argv.all? { |arg| arg.is_a?(String) }
+
+      ruby_index = if ruby_executable?(argv[0])
+                     0
+                   elsif argv[0].is_a?(String) && File.basename(argv[0]).downcase == "bundle" &&
+                         argv[1] == "exec" && ruby_executable?(argv[2])
+                     2
+                   end
+      return false unless ruby_index
+      return false unless argv.last == record["input"] && record["input"].to_s.end_with?("_test.rb")
+
+      options = argv[(ruby_index + 1)...-1]
+      index = 0
+      while index < options.length
+        option = options[index]
+        if option == "-I"
+          return false unless options[index + 1].is_a?(String) && !options[index + 1].empty?
+          index += 2
+        elsif option.start_with?("-I") && option.length > 2
+          index += 1
+        elsif option == "--seed" && options[index + 1].to_s.match?(/\A\d+\z/)
+          index += 2
+        elsif option.match?(/\A--seed=\d+\z/)
+          index += 1
+        elsif %w[-w --disable-gems].include?(option)
+          index += 1
+        else
+          return false
+        end
+      end
+      true
+    end
+
+    def ruby_executable?(value)
+      return false unless value.is_a?(String)
+
+      %w[ruby ruby.exe].include?(File.basename(value.tr("\\", "/")).downcase)
     end
 
     # A full-equivalence proof is not allowed to nominate its own proposition.
@@ -905,32 +1034,105 @@ module RailsFormal
 
       run = implementation["run"]
       raise InvalidSpec, "implementation.status=passed requires a run artifact" unless run.is_a?(Hash)
-      path = run["path"].to_s
-      digest = run["sha256"].to_s
-      raise InvalidSpec, "implementation run has no SHA-256 digest" unless digest.match?(HASH_PATTERN)
-      absolute = File.expand_path(path, root)
-      raise InvalidSpec, "implementation run artifact is missing: #{path}" unless
-        absolute.start_with?("#{File.expand_path(root)}/") && File.file?(absolute)
+      path = run["path"]
+      digest = run["sha256"]
+      raise InvalidSpec, "implementation run has no SHA-256 digest" unless
+        digest.is_a?(String) && digest.match?(HASH_PATTERN)
+      absolute = resolve_local_run_file(path, root, "implementation run artifact")
       raise InvalidSpec, "implementation run artifact digest is stale: #{path}" unless
         digest_file(absolute) == digest
 
-      record = JSON.parse(File.read(absolute, encoding: "utf-8"))
-      raise InvalidSpec, "implementation run did not pass" unless
-        record["result"] == "passed" && record["exit_code"].to_i.zero?
+      record = strict_json_file(absolute, "implementation run record")
+      unless record.is_a?(Hash) && record["kind"] == "rails_formal_run_evidence" &&
+             record["result"] == "passed" && record["exit_code"].instance_of?(Integer) &&
+             record["exit_code"].eql?(0) && record["dirty_worktree"] == false &&
+             record["inputs_unchanged"] == true
+        raise InvalidSpec, "implementation run did not pass with an exact clean execution result"
+      end
       raise InvalidSpec, "implementation run is for commit #{record['commit'].inspect}, not #{binding['commit'].inspect}" unless
         record["commit"] == binding["commit"]
-      raise InvalidSpec, "implementation run used different inputs" unless
-        record["input_sha256"] == binding["implementation_sha256"]
+      raise InvalidSpec, "implementation run used a different implementation binding" unless
+        record["binding_sha256"] == binding["implementation_sha256"]
+      raise InvalidSpec, "implementation run input must be separate from the implementation files" if
+        binding["implementation_files"].key?(record["input"])
+      raise InvalidSpec, "implementation run input digest is invalid" unless
+        record["input_sha256"].is_a?(String) && record["input_sha256"].match?(HASH_PATTERN)
+      input_absolute = resolve_local_run_file(record["input"], root, "implementation test input")
+      raise InvalidSpec, "implementation test input changed after execution" unless
+        digest_file(input_absolute) == record["input_sha256"]
+      dependencies = record["dependencies"]
+      unless dependencies.is_a?(Hash) && dependencies.all? do |file, sha|
+        file.is_a?(String) && sha.is_a?(String) && sha.match?(HASH_PATTERN) &&
+          digest_file(resolve_local_run_file(file, root, "implementation run dependency")) == sha
+      end
+        raise InvalidSpec, "implementation run has a missing or changed dependency"
+      end
+      unless binding["implementation_files"].all? do |file, sha|
+        dependencies[file] == sha
+      end
+        raise InvalidSpec, "implementation run did not bind every declared implementation file as a dependency"
+      end
       if binding["equivalence_claim_sha256"]
-        if record["equivalence_claim_sha256"] && record["equivalence_claim_sha256"] != binding["equivalence_claim_sha256"]
+        unless record["equivalence_claim_sha256"] == binding["equivalence_claim_sha256"]
           raise InvalidSpec, "implementation run used a different equivalence claim"
         end
-        if record["expected_proposition_sha256"] &&
-           record["expected_proposition_sha256"] != binding["expected_proposition_sha256"]
+        unless record["expected_proposition_sha256"] == binding["expected_proposition_sha256"]
           raise InvalidSpec, "implementation run used a different expected proposition"
         end
+      elsif record.key?("equivalence_claim_sha256") || record.key?("expected_proposition_sha256")
+        raise InvalidSpec, "implementation run cites an unbound equivalence claim or proposition"
       end
-      raise InvalidSpec, "implementation run command is empty" unless record["command"].to_s.strip != ""
+      raise InvalidSpec, "implementation run command is empty" unless
+        record["command"].is_a?(String) && !record["command"].strip.empty?
+      raise InvalidSpec, "implementation run must execute its bound Ruby test input directly" unless
+        ruby_test_argv?(record)
+
+      require_relative "assurance" unless defined?(RailsFormal::Assurance)
+      result = RailsFormal::Assurance.structured_result(record)
+      unless result.is_a?(Hash) && result["status"] == "passed" &&
+             result["runs"].is_a?(Integer) && result["runs"].positive? &&
+             result["assertions"].is_a?(Integer) && result["assertions"].positive? &&
+             result["skips"].eql?(0) && result["failures"].eql?(0) && result["errors"].eql?(0)
+        raise InvalidSpec, "implementation run has a failed, missing, or skipped structured result"
+      end
+      attestation_ref = run["attestation"]
+      unless attestation_ref.is_a?(Hash) && attestation_ref.keys.sort == %w[path sha256] &&
+             attestation_ref["sha256"].is_a?(String) && attestation_ref["sha256"].match?(HASH_PATTERN)
+        raise InvalidSpec, "implementation run requires a detached trusted-runner attestation"
+      end
+      attestation_path = resolve_local_run_file(attestation_ref["path"], root, "implementation attestation")
+      raise InvalidSpec, "implementation attestation digest is stale" unless
+        digest_file(attestation_path) == attestation_ref["sha256"]
+      attestation = strict_json_file(attestation_path, "implementation attestation")
+      trust = project_trusted_runner_policy
+      context = RailsFormal::Assurance::Context.new(
+        root: root, contracts: {}, trust: trust, attestations: [attestation],
+        issue_states: nil, git: nil
+      )
+      item = { "path" => path, "sha256" => digest }
+      payload = RailsFormal::Assurance.verify_attestation!(
+        { "number" => "proof-carrying" }, "implementation", item, record, context, "run"
+      )
+      expected_payload = {
+        "artifact_path" => path,
+        "artifact_sha256" => digest,
+        "artifact_kind" => "rails_formal_run_evidence",
+        "command" => record["command"],
+        "commit" => record["commit"],
+        "exit_code" => record["exit_code"],
+        "input" => record["input"],
+        "input_sha256" => record["input_sha256"],
+        "binding_sha256" => record["binding_sha256"],
+        "equivalence_claim_sha256" => record["equivalence_claim_sha256"],
+        "expected_proposition_sha256" => record["expected_proposition_sha256"],
+        "dependencies" => record["dependencies"],
+        "environment_artifacts" => record["environment_artifacts"],
+        "dirty_worktree" => record["dirty_worktree"],
+        "structured_result" => result
+      }
+      expected_payload.each do |field, value|
+        raise InvalidSpec, "implementation attestation does not bind #{field}" unless payload[field].eql?(value)
+      end
 
       implementation.merge(
         "run_verified" => true,
@@ -938,6 +1140,11 @@ module RailsFormal
         "run_artifact_sha256" => digest,
         "command" => record["command"]
       )
+    rescue StandardError => error
+      raise unless defined?(RailsFormal::Assurance::InvalidAssurance) &&
+                   error.is_a?(RailsFormal::Assurance::InvalidAssurance)
+
+      raise InvalidSpec, error.message
     end
 
     def verify_approval(approval, binding, root)
@@ -1609,6 +1816,22 @@ module RailsFormal
     module Incremental
       module_function
 
+      # JSON.parse normally accepts duplicate object keys and silently keeps
+      # the last value. Cache outputs are evidence records, so contradictory
+      # fields such as `"status":"failed","status":"passed"` must not be
+      # normalized into an apparently valid result before validation.
+      class UniqueKeyHash < Hash
+        def []=(key, value)
+          raise InvalidSpec, "cache output JSON contains a duplicate object key: #{key.inspect}" if key?(key)
+
+          super
+        end
+      end
+
+      def parse_cache_json(text)
+        JSON.parse(text, object_class: UniqueKeyHash, allow_duplicate_key: false)
+      end
+
       def cache_key(semantic_version:, toolchain:, inputs:, contracts:, generator_version: nil,
                     checker_version: nil, scope: nil, settings: nil)
         raise InvalidSpec, "semantic_version is required" if semantic_version.to_s.strip.empty?
@@ -1729,9 +1952,9 @@ module RailsFormal
         raise InvalidSpec, "cache output digest is stale: #{path}" unless actual == digest
 
         record = begin
-          JSON.parse(File.read(path, encoding: "utf-8"))
-        rescue JSON::ParserError
-          raise InvalidSpec, "cache output #{path} is not a JSON verification result"
+          parse_cache_json(File.read(path, encoding: "utf-8"))
+        rescue JSON::ParserError => error
+          raise InvalidSpec, "cache output #{path} is not a JSON verification result: #{error.message}"
         end
         unless record.is_a?(Hash) && record["kind"] == CACHE_OUTPUT_KIND &&
                record["schema_version"] == CACHE_OUTPUT_SCHEMA_VERSION

@@ -360,16 +360,38 @@ class Ml50IrTest < Minitest::Test
     end
   end
 
-  def test_ml50_runner_fails_closed_but_local_criteria_pass
+  def runner_evidence(env = {})
     Dir.mktmpdir("ml50-runner") do |dir|
       output = File.join(dir, "evidence.json")
       stdout, stderr, status = Open3.capture3(
-        RbConfig.ruby, File.join(ROOT, "tools/ml50_ir_check.rb"),
+        env, RbConfig.ruby, File.join(ROOT, "tools/ml50_ir_check.rb"),
         "--skip-lean", "--no-postgres", "--output", output,
         chdir: ROOT
       )
       assert status.success?, "#{stdout}\n#{stderr}"
-      evidence = JSON.parse(File.read(output))
+      JSON.parse(File.read(output))
+    end
+  end
+
+  def test_installed_quint_evidence_is_distinct_from_missing_postgres
+    skip "Quint executable unavailable" unless RailsFormal::Ml50Ir::EffectState::QuintRunner.new.available?
+
+    evidence = runner_evidence
+    quint = evidence.fetch("effect_state").fetch("quint")
+    assert_equal "passed", quint.fetch("status"), quint.inspect
+    %w[typecheck verify].each do |step|
+      assert_equal 0, quint.fetch(step).fetch("exit")
+    end
+    refute_includes evidence.fetch("external_blocks"), "quint"
+    assert_includes evidence.fetch("external_blocks"), "postgresql"
+    refute_equal "passed", evidence.fetch("status")
+  end
+
+  def test_ml50_runner_fails_closed_but_local_criteria_pass
+    Dir.mktmpdir("ml50-no-quint") do |dir|
+      evidence = runner_evidence("QUINT_BIN" => File.join(dir, "missing-quint"))
+      assert_equal "blocked_external", evidence.fetch("effect_state").fetch("quint").fetch("status")
+      assert_includes evidence.fetch("external_blocks"), "postgresql"
       assert_equal [97, 98, 100], evidence.fetch("issue_batch")
       assert_equal "passed", evidence.dig("criteria", "ML50-IR-12-EFFECT")
       assert_equal "passed", evidence.dig("criteria", "ML50-IR-13-RELATIONAL")

@@ -233,4 +233,31 @@ theorem strict_closure_evidence_soundness (plans : List PropertyPlan)
     obtain ⟨e, member, valid⟩ := List.any_eq_true.mp found
     exact ⟨e, member, passed_evidence_soundness p m e valid⟩
 
+/-- Expose the concrete metrics of each required witness independently of the Boolean
+validator. These are claims about the supplied records, not the origin of their contents. -/
+theorem strict_closure_metric_witness (plans : List PropertyPlan) (records : List TypedEvidence)
+    (passed : strictClosurePassed plans records = true) (p : PropertyPlan) (hp : p ∈ plans)
+    (m : MethodKind) (hm : m ∈ p.requiredMethods) :
+    ∃ e ∈ records, e.methodKind = m ∧ e.propertyId = p.id ∧ e.specHash = p.specHash ∧
+      e.subjectHash = p.subjectHash ∧ e.artifactHash = e.actualArtifactHash ∧
+      e.result = .passed ∧
+      match m, e.metrics with
+      | .normal_test, .normalTest runs assertions failures errors skips cmd =>
+        0 < runs ∧ 0 < assertions ∧ failures = 0 ∧ errors = 0 ∧ skips = 0 ∧ cmd = true
+      | .pbt, .pbt trials accepted failures seed =>
+        0 < trials ∧ 0 < accepted ∧ failures = 0 ∧ seed = true
+      | .model_check, .modelCheck states complete bound =>
+        0 < states ∧ complete = true ∧ bound = true
+      | .theorem, .theoremProof clean verified bound =>
+        clean = true ∧ verified = true ∧ bound = true
+      | .contract_test, .contractTest count failures => 0 < count ∧ failures = 0
+      | .differential, .differential count disagreements => 0 < count ∧ disagreements = 0
+      | _, _ => False := by
+  obtain ⟨e, member, kind, id, spec, subject, artifact, result, valid⟩ :=
+    (strict_closure_evidence_soundness plans records passed).2.2 p hp m hm
+  refine ⟨e, member, kind, id, spec, subject, artifact, result, ?_⟩
+  generalize e.metrics = metrics at valid ⊢
+  cases m <;> cases metrics <;> simp_all only [metricsValidFor, Bool.and_eq_true,
+    decide_eq_true_eq, beq_iff_eq, Bool.false_eq_true, and_assoc, true_and]
+
 end Rails.VerificationPortfolio

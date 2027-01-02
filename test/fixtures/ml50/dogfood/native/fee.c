@@ -19,3 +19,7 @@ ML50_EXPORT int32_t ml50_fee_v1(uint32_t amount, uint32_t *fee_out) {
     *fee_out = amount / 10U + (amount < 375U ? 5U : 3U);
     return 0;
 }
+
+/* W191.1: bind the exported declaration to the consumer's C ABI before loading. */
+typedef int32_t (*ml50_fee_abi)(uint32_t, uint32_t *);
+_Static_assert(_Generic(&ml50_fee_v1, ml50_fee_abi: 1, default: 0), "fee ABI mismatch");

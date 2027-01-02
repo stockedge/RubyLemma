@@ -1007,8 +1007,8 @@ Dir.mktmpdir do |dir|
   assert_true(deep_frozen_copy_of?(shallow_rose, RecursiveFixture.id_rose(shallow_rose)), "a shallow rose tree is rebuilt as a frozen deep copy")
   assert_eq(7, RecursiveFixture.root_weight(shallow_rose), "root_weight of a shallow rose tree")
 
-  # Depth 100 stays in the Ruby-recursive guard and depth 300 and above (MAX_BOUNDED_GUARD_DEPTH is 256) falls back.
-  [100, 300, deep_recursion_depth].each do |depth|
+  # Depth 100 stays in the Ruby-recursive guard; 101 and above use the explicit-stack walk.
+  [100, 101, 300, deep_recursion_depth].each do |depth|
     nested = (1..depth).reduce(rose_node.new(0, [])) { |rose, weight| rose_node.new(weight, [rose]) }
     assert_true(deep_frozen_copy_of?(nested, RecursiveFixture.id_rose(nested)), "a #{depth}-deep rose tree is rebuilt as a frozen deep copy")
     assert_eq(depth, RecursiveFixture.root_weight(nested), "root_weight of a #{depth}-deep rose tree")
@@ -1021,7 +1021,8 @@ Dir.mktmpdir do |dir|
     error = assert_raises(ArgumentError, "negative weight at the bottom of a #{error_depth}-deep rose tree", match: /\Ar#{rose_path}\.weight #{NEGATIVE_NAT_MESSAGE}/) do
       RecursiveFixture.id_rose(bad_leaf)
     end
-    assert_eq(error_depth > 256, error.message.include?(" more)..."), "the #{error_depth}-deep rose tree error comes from the #{error_depth > 256 ? "explicit-stack walk" : "Ruby-recursive guard"}")
+    uses_explicit_stack = error_depth > 100
+    assert_eq(uses_explicit_stack, error.message.include?(" more)..."), "the #{error_depth}-deep rose tree error comes from the #{uses_explicit_stack ? "explicit-stack walk" : "Ruby-recursive guard"}")
     assert_raises(ArgumentError, "Hash at the bottom of a #{error_depth}-deep rose tree", match: /\Ar#{rose_path} must be Rose, got #<Hash>\z/) do
       RecursiveFixture.id_rose((1..error_depth).reduce(rose_node.new(1, [{}])) { |rose, _| rose_node.new(1, [rose]) })
     end

@@ -354,7 +354,10 @@ module LeanRuntime
   # fast as the explicit-stack walk) once the input nests deeper than MAX_BOUNDED_GUARD_DEPTH, far
   # below the Ruby VM stack limit.
   DEEP_INPUT = :lean_deep_input
-  MAX_BOUNDED_GUARD_DEPTH = 256
+  # Keep the recursive fast path comfortably below Windows Ruby's effective VM stack limit. The
+  # generated recursive guard uses several Ruby frames per ADT level, so 256 levels can overflow
+  # before this guard gets a chance to hand deep inputs to RecursiveGuard.
+  MAX_BOUNDED_GUARD_DEPTH = 100
 
   # Entry of the guard of a recursive ADT: runs the block (the bounded guard), and checks an input
   # that was too deep for it from scratch with the explicit-stack walk, which reports the same first

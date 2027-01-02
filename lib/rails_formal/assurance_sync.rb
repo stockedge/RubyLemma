@@ -641,6 +641,13 @@ module RailsFormal
             blockers << "issue ##{number} condition #{condition['id']} dependency references changed"
           end
           contract = definitions[condition.fetch("id")]
+          # Neither local record may downgrade a required GitHub checkbox.
+          { "catalog" => expected, "contract" => contract }.each do |source, metadata|
+            next unless metadata.is_a?(Hash)
+            next if metadata["mandatory"] == condition.fetch("mandatory")
+
+            blockers << "issue ##{number} condition #{condition['id']} #{source} mandatory flag differs from GitHub"
+          end
           next unless contract.is_a?(Hash)
 
           unless contract["body_id"] == condition["body_id"]
@@ -893,10 +900,33 @@ module RailsFormal
       required = criteria.select { |c| c["source"] == "work_item" }.flat_map { |c| c.fetch("depends_on") }
       section = body[/^## 依存[ \t]*\r?\n(.*?)(?=^## |\z)/m, 1].to_s.strip
       conditional = []
+      # The gate consumes both lanes. Neither pilot waits for gate completion.
+      if record["number"] == 95 && title.include?("[ML50-10]") && section.include?("レーン")
+        lanes = section.match(/\AML50: (02–09)。レーンA ((?:#\d+ ){3}#\d+)、レーンB ((?:#\d+ ){3}#\d+)。各言語は本Issueの完了待ちにしない。\z/)
+        raise InvalidSnapshot, "unrecognized gate lanes for #95" unless lanes && index["10"] == 95
+
+        [%w[Rust Python Ruby Kotlin], %w[Python Ruby Go TypeScript]].each_with_index do |names, i|
+          members = names.map { |name| index["LANG-#{name}"] }
+          unless members.all? && lanes[i + 2] == members.map { |id| "##{id}" }.join(" ")
+            raise InvalidSnapshot, "unexpected gate lane membership for #95"
+          end
+          required.concat(members)
+        end
+        section = "ML50: #{lanes[1]}"
+      end
+
       if title.include?("[ML50-LANG]")
         first, next_step = section.split("。", 2)
         required.concat(issue_references(first.to_s))
         case next_step
+        when /\A#95の実務先行縦断ゲートへ成果を提供する（#95の完了待ちにしない）。必要な専用IR（(#\d+–#\d+)）は並行開発し、統合保証に必要な依存だけをゲートとする。\z/
+          ir = Regexp.last_match(1)
+          language = { 119 => "Rust", 137 => "Kotlin" }[record["number"]]
+          unless language && index["LANG-#{language}"] == record["number"] && index["10"] == 95 &&
+                 first == "#86–#93、#104" && ir == "#96–#103"
+            raise InvalidSnapshot, "unrecognized practical pilot prerequisites for ##{record['number']}"
+          end
+          conditional = issue_references(ir)
         when /\A#\d+の先行縦断ゲートに成果を提供。(?:\r?\n#(\d+)の移行成果を再利用し、同じ実装を二重要求しない。)?\z/
           # The pilot supplies results to the gate, it does not wait for it.
           required << Regexp.last_match(1).to_i if Regexp.last_match(1)

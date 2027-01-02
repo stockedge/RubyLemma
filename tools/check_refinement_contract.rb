@@ -13,7 +13,7 @@ abort "unsupported refinement contract version" unless contract.fetch("schema_ve
 
 # Review the complete mapping, including claims, assumptions, declaration names
 # and source pins. A replacement contract cannot authorize its own projection.
-reviewed_digest = "91e2948ec947051b692e0c870084fa62b575724014d67e8168063b5398c7ac68"
+reviewed_digest = "7ba888e9ae0b0cf235a8793a0559b34ab41e527c5efc6ea46f3304ace4e4ced9"
 contract_digest = Digest::SHA256.hexdigest(JSON.generate(contract))
 abort "unreviewed refinement contract or proof binding" unless contract_digest == reviewed_digest
 

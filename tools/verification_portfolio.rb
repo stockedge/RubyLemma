@@ -21,8 +21,9 @@ module VerificationPortfolioCLI
     when "mutate" then mutate(argv)
     when "mutants" then mutants(argv)
     when "cohort" then cohort(argv)
+    when "verify-test" then verify_test(argv)
     else
-      warn "Usage: verification_portfolio.rb {request-run|plan|ci|pbt|regress|oracles|exploration|mutate|mutants|cohort} [options]"
+      warn "Usage: verification_portfolio.rb {request-run|plan|ci|pbt|regress|oracles|exploration|mutate|mutants|cohort|verify-test} [options]"
       2
     end
   rescue OptionParser::ParseError, ArgumentError, KeyError, JSON::ParserError => error
@@ -42,6 +43,11 @@ module VerificationPortfolioCLI
       options.on("--methods PATH", "JSON object method -> argv array") { |value| values[:methods] = File.expand_path(value) }
       options.on("--markdown PATH") { |value| values[:markdown] = File.expand_path(value) }
       options.on("--strict") { values[:strict] = true }
+      options.on("--live-external-certificate", "run the fixed RF33 Lean certificate check") do
+        values[:live_external_certificate] = true
+      end
+      options.on("--property ID") { |value| values[:property] = value }
+      options.on("--timeout SECONDS", Float) { |value| values[:timeout] = value }
     end
     parser.parse!(argv)
     raise ArgumentError, "unexpected arguments: #{argv.join(' ')}" unless argv.empty?
@@ -79,8 +85,11 @@ module VerificationPortfolioCLI
   end
 
   def plan(argv)
-    options = parse(argv, "Usage: verification_portfolio.rb plan --input REGISTRY.json [--output PLAN.json]")
-    report = RailsFormal::VerificationPortfolio.verification_plan(load(options[:input], :input), root: options[:root])
+    options = parse(argv, "Usage: verification_portfolio.rb plan --input REGISTRY.json [--live-external-certificate] [--output PLAN.json]")
+    report = RailsFormal::VerificationPortfolio.verification_plan(
+      load(options[:input], :input), root: options[:root],
+      allow_live_external_certificate: options[:live_external_certificate]
+    )
     write(options[:output], report)
     %w[complete complete_with_declared_gaps].include?(report.fetch("status")) ? 0 : 1
   end
@@ -91,15 +100,16 @@ module VerificationPortfolioCLI
     source = RailsFormal::VerificationPortfolio.generate_property_test(contract)
     raise ArgumentError, "--output is required" unless options[:output]
 
-    File.write(options[:output], source)
+    File.binwrite(options[:output], source)
     puts options[:output]
     0
   end
 
   def ci(argv)
-    options = parse(argv, "Usage: verification_portfolio.rb ci --input REGISTRY.json [--strict] [--output REPORT.json]")
+    options = parse(argv, "Usage: verification_portfolio.rb ci --input REGISTRY.json [--strict] [--live-external-certificate] [--output REPORT.json]")
     report = RailsFormal::VerificationPortfolio.verification_ci(
-      load(options[:input], :input), root: options[:root], strict: options[:strict]
+      load(options[:input], :input), root: options[:root], strict: options[:strict],
+      allow_live_external_certificate: options[:live_external_certificate]
     )
     write(options[:output], report)
     report.fetch("exit_code")
@@ -112,7 +122,7 @@ module VerificationPortfolioCLI
     failures = report.fetch("failures")
     raise ArgumentError, "--output is required" unless options[:output]
 
-    File.write(options[:output], RailsFormal::VerificationPortfolio.generate_regression_spec(contract, failures))
+    File.binwrite(options[:output], RailsFormal::VerificationPortfolio.generate_regression_spec(contract, failures))
     puts options[:output]
     0
   end
@@ -156,6 +166,17 @@ module VerificationPortfolioCLI
     )
     write(options[:output], report)
     report.fetch("status") == "complete" ? 0 : 1
+  end
+
+  def verify_test(argv)
+    options = parse(argv, "Usage: verification_portfolio.rb verify-test --root PATH --input REGISTRY.json --property ID [--timeout SECONDS] [--output REPORT.json]")
+    raise ArgumentError, "--property is required" unless options[:property]
+    report = RailsFormal::VerificationPortfolio.run_normal_test_evidence(
+      load(options[:input], :input), property_id: options[:property],
+      root: options[:root], timeout_seconds: options.fetch(:timeout, 30)
+    )
+    write(options[:output], report)
+    report.fetch("ci").fetch("exit_code")
   end
 end
 

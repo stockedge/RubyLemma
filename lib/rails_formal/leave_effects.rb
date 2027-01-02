@@ -78,8 +78,13 @@ module RailsFormal
                  incomplete: runs.select { |_, row| row["status"] == "incomplete" }.keys,
                  target_commit: LeaveReplay.source_revision(target, source), expected: expected,
                  expectation_sha256: Digest::SHA256.hexdigest(controls), runs: runs }
+      changed = LeaveReplay.changed_inputs(target, source, service, service_bytes)
+      unless changed.empty?
+        report[:changed_inputs] = changed
+        report[:status] = "incomplete"
+      end
       File.open(File.join(output, "report.json"), "wbx") { |file| file.write(JSON.pretty_generate(report)) }
-      status == "matched"
+      report[:status] == "matched"
     end
   end
 end

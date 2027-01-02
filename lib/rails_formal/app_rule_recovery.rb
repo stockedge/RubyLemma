@@ -6,6 +6,7 @@ require "open3"
 require "rbconfig"
 require "tmpdir"
 require_relative "review_bundle"
+require_relative "leave_read_observations"
 require_relative "rspec_expectation_extractor"
 require_relative "active_record_rule_replay"
 require_relative "approval_cli"
@@ -1180,6 +1181,13 @@ module RailsFormal
         return target.merge("status" => "test_failed", "reason" => "target_expectation_failed",
                             "execution_failures" => failures, "extraction_counts" => extracted["counts"],
                             "runtime_probe" => extracted["runtime_probe"], "training_examples" => [])
+      end
+
+      if LeaveReadObservations.applicable?(klass, method, target_expectations)
+        rows = LeaveReadObservations.rows(extracted, klass, target_expectations)
+        return target.merge("status" => "missing_example", "reason" => "unbound_leave_read", "training_examples" => []) if rows.empty?
+
+        return synthesize_target(target, rows)
       end
 
       rows = training_rows(extracted, klass, method)

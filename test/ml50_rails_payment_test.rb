@@ -28,7 +28,7 @@ class ML50RailsPaymentTest < Minitest::Test
     assert_equal report.fetch("decisions"), decisions
     require_relative "../lib/rails_formal/quote_reference"
     assert_equal decisions, expected.map { |role, amount, *| [role, amount, *RailsFormal::QuoteReference.decision(role, amount)] }
-    assert_equal [422] * 6, report.fetch("rejections")
+    assert report.fetch("rejections").eql?([422] * 7)
     frame = report.fetch("database")
     assert_equal 0, frame.fetch("read_uncommitted")
     assert_equal [[1, 0, 1], [2, 0, nil]], frame.dig("before", "items")

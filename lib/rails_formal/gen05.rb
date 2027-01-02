@@ -256,8 +256,9 @@ module RailsFormal
       "generalization_sound : ∀ f : #{group.fetch('input_type')} → #{group.fetch('output_type')}, Candidate f → OriginalRSpec f"
     end
 
-    def run_lean(source)
-      stdin, stdout, stderr, wait = Open3.popen3("lean", "--stdin")
+    def run_lean(source, env: {}, chdir: nil)
+      options = chdir ? { chdir: chdir } : {}
+      stdin, stdout, stderr, wait = Open3.popen3(env, "lean", "--stdin", **options)
       begin
         stdin.write(source)
         stdin.close

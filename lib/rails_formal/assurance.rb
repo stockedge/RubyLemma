@@ -968,6 +968,13 @@ module RailsFormal
     end
 
     def structured_result(record)
+      if record["kind"] == "rails_formal_run_evidence"
+        argv = record["argv"]
+        unless argv.is_a?(Array) && argv.all? { |arg| arg.is_a?(String) && !arg.include?("\0") } &&
+               !argv.empty? && !argv.first.empty? && Shellwords.join(argv) == record["command"]
+          return { "status" => "failed", "source" => "invalid_execution_argv" }
+        end
+      end
       observed = observed_result(record)
       return observed unless record.key?("structured_result")
 
@@ -988,7 +995,7 @@ module RailsFormal
         stdout = record["stdout_tail"].to_s
         report = stdout.match(/^ALL RUBY -> LEAN IMPORT CHECKS PASSED \((\d+) assertions; the original Ruby and the generated Lean agreed on (\d+) vectors, seed=(\d+)\)\.\r?\n?\z/)
         unless report && summaries.empty? && text.scan(/ALL RUBY -> LEAN IMPORT CHECKS PASSED/).one? &&
-               report[1].to_i >= 5038 && report[2] == "4793" && report[3] == "20261130" &&
+               report[1].to_i >= 5221 && report[2] == "4974" && report[3] == "20261130" &&
                !text.match?(/\bYou have skipped tests\b|\b[1-9]\d*\s+(?:skipped|skips?|failures?|errors?)\b/i)
           return { "status" => "failed", "source" => "invalid_import_summary" }
         end

@@ -7,11 +7,14 @@ require "rbconfig"
 require "tmpdir"
 require "time"
 require_relative "../lib/rails_formal/assurance_reconcile"
+require_relative "support/assurance_snapshot"
 
 # Offline regressions for direct-close reconciliation. Every fixture is derived
 # from the checked-in snapshot or an in-memory copy; no test performs network I/O
 # and no test changes GitHub state. The writer is always a local fake.
 class AssuranceReconcileTest < Minitest::Test
+  include AssuranceSnapshot
+
   ROOT = File.expand_path("..", __dir__)
   R = RailsFormal::AssuranceReconcile
   MAX_AGE = 168
@@ -51,11 +54,11 @@ class AssuranceReconcileTest < Minitest::Test
   end
 
   def plan(snapshot: self.snapshot, catalog: self.catalog, resolution: self.resolution,
-           contracts: self.contracts, audit: self.audit, events: [], approvals: {})
+           contracts: self.contracts, audit: self.audit, events: [], approvals: {}, at: now)
     R.plan(
       snapshot: snapshot, catalog: catalog, resolution: resolution,
       contracts: contracts, audit: audit, events: events, approvals: approvals,
-      now: now, max_age_hours: MAX_AGE
+      now: at, max_age_hours: MAX_AGE
     )
   end
 
@@ -99,11 +102,28 @@ class AssuranceReconcileTest < Minitest::Test
   end
 
   def test_historical_snapshot_flags_unmet_dependencies_without_authorizing_writes
-    result = plan
+    capture = historical_snapshot(File.join(__dir__, "fixtures/assurance/github-issues-81785e5e.json"), catalog)
+    assert_equal %w[CLOSED OPEN], [17, 47].map { |n| record(capture, n).fetch("state") }
+    result = plan(snapshot: capture, at: Time.iso8601(capture.fetch("captured_at")) + 3600)
     assert_equal [6, 8, 9, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 31, 34, 35, 49],
                  result.fetch("actions").map { |item| item["number"] }.sort
     dependent = result.fetch("actions").find { |item| item["number"] == 21 }
     assert_includes dependent.fetch("reasons"), "blocking dependency #7 is not closed with current verified evidence"
+    assert_empty result.fetch("conflicts")
+    assert_equal 0, result.dig("summary", "close_actions")
+    assert_equal 0, result.dig("summary", "executable_reopens")
+  end
+
+  def test_updated_capture_reconciles_47_instead_of_17_without_authorizing_writes
+    assert_equal %w[OPEN CLOSED], [17, 47].map { |n| record(snapshot, n).fetch("state") }
+    result = plan
+    actions = result.fetch("actions")
+    assert_equal [6, 8, 9, 11, 12, 14, 15, 16, 18, 19, 20, 21, 23, 24, 25, 31, 34, 35, 47, 49],
+                 actions.map { |item| item.fetch("number") }.sort
+    review = actions.find { |item| item.fetch("number") == 47 }
+    assert_equal "reopen", review.fetch("action")
+    assert_includes review.fetch("reasons"), "incomplete criteria: 47.C1, 47.C2, 47.C3, 47.C4"
+    assert actions.none? { |item| item.fetch("executable") }
     assert_empty result.fetch("conflicts")
     assert_equal 0, result.dig("summary", "close_actions")
     assert_equal 0, result.dig("summary", "executable_reopens")

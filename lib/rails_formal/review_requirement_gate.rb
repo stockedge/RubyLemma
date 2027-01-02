@@ -12,6 +12,8 @@ module RailsFormal
   module ReviewRequirementGate
     class InvalidReview < ArgumentError; end
 
+    CORE_CONDITIONS = %w[C1 C2 C3 C4 R1 R2 R3 R4 R5 G1 G2 G3 G4 S1].freeze
+
     module_function
 
     def parse_issue(issue)
@@ -41,8 +43,22 @@ module RailsFormal
         source_counts = parsed.fetch("criteria").group_by { |criterion| criterion.fetch("source") }
         blockers = []
         catalog_ids = []
+        if [36, 37, 38].include?(number)
+          required = CORE_CONDITIONS.map { |suffix| "#{number}.#{suffix}" }
+          missing_core = required - expected_ids
+          blockers << "missing required conditions: #{missing_core.join(', ')}" unless missing_core.empty?
+        end
+        if snapshot
+          records = snapshot.fetch("issues").select { |row| row["number"] == number }
+          unless records.one? && records.first.values_at("body", "revision", "body_sha256") ==
+                                 [issue.fetch("body"), parsed["issue_revision"], parsed["body_sha256"]]
+            blockers << "issue ##{number} does not match a unique snapshot revision and body"
+          end
+        end
         if catalog
-          catalog_issue = Array(catalog["issues"]).find { |item| item["number"] == number }
+          matches = Array(catalog["issues"]).select { |item| item["number"] == number }
+          blockers << "issue ##{number} is duplicated in the catalog" if matches.size > 1
+          catalog_issue = matches.first
           if catalog_issue.nil?
             blockers << "issue ##{number} is missing from the catalog"
           else
@@ -53,7 +69,25 @@ module RailsFormal
               if requirements["body_sha256"] != parsed.fetch("body_sha256")
                 blockers << "issue ##{number} body hash does not match the catalog"
               end
-              catalog_ids = Array(requirements["criteria"]).map { |criterion| criterion.fetch("id") }
+              if requirements["issue_revision"] != parsed["issue_revision"]
+                blockers << "issue ##{number} revision does not match the catalog"
+              end
+              saved = Array(requirements["criteria"])
+              catalog_ids = saved.map { |criterion| criterion.fetch("id") }
+              if catalog_ids == expected_ids
+                parsed.fetch("criteria").zip(saved).each do |current, stored|
+                  fields = current.keys - ["text"]
+                  changed = fields.reject { |key| stored.key?(key) && stored[key].eql?(current[key]) }
+                  if stored.key?("text") && stored["text"] != current["text"]
+                    changed << "text"
+                  end
+                  next if changed.empty?
+
+                  blockers << "condition #{current.fetch('id')} differs from the catalog in #{changed.join(', ')}"
+                end
+              elsif catalog_ids.sort.uniq == expected_ids.sort.uniq
+                blockers << "issue ##{number} catalog condition order or multiplicity changed"
+              end
               missing = expected_ids - catalog_ids
               extra = catalog_ids - expected_ids
               blockers << "issue ##{number} current conditions missing from the catalog: #{missing.join(', ')}" unless missing.empty?
@@ -71,7 +105,7 @@ module RailsFormal
           "criterion_count" => expected_ids.length,
           "source_counts" => source_counts.transform_values(&:length),
           "catalog_ids" => catalog_ids,
-          "catalog_matches_current" => catalog_ids == expected_ids,
+          "catalog_matches_current" => !catalog.nil? && blockers.empty? && catalog_ids == expected_ids,
           "blockers" => blockers,
           "status" => blockers.empty? ? "complete" : "incomplete"
         }

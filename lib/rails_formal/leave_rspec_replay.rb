@@ -5,6 +5,7 @@ require "fileutils"
 require "json"
 require "tmpdir"
 require_relative "../../tools/rails_formal"
+require_relative "leave_replay"
 
 module RailsFormal
   module LeaveRSpecReplay
@@ -22,25 +23,35 @@ module RailsFormal
         FileUtils.cp(RUNNER, dir)
         File.binwrite(File.join(dir, "neutral_policy.rb"), source)
         File.binwrite(File.join(dir, "inputs.json"), inputs)
-        out, err, code = RailsFormalCLI.capture(argv, chdir: dir, timeout: 180, env: { "SPEC_OPTS" => nil })
+        timeout = LeaveReplay.minimum_replay_timeout_seconds
+        begin
+          out, err, code = RailsFormalCLI.capture(
+            argv, chdir: dir, timeout: timeout, env: { "SPEC_OPTS" => nil }
+          )
+        rescue Timeout::Error
+          raise Timeout::Error, "minimum RSpec replay timed out after #{timeout} seconds"
+        end
         log = err + "\n" + out
         File.binwrite(File.join(output, "#{name}.log"), log)
         record.merge!("exit" => code, "log_sha256" => Digest::SHA256.hexdigest(log))
-        data = JSON.parse(out)
+        raise "incomplete RSpec execution" unless [0, 1].include?(code)
+
+        data = JSON.parse(out, allow_duplicate_key: false)
+        raise "missing RSpec execution confirmation" unless data.fetch("execution_complete").equal?(true)
         raise "unexpected RSpec inputs" unless data.fetch("input_sha256") == Digest::SHA256.hexdigest(inputs)
         raise "unexpected RSpec target" unless data.fetch("target_sha256") == Digest::SHA256.hexdigest(source)
 
         decisions = data.fetch("decisions")
-        unless data.fetch("example_count") == calls.size && data.fetch("pending_count") == 0 &&
+        unless data.fetch("example_count").eql?(calls.size) && data.fetch("pending_count").eql?(0) &&
                decisions.is_a?(Array) && decisions.size == calls.size && (decisions - [true, false]).empty?
           raise "missing RSpec decisions"
         end
         failed = decisions.each_index.select { |i| decisions[i] != (reference[i] == "allow") }
-        unless data.fetch("failed_indices") == failed && data.fetch("failure_count") == failed.size &&
+        unless data.fetch("failed_indices").eql?(failed) && data.fetch("failure_count").eql?(failed.size) &&
                code == (failed.empty? ? 0 : 1)
           raise "inconsistent RSpec failures"
         end
-        record.merge!(data.slice("version", "input_sha256", "target_sha256", "example_count", "pending_count",
+        record.merge!(data.slice("execution_complete", "version", "input_sha256", "target_sha256", "example_count", "pending_count",
                                  "decisions", "failed_indices", "failure_count"))
         record["status"] = failed.empty? ? "matched" : "mismatch"
       end

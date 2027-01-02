@@ -222,6 +222,89 @@ class Issue57SemanticDiffTest < Minitest::Test
     assert_includes markdown, "approved"
   end
 
+  def test_model_comparison_contract_changes_are_not_reported_as_no_change
+    base = {
+      "states" => %w[pending approved], "transitions" => [CREATE], "invariants" => [],
+      "semantics" => { "source_version" => "policy.v1", "target_version" => "runtime.v1" },
+      "observation_map" => { "source" => ["ir.value"], "target" => ["runtime.value"],
+                             "pairs" => [{ "source" => "ir.value", "target" => "runtime.value" }] }
+    }
+
+    unchanged = D.models(base, base)
+    assert_equal "no_structural_change", unchanged.fetch("status")
+    assert_equal false, unchanged.dig("scope", "comparison_contract_changed")
+    assert_equal false, unchanged.dig("scope", "behavioral_change_evaluated")
+
+    version_changed = D.models(base, base.merge(
+      "semantics" => base.fetch("semantics").merge("target_version" => "runtime.v2")
+    ))
+    assert_equal "comparison_contract_changed", version_changed.fetch("status")
+    assert_equal false, version_changed.dig("scope", "structural_change")
+    assert_equal true, version_changed.dig("scope", "comparison_contract_changed")
+    assert_equal true, version_changed.dig("comparison_contract", "semantics", "changed")
+    assert_equal false, version_changed.dig("scope", "behavioral_change_evaluated")
+
+    mapping_changed = D.models(base, base.merge(
+      "observation_map" => base.fetch("observation_map").merge(
+        "target" => %w[runtime.value runtime.definedness],
+        "pairs" => [{ "source" => "ir.value", "target" => "runtime.value" },
+                    { "source" => "ir.definedness", "target" => "runtime.definedness" }]
+      )
+    ))
+    assert_equal "comparison_contract_changed", mapping_changed.fetch("status")
+    assert_equal false, mapping_changed.dig("scope", "structural_change")
+    assert_equal true, mapping_changed.dig("comparison_contract", "observation_map", "changed")
+    markdown = D.to_markdown(mapping_changed)
+    assert_includes markdown, "Comparison contract changed**: `true`"
+    assert_includes markdown, "## Comparison contract"
+    assert_includes markdown, "runtime.definedness"
+  end
+
+  def test_document_pr_cli_fails_on_contract_only_and_mixed_changes
+    Dir.mktmpdir("issue57-document-pr-") do |dir|
+      old_path = File.join(dir, "old.json")
+      new_path = File.join(dir, "new.json")
+      markdown_path = File.join(dir, "report.md")
+      base = {
+        "states" => %w[none pending], "transitions" => [CREATE], "invariants" => [],
+        "semantics" => { "source_version" => "1" },
+        "observation_map" => { "source" => ["ir.value"], "target" => ["runtime.value"] }
+      }
+      changed_contract = base.merge("semantics" => { "source_version" => "2" })
+      mixed = changed_contract.merge("states" => %w[none pending approved])
+
+      [[base, base, 0, "review_required_model_structure", "no_structural_change", false, false],
+       [base, base.merge("states" => %w[none pending approved]), 0, "review_required_model_structure", "structure_changed", true, false],
+       [base, changed_contract, 3, "review_required_model_structure", "comparison_contract_changed", false, true],
+       [base, mixed, 3, "review_required_model_structure", "structure_changed", true, true]].each do |old_document, new_document, expected_exit,
+                                                                                               expected_report_status, expected_model_status,
+                                                                                               structural_change, contract_change|
+        File.write(old_path, JSON.generate(old_document))
+        File.write(new_path, JSON.generate(new_document))
+        stdout, stderr, status = Open3.capture3(
+          "C:/Ruby34-x64/bin/ruby.exe", "tools/semantic_diff.rb",
+          "--old-document", old_path, "--new-document", new_path,
+          "--pr-report", "--markdown", markdown_path,
+          chdir: ROOT
+        )
+        assert_equal expected_exit, status.exitstatus, stderr
+        report = JSON.parse(stdout)
+        assert_equal expected_report_status, report.fetch("status")
+        assert_equal expected_model_status, report.dig("model_diff", "status")
+        assert_equal structural_change, report.dig("model_diff", "scope", "structural_change")
+        assert_equal contract_change, report.dig("model_diff", "scope", "comparison_contract_changed")
+        assert_equal false, report.dig("model_diff", "scope", "behavioral_change_evaluated")
+        markdown = File.read(markdown_path, encoding: "UTF-8")
+        assert_includes markdown, "Comparison contract changed**: `#{contract_change}`"
+        assert_includes markdown, "## Comparison contract"
+        assert_equal contract_change, report.dig("model_diff", "comparison_contract", "semantics", "changed")
+        assert_equal "1", report.dig("model_diff", "comparison_contract", "semantics", "old", "source_version")
+        assert_equal new_document.dig("semantics", "source_version"),
+                     report.dig("model_diff", "comparison_contract", "semantics", "new", "source_version")
+      end
+    end
+  end
+
   def test_behavioral_change_is_reported_separately_from_structural_model_diff
     old_model = {
       "states" => %w[pending approved],
@@ -319,6 +402,31 @@ class Issue57SemanticDiffTest < Minitest::Test
         chdir: ROOT
       )
       refute_equal 0, missing_status.exitstatus
+
+      old_contract_path = File.join(dir, "old-contract.json")
+      new_contract_path = File.join(dir, "new-contract.json")
+      File.write(old_contract_path, JSON.generate(
+        "states" => %w[none pending], "transitions" => [CREATE], "invariants" => [],
+        "semantics" => { "target_version" => "model.v1" },
+        "observation_map" => { "source" => ["ir.value"], "target" => ["runtime.value"] }
+      ))
+      File.write(new_contract_path, JSON.generate(
+        "states" => %w[none pending], "transitions" => [CREATE], "invariants" => [],
+        "semantics" => { "target_version" => "model.v2" },
+        "observation_map" => { "source" => ["ir.value"], "target" => ["runtime.value", "runtime.definedness"] }
+      ))
+      contract_stdout, _contract_stderr, contract_status = Open3.capture3(
+        RbConfig.ruby, "tools/semantic_diff.rb",
+        "--old-model", old_contract_path, "--new-model", new_contract_path,
+        "--markdown", markdown_path,
+        chdir: ROOT
+      )
+      assert_equal 3, contract_status.exitstatus
+      contract_report = JSON.parse(contract_stdout)
+      assert_equal "comparison_contract_changed", contract_report.fetch("status")
+      assert_equal false, contract_report.dig("scope", "structural_change")
+      assert_equal true, contract_report.dig("scope", "comparison_contract_changed")
+      assert_includes File.read(markdown_path, encoding: "UTF-8"), "Comparison contract"
     end
   end
 end

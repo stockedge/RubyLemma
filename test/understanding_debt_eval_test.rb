@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "minitest/autorun"
+require "tmpdir"
 require_relative "../lib/rails_formal/understanding_debt_eval"
 
 class UnderstandingDebtEvalTest < Minitest::Test
@@ -26,6 +27,24 @@ class UnderstandingDebtEvalTest < Minitest::Test
     assert_equal "evidence_stale", steps.dig("q5_after_impl_mutation_stale", "status")
     assert_equal "impl_violates_approved_spec", steps["q5_reverification_diagnosis"]
     assert_equal 100_000, steps["q5_reverification_counterexample_input"]
+  end
+
+  def test_modified_rule_cannot_refresh_its_own_recorded_digest
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "amount_approval_rule.rb")
+      original = File.binread(File.join(REPO_ROOT, "test/fixtures/rspec_expectation_extractor/amount_approval_rule.rb"))
+      changed = original.sub("<= MAX_AUTO_APPROVAL_YEN", "< MAX_AUTO_APPROVAL_YEN")
+      refute_equal original, changed
+      File.binwrite(path, changed)
+      report = E.evaluate_50_questions(rule_path: path)
+      arm = report.fetch("arms").find { |a| a["arm_id"] == "guaranteed_spec_only_source_blocked" }
+      # The stale source invalidates 25 current-rule and five change-impact answers.
+      assert_equal 30, arm.fetch("unnecessary_abstentions")
+      assert_equal 0, arm.fetch("correct_answered")
+      assert_equal 0, arm.fetch("wrong_asserted")
+      refute_equal report.dig("freshness", "recorded", "source_sha256"),
+                   report.dig("freshness", "current", "source_sha256")
+    end
   end
 
   def test_50_question_understanding_debt_eval_beats_baselines_and_reports_unexecuted_human_arm

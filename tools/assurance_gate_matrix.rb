@@ -235,7 +235,12 @@ module AssuranceGateMatrix
   end
 
   def recorded_tool_versions(record)
-    versions = (record["tool_versions"] || {}).dup
+    # --tool-version alone is a declaration. Only --probe-tool records a measurement.
+    declared = record["tool_versions"] || {}
+    measured = record["probed_tool_versions"] || {}
+    versions = declared.slice("kani", "cbmc", "z3", "quint", "quint_wsl").select do |name, version|
+      version.is_a?(String) && version.match?(/\A\d+\.\d+\.\d+\z/) && measured[name] == version
+    end
     versions["ruby"] ||= record.dig("toolchain", "ruby")
     lean = record.dig("toolchain", "lean").to_s
     versions["lean"] ||= lean[/v?(\d+\.\d+\.\d+)/, 1] || lean unless lean.empty?
@@ -274,6 +279,7 @@ module AssuranceGateMatrix
     raise "matrix target issue set is wrong" unless
       matrix.fetch("issues").keys.sort == issues.map { |issue| issue.fetch("number").to_s }.sort
 
+    bindings = []
     issues.each do |issue|
       number = issue.fetch("number")
       entry = resolution.fetch("issues").fetch(number.to_s)
@@ -299,16 +305,7 @@ module AssuranceGateMatrix
           raise "issue ##{number}: #{id} has no evidence binding" if Array(row["evidence"]).empty?
           raise "issue ##{number}: #{id} has an unresolved gap" unless row["gap"].nil?
 
-          row.fetch("evidence").each do |evidence|
-            verify_evidence!(issue, id, evidence, contract, entry, root: root)
-          end
-          observed_tools = row.fetch("evidence").flat_map do |evidence|
-            evidence.fetch("execution", {}).fetch("tool_versions", {}).keys
-          end.uniq
-          required_tools = id.end_with?(".G4", ".G5") ? %w[ruby] : REQUIRED_TOOLS.fetch(number)
-          required_tools.each do |tool|
-            raise "issue ##{number}: #{id} does not bind the #{tool} version" unless observed_tools.include?(tool)
-          end
+          bindings << [issue, id, row, contract, entry]
         else
           raise "issue ##{number}: #{id} is #{status} but carries evidence" unless Array(row["evidence"]).empty?
           raise "issue ##{number}: #{id} is #{status} without an explicit gap" if row["gap"].to_s.strip.empty?
@@ -340,6 +337,30 @@ module AssuranceGateMatrix
       end
     end
 
+    # Check coverage across the entire ledger before reading any run artifact.
+    # A stale early run must not mask a dropped or repeated witness elsewhere.
+    bindings.each do |issue, id, row, _, entry|
+      expected = entry.fetch("evidence").select { |item| Array(item["supported_criteria"]).include?(id) }
+      ids = row.fetch("evidence").map { |item| item.fetch("id") }
+      unless ids.uniq == ids && ids.tally == expected.map { |item| item.fetch("id") }.tally
+        raise "issue ##{issue.fetch('number')}: #{id} evidence ids mismatch"
+      end
+    end
+
+    bindings.each do |issue, id, row, contract, entry|
+      number = issue.fetch("number")
+      row.fetch("evidence").each do |evidence|
+        verify_evidence!(issue, id, evidence, contract, entry, root: root)
+      end
+      observed_tools = row.fetch("evidence").flat_map do |evidence|
+        evidence.fetch("execution", {}).fetch("tool_versions", {}).keys
+      end.uniq
+      required_tools = id.end_with?(".G4", ".G5") ? %w[ruby] : REQUIRED_TOOLS.fetch(number)
+      required_tools.each do |tool|
+        raise "issue ##{number}: #{id} does not bind the #{tool} version" unless observed_tools.include?(tool)
+      end
+    end
+
     true
   end
 
@@ -368,14 +389,17 @@ module AssuranceGateMatrix
       return true
     end
 
-    expected = Array(contract["expected_executions"]).find do |item|
-      item["input"] == source.dig("execution", "input") &&
-        RailsFormal::Assurance.execution_command_matches?(item["command"], source.dig("execution", "command"))
-    end
-    raise "issue ##{number}: #{id} evidence does not match the contract expected execution" unless expected
-
     execution = evidence.fetch("execution")
     expected_execution = source.fetch("execution")
+    expected = RailsFormal::Assurance.expected_execution_for(contract, expected_execution)
+    raise "issue ##{number}: #{id} evidence does not match the contract expected execution" unless expected
+
+    # A local and a clean run may have the same input and command.
+    { "kind" => source.fetch("kind"), "artifact_path" => expected_execution.fetch("path"),
+      "artifact_sha256" => expected_execution.fetch("sha256") }.each do |field, actual|
+      next unless expected.key?(field)
+      raise "issue ##{number}: #{id} contract #{field} mismatch" unless expected[field] == actual
+    end
     %w[path sha256 command result exit_code commit input input_sha256].each do |field|
       raise "issue ##{number}: #{id} artifact #{field} differs from ledger" unless
         execution.fetch(field).eql?(expected_execution.fetch(field))

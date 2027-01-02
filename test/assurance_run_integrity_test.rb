@@ -11,14 +11,40 @@ class AssuranceRunIntegrityTest < Minitest::Test
     assert_raises(RuntimeError) { AssuranceRunCLI.probe_versions(["arbitrary"], Dir.pwd) }
   end
 
+  def test_distinct_claim_and_proposition_digests_are_recorded_together
+    Dir.mktmpdir("assurance-run-claim") do |dir|
+      File.write(File.join(dir, "check.rb"), "puts 'ok'\n")
+      assert system("git", "-C", dir, "init", "-q")
+      assert system("git", "-C", dir, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                    "add", "check.rb")
+      assert system("git", "-C", dir, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                    "commit", "-qm", "baseline")
+      output = File.join(dir, "run.json")
+      claim = "a" * 64
+      proposition = "b" * 64
+      status = AssuranceRunCLI.run([
+        "--root", dir, "--input", "check.rb", "--output", output,
+        "--equivalence-claim-sha256", claim,
+        "--expected-proposition-sha256", proposition,
+        "--", RbConfig.ruby, "check.rb"
+      ])
+      assert_equal 0, status
+      record = JSON.parse(File.read(output, encoding: "utf-8"))
+      assert_equal claim, record.fetch("equivalence_claim_sha256")
+      assert_equal proposition, record.fetch("expected_proposition_sha256")
+      refute_equal claim, proposition
+    end
+  end
+
   A = RailsFormal::Assurance
   PASS = "1 runs, 2 assertions, 0 failures, 0 errors, 0 skips\n"
 
   def test_import_requires_the_complete_differential_run
-    line = "ALL RUBY -> LEAN IMPORT CHECKS PASSED (5038 assertions; the original Ruby and the generated Lean agreed on 4793 vectors, seed=20261130).\n"
+    line = "ALL RUBY -> LEAN IMPORT CHECKS PASSED (5221 assertions; the original Ruby and the generated Lean agreed on 4974 vectors, seed=20261130).\n"
     record = { "input" => "test/import_ruby_test.rb", "result" => "passed", "exit_code" => 0, "stdout_tail" => line }
-    assert_equal ["passed", 5038, 4793, 20261130], A.structured_result(record).values_at("status", "assertions", "vectors", "seed")
-    [line * 2, PASS, PASS + line, line.sub("5038", "0"), line.sub("4793", "4792"),
+    assert_equal ["passed", 5221, 4974, 20261130], A.structured_result(record).values_at("status", "assertions", "vectors", "seed")
+    [line * 2, PASS, PASS + line, line.sub("5221", "0"), line.sub("4974", "4793"),
+     line.sub("5221", "5220"), line.sub("4974", "4973"), line.sub("4974", "4975"),
      line.sub("20261130", "1"), line + "extra"].each do |output|
       assert_equal "failed", A.structured_result(record.merge("stdout_tail" => output))["status"]
     end
@@ -58,6 +84,18 @@ class AssuranceRunIntegrityTest < Minitest::Test
     end
   end
 
+  def test_recorder_and_child_ignore_the_callers_checkout
+    other = File.expand_path("..", __dir__)
+    env = { "GIT_DIR" => File.join(other, ".git"), "GIT_WORK_TREE" => other }
+    run_fixture('puts `git rev-parse HEAD`', env) do |record, status, _, dir|
+      assert status.success?
+      expected = IO.popen(["git", "-C", dir, "rev-parse", "HEAD"], &:read).strip
+      assert_equal expected, record.fetch("commit")
+      assert_equal expected, record.fetch("stdout_tail").strip
+      refute record.fetch("dirty_worktree")
+    end
+  end
+
   def run_fixture(program, env = {}, input = "check.rb")
     Dir.mktmpdir("assurance-run") do |dir|
       File.write(File.join(dir, input), program)
@@ -69,7 +107,7 @@ class AssuranceRunIntegrityTest < Minitest::Test
       out, err, status = Open3.capture3(env, RbConfig.ruby, File.expand_path("../tools/assurance_run.rb", __dir__),
         "--root", dir, "--input", input, "--output", path, "--", RbConfig.ruby, input)
       assert File.file?(path), "runner failed to emit evidence"
-      yield JSON.parse(File.read(path)), status, out + err
+      yield JSON.parse(File.read(path)), status, out + err, dir
     end
   end
 

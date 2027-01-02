@@ -10,7 +10,7 @@ criterion.
 from every page of:
 
 ```
-gh api repos/stockedge/RubyLemma/issues?state=all
+gh api repos/stockedge/RubyLemma-private/issues?state=all
 ```
 
 Pull-request records are excluded. The snapshot records the repository and
@@ -171,3 +171,144 @@ Tests are offline. `test/assurance_sync_test.rb` derives negative fixtures from
 the checked-in snapshot and an in-memory fake `gh api` fetcher.
 `test/assurance_reconcile_test.rb` uses in-memory snapshots and a fake writer; it
 never changes GitHub state.
+
+## Review all scope migrations
+
+When the importer stops at the first changed title or body, use a fresh
+snapshot and a local Git checkout to inspect all affected issues together.
+Keep the output private. It contains issue text and historical evidence.
+
+```sh
+ruby tools/assurance_scope_review.rb .lake/live-issues.json --migration-review
+```
+
+Start with `summary.scope_changes`. Each issue includes its old and new
+body hashes, work headings, condition changes and stale files. The
+`history` section uses the old catalog revision. Its zero-based
+`evidence_indices` refer only to that issue's historical evidence array.
+A null mapping means no recorded assignment. Removed IDs stay visible in
+the diff and history. All current conditions start at `not_run`.
+
+Group `contract_requests` by reason. Missing contracts need an independent
+definition. For an existing contract, review changes to the condition,
+identity fields or dependency list. A review request has no approval
+authority. The report records the snapshot digest, checkout HEAD and hashes
+of the four ledger files. HEAD alone does not establish a clean worktree.
+Exit 0 means the inventory was produced. The importer still requires explicit
+scope migration. This command cannot update the ledger or close issues.
+
+## Review selected issues before importing
+
+From a checkout, save a fresh snapshot outside tracked files and compare it
+with the catalog and contracts. Keep the resulting issue text private.
+
+```sh
+ruby tools/assurance_sync.rb refresh --snapshot .lake/live-issues.json --repository stockedge/RubyLemma-private
+ruby tools/assurance_scope_review.rb .lake/live-issues.json 33 36 95
+ruby tools/assurance_scope_review.rb .lake/live-issues.json --partial-58
+```
+
+The second review selects the original 58 partially addressed issues, regardless
+of subsequent status changes. Keep the output private because it contains issue text.
+The summary counts stale file references and distinct paths separately.
+Each unlinked stale record lists the issue number and zero-based evidence index.
+Work sections list criteria by checkbox location only. Nested sections may share
+IDs, and repeated headings retain separate line numbers. `outside_work` lists
+current criteria outside those sections. Neither placement nor a matching file
+hash proves that a requirement has been met.
+
+Exit 0 means the JSON report was generated. Each criterion remains `not_run`
+and `close_allowed` stays false. The report writes no ledger or approval.
+Compare the catalog's first-line label with the snapshot line and full text.
+Continuation lines, including HTML comments, can change a hash even when
+the label stays the same. Review dependencies separately. Work headings
+have their own section hashes and do not count as acceptance criteria.
+
+For each cataloged issue, `local_evidence` counts local and external
+records separately. Inspect `stale_files` for the recorded hash, the
+current hash (`null` for a missing file), and the old criterion IDs
+linked to the evidence record. The same path can occur in several
+records. Use distinct paths when counting files. An unregistered issue
+has `local_evidence: null`.
+
+Use `evidence_review.executions` to plan reruns across issues. Each group
+identifies a historical execution by both its manifest path and recorded
+SHA-256. Different digests at the same path require separate review.
+Each reference gives the issue, zero-based evidence index, old criterion
+IDs and distinct stale paths, including changed dependencies. An empty ID
+list preserves an unlinked record. Check the original `stale_files` rows
+for expected and current digests. Review `evidence_review.without_execution`
+separately for records without a run. No command is run or authorized by
+this list. A local rerun alone cannot renew an approval or close an issue.
+
+This read-only comparison uses the importer's file checks even when a
+changed issue body prevents an import. It does not fetch external evidence,
+rerun commands or infer dependencies omitted from the original ledger.
+An empty list gives no assurance of current approval or completeness.
+
+### Prepare a private migration draft
+
+Use a private directory outside the checkout. The files include issue bodies and historical evidence.
+Run from the repository root with a fresh snapshot. Use a new output name each time.
+
+```sh
+ruby -e 'File.binwrite(ARGV.shift, IO.popen([RbConfig.ruby, *ARGV], &:read))' ../private/review.json tools/assurance_scope_review.rb ../private/live.json --migration-review
+# Read review.json before preparing the draft.
+ruby tools/assurance_migration_draft.rb ../private/live.json ../private/review.json ../private/draft.json
+```
+
+The second command regenerates the review and compares the entire JSON document, including HEAD,
+ledger hashes and snapshot digest. A mismatch, removed criterion or unsupported dependency stops
+generation. Correct the source of the discrepancy and regenerate the review. Never edit a snapshot
+to force an import.
+
+Inspect `previous` for the four historical ledgers and `candidate.import_review` for counts.
+All candidate decisions start open with empty evidence and `not_run` results. Changed or missing
+contracts require independent review. The draft grants no approval, writes no active ledger and
+cannot authorize closing an issue.
+
+### Review the 29 pending issue proposals
+
+`rails_contract_proposals.json` covers the 216 pending conditions across the 29
+uncatalogued issues in the 58-issue review. Each entry records the issue revision,
+body digest, normalized condition digest, expected behavior, negative control and outstanding work.
+For #211 and #212, the C5 entries
+apply the shared execution requirements to every condition. The file has
+no approval authority and is never imported into the active registry.
+
+Run `ruby test/assurance_migration_draft_test.rb -n /rails_proposals/`
+to check the bindings against the checked-in snapshot. For a live review,
+compare the fresh migration review's repository ID, revision, body digest
+and contract requests with the proposal before using any command. A change
+requires renewed review of the affected expectations. Do not copy a new
+digest onto an old expectation without comparing the statements.
+
+Run `ruby tools/assurance_proposal_review.rb ../private/live.json` to check the
+29 Rails proposals and the priority proposals for #33, #36 and #95. The tool
+builds both migration drafts in memory. It compares issue revisions, body
+digests and pending contract requests, including dependencies and mandatory
+flags. Exit 0 means the scopes match, 1 reports drift by issue and condition,
+and 2 indicates invalid input or a failed migration. An empty drift report
+does not validate proposed expectations, run tests or approve a contract.
+
+To write criterion-contract-shaped review copies for the four priority proposals,
+run `ruby tools/assurance_proposal_review.rb ../private/live.json --emit-drafts
+OUTPUT.json`. The output is a separate candidate file with the reviewed post650
+source digest, current proposal and requirement provenance, exact check methods
+and evidence kinds. It is marked `not_reviewed`, keeps `awaiting_evidence`, and
+uses exclusive creation so it cannot overwrite a snapshot, proposal or active
+ledger. The normal proposal review recomputes the supplied snapshot digest and
+rechecks each issue revision, body digest and criterion request; unchanged
+criteria continue to match after a fresh capture, while changed criteria report
+drift. These objects do not approve a contract, record execution, or allow a
+criterion to close.
+
+Resolve each check name through the top-level commands table. Each command
+is a starting point for gathering evidence. Some cover only a prerequisite, as described
+in the remaining work. For #211 and #212, the short control
+must exit 1 with a rejected audit for all three domains. The other
+commands must exit 0. Keep the Rails replay folder using
+`GAP211_RAILS_EVIDENCE` and retain the private directory printed by the
+Linux history test. See the README for dependencies and scope. Command
+success alone cannot resolve a condition. Record the remaining gaps and
+independent review separately before proposing an active registry change.

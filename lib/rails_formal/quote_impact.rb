@@ -97,6 +97,41 @@ module RailsFormal
         decisions: decisions, database_changes: run.fetch("database").fetch("changes") }
     end
 
+    # Recompute from raw rows. The producer's comparisons are not inputs.
+    def runtime_replay(report)
+      replay = report.fetch("runtime_replay")
+      raise ArgumentError, "expected W195.2" unless replay.fetch("task") == "W195.2"
+
+      quote = report.fetch("native_quote")
+      runs = [quote.fetch("before"), replay.fetch("upgrade"), replay.fetch("rollback")]
+      records = runs.map do |run|
+        runtime = run.fetch("runtime")
+        %w[description revision executable_sha256 sqlite].each do |key|
+          value = runtime.fetch(key)
+          raise ArgumentError, "missing runtime #{key}" unless value.is_a?(String) && !value.strip.empty?
+        end
+        unless runtime["executable_sha256"].match?(/\A[0-9a-f]{64}\z/) &&
+               runtime["gems"].is_a?(Hash) && !runtime["gems"].empty?
+          raise ArgumentError, "invalid runtime identity"
+        end
+        report.merge("native_quote" => quote.merge("before" => run))
+      end
+      base, upgrade, rollback = records
+      steps = { upgrade: compare(base, upgrade), rollback: compare(upgrade, rollback),
+                restoration: compare(base, rollback) }
+      issues = []
+      if runs[0].dig("runtime", "revision") == runs[1].dig("runtime", "revision")
+        issues << "upgrade_revision_unchanged"
+      end
+      issues << "runtime_not_restored" unless runs.first.fetch("runtime") == runs.last.fetch("runtime")
+      %w[baseline upgrade rollback].zip(runs).each do |label, run|
+        issues << "#{label}_rejections_mismatch" unless run["rejections"].eql?([422] * 7)
+        issues << "#{label}_isolation_unconfirmed" unless run.dig("database", "read_uncommitted") == 0
+      end
+      { kind: "runtime_replay_impact", status: "full_recheck_required", normative_approved: false,
+        runtimes: runs.map { |run| run.fetch("runtime") }, issues: issues, comparisons: steps }
+    end
+
     def compare(base, head = nil)
       base_key = QuoteRecheck.context
       left = snapshot(base, "before")

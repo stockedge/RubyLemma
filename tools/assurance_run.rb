@@ -9,6 +9,7 @@ require "shellwords"
 require "time"
 require "uri"
 require_relative "../lib/rails_formal/assurance"
+require_relative "../lib/rails_formal/checkout_git"
 
 # Record a real local command execution as evidence. The manifest binds the
 # command, exit code, commit, input file digest, dependency digests, captured
@@ -41,7 +42,7 @@ module AssuranceRunCLI
   end
 
   def git(root, *args)
-    output, status = Open3.capture2("git", *args, chdir: root)
+    output, status = Open3.capture2(RailsFormal::CheckoutGit::ENVIRONMENT, "git", *args, chdir: root)
     raise "failed to inspect Git #{args.first}" unless status.success?
 
     output
@@ -63,7 +64,8 @@ module AssuranceRunCLI
   def run(argv)
     options = {
       root: File.expand_path("..", __dir__), input: nil, output: nil,
-      dependencies: [], tool_versions: {}, probes: []
+      dependencies: [], tool_versions: {}, probes: [], binding_sha256: nil,
+      equivalence_claim_sha256: nil, expected_proposition_sha256: nil
     }
     parser = OptionParser.new do |opts|
       opts.banner = "Usage: assurance_run.rb --input PATH [--dependency PATH]... " \
@@ -71,6 +73,9 @@ module AssuranceRunCLI
       opts.on("--probe-tool NAME") { |name| options[:probes] << name }
       opts.on("--root PATH") { |value| options[:root] = File.expand_path(value) }
       opts.on("--input PATH") { |value| options[:input] = value }
+      opts.on("--binding-sha256 SHA256") { |value| options[:binding_sha256] = value }
+      opts.on("--equivalence-claim-sha256 SHA256") { |value| options[:equivalence_claim_sha256] = value }
+      opts.on("--expected-proposition-sha256 SHA256") { |value| options[:expected_proposition_sha256] = value }
       opts.on("--dependency PATH") { |value| options[:dependencies] << value }
       opts.on("--tool-version NAME=VERSION") do |value|
         name, version = value.split("=", 2)
@@ -86,6 +91,14 @@ module AssuranceRunCLI
     raise OptionParser::MissingArgument, "--input is required" unless options[:input]
     raise OptionParser::MissingArgument, "--output is required" unless options[:output]
     raise OptionParser::MissingArgument, "a command is required" if command.empty?
+    %i[binding_sha256 equivalence_claim_sha256 expected_proposition_sha256].each do |field|
+      value = options[field]
+      raise ArgumentError, "--#{field.to_s.tr('_', '-')} must be a SHA-256 digest" if
+        value && !value.match?(/\A[0-9a-f]{64}\z/)
+    end
+    if options[:equivalence_claim_sha256].nil? != options[:expected_proposition_sha256].nil?
+      raise ArgumentError, "equivalence claim and expected proposition digests must be supplied together"
+    end
     if command.any? { |arg| redact(arg) != arg }
       raise ArgumentError, "database credentials must be passed via environment only"
     end
@@ -114,7 +127,7 @@ module AssuranceRunCLI
     commit = git(root, "rev-parse", "HEAD").strip
     input_digest = digest_file(input_path)
     started = Time.now.utc
-    stdout, stderr, status = Open3.capture3(*command, chdir: root)
+    stdout, stderr, status = Open3.capture3(RailsFormal::CheckoutGit::ENVIRONMENT, *command, chdir: root)
     finished = Time.now.utc
     raise "tool versions changed during execution" unless observed == probe_versions(probes, root)
     after = worktree(root)
@@ -142,6 +155,9 @@ module AssuranceRunCLI
       "worktree" => { "before" => before, "after" => after },
       "input" => options.fetch(:input),
       "input_sha256" => input_digest,
+      "binding_sha256" => options[:binding_sha256],
+      "equivalence_claim_sha256" => options[:equivalence_claim_sha256],
+      "expected_proposition_sha256" => options[:expected_proposition_sha256],
       "dependencies" => dependencies,
       "stdout_sha256" => Digest::SHA256.hexdigest(stdout),
       "stderr_sha256" => Digest::SHA256.hexdigest(stderr),
@@ -162,6 +178,7 @@ module AssuranceRunCLI
         KANI_BIN CBMC_BIN
       ].to_h { |name| [name, ENV[name]] }.compact
     }
+    record.delete_if { |_key, value| value.nil? }
     serialized = JSON.pretty_generate(record)
     raise "sensitive data in run metadata" if redact(serialized) != serialized
     File.write(options.fetch(:output), serialized + "\n")

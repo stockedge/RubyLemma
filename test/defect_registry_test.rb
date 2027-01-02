@@ -84,6 +84,9 @@ class DefectRegistryTest < Minitest::Test
     assert_equal false, report.fetch("defects").first.fetch("artifact_verified")
     assert_equal "unverified", report.fetch("defects").first.fetch("verification_status")
     assert_equal "not_run", report.dig("defects", 0, "replay", "status")
+    requested = D.verify_document(root: ROOT, document: document, execute: true,
+                                  command_runner: ->(*) { flunk "unexpected replay" })
+    assert_equal "not_run", requested.fetch("replay_execution")
   end
 
   def test_incomplete_public_provenance_cannot_be_promoted_to_real_defect
@@ -203,6 +206,11 @@ class DefectRegistryTest < Minitest::Test
 
     report = D.verify(root: ROOT, execute: true, command_runner: runner)
     assert_equal "executed", report.fetch("replay_execution")
+    mixed = registry_document
+    mixed.fetch("defects") << { "id" => "RF-DEF-0009", "title" => "Pending",
+                               "classification" => "unverified", "provenance" => { "kind" => "unverified" } }
+    partial = D.verify_document(root: ROOT, document: mixed, execute: true, command_runner: runner)
+    assert_equal "partial", partial.fetch("replay_execution")
     assert report.fetch("defects").all? { |entry| entry.dig("replay", "status") == "passed" }
     assert_equal "violation", report.dig("defects", 0, "replay", "buggy", "status")
     assert_equal "not_reproduced", report.dig("defects", 1, "replay", "fixed", "status")

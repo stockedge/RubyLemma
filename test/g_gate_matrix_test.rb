@@ -115,6 +115,17 @@ class GGateMatrixTest < Minitest::Test
     assert_equal "rails_formal/assurance/runs/local/g4_review_34.json", witness.dig("execution", "path")
   end
 
+  def test_partial_or_duplicated_evidence_is_rejected_before_artifact_checks
+    original = matrix.dig("issues", "21", "criteria", "21.G3", "evidence")
+    assert_operator original.size, :>=, 2
+    [original.drop(1), original + [original.first], [original.last] + original.drop(1)].each do |items|
+      broken = copy(matrix)
+      broken.dig("issues", "21", "criteria", "21.G3")["evidence"] = items
+      error = assert_raises(RuntimeError) { AssuranceGateMatrix.verify!(broken, root: ROOT) }
+      assert_match(/21\.G3 evidence ids mismatch/, error.message)
+    end
+  end
+
   def test_swapping_evidence_between_criteria_is_rejected
     broken = copy(matrix)
     criteria = broken.fetch("issues").values.flat_map { |issue| issue.fetch("criteria").to_a }

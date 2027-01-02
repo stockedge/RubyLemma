@@ -7,7 +7,7 @@ require "time"
 require "timeout"
 require "tmpdir"
 require_relative "validation"
-require_relative "../../tools/rails_ruby_bin"
+require_relative "../../tools/rails_formal"
 
 module RailsFormal
   # Issue #37 RF37.W3: save neutral minimized counterexamples (seed, action
@@ -35,7 +35,8 @@ module RailsFormal
       "double_approval" => ["RF-FEAT-005", "double_approval"],
       "toctou" => ["RF-FEAT-008", "toctou_race"]
     }.freeze
-    REQUIRED_REGRESSION_TASKS = %w[RF37.W1 RF37.W2].freeze
+    REGRESSION_RUNS = { "RF37.W1" => 4, "RF37.W2" => 6 }.freeze
+    REQUIRED_REGRESSION_TASKS = REGRESSION_RUNS.keys.freeze
     RSPEC_EXAMPLES_PER_RECORD = 2
 
     module_function
@@ -597,19 +598,16 @@ module RailsFormal
         env = { "RAILS_REPLAY_RUBY_BIN" => rails_ruby }
         result = execute_command(command, root: root, env: env, timeout_seconds: timeout_seconds,
                                          command_runner: command_runner, rails_ruby: rails_ruby, id: target.fetch("task_id"))
-        parsed = parse_minitest_output(result.fetch("stdout"))
+        parsed = RailsFormalCLI.minitest_counts(result.fetch("stdout"))
+        expected_runs = REGRESSION_RUNS.fetch(target.fetch("task_id"))
         command_record = build_command_result(
           task_id: target.fetch("task_id"),
           id: "#{target['task_id'].downcase.tr('.', '-')}-regression",
           command: command, environment: {},
-          result: result, parsed_counts: parsed, status: derive_minitest_status(result, parsed)
+          result: result, parsed_counts: parsed, status: derive_minitest_status(result, parsed, expected_runs)
         )
         unless command_record["status"] == "passed"
           raise InvalidCatalog, "#{target['task_id']} regression did not pass: #{command_record['status']} (#{parsed.inspect})"
-        end
-        if parsed["runs"].to_i <= 0 || parsed["failures"].to_i.positive? ||
-           parsed["errors"].to_i.positive? || parsed["skips"].to_i.positive?
-          raise InvalidCatalog, "#{target['task_id']} regression counts are not a clean nonzero run: #{parsed.inspect}"
         end
 
         commands << command_record
@@ -690,7 +688,7 @@ module RailsFormal
           raise InvalidCatalog, "#{id} RSpec replay failed with exit #{rspec_result['exit_code'].inspect}"
         end
         rspec_json = parse_json_output(rspec_result.fetch("stdout"), "#{id} RSpec replay")
-        rspec_counts = validate_rspec_payload!(rspec_json, id)
+        rspec_counts = validate_rspec_payload!(rspec_json, id, record.fetch("scenario"))
         command_record = build_command_result(
           task_id: "RF37.W3", id: "#{id}-rspec", command: rspec_command, environment: env,
           result: rspec_result, parsed_counts: rspec_counts, status: "passed"
@@ -860,31 +858,23 @@ module RailsFormal
       ]
     end
 
-    def parse_minitest_output(stdout)
-      match = stdout.match(/(\d+) runs, (\d+) assertions, (\d+) failures, (\d+) errors, (\d+) skips/)
-      return { "runs" => 0, "assertions" => 0, "failures" => 0, "errors" => 0, "skips" => 0 } unless match
-
-      {
-        "runs" => match[1].to_i,
-        "assertions" => match[2].to_i,
-        "failures" => match[3].to_i,
-        "errors" => match[4].to_i,
-        "skips" => match[5].to_i
-      }
-    end
-
-    def derive_minitest_status(result, parsed)
+    def derive_minitest_status(result, parsed, expected_runs)
       return "timeout" if result["timed_out"]
       return "error" if result["exit_code"].nil?
       return "failed" unless result["exit_code"].zero?
-      return "passed" if parsed["runs"].to_i.positive? && parsed["failures"].to_i.zero? &&
-                         parsed["errors"].to_i.zero? && parsed["skips"].to_i.zero?
+      RailsFormalCLI.minitest_complete?(parsed, expected_runs) ? "passed" : "unverified"
+    end
 
-      "unverified"
+    class UniqueFields < Hash
+      def []=(key, value)
+        raise InvalidCatalog, "duplicate JSON field in execution evidence" if key?(key)
+
+        super
+      end
     end
 
     def parse_json_output(stdout, label)
-      JSON.parse(stdout)
+      JSON.parse(stdout, object_class: UniqueFields, allow_duplicate_key: false, create_additions: false)
     rescue JSON::ParserError => error
       raise InvalidCatalog, "#{label}: output is not valid JSON: #{error.message}"
     end
@@ -920,27 +910,32 @@ module RailsFormal
       true
     end
 
-    def validate_rspec_payload!(payload, record_id)
+    def validate_rspec_payload!(payload, record_id, scenario)
+      raise InvalidCatalog, "invalid RSpec output" unless payload.is_a?(Hash)
       summary = payload["summary"]
       examples = payload["examples"]
-      unless summary.is_a?(Hash) && examples.is_a?(Array)
+      unless summary.is_a?(Hash) && examples.is_a?(Array) && examples.all?(Hash)
         raise InvalidCatalog, "#{record_id} RSpec payload has no summary/examples"
       end
-      count = summary["example_count"].to_i
-      failures = summary["failure_count"].to_i
-      pending = summary["pending_count"].to_i
-      outside = summary["errors_outside_of_examples_count"].to_i
-      unless count == RSPEC_EXAMPLES_PER_RECORD && failures.zero? && pending.zero? && outside.zero?
+      counts = summary.values_at("example_count", "failure_count", "pending_count", "errors_outside_of_examples_count")
+      count, failures, pending, outside = counts
+      unless counts.eql?([RSPEC_EXAMPLES_PER_RECORD, 0, 0, 0]) && examples.size == count
         raise InvalidCatalog, "#{record_id} RSpec counts are not a clean #{RSPEC_EXAMPLES_PER_RECORD}-example run: #{summary.inspect}"
       end
       statuses = examples.map { |example| example["status"] }
       unless statuses.all?("passed")
         raise InvalidCatalog, "#{record_id} RSpec has non-passing examples: #{statuses.inspect}"
       end
-      full_descriptions = examples.map { |example| example.fetch("full_description") }
-      unless full_descriptions.all? { |description| description.include?(record_id) } &&
-             full_descriptions.any? { |description| description.include?("buggy") } &&
-             full_descriptions.any? { |description| description.include?("fixed") }
+      prefix = "RF37.W3 independent counterexample regressions #{record_id} (#{scenario})"
+      expected = [
+        "#{record_id} buggy replay reproduces the recorded violation and database state",
+        "#{record_id} fixed replay prevents the violation and matches the independent database state"
+      ]
+      full_descriptions = examples.map { |example| example["full_description"] }
+      matched = expected.all? do |description|
+        examples.one? { |row| row["description"] == description && row["full_description"] == "#{prefix} #{description}" }
+      end
+      unless matched
         raise InvalidCatalog, "#{record_id} RSpec did not execute the saved buggy/fixed examples"
       end
       {

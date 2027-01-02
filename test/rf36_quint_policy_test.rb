@@ -54,6 +54,25 @@ class Rf36QuintPolicyTest < Minitest::Test
     end
   end
 
+  def evaluate_calls(source, rows)
+    Dir.mktmpdir("rf36-evaluator") do |dir|
+      model = File.join(dir, "leave_policy.qnt")
+      assert_equal 1, source.scan("/* inputs */").size
+      File.write(model, source.sub("/* inputs */", ""))
+      inputs = File.join(dir, "inputs.json")
+      File.write(inputs, JSON.generate(rows.values.map { |row| call_source(row.fetch("call")) }))
+      evaluator = File.join(ROOT, "tools/rf36_quint_evaluator.cjs")
+      quint = ENV.fetch("QUINT_BIN", File.join(ROOT, "tools/quint/node_modules/.bin/quint"))
+      out, err, code = RailsFormalCLI.capture(
+        ["node", evaluator, quint, model, inputs], chdir: ROOT, timeout: 30
+      )
+      assert_equal 0, code, "#{out}\n#{err}"
+      outcomes = JSON.parse(out)
+      assert_equal rows.size, outcomes.size
+      rows.keys.zip(outcomes).to_h
+    end
+  end
+
   def generated_calls(dir)
     target = File.join(dir, "observed.rb")
     trace = File.join(dir, "calls.jsonl")
@@ -90,7 +109,8 @@ class Rf36QuintPolicyTest < Minitest::Test
     argv = [RbConfig.ruby, "run_rspec.rb"]
     out, err, status = Open3.capture3({ "SPEC_OPTS" => nil }, *argv, chdir: FIXTURE, stdin_data: inputs)
     assert status.success?, "#{out}\n#{err}"
-    summary = JSON.parse(out)
+    summary = JSON.parse(out, allow_duplicate_key: false)
+    assert_equal true, summary.fetch("execution_complete")
     decisions = summary.delete("decisions")
     assert_equal Digest::SHA256.hexdigest(inputs), summary.fetch("input_sha256")
     assert_equal Digest::SHA256.file(File.join(FIXTURE, "neutral_policy.rb")).hexdigest, summary.fetch("target_sha256")
@@ -136,9 +156,22 @@ class Rf36QuintPolicyTest < Minitest::Test
       rspec, examples = rspec_decisions(rows)
       lean = lean_decisions(dir, rows)
       source = File.read(MODEL)
-      quint = rows.each_slice(400).flat_map do |batch|
-        run_model(source, batch.each_with_index.to_h { |row, i| [i, row] }).values
-      end
+      calls = rows.map { |row| call_source(row.fetch("call")) }
+      assert_equal 2213, calls.size
+      quint_dir = File.join(dir, "quint")
+      Dir.mkdir(quint_dir)
+      quint_model = File.join(quint_dir, "leave_policy.qnt")
+      assert_equal 1, source.scan("/* inputs */").size
+      File.write(quint_model, source.sub("/* inputs */", ""))
+      quint_inputs = File.join(quint_dir, "inputs.json")
+      File.write(quint_inputs, JSON.generate(calls))
+      evaluator = File.join(ROOT, "tools/rf36_quint_evaluator.cjs")
+      quint_bin = ENV.fetch("QUINT_BIN", File.join(ROOT, "tools/quint/node_modules/.bin/quint"))
+      out, err, code = RailsFormalCLI.capture(
+        ["node", evaluator, quint_bin, quint_model, quint_inputs], chdir: ROOT, timeout: 30
+      )
+      assert_equal 0, code, "#{out}\n#{err}"
+      quint = JSON.parse(out)
       assert_equal rows.size, quint.size
       if (path = ENV["RF36_OBSERVATIONS"])
         observations = rows.each_with_index.map do |row, i|
@@ -176,9 +209,18 @@ class Rf36QuintPolicyTest < Minitest::Test
     source = File.read(MODEL)
     assert_equal 1, source.scan("used + requested <= total").size
     original = run_model(source)
-    mutant = run_model(source.sub("used + requested <= total", "used + requested < total"))
+    original_evaluator = evaluate_calls(source, @rows)
+    mutant_source = source.sub("used + requested <= total", "used + requested < total")
+    mutant = run_model(mutant_source)
+    mutant_evaluator = evaluate_calls(mutant_source, @rows)
+    assert_equal original, original_evaluator
+    assert_equal mutant, mutant_evaluator
     changed = original.keys.select { |id| original.fetch(id) != mutant.fetch(id) }
+    evaluator_changed = original_evaluator.keys.select do |id|
+      original_evaluator.fetch(id) != mutant_evaluator.fetch(id)
+    end
     assert_equal ["manager_same_tenant_exact_balance"], changed
+    assert_equal changed, evaluator_changed
     assert_equal "allow", original.fetch(changed.first)
     assert_equal "deny", mutant.fetch(changed.first)
   end

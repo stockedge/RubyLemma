@@ -869,6 +869,7 @@ module RailsFormal
       raise InvalidInput, "output path already exists: #{destination}" if File.exist?(destination)
 
       source_files = {
+        "lib/rails_formal/checkout_git.rb" => "payload/lib/rails_formal/checkout_git.rb",
         "lib/rails_formal/read_only_inventory.rb" => "payload/lib/rails_formal/read_only_inventory.rb",
         "lib/rails_formal/gap_212_distribution.rb" => "payload/lib/rails_formal/gap_212_distribution.rb",
         "LICENSE" => "payload/LICENSE"
@@ -963,6 +964,7 @@ module RailsFormal
         "bundled_entrypoints" => [
           "payload/bin/rails_formal_diagnose.rb",
           "payload/lib/rails_formal/gap_212_distribution.rb",
+          "payload/lib/rails_formal/checkout_git.rb",
           "payload/lib/rails_formal/read_only_inventory.rb",
           "payload/lib/rails_formal/offline_guard.rb"
         ],

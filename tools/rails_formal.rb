@@ -1599,6 +1599,20 @@ module RailsFormalCLI
     "unknown"
   end
 
+  # Use the same unique Minitest summary for the report and the decision.
+  def minitest_counts(output)
+    lines = output.lines.map(&:strip).grep(/\A\d+ runs?,/)
+    return unless lines.one?
+
+    match = /\A(\d+) runs?, (\d+) assertions?, (\d+) failures?, (\d+) errors?, (\d+) skips?\z/.match(lines.first)
+    %w[runs assertions failures errors skips].zip(match.captures.map(&:to_i)).to_h if match
+  end
+
+  def minitest_complete?(counts, expected)
+    !counts.nil? && counts.fetch("runs") == expected && counts.fetch("assertions").positive? &&
+      counts.values_at("failures", "errors", "skips") == [0, 0, 0]
+  end
+
   def capture(command, chdir:, timeout:, env: {})
     stdout = (+"").force_encoding(Encoding::UTF_8)
     stderr = (+"").force_encoding(Encoding::UTF_8)

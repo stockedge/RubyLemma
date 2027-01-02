@@ -315,6 +315,24 @@ module RailsFormal
         expression
       end
 
+      def parameters(source)
+        sexp = Ripper.sexp(source)
+        raise ArgumentError, "generated Ruby did not parse with Ripper" unless sexp
+        node = sexp.dig(1, 0)
+        raise ArgumentError, "generated Ruby is not a lambda" unless node.is_a?(Array) && node.first == :lambda
+        params = node.fetch(1)
+        params = params.fetch(1) if params.is_a?(Array) && params.first == :paren
+        required = params.is_a?(Array) && params.first == :params ? params.fetch(1) : nil
+        raise ArgumentError, "expected only required lambda parameters" unless params.is_a?(Array) && params.first == :params
+        required ||= []
+        raise ArgumentError, "expected only required lambda parameters" unless params.drop(2).all?(&:nil?)
+        raise ArgumentError, "invalid required lambda parameters" unless required.all? { |token| token.is_a?(Array) }
+        required.map do |token|
+          raise ArgumentError, "invalid lambda parameter" unless token.is_a?(Array) && token.first == :@ident
+          token.fetch(1)
+        end
+      end
+
       def unwrap_program(sexp)
         raise ArgumentError, "unexpected Ruby program" unless sexp.is_a?(Array) && sexp.first == :program
 
@@ -514,6 +532,7 @@ module RailsFormal
 
         array = arguments.first
         elements = array.is_a?(Array) && array.first == :array ? array.fetch(1) : nil
+        elements = [] if elements.nil? && array.is_a?(Array) && array.first == :array
         return nil unless elements.is_a?(Array)
 
         PE::SetLiteral.new(elements.map { |element| expression(element) })
@@ -968,7 +987,37 @@ module RailsFormal
       raise PE::UnboundVariable, "unbound variable(s): #{missing.join(', ')}" unless missing.empty?
       names = variables.join(", ")
       source = "->(#{names}) { #{to_ruby(node)} }"
-      [eval(source), source] # rubocop:disable Security/Eval
+      [evaluate_generated_ruby(source, node, variables), source]
+    end
+
+    def evaluate_generated_ruby(source, node, variables)
+      readback = RubyReadback.read(source)
+      unless canonical_ast_key(readback) == canonical_ast_key(node) && RubyReadback.parameters(source) == variables
+        raise PE::EvaluationError, "generated Ruby artifact failed strict readback validation"
+      end
+      TOPLEVEL_BINDING.eval(source, "(trusted generated Ruby artifact)", 1) # rubocop:disable Security/Eval
+    end
+
+    def evaluate_ruby_ast(node, environment)
+      case node
+      in PE::Variable(name) then environment.fetch(name)
+      in PE::Literal(value) then value
+      in PE::SetLiteral(elements) then Set.new(elements.map { evaluate_ruby_ast(_1, environment) })
+      in PE::Not(operand) then !evaluate_ruby_ast(operand, environment)
+      in PE::And(left, right) then evaluate_ruby_ast(left, environment) && evaluate_ruby_ast(right, environment)
+      in PE::Or(left, right) then evaluate_ruby_ast(left, environment) || evaluate_ruby_ast(right, environment)
+      in PE::Compare(operator, left, right)
+        lhs = evaluate_ruby_ast(left, environment)
+        rhs = evaluate_ruby_ast(right, environment)
+        { "==" => -> { lhs == rhs }, "!=" => -> { lhs != rhs }, ">" => -> { lhs > rhs },
+          ">=" => -> { lhs >= rhs }, "<" => -> { lhs < rhs }, "<=" => -> { lhs <= rhs } }.fetch(operator).call
+      in PE::Contains(collection, element) then evaluate_ruby_ast(collection, environment).include?(evaluate_ruby_ast(element, environment))
+      in PE::Size(collection) then evaluate_ruby_ast(collection, environment).size
+      end
+    end
+
+    def safe_ruby_evaluator(node, variables)
+      ->(*arguments) { evaluate_ruby_ast(node, variables.zip(arguments).to_h) }
     end
 
     # Validate a policy expression over a finite, typed domain.
@@ -1160,16 +1209,23 @@ module RailsFormal
            execution_requested?(name, quint_executable, z3_executable, cvc5_executable))
       end
 
+      ruby_artifact_error = nil
+      ruby_execution_kind = ruby_source ? "interpreted_override" : "internal_generated_execution"
       lambda, generated_ruby = if ruby_source
         begin
-          [eval(ruby_source), ruby_source] # rubocop:disable Security/Eval
+          readback = RubyReadback.read(ruby_source)
+          ruby_parameters = RubyReadback.parameters(ruby_source)
+          raise ArgumentError, "Ruby artifact variable order does not match" unless ruby_parameters == variables
+          [safe_ruby_evaluator(readback, variables), ruby_source]
         rescue StandardError => error
-          raise PE::EvaluationError, "ruby artifact could not be loaded: #{error.message}"
+          ruby_artifact_error = "ruby artifact could not be safely read: #{error.message}; source: #{ruby_source.to_s.lines.first(3).join.strip[0, 240].inspect}"
+          ruby_execution_kind = "rejected"
+          [nil, ruby_source]
         end
       else
         ruby_lambda(node, variables)
       end
-      unless lambda.respond_to?(:arity) && lambda.arity == variables.length
+      unless ruby_artifact_error || ruby_source || lambda.arity == variables.length
         raise PE::EvaluationError,
               "ruby artifact arity #{lambda.respond_to?(:arity) ? lambda.arity : 'unknown'} does not match #{variables.length} variables"
       end
@@ -1243,9 +1299,15 @@ module RailsFormal
       end
 
       backend_executions = local_executions(
-        node, variables, variable_types, rows, lambda,
+        node, variables, variable_types, rows, lambda, ruby_execution_kind,
         generated_ruby, generated_smt, generated_quint, quint_node, smt_supported
       )
+      if ruby_artifact_error
+        backend_executions["ruby"] = { "status" => "error", "values" => Array.new(rows.length),
+                                       "errors" => [{ "row" => 0, "error" => ruby_artifact_error }],
+                                       "tool_version" => RUBY_VERSION, "artifact_sha256" => sha256(generated_ruby),
+                                       "detail" => ruby_artifact_error, "execution_kind" => ruby_execution_kind }
+      end
       backend_executions["quint_executed"] = execution_backend(quint_execution, generated_quint)
       backend_executions["smt_executed"] = execution_backend(z3_execution, generated_smt)
       backend_executions["smt_cvc5_executed"] = execution_backend(cvc5_execution, generated_smt)
@@ -1277,7 +1339,9 @@ module RailsFormal
       end
 
       failure_class = if status == "incomplete"
-        if !readback_failures.empty?
+        if backend_executions.values.any? { |execution| execution.fetch("status") == "error" }
+          "evaluation_error"
+        elsif !readback_failures.empty?
           "readback_mismatch"
         elsif !malformed.empty? || !claimed_without_witness.empty?
           "missing_witness"
@@ -1586,10 +1650,17 @@ module RailsFormal
       used_variables.none? { |name| TYPING.set_type?(TYPING.expr_type(variable_types[name])) }
     end
 
-    def local_executions(node, variables, variable_types, rows, lambda,
+    def local_executions(node, variables, variable_types, rows, lambda, ruby_execution_kind,
                          generated_ruby, generated_smt, generated_quint, quint_node, smt_supported)
-      ruby_values, ruby_errors = evaluate_rows(rows) do |environment|
-        lambda.call(*variables.map { |name| normalize_value(environment.fetch(name), variable_types[name]) })
+      ruby_execution = if ruby_execution_kind == "rejected"
+        { "status" => "error", "values" => Array.new(rows.length),
+          "errors" => [], "tool_version" => RUBY_VERSION,
+          "artifact_sha256" => sha256(generated_ruby), "detail" => "Ruby override rejected before execution" }
+      else
+        ruby_values, ruby_errors = evaluate_rows(rows) do |environment|
+          lambda.call(*variables.map { |name| normalize_value(environment.fetch(name), variable_types[name]) })
+        end
+        local_execution(ruby_values, ruby_errors, generated_ruby)
       end
       smt_values, smt_errors = if smt_supported
         evaluate_rows(rows) { |environment| SMT.evaluate(generated_smt, environment) }
@@ -1604,7 +1675,7 @@ module RailsFormal
       end
 
       {
-        "ruby" => local_execution(ruby_values, ruby_errors, generated_ruby),
+        "ruby" => ruby_execution.merge("execution_kind" => ruby_execution_kind),
         "smt" => smt_supported ? local_execution(smt_values, smt_errors, generated_smt) :
           { "status" => "unsupported", "values" => [], "tool_version" => RUBY_VERSION,
             "artifact_sha256" => sha256(generated_smt), "detail" => generated_smt },
@@ -1701,6 +1772,7 @@ module RailsFormal
         "required" => required.include?(name),
         "requested" => !%w[not_requested not_in_scope].include?(execution.fetch("status")),
         "status" => execution.fetch("status"),
+        "execution_kind" => execution["execution_kind"],
         "outcome" => outcome,
         "executed" => %w[executed consistent disagree].include?(outcome),
         "rows_expected" => row_count,

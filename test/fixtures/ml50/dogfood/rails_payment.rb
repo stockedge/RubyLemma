@@ -18,7 +18,8 @@ require File.realpath(ARGV.fetch(0))
 class NativeFeeObservation
   def initialize(path, dependency = nil)
     require "fiddle"
-    @report = { library_sha256: Digest::SHA256.file(path).hexdigest, calls: [] }
+    path = File.realpath(path).tr("\\", "/")
+    @report = { library_path: path, library_sha256: Digest::SHA256.file(path).hexdigest, calls: [] }
     if dependency
       # This child has its own loader state. Windows needs the linked DLL
       # loaded before the forwarding library is opened.
@@ -26,7 +27,10 @@ class NativeFeeObservation
       @report[:dependency_sha256] = Digest::SHA256.file(dependency).hexdigest
     end
     @handle = Fiddle.dlopen(path)
-    @fee = Fiddle::Function.new(@handle["ml50_fee_v1"], [Fiddle::TYPE_UINT, Fiddle::TYPE_VOIDP], Fiddle::TYPE_INT)
+    symbol = @handle["ml50_fee_v1"]
+    @fee = Fiddle::Function.new(symbol, [Fiddle::TYPE_UINT, Fiddle::TYPE_VOIDP], Fiddle::TYPE_INT)
+    @report[:loaded_module_path] = loaded_module_path(symbol)
+    @report[:loaded_module_sha256] = Digest::SHA256.file(@report.fetch(:loaded_module_path)).hexdigest
     @output = Fiddle::Pointer.malloc(4, Fiddle::RUBY_FREE)
   end
 
@@ -50,6 +54,39 @@ class NativeFeeObservation
     raise "invalid native fee response" unless status.zero? && value != 0xA5A5A5A5
 
     value
+  end
+
+  def loaded_module_path(symbol)
+    if Gem.win_platform?
+      kernel = Fiddle.dlopen("kernel32.dll")
+      get_module = Fiddle::Function.new(kernel["GetModuleHandleExW"],
+                                        [Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP], Fiddle::TYPE_INT)
+      get_filename = Fiddle::Function.new(kernel["GetModuleFileNameW"], [Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG], Fiddle::TYPE_LONG)
+      module_pointer = Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE)
+      # FROM_ADDRESS | UNCHANGED_REFCOUNT binds the module lookup to the
+      # address of the exact symbol resolved from the opened Fiddle handle.
+      loaded = get_module.call(0x6, symbol, module_pointer)
+      raise "loaded native symbol module not found" unless loaded == 1
+      handle = Fiddle::Pointer.new(module_pointer[0, Fiddle::SIZEOF_VOIDP].unpack1("J"))
+
+      buffer = Fiddle::Pointer.malloc(65_536, Fiddle::RUBY_FREE)
+      size = get_filename.call(handle, buffer, 32_768)
+      raise "loaded native module path unavailable" unless size.between?(1, 32_767)
+
+      buffer[0, size * 2].force_encoding("UTF-16LE").encode("UTF-8").tr("\\", "/")
+    else
+      process = Fiddle.dlopen(nil)
+      dladdr = Fiddle::Function.new(process["dladdr"], [Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP], Fiddle::TYPE_INT)
+      info = Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP * 4, Fiddle::RUBY_FREE)
+      raise "loaded native symbol module not found" unless dladdr.call(symbol, info) == 1
+
+      filename = info[0, Fiddle::SIZEOF_VOIDP].unpack1("J")
+      raise "loaded native module path unavailable" if filename.zero?
+
+      Fiddle::Pointer.new(filename).to_s.force_encoding("UTF-8").tr("\\", "/")
+    end
+  ensure
+    kernel&.close
   end
 
   def close
@@ -92,7 +129,7 @@ end
 methods = [RubyDogfood::Authorization.method(:allowed?), RubyDogfood::Authorization.method(:approved?),
            FeeService.method(:fee), RubyDogfood::Accounting.method(:net)]
 methods << PaymentsController::NATIVE.method(:quote_fee) if NATIVE_QUOTE
-methods << PaymentsController::NATIVE.method(:observe) if NATIVE_QUOTE
+methods << PaymentsController::NATIVE.method(:observe) if defined?(PaymentsController::NATIVE)
 events = []
 current = nil
 sources = {}
@@ -140,22 +177,22 @@ Dir.mktmpdir("rails-quote-") do |dir|
   writer.trace { |sql| statements << sql if observing }
 
   decisions = JSON.parse($stdin.read).map do |role, amount|
-    current = [role, amount] if NATIVE_QUOTE
+    current = [role, amount]
     response = post.call(role, amount)
-    events << current if NATIVE_QUOTE
+    events << current
     abort "unexpected status #{response.status}" unless response.status == 200
     JSON.parse(response.body)
   end
   traces.each(&:disable)
-  invalid = [[-1, 1], [4, 1], [1, -1], [2, 752], ["1", 250], [2, 375.5]]
+  invalid = [[-1, 1], [4, 1], [1, -1], [2, 752], ["1", 250], [2, 375.5], [2, 0xFFFFFFFF]]
   rejections = invalid.map { |pair| post.call(*pair).status }
   observing = false
   frame = { before: before, visible: snapshot(writer), durable: snapshot(reader),
             changes: writer.total_changes - initial, statements: statements,
             sqlite: SQLite3::SQLITE_VERSION, read_uncommitted: reader.get_first_value("PRAGMA read_uncommitted") }
   report = { decisions: decisions, sources: sources, rejections: rejections, database: frame }
+  report[:method_events] = events
   if NATIVE_QUOTE
-    report[:method_events] = events
     report[:runtime] = {
       description: RUBY_DESCRIPTION, revision: RUBY_REVISION.to_s,
       executable_sha256: Digest::SHA256.file(RbConfig.ruby).hexdigest,

@@ -86,12 +86,16 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
     Dir.mktmpdir("ml50-ruby-cli-consumer-") do |consumer|
       FileUtils.cp_r("#{FIXTURE}/.", consumer)
       env = consumer_env(consumer)
+      decoy_tools = File.join(consumer, "tools")
+      FileUtils.mkdir_p(decoy_tools)
+      File.write(File.join(decoy_tools, "ml50_ruby.py"), "raise SystemExit('caller cwd decoy was executed')\n")
       out, err, status = Open3.capture3(env, "bundle", "exec", "ruby", File.join(ROOT, "tools/ml50_ruby.rb"),
-                                        chdir: ROOT)
+                                        chdir: consumer)
       assert status.success?, err
       assert_empty err
       report = JSON.parse(out)
       assert_equal 1096, report.fetch("expected").length
+      assert_equal ["python", "-I", "-B", "tools/ml50_ruby.py"], report.fetch("command")
       assert_equal({ "prism" => "1.8.2", "rbs" => "3.10.0", "date" => "3.5.1" }, report.fetch("versions"))
       assert_equal "local differential, no signed release attestation", report.fetch("trust")
       signature_check = 'require "rbs"; ARGV.each { |path| RBS::Parser.parse_signature(File.read(path)) }'
@@ -106,78 +110,85 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
     end
   end
 
+  def generate_policy_check(consumer, executable, filename, proof)
+    output_path = File.join(consumer, "generated_authorization.lean")
+    compile, compile_err, compile_status = Open3.capture3(
+      "lake", "env", executable, "compile-ruby",
+      "--source", File.join(consumer, "authorization.rb"),
+      "--rbs", File.join(consumer, "authorization.rbs"),
+      "--level", "1", "--methods", "RubyDogfood::Authorization:allowed?,approved?",
+      "--out", output_path, chdir: ROOT
+    )
+    assert compile_status.success?, "#{compile}\n#{compile_err}"
+    assert_includes compile + compile_err, "Wrote #{output_path}"
+    generated = File.read(output_path)
+    assert_includes generated, "def allowed (role amount : Int) : Bool"
+    assert_includes generated, "def approved (role amount : Int) (allowed : Bool) : Bool"
+
+    accounting_path = File.join(consumer, "generated_accounting.lean")
+    accounting_out, accounting_err, accounting_status = Open3.capture3(
+      "lake", "env", executable, "compile-ruby",
+      "--source", File.join(consumer, "accounting.rb"),
+      "--rbs", File.join(consumer, "accounting.rbs"),
+      "--level", "1", "--methods", "RubyDogfood::Accounting:fee,net",
+      "--out", accounting_path, chdir: ROOT
+    )
+    assert accounting_status.success?, "#{accounting_out}\n#{accounting_err}"
+    assert_includes accounting_out + accounting_err, "Wrote #{accounting_path}"
+
+    verification_path = File.join(consumer, filename)
+    File.write(verification_path, "import ML50.DogfoodPolicy\n" + generated + File.read(accounting_path))
+    File.open(verification_path, "a") do |file|
+      file.write(<<~LEAN)
+
+        namespace RubyDogfood.SourceBinding
+        def decide (role amount : Int) : ML50.DogfoodPolicy.Decision :=
+          let allowed := RubyDogfood.Authorization.allowed role amount
+          let approved := RubyDogfood.Authorization.approved role amount allowed
+          let fee := RubyDogfood.Accounting.fee amount
+          let net := RubyDogfood.Accounting.net amount approved fee
+          ⟨allowed, approved, fee, net⟩
+
+        #{proof}
+        end RubyDogfood.SourceBinding
+
+        #eval do
+          for roleNat in List.range 4 do
+            for amountNat in List.range 752 do
+              let role := Int.ofNat roleNat
+              let amount := Int.ofNat amountNat
+              let allowed := RubyDogfood.Authorization.allowed role amount
+              let approved := RubyDogfood.Authorization.approved role amount allowed
+              let fee := RubyDogfood.Accounting.fee amount
+              let net := RubyDogfood.Accounting.net amount approved fee
+              IO.println s!"{roleNat},{amountNat},{if allowed then 1 else 0},{if approved then 1 else 0},{fee},{net}"
+        LEAN
+    end
+    verification_path
+  end
+
   def test_authorization_source_lowers_through_prism_rbs_to_lean_and_matches_oracle
     Dir.mktmpdir("ml50-ruby-ir-consumer-") do |consumer|
       FileUtils.cp_r("#{FIXTURE}/.", consumer)
       executable = File.join(ROOT, ".lake/build/bin", Gem.win_platform? ? "lean_ruby.exe" : "lean_ruby")
       compiler_hash = Digest::SHA256.file(executable).hexdigest
-      output_path = File.join(consumer, "generated_authorization.lean")
-      compile, compile_err, compile_status = Open3.capture3(
-        "lake", "env", executable, "compile-ruby",
-        "--source", File.join(consumer, "authorization.rb"),
-        "--rbs", File.join(consumer, "authorization.rbs"),
-        "--level", "1", "--methods", "RubyDogfood::Authorization:allowed?,approved?",
-        "--out", output_path, chdir: ROOT
-      )
-      assert compile_status.success?, "#{compile}\n#{compile_err}"
-      assert_includes compile + compile_err, "Wrote #{output_path}"
-      generated = File.read(output_path)
-      assert_includes generated, "def allowed (role amount : Int) : Bool"
-      assert_includes generated, "def approved (role amount : Int) (allowed : Bool) : Bool"
-
-      accounting_path = File.join(consumer, "generated_accounting.lean")
-      accounting_out, accounting_err, accounting_status = Open3.capture3(
-        "lake", "env", executable, "compile-ruby",
-        "--source", File.join(consumer, "accounting.rb"),
-        "--rbs", File.join(consumer, "accounting.rbs"),
-        "--level", "1", "--methods", "RubyDogfood::Accounting:fee,net",
-        "--out", accounting_path, chdir: ROOT
-      )
-      assert accounting_status.success?, "#{accounting_out}\n#{accounting_err}"
-      assert_includes accounting_out + accounting_err, "Wrote #{accounting_path}"
-
       rng = Random.new(125)
       runtime_probes = Array.new(256) { [rng.rand(-3..5), rng.rand(-10**80..10**80)] }
       runtime_probes.concat([[-1, 0], [0, -1], [1, -1], [1, 0], [1, 1], [1, 250], [1, 251],
                              [1, 374], [1, 375], [1, 750], [1, 751], [2, -10**100], [2, 10**100]])
 
-      verification_path = File.join(consumer, "verified_common_policy.lean")
-      File.write(verification_path, "import ML50.DogfoodPolicy\n" + generated + File.read(accounting_path))
-      File.open(verification_path, "a") do |file|
-        file.write(<<~LEAN)
+      verification_path = generate_policy_check(consumer, executable, "verified_common_policy.lean", <<~LEAN)
+        theorem generated_eq_model (role amount : Int) :
+            decide role amount = ML50.DogfoodPolicy.decide role amount := by rfl
 
-          namespace RubyDogfood.SourceBinding
-          def decide (role amount : Int) : ML50.DogfoodPolicy.Decision :=
-            let allowed := RubyDogfood.Authorization.allowed role amount
-            let approved := RubyDogfood.Authorization.approved role amount allowed
-            let fee := RubyDogfood.Accounting.fee amount
-            let net := RubyDogfood.Accounting.net amount approved fee
-            ⟨allowed, approved, fee, net⟩
+        theorem generated_correct (role amount : Int) :
+            ML50.DogfoodPolicy.Meets role amount (decide role amount) := by
+          rw [generated_eq_model]
+          exact ML50.DogfoodPolicy.correct role amount
 
-          theorem generated_eq_model (role amount : Int) :
-              decide role amount = ML50.DogfoodPolicy.decide role amount := by rfl
-
-          theorem generated_correct (role amount : Int) :
-              ML50.DogfoodPolicy.Meets role amount (decide role amount) := by
-            rw [generated_eq_model]
-            exact ML50.DogfoodPolicy.correct role amount
-
-          #print axioms generated_eq_model
-          #print axioms generated_correct
-          end RubyDogfood.SourceBinding
-
-          #eval do
-            for roleNat in List.range 4 do
-              for amountNat in List.range 752 do
-                let role := Int.ofNat roleNat
-                let amount := Int.ofNat amountNat
-                let allowed := RubyDogfood.Authorization.allowed role amount
-                let approved := RubyDogfood.Authorization.approved role amount allowed
-                let fee := RubyDogfood.Accounting.fee amount
-                let net := RubyDogfood.Accounting.net amount approved fee
-                IO.println s!"{roleNat},{amountNat},{if allowed then 1 else 0},{if approved then 1 else 0},{fee},{net}"
-          LEAN
-      end
+        #print axioms generated_eq_model
+        #print axioms generated_correct
+      LEAN
       File.open(verification_path, "a") do |file|
         runtime_probes.each do |role, amount|
           file.write(<<~LEAN)
@@ -370,7 +381,6 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
     ]
     Dir.mktmpdir("ml50-ruby-ir-mutants-") do |consumer|
       FileUtils.cp_r("#{FIXTURE}/.", consumer)
-      env = consumer_env(consumer)
       expected_out, expected_err, expected_status = Open3.capture3(PYTHON, "oracle.py", chdir: consumer)
       assert expected_status.success?, expected_err
       expected = JSON.parse(expected_out).to_h { |row| [row.take(2), row.drop(2)] }
@@ -410,6 +420,33 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
     end
   end
 
+  def check_generated_mutant(consumer, file, minimum, actual, expected)
+    executable = File.join(ROOT, ".lake/build/bin", Gem.win_platform? ? "lean_ruby.exe" : "lean_ruby")
+    role, amount = minimum
+    name = "#{File.basename(file, '.rb')}_counterexample"
+    path = generate_policy_check(consumer, executable, "#{name}.lean", <<~LEAN)
+      theorem #{name} :
+          decide #{role} #{amount} ≠ ML50.DogfoodPolicy.decide #{role} #{amount} := by decide
+      #print axioms #{name}
+    LEAN
+    out, err, status = Open3.capture3("lake", "env", "lean", path, chdir: ROOT)
+    assert status.success?, "#{err}\n#{out.lines.first(8).join}"
+    axiom_log = out.lines.find { |line| line.include?("'RubyDogfood.SourceBinding.#{name}'") }
+    assert_equal "'RubyDogfood.SourceBinding.#{name}' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                 axiom_log&.strip
+    refute_includes out + err, "sorryAx"
+    rows = out.lines.grep(/\A\d+,/).map { |line| line.split(",").map { |field| Integer(field, 10) } }
+    assert_equal actual.length, rows.length
+    assert actual.eql?(rows), "first generated mismatch: #{actual.zip(rows).find { |a, b| !a.eql?(b) }.inspect}"
+    changed = rows.zip(expected).reject { |row, reference| row.eql?(reference) }
+    witness, reference = changed.min_by { |row, _| row.take(2) }
+    assert_equal minimum, witness&.take(2)
+    { theorem: "RubyDogfood.SourceBinding.#{name}", axioms: axiom_log.strip, changed_rows: changed.size,
+      minimum: minimum, observed: witness, expected: reference,
+      lean_sha256: Digest::SHA256.file(path).hexdigest, compiler_sha256: Digest::SHA256.file(executable).hexdigest,
+      rows: rows.length, output_sha256: Digest::SHA256.hexdigest(JSON.generate(rows)) }
+  end
+
   def test_threshold_mutants_are_detected_by_the_independent_oracle
     mutations = [
       ["authorization.rb", "amount <= 250", "amount <= 500", [1, 251]],
@@ -440,11 +477,13 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
       assert_operator calls.uniq.size, :<, calls.size
       observations = run.call(calls)
       assert_equal calls.map { |pair| oracle.fetch(pair) }, observations
-      assert_equal expected, run.call(domain)
-      hashes = %w[Gemfile Gemfile.lock oracle.py run_policy.rb accounting.rb authorization.rb].to_h do |file|
+      rows = run.call(domain)
+      assert_equal expected, rows
+      hashes = %w[Gemfile Gemfile.lock oracle.py run_policy.rb accounting.rb authorization.rb accounting.rbs authorization.rbs].to_h do |file|
         [file, Digest::SHA256.file(File.join(consumer, file)).hexdigest]
       end
-      report = { seed: seed, source_sha256: hashes, generated: observations, mutants: [] }
+      hashes["formal/ML50/DogfoodPolicy.lean"] = Digest::SHA256.file(File.join(ROOT, "formal/ML50/DogfoodPolicy.lean")).hexdigest
+      report = { seed: seed, source_sha256: hashes, rows: rows, generated: observations, mutants: [] }
 
       mutations.each do |file, before, after, minimum|
         path = File.join(consumer, file)
@@ -471,6 +510,7 @@ class ML50RubyDogfoodConsumerTest < Minitest::Test
         refute_equal oracle.fetch(minimum), replay
         report[:mutants] << { file: file, before: before, after: after, sha256: Digest::SHA256.file(path).hexdigest,
                               changed_rows: differences.size, minimum: minimum, expected: oracle.fetch(minimum),
+                              generated_lean: check_generated_mutant(consumer, file, minimum, actual, expected),
                               observed: replay, full_output_sha256: Digest::SHA256.hexdigest(JSON.generate(actual)) }
         File.binwrite(path, source)
         assert_equal [oracle.fetch(minimum)], run.call([minimum])

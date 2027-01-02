@@ -1,0 +1,32 @@
+plugins {
+    id 'application'
+}
+
+// The harness supplies only compiler JARs checked against packages.sha256.
+def compilerJars = file('compiler-paths.txt').readLines('UTF-8').collect { file(it) }
+def stdlib = compilerJars.find { it.name == 'kotlin-stdlib-2.2.21.jar' }
+def classesDir = layout.buildDirectory.dir('payment-classes')
+
+dependencies {
+    implementation files(stdlib)
+}
+
+application {
+    mainClass = 'MainKt'
+}
+
+def compilePayment = tasks.register('compilePayment', JavaExec) {
+    classpath = files(compilerJars)
+    mainClass = 'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler'
+    maxHeapSize = '384m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    inputs.files('Main.kt', 'Policy.kt')
+    outputs.dir(classesDir)
+    args '-no-stdlib', '-no-reflect', '-Werror', '-jvm-target', '21',
+         '-classpath', stdlib.absolutePath, '-d', classesDir.get().asFile.absolutePath,
+         'Main.kt', 'Policy.kt'
+}
+
+tasks.named('jar') {
+    from(compilePayment)
+}

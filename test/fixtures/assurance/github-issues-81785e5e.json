@@ -1,0 +1,1365 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_github_issue_state_snapshot",
+  "source": "https://github.com/stockedge/lean-ruby-transpiler/issues",
+  "provider": "gh_api",
+  "repository": "stockedge/lean-ruby-transpiler",
+  "repository_id": "R_kgDOWFSSGA",
+  "captured_at": "2026-12-12T14:43:30Z",
+  "freshness": {
+    "max_age_hours": 168
+  },
+  "pagination": {
+    "complete": true,
+    "per_page": 100,
+    "pages": 1,
+    "requested_pages": [
+      1
+    ],
+    "last_page": 1,
+    "termination": "short_page",
+    "fetched_records": 84,
+    "excluded_pull_requests": 17,
+    "issue_records": 67
+  },
+  "issues": [
+    {
+      "number": 1,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P0][CI-01] 証明監査に Rails.PolicyExpression と動的生成証明を組み込む",
+      "body": "## 背景・現状\n`Rails.lean` に新規モジュールの import がなく、直近の CI (run 48059416208) は未監査モジュールを検出して失敗している。動的に生成する等価性定理についても終了コードだけでなく公理・証明対象を監査する。\n\n## 対象 / 参考\nRails.lean, test/verify_proofs.lean, lib/rails_formal/policy_expression_lean_semantics.rb\n\n## 受入条件 (Definition of Done)\n- [ ] `Rails.PolicyExpression` を root import に追加し、全モジュールの監査を通す。\n- [ ] 生成 Lean ファイルの定理名・式・仮定・公理 closure を機械的に照合し、`sorryAx` / 許可外公理 / 未確認の監査結果を拒否する。\n- [ ] 未 import・不正公理・両辺未評価の負例と正常例を追加する。\n- [ ] CI の監査ジョブで成功する。\n\n## 依存\nなし\n\n## 共通方針\n- 基準: main `45e996679dcb5f50208e7da846dc5b16c8482baf` (2026-12-08)。着手時に最新 main を再確認する。\n- 実装工数を理由に保証範囲を縮めない。ただし決定不能性・未証明の前提・未対応構文は明示し、テスト済みと証明済みを混同しない。\n- 社内・顧客固有のコード、識別子、観測値、パス、診断は本 repo に持ち込まない。中立的な fixture / OSS / redacted 集計で検証する。\n- AI Agent が独立して実装・検証できるよう、受入条件を回帰テスト・証明・実行結果で示す。",
+      "body_sha256": "e74d5407a313a263d474c9a8f59b275e91c035f2a921a0cef5322e4d72424eec",
+      "created_at": "2026-12-08T13:21:26Z",
+      "updated_at": "2026-12-09T04:52:57Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/1",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/1",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZggEg@2026-12-09T04:52:57Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZggEg",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 2,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][CI-02] Ruby バージョン行列と RBS/Bundler の互換性を再現可能にする",
+      "body": "## 背景・現状\n直近 CI の Ruby 3.2 は RBS インストールに失敗。対応 Ruby/RBS バージョンを明示し、実行環境の差をテストの偽失敗と区別する。\n\n## 対象 / 参考\nGitHub Actions run 48059416208; Gemfile.lock; Ruby importer\n\n## 受入条件 (Definition of Done)\n- [ ] Ruby 3.2–4.x のサポート範囲を明示し、互換 RBS/Prism/Bundler を固定する（非対応版は明記）。\n- [ ] clean checkout から各対応版で依存解決と importer テストが通る。\n- [ ] lockfile の意図しない変更がないことを検査する。\n\n## 依存\nなし\n\n## 共通方針\n- 基準: main `45e996679dcb5f50208e7da846dc5b16c8482baf` (2026-12-08)。着手時に最新 main を再確認する。\n- 実装工数を理由に保証範囲を縮めない。ただし決定不能性・未証明の前提・未対応構文は明示し、テスト済みと証明済みを混同しない。\n- 社内・顧客固有のコード、識別子、観測値、パス、診断は本 repo に持ち込まない。中立的な fixture / OSS / redacted 集計で検証する。\n- AI Agent が独立して実装・検証できるよう、受入条件を回帰テスト・証明・実行結果で示す。",
+      "body_sha256": "e9f696a076eb16276ead8147ac43a385b9ced0a48c5809f4bdddf301a9f5ef13",
+      "created_at": "2026-12-08T13:21:28Z",
+      "updated_at": "2026-12-08T18:38:01Z",
+      "closed_at": "2026-12-08T18:38:01Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/2",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/2",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZgifg@2026-12-08T18:38:01Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZgifg",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 3,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P0][CI-03] RubyCore の BootedHeap 生成・snapshot 検証を clean checkout で修復する",
+      "body": "## 背景・現状\n直近 CI の Ruby 4.0.10 は `RubyCore.Generated.BootedHeap` が見つからず bridge の build が失敗。ローカル生成物への暗黙依存をなくす。\n\n## 対象 / 参考\nscripts/build_ruby_lean_bridge.sh; scripts/verify_ruby_lean_snapshot.py; vendor/ruby-lean\n\n## 受入条件 (Definition of Done)\n- [ ] pinned snapshot から必要な生成物を正しい順序で生成・検証する。\n- [ ] 生成物の digest / generator version を固定し、欠損・改変時は fail closed。\n- [ ] cache なしの hosted CI で build・bridge differential・公理監査が通る。\n\n## 依存\nなし\n\n## 共通方針\n- 基準: main `45e996679dcb5f50208e7da846dc5b16c8482baf` (2026-12-08)。着手時に最新 main を再確認する。\n- 実装工数を理由に保証範囲を縮めない。ただし決定不能性・未証明の前提・未対応構文は明示し、テスト済みと証明済みを混同しない。\n- 社内・顧客固有のコード、識別子、観測値、パス、診断は本 repo に持ち込まない。中立的な fixture / OSS / redacted 集計で検証する。\n- AI Agent が独立して実装・検証できるよう、受入条件を回帰テスト・証明・実行結果で示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[resolution.json](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/rails_formal/assurance/resolution.json) の#3はpartially_resolved、C3=not_run。既存のhosted run記録はcache.mode=not_recordedで、キャッシュなしの成功を立証していない。[最新mainのCI](https://github.com/stockedge/lean-ruby-transpiler/actions/runs/48525781714) もfailure（詳細ログ取得不可）。\n\n### 個別追加条件\n- [ ] 3.R1 pinned RubyCore/ruby-lean snapshot、generator版、依存/toolchain/生成順序・BootedHeap等必須生成物の期待digestを固定し、生成物の存在する開発環境に暗黙依存しない生成スクリプトにする。\n- [ ] 3.R2 clean checkoutの生成前に対象キャッシュ・生成物・ビルド成果物を除去し、該当キャッシュrestoreを明示的に無効化したhosted CIジョブを実装する。既存キャッシュなしを設定・ログ・manifestのcache.mode/restore結果で証明し、not_recordedをcacheなしとして扱わない。\n- [ ] 3.R3 同じジョブまたは同一commit・同一生成物digestに束縛された必須ジョブで、pinned snapshot検証、BootedHeap生成、Lean build、Ruby bridge differential、依存公理監査を実際に実行し、全必須検査の成功・skip 0・exit 0を確認する。\n- [ ] 3.R4 負例：snapshot改変・digest不一致・generator版変更・生成物欠損/改変・生成順序崩れ・キャッシュrestoreあり/不明・bridge/公理監査失敗・skip。fail closedまたは再生成と再検証を行い、成功と誤判定しない。\n- [ ] 3.R5 統合対象commitのキャッシュなしhosted成功run URL、ジョブ/ステップログ、キャッシュ無効化証拠、生成物digest、bridge differential・公理監査結果を保存し、#3 C3をnot_runからtestedにする。billing/runner障害等でhosted実行できない間はOpen維持し、ローカル成功で代用しない。\n\n### 共通再Closeゲート（必須）\n- [ ] 3.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 3.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 3.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 3.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。",
+      "body_sha256": "42c99f89012f2a568f74d327124084f4feae687655f3e0f90295172aa9dae977",
+      "created_at": "2026-12-08T13:21:30Z",
+      "updated_at": "2026-12-10T11:08:45Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/3",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/3",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZgkrw@2026-12-10T11:08:45Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZgkrw",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 4,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][CI-04] Actions cache と Lean/Veil のセットアップを修復する",
+      "body": "## 背景・現状\n直近 CI は廃止された actions/cache と elan アーカイブ展開エラーで失敗している。Lean 4.36 と Quint embedding 側の toolchain の境界を明示する。\n\n## 対象 / 参考\nGitHub Actions run 48059416208; VEIL_VALIDATION_STATUS.md; tools/quint/package-lock.json\n\n## 受入条件 (Definition of Done)\n- [ ] deprecated action をサポート済みの固定バージョンに置換する。\n- [ ] elan/Veil の取得・展開・digest 検査を再現可能にする。\n- [ ] 別 toolchain 間の成果物混用を防ぐ cache key を追加する。\n- [ ] rails-formal-end-to-end / veil-rails-proof が hosted CI で通る。\n\n## 依存\nなし\n\n## 共通方針\n- 基準: main `45e996679dcb5f50208e7da846dc5b16c8482baf` (2026-12-08)。着手時に最新 main を再確認する。\n- 実装工数を理由に保証範囲を縮めない。ただし決定不能性・未証明の前提・未対応構文は明示し、テスト済みと証明済みを混同しない。\n- 社内・顧客固有のコード、識別子、観測値、パス、診断は本 repo に持ち込まない。中立的な fixture / OSS / redacted 集計で検証する。\n- AI Agent が独立して実装・検証できるよう、受入条件を回帰テスト・証明・実行結果で示す。",
+      "body_sha256": "99d946381874ee75c9824a39c72124a37e913f69c42bb0533c3f2a81e9034ac8",
+      "created_at": "2026-12-08T13:21:32Z",
+      "updated_at": "2026-12-09T00:29:55Z",
+      "closed_at": "2026-12-09T00:29:55Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/4",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/4",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZgnBQ@2026-12-09T00:29:55Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZgnBQ",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 5,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P0][CI-05] 全検証を clean checkout で再実行する統合ゲートを確立する",
+      "body": "## 背景・現状\n部分テスト成功とリリース可能な全体成功を区別する。ローカルと hosted CI の同じ保証範囲を機械可読にする。\n\n## 対象 / 参考\nscripts/verify_all.sh; scripts/run_rails_formal.sh; RAILS_FORMAL_REMAINING_WORK.md\n\n## 受入条件 (Definition of Done)\n- [ ] 必須ジョブの成功、実行対象、skip、timeout、toolchain、commit/hash を manifest に記録。\n- [ ] clean checkout / cache miss と cache hit の双方で成功し、誤った cache 再利用の負例を持つ。\n- [ ] 証明・Quint・RubyCore・Rails replay・PBT・publish-safety を集約し、失敗時に診断 artifact を残す。\n- [ ] 未検証を成功に集約しない。\n\n## 依存\nCI-01, CI-02, CI-03, CI-04\n\n## 共通方針\n- 基準: main `45e996679dcb5f50208e7da846dc5b16c8482baf` (2026-12-08)。着手時に最新 main を再確認する。\n- 実装工数を理由に保証範囲を縮めない。ただし決定不能性・未証明の前提・未対応構文は明示し、テスト済みと証明済みを混同しない。\n- 社内・顧客固有のコード、識別子、観測値、パス、診断は本 repo に持ち込まない。中立的な fixture / OSS / redacted 集計で検証する。\n- AI Agent が独立して実装・検証できるよう、受入条件を回帰テスト・証明・実行結果で示す。",
+      "body_sha256": "fc9e7473ee51ba1705a3d1d138de7f7e8ed12e2287abb392efd266ecb4b3a7fa",
+      "created_at": "2026-12-08T13:21:34Z",
+      "updated_at": "2026-12-09T04:53:00Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/5",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/5",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZgpVA@2026-12-09T04:53:00Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZgpVA",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 6,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][SEM-01] 型付き Policy Expression IR と Lean の正準意味論を確立する",
+      "body": "## 背景・現状\n現在は Ruby/Lean/Quint/SMT の個別評価器に依存し、集合等価性・重複・nil・型エラー等に境界がある。独立検査を残しつつ、共通の形式意味論を基準にする。\n\n## 対象 / 参考\nRails/PolicyExpression.lean; lib/rails_formal/policy_expression.rb; policy_expression_lean_semantics.rb\n\n## 受入条件 (Definition of Done)\n- [ ] 型付き AST、値・集合の外延的等価性、重複なし表現、Option/nil、短絡、エラーを形式定義する。\n- [ ] well-typed expression が許容環境で正常評価できる条件を定理化する。\n- [ ] `none = none` を正常な Bool の等価性と区別する。\n- [ ] 集合順序・重複・空集合・型違い・未束縛・短絡の負例を各バックエンドで検査する。\n\n## 依存\nCI-01\n\n## 共通方針\n- 基準: main `45e996679dcb5f50208e7da846dc5b16c8482baf` (2026-12-08)。着手時に最新 main を再確認する。\n- 実装工数を理由に保証範囲を縮めない。ただし決定不能性・未証明の前提・未対応構文は明示し、テスト済みと証明済みを混同しない。\n- 社内・顧客固有のコード、識別子、観測値、パス、診断は本 repo に持ち込まない。中立的な fixture / OSS / redacted 集計で検証する。\n- AI Agent が独立して実装・検証できるよう、受入条件を回帰テスト・証明・実行結果で示す。",
+      "body_sha256": "44c1890685ebbd95572d447fc8c79cd7bf98b7613ce874e1be9626ca13c360e1",
+      "created_at": "2026-12-08T13:21:36Z",
+      "updated_at": "2026-12-10T08:13:52Z",
+      "closed_at": "2026-12-10T08:13:52Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/6",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/6",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZgsBg@2026-12-10T08:13:52Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZgsBg",
+      "author": "stockedge",
+      "comments": 5
+    },
+    {
+      "number": 7,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P0][SEM-02] Policy IR から Ruby・Quint・SMT への変換を証明・translation validation する",
+      "body": "## 背景・現状\n手書き Lean 評価器と他の実行系の一致は有限データの差分検査に留まる。対応構文について変換の意味保存を証明するか、個別変換を証明書付きで検証する。\n\n## 対象 / 参考\nRails/PolicyExpression.lean; lib/rails_formal/policy_expression_distinguisher.rb; tools/policy_observations_to_quint.rb\n\n## 受入条件 (Definition of Done)\n- [ ] parser/serializer/SMT encoding の対象文法と値対応を定義。\n- [ ] Lean で対応 AST の評価保存・型安全を証明し、実際の生成 AST と結び付ける。\n- [ ] SMT SAT witness を正準評価器で再検査し、UNSAT の適用範囲・信頼基盤を明示（証明書が取得可能なら検査）。\n- [ ] Ruby/Quint/Lean/SMT の差分テスト、エラー時の fail-closed、改変された生成物を拒否する負例を CI に追加。\n\n## 依存\nSEM-01, CI-01\n\n## 共通方針\n- 基準: main `45e996679dcb5f50208e7da846dc5b16c8482baf` (2026-12-08)。着手時に最新 main を再確認する。\n- 実装工数を理由に保証範囲を縮めない。ただし決定不能性・未証明の前提・未対応構文は明示し、テスト済みと証明済みを混同しない。\n- 社内・顧客固有のコード、識別子、観測値、パス、診断は本 repo に持ち込まない。中立的な fixture / OSS / redacted 集計で検証する。\n- AI Agent が独立して実装・検証できるよう、受入条件を回帰テスト・証明・実行結果で示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[resolution.json](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/rails_formal/assurance/resolution.json) の#7は生成ASTの評価保存の証拠にeval_type_soundを使用するが、型健全性だけではserializer/生成ASTの意味保存を導けない。[backend実行記録](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/rails_formal/assurance/runs/local/policy_expression_backends.json) には4 skipsがある。関連#67/#53。\n\n### 個別追加条件\n- [ ] 7.R1 対象文法・各値型・集合の外延的等価性・空集合・短絡・異常/未束縛・整数/文字列の意味と各backendの対応を明示する。対応外はunsupported、未実行はincomplete。\n- [ ] 7.R2 正準Policy IRと各対応target ASTの意味論・変換関数をLeanで定義し、型保存と、well-typedかつ許容環境での評価保存を別々に証明する。実際に生成したtarget ASTを読み戻し、証明対象への構造一致または検証済み変換対応を確認する。serializer→実ランタイム間の未証明部分はtranslation validationと明記し、型健全性だけを評価保存の証明にしない。\n- [ ] 7.R3 実Ruby/Quint/Lean/Z3を同一入力・同一生成artifactで実行し、正準評価結果・型/正常異常の区分を独立照合。実SMT SAT witnessを正準評価器で再検証し、UNSATの理論・ドメイン・仮定・信頼境界を保存、取得可能な証明書は検査する。有限行差分検査を普遍証明にしない。\n- [ ] 7.R4 負例：型を維持した演算子反転・引数入替・文字列escape変更・set重複/順序・境界値・短絡/未束縛・別ASTの証明・生成後改変・実backend不在/skip。実生成物の実行で差分witnessまたは未完了を得る。\n- [ ] 7.R5 CIに全対応backendの実行・Lean定理型/公理監査・生成物binding・負例を追加。対象scopeごとの有効行数/失敗/未実行を保存し、必須backendが全て実行された正例を示す。\n\n### 共通再Closeゲート（必須）\n- [ ] 7.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 7.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 7.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 7.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。12/10の個別条件 7.R1–R5 と共通ゲート 7.G1–G4 は引き続き必須（再掲しない）。現在の保証台帳には元4条件のみ登録され、追加9条件の合否・証拠が未登録のため、以前の resolved 判定は再Closeの根拠にならない。\n\n**未解消の具体的反例（静的監査）**: `resolution.json` E7-2 は `eval_type_sound`、E7-3 は 36 runs / 216 assertions / 4 skips のまま。型が保存されても、例えば `x > 0` を `x >= 0` に変換すると x=0 で真偽が異なる。\n\n**既存条件に対応する再現・検証指示**: 7.R2/R4/R5 の判定を上記の具体的な x=0 mutant と必須backend skipで再実行し、型健全性だけの証拠および未実行結果を拒否する。 旧実装の反例と修正後の正負例を実行し、該当条件IDへ結び付けること。\n\n### 追加の受入条件（既存条件と重複しない同期ゲート）\n- [ ] 7.S1 #84 の同期・Close eligibility を本Issueに適用し、元4条件と既存R/Gおよび本S1を含む最新要求集合のID・本文hash・判定・証拠が一致することを機械確認する。旧catalogの4条件だけがresolvedでもClose不可。#84で定義した共通機構を利用し、本Issueで重複実装しない。\n\n関連: #52, #84。静的監査時点で反例の独立実行は未実施。既存条件を削除・緩和しない。",
+      "body_sha256": "3d7236fcc1314c18ee0c55c658784b75b234db7ee07df82fe2234fb8de5f0967",
+      "created_at": "2026-12-08T13:21:38Z",
+      "updated_at": "2026-12-11T02:29:38Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/7",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/7",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZguiw@2026-12-11T02:29:38Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZguiw",
+      "author": "stockedge",
+      "comments": 5
+    },
+    {
+      "number": 8,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][COMP-01] Ruby→Lean の純粋サブセットを端から端まで意味保存的にする",
+      "body": "## 背景・現状\n既存 importer と RubyCore bridge の証明範囲を接続する。\n\n## 対象 / 参考\nLeanRuby/RubyImport; RubyLeanBridge; FORMAL_BOUNDARIES.json\n\n## 受入条件\n- [ ] Prism/RBSの受理ASTから型付きCoreへの対応を証明または個別検証する。\n- [ ] 変数、分岐、呼出し、整数・文字列・集合を含む明示subsetで成功・エラー・停止条件を記述する。\n- [ ] CRubyとの対応は証明区間と差分検査区間を区別する。\n- [ ] 未対応構文・型・動的dispatchを拒否する負例を追加する。\n\n## 依存\n#3, #6\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "d1fd3228706a276c9ce55dd43df6dfd1c5319fd7f3da407d54d30203bf4994d8",
+      "created_at": "2026-12-08T13:22:46Z",
+      "updated_at": "2026-12-08T18:38:10Z",
+      "closed_at": "2026-12-08T18:38:10Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/8",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/8",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZiHAQ@2026-12-08T18:38:10Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZiHAQ",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 9,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][COMP-02] Lean→Ruby のコンパイラ証明を frontend・emitter まで接続する",
+      "body": "## 背景・現状\nCore→Ruby ASTの成功方向の証明だけでは実際の生成Rubyまで保証しない。\n\n## 対象 / 参考\nLeanRuby/Frontend; LeanRuby/CoreToRuby; LeanRuby/Emit; README.md\n\n## 受入条件\n- [ ] LCNF→Coreの受理条件と意味保存を定義する。\n- [ ] RubyAST→生成ソースの構造・評価対応を証明またはtranslation validationする。\n- [ ] 型消去、Nat/Int、名前衝突、再帰、例外・資源制限の境界を明示する。\n- [ ] 生成Rubyの実行との独立差分検査と改変拒否をCIに組み込む。\n\n## 依存\n#3, #6\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "acf4946359bcfe2e98264ea1c37209340604e8b010b6922bd5234cfe0783071b",
+      "created_at": "2026-12-08T13:22:47Z",
+      "updated_at": "2026-12-10T08:13:51Z",
+      "closed_at": "2026-12-10T08:13:51Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/9",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/9",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZiJAw@2026-12-10T08:13:51Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZiJAw",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 10,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][COMP-03] 双方向変換の round-trip と refinement 型境界を検証する",
+      "body": "## 背景・現状\n双方向変換が同一構文を復元する必要はないが、観測意味の保存と証明消去後の前提維持が必要。\n\n## 対象 / 参考\nLeanRuby/RubyImport; LeanRuby/Emit/lean_runtime.rb; LeanRuby/CoreToRuby/Proofs.lean\n\n## 受入条件\n- [ ] 共通subsetの往復変換で観測等価性を定義・証明する。\n- [ ] Prop/Fin/Subtype等の消去される制約を境界検査または明示契約で保持する。\n- [ ] 入力外・失敗・資源上限・型違反を区別する。\n- [ ] 往復PBTと証明を同一fixtureに適用する。\n\n## 依存\nCOMP-01, COMP-02\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[resolution.json](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/rails_formal/assurance/resolution.json) は#10の往復証明に片方向のcompile_observationalを使用し、[frontend_emitter_validation.rb L511–557](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/frontend_emitter_validation.rb#L511-L557) は有限vector照合とproof_checkを別々に返す。往復全体の定理ではない。\n\n### 個別追加条件\n- [ ] 10.R1 Ruby→Lean→RubyとLean→Ruby→Leanの共通subset、許容入力・観測（戻り値/例外/順序付きeffect/停止性または資源境界）を定義し、観測等価性の往復命題をLeanで明示する。証明可能区間・実ランタイムの信頼仮定を区別する。\n- [ ] 10.R2 両方向の変換意味保存定理を合成し、往復の開始AST・中間AST・終了AST・生成ソースdigestに結びつく条件付き観測等価性定理をkernelで検証する。片方向定理名確認・単なるhash・有限PBTだけでは往復証明を満たさない。未証明区間が必須ならOpen維持。\n- [ ] 10.R3 Prop/Fin/Subtype等の消去制約を、具体的に型・値・入力境界・承認契約/検証付きwrapperへ対応づける。未登録制約・境界外値は拒否し、例外・型違反・未対応・timeout/資源超過を区別。\n- [ ] 10.R4 負例：往復片側の演算子/引数変更、異なるAST/定理の流用、proof_check失敗/skipでもvalidated、消去制約違反、Nat負値、Fin上限超過、name collision。対応する回帰テストで拒否/差分を確認。\n- [ ] 10.R5 中立fixture（算術、分岐、リスト/Option、消去制約の例）で両方向の実変換・実行PBTと対応する往復定理を同一artifact群に結合し、seed/入力/実測/定理型を保存する。\n\n### 共通再Closeゲート（必須）\n- [ ] 10.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 10.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 10.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 10.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。12/10の個別条件 10.R1–R5 と共通ゲート 10.G1–G4 は引き続き必須（再掲しない）。現在の保証台帳には元4条件のみ登録され、追加9条件の合否・証拠が未登録のため、以前の resolved 判定は再Closeの根拠にならない。\n\n**未解消の具体的反例（静的監査）**: `resolution.json` E10-1 は `compile_observational`（片方向）、`frontend_emitter_validation.rb` L511–554 は有限vectorとproof_checkを別々に記録する。片側で `x+1` を `x+2` に変えると x=0 で往復の値が異なる。\n\n**既存条件に対応する再現・検証指示**: 10.R2/R4/R5 に対して、片方向定理を流用した証拠と往復片側の具体的 mutant を実際に拒否するログを提示する。 旧実装の反例と修正後の正負例を実行し、該当条件IDへ結び付けること。\n\n### 追加の受入条件（既存条件と重複しない同期ゲート）\n- [ ] 10.S1 #84 の同期・Close eligibility を本Issueに適用し、元4条件と既存R/Gおよび本S1を含む最新要求集合のID・本文hash・判定・証拠が一致することを機械確認する。旧catalogの4条件だけがresolvedでもClose不可。#84で定義した共通機構を利用し、本Issueで重複実装しない。\n\n関連: #52, #84。静的監査時点で反例の独立実行は未実施。既存条件を削除・緩和しない。",
+      "body_sha256": "e43fe853608a56f450aa4fb0d97f5fe9f71e4db52e49248bf8c043dbd751fa46",
+      "created_at": "2026-12-08T13:22:49Z",
+      "updated_at": "2026-12-11T02:29:40Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/10",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/10",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZiLew@2026-12-11T02:29:40Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZiLew",
+      "author": "stockedge",
+      "comments": 5
+    },
+    {
+      "number": 11,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][COMP-04] RubyCore の対応範囲を体系的に拡張し独立意味論を監査する",
+      "body": "## 背景・現状\n動的RubyのCESK実行は広がっているが任意のRuby構文やMRIとの一致は未証明。\n\n## 対象 / 参考\nvendor/ruby-lean; RubyLeanBridge; scripts/rubycore_coverage.sh\n\n## 受入条件\n- [ ] 対応機能を文法・実行意味・証明・実測の4軸でinventory化する。\n- [ ] 動的dispatch、block、keyword、例外、可変状態、継承等を機能単位で拡張する。\n- [ ] 各機能に正負fixtureとCRuby差分検査を追加する。\n- [ ] 未対応や実行資源制約をfail closedとし、網羅率の分母を明示する。\n\n## 依存\nCOMP-01, #3\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "5eed881db65baa56aa750037291d4b16e3506d4f8d6a8542a0cb9445a9921ab9",
+      "created_at": "2026-12-08T13:22:51Z",
+      "updated_at": "2026-12-10T13:38:35Z",
+      "closed_at": "2026-12-10T13:38:22Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/11",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/11",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZiN0g@2026-12-10T13:38:35Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZiN0g",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 12,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][EVD-01] RSpec/Minitest の抽出と Matcher の意味保存を検証する",
+      "body": "## 背景・現状\n既存の限定シナリオDSL・Matcherモデルから実際のテスト構造へ接続する。\n\n## 対象 / 参考\nRails/RSpecMatcherSemantics.lean; Rails/ScenarioIR.lean; tools/rspec_to_quint.rb; lib/rails_formal/evidence.rb\n\n## 受入条件\n- [ ] eq/change/from/to/by/raise_error等の前後状態・評価順・例外を形式化する。\n- [ ] let/before/shared examples/custom matcher/mockを対応・非対応に分類する。\n- [ ] 期待値と実測を独立抽出し、失敗テストでも期待値を保持する。\n- [ ] 対象subsetの抽出AST→IR→Quint検証条件の証明または個別検証と負例を追加する。\n\n## 依存\n#6, #7\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "2226d75f9d746b69151ed37dbecca0f7aebd79b06931ebbe0f18629a77902463",
+      "created_at": "2026-12-08T13:22:53Z",
+      "updated_at": "2026-12-10T08:13:51Z",
+      "closed_at": "2026-12-10T08:13:51Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/12",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/12",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZiP_w@2026-12-10T08:13:51Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZiP_w",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 13,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][EVD-02] 証拠IRの coverage・provenance・スキーマ検証を完全化する",
+      "body": "## 背景・現状\n既存Evidence IRはソース保存と意味解釈が混在し、任意構文のcoverageを示さない。\n\n## 対象 / 参考\nlib/rails_formal/evidence.rb; rails_formal/schemas; RAILS_FORMAL_REMAINING_WORK.md\n\n## 受入条件\n- [ ] 抽出済み・未解釈・未走査・未対応の区分を設ける。\n- [ ] RSpec/Minitest/DB/RBS/実装/文書のsource span・commit・hash・抽出器versionを検証する。\n- [ ] 全artifactをschemaとcross-referenceで検査し、古い証拠・欠落・改変を拒否する。\n- [ ] 対象コードとアサーションの分母を報告する。\n\n## 依存\nEVD-01\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-12）\n\n監査基準 main `d2afa7880204b514a4a3b82e97cd884a63bde5bd`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[EvidenceAudit.audit_evidence / evidence_denominators](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/evidence_audit.rb#L290-L558)。現状は提出manifest/coverage/evidenceの相互整合性とsource hash/span範囲を検査するが、対象commit上の独立したsource inventory/AST assertion inventoryを分母にしていない。反例A: 1つのRSpecファイルに expect(1).to eq(1) と expect(2).to eq(3) の2件を置く。正常に抽出したbundleから2件目のtest_expectationを削除し、coverage.assertion_count/evidence_count、extraction_summary.assertions等の関連集計を1件に合わせる。元ファイルとhashは変更しない。提出bundle内の整合性だけでvalidになれば、失敗するassertionの欠落が見逃される。反例B: 対象scopeに2つのspec/実装ファイルがあるのに一方のsource・coverage・evidenceを全て省き、集計も合わせる。残ったファイルがrequired_source_classesを満たせば未走査ファイルが分母から消え得る。反例C: 存在するファイルの任意の正しい行/columnへ別のstatementを置き、source hash/commitをコピーしてevidence IDを再計算する。行番号範囲と自己計算hashだけでは、その位置のASTとstatementの対応を保証しない。反例D: repository.commitと全evidence.source.commitを同じ架空文字列に揃える。現在は一致を確認するが実Git commit/blobとの対応を確認する必要がある。\n\n### 個別追加条件\n- [ ] 13.R1 対象commit・明示されたscope/include/exclude・対象言語/ファイル種別を固定し、Git treeまたは独立したsource inventoryから対象ファイル全体の分母を生成する。提出bundle自身を分母の正本にしない。各ファイルを走査済み/未走査/未対応/失敗に分類し、missing file、scopeからの無承認除外、重複path、symlink/正規化path逸脱、commit/blob/hash不一致を検査する。\n- [ ] 13.R2 RSpec/Minitestについて独立したAST走査または別実装の検証器で、対象assertion/matcher/未対応構文の全inventoryを安定ID（commit,path,span,AST種別等）付きで生成する。抽出IRと1対1または明示された1対多対応を検証し、欠落・重複・誤帰属・未対応構文の隠蔽を拒否する。動的生成や解析不能範囲はunknown/unsupportedとして分母と区別し、完全抽出と表示しない。\n- [ ] 13.R3 source spanの範囲確認に加え、該当AST/source fragmentと抽出statement/型/期待値/実測の対応、抽出器version/設定/入力hashの真正性を再抽出または独立検証で確認する。自己計算ID/hashの一致だけで意味的正しさを認定しない。抽出済みassertion数、独立分母、未対応/未解釈/未走査数、誤抽出、実行観測の有無を個別に報告する。\n- [ ] 13.R4 反例A–Dを中立fixtureで旧実装に対して再現し、修正後はinvalid/incomplete等として、2件中1件の欠落、対象ファイル省略、偽statement、架空commitをそれぞれ検出することをassert。正常な全件抽出、部分抽出、未対応matcher、動的assertion、重複/変更source、失敗したテストの期待値保持を正負例に含める。\n- [ ] 13.R5 独立inventoryと抽出結果の照合をCIに組み込み、欠落を除去して集計値を合わせるmutation、source classやscopeの改変、span検査の無効化が失敗することを確認する。対応する静的構文範囲でcoverageの完全性（各inventory要素が必ず追跡される）を型付き仕様/Lean等で定義し、実装との対応を独立検査する。#12/#14/#41/#52/#84との証拠語彙を統一する。\n\n### 共通再Closeゲート（必須）\n- [ ] 13.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 13.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 13.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 13.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 13.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "12b4c83ee8c01df310770716647f0f2b32f34ea2865a6982ff0b424bcb662722",
+      "created_at": "2026-12-08T13:22:55Z",
+      "updated_at": "2026-12-12T02:50:15Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/13",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/13",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZiSgw@2026-12-12T02:50:15Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZiSgw",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 14,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][EVD-03] 実行時観測の健全性と非干渉性を検証する",
+      "body": "## 背景・現状\nSQL traceやキャッシュ、メモ化、観測器自身の副作用によって観測が偏り得る。\n\n## 対象 / 参考\ntools/rspec_policy_observer.rb; semantic_preservation.rb\n\n## 受入条件\n- [ ] 観測前状態・実行中イベント・事後状態・期待値を分離する。\n- [ ] 各評価でキャッシュ/メモ化/DB状態を隔離し、再現性を検査する。\n- [ ] 観測有無の差分、観測失敗・不完全イベントの負例を追加する。\n- [ ] ID匿名化の等値・集合関係保存を検査し、実行結果に影響しない範囲を明示する。\n\n## 依存\nEVD-02\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "8782dbf6dd71645d03978c70b6f19686969a7c833fcb89630257baf998a19521",
+      "created_at": "2026-12-08T13:22:57Z",
+      "updated_at": "2026-12-10T11:26:59Z",
+      "closed_at": "2026-12-10T11:26:59Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/14",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/14",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZiVyw@2026-12-10T11:26:59Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZiVyw",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 15,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][REF-01] Effect IR への Rails 操作 lowering と実行意味を接続する",
+      "body": "## 背景・現状\n明示Effect呼び出しの限定証明を、実際のService/Model/Controller呼び出しへ拡張する。\n\n## 対象 / 参考\nLeanRuby/Effect/IR.lean; LeanRuby/RubyImport/EffectImport.lean; Rails/EffectBridge.lean\n\n## 受入条件\n- [ ] 対象subsetの状態・例外・戻り値・順序付きeffect・fuel意味論を定義する。\n- [ ] 抽出されたRuby ASTとEffect IR間のsimulationを証明する。\n- [ ] callback/validation/association/transaction/jobの対応境界を明示する。\n- [ ] 実Railsの観測とモデルの一致を独立検査する。\n\n## 依存\nCOMP-01, EVD-02\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "f336b2fc5dc76a3d450cf29a884e216a9f491624e33fa1f22a7de255f5dca957",
+      "created_at": "2026-12-08T13:22:59Z",
+      "updated_at": "2026-12-10T11:27:01Z",
+      "closed_at": "2026-12-10T11:27:01Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/15",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/15",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZiX2Q@2026-12-10T11:27:01Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZiX2Q",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 16,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][REF-02] Active Record・SQL の関係意味論とドメイン抽象化を接続する",
+      "body": "## 背景・現状\n関係DBの抽象証明は存在するが、実際のクエリ・ORM loweringとの一般対応は未証明。\n\n## 対象 / 参考\nRails/RelationalSqlRefinement.lean; Rails/ImportedLeaveSqlEffects.lean\n\n## 受入条件\n- [ ] SELECT/filter/join/exists/count/NULL/PK/FK/uniqueの対象subsetを定義する。\n- [ ] Active Record queryを事前状態上の関係述語にlowerし、結果の対応を証明する。\n- [ ] DBバリデーションと強制制約を分離する。\n- [ ] PostgreSQL/SQLiteの実測差分と未対応SQLの拒否を追加する。\n\n## 依存\nREF-01, #6\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "92f3237168164d5f40fce9a5611fe5506e72b1a393318d335895e03377d202f9",
+      "created_at": "2026-12-08T13:23:01Z",
+      "updated_at": "2026-12-10T13:38:33Z",
+      "closed_at": "2026-12-10T13:38:35Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/16",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/16",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZianw@2026-12-10T13:38:33Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZianw",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 17,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P2][REF-03] 例外・トランザクション・部分コミットの意味保存を検証する",
+      "body": "## 背景・現状\n逐次の成功実行だけではrollbackや握りつぶされた例外の安全性を保証しない。\n\n## 対象 / 参考\nLeanRuby/Effect/Transaction.lean; Rails/RelationalSqlRefinement.lean; Rails/TraceRefinement.lean\n\n## 受入条件\n- [ ] commit/rollback/savepoint/例外捕捉/after_commitを対象subsetで形式化する。\n- [ ] 複数ステージ同期で途中失敗・retry・部分commitをQuintモデル化する中立fixtureを作る。\n- [ ] 状態と副作用のsimulationを証明し、失敗注入による実DB再生を検査する。\n- [ ] 成功・失敗・部分成功・結果不明の分類を保持する。\n\n## 依存\nREF-01, REF-02\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "69259cc4e42e0ca24ebbb892b641961aef76823585f672abe611fd322d77e759",
+      "created_at": "2026-12-08T13:23:03Z",
+      "updated_at": "2026-12-10T13:38:35Z",
+      "closed_at": "2026-12-10T13:38:35Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/17",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/17",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZidRQ@2026-12-10T13:38:35Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZidRQ",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 18,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P2][REF-04] 並行処理・DB分離レベル・ロックの refinement を拡張する",
+      "body": "## 背景・現状\n既存の2-worker抽象ロック証明はDBMSの実際の並行挙動を直接保証しない。\n\n## 対象 / 参考\nRails/RelationalSqlRefinement.lean; counterexample fixtures\n\n## 受入条件\n- [ ] 対象分離レベルと競合schedule・row lock・unique違反・deadlock/retryの意味論を定義する。\n- [ ] 順次仕様へのrefinementまたは反例を証明する。\n- [ ] 実PostgreSQL等で制御された並行テストを再生する。\n- [ ] SQLiteの結果から他DBの保証を推論しない。\n\n## 依存\nREF-02, REF-03\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "8cba27c0cee15cfafceae84140901e232da109486d8c84015f9b95615d65fcff",
+      "created_at": "2026-12-08T13:23:05Z",
+      "updated_at": "2026-12-10T13:38:33Z",
+      "closed_at": "2026-12-10T13:38:35Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/18",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/18",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZifkw@2026-12-10T13:38:33Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZifkw",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 19,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P2][REF-05] Rails→Quint の抽象化を property 単位で証明する",
+      "body": "## 背景・現状\nモデル間の部分証明を、対象Railsコード・依存契約・Quint生成物の一貫した保証鎖へ接続する。\n\n## 対象 / 参考\nRails/LeaveApprovalRefinement.lean; Rails/AbstractionContract.lean; QUINT_TRANSLATION_PROOF_SCOPE.md\n\n## 受入条件\n- [ ] 初期状態、弱いforward simulation、観測・安全性保存を明示する。\n- [ ] 生成AST、抽象化写像、実装hash、契約を証明対象へ束縛する。\n- [ ] 未対応遷移・仮定違反・抽象化で失う情報をレポートする。\n- [ ] 少なくとも一つの限定業務フローで端から端の条件付き定理を構成する。\n\n## 依存\nREF-01, REF-02, EVD-01, #7\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "ab8c7700db8db4fc06496b7f12a39125264f603c308485fd5715f9ed4fcf5865",
+      "created_at": "2026-12-08T13:23:07Z",
+      "updated_at": "2026-12-10T06:47:17Z",
+      "closed_at": "2026-12-10T06:47:17Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/19",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/19",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZiiRg@2026-12-10T06:47:17Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZiiRg",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 20,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][DEP-01] Gem・外部APIの契約レジストリと effect frame を一般化",
+      "body": "## 背景・現状\n現行CEGARはpure-return-onlyの承認例に限定される。\n\n## 対象 / 参考\nRails/GemContract.lean; Rails/AbstractionContract.lean; semantic_preservation.rb\n\n## 受入条件\n- [ ] Gemfile.lock/ネイティブ呼出し/FFIを追跡し契約とバージョンを結合する。\n- [ ] 正常・例外・副作用・非決定性・コールバックを契約化する。\n- [ ] 不明な依存は保守的抽象化または明示的unsupportedとする。\n- [ ] 契約テストと依存更新時の再検証を実装する。\n\n## 依存\n#15, #19\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "4f441584f55bd170d64d6f30a158393acdc86fd2a0e8c91a07b5ac46b0a549de",
+      "created_at": "2026-12-08T13:24:13Z",
+      "updated_at": "2026-12-10T08:14:04Z",
+      "closed_at": "2026-12-10T08:14:04Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/20",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/20",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZj4Jg@2026-12-10T08:14:04Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZj4Jg",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 21,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P2][DEP-02] C/Rust製Gemの契約を言語固有の形式検証器と接続",
+      "body": "## 背景・現状\n内部実装の全変換を必須にせず、依存契約を証明する。\n\n## 対象 / 参考\nRails/GemContract.lean; dependency-contract.schema.json\n\n## 受入条件\n- [ ] CはCBMC/Frama-C等、RustはKani/Verus等から検証成果を取得する。\n- [ ] FFIの型・値・エラー・メモリ・副作用境界を明示する。\n- [ ] 証明書検査可能な場合は検査し、それ以外は外部検証器への信頼を記録する。\n- [ ] 各言語の中立fixtureで契約成立/違反を検証する。\n\n## 依存\nDEP-01\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[dependency_registry_test.rb L151–180](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/test/dependency_registry_test.rb#L151-L180) はsynthetic fixtureのフラグ、version、tool_run等を変更し既存証明書hashを付けるとS4になることを期待する。実CBMC/Kaniの正例が存在しても、実行しないfixtureが外部検証済み扱いされることは元条件の「検証成果の取得・証明書検査」に反する。#60と共同修正。反例: native_auth_verification.jsonの合成ログをそのまま保持し、synthetic=false、execution_kind=executed、argv=[\"kani\",\"proof.rs\"]、exit=0、整合するhash/trustを自己申告する。\n\n### 個別追加条件\n- [ ] 21.R1 C/Rustの各中立fixtureについて実CBMC/Kani等を信頼済みrunnerで実行し、対象source/build flags/依存版/FFI操作・契約/検証命題/harness/検査範囲/ツール版/argv/実行ID/入力出力digestを署名付きattestationまたは独立検証可能な証明書で束縛する。実行証拠のないfixtureをS4へ昇格しない。\n- [ ] 21.R2 検証器が確認したassertion/propertyとFFI契約の意味的対応を検査する。メモリ所有権・型/値・例外・副作用・callback・境界条件のうち未検査は明記し、契約全体をprovedにしない。外部ツールへの信頼をLean kernel checkedから区別する。\n- [ ] 21.R3 反例の合成ログ昇格を拒否する回帰テストを追加し、旧S4期待テストを修正する。別命題/別操作/別版への証拠再利用、hash一致だけの無関係ログ、署名欠損/改変、失敗/unknown/timeout、証明範囲外を負例化する。\n- [ ] 21.R4 CとRustそれぞれで契約成立・意図的契約違反の実行正負例を保存し、失敗した証明を成功にしない。証明書の独立検査が不可能な検証器については信頼境界を明示し、真正性が確認できない場合は下位保証へ降格する。\n- [ ] 21.R5 #60と同じ証拠検証器を利用し、両Issueの元条件と追加条件を別々に評価する。署名だけで意味的対応を保証したとみなさず、実行ログと対象命題の照合を無効にするmutationを検出する。\n\n### 共通再Closeゲート（必須）\n- [ ] 21.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 21.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 21.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 21.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 21.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "f0186207e68d2fa6e5e33c76b1e9e6ad20de02f695f7110eb6633b9c812bafe2",
+      "created_at": "2026-12-08T13:24:15Z",
+      "updated_at": "2026-12-12T09:11:26Z",
+      "closed_at": "2026-12-12T09:11:26Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/21",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/21",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZj63A@2026-12-12T09:11:26Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZj63A",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 22,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P0][SYN-01] 業務述語を事前状態の意味で定義する Domain Semantic Layer",
+      "body": "## 背景・現状\n特徴量の名前による階層分類だけでは実行痕跡・目的変数漏洩を排除できない。\n\n## 対象 / 参考\npolicy_feature_tier.rb; policy_expression_atom_proposer.rb; policy_intervention_catalog.rb\n\n## 受入条件\n- [ ] 業務概念・型・関連・由来・評価時点を明示した語彙を導入する。\n- [ ] SQL実行痕跡を事前状態から評価できる関係述語へ変換し、変換不能は診断専用とする。\n- [ ] 意味不明なID定数・判定後の特徴量を仕様候補から既定で除外する。\n- [ ] 業務規則/代理/偶然一致を独立ラベルで評価する。\n\n## 依存\n#6, #14, #16\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-12）\n\n監査基準 main `d2afa7880204b514a4a3b82e97cd884a63bde5bd`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[DomainSemanticLayer.classify/filter/sql_trace_to_predicate/label_candidates](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/domain_synthesis.rb#L66-L245)。反例A: 事後状態から取得した {operation:\"select\",table:\"approvals\",columns:[\"id\"],filters:[{column:\"request_id\",operator:\"=\",value:\"request_id\"}]} にevaluation_point/observed_atを付けない。現在はpre_stateが既定となりmapped/eligible_for_synthesis=trueになり得る（[既存テスト](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/test/domain_synthesis_test.rb#L49-L62)も時点省略をmappedと期待）。承認後の行存在が承認可否を予測する目的変数リークになる。反例B: trainingとholdoutに同じ2行（admin=true→true, admin=false→false）を渡し、interventions={\"admin\"=>{used_knobs:[\"admin\"],causal_knobs:[\"admin\"]}} を実行記録なしで渡す。business_rule_candidate/promotion_allowed=trueになり得るが独立評価も介入も実証されていない。反例C: vocabularyにname/type/evaluation_pointのみ（concept/relation/provenance欠損）を与えてfilterするとvocabulary_status=invalidでもeligibleを返し得る。反例D: SQL NULL/欠損、同名カラム、複数join、未知式を文字列連結で述語化するだけでは、事前状態の同じ関係と一致する保証がない。\n\n### 個別追加条件\n- [ ] 22.R1 評価時点を明示かつ検証可能な観測provenanceで必須化する。評価時点不明、矛盾、事後状態・実行痕跡・リークを既定で診断専用/unknownにし、pre_stateへ暗黙補完しない。語彙全体と各entryの概念・型・関連・source/revision/観測ID・時点を検査し、invalid vocabularyの候補はfail closed。実行前スナップショットに存在するかを独立に確認する。\n- [ ] 22.R2 SQL→関係述語を型付きIRとして定義し、対応subsetについて同じpre-state/バインド変数/NULL三値論理・join束縛・集合/多重集合・型の意味を明示し、実DB差分またはLeanのモデルで変換の意味的対応を検査する。未対応SQL、情報欠損、非正準時点、post-decision SQL、変換不能は診断専用とする。#16の保証範囲と整合させる。\n- [ ] 22.R3 training/holdoutの独立性をsource revision、観測ID・canonical row hash、split、グループ/時点、対象データの来歴で検査する。重複・同一集合・リーク・欠損・空holdoutは独立成功に数えず、business_rule_candidateへの昇格を拒否する。ラベルの根拠と評価分母を明示する。\n- [ ] 22.R4 介入による因果支持は#25の実行証拠（変更knob、固定条件、隔離/reset、前後状態、実行結果、証拠hash、比較対象）に束縛する。自己申告のcausal_knobs/used_knobsだけではsupported/promotion_allowedにしない。観測相関、代理、偶然一致、因果候補、未識別、承認済み規範仕様を区別する。\n- [ ] 22.R5 反例A–Dを実行回帰に固定し、評価時点省略→eligible、同じtraining/holdout＋架空介入→昇格、invalid語彙→eligibleを拒否する。正常なpre-state SQL・独立holdout・実介入の正例、後付け時点、NULL/未知変数、identifier定数、相互作用、識別不能の負例を追加し、時点/独立性/介入証拠検査を無効化するmutationを検出する。\n\n### 共通再Closeゲート（必須）\n- [ ] 22.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 22.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 22.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 22.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 22.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "2412ad46e8108c13faff29e8a93ddfdcf545611837c51e509131b477ab05f316",
+      "created_at": "2026-12-08T13:24:16Z",
+      "updated_at": "2026-12-12T02:48:32Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/22",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/22",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZj9IQ@2026-12-12T02:48:32Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZj9IQ",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 23,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][SYN-02] 機械合成を意味コスト・SyGuS・仮説空間管理へ拡張",
+      "body": "## 背景・現状\n観測真偽列による代表式の選択だけでは未観測点での曖昧さが残る。\n\n## 対象 / 参考\npolicy_expression_synthesizer.rb; policy_expression_atom_synthesis.rb\n\n## 受入条件\n- [ ] 候補文法・探索予算・意味コストを明示する。\n- [ ] 観測と一致するversion spaceを記号的に管理する。\n- [ ] 異なる合成候補の存在・識別不能性をSMT/SyGuSで検査する。\n- [ ] 最小式の保証範囲と探索打切りを区別し、基準線と比較する。\n\n## 依存\nSYN-01, #7\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "977e3a3637b989b4d27d7cad264ae0c4ee3103d65b7feb57b94f42d6285f4061",
+      "created_at": "2026-12-08T13:24:18Z",
+      "updated_at": "2026-12-11T05:14:04Z",
+      "closed_at": "2026-12-11T05:13:23Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/23",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/23",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZj_bw@2026-12-11T05:14:04Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZj_bw",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 24,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][SYN-03] SMT反例探索からRails具体化・再観測まで閉ループ化",
+      "body": "## 背景・現状\n現行concretizerは対象アプリが構築した状態を判定する部分が中心。\n\n## 対象 / 参考\npolicy_witness_concretizer.rb; policy_expression_distinguisher.rb; tools/concretize_policy_witnesses.rb\n\n## 受入条件\n- [ ] FactoryBot/DB制約とwitnessを接続するアダプターを提供する。\n- [ ] 候補生成→SMT→状態構築→実行→観測追加→再合成を一括実行する。\n- [ ] 再現不能・実現不可能の証明・timeout・実反例を区別する。\n- [ ] 既知欠落以外の人工/OSS欠落を自動発見し再現テストを保存する。\n\n## 依存\n#7, #14\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "4158b04112aaf2f6397ebcf1c63527c145a59c8959a72aeefe3f3b069261d006",
+      "created_at": "2026-12-08T13:24:20Z",
+      "updated_at": "2026-12-10T11:27:06Z",
+      "closed_at": "2026-12-10T11:27:06Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/24",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/24",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZkCHw@2026-12-10T11:27:06Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZkCHw",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 25,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][SYN-04] 介入実験を自動実行し代理変数と条件相互作用を識別",
+      "body": "## 背景・現状\n計画・分析ツールはあるが、対象アプリの状態構築と実行を統合する必要がある。\n\n## 対象 / 参考\npolicy_intervention_catalog.rb; policy_intervention_plan.rb; policy_intervention_analysis.rb\n\n## 受入条件\n- [ ] 単一ノブと複数ノブの介入を制約付きで生成する。\n- [ ] 各介入でDB・キャッシュを隔離して実ポリシーを実行する。\n- [ ] 実行経路の代理条件、交互作用、識別不能な条件を報告する。\n- [ ] 未観測・無効な介入を因果効果として主張しない。\n\n## 依存\nSYN-01, SYN-03\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "010a2d5cfcf6223085eedee4cbfcba30bbde5173c96f3ed58cf97cc62f921e27",
+      "created_at": "2026-12-08T13:24:22Z",
+      "updated_at": "2026-12-10T11:27:08Z",
+      "closed_at": "2026-12-10T11:27:08Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/25",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/25",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZkE7w@2026-12-10T11:27:08Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZkE7w",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 26,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][SYN-05] ドメイン制約の証明と仮定依存グラフを実装",
+      "body": "## 背景・現状\n観測由来の整数範囲やSQL関係は実アプリで普遍的に成立するとは限らない。\n\n## 対象 / 参考\npolicy_expression_domain.rb; policy_expression_lean_semantics.rb; Rails/SpecEntailment.lean\n\n## 受入条件\n- [ ] 前提を型/DB強制/承認要件/証明/観測/LLM仮説に分類する。\n- [ ] 条件付き等価性の各仮定にprovenanceと証明状態を付ける。\n- [ ] 前提の充足可能性、循環依存、仮定の変更時の再検証を行う。\n- [ ] 観測由来の制約だけを無条件の証明へ昇格しない。\n\n## 依存\n#6, #7, SYN-01\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[domain_synthesis.rb L583–629](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/domain_synthesis.rb#L583-L629) のcontradiction_between_claims?は等しい定数の一部の対立だけを検査するため、例として x < 3 と x > 5、x = 1 と x = 2 のような矛盾を検出できない可能性がある。\n\n### 個別追加条件\n- [ ] 26.R1 型/DB強制/承認要求/証明/観測/LLM仮説を区分し、仮定を型付き制約IRとして正規化する。各仮定の由来・対象・適用範囲・承認/証明状態・依存digestを記録し、未知の形式を充足済みと扱わない。\n- [ ] 26.R2 対応する制約全体の連言について、実SMT等の充足可能性検査またはLean証明を行い、SAT/UNSAT/UNKNOWN/unsupportedを区別する。単純なペア比較だけでは不可。SATはモデルを正準評価で検査し、UNSAT時の矛盾集合/信頼境界を記録。制約変更・削除・依存変更で影響先を再検証する。\n- [ ] 26.R3 条件付き証明の仮定と検査対象制約をbindingし、循環・欠落・未検証・矛盾・観測由来の自称provedを無条件の証明へ昇格させない（#53）。充足可能性不明ならconditional/unknownを維持。\n- [ ] 26.R4 負例：x < 3 ∧ x > 5、x = 1 ∧ x = 2、複数変数の相関矛盾、3条件の組合せでのみ矛盾、循環、依存変更、型不一致、solver不在/timeout。矛盾を検出し、unknownをSATとしない。\n- [ ] 26.R5 正例：充足可能な業務制約で実solver/証明を実行し、モデル/定理・仮定閉包・変更前後の再検証結果を保存。矛盾を追加したとき保証を引き下げる。\n\n### 共通再Closeゲート（必須）\n- [ ] 26.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 26.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 26.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 26.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。12/10の個別条件 26.R1–R5 と共通ゲート 26.G1–G4 は引き続き必須（再掲しない）。現在の保証台帳には元4条件のみ登録され、追加9条件の合否・証拠が未登録のため、以前の resolved 判定は再Closeの根拠にならない。\n\n**未解消の具体的反例（静的監査）**: `domain_synthesis.rb` L615–629 は同じ定数の対立しか判定せず、x < 3 ∧ x > 5、x=1 ∧ x=2 を見落とす。E26-1 は2 skips。\n\n**既存条件に対応する再現・検証指示**: 26.R2/R4/R5 に対して上記2例の UNSAT と、対照の x>1 ∧ x<3 の SAT（整数 x=2）を実solverで確認する。 旧実装の反例と修正後の正負例を実行し、該当条件IDへ結び付けること。\n\n### 追加の受入条件（既存条件と重複しない同期ゲート）\n- [ ] 26.S1 #84 の同期・Close eligibility を本Issueに適用し、元4条件と既存R/Gおよび本S1を含む最新要求集合のID・本文hash・判定・証拠が一致することを機械確認する。旧catalogの4条件だけがresolvedでもClose不可。#84で定義した共通機構を利用し、本Issueで重複実装しない。\n\n関連: #52, #84。静的監査時点で反例の独立実行は未実施。既存条件を削除・緩和しない。",
+      "body_sha256": "becda864ca4cffb1cb4e6c08ba3ac5a9df8ddc9a5eb683a36489907fb03d2dc4",
+      "created_at": "2026-12-08T13:24:24Z",
+      "updated_at": "2026-12-11T02:29:42Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/26",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/26",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZkHRw@2026-12-11T02:29:42Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZkHRw",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 27,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][SYN-06] 事前・事後・フレーム条件と状態遷移を自動合成する",
+      "body": "## 背景・現状\n真偽値述語の合成からQuintの遷移モデルの合成に拡張する。\n\n## 対象 / 参考\nRails/ScenarioIR.lean; evidence.rb; governance.rb\n\n## 受入条件\n- [ ] 操作前後のスナップショット、結果、例外、effectをIR化する。\n- [ ] ガード、更新、非更新、非決定的遷移を合成する。\n- [ ] 既存テストの論理的包含とnon-vacuityを検査する。\n- [ ] 複数操作の中立ワークフローで未観測遷移を探索し実装で再生する。\n\n## 依存\n#12, #14, SYN-01, SYN-03\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-12）\n\n監査基準 main `d2afa7880204b514a4a3b82e97cd884a63bde5bd`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[TransitionSynthesis.guard_for / classify_update / search_unobserved](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/domain_synthesis.rb#L1626-L1850)。guard_forはobservation.operation==operationを教師ラベルにし、欠損変数にdefault_literalを埋める。反例A: 同一pre-state {admin:true,pending:true} でApprove成功の観測とView成功の観測を登録する。実装では両操作がenabledなのに、Approveの教師値がtrue/falseに分かれ、矛盾や誤ったguardになる。Viewを選んだことはApproveの拒否証拠ではない。反例B: 片方の観測でadminが未取得ならfalse等に補完され、未観測の値を業務上の事実として使用し得る。反例C: snapshot_before/afterの双方でkeyが欠落している観測を含める、または片側だけ欠損させる。欠損を実値nilとして扱うとframe/更新則に混入する。反例D: guard評価エラーの遷移はguard_enabled?のrescueでfalseとなり、search_unobservedがcomplete_over_synthesized_modelを返し得る。反例E: unobserved_transitions(limit:1)がsynthesize内固定limit:64を利用し、呼び出し側の予算を反映しない。\n\n### 個別追加条件\n- [ ] 27.R1 観測IRで選択されたoperation、enabledness（enabled/disabled/unknown）、実行結果（成功/業務拒否/異常終了/未実行）、明示的な拒否理由、入力/前後状態の観測完全性を別々に記録する。対象操作を選ばなかっただけの観測を負例にしない。複数操作同時enabledを表現し、事前条件と許可された拒否/例外を分離する。\n- [ ] 27.R2 欠損、既知nil、false、0、空集合を型付きIRで区別し、未知値をdefault_literalで補完して合成・評価・frameの根拠にしない。未観測/部分観測の更新・非更新はunknown/conditionalとして保持する。前後snapshotの型・観測範囲・同一性を検査し、矛盾した証拠は隔離/診断する。\n- [ ] 27.R3 guard/更新/frame/結果/例外/effect/非決定的outcomeを一つの正準遷移意味論で定義し、既存テストの論理包含の方向とnon-vacuityを明示する。実行済み観測の再生と明示的enabled/disabledの独立オラクルで照合し、条件が不足する場合はunknown。Lean等で観測IRと合成モデルの包含条件を形式化する。\n- [ ] 27.R4 反例A–Eを固定JSONと回帰テストにし、AでApprove/Viewが同時enabledと表現可能、B/Cで欠損が偽ラベル・偽frameにならない、Dでunsupported/incomplete、Eで指定予算が守られることをassert。明示拒否、実nil、欠損、例外、非決定的更新、複数操作、未観測遷移の正負例を含め、選択ラベルや欠損既定値を復活させるmutationを検出する。\n- [ ] 27.R5 実Railsの中立multi-operation workflowで、同じ状態から複数の操作が可能な例と拒否される例を独立実行し、生成Quint/IRとの比較、未観測候補の探索・実装replayを保存する。探索予算、到達可能性、未知guard/更新、未検査遷移、出力打切りを分離し、#22/#30/#31/#35との保証範囲を整合させる。\n\n### 共通再Closeゲート（必須）\n- [ ] 27.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 27.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 27.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 27.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 27.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "c0309ba7d37cc3b9f024de0d9edf7e44b9fe23adb431d9828d9d12a51f054779",
+      "created_at": "2026-12-08T13:24:26Z",
+      "updated_at": "2026-12-12T02:48:35Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/27",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/27",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZkJgQ@2026-12-12T02:48:35Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZkJgQ",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 28,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][SYN-07] LLM原子命題生成と機械合成の独立評価・ガバナンスを強化",
+      "body": "## 背景・現状\nLLMの生成能力は業務概念の候補に集中させ、正しさの判定から分離する。\n\n## 対象 / 参考\npolicy_expression_atom_proposer.rb; golden_set_evaluator.rb; governance.rb\n\n## 受入条件\n- [ ] 原子提案の型・意味・根拠・未検証事項を検査する。\n- [ ] 実行痕跡の代理・ID暗記・データ漏洩・prompt injectionを負例化する。\n- [ ] 独立holdout・介入データで純機械/LLM/混合を比較する。\n- [ ] 未承認候補は正本へ昇格させず、モデル・seed・予算を記録する。\n\n## 依存\nSYN-01, SYN-02, SYN-04\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[policy_expression_atom_synthesis.rb L117–163](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/policy_expression_atom_synthesis.rb#L117-L163) はholdout非nilだけでindependent=true。[test L137–155](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/test/policy_expression_atom_synthesis_test.rb#L137-L155) は訓練と同じownership_factsをholdoutに使って独立と期待する。\n\n### 個別追加条件\n- [ ] 28.R1 訓練・探索/選定・最終holdout・介入集合を分離し、生成前に固定したsplit manifest（対象entity/trace/グループ、seed、時点、由来、正規化row digest、dataset digest）を保存する。同一データ/複製/ID置換/同一trace由来等の漏洩を検出し、必要な独立単位を明記する。\n- [ ] 28.R2 同一/重複/空/出所不明holdoutや選定に利用済みの評価集合はindependent=false/incompleteとする。候補生成・prompt/チューニング・候補選定に最終holdoutのラベルを渡さず、評価時のみ読み込む。介入結果も実行と由来を結合し、supported自己申告を証拠としない。\n- [ ] 28.R3 純機械・LLMのみ・混合を同一訓練条件/評価集合・比較可能な予算で実行し、候補生成方法、モデル版/seed/予算、精度・未評価件数・proxy/介入結果を保存。独立データなしに優位性を主張しない。未承認候補は正本に昇格不可。\n- [ ] 28.R4 負例：現行のownership_facts再利用、deep copy/順序変更/ID変更での重複、同一trace分割、空holdout、評価ラベル漏洩、偽intervention supported、ID暗記・prompt injection、未承認昇格。独立判定/優位性/昇格を拒否。\n- [ ] 28.R5 正例：分離した中立学習/holdout/実介入fixtureで3手法を実行し、split検査・実測・各手法の結果を保存。holdoutにない条件は未検証とする。\n\n### 共通再Closeゲート（必須）\n- [ ] 28.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 28.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 28.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 28.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。12/10の個別条件 28.R1–R5 と共通ゲート 28.G1–G4 は引き続き必須（再掲しない）。現在の保証台帳には元4条件のみ登録され、追加9条件の合否・証拠が未登録のため、以前の resolved 判定は再Closeの根拠にならない。\n\n**未解消の具体的反例（静的監査）**: `policy_expression_atom_synthesis.rb` L117–150 の independent は holdout 非nilのみ。`test/policy_expression_atom_synthesis_test.rb` L137–155 は同じ ownership_facts を学習とholdoutに使って independent=true を期待する。\n\n**既存条件に対応する再現・検証指示**: 28.R1/R2/R4 の回帰ではこの既存テストの期待値を false/incomplete に訂正し、分離済みの別fixtureを正例とする。 旧実装の反例と修正後の正負例を実行し、該当条件IDへ結び付けること。\n\n### 追加の受入条件（既存条件と重複しない同期ゲート）\n- [ ] 28.S1 #84 の同期・Close eligibility を本Issueに適用し、元4条件と既存R/Gおよび本S1を含む最新要求集合のID・本文hash・判定・証拠が一致することを機械確認する。旧catalogの4条件だけがresolvedでもClose不可。#84で定義した共通機構を利用し、本Issueで重複実装しない。\n\n関連: #52, #84。静的監査時点で反例の独立実行は未実施。既存条件を削除・緩和しない。",
+      "body_sha256": "cadcfaa54afdd964705962e2d0d87b8eb174d9108fe8bd21d40c2ab90b774a24",
+      "created_at": "2026-12-08T13:24:28Z",
+      "updated_at": "2026-12-11T02:29:44Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/28",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/28",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZkMIA@2026-12-11T02:29:44Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZkMIA",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 29,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][SPEC-01] 記述的仕様と規範的仕様を独立管理して意味差分を検査",
+      "body": "## 背景・現状\n既存実装から推論した仕様は本来の要件と一致するとは限らない。\n\n## 対象 / 参考\nlib/rails_formal/governance.rb; evidence.rb; Rails/SpecEntailment.lean\n\n## 受入条件\n- [ ] 実装由来の仕様と人間承認済み要件の版・出典を別管理する。\n- [ ] 自然言語要件と形式式の対応・曖昧性・反例を提示し、人間承認を必須にする。\n- [ ] 両形式仕様の差分入力をSMT/Quintで検査する。\n- [ ] 実装バグを正当化するための規範仕様の自動変更を禁止する。\n\n## 依存\nSYN-01, SYN-05\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。元の受け入れ条件はすべて維持する。\n\n**未解消の具体的反例（静的監査）**: [spec_views.rb L264–336,L369–413](https://github.com/stockedge/lean-ruby-transpiler/blob/7c48d5c5f14466f17011f8f6ab05de018a82cdd3/lib/rails_formal/spec_views.rb#L369-L413)\n\n`SpecificationRegistry.approve` に実在確認されていない approver=`fake-reviewer` と任意 rationale を渡すと approved を生成できる。ハッシュが一致しても本人性や権限は保証されない。既存の #65 と関連するが、本Issueは規範仕様の利用・変更経路への適用を対象とする。\n\n### 個別追加条件\n- [ ] 29.R1 規範仕様の承認を #65 の信頼できる承認検証経路に接続し、認証済み主体・権限・対象要求ID/版・自然言語と形式式のdigest・変更理由・失効状態を照合する。任意文字列、自己申告フラグ、単なるハッシュ一致ではapproved不可。\n- [ ] 29.R2 弱化・変更・再承認・昇格・CLI/CIを含む全利用経路で承認を検証し、別仕様/別版への流用、撤回後、承認欠落、未実行の意味比較は拒否またはneeds_review。#26/#40の未知・不完全結果を承認済みの同値性と混同しない。\n- [ ] 29.R3 負例として架空reviewer、権限のない主体、承認後の式/自然言語変更、旧版承認流用、空ドメイン比較、承認なしの仕様弱化を実行して拒否する。正例は権限のある主体による特定版の承認と、実SMT/Quint差分検査を含める。\n\n### 共通再Closeゲート\n- [ ] 29.G1 元条件・追加条件ごとに対象commit、実行コマンド、環境、入力/依存/成果物digest、期待値・実測値、ログ/証明を対応づけ、旧実装の反例と修正後の正負例を独立再実行する。必須skip/unknown/timeout/未実行/失敗は未完了。\n- [ ] 29.G2 #84 の最新要求同期・Close eligibility を適用し、独立レビュー、clean checkout、必要hosted CIの成功と全必須条件の充足を確認するまでOpen維持。billing障害を免除理由としない。共通機構を重複実装しない。\n\n関連: #52, #84。反例は静的監査に基づくため修正時に実行確認する。中立fixtureのみを用い、既存条件を削除・緩和しない。",
+      "body_sha256": "5d0c5ed285e0028e0ae9a03955512a569257b787e12118c96b8720b00031f697",
+      "created_at": "2026-12-08T13:24:30Z",
+      "updated_at": "2026-12-11T02:30:33Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/29",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/29",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZkOzg@2026-12-11T02:30:33Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZkOzg",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 30,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][SPEC-02] 証拠から一般Hoare obligation・non-vacuity・独立評価を生成",
+      "body": "## 背景・現状\n現行のobligationは限定された明示モデルで動く。\n\n## 対象 / 参考\nRails/SpecEntailment.lean; hypothesis_checker.rb; validation.rb\n\n## 受入条件\n- [ ] pre/transition/postから普遍含意を生成する。\n- [ ] 全対象事前状態のenabledness、到達可能性、矛盾・空虚性を検査する。\n- [ ] 非決定的操作は全許容結果を検証する。\n- [ ] 訓練・評価証拠分離と循環論証検出をCIに追加する。\n\n## 依存\n#12, SYN-05, SYN-06\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[semantic_diff.rb L857–1080](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/lib/rails_formal/semantic_diff.rb#L857-L1080)。HoareObligations.reachable_states は明示outcomeのguardを検査するが operationのsource predicate/preを合成せず、受け取ったall_statesも探索上限に使用しない。静的反例A: domains={x:[0,1]}, initial={x:0}, op A: pre=\"false\", outcomes=[{guard:\"true\", updates:{x:1}}]。正しい到達集合は{x=0}だけだが現探索はx=1を追加する。op Bのsource/preを x==1 とすれば偽のreachable/enablednessの根拠になり得る。反例B: domains={x:[0,1]}, initial x=0, guard=true, update x=x+1。現在の探索はドメイン外へ出て停止しない可能性がある。反例C: source x==1, initial x=0, outcome guard=true の操作は実行不能。既存の正常例・非決定的outcome検査は維持する。\n\n### 個別追加条件\n- [ ] 30.R1 実行可能遷移を source(s) ∧ pre(s) ∧ outcome_guard(s) ∧ updates(s,s') と定義し、source/preのない場合のみtrueとする。同一の正準遷移関係を到達可能性、enabledness、Hoare obligation、non-vacuityで共有し、初期状態・更新先・型・不明変数・重複変数を検証する。\n- [ ] 30.R2 有限ドメインでは初期/更新先を宣言状態集合に束縛し、ドメイン外更新は明示的failed/unsupported/incompleteとして証拠化（黙って切り捨てない）。探索の訪問済み集合・上限を持ち、無限/資源超過/評価不能はunknown/incompleteとして停止する。有限探索では有限集合上の停止性と完全性をLeanで証明するか、証明付きの有限探索器と照合する。\n- [ ] 30.R3 反例A/B/Cを具体的なJSON fixtureと制限時間付き回帰テストにし、A/Cの到達集合は{x=0}、Bはドメイン外遷移を指摘して有限時間で終了、到達不能B操作のnon-vacuityは合格しないことをassert。非決定的outcomeのうち一つだけpost違反する例、初期値がドメイン外の例、guard評価不能も追加する。\n- [ ] 30.R4 有限状態の独立オラクル（例: Leanで定義した遷移関係または独立BFS/Quint）と状態集合・遷移・違反witnessを差分比較する。境界内の正常例、全状態の到達性と到達可能状態に限定した保証を区別し、前者を後者で代用しない。\n- [ ] 30.R5 source/pre省略、all_states無視、未知guardをfalse扱いするmutationが回帰テストを失敗させることを示す。到達性witnessの各遷移を元モデルのpre/source/guard/updateに対して再検査し、証拠なしのpassedを拒否する。\n\n### 共通再Closeゲート（必須）\n- [ ] 30.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 30.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 30.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 30.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 30.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "8cd53554b33c988b9cf03915a255227e9d3120174e81a98021011f3cab7d331f",
+      "created_at": "2026-12-08T13:24:32Z",
+      "updated_at": "2026-12-11T13:02:05Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/30",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/30",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZkQog@2026-12-11T13:02:05Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZkQog",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 31,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][SPEC-03] Veil UPDRを実業務モデルの補助不変条件合成に統合",
+      "body": "## 背景・現状\n既存UPDRは小規模fixtureや縮約モデルで実証されている。\n\n## 対象 / 参考\nrails_example/quint/updr_strengthening.qnt; VEIL_VALIDATION_STATUS.md\n\n## 受入条件\n- [ ] 承認済み安全性プロパティを入力とする自動合成を実装する。\n- [ ] 初期成立・帰納閉包・安全性含意を証明書付きで検査する。\n- [ ] 縮約モデルと元モデルの性質保存を検証する。\n- [ ] CTI・到達可能違反・unknown・unsupportedを区別する。\n\n## 依存\nSYN-06, SPEC-02, #4\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[ReducedModelPreservation](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/lib/rails_formal/domain_synthesis.rb#L1656-L1716) は変数/操作名、消去理由、縮約側の証明書を確認してpreservedを返すが、初期状態・遷移・性質の意味的対応を検査しない。反例: fullはx=0からstepでx=1、reducedはx=0からstepでx=0、property x==0、同名の変数/操作をidentity mappingする。reduced側の証明が正しくてもfull側への性質保存は成立しない。full側の証明も別途要求される場合は、両モデルが同じ安全性命題を満たすが到達状態/遷移が対応しない別fixtureも用意し、個別証明とrefinementを区別する。実装自身がsemantic refinement theoremではないと注記している。\n\n### 個別追加条件\n- [ ] 31.R1 抽象化写像αとfull/reducedの初期状態・遷移関係・対象propertyを正準IR上に定義し、初期対応、full各遷移のreduced遷移または許容stutterへのsimulation、reduced propertyからfull propertyへの含意を明示する。消去状態・操作の意味的影響を検査する。\n- [ ] 31.R2 性質保存は上記義務のLean/Veil等の実証明、または明示された有限状態範囲の完全検査を経た場合のみpreservedとする。構造mappingと縮約側の個別証明はstructural_only等に分類し、元モデルへの保証を昇格しない。証明範囲と信頼境界を表示する。\n- [ ] 31.R3 full x=0→1 / reduced x=0→0 / property x==0 / identity mapping の反例を独立したpreservation checkerへ入力し、縮約側の有効な証明書があってもpreservedにならないことをassertする。双方安全でも非simulationの例、初期不一致、guard変更、消去変数がpropertyへ影響、誤ったstutter、別propertyの証明書を負例化する。\n- [ ] 31.R4 正常な縮約例について実Quint/Veilを実行し、元/縮約モデルと写像、propertyのdigest、証明命題/仮定、証明書検査結果を束縛する。CTI/到達可能違反/unknown/unsupportedと縮約の失敗を区別し、証明書の自己申告・再利用・改変を拒否する。\n- [ ] 31.R5 既存の実Veil UPDR fixtureを維持し、simulation義務を無効化するmutationを負例が検出することを確認する。#30/#19/#53と保証分類を整合させ、完全性を証明していない有限探索を一般的性質保存と表示しない。\n\n### 共通再Closeゲート（必須）\n- [ ] 31.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 31.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 31.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 31.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 31.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "b6838635c550f7c158f5770178aefb91ed1f5c5988358f505fdbaa09d3a57ead",
+      "created_at": "2026-12-08T13:24:33Z",
+      "updated_at": "2026-12-12T09:11:30Z",
+      "closed_at": "2026-12-12T09:11:30Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/31",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/31",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZkTIQ@2026-12-12T09:11:30Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZkTIQ",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 32,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P2][SPEC-04] ライブネス・公平性・非同期処理・障害回復のモデル検査",
+      "body": "## 背景・現状\n安全性だけではジョブ必達性・進行性・永久待ちを扱えない。\n\n## 対象 / 参考\nQuint models; Rails/Effect\n\n## 受入条件\n- [ ] 公平性・時間・retry・job/queue・外部障害の抽象化を定義する。\n- [ ] 安全性とライブネスの異なる保証範囲を明記する。\n- [ ] 非同期ワークフローの反例を再現できるfixtureを用意する。\n- [ ] 未対応の時相プロパティや有限探索の限界を明示する。\n\n## 依存\nSYN-06, #17, #18\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-12）\n\n監査基準 main `d2afa7880204b514a4a3b82e97cd884a63bde5bd`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[TemporalModel.check_eventually / check_leads_to / fair_avoiding_cycle / fair_cycle? / enabled_transitions](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/semantic_diff.rb#L2151-L2286)。元の受入条件C1–C4に対し、存在的到達可能性を普遍ライブネスと混同し、永久待ち・公平性・未評価guardを誤処理する経路がある。反例A: 状態 pending, done, retry、初期pending、遷移 pending→done, pending→retry, retry→retry, done→done、fairness=none、property {kind:\"eventually\",target:\"done\"}。成功経路は存在するが pending→retry→retry… があるため全実行経路の F done は偽。現在はshortest_pathが存在するだけでpassedになり得る。反例B: 同じグラフで {kind:\"leads_to\",from:\"pending\",to:\"done\"}。fair_avoiding_cycleは開始pendingに戻るcycleだけを探すのでretryの自己ループを見落とし得る。反例C: pending→badのguardに未束縛変数または未対応演算子を与えるとenabled_transitionsのrescueがfalseとして遷移を落とす。badで安全性違反がある場合、未検査経路を除外してpassedとし得る。反例D: 複数状態の循環で最後の辺をfair actionとする、または同じfrom/toに異なるactionの平行辺を置く。fair_cycle?のeach_cons(2)は閉路の最後の辺を含まず、findが任意の辺を選ぶため公平性の判定が正確でない。反例E: pending→deadlockとpending→doneが共存するとき、doneへ到達可能でも必達ではない。\n\n### 個別追加条件\n- [ ] 32.R1 有限遷移系の実行経路・初期状態・終端/deadlock時の有限経路またはstutter補完の意味を明示し、存在的 reachability(EF) と普遍 eventuality(AF / 全実行上のF)・leads_to(G(p→F q))を別の型・property種別・結果語彙として実装する。元のeventuallyの保証を黙って存在的命題へ弱めない。安全性との保証範囲を明確化する。\n- [ ] 32.R2 到達可能グラフからtargetを回避する到達可能SCC（自己ループ含む）と許容終端を検査する。leads_toは到達可能な全trigger状態から探索し、元状態に戻らないlassoも検出。反例はprefix+cycleの正確な状態・edge/action IDを含み、全辺・guard・閉路・公平性を独立に再生検査する。重複ID、空状態/初期不正、未評価guard、未対応式はfail closed。予算超過や部分探索はinconclusiveでpassedにしない。\n- [ ] 32.R3 弱公平性（連続enabledなら実行）と強公平性（無限にenabledなら実行）、公平action集合、平行辺、閉路の最後の辺を区別し、指定された意味論に合う公平な無限経路の存在を検査する。弱/強公平性の区別が未対応ならunsupportedとして明示し成功としない。公平性の仮定自体の充足不能・許容実行なしをvacuous/inconclusiveと分類する。\n- [ ] 32.R4 反例A/B/C/D/Eを中立JSON fixtureと実行回帰テストで固定する。AはEF=trueかつAF=false、Bはretry SCCの反例、Cはunknown/unsupported（安全と断定しない）、Dはedge IDと公平性を正しく検査、Eは必達を否定。正常例（全経路done）、公平性によって許容経路が変わる例、複数SCC、自己ループ、到達不能cycle、有限上限、未知guard、空propertyを追加する。現行retry_boundの実Quint安全性テストを維持する。\n- [ ] 32.R5 有限状態ライブネス検査の健全性（passedなら定義された全許容実行でproperty成立）と停止性をLeanで形式化して証明し、Ruby探索器との対応をtranslation validationまたは独立有限グラフオラクルで確認する。弱/強公平性を含む対応fragmentは独立な時相モデル検査器または全小規模グラフの独立参照検査と差分比較する。Quintの有限ランダムsimulationの成功を普遍ライブネス証明に代用しない。\n\n### 共通再Closeゲート（必須）\n- [ ] 32.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 32.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 32.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 32.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 32.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "80d3c1641be281ae95c1b9601ff468242046269e1996dbee46e175501ca6340a",
+      "created_at": "2026-12-08T13:24:35Z",
+      "updated_at": "2026-12-12T02:48:37Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/32",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/32",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZkVyA@2026-12-12T02:48:37Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZkVyA",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 33,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P0][TEST-01] 業務リスクに応じた4種類の検証手法の適用計画を生成する",
+      "body": "## 背景・現状\n通常テスト、PBT、モデル検査、定理証明は相互補完であり、すべての対象に同じ検証を適用すべきではない。実装費用を制約とせず、検証対象・保証範囲・人間の理解への寄与で選択する。\n\n## 対象 / 参考\nREADME.md; RAILS_FORMAL_IMPLEMENTATION.md; tools/rails_formal.rb\n\n## 受入条件\n- [ ] CRUD/計算/認可/隔離/承認/同期/並行性/依存境界ごとの推奨検証マトリックスと根拠を定義する。\n- [ ] 各propertyに必要なテスト・PBT・Quint・Leanと対象外を機械可読に登録する。\n- [ ] 四手法の成功を個別記録し、モデル内証明で実装テストを代替しない。\n- [ ] サンプル業務アプリで検証計画を生成し、必要な検証の欠落をCIで報告する。\n\n## 依存\n#5, #12, #29\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-12）\n\n監査基準 main `d2afa7880204b514a4a3b82e97cd884a63bde5bd`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[VerificationPortfolio.method_evidence_valid?](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/verification_portfolio.rb#L252-L263) はpath/command/resultが非空文字列か、result==\"passed\"か、root内のファイルが存在するかしか検査しない。[test_risk_plan_requires_independent_methods_and_reports_declared_gaps](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/test/verification_portfolio_test.rb#L26-L49) は実際に各手法へ {\"path\":\"ISSUE_RESOLUTION_GOAL.md\",\"command\":\"true\",\"result\":\"passed\"} を設定し、合格を期待する。反例A: 1つのproperty（例: balance、risks={computation:\"high\",approval:\"high\"}）についてrequired_methodsのすべてをpassed、method_evidenceを同じ上記Hashで埋める。通常テスト・PBT・Quint・Leanを何も実行していなくてもmethod成功が認定され、欠落報告が消え得る。反例B: property Aの本物のLean証明をproperty Bの通常テストのevidenceへコピーする。現行チェックは手法/命題を束縛しない。反例C: 証拠ファイルの内容を書き換えてもpathが存在すれば合格し得る。反例D: 同じIDのpropertyを複数登録、または必須risk dimensionを未申告にして必要手法を縮小する。元条件C3/C4を重点再監査する。\n\n### 個別追加条件\n- [ ] 33.R1 検証計画（必要手法の宣言）と実行評価（実際の成功）を分離し、propertyの安定ID・正規化命題/仕様hash・対象実装/model/generator/依存hash・手法kind・tool/version/argv・入力範囲・実行ID/結果/証拠digestを束縛した型付きevidenceを定義する。重複property ID、未知risk、未評価risk、未承認の必須手法除外を拒否または明示的review_requiredにする。\n- [ ] 33.R2 通常テスト/PBT/モデル検査/定理証明（および既存contract/differential）の成功を各手法固有の検査器で判定する。通常テストは対象propertyの実行・assertion、PBTは非空虚な有効試行とseed、モデル検査はモデル/propertyの範囲と実行結果、Leanは定理型・仮定・公理closure・対象命題との一致を検証する。信頼済み実行/attestationまたは独立再検査を用い、無関係ファイル・command=true・他property/手法の流用・改変・skip/timeout/unknownをpassedにしない。\n- [ ] 33.R3 反例A–Dを固定fixtureで再現し、現行の偽evidence合格テストを負例へ変更する。自己申告passed、同一証拠の使い回し（複数propertyを本当に検査したことが個別に証明される場合を除く）、命題hash不一致、実行0件、署名不正、根拠のないallowed_gaps、未対応risk、証拠差し替えを回帰検査。各手法で実際に実行された正例も用意する。\n- [ ] 33.R4 strict CIで必須手法欠落、不完全/未承認gap、失敗・未実行、対象変更によるstaleを非ゼロ終了にし、明示承認された対象外/保留も完了とは別表示にする。サンプルRailsアプリで4手法を実行し、手法ごとの成功/失敗/不明と実装保証・モデル内保証を区別する。通常の計画出力とstrict合格を混同しない。\n- [ ] 33.R5 型付き証拠と保証昇格条件をLean等で形式化し、approved/passedから必要証拠の存在・kind/subject/hash一致が導かれる健全性を証明するか、同じ判定を独立に検証できるようにする。#21/#60/#62/#52/#53/#84の証拠検証器を再利用し、path存在だけの検査や証拠kind照合を削除するmutationが回帰テストを失敗させることを確認する。\n\n### 共通再Closeゲート（必須）\n- [ ] 33.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 33.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 33.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 33.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 33.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "b8c31d85b56878c8619eeaa201fff5f918ee55890a3f66a95a0660b2b019d0a1",
+      "created_at": "2026-12-08T13:26:11Z",
+      "updated_at": "2026-12-12T02:48:39Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/33",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/33",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmTig@2026-12-12T02:48:39Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmTig",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 34,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][TEST-02] 形式仕様からRuby/RSpec Property-Based Testingを自動生成する",
+      "body": "## 背景・現状\n現在の観測表・差分探索は汎用PBTの入力生成、縮約、分布管理を十分には代替しない。\n\n## 対象 / 参考\ntools/replay_quint_trace.rb; policy_expression_synthesizer.rb; Rails/SpecEntailment.lean\n\n## 受入条件\n- [ ] 承認済み事前条件・事後条件・不変条件から実行可能なRuby propertyを生成する。\n- [ ] 型・DB制約・関連を満たすgenerator、境界値、分布、seed、shrinkerを備える。\n- [ ] 拒否・例外・nil・空集合・重複・巨大整数を検証する。\n- [ ] 失敗入力を最小化し、期待値を独立した仕様に基づいて通常RSpecへ保存する。\n\n## 依存\n#6, #12, #22, #24\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[verification_portfolio.rb L540–616](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/lib/rails_formal/verification_portfolio.rb#L540-L616)。整数generatorのmin=-1,max=1、PRE=true、対象関数は常に同じPOST違反を返す中立fixtureを考える。shrink(0)でvalue-1=-1が残り、同じ違反なので採用される。shrink(-1)で0が最初に採用されるため、0→-1→0…の循環が起こり得る。候補が型/ドメインに収まるだけでは停止性は保証されない。#63の修正と一体で対処する。さらに #54 の0件診断をPBT生成経路に反映する。\n\n### 個別追加条件\n- [ ] 34.R1 整数/配列/文字列/Bool/集合・ネストした引数の縮約について整礎な複雑度尺度を定義し、採用する各candidateの尺度が厳密に減少することを検査する。負整数のfloor除算、0、境界/列挙型、DB制約を考慮し、ドメイン/PRE/同一違反保持と両立させる。訪問済み入力、候補/時間/実行回数の予算を設ける。\n- [ ] 34.R2 縮約関数の停止性をLeanの整礎帰納法で証明し、Rubyの縮約採用判定が同じ尺度・順序・予算に従うことを生成/translation validation/独立差分検査で確認する。未完了/予算超過はbest_effort/incompleteと区別し、証明していない大域最小性を主張しない。\n- [ ] 34.R3 反例 min=-1,max=1、PRE=true、恒常POST違反、初期入力0と-1の両方を制限時間付きテストで再現する。0↔-1循環、負整数のみ、巨大整数、配列/集合削除・文字列・DB制約と同一違反を含む回帰テストを追加し、有限回で停止・最終入力が正しく再実行されることをassert。\n- [ ] 34.R4 生成Rubyと通常RSpecの両方で独立した期待値、seed、最終入力/actual、違反signature、対象/仕様/generatorのhash、縮約過程/予算/停止理由を記録し、最終反例再実行失敗・hash drift・非再現性を成功にしない。\n- [ ] 34.R5 #54の0件棄却診断（充足不能の証明と有限サンプル未発見の区別）、#63の停止性・再実行条件を同じPBT生成器と回帰テストに統合する。採用尺度チェックを削除するmutationで反例テストが失敗することを示す。\n\n### 共通再Closeゲート（必須）\n- [ ] 34.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 34.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 34.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 34.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 34.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "6639880d23ddc2600e6c36d4849f607d5d5513f8375e09a7fb4da598f1b73bf2",
+      "created_at": "2026-12-08T13:26:12Z",
+      "updated_at": "2026-12-12T14:43:35Z",
+      "closed_at": "2026-12-12T14:43:35Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/34",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/34",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmWBg@2026-12-12T14:43:35Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmWBg",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 35,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][TEST-03] stateful PBTとQuintモデルベーステストを統合する",
+      "body": "## 背景・現状\n既存ITF replayを、任意の対象ドメイン用操作・状態アダプターと状態付き生成テストへ拡張する。\n\n## 対象 / 参考\ntools/replay_quint_trace.rb; rails_example; counterexample fixtures\n\n## 受入条件\n- [ ] 操作・引数・enabledness・状態射影・結果を共通契約で扱う。\n- [ ] Quint生成トレースとstateful PBTの生成操作列を同じRails harnessで実行する。\n- [ ] 非決定的遷移、拒否、異常終了、状態リセットを明示する。\n- [ ] trace長・入力値を縮約し、seedと実装/モデルhash付き回帰テストを保存する。\n\n## 依存\nTEST-02, #19, #27\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[stateful_harness.rb L382–494](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/lib/rails_formal/stateful_harness.rb#L382-L494) は縮約終了時に再実行しsignatureを記録するが、元signatureとの一致を要求せずstatus=reducedを返し、regression_artifactがそれを保存できる。反例: reset回数を数える決定的なテストダブルで初回および候補再生時は同じmismatch、最終再生時だけagree（あるいは別error）にする。1操作の引数なしtraceなら候補削除なしで初回mismatch→最終agreeを再現可能。\n\n### 個別追加条件\n- [ ] 35.R1 最終再生時の状態・result・failure signatureが元の違反と一致することを縮約成功の必須条件とし、失敗が消える/別違反/timeout/reset失敗はnon_reproducible/incompleteと分類する。reduced/reproducedや有効な回帰反例として扱わない。\n- [ ] 35.R2 regression_artifact生成・保存・再生時に元/最終signatureの一致、seed、実装/モデル/操作契約/射影hash、対象操作列と期待値、リセット条件を検証し、改変・不一致・再現不能のartifactを拒否する。診断用の未再現artifactは別種別にする。\n- [ ] 35.R3 1操作traceで初回mismatch・最終agreeとなる決定的テストダブル、最終だけ別例外、reset失敗、非決定的許容結果、安定したmismatchの正例を回帰検査する。元signatureと最終signatureを照合するassertを削除するmutationが失敗することを示す。\n- [ ] 35.R4 trace長と引数の縮約に整礎尺度・予算・訪問済み管理を用い、採用候補が操作契約/入力domainを満たすことを検査する。予算超過と局所最小を区別し、#34/#63と停止性・再現性条件を整合させる。\n- [ ] 35.R5 Quint ITF由来traceとstateful PBT生成traceの両経路を実Rails harnessで実行し、独立モデル、初期状態、操作enabledness、全許容結果、最終反例再生の証拠を保存する。単なる偽adapterの成功だけではCloseしない。\n\n### 共通再Closeゲート（必須）\n- [ ] 35.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 35.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 35.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 35.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 35.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "d0b342d126f3dd1b2633c430d4d7ab0a53fe00dd6429dbe3df93b5778d8ad97b",
+      "created_at": "2026-12-08T13:26:14Z",
+      "updated_at": "2026-12-12T09:11:34Z",
+      "closed_at": "2026-12-12T09:11:34Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/35",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/35",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmY8g@2026-12-12T09:11:34Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmY8g",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 36,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][TEST-04] 通常テスト・PBT・Quint・Leanの独立差分オラクルを統合する",
+      "body": "## 背景・現状\n共通の生成物に同じ誤りがある場合、すべての検査が通っても意味を保証できない。\n\n## 対象 / 参考\ntest/; tools/verify_rspec_quint.sh; policy_expression_lean_semantics.rb\n\n## 受入条件\n- [ ] 独立した期待値・実装結果・モデル結果・証明対象を管理する。\n- [ ] 型/境界値/エラー/順序付きeffectについて各評価器を照合する。\n- [ ] 故意にオラクル・変換器・モデル・実装を壊した負例を検出する。\n- [ ] 実行時異常、証明失敗、不一致、skipを別扱いにする。\n\n## 依存\n#5, #7, TEST-02, TEST-03\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[verification_portfolio.rb L961–1061](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/verification_portfolio.rb#L961-L1061) はoraclesの値/statusを入力JSONから受け取る。[test L676–754](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/test/verification_portfolio_test.rb#L676-L754) の破壊テストは値を書き換えるだけで、実実装/変換器/モデル/証明器の破壊ではない。\n\n### 個別追加条件\n- [ ] 36.R1 承認済み独立仕様から期待値/性質を取得し、実Ruby/RSpec、PBT、Quint、Leanを対象コード/生成artifactに対して実行するadapterを用意する。期待値と比較対象が同じ実装/結果を共有していないことをprovenance・依存関係で検査する。\n- [ ] 36.R2 共通入力・状態・操作列・seed・対象commitをbindingし、値/型/境界/例外/順序付きeffect/証明命題を実際の出力から正規化して比較。必要oracleの欠落・skip・unknown・未実行はincomplete、実行異常/証明失敗/不一致は別status。\n- [ ] 36.R3 入力JSONの値だけでagreeにできないよう、adapter実行証拠（対象/コマンド/exit/実測/ログdigest/信頼runner）を確認する。異なるoracle名で同じ結果の再利用や期待値の循環導出を拒否。\n- [ ] 36.R4 負例：実Rubyの条件反転、生成変換器の引数入替、Quintの遷移改変、Leanの証明対象変更/証明失敗、独立期待値の改変をそれぞれ実ファイルに適用して再実行し、どのoracleが異常を検出したか示す。偽造結果JSON、別commit、実行省略も不合格。\n- [ ] 36.R5 正例：同一中立業務fixtureの通常テスト・PBT・モデル検査・定理証明を実行し、比較可能範囲の一致を確認。検証手法ごとの実行・失敗・未実行件数とwitnessを保存する。\n\n### 共通再Closeゲート（必須）\n- [ ] 36.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 36.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 36.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 36.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。12/10の個別条件 36.R1–R5 と共通ゲート 36.G1–G4 は引き続き必須（再掲しない）。現在の保証台帳には元4条件のみ登録され、追加9条件の合否・証拠が未登録のため、以前の resolved 判定は再Closeの根拠にならない。\n\n**未解消の具体的反例（静的監査）**: `verification_portfolio.rb` L961–1059 は expectation と oracles の自己申告値を比較する。期待値 true、異なる名前の2 oracle に status=ok/value=true を与えるだけで実実行なしの一致を作れる。\n\n**既存条件に対応する再現・検証指示**: 36.R1/R3/R4 に従い、この手書き入力を未検証として拒否し、実adapterの実行証拠と比較した結果を保存する。 旧実装の反例と修正後の正負例を実行し、該当条件IDへ結び付けること。\n\n### 追加の受入条件（既存条件と重複しない同期ゲート）\n- [ ] 36.S1 #84 の同期・Close eligibility を本Issueに適用し、元4条件と既存R/Gおよび本S1を含む最新要求集合のID・本文hash・判定・証拠が一致することを機械確認する。旧catalogの4条件だけがresolvedでもClose不可。#84で定義した共通機構を利用し、本Issueで重複実装しない。\n\n関連: #52, #84。静的監査時点で反例の独立実行は未実施。既存条件を削除・緩和しない。",
+      "body_sha256": "b96a700f24f4079b7f50d2d4c3e2b573d5c76ea35023ec23d81f6db6b3b26422",
+      "created_at": "2026-12-08T13:26:16Z",
+      "updated_at": "2026-12-11T02:29:47Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/36",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/36",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmbeA@2026-12-11T02:29:47Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmbeA",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 37,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][TEST-05] モデル検査の探索戦略・網羅性・反例最小化を一般化する",
+      "body": "## 背景・現状\n現行の限定反例fixture、bounded simulation、allowlisted oracleを一般の検証対象へ拡張する。\n\n## 対象 / 参考\ntools/rails_formal.rb; tools/check_counterexample_fixtures.rb; VEIL_VALIDATION_STATUS.md\n\n## 受入条件\n- [ ] 有限全探索・有界検査・simulation・帰納証明の結果を区別する。\n- [ ] 状態/遷移/分岐/操作列のcoverageと探索境界を記録する。\n- [ ] 反例を操作列と値の両面から縮約し、縮約後も違反を再検証する。\n- [ ] 安全な対象アプリoracle登録、再現判定、回帰資産への昇格を実装する。\n\n## 依存\n#24, #27, #31\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[verification_portfolio.rb L1177–1293](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/verification_portfolio.rb#L1177-L1293) と [test L279–362](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/test/verification_portfolio_test.rb#L279-L362) は文書と自己申告hash/coverage/帰納義務で全状態safeを認める。#66の修正に依存。\n\n### 個別追加条件\n- [ ] 37.R1 実Quint等のモデル検査・simulation・有界探索とLean/Veil等の帰納証明のadapterを統合する。実モデル/対象property/初期条件/遷移/探索設定/ツール版・commit・ログdigestを結合し、各statusを実行結果から導出。#66の証拠検査を必須とし、単なるcoverage JSONでsafe不可。\n- [ ] 37.R2 実測状態数・遷移数・分岐数・操作列数と各分母/探索境界/終了理由を区分し、有限全探索・有界・simulation・帰納証明を混同しない。非空初期状態・打切りなしの有限全探索または全帰納義務の証明がある時のみ全対象状態保証。未モデル化Rails区間も明記。\n- [ ] 37.R3 反例の操作列と値を縮約する際に初期状態/ドメイン/操作前提と同じproperty違反を維持する。対象モデルと登録済み中立アプリoracleの実行で縮約前後を再現し、違反消失/別例外/不正入力への置換を拒否。\n- [ ] 37.R4 oracle登録は対象コード/実行コマンド/入力仕様/実行環境・hashを結合し、安全な実行境界で再現確認する。実測と独立期待値・反例・seedを保存し、再実行可能な回帰資産へ昇格する。\n- [ ] 37.R5 負例：Markdown/a-b hash/true義務、異なるモデルやproperty、ゼロ探索、timeout、偽coverage、縮約で違反消失/別例外、未登録/変更済みoracle。正例は小型モデルの実全探索、有界探索、帰納証明、到達可能違反、縮約後再現を同一fixture群で実行する。\n\n### 共通再Closeゲート（必須）\n- [ ] 37.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 37.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 37.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 37.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。12/10の個別条件 37.R1–R5 と共通ゲート 37.G1–G4 は引き続き必須（再掲しない）。現在の保証台帳には元4条件のみ登録され、追加9条件の合否・証拠が未登録のため、以前の resolved 判定は再Closeの根拠にならない。\n\n**未解消の具体的反例（静的監査）**: `verification_portfolio.rb` L1177–1283 は既存の任意文書の正しいdigest、形式だけのmodel/property hash、init/closure/implication=true を受け入れ、実証明なしで inductively_safe/proof_of_all_states を返し得る。\n\n**既存条件に対応する再現・検証指示**: 37.R1/R2/R5 に従い、既存READMEをartifactとした自己申告入力とゼロ状態の全探索主張を拒否する回帰を実行する。 旧実装の反例と修正後の正負例を実行し、該当条件IDへ結び付けること。\n\n### 追加の受入条件（既存条件と重複しない同期ゲート）\n- [ ] 37.S1 #84 の同期・Close eligibility を本Issueに適用し、元4条件と既存R/Gおよび本S1を含む最新要求集合のID・本文hash・判定・証拠が一致することを機械確認する。旧catalogの4条件だけがresolvedでもClose不可。#84で定義した共通機構を利用し、本Issueで重複実装しない。\n\n関連: #52, #84。静的監査時点で反例の独立実行は未実施。既存条件を削除・緩和しない。",
+      "body_sha256": "e9323963e63e1f8adeeb41892d4d27664fca397c330dc62dbd16784a55dc07b0",
+      "created_at": "2026-12-08T13:26:18Z",
+      "updated_at": "2026-12-11T02:29:49Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/37",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/37",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmeUg@2026-12-11T02:29:49Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmeUg",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 38,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][TEST-06] テスト・形式仕様・実装のmutation testingを統合する",
+      "body": "## 背景・現状\n収束率や定理数だけでなく、故意に導入した意味的誤りを検出できることを確認する。\n\n## 対象 / 参考\nrails_example; test/; tools/evaluate_rails_matrix.rb\n\n## 受入条件\n- [ ] 認可、境界、状態遷移、トランザクション、変換器のmutantを体系的に生成する。\n- [ ] 各検証手法がどのmutantを検出したか比較する。\n- [ ] 等価mutant、未実行、環境エラーを検出成功と混同しない。\n- [ ] 既知欠陥と独立holdoutで回帰・追加検出能力を測る。\n\n## 依存\nTEST-02, TEST-03, TEST-04, TEST-05\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[verification_portfolio.rb L1717–1729](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/verification_portfolio.rb#L1717-L1729) は未知の非ゼロ終了をkilledに分類する。 [test L892–935](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/test/verification_portfolio_test.rb#L892-L935) のcohort比較は主に認可fixtureとnormal/trivialコマンドで、4手法の実行とholdout独立性の実証が不足。関連#58。\n\n### 個別追加条件\n- [ ] 38.R1 認可、境界、状態遷移、トランザクション、変換器の各カテゴリについて、対象実コード/モデル/変換artifactから再現可能なmutantを体系的に生成し、operator・seed・対象/変異digest・意味的変更・cohortを保存する。未適用・重複・曖昧な変異は区別。\n- [ ] 38.R2 通常テスト・PBT・Quintモデル検査・Lean証明の実adapterで同一mutantのbaselineと変異後を実行し、手法別検出matrixを実ログから導出する。#58の失敗原因分類を適用し、非ゼロexitのみでkilled不可。対象外・未実行を明記する。\n- [ ] 38.R3 既知欠陥群と独立holdout群を生成/調整前に分離し、対象機能・変異operator/由来・seed・digestを記録。訓練/既知群の再利用・重複を検出する。等価mutantは証明/妥当な根拠で判定し、equivalent自己申告だけで分母から除外しない。\n- [ ] 38.R4 負例：未知の非ゼロexit、環境エラー、baseline fail、等価性不明、未実行、重複holdout、偽造検出結果、変異が対象に適用されていないケース。誤ったkilledや分母操作を拒否し、手法別unknown/除外理由を保存。\n- [ ] 38.R5 正例：5カテゴリの中立fixtureで4手法の適用可能な組合せを実行し、既知群と独立holdout群それぞれのkilled/survived/error/unknown/equivalent分母・matrix・増分検出を報告。手法が適用外なら理由を表示し、ゼロ実行で成功としない。\n\n### 共通再Closeゲート（必須）\n- [ ] 38.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 38.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 38.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 38.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。12/10の個別条件 38.R1–R5 と共通ゲート 38.G1–G4 は引き続き必須（再掲しない）。現在の保証台帳には元4条件のみ登録され、追加9条件の合否・証拠が未登録のため、以前の resolved 判定は再Closeの根拠にならない。\n\n**未解消の具体的反例（静的監査）**: `verification_portfolio.rb` L1717–1727 は既知エラー文字列以外の非ゼロexitを killed とする。baseline exit 0、変異後 exit 77（仕様違反の証拠なし）で killed となる経路が残る。\n\n**既存条件に対応する再現・検証指示**: 38.R2/R4/R5 に従い、exit 77のような未分類終了を unknown/error とし、実assertion違反のみkilledとする対照実行を保存する。 旧実装の反例と修正後の正負例を実行し、該当条件IDへ結び付けること。\n\n### 追加の受入条件（既存条件と重複しない同期ゲート）\n- [ ] 38.S1 #84 の同期・Close eligibility を本Issueに適用し、元4条件と既存R/Gおよび本S1を含む最新要求集合のID・本文hash・判定・証拠が一致することを機械確認する。旧catalogの4条件だけがresolvedでもClose不可。#84で定義した共通機構を利用し、本Issueで重複実装しない。\n\n関連: #52, #84。静的監査時点で反例の独立実行は未実施。既存条件を削除・緩和しない。",
+      "body_sha256": "2275c44736d3f5715d840b4a88f7c347f32b68b7f2056f066ac81cb8c5752e33",
+      "created_at": "2026-12-08T13:26:21Z",
+      "updated_at": "2026-12-11T02:29:51Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/38",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/38",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmhRA@2026-12-11T02:29:51Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmhRA",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 39,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][UX-01] 検証済み業務仕様のSpecification Map・権限表・状態遷移図を生成する",
+      "body": "## 背景・現状\n理解負債対策では形式仕様の存在だけでなく、人間が全体像と重要な制約を把握できることが必要。\n\n## 対象 / 参考\nevidence.rb; governance.rb; rails_formal/schemas\n\n## 受入条件\n- [ ] 業務概念・操作・状態・不変条件の関係を可視化する。\n- [ ] 条件付き権限マトリックスと状態遷移図を生成する。\n- [ ] 各図の情報をQuint/IRの実データから生成し、未確認の要件を事実扱いしない。\n- [ ] 根拠・保証範囲・未モデル化領域へのリンクを表示する。\n\n## 依存\n#22, #27, #29\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-12）\n\n監査基準 main `d2afa7880204b514a4a3b82e97cd884a63bde5bd`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[SpecificationMap.quint_state_model](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/spec_views.rb#L859-L930) は values_by_label[to_label] が未登録の場合のみ次状態をqueueに追加するため、同じ業務状態ラベルを持つ別の具体状態を探索しない。反例A: 具体変数 x∈{0,1,2}、init x=0、action step0: x=0→x'=1、step1: x=1→x'=2、射影 label pending iff x<2, done iff x=2。現状はx=1が既登録pendingへ射影されるため未探索になり、実際に到達可能なpending→doneを図から落とし得る。反例B: 初期状態がdoneまたはpendingの場合でも [to_markdown](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/spec_views.rb#L728-L755) が [*] --> none を固定出力する。反例C: [PERMISSION_CONDITIONS / permission_matrix](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/spec_views.rb#L662-L674) と [権限表生成](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/spec_views.rb#L1099-L1150) は説明条件・役割/対象者が固定で、実認可IRを変更（例: Approveを常に拒否）すると実測結果と条件文が食い違い得る。反例D: Quintの同じaction IDだけを持つがguard/更新が異なるcurated transition、または自己申告passedだけのplanが [verification_summary](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/spec_views.rb#L1058-L1086) で確認済み扱いされ得る。\n\n### 個別追加条件\n- [ ] 39.R1 有限具体状態の正規化signature全体をvisited keyにして初期集合から全対応遷移を探索した後、業務ラベルへ射影する。同じlabelの複数具体状態、自己ループ、分岐、非決定的init/action、composition、stutterを正確に扱う。射影先labelの重複/未分類、ドメイン外更新、未対応guard/action、打切りは明示し、完全な図と断定しない。\n- [ ] 39.R2 各抽象edgeに具体遷移witness（before/after、action/branch ID、guard、更新、source hash）を束縛し、may/must・条件付き/未検証の区別を表示する。独立したQuint有限探索結果または正準遷移IRと具体状態・抽象edgeの集合を差分照合する。射影の遷移保存/被覆性をLean等で定義・証明し、適用範囲とRuby実装との対応を検証する。\n- [ ] 39.R3 図の初期状態を実initの結果から生成し、固定のnoneを除去する。initが複数なら全初期ラベル、未対応ならunknownとする。権限表の条件・役割/操作・対象者・入力ドメインを型付き認可仕様/IRから導出し、実行結果と条件式を同じ入力上で照合する。説明文のハードコード、固定サンプルを一般保証扱いすることを禁止する。\n- [ ] 39.R4 反例A–Dを中立fixture/回帰テストに固定する。Aでpending→doneが存在しx=1が具体探索済み、Bで初期矢印が一致、Cで条件/結果が変化または不一致検出、Dで同名だけ/自己申告passedによる確認済み昇格を拒否する。正常な有限Quint、複数init、同label異挙動、未対応composition、予算超過、権限IR変更を検査し、label単位visitedを復活させるmutationを失敗させる。\n- [ ] 39.R5 図/表のすべての項目について実ソース、型付きIR、対象property、証拠の検証済み範囲、revision/hash、未検証/未モデル化領域をリンクする。#22/#27/#31/#33/#41の検証済み証拠を利用し、名称一致・raw plan status・証明件数だけでverifiedとしない。表示された情報が保証の範囲を超えないことをCIで検査する。\n\n### 共通再Closeゲート（必須）\n- [ ] 39.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 39.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 39.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 39.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 39.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "c180acb9cf4e357b0c76efae28d8914534d3e285d11b44a344084469a27caf89",
+      "created_at": "2026-12-08T13:26:23Z",
+      "updated_at": "2026-12-12T02:50:17Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/39",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/39",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmkHw@2026-12-12T02:50:17Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmkHw",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 40,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][UX-02] SMT/Quintを用いたSemantic DiffとPRレビュー支援",
+      "body": "## 背景・現状\nコード差分から業務上の振る舞いの変更を予測できるようにする。\n\n## 対象 / 参考\npolicy_expression_distinguisher.rb; tools/rails_formal.rb; impact-analysis.schema.json\n\n## 受入条件\n- [ ] 新旧の式・遷移・不変条件を対応するドメインで比較する。\n- [ ] 許可→拒否、拒否→許可、操作可能性、状態更新の差を具体入力/操作列で示す。\n- [ ] 可能なら実装を再生して差を確認し、モデルだけの差と区別する。\n- [ ] 比較できない変更・未検証依存・前提変更を明示したPR用レポートを生成する。\n\n## 依存\n#7, #24, #26, #27\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。元の受け入れ条件はすべて維持する。\n\n**未解消の具体的反例（静的監査）**: [semantic_diff.rb L325–365,L446–498,L540–612](https://github.com/stockedge/lean-ruby-transpiler/blob/7c48d5c5f14466f17011f8f6ab05de018a82cdd3/lib/rails_formal/semantic_diff.rb#L446-L498)\n\n式 `x > 0` と `x >= 0` を同一IDで比較し domains={\"x\":[]} を与えると expressions は incomplete だが documents は incomparable/differences_found のみ検出し no_observed_difference に落ち得る。pr_report では no_semantic_change_observed / no_semantic_blocker_observed へ昇格し得る。implication も空の rows で holds_over_supplied_domain を返し得る。操作guard比較では評価エラーを捨てる（L776–834）。#56の式単体の修正を上位に伝播する。\n\n### 個別追加条件\n- [ ] 40.R1 式・含意・操作guard・状態更新・不変条件・文書・PRの全層で incomplete/unknown/unsupported/error/timeout/未実行と差分なしを区別し、下位の未検証状態を上位で失わない。空/欠落ドメイン・全件評価エラー・必須SMT/Quint未実行で安全なmerge推奨不可。\n- [ ] 40.R2 モデル差分と実Rails再現を、操作列・入力・実装/モデルcommit・期待値/実測値・信頼実行証拠で結合する。performed=true 等の自己申告や操作名一致だけで implementation_confirmed としない。仮定変更も明示して影響を判定する。\n- [ ] 40.R3 負例：上記空ドメイン、両guardエラー、欠落変数、SMT timeout、同一操作名の別入力を使った偽replayを各集約層で検査する。正例：x=0で実差分、非空有限ドメインの一致、実Rails再現済み差分を区別し、PRレポートのstatusとmerge推奨まで確認する。\n\n### 共通再Closeゲート\n- [ ] 40.G1 元条件・追加条件ごとに対象commit、実行コマンド、環境、入力/依存/成果物digest、期待値・実測値、ログ/証明を対応づけ、旧実装の反例と修正後の正負例を独立再実行する。必須skip/unknown/timeout/未実行/失敗は未完了。\n- [ ] 40.G2 #84 の最新要求同期・Close eligibility を適用し、独立レビュー、clean checkout、必要hosted CIの成功と全必須条件の充足を確認するまでOpen維持。billing障害を免除理由としない。共通機構を重複実装しない。\n\n関連: #52, #84。反例は静的監査に基づくため修正時に実行確認する。中立fixtureのみを用い、既存条件を削除・緩和しない。",
+      "body_sha256": "4d4812a9703ed792cd8616c1f5d86cf421f6c71521e9f701f024190271f7c32f",
+      "created_at": "2026-12-08T13:26:24Z",
+      "updated_at": "2026-12-11T02:30:37Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/40",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/40",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmmqw@2026-12-11T02:30:37Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmmqw",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 41,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][UX-03] Evidence Graphと設計意図・保証根拠の追跡ビューを実装",
+      "body": "## 背景・現状\n証明された命題と、その業務上の理由・承認・実装根拠を結び付ける。\n\n## 対象 / 参考\nlib/rails_formal/evidence.rb; governance.rb; semantic_preservation.rb\n\n## 受入条件\n- [ ] 要件、仕様、テスト、コード、契約、証明、反例を双方向に追跡する。\n- [ ] 根拠の種類、仮定、版、hash、承認者、未解決矛盾を表示する。\n- [ ] 設計意図は承認済み情報と推論仮説を区別する。\n- [ ] 循環根拠・古いリンク・実装と仕様のdriftを検出する。\n\n## 依存\n#13, #26, #29\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-12）\n\n監査基準 main `d2afa7880204b514a4a3b82e97cd884a63bde5bd`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[ProvenanceGraph.to_h](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/spec_views.rb#L1171-L1245) はid_map[entry.id]をsection横断で上書きし、nodes.uniqで重複ノードを除去し、リンク先存在のみを検査する。[build_node](https://github.com/stockedge/lean-ruby-transpiler/blob/d2afa7880204b514a4a3b82e97cd884a63bde5bd/lib/rails_formal/spec_views.rb#L1276-L1320) はpath/hash・自己申告approved/intent_kindを主に表示する。反例A: requirements=[{id:\"X\",...}], specs=[{id:\"S\",requirement_ids:[\"X\"],...}], proofs=[{id:\"X\",...}] の順で入力する。id_map[\"X\"]がproof:Xに上書きされ、spec:S→proof:Xとなってrequirement:Xへの参照を誤解決し得る。全path/hashが有効なら参照先の種類不一致を見落とす。反例B: 同じsection内の同じIDに矛盾するstatementやapprovalを登録するとuniqで後のノードが消え得る。反例C: 未検証のexternal:pathのproof、approved=true/intent_kind=\"approved\"と任意approverを登録し、実承認・対象命題・実行証拠を与えない。外部/自己申告をvalid/approved_intentへ混入させないことが必要。反例D: 正しいhashの無関係ファイルをproof pathに指定し、別propertyの仕様とリンクする。ファイル存在/内容hashは意味的な支持関係ではない。\n\n### 個別追加条件\n- [ ] 41.R1 ノードIDを種類付きの一意なIDとして定義し、同一種類内の重複・矛盾する重複・曖昧な非修飾参照をfail closedにする。異なる種類に同じlocal IDを許す場合は型付き参照で解決し、上書き/uniqによる消去を禁止する。エッジの許容source/target kind、方向、存在、重複・自己参照をスキーマと実装で検査する。\n- [ ] 41.R2 根拠ノードのpathを対象repo/scopeに束縛し、revision/blob/hash・対象命題・証拠kind・検証範囲・実行attestation/Lean定理型等を対応させる。外部証拠・未検証/失敗/unknown/staleをpresent/valid/verifiedと混同しない。リンクの宣言と意味的支持の検証を別statusとし、未宣言依存は検査範囲外と明示する。\n- [ ] 41.R3 approved intentは#29/#65の検証済み承認（承認権限、対象spec/property/version/hash、理由、scope）に束縛する。自己申告approved/intent_kind/approverの文字列や使い回しを信用しない。矛盾・承認取消・変更後のstale・推論仮説・未承認要件を区別し、必要な根拠が欠ける場合はneeds_review/invalidとする。\n- [ ] 41.R4 反例A–Dを中立fixtureと回帰テストに固定し、型不一致参照、重複/矛盾ノード、偽承認/外部未検証、無関係証拠を検出する。正常な型付き双方向追跡、異種local IDの明示参照、循環、欠落、drift、承認変更を検査する。型チェックや重複拒否を無効にするmutationを検出し、source/target両方向で同じedge IDを保持する。\n- [ ] 41.R5 根拠グラフの型・参照整合性・循環判定・承認状態伝播をLean等の形式仕様で定義し、validと判定されたグラフでは一意な型付き参照・検査済み対象への支持関係の区別が保たれることを証明/独立検査する。#13/#26/#29/#33/#52/#53/#84との証拠整合を確認し、表示上のvalidを全業務仕様の真理と誤認させない。\n\n### 共通再Closeゲート（必須）\n- [ ] 41.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 41.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 41.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 41.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 41.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "5181c7052a221444738efb4eccb742ed10f43c7566e0c12bb298b8833c249c1e",
+      "created_at": "2026-12-08T13:26:26Z",
+      "updated_at": "2026-12-12T02:50:19Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/41",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/41",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmpHA@2026-12-12T02:50:19Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmpHA",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 42,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][UX-04] 実行可能な業務仕様の対話的シミュレーターと反例説明",
+      "body": "## 背景・現状\n理解負債を減らすには人間が操作の結果を予測し、確認できる必要がある。\n\n## 対象 / 参考\nQuint models; ITF replay; UX-01\n\n## 受入条件\n- [ ] Quintの実際の状態・有効操作・遷移をインタラクティブに表示する。\n- [ ] 不変条件違反に至る最小操作列と変化した業務属性を示す。\n- [ ] 任意の条件変更と反例再生を支援し、実Rails再現結果を併記する。\n- [ ] シミュレーションの範囲と実装との差異を明記する。\n\n## 依存\nUX-01, TEST-05\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再Close後の再監査（2026-12-11）\n\n監査基準 main `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`。元の受け入れ条件はすべて維持する。\n\n**未解消の具体的反例（静的監査）**: [spec_views.rb L1344–1390,L1624–1650](https://github.com/stockedge/lean-ruby-transpiler/blob/7c48d5c5f14466f17011f8f6ab05de018a82cdd3/lib/rails_formal/spec_views.rb#L1344-L1390) / [spec_views_test.rb L229–258](https://github.com/stockedge/lean-ruby-transpiler/blob/7c48d5c5f14466f17011f8f6ab05de018a82cdd3/test/spec_views_test.rb#L229-L258)\n\n既存テスト `test_simulator_distinguishes_live_rails_replay_from_recorded_fixtures` は provenance=live_rails_sqlite、evidence_kind=live_execution、trace_sha256='a'*64、status=passed の手書きデータで live=true を期待する。実Rails実行・trace一致・証拠真正性の検証がない。\n\n### 個別追加条件\n- [ ] 42.R1 live replay は登録済み信頼runnerによる実Rails実行または #52 の検証済み実行証拠に限定し、選択した操作列/引数・初期状態・モデル/実装commit・trace/ログdigest・実測値を検証する。手書きJSON、任意のhash、別trace、古いcommitではlive=trueを返さない。\n- [ ] 42.R2 対話的な条件変更・操作追加後は旧replayを失効させ、再実行しない限りmodel-only/recorded/not_runを明記する。#37の縮約・再現確認を利用し、最小性の証拠がない反例を最小と断定しない。\n- [ ] 42.R3 上記既存テストの偽live fixtureを拒否する負例に改め、異なる操作列、条件変更後の古いreplay、実行失敗、未登録oracleも検査する。正例では実Quint由来の状態/操作と実Rails再現を同じtraceで比較し、範囲外と不一致をUI/CLIで明示する。\n\n### 共通再Closeゲート\n- [ ] 42.G1 元条件・追加条件ごとに対象commit、実行コマンド、環境、入力/依存/成果物digest、期待値・実測値、ログ/証明を対応づけ、旧実装の反例と修正後の正負例を独立再実行する。必須skip/unknown/timeout/未実行/失敗は未完了。\n- [ ] 42.G2 #84 の最新要求同期・Close eligibility を適用し、独立レビュー、clean checkout、必要hosted CIの成功と全必須条件の充足を確認するまでOpen維持。billing障害を免除理由としない。共通機構を重複実装しない。\n\n関連: #52, #84。反例は静的監査に基づくため修正時に実行確認する。中立fixtureのみを用い、既存条件を削除・緩和しない。",
+      "body_sha256": "952484b90520b81d2fe8b0557e13e0cd3e451862f8d673598527ae36c2cb84ce",
+      "created_at": "2026-12-08T13:26:28Z",
+      "updated_at": "2026-12-11T02:30:35Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/42",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/42",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmsFg@2026-12-11T02:30:35Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmsFg",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 43,
+      "state": "OPEN",
+      "state_reason": null,
+      "title": "[P1][UX-05] 理解負債の定量評価とComprehension Gateを実証する",
+      "body": "## 背景・現状\n形式証明や短い仕様の存在だけでは、開発者の理解が改善されたとはいえない。\n\n## 対象 / 参考\nRAILS_FORMAL_GAP_ANALYSIS.md; UX-01–04\n\n## 受入条件\n- [ ] 業務振る舞いの理解正答率、変更影響予測精度、理解所要時間、障害調査時間を定義する。\n- [ ] コード/RSpecのみと仕様ビューありの比較課題を作り、順序効果や既有知識を管理する。\n- [ ] 理解と要件承認を補助するレビュー手順を設け、形骸化したチェックを避ける。\n- [ ] 結果・限界・負の効果も報告し、証明数や行数を理解度の代理としない。\n\n## 依存\nUX-01, UX-02, UX-03, UX-04\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "6122f2382468850d0f98b4381c85ff8a06bfc89100fe7ffd1477957e1af6d96b",
+      "created_at": "2026-12-08T13:26:30Z",
+      "updated_at": "2026-12-08T19:01:20Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/43",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/43",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmucQ@2026-12-08T19:01:20Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmucQ",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 44,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][OPS-01] Proof-Carrying Specificationと保証レベルの統合管理",
+      "body": "## 背景・現状\n既存S0–S5、契約、証明、evidence、run manifestをproperty単位の保証鎖へ統合する。\n\n## 対象 / 参考\nFORMAL_BOUNDARIES.json; semantic_preservation.rb; rails_formal/schemas; governance.rb\n\n## 受入条件\n- [ ] propertyごとに記述的/規範的仕様、証拠、仮定、証明、実装適合性、承認を束縛する。\n- [ ] 証明の前提closure・信頼基盤・hash・未検証区間を機械的に計算する。\n- [ ] モデル内安全性と実装安全性を分離し、条件付き保証を無条件に昇格しない。\n- [ ] 証拠や依存契約の変更に伴う失効・再検証をCIで確認する。\n\n## 依存\n#19, #20, #26, #29, #30\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "101b9325dde3e801495acc98fc5bb00bd99ccd0ceb1aa75bf5516def65bd6d16",
+      "created_at": "2026-12-08T13:26:32Z",
+      "updated_at": "2026-12-09T04:55:40Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/44",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/44",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmxIQ@2026-12-09T04:55:40Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmxIQ",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 45,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][OPS-02] 増分検証・依存影響分析・安全なキャッシュを実用化",
+      "body": "## 背景・現状\n既存impact graphは宣言済みグラフの範囲で機能するが、見落としや誤ったキャッシュ再利用を検証する必要がある。\n\n## 対象 / 参考\ntools/rails_formal.rb; rails_example/formal/impact_graph.json; run-manifest.schema.json\n\n## 受入条件\n- [ ] コード/仕様/依存/DB/証明の変更から影響propertyを特定する。\n- [ ] 未マップ変更で安全側へfallbackし、証明/テストを誤ってskipしない。\n- [ ] cache keyに意味論・ツール・入力・契約hashを含める。\n- [ ] フル検証との比較、実行時間、不要再実行率、peak RSSを計測する。\n\n## 依存\n#5, OPS-01\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "ea5c19f37298081b48effafb40fd9e5b139b1fbff132a07ef72610068a286ad2",
+      "created_at": "2026-12-08T13:26:34Z",
+      "updated_at": "2026-12-09T04:55:44Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/45",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/45",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZmz5Q@2026-12-09T04:55:44Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZmz5Q",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 46,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][OPS-03] AI Agent向け検証ワークフローと安全な仕様変更ガバナンス",
+      "body": "## 背景・現状\n実装をAgentに委譲しても仕様の承認と保証の境界は維持する。\n\n## 対象 / 参考\ngovernance.rb; tools/rails_formal.rb; scripts/check_publish_safety.sh\n\n## 受入条件\n- [ ] Agent向け機械可読CLI/結果/エラー/反例と修正ループを整備する。\n- [ ] 承認済み規範仕様をテスト通過目的で自動弱化できないようにする。\n- [ ] 仕様変更と実装変更のレビュー経路を分離し、証拠・証明を再検証する。\n- [ ] 機密情報・外部API送信・prompt injection・権限をfail closedにする。\n\n## 依存\nOPS-01, OPS-02, UX-02\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "3e8eed091502839568d34ecac73e271b8e507368c663190644f9d16db5278e8f",
+      "created_at": "2026-12-08T13:26:36Z",
+      "updated_at": "2026-12-09T04:55:48Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/46",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/46",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZm22g@2026-12-09T04:55:48Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZm22g",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 47,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][EVAL-01] 複数の中立業務アプリ・OSSで4手法の増分価値を評価する",
+      "body": "## 背景・現状\n現行sampleと一部OSSでの実証を、手法別の追加効果が測れる評価に拡張する。\n\n## 対象 / 参考\nexternal_evaluations; tools/evaluate_rails_matrix.rb; RAILS_FORMAL_EXTENDED_EVALUATION.md\n\n## 受入条件\n- [ ] 認可、計算、承認、同期、課金、競合等のpinned OSS/中立fixtureを用意する。\n- [ ] 通常テストのみ、PBT追加、モデル検査追加、定理証明追加、変換あり/なしを比較する。\n- [ ] 検出欠陥、mutation score、意味抽出精度、coverage、false positive、unknownを報告する。\n- [ ] 独立holdout、反復、version/seedを記録し、既知反例のみで成功を主張しない。\n\n## 依存\nTEST-06, #28, #31\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "d33bd9e6e813ecfcdbad5bab0c5b3e17b717b6295419eb927de4ea4da8f19b9f",
+      "created_at": "2026-12-08T13:26:42Z",
+      "updated_at": "2026-12-09T04:55:52Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/47",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/47",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZm-4w@2026-12-09T04:55:52Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZm-4w",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 48,
+      "state": "OPEN",
+      "state_reason": null,
+      "title": "[P2][EVAL-02] 双方向コンパイラを用いた証明済み業務ロジックの実証",
+      "body": "## 背景・現状\n単なる変換可能性ではなく、業務上の仕様と本番実行を往復する価値を示す。\n\n## 対象 / 参考\nLeanRuby/; Rails/; rails_example\n\n## 受入条件\n- [ ] 中立的な計算・認可コアをRuby→Leanで検証し、簡約した業務仕様との等価性を確認する。\n- [ ] 別のコアをLeanで実装・証明してRuby生成し、Rails境界で実行する。\n- [ ] 各変換・runtime・依存契約の保証範囲を明記し、実行時前提違反を検出する。\n- [ ] 非変換方式と理解可能性、保証の強さ、欠陥検出能力を比較する。\n\n## 依存\n#8, #9, #10, #19, TEST-04, UX-05\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。",
+      "body_sha256": "d0780d6dc4df5b80c65d92a5730ef74ae5b110ba7e806694b1a0d828b63e8a42",
+      "created_at": "2026-12-08T13:26:44Z",
+      "updated_at": "2026-12-08T19:01:21Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/48",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/48",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZnBAQ@2026-12-08T19:01:21Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZnBAQ",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 49,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P2][ARCH-01] 共通IR・検証器・コンパイラを疎結合化しエンドツーエンド証明を合成する",
+      "body": "## 背景・現状\n双方向トランスパイラを重要な構成要素としつつ、各検証手法を独立に利用可能にする。\n\n## 対象 / 参考\nLeanRuby/; Rails/; lib/rails_formal; FORMAL_BOUNDARIES.json\n\n## 受入条件\n- [ ] 証拠、共通IR、形式仕様、検証、コンパイラ、実装replay、理解支援の境界を明示する。\n- [ ] 各意味保存定理の仮定を合成し、限定業務subsetで実装から安全性への証明鎖を構築する。\n- [ ] 未対応のRuby/Gem/DBは契約または検証不能として残す。\n- [ ] コンパイラなしの差分検査経路とコンパイラありの強保証経路の両方を同じ仕様で検査する。\n\n## 依存\n#7, #8, #9, #19, #21, OPS-01\n\n## 共通方針\n基準: main `45e9966` (2026-12-08)。着手時に最新 main を確認。実装工数を理由に保証範囲を縮めないが、決定不能性・未証明前提・未対応構文を明示する。テスト済みと証明済みを区別し、社内・顧客固有情報を含めず中立fixture/OSSで検証する。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[verify_same_specification!](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/lib/rails_formal/proof_composition.rb#L541-L595) はdual reportのstatus、spec_id、path、header_linked等を検査するが、実行の真正性・入力/出力digest・実証明命題を独立照合しない。[test/proof_composition_test.rb L111–133](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/test/proof_composition_test.rb#L111-L133) もfake_dual_reportの成功を期待する。反例: 実行せずmanifestからspec_id/paths/artifact/harnessのpathを転記し、runtime.status=equivalent、lean.status=passed、各path.status=ok、theorem_links.header_linked=true、missing/unlisted=[]を組み立てる。same_spec_verifiedが返り得る。既存のRails.ProofCompositionの限定合成定理は維持し、証明合成と実Ruby/DBとの契約境界を区別する。\n\n### 個別追加条件\n- [ ] 49.R1 verify_same_specification!は両経路を信頼済みrunnerで再実行するか、独立検証可能な実行attestationを検査し、同一specの内容hash/対象property/入力domain/実装・生成物・harness・依存版/実測結果/実行ID/コマンド/出力hashを両経路に束縛する。status文字列とpath一致のみではsame_spec_verified不可。\n- [ ] 49.R2 Leanの合成定理について型/仮定/結論/公理closureをkernelで確認し、manifestの各linkが示す意味保存命題と照合する。存在する無関係定理・headerだけ・未証明の前提・空の入力domainを強保証として受理しない。限定subsetと未検証Ruby/MRI/DB/Gem境界を維持する。\n- [ ] 49.R3 反例のfake_dual_reportを実行証拠なしで組み立て、same_spec_verifiedを拒否するテストに変更する。別spec内容で同一ID、別の入力集合、別commit/生成物、無関係定理、署名欠落、片側未実行/失敗/unknown、改変された結果/ログの再利用を負例化する。\n- [ ] 49.R4 限定create/approveフローの正常例では実Leanと実Ruby/Rails replayを同一spec/入力に対して両経路で実行し、生成された証明鎖、条件付き仮定、差分結果と証拠を保存する。コンパイラなし経路を証明済みと誤表示せず、証明の起点がEffect.Programである場合は実Ruby loweringとの対応が証明かtranslation validationか契約かを明記する。\n- [ ] 49.R5 #7/#19/#21/#44/#53との依存条件を個別に判定し、未解決の前提が保証範囲へ与える影響をfail closedに扱う。証拠検証を省くmutationが負例で失敗することを確認し、whole-program equivalenceを主張しない。\n\n### 共通再Closeゲート（必須）\n- [ ] 49.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 49.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 49.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 49.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 49.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "96c21be1ffe470e919c1b66810578c9144aef3fd95e5d5043dfe544b213f833f",
+      "created_at": "2026-12-08T13:26:46Z",
+      "updated_at": "2026-12-12T09:11:38Z",
+      "closed_at": "2026-12-12T09:11:38Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/49",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/49",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZnEBw@2026-12-12T09:11:38Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZnEBw",
+      "author": "stockedge",
+      "comments": 4
+    },
+    {
+      "number": 50,
+      "state": "OPEN",
+      "state_reason": null,
+      "title": "[EPIC] Rails Formal — 証明付き業務知識基盤・理解負債解消へのロードマップ",
+      "body": "## 目的\nAI Agent による実装コスト低下を前提に、Ruby↔Lean の双方向意味保存的変換、Quint/Veil、RSpec/PBT、仕様マイニングを統合し、理解負債の解消と強い品質保証を両立する。\n\n基準: main `45e996679dcb5f50208e7da846dc5b16c8482baf` (2026-12-08)。以下は確認された残課題を整理したバックログ。49件、個別受入条件194項目。優先度 P0=14, P1=28, P2=7。実装費用を理由に保証を弱めないが、実現可能な意味論・前提・保証範囲は明示する。\n\n## 作業一覧\n### CI・証明監査\n- [ ] #1 [P0][CI-01] 証明監査に Rails.PolicyExpression と動的生成証明を組み込む\n- [ ] #2 [P0][CI-02] Ruby バージョン行列と RBS/Bundler の互換性を再現可能にする\n- [ ] #3 [P0][CI-03] RubyCore の BootedHeap 生成・snapshot 検証を clean checkout で修復する\n- [ ] #4 [P0][CI-04] Actions cache と Lean/Veil のセットアップを修復する\n- [ ] #5 [P0][CI-05] 全検証を clean checkout で再実行する統合ゲートを確立する\n\n### 共通意味論\n- [ ] #6 [P0][SEM-01] 型付き Policy Expression IR と Lean の正準意味論を確立する\n- [ ] #7 [P0][SEM-02] Policy IR から Ruby・Quint・SMT への変換を証明・translation validation する\n\n### 双方向トランスパイラ\n- [ ] #8 [P0][COMP-01] Ruby→Lean の純粋サブセットを端から端まで意味保存的にする\n- [ ] #9 [P0][COMP-02] Lean→Ruby のコンパイラ証明を frontend・emitter まで接続する\n- [ ] #10 [P1][COMP-03] 双方向変換の round-trip と refinement 型境界を検証する\n- [ ] #11 [P1][COMP-04] RubyCore の対応範囲を体系的に拡張し独立意味論を監査する\n\n### 証拠抽出\n- [ ] #12 [P0][EVD-01] RSpec/Minitest の抽出と Matcher の意味保存を検証する\n- [ ] #13 [P1][EVD-02] 証拠IRの coverage・provenance・スキーマ検証を完全化する\n- [ ] #14 [P1][EVD-03] 実行時観測の健全性と非干渉性を検証する\n\n### Rails・SQL refinement\n- [ ] #15 [P1][REF-01] Effect IR への Rails 操作 lowering と実行意味を接続する\n- [ ] #16 [P1][REF-02] Active Record・SQL の関係意味論とドメイン抽象化を接続する\n- [ ] #17 [P2][REF-03] 例外・トランザクション・部分コミットの意味保存を検証する\n- [ ] #18 [P2][REF-04] 並行処理・DB分離レベル・ロックの refinement を拡張する\n- [ ] #19 [P2][REF-05] Rails→Quint の抽象化を property 単位で証明する\n\n### 依存Gem・外部契約\n- [ ] #20 [P1][DEP-01] Gem・外部APIの契約レジストリと effect frame を一般化\n- [ ] #21 [P2][DEP-02] C/Rust製Gemの契約を言語固有の形式検証器と接続\n\n### 仕様合成・能動学習\n- [ ] #22 [P0][SYN-01] 業務述語を事前状態の意味で定義する Domain Semantic Layer\n- [ ] #23 [P1][SYN-02] 機械合成を意味コスト・SyGuS・仮説空間管理へ拡張\n- [ ] #24 [P0][SYN-03] SMT反例探索からRails具体化・再観測まで閉ループ化\n- [ ] #25 [P1][SYN-04] 介入実験を自動実行し代理変数と条件相互作用を識別\n- [ ] #26 [P1][SYN-05] ドメイン制約の証明と仮定依存グラフを実装\n- [ ] #27 [P1][SYN-06] 事前・事後・フレーム条件と状態遷移を自動合成する\n- [ ] #28 [P1][SYN-07] LLM原子命題生成と機械合成の独立評価・ガバナンスを強化\n\n### 規範仕様・不変条件\n- [ ] #29 [P1][SPEC-01] 記述的仕様と規範的仕様を独立管理して意味差分を検査\n- [ ] #30 [P1][SPEC-02] 証拠から一般Hoare obligation・non-vacuity・独立評価を生成\n- [ ] #31 [P1][SPEC-03] Veil UPDRを実業務モデルの補助不変条件合成に統合\n- [ ] #32 [P2][SPEC-04] ライブネス・公平性・非同期処理・障害回復のモデル検査\n\n### テスト・PBT・モデル検査・定理証明\n- [ ] #33 [P0][TEST-01] 業務リスクに応じた4種類の検証手法の適用計画を生成する\n- [ ] #34 [P0][TEST-02] 形式仕様からRuby/RSpec Property-Based Testingを自動生成する\n- [ ] #35 [P1][TEST-03] stateful PBTとQuintモデルベーステストを統合する\n- [ ] #36 [P1][TEST-04] 通常テスト・PBT・Quint・Leanの独立差分オラクルを統合する\n- [ ] #37 [P1][TEST-05] モデル検査の探索戦略・網羅性・反例最小化を一般化する\n- [ ] #38 [P1][TEST-06] テスト・形式仕様・実装のmutation testingを統合する\n\n### 理解負債対策\n- [ ] #39 [P1][UX-01] 検証済み業務仕様のSpecification Map・権限表・状態遷移図を生成する\n- [ ] #40 [P1][UX-02] SMT/Quintを用いたSemantic DiffとPRレビュー支援\n- [ ] #41 [P1][UX-03] Evidence Graphと設計意図・保証根拠の追跡ビューを実装\n- [ ] #42 [P1][UX-04] 実行可能な業務仕様の対話的シミュレーターと反例説明\n- [ ] #43 [P1][UX-05] 理解負債の定量評価とComprehension Gateを実証する\n\n### 保証管理・継続運用\n- [ ] #44 [P1][OPS-01] Proof-Carrying Specificationと保証レベルの統合管理\n- [ ] #45 [P1][OPS-02] 増分検証・依存影響分析・安全なキャッシュを実用化\n- [ ] #46 [P1][OPS-03] AI Agent向け検証ワークフローと安全な仕様変更ガバナンス\n\n### 実証・全体統合\n- [ ] #47 [P1][EVAL-01] 複数の中立業務アプリ・OSSで4手法の増分価値を評価する\n- [ ] #48 [P2][EVAL-02] 双方向コンパイラを用いた証明済み業務ロジックの実証\n- [ ] #49 [P2][ARCH-01] 共通IR・検証器・コンパイラを疎結合化しエンドツーエンド証明を合成する\n\n## 全体の受入条件\n- [ ] 対応subsetを明示し、全必須CIがclean checkoutで成功する。未対応・unknown・timeout・評価器異常は成功にしない。\n- [ ] RSpec→IR→Quint、Ruby→Lean、Lean→Rubyの各変換について証明済み区間、条件付き区間、差分検査のみの区間を明示する。\n- [ ] 通常テスト、PBT、モデル検査、定理証明をproperty単位で独立評価し、限定業務ドメインで接続する。\n- [ ] 記述的仕様と承認済み規範仕様を分離し、観測の一致だけで一般的な正しさを主張しない。\n- [ ] 反例の探索・具体化・再実行・回帰資産化を自動化する。\n- [ ] 仕様ビュー・Semantic Diff・Evidence Graph・対話的モデルを実装し、人間の理解度と変更影響予測精度を比較評価する。\n- [ ] コンパイラあり・なしの経路を比較し、保証の強さ・適用範囲・人間の理解への追加価値を実証する。\n- [ ] 社内・顧客固有情報を含まない中立fixture/OSSで再現可能な評価を公開する。\n\n## 運用\n個別Issueのチェック項目を満たす証明・テスト・実行結果へのリンクをPRに添付する。依存はIssue番号またはタイトルの安定ID（CI-01等）を参照する。広い研究課題は対象subsetを固定して追加Issueに分割し、任意Ruby/Rails全体の完全検証を有限の完了条件と誤認しない。",
+      "body_sha256": "7fc8c828a20d31442b368d41a0ee25debc29d02ac2c12e5208942aa145556ca3",
+      "created_at": "2026-12-08T13:27:40Z",
+      "updated_at": "2026-12-09T03:31:07Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/50",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/50",
+      "labels": [
+        "enhancement"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmZoM5g@2026-12-09T03:31:07Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmZoM5g",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 52,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P0][review] assurance: 受入条件に対応しない証拠でも resolved になる",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: 既存 #1–#49, #50\n\n## 問題\n[assurance.rb L64–127](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/assurance.rb#L64-L127) は criteria の文字列・件数と issue 単位の evidence 配列を検査するだけで、criterion→evidence の対応、実際の実行結果、証明対象、必須証拠種別を検査しない。documented_boundary もすべての criterion について完了として数える。実際に [resolution.json](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/rails_formal/assurance/resolution.json) の #8 は tested 3件を主張するが evidence は workflow とゴール文書のみ。#47 は合成集計 fixture なのに全条件 tested。#49 の定理名確認は proof composition ではない。\n\n## 再現・確認方法\ncatalog の1件に4つの受入条件を設定し、criteria を全 tested、evidence を既存 README の kind=document 1件にする。現行 validate! は resolved を受理する。test evidence の result=\"failed\" も空文字でないので受理される。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] 受入条件ごとに安定ID、必要証拠種別、実行結果・commit・入力/成果物hash・証明命題/仮定を関連づける。\n- [ ] 未実行・失敗・synthetic・外部・範囲不一致の証拠は、実装/証明が必要な条件を満たさない。\n- [ ] documented_boundary は範囲明示を要求する条件に限り完了とする。\n- [ ] 既存の全49件を元の受入条件で再監査し、証拠不足を partially_resolved/open に戻す。単に台帳の文言を書き換えない。\n- [ ] 無関係README、failed result、欠落実行artifact、別の定理、stale hash の負例を追加する。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[assurance.rb L155–319](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/assurance.rb#L155-L319) の supported_criteria とrun JSONの相互一致は証拠の真正性・関連性を保証しない。[resolution.json](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/rails_formal/assurance/resolution.json) では #3 partially_resolved / #21 open に対しGitHubはClosed、#52–#67も管理対象外。\n\n### 個別追加条件\n- [ ] 52.R1 元条件の安定ID、必要な観測可能性質・対象・範囲・検査方法・期待命題を証拠作成側から独立した契約にする。契約の変更は理由・差分・承認を記録し、自己申告supported_criteriaで適合させない。\n- [ ] 52.R2 実行証拠は信頼するrunner/CIの記録または独立再実行に結合し、実際のcommit・入力・全依存・成果物・コマンド・exit code・構造化結果・必須skip数を検証する。定理は独立した期待命題とLean環境の型/公理closureを照合する（#53）。documented_boundaryは範囲明示の条件のみ。\n- [ ] 52.R3 #1–#49の元条件を再監査し、レビューIssueも追跡対象にする。GitHub状態・元条件・台帳・独立監査の不一致を機械検出し、#3/#21等の不一致を解消する。根拠不足はpartially_resolved/open。\n- [ ] 52.R4 負例：無関係だが成功するテストにcriterion IDを付加、別定理に自称期待型を付加、手書きrun JSONとhashの同時生成、必須skip付きexit 0、古いcommit/dirty tree/未追跡依存、Closedと台帳Openの不一致、台帳外レビューIssue。全て拒否/未完了、真正な正例のみ合格。\n- [ ] 52.R5 tools/assurance.rb checkとCIで上記を検査し条件別の判定・ブロッカーを出力する。単なる台帳修正で完了としない。\n\n### 共通再Closeゲート（必須）\n- [ ] 52.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 52.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 52.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 52.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。",
+      "body_sha256": "68e0a572fef6374daed17c11ca64763ed21ec36c74a57b2bee735c8f771e7c78",
+      "created_at": "2026-12-09T03:29:20Z",
+      "updated_at": "2026-12-10T11:06:50Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/52",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/52",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrLGA@2026-12-10T11:06:50Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrLGA",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 53,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P0][review] proof-carrying: 入力JSONの自己申告で S5 / proved を取得できる",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #44, #49\n\n## 問題\n[proof_carrying.rb L44–139](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/proof_carrying.rb#L44-L139) は proof の kernel_checked をそのまま信頼する。生成proofはソースや証明自体を検証せず、通常proofも定理名を正規表現で確認するのみ。assumptions の kind=proved も自己申告。implementation.status=passed は実行証拠と結合されない。kernel_checked と有限 replay の成功だけで S5 に昇格するのは元の意味保存レベル（観測等価性の証明）とも不一致。\n\n## 再現・確認方法\nbuild の property に assumptions=[], evidence=[], proof={kind:\"generated\",kernel_checked:true}, implementation={status:\"passed\"}, approval={status:\"approved\",reviewer:\"test\",reason:\"test\"} を指定する（descriptive/normative は異なる文字列）。現行ロジックでは source/theorem/axioms の検査なしに proved / S5 となる。既存テストも実際の業務命題とは無関係な evalBool_not_not を balance property の proof に指定している。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] Lean環境で完全修飾定理名、定理型、proof の依存公理を取得し許可公理・命題の一致を検査する。\n- [ ] 証明・検証・承認を spec/実装/契約/ツールチェーンのhashと結合し、欠落や改変を拒否する。\n- [ ] 実装の有限テストとrefinement proof、完全等価性を別軸にし、S5には実際の等価性証明を要求する。\n- [ ] 空evidence、架空生成proof、他命題の定理、未承認・古い承認、observed assumption の自己昇格を負例で拒否する。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[proof_carrying.rb L244–390](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/proof_carrying.rb#L244-L390) はlive:falseが既定。[proof_carrying_test.rb L14–125](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/test/proof_carrying_test.rb#L14-L125) はsynthetic extraction/runと theorem demo : True := trivial をfull_equivalenceとしてS5にする。Trueは実装と仕様の等価性ではない。\n\n### 個別追加条件\n- [ ] 53.R1 S5の期待命題を承認済み形式仕様、対象実装/生成AST、評価意味論、観測範囲、許容入力、仮定から独立に構築する。proof JSONのproposition/strengthを期待命題の源にしない。Leanでelaborateした定理型を期待命題と定義的等価（または検証済み同値定理）で照合する。\n- [ ] 53.R2 実際のLean kernel再検証、または独立した信頼できるrunnerが対象commit・全依存・ツールチェーンに束縛して発行した証拠を必須化。既定API/CLI/CI全入口で手書き抽出JSONやhashだけではkernel_checked=true不可。live未実行は明示し、信頼できる保存証拠なしにS5不可。\n- [ ] 53.R3 モデル安全、refinement、有限テスト、translation validation、実装等価性を別軸にする。S5は実際の対象等価性証明、仮定の充足可能性・閉包、仕様/実装/契約/ツールチェーン/承認の検証済みbindingが揃う場合のみ。未モデル化部分は保証対象外。\n- [ ] 53.R4 負例：現行Demo.demo : True + full_equivalence + synthetic抽出/runと正しいhash、別propertyの真の定理、型/strength/抽出JSON同時改変、sorryAx/非許可axiom、依存欠損/更新、古い承認、observed仮定の自称proved、実装改変後の証明再利用。すべてS5/無条件proved不可。synthetic S5期待テストはbinding検査に限定する。\n- [ ] 53.R5 正例：非自明な中立業務関数で観測等価性命題・Leanソース・依存・kernelログ・定理型・公理closure・承認bindingを保存してS5を得る。仕様/実装の片側変異で証明または結合が失敗することを実行確認。\n\n### 共通再Closeゲート（必須）\n- [ ] 53.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 53.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 53.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 53.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。",
+      "body_sha256": "df41ab4c5e721d30940fefa2c9422bfacd97ad5707efdf22949afec8933d8b33",
+      "created_at": "2026-12-09T03:29:22Z",
+      "updated_at": "2026-12-10T11:06:50Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/53",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/53",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrMwQ@2026-12-10T11:06:50Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrMwQ",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 54,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][review] PBT: 全入力が事前条件で棄却されても passed になる",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #34, #30\n\n## 問題\n[verification_portfolio.rb L213–267](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/verification_portfolio.rb#L213-L267) の run は PRE が false のケースを捨て、failures.empty? のみで passed 判定する。RSpec wrapper も failures.empty? のみ。空虚なpropertyテストがCIで成功する。\n\n## 再現・確認方法\n生成contractの preconditions を [\"false\"] とし、常に失敗する postconditions=[\"false\"] を設定。全入力を skip し tested=0, failures=[], status=passed。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] trials・accepted・rejected・discard比率を報告し、最低有効件数を満たさない場合 incomplete/failed として非ゼロ終了する。\n- [ ] RSpec wrapperも report.status と有効試行数を検査する。\n- [ ] 入力ドメインの充足不能と低い生成成功率を区別する。\n- [ ] 全棄却、試行0、不正min/max、正常な境界ケースを回帰テストする。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[verification_portfolio.rb L618–710](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/lib/rails_formal/verification_portfolio.rb#L618-L710) はtested.zero?をunsatisfiable_preconditionsと診断する。反例: 整数domain 0..999999、PRE x==543210、生成した全サンプルが543210を含まない固定seed/fixture。充足するwitnessは存在するのに0件から充足不能と判定する。元の全棄却時のincomplete/非ゼロ終了修正は維持する。\n\n### 個別追加条件\n- [ ] 54.R1 充足不能、有限サンプルで有効入力未発見、低受理率、正常、solver unknown/timeout、generator不正を別の診断として定義する。tested=0のみではunsatisfiableを返さずno_valid_sample_found等とする。\n- [ ] 54.R2 unsatisfiableは正確なdomain/DB/PRE制約に対するSMT UNSATの検証済み証拠、または有限ドメイン完全列挙による証拠がある場合のみ許す。SAT witnessは正準PRE/制約評価器で再検査し、生成器へ投入可能なら再現する。未対応/unknownは充足不能にしない。\n- [ ] 54.R3 固定seedまたは決定的generator fixtureでx==543210の充足可能な希少PREを一度も生成しない反例を再現し、0件/incomplete/no_valid_sample_foundをassertする。真の矛盾PRE、低受理率、通常受理率、solver timeout/unsupported、空domain、試行0、不正min/maxも回帰検査する。\n- [ ] 54.R4 最低有効試行数・受理/棄却件数・分母・seed・生成予算・診断根拠・充足性証拠をCLI/RSpec/reportで一致させる。いかなる診断でも有効試行数不足はpassedにしない。未実行と反例を区別する。\n- [ ] 54.R5 #34/#30と診断語彙を統一し、tested.zero?だけでUNSATにするmutationを回帰テストが検出する。元の全棄却false positiveの回帰も維持する。\n\n### 共通再Closeゲート（必須）\n- [ ] 54.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 54.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 54.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 54.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 54.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "7eaf76ec4a5cd67292071eff52636dae335038c5af4319fc93c8b441ed5af8f9",
+      "created_at": "2026-12-09T03:29:24Z",
+      "updated_at": "2026-12-12T09:11:42Z",
+      "closed_at": "2026-12-12T09:11:42Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/54",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/54",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrONA@2026-12-12T09:11:42Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrONA",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 55,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][review] Policy Expression の Ruby 文字列生成がリテラルの意味を変える（eval境界）",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #6, #7\n\n## 問題\n[policy_expression_backends.rb L49–60, L147–160](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/policy_expression_backends.rb#L49-L60) は文字列を JSON.generate で Ruby の二重引用符リテラルにし、lambda 全体を eval する。JSONのエスケープはRuby文字列補間を無効化しない。文字列リテラルの内容がRuby式として評価されるため、独立評価器の意味を破り、入力によって意図しないコード実行を生じ得る。\n\n## 再現・確認方法\n無害な回帰例: Quint部分式 `\"#{1+1}\" == \"2\"` は正準評価器では false、生成Rubyでは補間され true。実アプリ/機密情報を使わずこのfixtureだけで確認する。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] 任意文字列をRubyコードとして解釈させないリテラル生成（String#dump 等の適切な実装）または eval 不使用の実行系にする。\n- [ ] 変数名・演算子・生成ASTの構文を厳密に検査し、予約語や未束縛名をfail closedにする。\n- [ ] 文字列補間・引用符・バックスラッシュ・改行・Unicodeの差分回帰と非実行テストを追加する。\n- [ ] SMT-LIBの文字列リテラルも実際のsolver文法に従い、JSON round-tripだけでsolver変換の妥当性を主張しない。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。",
+      "body_sha256": "af5708091616555f6f7134b445d0c9c9cd93aeda0d98a0b819a3ba4b4721d81a",
+      "created_at": "2026-12-09T03:29:26Z",
+      "updated_at": "2026-12-09T14:32:42Z",
+      "closed_at": "2026-12-09T14:32:41Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/55",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/55",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrPqA@2026-12-09T14:32:42Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrPqA",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 56,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][review] Semantic Diff: 両辺の評価エラーや空ドメインが差分なしになる",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #40, #6\n\n## 問題\n[semantic_diff.rb L15–45,L109–114](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/semantic_diff.rb#L15-L45) は評価エラーを :evaluation_error に変換し、両辺が同じなら next で捨てる。空ドメインでも witnesses が空のため no_observed_difference となる。\n\n## 再現・確認方法\nold_source=\"x > 0\", new_source=\"x >= 1\", domains={\"x\"=>[\"not_int\"]} では両辺エラーが消え、no_observed_difference。domains={\"x\"=>[]} でも同じ。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] 両辺正常に評価された行と、片側/両側エラー、未検査行を区別する。\n- [ ] エラー・空ドメイン・型不一致があれば no_observed_difference を返さず incomparable/incomplete とする。\n- [ ] Boolean、数値、集合、エラーの差分分類を型安全なcase分岐で扱い、想定外の差分で例外を起こさない。\n- [ ] 同一エラー、片側エラー、空ドメイン、正常な差分なし/ありを回帰テストする。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。",
+      "body_sha256": "a111a0a0998261a47f3d40d3f84322525df836536ba5df75fd7d492fce81b6ce",
+      "created_at": "2026-12-09T03:29:28Z",
+      "updated_at": "2026-12-09T06:24:29Z",
+      "closed_at": "2026-12-09T06:24:29Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/56",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/56",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrRbA@2026-12-09T06:24:29Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrRbA",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 57,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][review] Semantic Diff: 状態集合の変更を見落とし、同一モデルも structure_changed になる",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #40, #39\n\n## 問題\n[semantic_diff.rb L52–70,L129–146](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/semantic_diff.rb#L52-L70) の models は status の算出から states を除外し、transitions.values.all?(&:empty?) に unchanged も含める。\n\n## 再現・確認方法\n同じ非空 transitions を持つモデル同士は unchanged が非空なので structure_changed。transitions=[] / invariants=[] で states のみ変更すると no_structural_change。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] status は added/removed/changed のみを、states/transitions/invariants 全てについて判定する。\n- [ ] 同一モデル・状態のみ変更・transitionのみ変更の負例を追加する。\n- [ ] 構造差分と振る舞い差分を区別し、PRレポートには実際の判定範囲を含める。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。",
+      "body_sha256": "f38d68875a886a70c8898d3de1ed68229422b4de2e3d07143af27f149772e11f",
+      "created_at": "2026-12-09T03:29:30Z",
+      "updated_at": "2026-12-09T06:24:29Z",
+      "closed_at": "2026-12-09T06:24:29Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/57",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/57",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrSyw@2026-12-09T06:24:29Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrSyw",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 58,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][review] MutationRunner: ベースライン失敗・クラッシュ・設定エラーを killed と誤判定",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #38, #47\n\n## 問題\n[verification_portfolio.rb L412–443,L470–521](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/verification_portfolio.rb#L470-L521) は変異前のbaselineを実行せず、timeout/ENOENT以外の全非ゼロ終了（signal終了も1へ変換）を killed とする。\n\n## 再現・確認方法\n検証コマンドが変異前から exit 2 するfixture、または signal終了するfixtureを指定しても killed と分類される。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] 変異前の同一コマンドの成功を前提条件とする。\n- [ ] 検証器ごとに構造化された assertion/property/proof failure を判別し、構文/設定/ツール/クラッシュ/timeout を invalid/error/unknown に分離する。\n- [ ] 元と変異後の実行ログ・commit/hash・検査範囲を保存する。\n- [ ] baseline failure、signal、環境エラー、真の違反、survivedの負例でmutation scoreの誤加算を防ぐ。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[verification_portfolio.rb L1717–1729](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/verification_portfolio.rb#L1717-L1729) は特定エラー文字列に一致しない非ゼロ終了をkilledとする。例：mutant時のみ検証器が exit 17 / stderr 'database unavailable' ならproperty違反でないのにkilledになり得る。関連#38。\n\n### 個別追加条件\n- [ ] 58.R1 変異前後を同一検証器・コマンド・設定・seed・環境で実行し、baselineの必須検査が実際に全て成功した場合のみmutant評価する。baseline失敗/skip/未実行はinvalid_baseline。\n- [ ] 58.R2 RSpec/Minitest、PBT、Quint、Lean等のadapterごとに構造化結果を解析し、実際のassertion/property/証明義務違反で対象変異に対応するものだけkilled。非ゼロexitやstderrの非該当だけではkilled不可。構文/設定/依存/クラッシュ/timeout/skip/未知終了をinvalid/error/unknownに分離。\n- [ ] 58.R3 元/変異の対象hash・差分・コマンド・exit/signal・構造化結果・stdout/stderr・tool version・対象property/実行範囲を保存。失敗/未実行/等価と判定されたmutantを検出成功に加算せず分母・除外理由も明示する。\n- [ ] 58.R4 負例：baseline fail、signal、ENOENT、設定不備、構文エラー、通信/DB失敗、未知の非ゼロexit 17、timeout、テスト0件/skip、構造化結果欠損/偽造、正常exitでsurvived。killed数が増えないことをCIで確認。\n- [ ] 58.R5 正例：実assertion/property違反・モデル違反・証明義務失敗を発生させ、各adapterでkilledを実測。失敗原因が不明な場合は保守的unknownとし、手法別scoreが再現可能なfixtureを残す。\n\n### 共通再Closeゲート（必須）\n- [ ] 58.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 58.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 58.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 58.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。",
+      "body_sha256": "86dca2be3e8615cc19fbdb9faf56629cbb797559594aad34d9bac8b41aa6b378",
+      "created_at": "2026-12-09T03:29:31Z",
+      "updated_at": "2026-12-10T11:05:57Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/58",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/58",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrUHA@2026-12-10T11:05:57Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrUHA",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 59,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][review] Version Space: 既観測行だけで候補を比較するため未観測の識別可能性を評価できない",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #23, #24\n\n## 問題\n[domain_synthesis.rb L98–164](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/domain_synthesis.rb#L98-L164) は全観測と一致した候補だけを consistent に残した後、同じ @rows で distinguishability を探索する。この集合で差分がないのは定義上当然。unique_minimum は意味的な一意性と別であり、未観測差分を検出しない。\n\n## 再現・確認方法\n候補 [\"admin\",\"admin and active\"]、観測 (false,true)->false, (true,true)->true。最小候補は admin だが (true,false) で異なる。現在 unobserved_difference.any_distinguishable=false。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] 候補のコスト最小性と意味的識別可能性を別statusにする。\n- [ ] 既存のZ3 distinguisherを接続し、許容ドメインで未観測の差分入力を探索する。\n- [ ] 未探索候補・有限ドメイン・予算切れ・実現不能/unknown を明示する。\n- [ ] 差分入力を具体化・実行・観測追加・再合成する閉ループを独立fixtureで確認する。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[domain_synthesis.rb L339–398](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/domain_synthesis.rb#L339-L398) のSMT識別は改善したが、[test L180–200](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/test/domain_synthesis_test.rb#L180-L200) はwitnessのresult=trueを人手で追加して再合成する。実装から結果を再観測する閉ループの証明ではない。\n\n### 個別追加条件\n- [ ] 59.R1 候補コスト最小性と意味的識別可能性を独立したstatusにし、探索候補/除外候補/文法/予算・許容型/ドメイン/DB制約/業務前提を記録する。観測由来の有限範囲での同値を全域同値と表示しない。\n- [ ] 59.R2 Z3等で未観測の識別入力を探索し、SAT witnessを両候補の正準評価で再検証する。UNSATは対象範囲と仮定・信頼境界を明記、solver不在/unknown/timeout/実現不能を区別する。\n- [ ] 59.R3 witness→中立アプリ/Rails fixtureで実現可能な初期状態/操作/入力への具体化→実oracle実行→実測結果/trace取得→観測追加→再合成を自動連結し、各ステップの対象digestとログを保存する。期待ラベルや手動trueを実観測に代用しない。\n- [ ] 59.R4 負例：adminとadmin and activeが既観測で一致するケース、witnessのDB制約違反、具体化失敗、実行例外、solver不在/timeout、偽観測、実装を別の候補に変更したケース。実行失敗は観測成功にせず、実装変更に応じ再合成結果が変わることを示す。\n- [ ] 59.R5 正例：少なくとも1つの中立業務fixtureで実Z3からadmin=true, active=falseを発見・具体化し、実装を実行してラベルを決定し、候補を実測に従い除外するまでをCIで再現。停止条件/反復数/未解決候補を報告。\n\n### 共通再Closeゲート（必須）\n- [ ] 59.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 59.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 59.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 59.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。",
+      "body_sha256": "ce9c8d1099c5fdbbddcd5673639038cfd0c9ae1116404e8b736bef727d118ee9",
+      "created_at": "2026-12-09T03:29:33Z",
+      "updated_at": "2026-12-10T11:08:40Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/59",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/59",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrVkQ@2026-12-10T11:08:40Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrVkQ",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 60,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][review] Native dependency: バージョン・契約・証明の関連がなくても S4 になる",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #20, #21\n\n## 問題\n[dependency_registry.rb L20–69,L83–130](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/dependency_registry.rb#L83-L130) は native entry を id のみで対応し、certificate の存在と任意shaを確認する。lockfileはgem名しか抽出せず、対象版・ソースhash・契約命題を束縛しない。native_check に issues があっても status=proved なら assurance_cap=S4。\n\n## 再現・確認方法\n純粋な Rust依存に contract.status=proved、native.verification.status=proved と指定する。証明artifactが欠損して issues がある場合でも assurance_cap はS4。sha256なしの無関係な既存文書もcertificateとして受理され得る。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] native検証の失敗・欠落・不明時は保証レベルを引き下げる。\n- [ ] gem/version/platform/source hash、operation、FFI契約のhash、tool version、実行結果、certificate hash を必須化する。\n- [ ] synthetic fixture と実ツールによる実行証拠を区別する。\n- [ ] 依存更新・違う契約・破損artifact・未検証外部依存の負例を追加する。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[dependency_registry_test.rb L151–180](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/test/dependency_registry_test.rb#L151-L180) の test_executed_native_evidence_with_a_valid_tool_run_can_reach_s4 は、[synthetic fixture](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/test/fixtures/contracts/native_auth_verification.json) の synthetic=false、execution_kind=\"executed\" と status/version/trust/tool_run を組み立て、既存のfixture証明書hashを指定してS4を期待する。実際のKani実行のないfixtureを実証拠へ昇格させるテストであり、元の問題（実証拠と合成fixtureの区別）が再発している。[validate_tool_run](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/lib/rails_formal/dependency_registry.rb#L709-L835) は整合性中心で、自己申告されたargv/exit 0/hash/trustだけでは実行の真正性や証明命題は保証されない。#21と共同修正。\n\n### 個別追加条件\n- [ ] 60.R1 synthetic fixtureの既存logを保持したまま、synthetic=false、execution_kind=executed、tool_run、exit=0、各hash/trustを整合させた反例を実行し、registered/S4を拒否する。旧 test_executed_native_evidence_with_a_valid_tool_run_can_reach_s4 は実行していないfixtureをS4とする期待値を廃止し、明示的な負例に変更する。\n- [ ] 60.R2 S4は信頼済みrunnerによる再実行、または独立に検証可能な署名付き実行attestation/検査可能証明書に限定する。実行元の信頼根拠、実行ID、ソース/ビルド設定/依存版/操作/FFI契約/検証命題/検証器版/argv/入力・出力hash/成功結果を束縛し、署名の鍵・権限・対象を確認。自己申告フラグと自己計算hashだけではS4不可。\n- [ ] 60.R3 証明書の内容から対象のproperty/assertion・harness・検査範囲・成功/失敗・未検査項目を抽出して契約と照合する。外部検証器への信頼とLean kernel checkedを区別し、範囲や対応命題が不明ならS4未満に降格する。\n- [ ] 60.R4 負例：同じ署名の別契約/版/操作への転用、合成ログ、無関係ログのhash付与、署名欠落/改変、出力に成功と失敗が混在、証明対象なし、未検査/timeout/unknown、依存更新。いずれもS4にしない。正例は中立Rust/C fixtureを実際に実行して外部保証として登録する。\n- [ ] 60.R5 #21と共通のevidence validatorを利用し、#60の再Close時に#21の関連条件と#84への同期を確認する。正常な下位保証レベルの利用は維持し、失敗・未実行をprovedと表示しない。\n\n### 共通再Closeゲート（必須）\n- [ ] 60.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 60.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 60.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 60.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 60.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "2a5c234b347b3bbe218fb43dbca201764bab3a45413f4164026da25b0c704b22",
+      "created_at": "2026-12-09T03:29:35Z",
+      "updated_at": "2026-12-12T09:11:45Z",
+      "closed_at": "2026-12-12T09:11:45Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/60",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/60",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrWzQ@2026-12-12T09:11:45Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrWzQ",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 61,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][review] 増分キャッシュ: 出力の存在だけで改変された成果物を再利用できる",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #45, #44\n\n## 問題\n[proof_carrying.rb L167–185](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/proof_carrying.rb#L167-L185) の reusable? は key と required_outputs の File.file? だけを検査し、artifact hashや内容・成功statusを確認しない。\n\n## 再現・確認方法\n正しいkeyのcache entryに対し、required outputを任意の \"{}\" や失敗結果で置き換えても reusable=true。既存 test_incremental_cache_requires_exact_key_and_outputs でも \"{}\" の存在のみで成功を期待する。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] 必要入力と出力のdigest・schema・成功status・generator/checker versionをcache manifestに保存する。\n- [ ] 破損・改変・旧schema・失敗結果・不足出力を再利用不可とする。\n- [ ] 欠落mappingや未確認依存は全検証にfallbackする。\n- [ ] clean run とcache hitを同一証拠で比較し、出力改変・偽status・入力変更の負例をCIに追加する。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[proof_carrying.rb L700–760](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/proof_carrying.rb#L700-L760) はcache manifestのpassed自己申告を信じ、旧schema 1も許可し、入力/契約の再検証や出力内容の成功確認が不十分。任意の失敗出力へhashを再計算したmanifestを付ける反例が考えられる。\n\n### 個別追加条件\n- [ ] 61.R1 キャッシュキーを実入力・全推移依存・契約/仕様・toolchain・generator/checker版・検証設定/対象scopeから決定的に再計算し、manifestの宣言と照合。未確認依存・mapping不明は全検証へfallback。\n- [ ] 61.R2 現行の厳格schemaのみ許可し、必要入力/出力digest・構造化実行status/exit/skip・runner provenance・対象commit/入力bindingを必須化する。旧schemaは再検証/再生成し、無条件に再利用しない。任意ファイルのhashとpassedの自己申告のみでは再利用不可。\n- [ ] 61.R3 キャッシュは信頼する検証runnerの成功記録または独立再検証に由来するものに限る。出力内容/証明artifactのschema・対象・成功状態を検査し、manifestと出力の同時改変・別commit/別propertyの証拠・入力の再計算不一致を拒否。\n- [ ] 61.R4 負例：失敗出力に新hashとpassedを付与、旧schema、任意{}、不足/破損出力、入力/契約/推移依存/tool更新、偽generator版、mapping欠落、必須skip、別対象の正規artifact。すべてcache missまたは全検証となる。\n- [ ] 61.R5 正例：同一対象でclean run→cache hit→依存変更後再実行を実行し、clean/cacheの実際の検証結果・保証範囲・証拠を比較して一致を確認する。CIで回帰試験とヒット/ミス/再実行理由を保存。\n\n### 共通再Closeゲート（必須）\n- [ ] 61.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 61.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 61.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 61.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。",
+      "body_sha256": "8aff691d429adc228dcac88930ef0bf410019fe54d9434d26355f5f1a537ad99",
+      "created_at": "2026-12-09T03:29:37Z",
+      "updated_at": "2026-12-10T11:08:43Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/61",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/61",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrYWw@2026-12-10T11:08:43Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrYWw",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 62,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][review] EvaluationMatrix: unknown/failed の自己申告結果が valid と追加欠陥数に入る",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #47, #48\n\n## 問題\n[evaluation_matrix.rb L35–80](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/evaluation_matrix.rb#L35-L80) は method.status を保存するが valid 判定には unknown の数値しか使わず、欠陥集計もstatusを無視する。欠損値を to_i で0化するため、未実行が valid になり得る。[neutral_apps.json](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/test/fixtures/evaluation/neutral_apps.json) は実行結果ではなく手書きの集計fixture。\n\n## 再現・確認方法\n各methodに status=\"unknown\" または \"failed\"、unknown=0、defects=[\"arbitrary\"] を与えると valid となり defect に算入される。空の method object も unknown=0 になる。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] 全methodの実行status、実行artifact、対象version/seed、holdoutのprovenance、変異ごとの結果を検証する。\n- [ ] unknown/failed/not_run/synthetic を実証結果から除外し incomplete とする。\n- [ ] 非負件数・killed<=total・独立holdout・欠損項目を検査する。\n- [ ] #47 の実データ/中立fixture実行による増分比較を行い、合成集計fixtureのテストを実証と混同しない。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[evaluation_matrix.rb L44–110,L325–435,L537–550](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/lib/rails_formal/evaluation_matrix.rb#L537-L550)。artifact_valid? はroot配下のファイル存在とSHA-256を確認するが、ファイルが当該methodの実行結果かを解析しない。反例A: provenance.kind=executed、holdout=true、holdout_provenanceに任意文字列、各method status=passed, seed=1, version=\"fixture\", unknown=0, mutants_total=1, mutants_killed=1, false_positives=0, defects=[\"invented\"] を設定し、全artifactをREADME.md等の既存ファイルと正しいhashにする。schema 1では実行していないmethodがvalid/集計対象になり得る。schema 2でもrunsの自己申告とvariant artifactのhash整合だけでは同じ問題が残る。反例B: normalのstatus=failed、PBT=passedの場合、normalの欠陥を空配列として差分集計すると未成立のbaselineに対する増分が生じ得る。元条件C4が要求する実評価 #47 は監査時Open。\n\n### 個別追加条件\n- [ ] 62.R1 schema 1/2両方で実行artifactのschema・内容・署名/信頼済み実行provenanceを検証し、application/source revision、method、translation mode、seed、tool version、holdout、mutant ID、argv、実行status、結果hashをrun/variant単位で束縛する。README等の無関係artifact・手書きJSON・自己申告executedではvalidにしない。legacy形式を安全に拒否/移行する。\n- [ ] 62.R2 各seed×method×modeのbaselineとmutant別生ログから件数・defects・killed/total・false_positive・unknown・coverageを再計算し、入力の集計値との矛盾、未知/重複ID、同一artifact使い回し、負値、分母不一致を拒否する。実行していない変異をkilledにしない。\n- [ ] 62.R3 train/holdoutの内容・対象revision/分割・独立性をhash/IDで検証し、既知反例のみ・重複・リーク・単なる文字列provenanceを拒否。比較は同じapp/seed/mutant集合と成功済みbaselineに限定し、baseline failed/unknown/欠損の増分はnot_comparableとしゼロ扱いしない。\n- [ ] 62.R4 反例A/B、schema 2の架空runs、実artifactを別method/seed/modeに再利用、集計値改変、全skip、synthetic/unknown/failed/not_run/timeout/unsupported、空の分母を回帰検査。いずれもvalid/増分欠陥数/成功率へ混入しない。実行したfixtureの正例と集計の独立オラクルを用意する。\n- [ ] 62.R5 #47が求める実データ/中立fixtureで実行した4手法の増分比較について、実行成果物・再現手順・条件別結果を本IssueのC4へ束縛する。合成集計fixtureだけではC4未達。#47自体のClose状態だけで達成とみなさない。\n\n### 共通再Closeゲート（必須）\n- [ ] 62.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 62.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 62.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 62.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 62.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "9118a56669a63eea0dee5adf9d3fc84735f3cea58f5b9b9d307df6c34f42f1e3",
+      "created_at": "2026-12-09T03:29:38Z",
+      "updated_at": "2026-12-11T13:02:13Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/62",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/62",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrZsw@2026-12-11T13:02:13Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrZsw",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 63,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P1][review] PBT shrink: ドメイン外へ縮約し、縮約後の結果が元の入力のままになる",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #34, #35\n\n## 問題\n[verification_portfolio.rb L196–252](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/verification_portfolio.rb#L196-L252) の shrink は integer に0や半分を候補にするが generator のmin/max/enum制約を検査せず、採用時は failure.args だけを書き換える。failure.result/errorは元の入力のまま。\n\n## 再現・確認方法\nmin=10,max=20、PRE=true の整数propertyで失敗したとき、0が縮約候補になり得る。採用後の記録resultが0の実行結果ではない可能性がある。\n\n※ GitHub上のソースとテストを静的監査した結果。上記の再現例を回帰テストとして実行し、実際の挙動を確定すること。\n\n## 受入条件\n- [ ] 縮約候補が型・生成ドメイン・DB制約・PREを満たすことを検査する。\n- [ ] 同種のproperty違反を維持し、最終入力を再実行してactual result/errorを更新する。\n- [ ] 縮約が別の例外や不正入力にすり替わらない負例を追加する。\n- [ ] 最終反例を期待値・seed・対象hash付きの再実行可能なRSpecへ保存する。\n\n## 共通方針\n機密情報を持ち込まず、中立fixtureで検査する。単に検査器や台帳の出力を成功へ変更せず、保証の根拠を実行・証明・artifactで示す。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-11）\n\n監査基準 main `2a7f3fa8fa0e6a1c908f02f61f79067e4391de41`。既存の受入条件は全て維持し、以下を必須追加する。過去の修正実績を否定するものではない。以下の反例はソース/テストの静的監査に基づくため、実行による再現と修正後の回帰検証を行うこと。\n\n**再Open理由・反例**：[verification_portfolio.rb L540–616](https://github.com/stockedge/lean-ruby-transpiler/blob/2a7f3fa8fa0e6a1c908f02f61f79067e4391de41/lib/rails_formal/verification_portfolio.rb#L540-L616)。前回のドメイン検査・actual更新は改善済みだが、縮約候補に整礎な減少条件がない。min=-1,max=1、PRE=true、同一POST違反を常に返す関数では 0→-1（value-1）→0（候補0）が繰り返される。現在のループに訪問済み/予算判定がないため停止しない可能性がある。別の例として最終再実行で違反が消える非決定的fixtureを用意し、非再現の結果を有効な反例と扱わないことを確認する。#34と共同修正。\n\n### 個別追加条件\n- [ ] 63.R1 縮約の採用条件に厳密な整礎尺度の減少を追加し、同値・悪化・既訪問候補を拒否する。全引数について尺度を明示し、負整数の縮約・配列/集合/文字列・型/DB/PRE制約を維持する。予算上限と停止理由を必須化する。\n- [ ] 63.R2 整礎性・採用ごとの減少・停止性をLeanで証明し、Ruby実装の採用判定との対応を独立検査する。0↔-1、負数の床除算、境界、定数違反、候補が別の例外になる例を制限時間付きで回帰検査する。候補採用条件の削除mutationを必ずkillする。\n- [ ] 63.R3 元の違反signature（property ID、失敗postcondition、例外class等）を保持し、最終入力の独立再実行でactual/result/errorを更新する。最終signature不一致、flake、reset失敗はnon_reproducible/incompleteとし、再現成功や最小反例として保存しない。\n- [ ] 63.R4 回帰RSpecには最終入力、独立期待値、seed、対象/仕様/生成器hash、縮約過程/停止理由、再現結果を保存。予算超過時は未完了/局所最小を区別する。変更されたhashや壊れた反例artifactの再生を拒否する。\n- [ ] 63.R5 #34と共有のshrinker実装を使う場合も本Issueの全反例と元のmin=10,max=20の反例を実行し、別issueの成功件数だけでCloseしない。#35のstateful最終再現ゲートと保証語彙を整合させる。\n\n### 共通再Closeゲート（必須）\n- [ ] 63.G1 元条件C1以降と追加R/G条件を条件IDごとにPR、対象commit、実装、テスト名/証明命題、独立期待値、コマンド、ツール版、入力/依存/成果物digest、実行ログ・実測値に束縛する。総テスト件数、パスの存在、自己申告status、署名/hashだけを意味的充足の代用にしない。明示された証明条件はLean等の実定理の型・仮定・公理closure・実装との対応を確認する。\n- [ ] 63.G2 中立fixtureで旧commitの反例を再現（無限ループは外部timeout等で検出）、修正後の正しい結果/拒否と正常正例を同じ期待値で実行する。修正を無効化する代表的mutationが回帰テストで失敗することを必須とし、期待値・検証器・台帳の書き換えだけで合格させない。静的指摘が再現しない場合は理由と実行証拠を記録して独立レビューする。\n- [ ] 63.G3 統合対象commitのclean checkoutで本Issueに必要なテスト、実際の外部ツール、証明、証拠検証を再実行する。必須skip/timeout/unknown/未実行/失敗/再現不能は未完了とし、明示的対象外は根拠と信頼境界を記録する。hosted CIが元条件で必須ならbilling等の障害中もOpen維持しローカルで代替しない。\n- [ ] 63.G4 実装担当から独立したレビューで、元/追加条件すべての合否・反例・証拠の意味的対応を再判定する。#52/#53の問題を踏まえ、保証発行器自身の負例を確認する。検証対象を狭める、条件を削除する、allowlistで回避する変更は独立承認なしに不可。\n- [ ] 63.G5 #84の最新GitHub snapshot/catalog/criterion_contracts/resolution/audit_findings/attestationを全条件ID・本文hash・revision・stateと同期する。レビューIssueもallowlistから外して台帳へ登録し、追加条件は検証前not_run、解消済みとはしない。freshな同期・assurance gateで当該Issueがclose_eligible、元/追加必須条件が全て合格し、独立レビューが確認できた場合のみCloseする。",
+      "body_sha256": "df770f27e2d0ba1a898b3e020dfcd71ea704258fb90955b2fab44dc584be7225",
+      "created_at": "2026-12-09T03:29:40Z",
+      "updated_at": "2026-12-12T09:11:50Z",
+      "closed_at": "2026-12-12T09:11:50Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/63",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/63",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnrbNA@2026-12-12T09:11:50Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnrbNA",
+      "author": "stockedge",
+      "comments": 3
+    },
+    {
+      "number": 64,
+      "state": "CLOSED",
+      "state_reason": "completed",
+      "title": "[P0][review] Lean 等価性判定: 型付き証明が正常終了を要求せず none=none でも通る",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #1, #6, #7\n\n## 問題\n[policy_expression_lean_semantics.rb L205–224,L258–282](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/policy_expression_lean_semantics.rb#L205-L224) の semantic_theorem_source の結論は evalBool env left = evalBool env right のみ。追加した missing-var 補題はこの証明経路に正常終了条件を追加していない。[Rails/PolicyExpression.lean](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/Rails/PolicyExpression.lean) の集合間等価性は依然 none、集合サイズは List.length。型付与だけでは集合表現の重複や評価可能性を保証しない。prove は成功終了と出力中の error の有無だけで採用し、axiom closure の許可リスト照合を行わない。\n\n## 再現・確認方法\n同じ集合比較（例: s == Set(1)）または集合比較と同じ比較の否定を含む式で、証明された命題が正常 Bool の等価性か、単なる Option 値の一致かを確認する。型付き証明で両辺 none の命題が成立するケースを負例にする。実際の Lean tactic の成否は回帰実行で確認する。\n\n※ ソース・テストの静的監査。再現例を実行し回帰テストで確定すること。\n\n## 受入条件\n- [ ] 式のwell-typedness・集合表現不変条件・正常評価可能性を証明の前提/結論に含める。\n- [ ] 正常な Bool の等価性と error-preservation は異なる保証として報告する。\n- [ ] 生成証明の定理型・公理closureを厳格に検査し、空/取得失敗の監査結果を成功にしない。\n- [ ] 集合等価性・重複・型違い・両辺noneをLean/Ruby/Quintで回帰検査する。\n\n機密情報を含めず中立fixtureで検証し、実行・証明・artifactで受入条件を満たす。",
+      "body_sha256": "4f07247748fb8439d4bebaeb43c6e9eb04b07d141322dde57f0cfbce6860c54b",
+      "created_at": "2026-12-09T03:30:44Z",
+      "updated_at": "2026-12-09T14:32:41Z",
+      "closed_at": "2026-12-09T14:32:41Z",
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/64",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/64",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnsP-g@2026-12-09T14:32:41Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnsP-g",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 65,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P0][review] 仕様変更の承認が自己申告フラグと使い回し可能な承認文字列に依存する",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #29, #46\n\n## 問題\n[proof_carrying.rb L142–158](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/proof_carrying.rb#L142-L158) の authorize_change は変更側が指定する normative_spec_changed / weakening と verification.status を信頼する。承認は property/kind/reviewer/reason の一致だけで、新旧仕様のhashや実際の変更commitとの結合がない。\n\n## 再現・確認方法\n規範仕様を変更するファイルを files に含めながら normative_spec_changed=false, weakening=false, verification={status:\"passed\"} とすると、人間承認なしで authorized=true。古い承認も同じpropertyなら再利用できる。\n\n※ ソース・テストの静的監査。再現例を実行し回帰テストで確定すること。\n\n## 受入条件\n- [ ] 変更前後の承認済み規範仕様のhashを独立に比較し、自己申告だけで変更無しと判定しない。\n- [ ] 承認を特定の差分・commit・property・検証artifact・信頼できる承認主体に結合する。\n- [ ] 検証結果は現行commitの実行artifactから取得し、未検証・変更後・期限切れの承認を拒否する。\n- [ ] フラグの偽装、承認使い回し、同じpropertyの別変更、偽passedを拒否する負例を追加する。\n\n機密情報を含めず中立fixtureで検証し、実行・証明・artifactで受入条件を満たす。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[proof_carrying.rb L570–678](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/proof_carrying.rb#L570-L678) はbefore_hashes/files/weakeningを変更側から取得する。変更後hashをbeforeへコピーすると変更を隠せる。verification artifactも存在/hashのみで、実行成功を独立確認しない。\n\n### 個別追加条件\n- [ ] 65.R1 保護された承認済み基準ref/commitと実際の対象commitのGit tree/diffから規範仕様・契約・manifest・関連生成物の追加/削除/rename/変更を独立検出する。入力files/before_hashes/weakeningは補助のみ。基準不明・分類不明・dirty/未追跡・対象commit不一致は拒否/要承認。\n- [ ] 65.R2 規範仕様変更・弱体化・意味差分不明には認証済み人間reviewerの承認を必須とし、property・基準/対象commit・差分digest・仕様/契約/ツールチェーン・検証artifact digest・有効期限に結合する。文字列reviewer名のみを信用しない。承認取り消し/期限切れ/変更後再利用を拒否。\n- [ ] 65.R3 検証artifactのschema・信頼runner由来・対象commit/property・入力/依存・必須検査の完了・exit/skip・成果物hashを確認する。passedと任意ファイルhashだけではauthorize不可。承認と検証を同一差分に結合。\n- [ ] 65.R4 負例：変更後hashをbeforeへコピー、files省略/rename/削除、false flag、別commit/property/差分承認、reviewer偽装、期限切れ/取消、手書きpassed/無関係Markdown/skip/古いartifact、承認後変更。すべて拒否/要承認とし見逃さない。\n- [ ] 65.R5 正例：実装のみの変更を独立判定して許可し、実際の規範変更は承認前に拒否、認証済み差分固有承認と真正な検証成功後にのみ許可。CLI/CI/Agent入口で実行し監査ログを保存。\n\n### 共通再Closeゲート（必須）\n- [ ] 65.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 65.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 65.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 65.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。",
+      "body_sha256": "88b57ff680d631e1c682ef29b2cb6a6424f621c21a2ffc1080a5d09c76d3a0a8",
+      "created_at": "2026-12-09T03:30:47Z",
+      "updated_at": "2026-12-10T11:06:50Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/65",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/65",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnsSyg@2026-12-10T11:06:50Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnsSyg",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 66,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][review] 探索レポートの inductively_safe / proof_of_all_states に証明証拠が不要",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #37, #31\n\n## 問題\n[verification_portfolio.rb L351–395](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/verification_portfolio.rb#L351-L395) は method=inductive, result=safe だけで inductively_safe と claims.proof_of_all_states=true を返す。exhaustive も自己申告の exhausted=true と正の states のみ。安全性の対象model/property/実行artifact/証明書を必須としない。\n\n## 再現・確認方法\nexploration_report({\"method\"=>\"inductive\",\"result\"=>\"safe\"}) を呼ぶと証明実行も証明書もなく全状態の証明と分類される。\n\n※ ソース・テストの静的監査。再現例を実行し回帰テストで確定すること。\n\n## 受入条件\n- [ ] safeを主張するには実際のmodel/property hash、tool version、実行statusと証明/探索artifactを必須化する。\n- [ ] 帰納証明は初期成立・閉包・含意の確認結果を検査する。\n- [ ] 探索範囲・証明対象・未モデル化範囲を表示し、実Railsへの保証と区別する。\n- [ ] 自己申告safe、別modelの証明、timeout、空探索、未検証証明を拒否する負例を追加する。\n\n機密情報を含めず中立fixtureで検証し、実行・証明・artifactで受入条件を満たす。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[verification_portfolio.rb L1177–1293](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/verification_portfolio.rb#L1177-L1293) と [test L279–362](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/test/verification_portfolio_test.rb#L279-L362) はISSUE_RESOLUTION_GOAL.md、a/bの繰返しhash、init/closure/implication=trueで全状態safeを期待する。関連#37。\n\n### 個別追加条件\n- [ ] 66.R1 実探索/証明adapterで実model・property・初期条件・遷移・仮定・探索設定・commit・tool版/command・入出力digestを結合した証拠を生成し、独立runner/CI証拠または再実行で検証する。任意文書・形式だけ正しいhash・completed/coverageの自己申告は不可。\n- [ ] 66.R2 exhaustively_safeは非空初期状態・有限対象空間・実際の探索完了/打切りなし・実測coverage・対象property成立が確認された場合のみ。0状態/timeout/予算終了/unsupportedは全状態保証にしない。bounded/simulationは別statusかつproof_of_all_states=false。\n- [ ] 66.R3 inductively_safeは初期成立・遷移閉包・要求propertyへの含意を独立に生成し、Lean/Veil等の実証明結果・公理/信頼境界・model/命題hashを照合した場合のみ。3つのtrue・別モデル証明・充足不能初期条件を拒否（#53）。\n- [ ] 66.R4 負例：現行Markdown+a/b hash+true3件、別モデル/property/探索範囲の正規artifact、偽coverage.source、0状態、途中終了/timeout、証明義務1件欠落/失敗。未検証/不完全/違反としproof_of_all_states=false。\n- [ ] 66.R5 正例：小型Quintモデルの実全探索と独立検証した帰納証明を実行し、safe/到達可能違反/有界のみsafeを区別。違反モデルへ変異しsafeにならないことを確認。実Railsのrefinement未証明ならモデル内保証のみ表示。\n\n### 共通再Closeゲート（必須）\n- [ ] 66.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 66.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 66.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 66.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。",
+      "body_sha256": "b3ac33bd18d5efe761edb5012b16a8bf195000029528ba3bab5165b6aaf3a2b6",
+      "created_at": "2026-12-09T03:30:49Z",
+      "updated_at": "2026-12-10T11:06:51Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/66",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/66",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnsUOw@2026-12-10T11:06:51Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnsUOw",
+      "author": "stockedge",
+      "comments": 2
+    },
+    {
+      "number": 67,
+      "state": "OPEN",
+      "state_reason": "reopened",
+      "title": "[P1][review] Translation Validation: 空の検証ドメインで成功し、変更済み生成物のテストが実行検証になっていない",
+      "body": "## レビュー対象\nmain `a539f5e651d388d90a5d11a6c7be5c540e52f19a` / PR #51\n関連: #7, #36\n\n## 問題\n[policy_expression_backends.rb L153–225](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/lib/rails_formal/policy_expression_backends.rb#L153-L225) は空配列domainを許容し、rows=0なら witnessなしで translation_validated。types は normalize_value で参照されず、実際の型検査がない。さらに [test/policy_expression_backends_test.rb](https://github.com/stockedge/lean-ruby-transpiler/blob/a539f5e651d388d90a5d11a6c7be5c540e52f19a/test/policy_expression_backends_test.rb) の test_translation_validation_finds_a_disagreement_witness は Ruby 文字列を置換し異なる文字列であることだけをassertし、改変済み生成物を評価して不一致を検出していない。\n\n## 再現・確認方法\nB.validate(\"x > 0\", variables:[\"x\"], domains:{\"x\"=>[]}) は domain_size=0 で translation_validated。既存の変異テストは本体検証器が変異を検知できなくても通る。\n\n※ ソース・テストの静的監査。再現例を実行し回帰テストで確定すること。\n\n## 受入条件\n- [ ] 空ドメイン・不正型・未束縛変数・非Boolな権限式をincomplete/unsupportedとして扱う。\n- [ ] 生成物そのものを入力として独立評価し、変更された生成物から実際のwitnessを得る負例を作る。\n- [ ] Quint/Lean/実SMTの評価結果を必要なscopeで照合する。未対応backendを完全検証としない。\n- [ ] 有効評価件数とbackend別の実行・失敗・未実行件数を報告する。\n\n機密情報を含めず中立fixtureで検証し、実行・証明・artifactで受入条件を満たす。\n\n---\n\n## 再監査で追加された受け入れ条件（2026-12-10）\n\n監査基準 main `c7e4f0f679168211a73e9c73c43d6328f74dbe8e`。元条件は維持し、以下を追加する。静的監査の反例は修正時に実行で確認すること。\n\n**再Open理由・反例**：[policy_expression_backends.rb L546–591](https://github.com/stockedge/lean-ruby-transpiler/blob/c7e4f0f679168211a73e9c73c43d6328f74dbe8e/lib/rails_formal/policy_expression_backends.rb#L546-L591) はnot_requestedをconsistentと同様にcomplete扱いし、実Quint/Z3未実行でもtranslation_validatedを返し得る。関連#7。\n\n### 個別追加条件\n- [ ] 67.R1 検証scopeごとに必須backend（Ruby、Lean、実Quint、実SMT/Z3、JSON/内部parser等）を明示する。内部serializer/evaluatorの照合と実backendの検証を別statusにし、必須のnot_requested/unsupported/skip/timeout/unknown/未実行があれば全backendのtranslation_validated不可。限定scopeの成功は対象を明記する。\n- [ ] 67.R2 非空かつ型が正しい検証ドメイン、全自由変数の束縛、Bool式、集合の型・外延的意味を検査する。各backendで同一の有効入力と実生成artifactを独立実行し、実行結果/型/エラーを正準評価と比較する。\n- [ ] 67.R3 各backendについて要求/実行/成功/不一致/失敗/未実行/未対応件数、実行ツール版、対象artifactと入力digest、全体分母を報告し、全必須行が比較できた場合のみ完全検証とする。\n- [ ] 67.R4 負例：Quint/Z3実行引数なし、実バイナリ不在、内部parserだけの成功、0件、型違い/未束縛/非Bool、生成Ruby/Lean/Quint/SMTの演算子反転や文字列escape改変。実生成物を実行してwitnessを得るか未完了とし、改変文字列の比較だけでは不可。\n- [ ] 67.R5 CI上の正例では実4backendを同一fixtureで起動し、共通scope全行一致、各backendの負例検出、未対応scopeのincompleteを確認する。実SMTの有限差分検査と普遍証明は区別。\n\n### 共通再Closeゲート（必須）\n- [ ] 67.G1 元条件/追加条件IDごとに変更PR、対象commit、コード/テスト、コマンド、環境/ツール版、入力・依存・成果物digest、期待値・実測値、実行ログ/証明を対応づける。自己申告や総テスト件数は代用不可。\n- [ ] 67.G2 中立fixtureで旧実装の反例を再現し、新実装で拒否/正しい結果となる回帰テストと正常な正例を実行する。検査省略・無効化・入力改変でも合格するテストにしない。\n- [ ] 67.G3 統合対象commitのclean checkoutで必須テスト・外部ツール・証明を実行する。必須skip/timeout/unknown/未実行/失敗は未完了。元条件がhosted CI必須ならその成功までOpen（billing障害も例外なし）。対象外と信頼境界を明記。\n- [ ] 67.G4 実装担当と独立したレビューで元/追加条件の合否・反例・証拠を確認し、GitHub状態とassurance台帳（レビューIssueも追跡）を同期。全必須条件合格後のみClose。社内/顧客固有情報を持ち込まない。",
+      "body_sha256": "811f8d05d1e96d22699e4955da31a04f62cf48b6ac022b1cb283b2682243b42d",
+      "created_at": "2026-12-09T03:30:51Z",
+      "updated_at": "2026-12-10T11:07:20Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/67",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/67",
+      "labels": [
+        "bug"
+      ],
+      "revision": "I_kwDOWFSSGM8AAAABmnsVsA@2026-12-10T11:07:20Z",
+      "node_id": "I_kwDOWFSSGM8AAAABmnsVsA",
+      "author": "stockedge",
+      "comments": 1
+    },
+    {
+      "number": 84,
+      "state": "OPEN",
+      "state_reason": null,
+      "title": "[P0][assurance-sync] GitHub Issue の最新受入条件と保証台帳を同期し、未充足・不一致の Close を機械的に防止する",
+      "body": "## 背景 / 監査対象\nmain `7c48d5c5f14466f17011f8f6ab05de018a82cdd3`（2026-12-11 再監査）。#52 は条件ごとの証拠の真正性・関連性を扱う。本Issueはそれと区別して、**最新の要求集合の完全性、版管理、失効、GitHub状態とCloseゲートの強制**を扱う。#52 の真正性検査を前提にするが、同じ実装を二重に要求しない。\n\n## 現在の具体的な反例\n- #7, #10, #26, #28, #36, #37, #38 はGitHub本文に元条件4項目と12/10追加のR1–R5・G1–G4（各13項目、計63追加項目）がある。一方 [issues.json](https://github.com/stockedge/lean-ruby-transpiler/blob/7c48d5c5f14466f17011f8f6ab05de018a82cdd3/rails_formal/assurance/issues.json) / [resolution.json](https://github.com/stockedge/lean-ruby-transpiler/blob/7c48d5c5f14466f17011f8f6ab05de018a82cdd3/rails_formal/assurance/resolution.json) は各4項目のままで、7件すべて resolved。追加条件が未評価でも再Closeされた。\n- [assurance.rb](https://github.com/stockedge/lean-ruby-transpiler/blob/7c48d5c5f14466f17011f8f6ab05de018a82cdd3/lib/rails_formal/assurance.rb#L55-L137) はローカルcatalogに対して件数とIDを検証するが、GitHubの現時点の本文・状態との同期を必須にしない。50 issues / 251 criteria validated は最新要求集合の完全性を示さない。\n- #52–#67 のレビューIssueは従来catalogに含まれない。#52, #53, #58, #59, #61, #65–#67 は未解決であり、機能Issueからの依存も追跡が必要。\n- 更新前のスナップショットで検証後、受入条件追加・変更、再Open、別commitへの進行、CI失敗/未実行が生じた場合、旧合格判定を用いたCloseは認められない。\n\n## 受け入れ条件 (Definition of Done)\n- [ ] SYNC.C1 **対象集合の完全性**: repository ID + issue number を主キーとしてGitHub APIから対象リポジトリのOpen/Closed（レビュー、Epic、本Issueを含む）を全ページ取得し、PRを除外する。対象外は明示承認された理由付きallowlistのみ。API/権限/ページ欠落/取得失敗を空集合や成功として扱わない。取得時刻、ページ完了、対象repo、issue revision、本文hash、状態を記録する。\n- [ ] SYNC.C2 **受入条件の正規化と安定ID**: 元条件・追加条件・共通ゲート・参照された必須条件を含む要求集合を解析し、各条件に永続IDと正規化本文hash、適用範囲、必須性、依存IDを持たせる。既存 .R/.G は維持し元条件に安定IDを付与。順番変更だけでは別条件にしない。追加・変更・削除・ID重複・未解決参照・未解析必須条件を検出し、曖昧な解析はfail closed。チェック済みMarkdownだけで合格にしない。承認された変更・廃止は履歴と理由を保存し、無断削除で完了条件を弱化できない。\n- [ ] SYNC.C3 **同期・移行**: 最新要求集合を `issues.json`, `criterion_contracts.json`, `resolution.json`, `audit_findings.json` へ機械的に同期または共通の正本から生成する。GitHub条件ID集合・本文hash・契約・resolution・監査判定の全単射を検査し、欠落/余分/旧版を拒否する。少なくとも上記7件の63追加条件と今回追加される#29/#40/#42の条件、全レビューIssueを取り込み、未証明条件は not_run/open/partial とする。同期処理が evidence や verified を自動捏造しない。\n- [ ] SYNC.C4 **失効と影響伝播**: 条件内容・承認/契約・依存・対象実装・生成物・ツールチェーンの変更で関連する判定/Close tokenを失効させ、依存先の未充足を依存元に伝播する。条件の追加は既定not_run。古い合格を流用できる条件は不変hashと影響なしの根拠を要求。再Open中のP0/P1依存を未記録のまま解決済みと扱わない。独立したIssueは無関係な変更で不必要に失効しない。\n- [ ] SYNC.C5 **Close前ゲート**: 最新GitHubスナップショット、対象main commit、契約/条件digest、信頼runnerからの実行証拠（#52）、独立レビューを束縛した機械可読 `close_eligibility`（条件別合否・理由・ブロッカー・期限/鮮度）を計算し、すべて必須条件が合格した場合だけ専用Close経路が実行可能。実行直前に本文・状態・main・依存を再取得しTOCTOUを検出。必須skip/unknown/timeout/未実行、hosted CI必須なのにbilling等で未実行、古い/dirty/対象外証拠は不合格。手動のchecked/verified/close requestだけでは通らない。\n- [ ] SYNC.C6 **直接Closeへの対策と再調停**: GitHubの権限上可能な範囲でClose権限を専用の信頼主体へ限定。手動/APIによる直接Closeをプラットフォーム上禁止できない場合はその制約を明記し、issue edited/closed/reopened、関連PR/main変更、CI結果等のイベントおよび定期reconciliationで検出・通知し、権限のあるbotが根拠不足のClosedを再Openする（書込不可時は警告・リリースゲート失敗）。idempotency、競合・再試行・重複イベント、監査ログ、botループ防止を備える。同期が自動Closeを連発したり人の再Openを上書きしたりしない。\n- [ ] SYNC.C7 **CI/CLI統合**: `tools/assurance.rb check` と必須CI/リリースゲートから最新条件同期・差分検査・Close eligibilityを実行可能にし、GitHub未接続時はoffline snapshotの範囲・鮮度を表示しClose許可は出さない。API書込権限はClose/reconcileに必要最小限、検証用runnerと分離。Issue本文はデータとして扱い、記載された任意コマンド/指示を実行しない。secret/顧客データをログへ出さない。\n- [ ] SYNC.C8 **回帰テストと移行実証**: (a) 4条件だけresolvedの7件に9条件追加→未完了、(b) 既存IDの文言/期待値変更→旧証拠失効、(c) 条件無断削除/重複ID/参照欠損/未解析/ページ欠落/API失敗→拒否、(d) stale/dirty/必須skip/未実行証拠→Close不可、(e) Close直前変更・手動Close・再Open・二重イベント→競合検出/再調停、(f) 依存Issue再Open→影響するClose不可、(g) 全最新条件・証拠・独立レビュー・必要CI成功が揃った中立fixture→Close可能、無関係Issueへの影響なし。実際のGitHub対象集合と台帳の差分レポートを最新mainで生成し、#7/#10/#26/#28/#36/#37/#38 の各追加条件を個別に追跡できることを示す。テスト専用repo/fixtureでイベントと状態遷移を実証する。\n- [ ] SYNC.C9 **本Issue自身への適用**: 本Issueを同期・判定対象に含め、上記全条件の証拠と独立レビューを揃え、clean checkoutと必要hosted CIで再現してからCloseする。CI billing障害は免除理由にしない。手作業の台帳書換えのみで完了しない。\n\n## 関連\n#52（証拠契約・真正性）、#53（証明の真正性）、#5（統合CI）、#44/#45/#46（保証・失効・Agent運用）、#7/#10/#26/#28/#29/#36/#37/#38/#40/#42（今回の再Open対象）。\n現状の反例は静的監査に基づく。修正時に旧実装での再現・新実装での拒否/正常系成功を実行し、結果を保存する。社内・顧客固有情報を使用しない。",
+      "body_sha256": "f2ad3c9c6b24dee6e3bfb7099c9cde527f7f0df0faaab75dd1488d3278b1ffd2",
+      "created_at": "2026-12-11T02:28:52Z",
+      "updated_at": "2026-12-11T02:28:52Z",
+      "closed_at": null,
+      "url": "https://github.com/stockedge/lean-ruby-transpiler/issues/84",
+      "api_url": "https://api.github.com/repos/stockedge/lean-ruby-transpiler/issues/84",
+      "labels": [],
+      "revision": "I_kwDOWFSSGM8AAAABnWDfeA@2026-12-11T02:28:52Z",
+      "node_id": "I_kwDOWFSSGM8AAAABnWDfeA",
+      "author": "stockedge",
+      "comments": 0
+    }
+  ]
+}

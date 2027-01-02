@@ -22,6 +22,7 @@ publishing or upload is not part of this work.
   `manifest.json` record the required capacity before verifying `SHA256SUMS`.
 - Bundled: `payload/bin/rails_formal_diagnose.rb`,
   `payload/lib/rails_formal/gap_212_distribution.rb`,
+  `payload/lib/rails_formal/checkout_git.rb`,
   `payload/lib/rails_formal/read_only_inventory.rb`,
   `payload/lib/rails_formal/offline_guard.rb`, `payload/LICENSE`, both install guides, and
   `payload/VERSION`.
@@ -123,6 +124,27 @@ ruby tools/gap_212_distribution.rb verify-install --install-root "$WORK/install"
 ruby tools/gap_212_distribution.rb diagnose --install-root "$WORK/install" --target "$TARGET" --output "$WORK/v1-restored-report.json" --repository neutral_doc_app --offline
 ruby tools/gap_212_distribution.rb compare --reference "$WORK/dev-report.json" --candidate "$WORK/v1-restored-report.json"
 ```
+
+## Local Distribution History Receipt (Issues #84 and #212)
+
+Run `bash test/integration/distribution_history.sh` from a Linux checkout with
+the required namespace permissions and local Git objects for the old and
+current revisions. The isolated run writes `receipt.json` and fixed evidence
+files into the printed private `/tmp/rails-history.*` directory.
+
+Validate the record later with:
+
+```sh
+ruby tools/validate_distribution_history_receipt.rb /tmp/rails-history.XXXXXX/receipt.json
+```
+
+The validator checks commit bindings, install/upgrade/rollback diagnoses and
+manifests, unchanged Git/database/target snapshots, offline evidence (the
+diagnosis guard's reported connection-attempt counters and namespace interface
+snapshot), the rejected checkout-dependent package, and each listed SHA-256.
+It reads JSON and files only; it does not execute commands or grant approval,
+attestation, or issue-close eligibility. The local receipt is not signed, so
+its provenance depends on the environment that produced it.
 
 ## 8. Exit Codes and Evidence
 

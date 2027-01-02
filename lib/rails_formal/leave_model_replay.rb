@@ -74,7 +74,19 @@ module RailsFormal
       values.first if values.is_a?(Array) && values.one?
     end
 
+    def lean_version(dir)
+      argv = [ENV.fetch("LEAN_BIN", "lean"), "--version"]
+      out, err, code = RailsFormalCLI.capture(argv, chdir: dir, timeout: 15)
+      { "argv" => argv, "exit" => code, "stdout" => out.strip, "stderr" => err.strip }
+    rescue Timeout::Error, SystemCallError => error
+      { "argv" => argv, "exit" => nil, "error" => error.message }
+    end
+
     def lean(fixture, dir, output, row, labels, numbers)
+      pin = File.binread(File.expand_path("../../lean-toolchain", __dir__))
+      File.binwrite(File.join(dir, "lean-toolchain"), pin)
+      row["toolchain_sha256"] = Digest::SHA256.hexdigest(pin)
+      row["lean_version"] = lean_version(dir)
       source = File.read(File.join(fixture, "NeutralPolicy.lean"), encoding: "UTF-8")
       arguments = labels + numbers.map { |n| "(some (#{n}))" }
       source += <<~LEAN

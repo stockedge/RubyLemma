@@ -1,0 +1,714 @@
+{
+  "kind": "contract_proposals",
+  "repository_id": "R_kgDOWFSSGA",
+  "close_allowed": false,
+  "commands": {
+    "foundation_3_3g4": "ruby test/assurance_sync_test.rb --seed 124",
+    "foundation_3_3u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 997",
+    "foundation_3_3u2": "ruby test/assurance_sync_test.rb --seed 944",
+    "foundation_5_5u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 935",
+    "foundation_5_5u2": "ruby test/assurance_run_integrity_test.rb --seed 6",
+    "foundation_5_5gap51": "ruby test/assurance_run_integrity_test.rb --seed 283",
+    "foundation_5_5gap52": "ruby test/assurance_run_integrity_test.rb --seed 286",
+    "foundation_5_5gap53": "ruby test/assurance_run_integrity_test.rb --seed 285",
+    "foundation_5_5e1851": "ruby test/assurance_run_integrity_test.rb --seed 789",
+    "foundation_7_7s1": "ruby test/policy_expression_domain_test.rb --seed 867",
+    "foundation_7_7u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 873",
+    "foundation_7_7u2": "ruby test/policy_expression_domain_test.rb --seed 68",
+    "foundation_7_7axon7a1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 148",
+    "foundation_10_10s1": "ruby test/policy_expression_lean_test.rb --seed 927",
+    "foundation_10_10u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 315",
+    "foundation_10_10u2": "ruby test/policy_expression_lean_test.rb --seed 312",
+    "foundation_10_10gap101": "ruby test/assurance_run_integrity_test.rb --seed 195",
+    "foundation_10_10gap102": "ruby test/assurance_run_integrity_test.rb --seed 192",
+    "foundation_10_10e18101": "ruby test/assurance_run_integrity_test.rb --seed 921",
+    "foundation_13_13g5": "ruby test/verification_manifest_test.rb --seed 732",
+    "foundation_13_13u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 430",
+    "foundation_13_13u2": "ruby test/verification_manifest_test.rb --seed 433",
+    "foundation_13_13rf13c1": "ruby test/rf13_w2_evidence_verification_test.rb --seed 388",
+    "foundation_17_17u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 502",
+    "foundation_17_17u2": "ruby test/transition_differential_test.rb --seed 499",
+    "foundation_17_17rf17c1": "ruby test/rf13_w2_evidence_verification_test.rb --seed 940",
+    "foundation_22_22g5": "ruby test/spec_answerability_gate_test.rb --seed 796",
+    "foundation_22_22u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 494",
+    "foundation_22_22u2": "ruby test/spec_answerability_gate_test.rb --seed 491",
+    "foundation_22_22rf22c1": "ruby test/rf13_w2_evidence_verification_test.rb --seed 116",
+    "foundation_26_26s1": "ruby test/assurance_sync_test.rb --seed 384",
+    "foundation_26_26u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 858",
+    "foundation_26_26u2": "ruby test/assurance_sync_test.rb --seed 855",
+    "foundation_26_26rf26c1": "ruby test/rf13_w2_evidence_verification_test.rb --seed 668",
+    "foundation_27_27g5": "ruby test/policy_expression_domain_test.rb --seed 221",
+    "foundation_27_27u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 523",
+    "foundation_27_27u2": "ruby test/policy_expression_domain_test.rb --seed 526",
+    "foundation_27_27rf27c1": "ruby test/rf13_w2_evidence_verification_test.rb --seed 36",
+    "foundation_28_28s1": "ruby test/assurance_sync_test.rb --seed 898",
+    "foundation_28_28u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 952",
+    "foundation_28_28u2": "ruby test/assurance_sync_test.rb --seed 949",
+    "foundation_28_28rf28c1": "ruby test/rf13_w2_evidence_verification_test.rb --seed 772",
+    "foundation_29_29g2": "ruby test/assurance_sync_test.rb --seed 298",
+    "foundation_29_29u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 429",
+    "foundation_29_29u2": "ruby test/assurance_sync_test.rb --seed 432",
+    "foundation_29_29rf29c1": "ruby test/rf13_w2_evidence_verification_test.rb --seed 228",
+    "foundation_29_29gap291": "ruby test/assurance_run_integrity_test.rb --seed 609",
+    "foundation_29_29gap292": "ruby test/assurance_run_integrity_test.rb --seed 608",
+    "foundation_29_29e18291": "ruby test/assurance_run_integrity_test.rb --seed 777",
+    "foundation_30_30g5": "ruby test/assurance_sync_test.rb --seed 231",
+    "foundation_30_30u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 361",
+    "foundation_30_30u2": "ruby test/assurance_sync_test.rb --seed 362",
+    "foundation_30_30rf30c1": "ruby test/rf13_w2_evidence_verification_test.rb --seed 108",
+    "foundation_32_32g5": "ruby test/assurance_sync_test.rb --seed 771",
+    "foundation_32_32u1": "ruby test/ruby_lean_bridge_differential_test.rb --seed 469",
+    "foundation_32_32u2": "ruby test/assurance_sync_test.rb --seed 468",
+    "foundation_32_32rf32c1": "ruby test/rf13_w2_evidence_verification_test.rb --seed 348"
+  },
+  "issues": {
+    "3": {
+      "revision": "I_kwDOWFSSGM8AAAABmZgkrw@2026-12-14T09:41:56Z",
+      "body_sha256": "2e6f9a0d04e51d6762b751c491cd63f3ca030085448f71b3d9927d70a6c463b6",
+      "criteria": {
+        "3.G4": {
+          "body_id": "G4",
+          "normalized_sha256": "9ea172cfd3c7de07c902dde4969ebde4895c7be87ea6430d0a991863726ab302",
+          "checks": [
+            "foundation_3_3g4"
+          ],
+          "expected_proposition": "A reviewer independent of implementation must assess every original and added requirement, record pass or fail with counterexamples and evidence, and synchronize issue state with the assurance ledger. The issue remains open until every required criterion passes.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: independent review result or synchronized assurance evidence"
+        },
+        "3.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "24068d9bbef4fd236323034f299fb909fd00961b9c581aa8643ff243225de2a8",
+          "checks": [
+            "foundation_3_3u1"
+          ],
+          "expected_proposition": "Bind the official importer and trusted runner to the RubyCore BootedHeap generator and its snapshot. Record runtime, boot image, generated code, build flags, and artifact versions; reject mismatched or missing inputs.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: the pinned importer, runner, BootedHeap artifact, or mismatch-rejection evidence"
+        },
+        "3.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "6d9aa6d3b8745f1fd0ddd31ba9b21ebe5e1e3d6b12297a920dec6d104d6e1a6a",
+          "checks": [
+            "foundation_3_3u2"
+          ],
+          "expected_proposition": "For a clean checkout of current main, bind generated artifacts, positive and negative cases, evidence, and the trusted computing base to the applicable D gate and current requirement sync. BootedHeap evidence must not be presented as a guarantee for all CRuby.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: current-main clean-checkout evidence or applicable D-gate result; the scope boundary to general CRuby"
+        }
+      }
+    },
+    "5": {
+      "revision": "I_kwDOWFSSGM8AAAABmZgpVA@2026-12-16T04:13:33Z",
+      "body_sha256": "14c800e02c8be2580f0b8379b151cb9f86e7cd0cfd36b3577e3d28df5f0d5216",
+      "criteria": {
+        "5.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "66be71f47d0606789d5818a976b79a290df240b7b19d336610e9aab139aecc85",
+          "checks": [
+            "foundation_5_5u1"
+          ],
+          "expected_proposition": "Bind clean-checkout execution to independently produced runner and signature evidence. Distinguish unrun work, environment failures, and billing limits from success, and establish standalone build and test results for each required package.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: signed runner evidence or per-package clean-checkout results"
+        },
+        "5.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "e6c8549647b7b3249ad09469a384fb9ecc54460300a46555c6ec6d30b6779068",
+          "checks": [
+            "foundation_5_5u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: complete added-requirement evidence or applicable D-gate result"
+        },
+        "5.GAP.5.1": {
+          "body_id": "GAP.5.1",
+          "normalized_sha256": "99c602ef8a7d81cb41200b2dc9505b753871a44a23ab9ff02d657a093d6ae717",
+          "checks": [
+            "foundation_5_5gap51"
+          ],
+          "expected_proposition": "For the specified workflow history, compare every run and job with the triggering push. Separate pre-start, environment, dependency, and check failures; missing logs leave the cause unknown. A diagnostic run must record runner start, first failure, and any repair evidence.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: Cause attribution and repair remain unverified without the run/job records and a diagnostic execution."
+        },
+        "5.GAP.5.2": {
+          "body_id": "GAP.5.2",
+          "normalized_sha256": "e3317c50f107a911e50b553d1338eafeb52a767e12e0025c4c7375bd3838b154",
+          "checks": [
+            "foundation_5_5gap52"
+          ],
+          "expected_proposition": "For one fixed commit, reconcile the required job inventory with actual results and distinguish hosted results from local reproduction and optional-job failures. Missing required jobs, all-skipped results, and timeouts must make the aggregate fail.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: Required-job completeness and failure aggregation remain unverified without same-commit hosted evidence and injected failure cases."
+        },
+        "5.GAP.5.3": {
+          "body_id": "GAP.5.3",
+          "normalized_sha256": "f5f853451f57c7033d9dc342b508eac3265f3a2c83a01e6e7270ba7868904c23",
+          "checks": [
+            "foundation_5_5gap53"
+          ],
+          "expected_proposition": "Measure flaky checks using cache-free scheduled runs and repeated runs at the same commit and seed. Preserve first-attempt results before retries and report when instability invalidates a prior close condition.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: Flakiness rates and close-condition invalidation remain unknown until repeated cache-free runs are recorded."
+        },
+        "5.E18.5.1": {
+          "body_id": "E18.5.1",
+          "normalized_sha256": "b96d031c876837739a205bb73c96d957f8ffbd2e7c5a9c818cd66104b881ce06",
+          "checks": [
+            "foundation_5_5e1851"
+          ],
+          "expected_proposition": "Compare the recorded jobs and workflows for the same push with the preceding run. Missing steps or blob errors do not establish a cause; a diagnostic job and service-side notification must distinguish startup failure from a post-start failure. After repair, reconcile required-job logs and terminal states at the same commit.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: The cause and post-repair required-job outcomes remain unverified until diagnostic and same-commit hosted logs are available."
+        }
+      }
+    },
+    "7": {
+      "revision": "I_kwDOWFSSGM8AAAABmZguiw@2026-12-15T09:40:42Z",
+      "body_sha256": "20ebbba3770987f593c38a3e5f84dff594ee825152c99cb4977c1ce88ece2c98",
+      "criteria": {
+        "7.S1": {
+          "body_id": "S1",
+          "normalized_sha256": "e7a90a3fc3780c80846c6fd9d195848379bd4aca8c6e6e74f3fcf4dee3e65af1",
+          "checks": [
+            "foundation_7_7s1"
+          ],
+          "expected_proposition": "Apply the shared requirement synchronization and close-eligibility mechanism to this issue. Mechanically match IDs, body hashes, decisions, and evidence for original, existing, and added requirements; resolving only the older four-item catalog is insufficient.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "7.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "d28d3b001046c9ef8d2a47a0fc39d3dffee301bbe8167f602fe1b6612b4c18c4",
+          "checks": [
+            "foundation_7_7u1"
+          ],
+          "expected_proposition": "Use the high-to-low observation mappings to define the covered behavior for normal results, exceptions, undefined behavior, divergence, and nondeterminism. Track preservation claims and unfulfilled cases across backends.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "7.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "foundation_7_7u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "7.AXON.7.A1": {
+          "body_id": "AXON.7.A1",
+          "normalized_sha256": "11d7ba5d790b13235abae38aee9d59f33285fcc692ba618316102dfe797c83c3",
+          "checks": [
+            "foundation_7_7axon7a1"
+          ],
+          "expected_proposition": "Independently recheck saved input and output ASTs and certificates in a process separate from the generator. A fixed checker must give the same decision for the same candidate across generators and reject an AND-to-OR mutation even if a generator reports success.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        }
+      }
+    },
+    "10": {
+      "revision": "I_kwDOWFSSGM8AAAABmZiLew@2026-12-16T04:14:02Z",
+      "body_sha256": "dc97ae2efa89ce31546517adc3d9d9900de7931a17878de2e2f24ac63125a2a7",
+      "criteria": {
+        "10.S1": {
+          "body_id": "S1",
+          "normalized_sha256": "e7a90a3fc3780c80846c6fd9d195848379bd4aca8c6e6e74f3fcf4dee3e65af1",
+          "checks": [
+            "foundation_10_10s1"
+          ],
+          "expected_proposition": "Apply the shared requirement synchronization and close-eligibility mechanism to this issue. Mechanically match IDs, body hashes, decisions, and evidence for original, existing, and added requirements; resolving only the older four-item catalog is insufficient.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "10.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "fc0f890c17924d689706b427d4cc0f7fc0db3ef9175695a30cd1249bb2da7b6b",
+          "checks": [
+            "foundation_10_10u1"
+          ],
+          "expected_proposition": "Connect the forward and reverse composition paths while distinguishing representability, information loss, type erasure, guards, exceptions and effects, and resource limits. Establish semantic equivalence of actual artifacts separately from syntactic round-trip recovery.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "10.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "ec174d5d8392000b7087f869b06ebf1526f4da1b15d796d4ccc2734db921c20e",
+          "checks": [
+            "foundation_10_10u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "10.GAP.10.1": {
+          "body_id": "GAP.10.1",
+          "normalized_sha256": "8f587a8be5a2c70ac37debb776dffead9f63b1b949f2a3d974b8534431eca311",
+          "checks": [
+            "foundation_10_10gap101"
+          ],
+          "expected_proposition": "Decompose each Lean-to-LCNF-to-Core-to-Ruby-AST-to-reparsed-output-to-CRuby edge into its proof, independent checks, differential tests, and assumptions. A theorem conditional on LCNF-to-Core refinement must not be reported as proof of the whole execution path.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: Per-edge proof and test coverage, including the stated refinement assumption, remains to be inventoried and checked."
+        },
+        "10.GAP.10.2": {
+          "body_id": "GAP.10.2",
+          "normalized_sha256": "39e8fbb7b26c11ffbe378314ff49f594cc84b3b54949ad7a94f7e6566d5f3307",
+          "checks": [
+            "foundation_10_10gap102"
+          ],
+          "expected_proposition": "Fix accepted and rejected boundaries for type erasure, name collisions, recursion limits, exceptions, fixed-width arithmetic, arrays, and closures. Independently execute original and round-tripped programs and distinguish values, exceptions, resource exhaustion, and side effects. Detect one-sided type-constraint removal and worker-argument swaps.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: Boundary cases and differential outcomes remain unverified until independent executions and mutation controls are recorded."
+        },
+        "10.E18.10.1": {
+          "body_id": "E18.10.1",
+          "normalized_sha256": "f4dcb4690ba468d6a2aaaeab59b90489a646c3a30246a6b63544625d46ca209e",
+          "checks": [
+            "foundation_10_10e18101"
+          ],
+          "expected_proposition": "A conversion path with proof status not_run must not be reported as proven. For each executed differential check and Lean theorem, record its target, types, assumptions, and run identity; reject reports that omit the LCNF-to-Core assumption.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: theorem-by-theorem execution record or evidence that not_run is rejected"
+        }
+      }
+    },
+    "13": {
+      "revision": "I_kwDOWFSSGM8AAAABmZiSgw@2026-12-14T15:11:25Z",
+      "body_sha256": "59018f124110085c26d2dc997339ce5948702889fb7159b1bd1615b418a111e4",
+      "criteria": {
+        "13.G5": {
+          "body_id": "G5",
+          "normalized_sha256": "c913b5be57ff7291ef7311c55b7d0dc6338364bfc3c9b058dbbe2404ab6f6451",
+          "checks": [
+            "foundation_13_13g5"
+          ],
+          "expected_proposition": "Synchronize the latest issue snapshot, catalog, criterion contracts, resolutions, audit findings, and attestations by every requirement ID, body hash, revision, and state. Added requirements remain not_run until checked; close eligibility requires a fresh gate, all required passes, and independent review.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "13.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "95d6a86e38baa1079fdeade26b2c610527704386ae1500a12f95a1560745d844",
+          "checks": [
+            "foundation_13_13u1"
+          ],
+          "expected_proposition": "Connect static source inventory with evidence about dynamic generation, unscanned code, and native dependencies. Check extraction soundness and independently detect omissions.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "13.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "foundation_13_13u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "13.RF.13.C1": {
+          "body_id": "RF.13.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "foundation_13_13rf13c1"
+          ],
+          "expected_proposition": "For W1-W3, bind the target, command and exit status, input and artifact digests, independent expectation, observed result, proof assumptions, and open gaps to the shared assurance record and related issues. Run existing regressions; never treat unrun, unknown, empty-domain, or self-reported results as passing.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: W1-W3 evidence, digests, independent expectations, and run outcomes remain unverified."
+        }
+      }
+    },
+    "17": {
+      "revision": "I_kwDOWFSSGM8AAAABmZidRQ@2026-12-14T15:11:28Z",
+      "body_sha256": "2c1ef74b7bd5e868e1b4e3ed2f98d43d97ba875eb39a629fb34c23abdb963129",
+      "criteria": {
+        "17.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "fc9aeb3211a3b2ee6f00bf9699b108808a71052b23efe31165bbaee95d7bdfba",
+          "checks": [
+            "foundation_17_17u1"
+          ],
+          "expected_proposition": "Connect external contracts with failure, partial commit, retry, and compensation behavior. Check preservation of exception behavior separately from preservation of visible side effects.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "17.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "foundation_17_17u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "17.RF.17.C1": {
+          "body_id": "RF.17.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "foundation_17_17rf17c1"
+          ],
+          "expected_proposition": "For W1-W3, bind the target, command and exit status, input and artifact digests, independent expectation, observed result, proof assumptions, and open gaps to the shared assurance record and related issues. Run existing regressions; never treat unrun, unknown, empty-domain, or self-reported results as passing.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: W1-W3 evidence, digests, independent expectations, and run outcomes remain unverified."
+        }
+      }
+    },
+    "22": {
+      "revision": "I_kwDOWFSSGM8AAAABmZj9IQ@2026-12-14T15:11:30Z",
+      "body_sha256": "772b5fe6ff35ee8b785034f9eb281554cc016b446bdef74ce8bc8376d458e911",
+      "criteria": {
+        "22.G5": {
+          "body_id": "G5",
+          "normalized_sha256": "c913b5be57ff7291ef7311c55b7d0dc6338364bfc3c9b058dbbe2404ab6f6451",
+          "checks": [
+            "foundation_22_22g5"
+          ],
+          "expected_proposition": "Synchronize the latest issue snapshot, catalog, criterion contracts, resolutions, audit findings, and attestations by every requirement ID, body hash, revision, and state. Added requirements remain not_run until checked; close eligibility requires a fresh gate, all required passes, and independent review.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "22.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "7be56cc4ff2569f096cc7f8ab3a10464ad42e852d2e267ae78ccb354713edae5",
+          "checks": [
+            "foundation_22_22u1"
+          ],
+          "expected_proposition": "Connect low-level execution states to an abstraction into business concepts and preconditions, and check that mapping against an independent normative specification. Keep behavior-derived candidate specifications distinct from approved requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "22.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "foundation_22_22u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "22.RF.22.C1": {
+          "body_id": "RF.22.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "foundation_22_22rf22c1"
+          ],
+          "expected_proposition": "For W1-W3, bind the target, command and exit status, input and artifact digests, independent expectation, observed result, proof assumptions, and open gaps to the shared assurance record and related issues. Run existing regressions; never treat unrun, unknown, empty-domain, or self-reported results as passing.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: W1-W3 evidence, digests, independent expectations, and run outcomes remain unverified."
+        }
+      }
+    },
+    "26": {
+      "revision": "I_kwDOWFSSGM8AAAABmZkHRw@2026-12-14T15:11:32Z",
+      "body_sha256": "0e6b2be143c9a3d5f951d372e100e3e22f40ebf7ef394f4af097ca36e457b4b1",
+      "criteria": {
+        "26.S1": {
+          "body_id": "S1",
+          "normalized_sha256": "e7a90a3fc3780c80846c6fd9d195848379bd4aca8c6e6e74f3fcf4dee3e65af1",
+          "checks": [
+            "foundation_26_26s1"
+          ],
+          "expected_proposition": "Apply the shared requirement synchronization and close-eligibility mechanism to this issue. Mechanically match IDs, body hashes, decisions, and evidence for original, existing, and added requirements; resolving only the older four-item catalog is insufficient.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "26.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "ffdebadbc74bdbc5eca83302b7f10896f4c5d57e57021d7336fcafe2337029c8",
+          "checks": [
+            "foundation_26_26u1"
+          ],
+          "expected_proposition": "Make assumption closure explicit, including runtime, FFI, and external contracts. Record satisfiability, dependency cycles and invalidation, and distinguish conditional proofs from unconditional results.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "26.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "foundation_26_26u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "26.RF.26.C1": {
+          "body_id": "RF.26.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "foundation_26_26rf26c1"
+          ],
+          "expected_proposition": "For W1-W3, bind the target, command and exit status, input and artifact digests, independent expectation, observed result, proof assumptions, and open gaps to the shared assurance record and related issues. Run existing regressions; never treat unrun, unknown, empty-domain, or self-reported results as passing.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: W1-W3 evidence, digests, independent expectations, and run outcomes remain unverified."
+        }
+      }
+    },
+    "27": {
+      "revision": "I_kwDOWFSSGM8AAAABmZkJgQ@2026-12-14T15:11:35Z",
+      "body_sha256": "5c6f1afd59932590f799681020b3214486bf71aa9e6542ce9532cce87412880d",
+      "criteria": {
+        "27.G5": {
+          "body_id": "G5",
+          "normalized_sha256": "c913b5be57ff7291ef7311c55b7d0dc6338364bfc3c9b058dbbe2404ab6f6451",
+          "checks": [
+            "foundation_27_27g5"
+          ],
+          "expected_proposition": "Synchronize the latest issue snapshot, catalog, criterion contracts, resolutions, audit findings, and attestations by every requirement ID, body hash, revision, and state. Added requirements remain not_run until checked; close eligibility requires a fresh gate, all required passes, and independent review.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "27.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "b695e6d9ea58724bfaad8340782617ddd6fbb12d561d5780785729794a54a52b",
+          "checks": [
+            "foundation_27_27u1"
+          ],
+          "expected_proposition": "Map low-level states, side effects, and nondeterminism to high-level candidate behavior. Check counterexamples from unobserved inputs, frame conditions, and refinement obligations.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "27.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "foundation_27_27u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "27.RF.27.C1": {
+          "body_id": "RF.27.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "foundation_27_27rf27c1"
+          ],
+          "expected_proposition": "For W1-W3, bind the target, command and exit status, input and artifact digests, independent expectation, observed result, proof assumptions, and open gaps to the shared assurance record and related issues. Run existing regressions; never treat unrun, unknown, empty-domain, or self-reported results as passing.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: W1-W3 evidence, digests, independent expectations, and run outcomes remain unverified."
+        }
+      }
+    },
+    "28": {
+      "revision": "I_kwDOWFSSGM8AAAABmZkMIA@2026-12-14T15:11:37Z",
+      "body_sha256": "4f7c5cffeba25b26a341b3242e79ce261f0c64e086994f9b398309f33896e4d1",
+      "criteria": {
+        "28.S1": {
+          "body_id": "S1",
+          "normalized_sha256": "e7a90a3fc3780c80846c6fd9d195848379bd4aca8c6e6e74f3fcf4dee3e65af1",
+          "checks": [
+            "foundation_28_28s1"
+          ],
+          "expected_proposition": "Apply the shared requirement synchronization and close-eligibility mechanism to this issue. Mechanically match IDs, body hashes, decisions, and evidence for original, existing, and added requirements; resolving only the older four-item catalog is insufficient.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "28.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "1062128ecdbe9e256a56713ed4465e700909e6746dde7bebab69d196beb6ad8f",
+          "checks": [
+            "foundation_28_28u1"
+          ],
+          "expected_proposition": "Evaluate LLM proposals, machine synthesis, and independent counterexample search using an independent agent or runner. Detect shared errors in the normative specification or evaluator and reject unapproved weakening.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "28.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "foundation_28_28u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "28.RF.28.C1": {
+          "body_id": "RF.28.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "foundation_28_28rf28c1"
+          ],
+          "expected_proposition": "For W1-W3, bind the target, command and exit status, input and artifact digests, independent expectation, observed result, proof assumptions, and open gaps to the shared assurance record and related issues. Run existing regressions; never treat unrun, unknown, empty-domain, or self-reported results as passing.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: W1-W3 evidence, digests, independent expectations, and run outcomes remain unverified."
+        }
+      }
+    },
+    "29": {
+      "revision": "I_kwDOWFSSGM8AAAABmZkOzg@2026-12-16T04:14:04Z",
+      "body_sha256": "f6fd54cdd57a20b2073703672560c455e00399aefabd115edfea83cbb65bfd4c",
+      "criteria": {
+        "29.G2": {
+          "body_id": "G2",
+          "normalized_sha256": "91682aeb11c6f6aef75367b3663f7e8e1b9f68ab1df68918e1ace7b1d9fc404a",
+          "checks": [
+            "foundation_29_29g2"
+          ],
+          "expected_proposition": "Keep the issue open until current requirements are synchronized, independently reviewed, and all required clean-checkout and hosted checks pass. A billing interruption does not waive a requirement; use the shared mechanism rather than duplicating it.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "29.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "e4ef3fa154778a87abe3e6c1618f4d7f3b83b9a3fca39db74121e95fdd1594f5",
+          "checks": [
+            "foundation_29_29u1"
+          ],
+          "expected_proposition": "For specification evolution, record contradictions, ambiguity, undefined regions, approvals, and version differences between natural-language requirements and formal specifications. Runtime behavior is not a substitute for a normative specification.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "29.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "foundation_29_29u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "29.RF.29.C1": {
+          "body_id": "RF.29.C1",
+          "normalized_sha256": "1dcf863858359e556d042664e8e89236eea9c50cebb39c5039c45b9321a37db7",
+          "checks": [
+            "foundation_29_29rf29c1"
+          ],
+          "expected_proposition": "For W1-W3, bind the target, command and exit status, input and artifact digests, independent expectation, observed result, proof assumptions, and open gaps to the shared assurance record and related issues. Run existing regressions; never treat unrun, unknown, empty-domain, or self-reported results as passing.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: W1-W3 evidence, digests, independent expectations, and run outcomes remain unverified."
+        },
+        "29.GAP.29.1": {
+          "body_id": "GAP.29.1",
+          "normalized_sha256": "c1747d6b62d81b254465f61b36cd172a04d8fbb13d11d5e545a7abb413f51a1c",
+          "checks": [
+            "foundation_29_29gap291"
+          ],
+          "expected_proposition": "For each rule ID, store implementation-derived, observed, and independent normative versions and their approval states separately. Provide cross-references to terminology, decision tables, exceptions, evidence lines, counterexamples, and change history.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "29.GAP.29.2": {
+          "body_id": "GAP.29.2",
+          "normalized_sha256": "b43afdaa33b0c5308afee77faaffaf7651239a91c4942a377be385b86e915f18",
+          "checks": [
+            "foundation_29_29gap292"
+          ],
+          "expected_proposition": "Use a shared-error case to show a discrepancy from the normative rule even when implementation and observation agree. Changing only the norm or its dependency must invalidate prior approval; an unsettled norm remains pending review.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "29.E18.29.1": {
+          "body_id": "E18.29.1",
+          "normalized_sha256": "3056ff087f086f73eff6c195e9df45d8e5170628791271a9483d812190ba484f",
+          "checks": [
+            "foundation_29_29e18291"
+          ],
+          "expected_proposition": "Do not rely on old records without input hashes. Re-fetch versions for the norm, observation, implementation, and approval. When only the norm changes, retain the run log and decision difference showing that prior approval was invalidated.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        }
+      }
+    },
+    "30": {
+      "revision": "I_kwDOWFSSGM8AAAABmZkQog@2026-12-14T15:11:42Z",
+      "body_sha256": "6904d9081c3e66d47b6e312052d30d268fc2c02325cdc2f1a0504de73cfb10c0",
+      "criteria": {
+        "30.G5": {
+          "body_id": "G5",
+          "normalized_sha256": "10631fdfedae229fb7d86bf28702c73effbe93d26991382ac8eb5d6fdf92fd33",
+          "checks": [
+            "foundation_30_30g5"
+          ],
+          "expected_proposition": "Synchronize the latest issue snapshot, catalog, criterion contracts, resolutions, audit findings, and attestations by every requirement ID, body hash, revision, and state, including review issues. Added requirements remain not_run until checked; close eligibility requires a fresh gate, all required passes, and independent review.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "30.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "a1569ca3164adcc56132b094eabdc7d8d098a7776fef9bdb6f04dce1d859c68d",
+          "checks": [
+            "foundation_30_30u1"
+          ],
+          "expected_proposition": "Connect generated verification conditions to soundness, satisfiable preconditions, frame conditions, exceptions, and divergence. Record the basis for abstraction and for the independent oracle.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "30.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "foundation_30_30u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "30.RF.30.C1": {
+          "body_id": "RF.30.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "foundation_30_30rf30c1"
+          ],
+          "expected_proposition": "For W1-W3, bind the target, command and exit status, input and artifact digests, independent expectation, observed result, proof assumptions, and open gaps to the shared assurance record and related issues. Run existing regressions; never treat unrun, unknown, empty-domain, or self-reported results as passing.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: W1-W3 evidence, digests, independent expectations, and run outcomes remain unverified."
+        }
+      }
+    },
+    "32": {
+      "revision": "I_kwDOWFSSGM8AAAABmZkVyA@2026-12-14T15:11:44Z",
+      "body_sha256": "9585ead5fc013c34359c34b27383a4fab20173f542a72053b40d07c9acafa3a2",
+      "criteria": {
+        "32.G5": {
+          "body_id": "G5",
+          "normalized_sha256": "c913b5be57ff7291ef7311c55b7d0dc6338364bfc3c9b058dbbe2404ab6f6451",
+          "checks": [
+            "foundation_32_32g5"
+          ],
+          "expected_proposition": "Synchronize the latest issue snapshot, catalog, criterion contracts, resolutions, audit findings, and attestations by every requirement ID, body hash, revision, and state. Added requirements remain not_run until checked; close eligibility requires a fresh gate, all required passes, and independent review.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "32.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "b9bdf093cf63e585ed8912d81e45166f4f63a4c6c03d63a1e3d25657e4e8ec1c",
+          "checks": [
+            "foundation_32_32u1"
+          ],
+          "expected_proposition": "Connect distributed communication, failures, and fairness with composed models. State separately what is established for infinite executions and temporal properties and what finite exploration can cover.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "32.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "foundation_32_32u2"
+          ],
+          "expected_proposition": "Bind artifacts, proof and test results, remaining gaps, and trusted-computing-base assumptions to the applicable D gate and current requirement sync. Passing an existing subset does not establish completion of added requirements.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: criterion-specific evidence, positive and negative cases, artifact identity, assumptions, observed results, and unresolved scope"
+        },
+        "32.RF.32.C1": {
+          "body_id": "RF.32.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "foundation_32_32rf32c1"
+          ],
+          "expected_proposition": "For W1-W3, bind the target, command and exit status, input and artifact digests, independent expectation, observed result, proof assumptions, and open gaps to the shared assurance record and related issues. Run existing regressions; never treat unrun, unknown, empty-domain, or self-reported results as passing.",
+          "negative_control": "Reject missing or stale requirement bindings, skipped or unrun checks, absent independent evidence, unsupported success claims, and any close decision inferred from this criterion alone.",
+          "remaining_work": "Still required and unverified: W1-W3 evidence, digests, independent expectations, and run outcomes remain unverified."
+        }
+      }
+    }
+  }
+}

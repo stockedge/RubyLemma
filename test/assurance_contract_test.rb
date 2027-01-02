@@ -99,6 +99,7 @@ class AssuranceContractTest < Minitest::Test
     artifact = {
       "schema_version" => 1,
       "kind" => "rails_formal_run_evidence",
+      "argv" => %w[ruby -w test/fixture_test.rb],
       "command" => "ruby -w test/fixture_test.rb",
       "result" => "passed",
       "exit_code" => 0,
@@ -257,10 +258,23 @@ class AssuranceContractTest < Minitest::Test
     record["input"] = unrelated
     record["input_sha256"] = digest(unrelated)
     record["command"] = item["command"]
+    record["argv"] = ["ruby", "-w", unrelated]
     write_json("runs/run.json", record)
     @attestations = [attestation_for("runs/run.json", record)]
     error = assert_raises(A::InvalidAssurance) { validate }
     assert_match(/independent contract/, error.message)
+  end
+
+  def test_signed_run_cannot_claim_a_different_argument_vector
+    record = JSON.parse(File.binread(File.join(@root, "runs/run.json")))
+    validate
+    [%w[ruby -e exit], %w[ruby -w test/fixture_test.rb -n small], nil, [], [false]].each do |argv|
+      changed = argv.nil? ? record.except("argv") : record.merge("argv" => argv)
+      write_json("runs/run.json", changed)
+      refresh_artifact!
+      error = assert_raises(A::InvalidAssurance) { validate }
+      assert_match(/structured result/, error.message)
+    end
   end
 
   def test_hand_written_run_json_with_matching_hash_is_rejected

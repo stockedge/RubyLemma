@@ -1,0 +1,58 @@
+{
+  "schema": "cruby-integer-division-source-trace/v1",
+  "source": {
+    "repository": "https://github.com/ruby/ruby",
+    "tag": "v4.0.10",
+    "commit": "a704b7cd95a42cc0cf5f307137bf3aac0285b915",
+    "official_release_archive": {
+      "url": "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz",
+      "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1"
+    },
+    "files": [
+      {
+        "path": "insns.def",
+        "sha256": "f9bc7354b0a117e6f78827d271ee865d22796eef6205509282d4fd50117d5bb1",
+        "role": "opt_div instruction calls vm_opt_div and falls back to CALL_SIMPLE_METHOD when it returns Qundef",
+        "lines": "1362-1378"
+      },
+      {
+        "path": "vm_insnhelper.c",
+        "sha256": "e80c2baded277eda9c00bb81d90b2a719d50c74b369af3489ae1b26ac89d7cd3",
+        "role": "vm_opt_div checks fixnum operands and the redefinition guard, calls rb_fix_div_fix, and returns Qundef for zero divisor",
+        "lines": "6826-6843"
+      },
+      {
+        "path": "internal/fixnum.h",
+        "sha256": "d68f1977f717810fbfd67b1524b9c29ecbe09862951579d060f4e0a89199a983",
+        "role": "rb_fix_div_fix delegates to rb_fix_divmod_fix and returns the quotient",
+        "lines": "150-157"
+      },
+      {
+        "path": "numeric.c",
+        "sha256": "b23b49ed78fa7549d20043bc80b2c76632ba0a75d514fb2b64c5eeb4640aed4b",
+        "role": "fallback Integer division checks zero via rb_num_zerodiv; rb_int_div is bound to Integer /",
+        "lines": "208-212, 4371-4395, 4426-4434, 6522"
+      }
+    ]
+  },
+  "trace": [
+    "Ruby source `-3 / 2` disassembles to opt_div on CRuby 4.0.10",
+    "opt_div invokes vm_opt_div; fixnum operands with the original / method use rb_fix_div_fix",
+    "zero divisor returns Qundef from vm_opt_div and reaches the ordinary Integer / method, which raises ZeroDivisionError"
+  ],
+  "native_observations": [
+    { "expression": "-3 / 2", "value": -2 },
+    { "expression": "3 / -2", "value": -2 },
+    { "expression": "-3 / -2", "value": 1 },
+    { "expression": "1 / 0", "exception": "ZeroDivisionError" }
+  ],
+  "scope": {
+    "level": "pinned upstream source trace plus finite observations from a CRuby 4.0.10 executable",
+    "not_established": [
+      "a reproducible CRuby build or its compiler flags",
+      "equivalence between CRuby generated code or VM IR and this repository's Lean model",
+      "behavior of JIT configurations, other CRuby versions, or arbitrary Integer operands"
+    ],
+    "vendored_upstream_source": false
+  }
+}
