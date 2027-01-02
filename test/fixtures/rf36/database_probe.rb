@@ -54,6 +54,15 @@ ensure
 end
 
 inputs = File.binread("calls.json")
+if ARGV == ["--one-frame"]
+  key, approved, request, employee = JSON.parse(inputs)
+  frame = observe(approved, request, employee)
+  puts JSON.generate(frames: { key => frame }, inputs_sha256: Digest::SHA256.hexdigest(inputs),
+                     policy_sha256: Digest::SHA256.file("policy.rb").hexdigest,
+                     service_sha256: Digest::SHA256.file("service.rb").hexdigest,
+                     active_record: ActiveRecord.version.to_s, sqlite: SQLite3::SQLITE_VERSION)
+  exit
+end
 cases = JSON.parse(inputs).each_with_index.map do |call, index|
   digest = Digest::SHA256.hexdigest(JSON.generate(call))
   observe(nil, 17, 42, call: call, index: index).merge(index: index, call_sha256: digest)

@@ -2,6 +2,8 @@
 
 require "minitest/autorun"
 require "open3"
+require "tmpdir"
+require "fileutils"
 require_relative "../lib/rails_formal/string_candidate_ambiguity"
 
 class StringCandidateAmbiguityTest < Minitest::Test
@@ -20,6 +22,32 @@ class StringCandidateAmbiguityTest < Minitest::Test
     eqConst_and_minLength_equiv
     eqConst_and_maxLength_false
   ].freeze
+
+  def test_clean_lake_project_builds_dependencies_and_rejects_stale_objects
+    Dir.mktmpdir("ambiguity-lake") do |root|
+      FileUtils.cp(File.expand_path("../lean-toolchain", __dir__), root)
+      File.write(File.join(root, "lakefile.toml"), <<~TOML)
+        name = "ambiguity"
+        [[lean_lib]]
+        name = "Rails"
+      TOML
+      rails = File.join(root, "Rails")
+      Dir.mkdir(rails)
+      %w[StringAmbiguity CollectionAmbiguity].each do |name|
+        FileUtils.cp(File.expand_path("../Rails/#{name}.lean", __dir__), rails)
+      end
+      candidates = [2, 1].map { |n| candidate("min#{n}", "op" => "minLength", "value" => n) }
+      check = -> { RailsFormal::StringCandidateAmbiguity.check_all_strings_lean(candidates, repo_root: root) }
+      result = check.call
+      assert_equal "ambiguous", result["status"], result.inspect
+      assert_equal "a", result["witness_input"]
+      assert_equal "lean_checked", result.dig("proof", "status")
+      File.open(File.join(rails, "StringAmbiguity.lean"), "a") { |f| f.puts "\n#check MissingAmbiguityDeclaration" }
+      stale = check.call
+      assert_equal "unknown", stale["status"]
+      assert_equal "lean_dependency_build_failed", stale.dig("proof", "reason")
+    end
+  end
 
   def candidate(candidate_id, predicate)
     { "candidate_id" => candidate_id, "string_predicate" => predicate }

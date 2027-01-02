@@ -6,8 +6,23 @@ require "minitest/autorun"
 require "open3"
 require "tmpdir"
 require_relative "../lib/rails_formal/verification_portfolio"
+require_relative "support/test_deadline"
 
 class VerificationPortfolioTest < Minitest::Test
+  include TestDeadline
+
+  def test_external_test_deadline_factor_is_opt_in_bounded_and_integer
+    original = ENV[TestDeadline::ENV_KEY]
+    ENV[TestDeadline::ENV_KEY] = "3"
+    assert_equal 30, deadline_for_test(10)
+    %w[0 11 1.5 invalid].each do |invalid|
+      ENV[TestDeadline::ENV_KEY] = invalid
+      assert_raises(ArgumentError) { deadline_for_test(10) }
+    end
+  ensure
+    original.nil? ? ENV.delete(TestDeadline::ENV_KEY) : ENV[TestDeadline::ENV_KEY] = original
+  end
+
   def test_quint_initial_count_requires_successful_complete_enumeration
     output = "Finished computing initial states: 1 distinct state generated\nNo error has been found\n" \
              "17 states generated, 4 distinct states found, 0 states left on queue\n"
@@ -94,6 +109,172 @@ class VerificationPortfolioTest < Minitest::Test
     report = P.verification_plan(registry, root: ROOT)
     assert_equal "unverified", report.dig("properties", 0, "methods", "normal_test")
     assert_equal "gaps", report.fetch("status")
+  end
+
+  def local_normal_test_fixture(directory, test_body: "assert_equal 5, MathFixture.add(2, 3)", include_subject: true)
+    subject = File.join(directory, "subject.rb")
+    test_file = File.join(directory, "normal_test.rb")
+    File.write(subject, "module MathFixture\n  def self.add(a, b) = a + b\nend\n")
+    subject_require = include_subject ? "require_relative \"subject\"\n" : ""
+    File.write(test_file, <<~RUBY)
+      require "minitest/autorun"
+      #{subject_require.rstrip}
+      class MathFixtureTest < Minitest::Test
+        def test_sum
+          #{test_body}
+        end
+      end
+    RUBY
+    registry = {
+      "properties" => [{
+        "id" => "sum_is_additive", "description" => "The sum result is the arithmetic addition.",
+        "risks" => { "computation" => "low" },
+        "spec_sha256" => Digest::SHA256.hexdigest("sum(a, b) = a + b"),
+        "normal_test_path" => "normal_test.rb", "normal_test_name" => "test_sum",
+        "subject_path" => "subject.rb",
+        "subject_sha256" => Digest::SHA256.file(subject).hexdigest
+      }]
+    }
+    registry
+  end
+
+  def test_local_normal_test_run_is_ephemeral_property_bound_and_strictly_checked
+    Dir.mktmpdir do |directory|
+      registry = local_normal_test_fixture(directory)
+      report = P.run_normal_test_evidence(registry, property_id: "sum_is_additive",
+                                          root: directory, timeout_seconds: deadline_for_test(10))
+      assert_equal "passed", report.dig("execution", "status")
+      assert_equal 0, report.dig("execution", "exit_code")
+      assert_equal true, report.dig("execution", "subject_loaded")
+      assert_equal true, report.dig("execution", "subject_exercised")
+      assert_equal({ "runs" => 1, "assertions" => 1, "failures" => 0, "errors" => 0, "skips" => 0 },
+                   report.dig("execution", "summary"))
+      assert_equal "passed", report.dig("plan", "properties", 0, "methods", "normal_test")
+      assert_equal true, report.dig("plan", "properties", 0, "method_results", "normal_test", "evidence_valid")
+      assert_equal "passed", report.dig("ci", "status")
+      assert_equal 0, report.dig("ci", "exit_code")
+
+      serialized_evidence = report.dig("plan", "properties", 0, "method_evidence", "normal_test")
+      serialized_registry = JSON.parse(JSON.generate(registry))
+      serialized_registry["properties"][0]["methods"] = { "normal_test" => "passed" }
+      serialized_registry["properties"][0]["method_evidence"] = { "normal_test" => serialized_evidence }
+      replayed = P.verification_plan(serialized_registry, root: directory)
+      assert_equal "unverified", replayed.dig("properties", 0, "methods", "normal_test")
+      assert_equal "failed", P.verification_ci(serialized_registry, root: directory, strict: true).fetch("status")
+    end
+  end
+
+  def test_local_normal_test_ignores_printed_summary_and_rejects_unrelated_pass
+    Dir.mktmpdir do |directory|
+      registry = local_normal_test_fixture(directory, test_body: 'puts "999 runs, 999 assertions, 0 failures, 0 errors, 0 skips"; assert_equal 5, MathFixture.add(2, 3)')
+      spoof = P.run_normal_test_evidence(registry, property_id: "sum_is_additive", root: directory,
+                                         timeout_seconds: deadline_for_test(10))
+      assert_equal({ "runs" => 1, "assertions" => 1, "failures" => 0, "errors" => 0, "skips" => 0 },
+                   spoof.dig("execution", "summary"))
+      assert_equal "passed", spoof.dig("ci", "status")
+    end
+
+    Dir.mktmpdir do |directory|
+      registry = local_normal_test_fixture(directory, test_body: "assert true", include_subject: false)
+      unrelated = P.run_normal_test_evidence(registry, property_id: "sum_is_additive", root: directory,
+                                             timeout_seconds: deadline_for_test(10))
+      assert_equal false, unrelated.dig("execution", "subject_loaded")
+      assert_equal "unknown", unrelated.dig("execution", "status")
+      assert_equal "failed", unrelated.dig("ci", "status")
+    end
+
+    Dir.mktmpdir do |directory|
+      registry = local_normal_test_fixture(directory, test_body: "assert true")
+      loaded_only = P.run_normal_test_evidence(registry, property_id: "sum_is_additive",
+                                               root: directory, timeout_seconds: deadline_for_test(10))
+      assert_equal true, loaded_only.dig("execution", "subject_loaded")
+      assert_equal false, loaded_only.dig("execution", "subject_exercised")
+      assert_equal "unknown", loaded_only.dig("execution", "status")
+      assert_equal "failed", loaded_only.dig("ci", "status")
+    end
+  end
+
+  def test_local_normal_test_cli_executes_bound_test_flow
+    Dir.mktmpdir do |directory|
+      registry_path = File.join(directory, "registry.json")
+      report_path = File.join(directory, "report.json")
+      registry = local_normal_test_fixture(directory)
+      File.write(registry_path, JSON.generate(registry))
+      stdout, stderr, status = Open3.capture3(
+        RbConfig.ruby, File.join(ROOT, "tools/verification_portfolio.rb"), "verify-test",
+        "--root", directory, "--input", registry_path, "--property", "sum_is_additive",
+        "--timeout", deadline_for_test(10).to_s, "--output", report_path
+      )
+      assert status.success?, "#{stdout}\n#{stderr}"
+      report = JSON.parse(File.read(report_path))
+      assert_equal "passed", report.dig("execution", "status")
+      assert_equal 0, report.dig("ci", "exit_code")
+    end
+  end
+
+  def test_local_normal_test_failure_is_not_a_pass
+    Dir.mktmpdir do |directory|
+      registry = local_normal_test_fixture(directory, test_body: "assert_equal 6, MathFixture.add(2, 3)")
+      report = P.run_normal_test_evidence(registry, property_id: "sum_is_additive",
+                                          root: directory, timeout_seconds: deadline_for_test(10))
+      assert_equal "failed", report.dig("execution", "status")
+      assert_equal 1, report.dig("execution", "summary", "failures")
+      assert_equal "failed", report.dig("plan", "properties", 0, "methods", "normal_test")
+      assert_equal false, report.dig("plan", "properties", 0, "method_results", "normal_test", "evidence_valid")
+      assert_equal "failed", report.dig("ci", "status")
+      assert_equal 1, report.dig("ci", "exit_code")
+    end
+  end
+
+  def test_local_normal_test_timeout_and_subject_drift_block_strict_ci
+    Dir.mktmpdir do |directory|
+      registry = local_normal_test_fixture(directory, test_body: "loop { }")
+      timed_out = P.run_normal_test_evidence(registry, property_id: "sum_is_additive",
+                                             root: directory, timeout_seconds: 0.1)
+      assert_equal "timeout", timed_out.dig("execution", "status")
+      assert_equal true, timed_out.dig("execution", "timed_out")
+      assert_equal "timeout", timed_out.dig("plan", "properties", 0, "methods", "normal_test")
+      assert_equal "failed", timed_out.dig("ci", "status")
+    end
+
+    Dir.mktmpdir do |directory|
+      body = "File.write('subject.rb', 'module MathFixture; end'); assert_equal 5, MathFixture.add(2, 3)"
+      registry = local_normal_test_fixture(directory, test_body: body)
+      drifted = P.run_normal_test_evidence(registry, property_id: "sum_is_additive",
+                                           root: directory, timeout_seconds: deadline_for_test(10))
+      assert_equal "passed", drifted.dig("execution", "status")
+      assert_equal "stale", drifted.dig("plan", "properties", 0, "methods", "normal_test")
+      assert_includes drifted.dig("plan", "properties", 0, "method_results", "normal_test", "rejection_reasons"),
+                      "subject file content drifted from evidence subject_sha256"
+      assert_equal "failed", drifted.dig("ci", "status")
+    end
+
+    Dir.mktmpdir do |directory|
+      body = "File.write('normal_test.rb', File.read('normal_test.rb') + '# changed'); assert_equal 5, MathFixture.add(2, 3)"
+      registry = local_normal_test_fixture(directory, test_body: body)
+      drifted = P.run_normal_test_evidence(registry, property_id: "sum_is_additive",
+                                           root: directory, timeout_seconds: deadline_for_test(10))
+      assert_equal "passed", drifted.dig("execution", "status")
+      assert_equal "stale", drifted.dig("plan", "properties", 0, "methods", "normal_test")
+      assert_includes drifted.dig("plan", "properties", 0, "method_results", "normal_test", "rejection_reasons"),
+                      "artifact_sha256 mismatch (file content changed or tampered)"
+      assert_equal "failed", drifted.dig("ci", "status")
+    end
+  end
+
+  def test_local_normal_test_rejects_unbound_test_and_subject_declarations
+    Dir.mktmpdir do |directory|
+      registry = local_normal_test_fixture(directory)
+      registry["properties"][0]["normal_test_path"] = "../outside_test.rb"
+      assert_raises(P::InvalidPlan) do
+        P.run_normal_test_evidence(registry, property_id: "sum_is_additive", root: directory)
+      end
+      registry["properties"][0]["normal_test_path"] = "normal_test.rb"
+      registry["properties"][0].delete("subject_path")
+      assert_raises(P::InvalidPlan) do
+        P.run_normal_test_evidence(registry, property_id: "sum_is_additive", root: directory)
+      end
+    end
   end
 
   def test_plan_flags_an_unexpected_gap
@@ -250,22 +431,31 @@ class VerificationPortfolioTest < Minitest::Test
   end
 
   def test_independent_oracles_do_not_treat_error_or_missing_as_agreement
-    agree = P.oracle_report("properties" => [{
+    row = {
       "id" => "p", "expectation" => true,
       "oracles" => { "ruby" => { "status" => "ok", "value" => true }, "lean" => { "status" => "ok", "value" => true } }
-    }])
-    assert_equal "agree", agree.fetch("status")
+    }
+    serialized = P.oracle_report("properties" => [row])
+    assert_equal true, serialized.fetch("execution_required")
+    assert_equal "incomplete", serialized.fetch("status")
+    assert_includes serialized.dig("properties", 0, "evidence_problems").join(" "), "no adapter execution evidence"
+    caller_opt_out = P.oracle_report({ "properties" => [row] }, require_execution: false)
+    assert_equal true, caller_opt_out.fetch("execution_required")
+    assert_equal "incomplete", caller_opt_out.fetch("status")
 
-    incomplete = P.oracle_report("properties" => [{
+    agree = P.evaluate_oracle_property(row, require_execution: false)
+    assert_equal "agree", agree.fetch("status"), "pure comparison is only a unit-level evaluator result"
+
+    incomplete = P.evaluate_oracle_property({
       "id" => "p", "expectation" => true,
       "oracles" => { "ruby" => { "status" => "ok", "value" => true }, "lean" => { "status" => "missing" } }
-    }])
+    })
     assert_equal "incomplete", incomplete.fetch("status")
 
-    disagree = P.oracle_report("properties" => [{
+    disagree = P.evaluate_oracle_property({
       "id" => "p", "expectation" => true,
       "oracles" => { "ruby" => { "status" => "ok", "value" => true }, "lean" => { "status" => "ok", "value" => false } }
-    }])
+    })
     assert_equal "disagree", disagree.fetch("status")
   end
 
@@ -424,7 +614,12 @@ class VerificationPortfolioTest < Minitest::Test
       assert_equal "exhaustively_safe", report.fetch("status"), report.fetch("problems").inspect
       assert_equal true, report.dig("claims", "proof_of_all_states")
       assert_equal true, report.dig("claims", "coverage_complete")
-      assert_equal "verified", P.verify_exploration_execution(report, root: ROOT).fetch("status")
+      verification = P.verify_exploration_execution(report, root: ROOT)
+      assert_equal "verified", verification.fetch("status"), verification.fetch("issues").inspect
+      assert_match(/\A--server-endpoint=localhost:\d+\z/, verification.fetch("command").last)
+      assert_equal verification.fetch("command").last.split(":").last.to_i,
+                   verification.fetch("server_endpoint")
+      assert_equal true, verification.fetch("server_shutdown")
 
       mutated = P.quint_exploration(
         model: { "path" => "test/fixtures/quint/exploration_small_violation.qnt" },
@@ -512,7 +707,7 @@ class VerificationPortfolioTest < Minitest::Test
       timeout_mutant = { "id" => "m2", "file" => "loop.rb", "from" => "false", "to" => "true", "kind" => "computation" }
       report = runner.run(timeout_mutant, methods: {
         "slow" => { "command" => [RbConfig.ruby, "timeout_test.rb"], "adapter" => "minitest" }
-      }, timeout_seconds: 2)
+      }, timeout_seconds: 10)
       assert_equal "unknown", report.dig("methods", "slow", "classification")
       assert_equal "timeout", report.dig("methods", "slow", "reason")
       assert_equal "incomplete", report.fetch("status")
@@ -604,8 +799,12 @@ class VerificationPortfolioTest < Minitest::Test
         command = [P.quint_executable, "verify", "model.qnt", "--backend=tlc",
                    "--invariant=committed_implies_active", "--verbosity=3"]
         report = runner.run(quint, methods: { "model_check" => { "command" => command, "adapter" => "quint" } },
-                            timeout_seconds: 60)
+                            timeout_seconds: deadline_for_test(180))
         assert_equal "killed", report.dig("methods", "model_check", "classification"), report.inspect
+        assert_operator report.dig("baseline", "model_check", "server_endpoint"), :>, 0
+        assert_equal true, report.dig("baseline", "model_check", "server_shutdown")
+        assert_operator report.dig("methods", "model_check", "server_endpoint"), :>, 0
+        assert_equal true, report.dig("methods", "model_check", "server_shutdown")
         assert_equal true, report.dig("methods", "model_check", "structured", "violation")
         assert_equal "property_failure", report.dig("methods", "model_check", "structured", "failure_kind")
       end
@@ -618,7 +817,7 @@ class VerificationPortfolioTest < Minitest::Test
                       "from" => "1 + 1", "to" => "1 + 2", "kind" => "state" }
       report = runner.run(lean_mutant, methods: {
         "proof" => { "command" => [lean, "proof.lean"], "adapter" => "lean" }
-      }, timeout_seconds: 60)
+      }, timeout_seconds: deadline_for_test(60))
       assert_equal "killed", report.dig("methods", "proof", "classification"), report.inspect
       assert_equal "proof_failure", report.dig("methods", "proof", "structured", "failure_kind")
       assert_equal 1, report.dig("counts", "killed")
@@ -657,10 +856,12 @@ class VerificationPortfolioTest < Minitest::Test
     assert_equal "gaps", plan.fetch("status")
     assert_equal P::RISK_DIMENSIONS.sort, plan.dig("risk_matrix").keys.sort
     assert_equal registry.fetch("properties").map { |row| row.fetch("id") }, plan.fetch("gaps")
-    assert_includes plan.fetch("declared_gaps"), "authorization_manager_approval:theorem"
-    assert_includes plan.fetch("declared_gaps"), "concurrency_double_approval:model_check"
+    assert_empty plan.fetch("declared_gaps")
+    rows = plan.fetch("properties").to_h { |row| [row.fetch("id"), row] }
+    assert_includes rows.fetch("authorization_manager_approval").fetch("unapproved_gaps"), "theorem"
+    assert_includes rows.fetch("concurrency_double_approval").fetch("unapproved_gaps"), "model_check"
     assert_equal 1, plan.dig("ci", "exit_code")
-    assert_equal 18, plan.dig("ci", "missing").length
+    assert_equal 20, plan.dig("ci", "missing").length
 
     method_totals = plan.fetch("method_totals")
     P::PLAN_METHODS.each { |method| assert method_totals.fetch(method).key?("passed") }
@@ -669,7 +870,7 @@ class VerificationPortfolioTest < Minitest::Test
 
     ci = P.verification_ci(registry, root: ROOT)
     assert_equal "failed", ci.fetch("status")
-    assert_equal 18, ci.fetch("unexpected_gaps").length
+    assert_equal 20, ci.fetch("unexpected_gaps").length
     strict = P.verification_ci(registry, root: ROOT, strict: true)
     assert_equal 20, strict.fetch("unexpected_gaps").length + strict.fetch("declared_gaps").length
 
@@ -683,7 +884,7 @@ class VerificationPortfolioTest < Minitest::Test
       assert_equal 1, status.exitstatus
       cli = JSON.parse(File.read(output))
       assert_equal "failed", cli.fetch("status")
-      assert_equal 18, cli.fetch("unexpected_gaps").length
+      assert_equal 20, cli.fetch("unexpected_gaps").length
     end
   end
 
@@ -1039,7 +1240,7 @@ class VerificationPortfolioTest < Minitest::Test
   # -------------------------------------------------------------------
 
   def test_oracles_compare_type_boundary_error_and_ordered_effects
-    report = P.oracle_report("properties" => [{
+    report = P.evaluate_oracle_property({
       "id" => "effects", "expectation" => { "value" => ["insert", "update"], "type" => "Array",
                                             "effects" => ["insert", "update"], "boundary" => { "value" => ["insert", "update"] } },
       "expectation_source" => "independent_spec",
@@ -1050,52 +1251,51 @@ class VerificationPortfolioTest < Minitest::Test
         "quint" => { "kind" => "model", "status" => "ok", "value" => ["insert", "update"] },
         "conv" => { "kind" => "converter", "status" => "ok", "value" => ["insert", "delete"] }
       }
-    }])
+    })
     assert_equal "disagree", report.fetch("status")
-    property = report.fetch("properties").first
-    assert_equal "disagrees", property.dig("oracles", "conv", "outcome")
-    assert_equal 1, property.dig("oracles", "conv", "checks", "ordered_effect", "first_divergence")
-    assert_equal "agrees", property.dig("oracles", "ruby", "checks", "type", "status")
+    assert_equal "disagrees", report.dig("oracles", "conv", "outcome")
+    assert_equal 1, report.dig("oracles", "conv", "checks", "ordered_effect", "first_divergence")
+    assert_equal "agrees", report.dig("oracles", "ruby", "checks", "type", "status")
   end
 
   def test_oracles_distinguish_runtime_exception_proof_failure_mismatch_and_skip
     base = { "id" => "p", "expectation" => true, "comparisons" => ["value"] }
-    runtime = P.oracle_report("properties" => [base.merge("oracles" => {
+    runtime = P.evaluate_oracle_property(base.merge("oracles" => {
       "ruby" => { "status" => "ok", "value" => true },
       "quint" => { "status" => "exception", "error_class" => "RuntimeError" }
-    })])
+    }))
     assert_equal "error", runtime.fetch("status")
-    assert_equal "error", runtime.dig("properties", 0, "oracles", "quint", "outcome")
+    assert_equal "error", runtime.dig("oracles", "quint", "outcome")
 
-    proof = P.oracle_report("properties" => [base.merge("oracles" => {
+    proof = P.evaluate_oracle_property(base.merge("oracles" => {
       "ruby" => { "status" => "ok", "value" => true },
       "lean" => { "status" => "proof_failure", "error" => "unsolved goal" }
-    })])
+    }))
     assert_equal "proof_failure", proof.fetch("status")
-    assert_equal "proof_failure", proof.dig("properties", 0, "oracles", "lean", "outcome")
+    assert_equal "proof_failure", proof.dig("oracles", "lean", "outcome")
 
-    mismatch = P.oracle_report("properties" => [base.merge("oracles" => {
+    mismatch = P.evaluate_oracle_property(base.merge("oracles" => {
       "ruby" => { "status" => "ok", "value" => true },
       "quint" => { "status" => "ok", "value" => false }
-    })])
+    }))
     assert_equal "disagree", mismatch.fetch("status")
-    assert_equal "disagrees", mismatch.dig("properties", 0, "oracles", "quint", "outcome")
+    assert_equal "disagrees", mismatch.dig("oracles", "quint", "outcome")
 
-    skip = P.oracle_report("properties" => [base.merge("oracles" => {
+    skip = P.evaluate_oracle_property(base.merge("oracles" => {
       "ruby" => { "status" => "ok", "value" => true },
       "quint" => { "status" => "skipped" }
-    })])
+    }))
     assert_equal "incomplete", skip.fetch("status")
-    assert_equal "skipped", skip.dig("properties", 0, "oracles", "quint", "outcome")
+    assert_equal "skipped", skip.dig("oracles", "quint", "outcome")
   end
 
   def test_oracles_reject_an_expectation_taken_from_a_compared_oracle
     assert_raises(P::InvalidOracleReport) do
-      P.oracle_report("properties" => [{
+      P.evaluate_oracle_property({
         "id" => "p", "expectation" => true, "expectation_source" => "ruby",
         "oracles" => { "ruby" => { "status" => "ok", "value" => true },
                        "quint" => { "status" => "ok", "value" => true } }
-      }])
+      })
     end
   end
 
@@ -1108,24 +1308,24 @@ class VerificationPortfolioTest < Minitest::Test
         "converter" => { "kind" => "converter", "status" => "ok", "value" => true }
       }
       oracles[broken] = oracles.fetch(broken).merge("value" => false)
-      report = P.oracle_report("properties" => [{
+      report = P.evaluate_oracle_property({
         "id" => "p", "expectation" => true, "comparisons" => ["value"], "oracles" => oracles
-      }])
+      })
       assert_equal "disagree", report.fetch("status"), broken
-      assert_equal "disagrees", report.dig("properties", 0, "oracles", broken, "outcome"), broken
+      assert_equal "disagrees", report.dig("oracles", broken, "outcome"), broken
     end
   end
 
   def test_oracles_compare_expected_errors
-    report = P.oracle_report("properties" => [{
+    report = P.evaluate_oracle_property({
       "id" => "error", "expectation" => { "error" => "ArgumentError" }, "comparisons" => ["error"],
       "oracles" => {
         "ruby" => { "status" => "exception", "error_class" => "ArgumentError" },
         "quint" => { "status" => "exception", "error_class" => "RuntimeError" }
       }
-    }])
-    assert_equal "agrees", report.dig("properties", 0, "oracles", "ruby", "outcome")
-    assert_equal "disagrees", report.dig("properties", 0, "oracles", "quint", "outcome")
+    })
+    assert_equal "agrees", report.dig("oracles", "ruby", "outcome")
+    assert_equal "disagrees", report.dig("oracles", "quint", "outcome")
   end
 
   # -------------------------------------------------------------------

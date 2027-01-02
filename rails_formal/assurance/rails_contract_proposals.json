@@ -1,0 +1,2407 @@
+{
+  "kind": "contract_proposals",
+  "repository_id": "R_kgDOWFSSGA",
+  "close_allowed": false,
+  "commands": {
+    "pbt": "ruby test/gap_211_pbt_test.rb --seed 211",
+    "rails": "ruby test/gap_211_rails_replay_test.rb --seed 211",
+    "short": "ruby tools/gap_211_pbt.rb verify --seed 211 --trials 1 --budget 60 --replay-count 10",
+    "dist": "ruby test/gap_212_distribution_test.rb --seed 212",
+    "history": "bash test/integration/distribution_history.sh",
+    "policy_expression": "ruby test/policy_expression_test.rb --seed 55",
+    "policy_expression_typing": "ruby test/policy_expression_typing_test.rb --seed 55",
+    "policy_expression_backends": "ruby test/policy_expression_backends_test.rb --seed 55",
+    "policy_expression_translation_validation": "ruby test/policy_expression_translation_validation_test.rb --seed 55",
+    "issue56_semantic_diff": "ruby test/issue56_semantic_diff_test.rb --seed 56",
+    "semantic_diff_incomparable": "ruby test/semantic_diff_incomparable_test.rb --seed 56",
+    "issue57_semantic_diff": "ruby test/issue57_semantic_diff_test.rb --seed 57",
+    "policy_expression_lean": "ruby test/policy_expression_lean_test.rb --seed 64",
+    "proof_integrity": "ruby test/proof_integrity_test.rb --seed 64",
+    "axon05": "ruby test/axon05_test.rb --seed 64",
+    "ml50_sdk": "ruby test/ml50_sdk_test.rb --seed 87",
+    "verification_manifest": "ruby test/verification_manifest_test.rb --seed 87",
+    "g_gate_sync": "ruby test/g_gate_sync_test.rb --seed 87",
+    "ml50_contract_proof": "ruby test/ml50_contract_proof_test.rb --seed 88",
+    "bidirectional_mutations": "ruby test/bidirectional_mutations_test.rb --seed 88",
+    "ml50_conformance": "ruby test/ml50_conformance_test.rb --seed 88",
+    "evd18_runner_and_consistency": "ruby test/evd18_runner_and_consistency_test.rb --seed 89",
+    "ml50_language_addition": "ruby test/ml50_language_addition_test.rb --seed 89",
+    "evd18_ci_and_bridge": "ruby test/evd18_ci_and_bridge_test.rb --seed 89",
+    "ml50_kotlin": "ruby test/ml50_kotlin_test.rb --seed 89",
+    "ml50_profile": "ruby test/ml50_profile_test.rb --seed 90",
+    "ml50_profile_evidence": "ruby test/ml50_profile_evidence_test.rb --seed 90",
+    "ml50_contract_ledger": "ruby test/ml50_contract_ledger_test.rb --seed 90",
+    "ml50_ruby_dogfood_consumer": "ruby test/ml50_ruby_dogfood_consumer_test.rb --seed 94",
+    "ml50_effects": "ruby test/ml50_effects_test.rb --seed 97",
+    "ml50_relational": "ruby test/ml50_relational_test.rb --seed 98",
+    "ml50_concurrency": "ruby test/ml50_concurrency_test.rb --seed 100",
+    "ml50_numeric": "ruby test/ml50_numeric_test.rb --seed 101",
+    "ml50_benchmark": "ruby test/ml50_benchmark_test.rb --seed 108",
+    "ml50_examples": "ruby test/ml50_examples_test.rb --seed 109",
+    "cap_frontend_zero_partial": "ruby test/cap_frontend_zero_partial_test.rb --seed 163",
+    "differential": "ruby test/differential_test.rb --seed 163",
+    "assurance": "ruby test/assurance_test.rb --seed 163",
+    "assurance_run_integrity": "ruby test/assurance_run_integrity_test.rb --seed 164",
+    "ml50ir_refinement": "ruby test/ml50ir_refinement_test.rb --seed 165",
+    "proof_composition": "ruby test/proof_composition_test.rb --seed 165",
+    "policy_composition": "ruby test/policy_composition_test.rb --seed 165",
+    "e2e_compiler_bridge": "ruby test/e2e_compiler_bridge_test.rb --seed 166",
+    "native_evidence_reexecution": "ruby test/native_evidence_reexecution_test.rb --seed 166",
+    "deep_monkey_patch": "ruby test/deep_monkey_patch_test.rb --seed 167",
+    "gen_eval_metaprog": "ruby test/gen_eval_metaprog_test.rb --seed 167",
+    "open_raft_paxos": "ruby test/open_raft_paxos_test.rb --seed 172",
+    "gap_178": "ruby test/gap_178_test.rb --seed 172",
+    "external_verification": "ruby test/external_verification_test.rb --seed 178",
+    "evd18_migration_ledger_release": "ruby test/evd18_migration_ledger_release_test.rb --seed 226"
+  },
+  "issues": {
+    "55": {
+      "revision": "I_kwDOWFSSGM8AAAABmnrPqA@2026-12-14T09:41:14Z",
+      "body_sha256": "4f76bf3793ab27e3f39cd2d9b5d381b91c8fe9f9d9ba73f6e58dcf5ea10e9007",
+      "criteria": {
+        "55.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "3e790f5d59496fe7fd9693a35d2900682b538ce90850f107dd00ff59e4b1c31c",
+          "checks": [
+            "policy_expression_backends",
+            "policy_expression"
+          ],
+          "expected_proposition": "Generated Ruby string literals preserve the source string value.",
+          "negative_control": "Reject a literal containing a quote, backslash, interpolation marker, newline, or Unicode that changes meaning or executes code.",
+          "remaining_work": "test/policy_expression_backends_test.rb covers generated artifact bytes and encoding, but arbitrary Ruby literal code execution and all Unicode edge cases still need independent generated-output checks."
+        },
+        "55.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "16c43cb2ab2c130ab49a40d2555b1cc680454cc9e8113ac5e1d24257114a81d8",
+          "checks": [
+            "policy_expression_backends",
+            "policy_expression_typing"
+          ],
+          "expected_proposition": "Only valid identifiers, operators, and AST forms are accepted; reserved and unbound names fail closed.",
+          "negative_control": "Reject a reserved-word or unbound identifier and malformed generated AST.",
+          "remaining_work": "test/policy_expression_typing_test.rb covers missing membership types; strict validation of all generated Ruby syntax, operators, and AST forms remains unverified."
+        },
+        "55.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "207fe4c260c72b6ad82b98b649c54adfaff6fb8b68ea8a1a67089106a037d2d4",
+          "checks": [
+            "policy_expression_backends"
+          ],
+          "expected_proposition": "String interpolation markers, quotes, backslashes, newlines, and Unicode retain literal meaning without execution.",
+          "negative_control": "Reject a payload that attempts interpolation or code execution while preserving it as data.",
+          "remaining_work": "test/policy_expression_backends_test.rb covers interpolation escaping, but quote, backslash, newline, Unicode, and non-execution behavior still need generated Ruby differential regressions."
+        },
+        "55.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "b37b18df42610c3979cdc95c65e7337e44fd7dfc6024373962581bfba1b82040",
+          "checks": [
+            "policy_expression_backends"
+          ],
+          "expected_proposition": "SMT-LIB string literals follow solver grammar and are checked by an actual solver.",
+          "negative_control": "Reject a JSON-round-tripping string that is invalid or semantically different in solver syntax.",
+          "remaining_work": "test/policy_expression_backends_test.rb covers solver quoting; JSON round-trip alone does not establish solver conversion validity, and altered or invalid solver strings need independent solver checks."
+        },
+        "55.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "5e7ee9cc5dba1076616b194486ef2244ea33afd16c31cf2711a419b5be40c7a1",
+          "checks": [
+            "policy_expression_translation_validation",
+            "policy_expression_backends"
+          ],
+          "expected_proposition": "String and encoding rules connect to USAP.55.U1 artifacts and are independently checked against generated output.",
+          "negative_control": "Reject a shared-model literal/encoding error and an invalid eval payload.",
+          "remaining_work": "#163/#164 artifact linkage, independent processing of generated output, and invalid eval payload checks remain outstanding."
+        },
+        "55.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "policy_expression_translation_validation"
+          ],
+          "expected_proposition": "Additional conditions, artifacts, proof/tests, gaps, and TCB are synchronized with applicable D gate and latest #84 criteria.",
+          "negative_control": "Reject treating an existing subset as full completion when an added condition or artifact is absent.",
+          "remaining_work": "Synchronize all added #84 conditions, evidence, gaps, and TCB with the applicable D gate before claiming completion."
+        }
+      }
+    },
+    "56": {
+      "revision": "I_kwDOWFSSGM8AAAABmnrRbA@2026-12-14T09:41:16Z",
+      "body_sha256": "497bdd59c7b32fda160b30e2f7d3bfbecbfaf3ae0204f2d8e932af4ad3cdfdef",
+      "criteria": {
+        "56.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "dfcc2c42eb71cf94d47d899c90f18ad2d76fb8097dc0ad6c84322a34d020989a",
+          "checks": [
+            "issue56_semantic_diff"
+          ],
+          "expected_proposition": "Rows distinguish both-side success, one-side error, both-side error, and uninspected evaluation.",
+          "negative_control": "Reject a report that counts an error row as normally evaluated.",
+          "remaining_work": "test/issue56_semantic_diff_test.rb covers the row classes; broader artifact linkage and independent evidence were not inspected."
+        },
+        "56.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "3b1e7e9f82a64164bed151fc8cc2b094d979ba600db0afc3e387a2405f2ec6f1",
+          "checks": [
+            "issue56_semantic_diff"
+          ],
+          "expected_proposition": "Errors, empty domains, and type mismatches yield incomplete or incomparable results, never no_observed_difference.",
+          "negative_control": "Reject no_observed_difference for an empty domain or either-side evaluation error.",
+          "remaining_work": "test/issue56_semantic_diff_test.rb covers errors, empty domains, and type mismatch; broader artifact evidence remains uninspected."
+        },
+        "56.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "89f1631c49d7f26bcc23e8cf3495cc25b312fdec286acb21fc2905575b121ce8",
+          "checks": [
+            "issue56_semantic_diff"
+          ],
+          "expected_proposition": "Boolean, numeric, set, error, and unexpected values are classified without unsafe coercion or exceptions.",
+          "negative_control": "Reject Boolean/numeric coercion and ensure unexpected objects classify safely.",
+          "remaining_work": "test/issue56_semantic_diff_test.rb covers classification controls; unexpected runtime values and broader artifact evidence remain unverified."
+        },
+        "56.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "79a02036b03bdd1f7be1ff682d3b3cb64c73ab5f540ee1180abe3bcf293994f4",
+          "checks": [
+            "issue56_semantic_diff"
+          ],
+          "expected_proposition": "Same errors, one-sided errors, empty domains, and complete equal/different cases have distinct outcomes.",
+          "negative_control": "Reject equal-error or empty-domain cases as complete no-difference results.",
+          "remaining_work": "test/issue56_semantic_diff_test.rb covers same-error and incomplete cases; broader artifact evidence remains uninspected."
+        },
+        "56.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "f941e3c10d1d763d3cea7cea9e64f3a61513b897b23eee72fc292c1c5fbd921e",
+          "checks": [
+            "semantic_diff_incomparable"
+          ],
+          "expected_proposition": "Observed-difference contract preserves both-side errors, empty domain, unexecuted rows, and type mismatch as incomplete/incomparable.",
+          "negative_control": "Reject promotion of errors, empty domains, or missing observations to normal equivalence.",
+          "remaining_work": "#178/#183 artifact linkage and independent evidence remain outstanding."
+        },
+        "56.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "semantic_diff_incomparable"
+          ],
+          "expected_proposition": "Additional evidence and gaps are synchronized with applicable D gate and latest #84 criteria.",
+          "negative_control": "Reject subset completion when an added condition, artifact, proof, or TCB record is missing.",
+          "remaining_work": "Synchronize added conditions, artifacts, proof/tests, gaps, and TCB with the applicable D gate and latest #84 criteria."
+        }
+      }
+    },
+    "57": {
+      "revision": "I_kwDOWFSSGM8AAAABmnrSyw@2026-12-14T09:41:18Z",
+      "body_sha256": "09fb210d6aa41d7f66808ced8c6fc17050ddca4236a53a9bdc69896d90a1dab6",
+      "criteria": {
+        "57.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "5ef9c8478516b6810ab9f298751385dbe38162d63208d442de08898829689a85",
+          "checks": [
+            "issue57_semantic_diff"
+          ],
+          "expected_proposition": "Status is added, removed, or changed only when states, transitions, or invariants differ.",
+          "negative_control": "Reject a state-only change reported as no_structural_change.",
+          "remaining_work": "test/issue57_semantic_diff_test.rb covers the three sections and change kinds; independent artifact evidence remains uninspected."
+        },
+        "57.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "57fb89aca5a5e6da6cf5e26a31d30e9c0c5ec8c31b5484491a91c0086b525ee5",
+          "checks": [
+            "issue57_semantic_diff"
+          ],
+          "expected_proposition": "Identical models remain unchanged; state-only and transition-only changes are detected.",
+          "negative_control": "Reject identical models as structure_changed and reject a transition-only change as unchanged.",
+          "remaining_work": "test/issue57_semantic_diff_test.rb covers identical, state-only, and transition-only models; broader artifact evidence remains uninspected."
+        },
+        "57.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "851c4356b672a0cdc3dc17f46da4c9b1dcbfe7b4139c4310659cb1d43f5f2589",
+          "checks": [
+            "issue57_semantic_diff"
+          ],
+          "expected_proposition": "Structural and behavioral differences are separate, and reports state the evaluated scope.",
+          "negative_control": "Reject inferring behavioral equivalence from a structural comparison.",
+          "remaining_work": "test/issue57_semantic_diff_test.rb covers scope separation; broader PR-report evidence remains uninspected."
+        },
+        "57.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "4eeae1b1d4a60a5229dffad7b6899b5af2b424de2dd38467bec35d3588188850",
+          "checks": [
+            "issue57_semantic_diff"
+          ],
+          "expected_proposition": "Model states, observation maps, and version changes are checked while structural and behavioral differences remain distinct.",
+          "negative_control": "Reject a dropped observation or stale semantics version even when other outputs match.",
+          "remaining_work": "#165/#183 artifact linkage and independent verification evidence remain outstanding."
+        },
+        "57.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "issue57_semantic_diff"
+          ],
+          "expected_proposition": "Additional evidence and gaps are synchronized with applicable D gate and latest #84 criteria.",
+          "negative_control": "Reject claiming upper-level completion from an existing subset while added conditions remain unmet.",
+          "remaining_work": "Synchronize added conditions, artifacts, proof/tests, gaps, and TCB with the applicable D gate and latest #84 criteria."
+        }
+      }
+    },
+    "64": {
+      "revision": "I_kwDOWFSSGM8AAAABmnsP-g@2026-12-15T09:40:41Z",
+      "body_sha256": "71b7edb0965935f2937418b3820795e47d57d06ae9c95eae16f423a9af64d03f",
+      "criteria": {
+        "64.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "58f7a5504507e866410ff69e37ed7ad390082f9510de116f61788689b36905ce",
+          "checks": [
+            "policy_expression_lean"
+          ],
+          "expected_proposition": "Proof conditions include well-typed expressions, set representation invariants, and successful evaluation.",
+          "negative_control": "Reject equivalence derived solely from both sides evaluating to none.",
+          "remaining_work": "The checked Lean test focuses on propositional equivalence; these semantic preconditions remain uncovered."
+        },
+        "64.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "0e4457ddf3fef1b5eae1f85d8b4b0494241fa55f8b53051598d9d62f7056aaa8",
+          "checks": [
+            "policy_expression_lean"
+          ],
+          "expected_proposition": "Normal Boolean equivalence and error preservation are reported as separate guarantees.",
+          "negative_control": "Reject an error-preservation result as proof of normal Boolean equivalence.",
+          "remaining_work": "No checked test connects the Lean result to separate normal-evaluation and error-preservation claims."
+        },
+        "64.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "8a0fd0670dfd7e59450fd8ecb807696df782b6010fb617127271396fdb1ebdec",
+          "checks": [
+            "proof_integrity"
+          ],
+          "expected_proposition": "Theorem type and axiom closure are strictly checked; empty or failed audits cannot count as success.",
+          "negative_control": "Reject a theorem of True, a disallowed axiom, or missing proof evidence.",
+          "remaining_work": "Proof-integrity negative controls are present; #64-specific generated theorem/audit cases remain unverified."
+        },
+        "64.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "75ace78bb93f29f4ad4e9d516332651a2010a5aa7c971ec57aa63144208cd4d3",
+          "checks": [
+            "policy_expression_lean"
+          ],
+          "expected_proposition": "Set equivalence, duplicates, type differences, and both-side none are checked across Lean, Ruby, and Quint.",
+          "negative_control": "Reject duplicate or type-mismatched sets and none=none as normal equivalence.",
+          "remaining_work": "The checked Lean test lacks the requested cross-runtime cases; neutral fixture and artifact evidence remains outstanding."
+        },
+        "64.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "700e917325f51ceb33572448ddb239cdf0e0823e9be2a6082b421005391cf040",
+          "checks": [
+            "proof_integrity"
+          ],
+          "expected_proposition": "Normal evaluation, proposition type, and axiom closure prevent none=none, empty-domain, and abnormal results from being promoted.",
+          "negative_control": "Reject vacuous proposition or abnormal evaluation as successful normal equivalence.",
+          "remaining_work": "#176/#178 soundness linkage and corresponding independent artifact evidence remain outstanding."
+        },
+        "64.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "proof_integrity"
+          ],
+          "expected_proposition": "Additional evidence and gaps are synchronized with applicable D gate and latest #84 criteria.",
+          "negative_control": "Reject subset completion if required evidence, proof/test, or TCB detail is absent.",
+          "remaining_work": "Evidence-to-gate and latest-condition synchronization remains outstanding."
+        },
+        "64.AXON.64.A1": {
+          "body_id": "AXON.64.A1",
+          "normalized_sha256": "5a715c71c2d7229a795b44dab2269d7cfddaac2e66c03ff9361dc3cde4e5c5db",
+          "checks": [
+            "axon05"
+          ],
+          "expected_proposition": "An eligible environment is independently reevaluated and contradictory assumptions do not establish ordinary equivalence.",
+          "negative_control": "Reject a case after removing a tenant-denial premise or required observation, even if remaining outputs match.",
+          "remaining_work": "Independent eligible-environment reevaluation and the specified premise/observation mutations remain outstanding for #84 evidence management."
+        }
+      }
+    },
+    "87": {
+      "revision": "I_kwDOWFSSGM8AAAABn6jt5Q@2026-12-14T09:37:26Z",
+      "body_sha256": "4c90715fd60d81429ff67cc9550c262cfde88f7d806f6a09e7b5a61a71641f4c",
+      "criteria": {
+        "87.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "0c39b1937cc2a1d520f49107ce95bfa01adbe67db33315825e85e73f53ce3131",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Core dependency checks should prove no Ruby or Rails imports.",
+          "negative_control": "Reject Core when a dependency edge imports Ruby or Rails.",
+          "remaining_work": "No direct dependency graph test is shown; test file was read, not executed."
+        },
+        "87.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "d2debe7fb0614c55c694e5683f868405da0df1449359da7747d7b3b696fa9b32",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Existing CLI, theorem, and fixture outputs should match before and after migration.",
+          "negative_control": "Reject any changed CLI output, theorem result, or fixture digest.",
+          "remaining_work": "No migration comparison or full required regression evidence was established."
+        },
+        "87.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "c3397fa841e68387b50f0988d1256a44c1bbe9f9330e1b700f9cb5f943b4d403",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "A stable public Core schema should define explicit conversion from legacy formats.",
+          "negative_control": "Reject an unknown schema version or legacy payload without an explicit converter.",
+          "remaining_work": "Schema rejection exists; migration procedure and compatibility conversion coverage remain unshown."
+        },
+        "87.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "verification_manifest"
+          ],
+          "expected_proposition": "Evidence should bind commit, commands, tool versions, seed, input and artifact hashes, logs, and criterion IDs.",
+          "negative_control": "Reject missing or mismatched provenance fields and hashes.",
+          "remaining_work": "No reviewed run artifact was tied to #52, #53, and #84; no commands were executed."
+        },
+        "87.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Clean-checkout positive, negative, and regression evidence must exclude skipped, timed-out, unknown, or empty-domain cases.",
+          "negative_control": "Reject timeout, unsupported, empty-domain, skipped, and unknown results as success.",
+          "remaining_work": "Tests contain schema negatives; clean-checkout execution and required proof audit were not performed."
+        },
+        "87.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "verification_manifest"
+          ],
+          "expected_proposition": "Machine-readable records should state unproved regions, assumptions, TCB, exclusions, and privacy scope.",
+          "negative_control": "Reject records omitting these fields or containing prohibited private data.",
+          "remaining_work": "No criterion-linked machine-readable scope record was reviewed."
+        },
+        "87.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "fe0ec0adbdd37acc5f42d0fff7e94c977efb9a87a77ef535e2df5172cf9806cf",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Core should build for an external consumer with no Ruby, Rails, LLM, or GitHub reverse dependency and document IR observation/schema migration contracts.",
+          "negative_control": "Reject a consumer build or dependency DAG with any forbidden reverse edge.",
+          "remaining_work": "SDK coverage includes Ruby, Python, and TypeScript; independent package consumer and IR composition evidence are absent."
+        },
+        "87.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "g_gate_sync"
+          ],
+          "expected_proposition": "Added evidence and remaining gaps should bind to the applicable D gate and current #84 criteria without upgrading a subset to complete.",
+          "negative_control": "Reject stale criterion mappings or subset evidence labeled as full completion.",
+          "remaining_work": "No current D-gate artifact or #84 synchronization evidence was reviewed."
+        }
+      }
+    },
+    "88": {
+      "revision": "I_kwDOWFSSGM8AAAABn6juyw@2026-12-14T09:37:28Z",
+      "body_sha256": "526fc0551929b1472ad8fc6fce3f94b6a197ff01bcb0081a568cfba892014483",
+      "criteria": {
+        "88.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "43e8315f984e7b802e7ce51713890afe2a93d4fbb68bffe67ab0202b4c757fa6",
+          "checks": [
+            "ml50_contract_proof"
+          ],
+          "expected_proposition": "Kernel-checked theorems should cover typed well-formedness and evaluation preservation.",
+          "negative_control": "Reject a changed policy literal that invalidates the theorem.",
+          "remaining_work": "The test checks generated contract proofs; the specified general typing and preservation theorem evidence was not established."
+        },
+        "88.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "940619e8eb09e3d3791596d583df0dd2a0ea0dd4c0dc790f76c30f994bb7ca1d",
+          "checks": [
+            "bidirectional_mutations"
+          ],
+          "expected_proposition": "One-way preservation and two-way equivalence should be distinct propositions.",
+          "negative_control": "Reject a reverse-direction failure while one-way preservation still holds.",
+          "remaining_work": "No reviewed theorem/test mapping demonstrates separate propositions."
+        },
+        "88.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "e11a9c2153ee4252ef049f4c575b6c4d2f1e4e1d3b30dc9e559bf12b406a2e30",
+          "checks": [
+            "ml50_conformance"
+          ],
+          "expected_proposition": "Both-side errors, empty domains, fuel exhaustion, and type violations must not produce success.",
+          "negative_control": "Reject success for an empty corpus, fuel cutoff, runtime error, or ill-typed input.",
+          "remaining_work": "Some runtime failures and invalid domains are covered; fuel exhaustion and paired-error cases remain unshown."
+        },
+        "88.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "fdbc58f5979d54bd8681ec5f4213aa0145273282d20ed3bbd8461f166ca86f8e",
+          "checks": [
+            "ml50_contract_proof"
+          ],
+          "expected_proposition": "Proofs should fail when required assumptions are removed.",
+          "negative_control": "Reject a proof that still claims the theorem after its premise is deleted.",
+          "remaining_work": "No assumption-removal control is shown."
+        },
+        "88.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "verification_manifest"
+          ],
+          "expected_proposition": "Evidence should bind commit, commands, tool versions, seed, input and artifact hashes, logs, and criterion IDs.",
+          "negative_control": "Reject missing or mismatched provenance fields and hashes.",
+          "remaining_work": "No reviewed run artifact was tied to #52, #53, and #84; no commands were executed."
+        },
+        "88.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_contract_proof"
+          ],
+          "expected_proposition": "Clean-checkout positive, negative, and regression evidence must include kernel, proposition, and axiom audits where proof is required.",
+          "negative_control": "Reject skipped, unknown, empty-domain, or unkernel-checked proof evidence as success.",
+          "remaining_work": "Contract tests inspect axioms and a negative proof control; clean-checkout execution was not performed."
+        },
+        "88.C7": {
+          "body_id": "C7",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "verification_manifest"
+          ],
+          "expected_proposition": "Machine-readable records should state unproved regions, assumptions, TCB, exclusions, and privacy scope.",
+          "negative_control": "Reject records omitting these fields or containing prohibited private data.",
+          "remaining_work": "No criterion-linked machine-readable scope record was reviewed."
+        },
+        "88.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "55afe39ab69c7131a1137ba05902b67cbaaa8b7c5ee29bdf8acfd6dcf4cc5c02",
+          "checks": [
+            "ml50_contract_proof"
+          ],
+          "expected_proposition": "Soundness scope should specify types, observations, errors, divergence, nondeterminism, assumptions, and composition premises.",
+          "negative_control": "Reject presenting success-value-only preservation as a guarantee for all observations.",
+          "remaining_work": "No reviewed artifact establishes the required full observation scope or multi-IR premise checks."
+        },
+        "88.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "g_gate_sync"
+          ],
+          "expected_proposition": "Added evidence and remaining gaps should bind to the applicable D gate and current #84 criteria without upgrading a subset to complete.",
+          "negative_control": "Reject stale criterion mappings or subset evidence labeled as full completion.",
+          "remaining_work": "No current D-gate artifact or #84 synchronization evidence was reviewed."
+        }
+      }
+    },
+    "89": {
+      "revision": "I_kwDOWFSSGM8AAAABn6jv3Q@2026-12-16T04:13:43Z",
+      "body_sha256": "a19bc0c9ded9dbc9c468cd35fd388e8ea45f8187a65627480ec3262e7e13bd54",
+      "criteria": {
+        "89.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "8f6c02ee0eaeac5b8c039c9408924d3952b7514ad5ed5c21599129361dc6308f",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Every node should require schema version, source span, type, symbol resolution, and content hash.",
+          "negative_control": "Reject a node missing any required field or carrying an invalid hash.",
+          "remaining_work": "Node-field and hash negatives are present; no test execution was performed."
+        },
+        "89.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "03c166df077f93a76df79c99ed0266411d882e194399db1a3774ca9f618aa64e",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Unknown schema versions and node kinds should fail closed.",
+          "negative_control": "Reject version 999 and an unrecognized node kind.",
+          "remaining_work": "Explicit in-memory and fixture negatives are present; no test execution was performed."
+        },
+        "89.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "772d527808bdb206ffa3d0b609c9a7b3709b67452fe6f0001a6ad604f0e6964a",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Ruby, Python, Go, and TypeScript should work through the same public CLI contract.",
+          "negative_control": "Reject an adapter that cannot satisfy the shared request/response contract.",
+          "remaining_work": "This SDK test lists Ruby, Python, and TypeScript; Go coverage through the same CLI is not shown here."
+        },
+        "89.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "54bd74aee59ad570dfcbca9258067c7c7e93801a52c9a59d27bf103ffa80d320",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Language adapter processes should be sandboxed and distinguish timeout from other failures.",
+          "negative_control": "Reject timeout reported as success or conflated with a normal error.",
+          "remaining_work": "No sandbox isolation evidence is shown in the inspected portions."
+        },
+        "89.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "verification_manifest"
+          ],
+          "expected_proposition": "Evidence should bind commit, commands, tool versions, seed, input and artifact hashes, logs, and criterion IDs.",
+          "negative_control": "Reject missing or mismatched provenance fields and hashes.",
+          "remaining_work": "No reviewed run artifact was tied to #52, #53, and #84; no commands were executed."
+        },
+        "89.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Clean-checkout positive, negative, and regression evidence must reject skipped, timed-out, unknown, and empty-domain outcomes.",
+          "negative_control": "Reject any such outcome as a successful adapter result.",
+          "remaining_work": "SDK tests include positive and schema negatives; clean-checkout execution was not performed."
+        },
+        "89.C7": {
+          "body_id": "C7",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "verification_manifest"
+          ],
+          "expected_proposition": "Machine-readable records should state unproved regions, assumptions, TCB, exclusions, and privacy scope.",
+          "negative_control": "Reject records omitting these fields or containing prohibited private data.",
+          "remaining_work": "No criterion-linked machine-readable scope record was reviewed."
+        },
+        "89.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "ab17827da219d6e92c76831c6ab328c9a282564d8cee43084904c2afa6cfdcd5",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "Official frontend adapters and custom adapters should share a versioned contract usable by an external SDK consumer, with unsupported features and guarantee limits recorded.",
+          "negative_control": "Reject an adapter relying on an undocumented special case or claiming unsupported syntax coverage.",
+          "remaining_work": "Inspected SDK tests exercise fixtures and selected adapters; official frontend provenance and external consumer evidence are not shown."
+        },
+        "89.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "c7fcc7bcbfd4c725467f1d2e7110eb5dbce782e4a58bda758a081b00866a3d72",
+          "checks": [
+            "g_gate_sync"
+          ],
+          "expected_proposition": "Added evidence and remaining gaps should bind to the applicable D gate and current #84 criteria without upgrading a subset to complete.",
+          "negative_control": "Reject stale criterion mappings or subset evidence labeled as full completion.",
+          "remaining_work": "No current D-gate artifact or #84 synchronization evidence was reviewed."
+        },
+        "89.DF.89.WG1": {
+          "body_id": "DF.89.WG1",
+          "normalized_sha256": "f88cdfd6083bbe6d731fd7f87eff8fb6a7515ba9b0663e70160bff17de760cba",
+          "checks": [
+            "evd18_runner_and_consistency"
+          ],
+          "expected_proposition": "Each work item should map execution, proof, counterexamples, dependencies, gaps, and artifacts to #95 and #84.",
+          "negative_control": "Reject a W completion record with no mapped evidence or with Issue closure conflated.",
+          "remaining_work": "No W-level evidence mapping was inspected; no runs were performed."
+        },
+        "89.GAP.89.1": {
+          "body_id": "GAP.89.1",
+          "normalized_sha256": "f9fd4562cf29b345c1192bee56fe1ea4dff9bad871d02cac284545c34bea2787",
+          "checks": [
+            "ml50_language_addition"
+          ],
+          "expected_proposition": "Registry lookup should return Rust and Kotlin adapters and distinguish unknown language from a known missing toolchain.",
+          "negative_control": "Reject nil for a registered language with a missing compiler and reject a fabricated adapter for an unknown language.",
+          "remaining_work": "Registry and lookup negative coverage was not inspected in detail; Go and TypeScript contract retention needs evidence."
+        },
+        "89.GAP.89.2": {
+          "body_id": "GAP.89.2",
+          "normalized_sha256": "946413dafbeb0ad0e59e23603f5595621047d1af40a54c3360cf60e52812552c",
+          "checks": [
+            "ml50_sdk"
+          ],
+          "expected_proposition": "One public CLI should produce real MIR/FIR-derived type, source position, symbol, digest, and differing branch observations for four languages.",
+          "negative_control": "Reject stubs, blocked toolchains, or partial results as frontend evidence.",
+          "remaining_work": "Inspected SDK positive fixtures cover Ruby, Python, and TypeScript; real four-language MIR/FIR correspondence is not established."
+        },
+        "89.GAP.89.3": {
+          "body_id": "GAP.89.3",
+          "normalized_sha256": "1405786cf2587bfd99c517ad8ab0f3932764ac3325c8db53097f8807dc67b302",
+          "checks": [
+            "evd18_ci_and_bridge"
+          ],
+          "expected_proposition": "Clean external-consumer and negative reruns should map actual logs to every old and current #84 criterion.",
+          "negative_control": "Reject missing criterion-linked logs or partial/blocked results as complete evidence.",
+          "remaining_work": "No reruns or CI review were performed; full old-condition mapping remains outstanding."
+        },
+        "89.E18.89.1": {
+          "body_id": "E18.89.1",
+          "normalized_sha256": "eb5bbec01acd91c9527a5b73fba2c1939a29386c00077e0d354a9b7a1dd4fbfa",
+          "checks": [
+            "ml50_kotlin"
+          ],
+          "expected_proposition": "Pinned kotlinc runs should preserve exit-5 blocked evidence separately and prove official FIR/IR correspondence for type, branch, and position.",
+          "negative_control": "Reject treating generated class descriptors and runtime values alone as FIR/IR evidence.",
+          "remaining_work": "Inspected test paths do not establish the requested two CLI runs or official intermediate representation mapping; SDK selftest and external-consumer evidence remain outstanding."
+        }
+      }
+    },
+    "90": {
+      "revision": "I_kwDOWFSSGM8AAAABn6jw4Q@2026-12-14T09:37:32Z",
+      "body_sha256": "be3e1af954024d794dd09108e8f88db70933c9c91962312fdee5160449ffdded",
+      "criteria": {
+        "90.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "f277173a2c75bbbd711fa78d2852227f232884f1047eb5f017974b7c8830581f",
+          "checks": [
+            "ml50_profile"
+          ],
+          "expected_proposition": "Each profile's independent oracle agrees on negative division, zero division, overflow, null, short circuit, and Unicode.",
+          "negative_control": "Reject a profile whose native oracle differs on any boundary case.",
+          "remaining_work": "Coverage is limited to Ruby 4, Python 3.12, JavaScript, TypeScript, and selected profile spot checks; requested cases are not independently checked for every profile."
+        },
+        "90.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "0f1a30d0af3047bbea55b4bf2ab41d77c04cacb4ec0a09874c4d95ede1004dbd",
+          "checks": [
+            "ml50_profile"
+          ],
+          "expected_proposition": "Building or emitting IR with a mismatched profile is rejected.",
+          "negative_control": "Reject cross-profile substitution even when the packet hash is freshly built.",
+          "remaining_work": "No broader semantic-profile misuse cases are covered."
+        },
+        "90.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "e1893dff8d4a6a64d60f0743ace0e580f294e8fcd51c6007b6e6c57b3c82f954",
+          "checks": [
+            "ml50_profile"
+          ],
+          "expected_proposition": "Primitive correspondences, assumptions, and versions are auditable.",
+          "negative_control": "Reject a primitive record with a mismatched theorem, assumption, or version.",
+          "remaining_work": "No primitive-by-primitive theorem inventory or audit coverage is established by this test."
+        },
+        "90.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "ml50_profile_evidence"
+          ],
+          "expected_proposition": "Evidence records commit, commands, tool versions, seed, hashes, logs, and criterion bindings with verifiable provenance.",
+          "negative_control": "Reject tampered command, version, seed, log, or criterion binding.",
+          "remaining_work": "This test checks replay artifacts for other issues; it does not establish current-main provenance for W84.5."
+        },
+        "90.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Required proofs are kernel checked and missing proof evidence remains unknown; native and test evidence are replayed.",
+          "negative_control": "Reject missing theorem metadata, unexpected theorem type, or forbidden axioms.",
+          "remaining_work": "No W84.5 clean-checkout run or complete requested positive, negative, and regression evidence was collected."
+        },
+        "90.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "The ledger distinguishes proved, tested, assumed, and unknown while exposing missing proof evidence.",
+          "negative_control": "Reject a contract with missing theorem metadata or an axiom-closure mismatch.",
+          "remaining_work": "Machine-readable unproved intervals, assumptions, TCB, exclusions, and privacy review remain unverified for W84.5."
+        },
+        "90.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "372d382b1e5f9145380e55ea6396e7a7e5438ecac346bfe7c26739235fea9854",
+          "checks": [
+            "ml50_profile"
+          ],
+          "expected_proposition": "Primitive evidence is tied to normative and implementation-specific semantic rules, without claiming full semantic coverage.",
+          "negative_control": "Reject a shared-error case where independent reference and official runtime disagree with the claimed rule.",
+          "remaining_work": "No #162/#164 feature-ID mapping or common-error negative evidence is covered here."
+        },
+        "90.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Additional artifacts, proof or test status, gaps, and TCB connect to the applicable D gate and current #84 conditions.",
+          "negative_control": "Reject an artifact or proof bound to a different condition or subset while claiming upper-level completion.",
+          "remaining_work": "No W84.5 D-gate or latest-condition synchronization evidence is present."
+        }
+      }
+    },
+    "92": {
+      "revision": "I_kwDOWFSSGM8AAAABn6jzUw@2026-12-14T13:34:34Z",
+      "body_sha256": "391e6e29508850758c25c0953edcd3f665b0a11d72519f3450856940aa203a4c",
+      "criteria": {
+        "92.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "45e746f7bbe5c4d53de3be7e697fc231bb223245691f45836a2ad456acfee1af",
+          "checks": [
+            "ml50_profile_evidence"
+          ],
+          "expected_proposition": "Each criterion binding includes replay evidence, artifact digests, commit, and TCB.",
+          "negative_control": "Reject evidence whose criterion binding or artifact digest does not match.",
+          "remaining_work": "Coverage shown is issue-specific replay validation, not a complete W84.5 evidence ledger."
+        },
+        "92.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "693f043afb9fcbaf280a04b6143d1708b324f998a6cc50aab6b40fed16f5e6ea",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "The evidence gate rejects false, stale, irrelevant, or cross-language proof evidence.",
+          "negative_control": "Reject a changed Lean type hash or axiom closure.",
+          "remaining_work": "The test covers theorem and axiom mismatches; stale, irrelevant-proposition, and cross-language rejection are not established for W84.5."
+        },
+        "92.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "f8efe2b7ff689f2f8e82d06a171e7ec71baad6ff82f1cefd63bd2f6321dac88a",
+          "checks": [
+            "ml50_profile_evidence"
+          ],
+          "expected_proposition": "Dependency changes invalidate bound evidence and current GitHub conditions are synchronized.",
+          "negative_control": "Reject a changed source digest or stale condition binding.",
+          "remaining_work": "No W84.5 dependency-invalidation or current-condition sync evidence was collected."
+        },
+        "92.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "d7b76b20d4c33ec76ef3cc81ac9ba2fd546730cd19920a450615f4a925cc5890",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Proof, test, assumed, and unknown evidence receive distinct statuses.",
+          "negative_control": "Reject missing required proof evidence as unknown rather than proved.",
+          "remaining_work": "No W84.5 ledger output was generated or reviewed."
+        },
+        "92.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "ml50_profile_evidence"
+          ],
+          "expected_proposition": "Evidence records commit, commands, tool versions, seed, input and output hashes, logs, and criterion IDs.",
+          "negative_control": "Reject tampered runtime version, seed, command, log, or binding.",
+          "remaining_work": "Existing replay tests do not establish current-main provenance for W84.5."
+        },
+        "92.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Missing proof evidence remains unknown, and theorem and axiom checks fail closed.",
+          "negative_control": "Reject absent theorem metadata, unexpected theorem hash, or `sorryAx`.",
+          "remaining_work": "No W84.5 clean-checkout positive, negative, and regression evidence was collected."
+        },
+        "92.C7": {
+          "body_id": "C7",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Unproved intervals, assumptions, TCB, and exclusions are machine-readable and privacy constrained.",
+          "negative_control": "Reject an evidence record that omits required assumptions or carries disallowed data.",
+          "remaining_work": "W84.5 machine-readable scope and privacy evidence remain unverified."
+        },
+        "92.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "55b4afd2963f274ef5b64d46c564f8f400fb13bed1b8bcaf327bf142a2094ad9",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "A versioned evidence schema binds independent checker, TCB closure, and signed evidence without promoting unverified links.",
+          "negative_control": "Reject a different proposition, artifact, external trust link, or expired evidence.",
+          "remaining_work": "No #178/#179/#181 schema or signature-validation coverage is established by this test."
+        },
+        "92.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "c7fcc7bcbfd4c725467f1d2e7110eb5dbce782e4a58bda758a081b00866a3d72",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Additional artifacts and status bind to the applicable D gate and latest #84 conditions without upgrading subset evidence.",
+          "negative_control": "Reject subset evidence represented as upper-level completion.",
+          "remaining_work": "No W84.5 D-gate linkage or condition synchronization evidence is present."
+        },
+        "92.DF.92.WG1": {
+          "body_id": "DF.92.WG1",
+          "normalized_sha256": "f8730993063e2023bd9fe865437cc862b86920381f654e7da4d6a23e12fb4618",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Each W maps executions, proofs, counterexamples, dependencies, gaps, and artifacts to #95/#84 while distinguishing W completion from issue closure.",
+          "negative_control": "Reject a W marked complete when required evidence or dependency mapping is missing.",
+          "remaining_work": "No W84.5-specific work-item mapping or completion evidence was inspected."
+        }
+      }
+    },
+    "94": {
+      "revision": "I_kwDOWFSSGM8AAAABn6j1rA@2026-12-14T09:37:42Z",
+      "body_sha256": "62d09f8e12166b7d1e65e30f1c5f333aec21be34c067ff38a13aeced92deeba2",
+      "criteria": {
+        "94.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "a5318f1596752814c4e95852647f3dbc3d764d9a4c8da0f7f6afca231d6b9c59",
+          "checks": [
+            "ml50_ruby_dogfood_consumer"
+          ],
+          "expected_proposition": "Existing Ruby fixtures and proofs remain compatible across the adapter migration.",
+          "negative_control": "Reject a fixture or proof whose result changes after migration.",
+          "remaining_work": "This test is the closest Ruby consumer coverage; it does not establish full fixture and proof regression coverage."
+        },
+        "94.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "72c87e7f2995040dc515700c9a4c0e3017defd4bdf621118bc455bdbaf7249a3",
+          "checks": [
+            "ml50_profile"
+          ],
+          "expected_proposition": "New and old IR results agree with native CRuby for the supported cases.",
+          "negative_control": "Reject an IR/native result mismatch on division, overflow, null, or short-circuit behavior.",
+          "remaining_work": "Native comparison coverage is limited to the tested profiles and cases; full migration equivalence is not established."
+        },
+        "94.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "1df4d46bc793c6f7179249c106fa9b0244da7b31aae41d53bd7fb060a79642a1",
+          "checks": [
+            "ml50_profile"
+          ],
+          "expected_proposition": "Unsupported dynamic dispatch and exceptions are rejected rather than accepted as verified.",
+          "negative_control": "Reject a dynamic-dispatch or exception case outside the supported adapter semantics.",
+          "remaining_work": "This profile test does not cover the complete Ruby adapter rejection boundary."
+        },
+        "94.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "3abb697c12ad4854527d0452bab3d4e3b4b509b02fd28a99aa158a3319f9d027",
+          "checks": [
+            "ml50_ruby_dogfood_consumer"
+          ],
+          "expected_proposition": "The prior CLI remains compatible or provides explicit migration guidance.",
+          "negative_control": "Reject an unannounced CLI behavior or argument change.",
+          "remaining_work": "No CLI compatibility or migration coverage is shown by the closest Ruby consumer test."
+        },
+        "94.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "ml50_profile_evidence"
+          ],
+          "expected_proposition": "Evidence records current commit, commands, runtime/tool versions, seed, hashes, logs, and criterion IDs.",
+          "negative_control": "Reject altered version, command, seed, log, or artifact binding.",
+          "remaining_work": "No current-main W84.5 provenance bundle was collected."
+        },
+        "94.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Missing required proof evidence remains unknown and kernel checks reject theorem or axiom mismatches.",
+          "negative_control": "Reject missing proof metadata, mismatched theorem type, or forbidden axioms.",
+          "remaining_work": "No W84.5 clean-checkout positive, negative, and existing-regression execution evidence was collected."
+        },
+        "94.C7": {
+          "body_id": "C7",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Unproved intervals, assumptions, TCB, and exclusions are recorded in machine-readable form without private data.",
+          "negative_control": "Reject missing scope metadata or disallowed private information.",
+          "remaining_work": "W84.5 machine-readable scope and privacy evidence remain unverified."
+        },
+        "94.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "0ad6691ac06c648af2de4509cd2188231043889986831969f694d21069a67c63",
+          "checks": [
+            "ml50_ruby_dogfood_consumer"
+          ],
+          "expected_proposition": "The CRuby official path and RubyImport/RubyCore high-level path compare observations, gaps, and evidence for handoff to abstraction work.",
+          "negative_control": "Reject a mismatch between official CRuby observations and the high-level path, and reject a C-extension stub as proof.",
+          "remaining_work": "No #188 path comparison or #190 handoff coverage is established here; #191 C-extension coverage is separate and unverified."
+        },
+        "94.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "ml50_contract_ledger"
+          ],
+          "expected_proposition": "Additional artifacts, proof or test status, gaps, and TCB bind to the applicable D gate and latest #84 conditions.",
+          "negative_control": "Reject subset evidence presented as upper-level completion.",
+          "remaining_work": "No W84.5 D-gate linkage or condition synchronization evidence is present."
+        }
+      }
+    },
+    "97": {
+      "revision": "I_kwDOWFSSGM8AAAABn6j5gQ@2026-12-14T13:30:41Z",
+      "body_sha256": "4237f7ea782ecbe762fe2cbfc3e8cfe38d626c734573f63d3233826b29eecc79",
+      "criteria": {
+        "97.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "8c91ea48e1407399ca75de70b4b4874e8e33690e914c9197cdb1766266fada4b",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "Pure calls preserve state and ordered effects.",
+          "negative_control": "Reject a trace that changes durable state during a pure call or reorders effects.",
+          "remaining_work": "Frame preservation is not directly covered; no tests were run."
+        },
+        "97.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "19a5852ee98e9b41cfa8976c4391eb3831ab21edd18e893fb74147c0303cac9e",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "A Quint counterexample replays against the source runtime.",
+          "negative_control": "Reject altered state, phase, fault, metadata, or source identity.",
+          "remaining_work": "No evidence here establishes replay against the original runtime; tests were not run."
+        },
+        "97.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "e4ae62595bed3c1d66b88b6438234211b5c0f087932bb1c0e1b19afa921bf4a4",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "Rollback, partial commit, and external delivery failure have distinct observations.",
+          "negative_control": "Reject traces that equate rollback with partial commit or erase a committed state after external failure.",
+          "remaining_work": "Coverage is a focused effects slice; tests were not run."
+        },
+        "97.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "a0cfba8a50233db65b70b90dc5e483f1f813fbd398089bca9a395777dc123c8d",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "Bounded safety and liveness or fairness assumptions are recorded separately.",
+          "negative_control": "Reject treating an unproved liveness result as established.",
+          "remaining_work": "The test expects liveness status `unproved`; broader fairness assumptions remain unverified."
+        },
+        "97.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "Evidence binds current-main commit, command, tool versions, seed, input and artifact hashes, logs, and criterion IDs.",
+          "negative_control": "Reject missing or mismatched provenance fields.",
+          "remaining_work": "No provenance verification was performed; tests were not run."
+        },
+        "97.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "Clean-checkout positive, negative, and regression evidence is required; Lean claims require kernel and axiom audit.",
+          "negative_control": "Reject skipped, timed out, unknown, empty-domain, self-reported, or sorry-dependent evidence.",
+          "remaining_work": "No tests or Lean checks were run; clean-checkout evidence is outstanding."
+        },
+        "97.C7": {
+          "body_id": "C7",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "Machine-readable records state unproved ranges, assumptions, TCB, and exclusions without weakening criteria or including private data.",
+          "negative_control": "Reject a record that omits an assumption or labels an unproved range proven.",
+          "remaining_work": "No machine-readable scope audit was performed."
+        },
+        "97.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "780897efb2e1ef993a9787154e72f5a87c329d47bdc471a8239f7db45666b503",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "Effect IR connects external contracts and observations for ordering, frame, rollback, partial commit, retry, cancellation, and compensation.",
+          "negative_control": "Reject an unmodeled effect presented as covered or a retry that duplicates an external action.",
+          "remaining_work": "Coverage of the full external-effect contract and links to #170/#171/#172/#176 remain outstanding."
+        },
+        "97.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "b1630b73e1888062b64a6002fd6205ddc139834513b0cf5c82652add32bcb7b6",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "Artifacts, proofs or tests, gaps, and TCB connect to the applicable #161 D gate and latest #84 criteria.",
+          "negative_control": "Reject treating a completed subset as full completion.",
+          "remaining_work": "No gate synchronization evidence was checked; #161 and #84 linkage remains outstanding."
+        },
+        "97.DF.97.C1": {
+          "body_id": "DF.97.C1",
+          "normalized_sha256": "db8f16a0ed81a4f73f7b315bd80274b7ee77992dba831149f3af7be91cec80fd",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "A neutral Rails/FastAPI/Kotlin JVM/Rust DB/API/queue slice distinguishes failure, rollback, and retry.",
+          "negative_control": "Reject a retry that duplicates a committed effect or conflates rollback with external failure.",
+          "remaining_work": "The listed test is a narrow effects replay; cross-language slice and #95 handoff remain outstanding."
+        },
+        "97.DF.97.WG1": {
+          "body_id": "DF.97.WG1",
+          "normalized_sha256": "927bec12fb9d474344006aa741149773095403d4d47dfeb010d787f6008f22e1",
+          "checks": [
+            "ml50_effects"
+          ],
+          "expected_proposition": "Each W maps inputs, outputs, positive and negative examples, commands, evidence, and dependencies to #95/#84.",
+          "negative_control": "Reject marking a W complete without evidence or auto-closing other issues.",
+          "remaining_work": "No W evidence map was checked; completion and dependency mapping remain outstanding."
+        }
+      }
+    },
+    "98": {
+      "revision": "I_kwDOWFSSGM8AAAABn6j6cA@2026-12-14T13:30:44Z",
+      "body_sha256": "21cac34bbed318fb5f6b147aad17c21708ddfb591c0d9025c14a08ef17f9f9fc",
+      "criteria": {
+        "98.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "4fcf8d7dc03f2a23d7972bd3a040074134e8c8d1e70c9f5581528c15ec559e20",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "NULL/UNKNOWN, duplicates, joins, aggregates, and ordering match a real database.",
+          "negative_control": "Reject a query result that collapses NULL and UNKNOWN, drops duplicates, or changes tie ordering.",
+          "remaining_work": "SQLite-focused coverage exists in the checked test; broader real-DB/dialect evidence was not established and tests were not run."
+        },
+        "98.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "d4691a6142323a1b7d12e5640aa61e54c529005dbc69ee0a2e210dc320cdb1ee",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "Supported query semantics preserve the relational meaning.",
+          "negative_control": "Reject a translated query whose rows or aggregate differ from the expected relation.",
+          "remaining_work": "No proof was run or audited; supported-query proof coverage remains outstanding."
+        },
+        "98.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "69dc54a2eccb5bf7187dd0284d5cf5315fa1f0c688cc4ead6d4bd6076b2c5478",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "Constraints and isolation level are explicit and scoped to a named SQL dialect.",
+          "negative_control": "Reject generalizing SQLite behavior to another dialect or isolation level.",
+          "remaining_work": "The checked test uses SQLite constraints and isolation; cross-dialect scope remains outstanding."
+        },
+        "98.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "Evidence binds current-main commit, command, tool versions, seed, input and artifact hashes, logs, and criterion IDs.",
+          "negative_control": "Reject missing or mismatched provenance fields.",
+          "remaining_work": "No provenance verification was performed; tests were not run."
+        },
+        "98.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "Clean-checkout positive, negative, and regression evidence is required; Lean claims require kernel and axiom audit.",
+          "negative_control": "Reject skipped, timed out, unknown, empty-domain, self-reported, or sorry-dependent evidence.",
+          "remaining_work": "No tests or Lean checks were run; clean-checkout evidence is outstanding."
+        },
+        "98.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "Machine-readable records state unproved ranges, assumptions, TCB, and exclusions without weakening criteria or including private data.",
+          "negative_control": "Reject a record that omits an assumption or labels an unproved range proven.",
+          "remaining_work": "No machine-readable scope audit was performed."
+        },
+        "98.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "9387266b707577db0f0873a07a946488a6c01cb8c88d36ad7f93c2b518fbaad1",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "Dialect inventory tracks CTE, window, recursion, DDL/DML, NULL, bag, and transaction coverage by feature.",
+          "negative_control": "Reject using one dialect’s artifact as a guarantee for all databases.",
+          "remaining_work": "The checked test covers a limited SQLite slice; feature inventory and abstract-versus-database boundary evidence remain outstanding."
+        },
+        "98.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "b1630b73e1888062b64a6002fd6205ddc139834513b0cf5c82652add32bcb7b6",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "Artifacts, proofs or tests, gaps, and TCB connect to the applicable #161 D gate and latest #84 criteria.",
+          "negative_control": "Reject treating a completed subset as full completion.",
+          "remaining_work": "No gate synchronization evidence was checked; #161 and #84 linkage remains outstanding."
+        },
+        "98.DF.98.C1": {
+          "body_id": "DF.98.C1",
+          "normalized_sha256": "c012d1ecfafe60782e51f6d96c87a94fb36d75676c5b2349df0dde166943fffd",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "Neutral Ruby ActiveRecord/Python/Kotlin/Rust DB-boundary fixtures establish SQL and transaction contracts per dialect.",
+          "negative_control": "Reject transferring a SQLite result to another SQL dialect.",
+          "remaining_work": "The checked test is SQLite-focused; cross-language slice and #95 handoff remain outstanding."
+        },
+        "98.DF.98.WG1": {
+          "body_id": "DF.98.WG1",
+          "normalized_sha256": "927bec12fb9d474344006aa741149773095403d4d47dfeb010d787f6008f22e1",
+          "checks": [
+            "ml50_relational"
+          ],
+          "expected_proposition": "Each W maps inputs, outputs, positive and negative examples, commands, evidence, and dependencies to #95/#84.",
+          "negative_control": "Reject marking a W complete without evidence or auto-closing other issues.",
+          "remaining_work": "No W evidence map was checked; completion and dependency mapping remain outstanding."
+        }
+      }
+    },
+    "100": {
+      "revision": "I_kwDOWFSSGM8AAAABn6j8bg@2026-12-14T13:30:48Z",
+      "body_sha256": "ad956d918b27783adf4c08bf4f470f75e9ed5d69cbca725001b6208d5704914f",
+      "criteria": {
+        "100.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "c01de250dad8418d33797713b68248c23f7f577df5a8dbe5f993c8c81b8a0110",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Race, deadlock, and lost-update counterexamples replay with observable outcomes.",
+          "negative_control": "Reject a schedule whose snapshot disagrees with replay or that is outside the explored set.",
+          "remaining_work": "Focused schedule checks are present in the tracked test; tests were not run."
+        },
+        "100.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "5bfa5dd0ed4c35aede676e821996fc546d2cf8552a30e2dfc9ade31464305e4a",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Atomic, ordering, and lock semantics are represented by explicit profiles.",
+          "negative_control": "Reject an unknown profile or a schedule violating its operation bound.",
+          "remaining_work": "Profile behavior is only partially evidenced by the checked test; native memory-order validation remains outstanding."
+        },
+        "100.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "759761f5a8f88bc879e3110596fc163aa8cd9e6a173be7a007b93a1e23498b0c",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Scheduler fairness assumptions and exploration bounds are explicit.",
+          "negative_control": "Reject an unexplored schedule or an unbounded fairness claim.",
+          "remaining_work": "The checked test rejects unexplored evidence; full fairness and bound reporting remain outstanding."
+        },
+        "100.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "95c298ff58635bb27d3f8a02398d9b7d21168f5c0e27d3a595beea086bc9f5d0",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Safety and liveness are reported separately.",
+          "negative_control": "Reject inferring liveness from bounded safety exploration.",
+          "remaining_work": "No liveness proof or test was run; fairness assumptions remain outstanding."
+        },
+        "100.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Evidence binds current-main commit, command, tool versions, seed, input and artifact hashes, logs, and criterion IDs.",
+          "negative_control": "Reject missing or mismatched provenance fields.",
+          "remaining_work": "No provenance verification was performed; tests were not run."
+        },
+        "100.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Clean-checkout positive, negative, and regression evidence is required; Lean claims require kernel and axiom audit.",
+          "negative_control": "Reject skipped, timed out, unknown, empty-domain, self-reported, or sorry-dependent evidence.",
+          "remaining_work": "No tests or Lean checks were run; clean-checkout evidence is outstanding."
+        },
+        "100.C7": {
+          "body_id": "C7",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Machine-readable records state unproved ranges, assumptions, TCB, and exclusions without weakening criteria or including private data.",
+          "negative_control": "Reject a record that omits an assumption or labels an unproved range proven.",
+          "remaining_work": "No machine-readable scope audit was performed."
+        },
+        "100.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "ba28a5745f4e3e2f7fbcf70c2398d90ca777b4b86777d9123d6c13c5fdfbd268",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Feature IDs bind ABI/weak memory, distributed failures, atomic ordering, scheduler, async, race/deadlock, and liveness rules to their evidence boundaries.",
+          "negative_control": "Reject conflating native observations with model exploration or claiming an unmodeled feature covered.",
+          "remaining_work": "The checked test is a narrow concurrency replay; #187/#192/#172 boundary inventory remains outstanding."
+        },
+        "100.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "b1630b73e1888062b64a6002fd6205ddc139834513b0cf5c82652add32bcb7b6",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Artifacts, proofs or tests, gaps, and TCB connect to the applicable #161 D gate and latest #84 criteria.",
+          "negative_control": "Reject treating a completed subset as full completion.",
+          "remaining_work": "No gate synchronization evidence was checked; #161 and #84 linkage remains outstanding."
+        },
+        "100.DF.100.C1": {
+          "body_id": "DF.100.C1",
+          "normalized_sha256": "5e0a196c5f1831d10b11aa8bf11671245e13d3df56f807e68e35bbddc08eb085",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Kotlin coroutine, Rust async, Python async, and Ruby thread/DB slices state scheduler and fairness assumptions and distinguish model from runtime observations.",
+          "negative_control": "Reject claiming full concurrency coverage from a successful bounded slice.",
+          "remaining_work": "The checked test is a model replay; cross-runtime slice and #95 integration remain outstanding."
+        },
+        "100.DF.100.WG1": {
+          "body_id": "DF.100.WG1",
+          "normalized_sha256": "927bec12fb9d474344006aa741149773095403d4d47dfeb010d787f6008f22e1",
+          "checks": [
+            "ml50_concurrency"
+          ],
+          "expected_proposition": "Each W maps inputs, outputs, positive and negative examples, commands, evidence, and dependencies to #95/#84.",
+          "negative_control": "Reject marking a W complete without evidence or auto-closing other issues.",
+          "remaining_work": "No W evidence map was checked; completion and dependency mapping remain outstanding."
+        }
+      }
+    },
+    "101": {
+      "revision": "I_kwDOWFSSGM8AAAABn6j9kw@2026-12-14T13:30:51Z",
+      "body_sha256": "7280bfcc92e80585dc7f8750c0754320982a7edb4af5f364a257dc7c213ef79b",
+      "criteria": {
+        "101.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "f5c9ed4e31ab135b4b9f86646a1d27b3491d481593f7ddaedc93e35dca7120aa",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Numeric replay should distinguish negative zero and verify IEEE float rounding against runtime output.",
+          "negative_control": "Reject a replay missing the negative-zero or tie-rounding row.",
+          "remaining_work": "No checked test establishes NaN, infinities, overflow, Decimal behavior, or Python/NumPy, Rust, Ruby, and Kotlin parity."
+        },
+        "101.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "2ed1d8bcea170208567b24df247d543d734202e1099dc2a24eab8fb672b2ce34",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Exact equality and bounded-error claims should be checked as distinct propositions.",
+          "negative_control": "Reject a result that passes only by applying a tolerance to an exact-equality claim.",
+          "remaining_work": "No checked test demonstrates separate exact and error-bound evidence."
+        },
+        "101.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "64b542f6f32f4ae0cc47aa769fd3661fc61bb7c93eae4c7cf7c4c4b3c1df9972",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Numeric array shape, index, and broadcast behavior should be validated.",
+          "negative_control": "Reject mismatched shapes or invalid indices that are silently accepted.",
+          "remaining_work": "No checked test covers shape, indexing, or broadcasting."
+        },
+        "101.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "ed5ee771dc863dc35ecedfdd52e54f6aa55e6ccf20a24a3c83b448d286e93b0c",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Unsupported numeric cases should not be unconditionally abstracted to real arithmetic.",
+          "negative_control": "Reject NaN or signed-zero behavior represented as ordinary real equality.",
+          "remaining_work": "No checked test establishes this abstraction boundary."
+        },
+        "101.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Evidence should bind commit, command, tool versions, seed, input and artifact digests, logs, and criterion IDs.",
+          "negative_control": "Reject evidence with a missing digest or criterion ID.",
+          "remaining_work": "The checked test has no provenance verification for the required run metadata."
+        },
+        "101.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Evidence acceptance should require clean-checkout positive, negative, regression, and required Lean audits.",
+          "negative_control": "Reject skipped, timed-out, unknown, empty-domain, or self-reported results as success.",
+          "remaining_work": "No execution was requested; this checked test does not establish the full clean-checkout or Lean audit gate."
+        },
+        "101.C7": {
+          "body_id": "C7",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Machine-readable evidence should state assumptions, unproved regions, TCB, and exclusions.",
+          "negative_control": "Reject a report omitting an assumption or marking an unknown region as proved.",
+          "remaining_work": "No checked test validates this complete boundary record or the stated information restrictions."
+        },
+        "101.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "480e6743afdf731a41ee9cea826a63d1e57b1964b8785ac3a3fb1ef828765f0b",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Numeric inventory and IEEE754, Decimal, rounding, error propagation, vectorization, and parallel reduction evidence should be joined without conflating exactness and tolerance.",
+          "negative_control": "Reject a parallel reduction whose result violates its declared error bound or exact result.",
+          "remaining_work": "Existing checked coverage only asserts selected float rows and does not establish the inventory or cross-language joins."
+        },
+        "101.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "b1630b73e1888062b64a6002fd6205ddc139834513b0cf5c82652add32bcb7b6",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Numeric artifacts and remaining gaps should be linked to the applicable D gate and current #84 conditions.",
+          "negative_control": "Reject treating a narrow numeric replay as completion of the broader gate.",
+          "remaining_work": "No checked test establishes the required #161/#84 synchronization or subset distinction."
+        },
+        "101.DF.101.C1": {
+          "body_id": "DF.101.C1",
+          "normalized_sha256": "0d25fde38a5a3215a6d146fd67b7e6215cd38732f87c8747be6776254cccd33c",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "A neutral practical slice should compare integer, float, array, and rounding differences across Python/NumPy, Rust, Ruby, and Kotlin.",
+          "negative_control": "Reject cross-runtime equality when signed zero, rounding, or array behavior differs.",
+          "remaining_work": "Checked test is Ruby-focused; the requested multi-runtime slice and #95 handoff remain uncovered."
+        },
+        "101.DF.101.WG1": {
+          "body_id": "DF.101.WG1",
+          "normalized_sha256": "927bec12fb9d474344006aa741149773095403d4d47dfeb010d787f6008f22e1",
+          "checks": [
+            "ml50_numeric"
+          ],
+          "expected_proposition": "Each W should map inputs, outputs, positive and negative examples, commands, evidence, and dependencies to #95/#84.",
+          "negative_control": "Reject marking a W complete when its negative example or evidence link is absent.",
+          "remaining_work": "No checked test covers this W evidence mapping or prevents broader automatic closure."
+        }
+      }
+    },
+    "108": {
+      "revision": "I_kwDOWFSSGM8AAAABn6kUkA@2026-12-14T15:13:19Z",
+      "body_sha256": "c5c7519043fe72babe7601820b78e8a6953b35b659e386a49ae2d32ff043ad49",
+      "criteria": {
+        "108.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "61b3767f3928d8864238b0d95c2f561bfb6b8a6cc87a0f14b0797356eb2cc30b",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "Benchmark inputs should fix representative authorization, pricing, approval, and data-consistency cases.",
+          "negative_control": "Reject a plan that omits one of those business-rule classes.",
+          "remaining_work": "The checked test exercises a fixed plan and state graph but does not establish this required case inventory."
+        },
+        "108.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "962be583df4bc1b324803ea556b6fb32d27ad262b4d6da4247f9e7faf570d818",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "Benchmark accounting should measure incremental findings from tests, PBT, model checking, and proofs.",
+          "negative_control": "Reject crediting a finding already discovered by an earlier stage as incremental.",
+          "remaining_work": "Existing accounting checks some stage counts, but not the full requested method comparison."
+        },
+        "108.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "081f1cc782b9cd2abdafa204bf0b96749e599d9234b989df4ebfbf599c708fe4",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "Reports should expose coverage denominator, false positives, unknowns, and time.",
+          "negative_control": "Reject a summary that omits unknown stages or counts false positives as discoveries.",
+          "remaining_work": "Checked tests cover false positives and unknown status, but not the complete denominator and timing evidence."
+        },
+        "108.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "1eac92993ff3bdcfaa121dcac874604367abeee9c62c2c8df50f0f55f039d13d",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "Independent holdout and mutation results should be included in benchmark evaluation.",
+          "negative_control": "Reject a holdout overlapping ordinary or PBT domains.",
+          "remaining_work": "Checked test verifies domain disjointness and accounting, but does not establish actual independent holdout execution or mutation outcomes."
+        },
+        "108.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "Evidence should bind commit, command, tool versions, seed, input and artifact digests, logs, and criterion IDs.",
+          "negative_control": "Reject evidence with a mismatched artifact digest or missing criterion ID.",
+          "remaining_work": "The checked test pins fixture digests but does not validate the full required run provenance."
+        },
+        "108.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "Evidence acceptance should require clean-checkout positive, negative, regression, and required Lean audits.",
+          "negative_control": "Reject unknown, skipped, timed-out, empty-domain, or self-reported outcomes as success.",
+          "remaining_work": "No execution was requested; checked benchmark tests do not establish the full clean-checkout and Lean gate."
+        },
+        "108.C7": {
+          "body_id": "C7",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "Machine-readable evidence should record unproved regions, assumptions, TCB, and exclusions.",
+          "negative_control": "Reject a benchmark report that silently treats an unknown result as proved.",
+          "remaining_work": "No checked test validates the complete boundary record or information restrictions."
+        },
+        "108.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "5d7ed19f46d5f9b09901f73f02fc225d53f12658bc360a9a04ddd3611c94921d",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "Benchmark evidence should compare OSS native extensions, multi-language or service systems, runtime-first and hand-written methods, resource use, unknown defects, and independent holdout.",
+          "negative_control": "Reject a comparison whose holdout overlaps its discovery set or excludes failed runs.",
+          "remaining_work": "Existing checked tests cover a synthetic fixed plan; the requested independently distributable OSS comparison remains uncovered."
+        },
+        "108.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "Benchmark artifacts and gaps should join the applicable D gate and current #84 conditions.",
+          "negative_control": "Reject treating one benchmark subset as completion of the full gate.",
+          "remaining_work": "No checked test establishes #161/#84 synchronization or the subset distinction."
+        },
+        "108.RF.108.C1": {
+          "body_id": "RF.108.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "ml50_benchmark"
+          ],
+          "expected_proposition": "W1–3 evidence should link scope, commands and exits, digests, independent expectations, observations, assumptions, and gaps to #84/#95 and related issues.",
+          "negative_control": "Reject an evidence record missing independent expectations or reporting unknown as success.",
+          "remaining_work": "No checked test validates this required cross-issue evidence linkage or regression execution."
+        }
+      }
+    },
+    "109": {
+      "revision": "I_kwDOWFSSGM8AAAABn6kVlQ@2026-12-14T09:39:06Z",
+      "body_sha256": "39b54313db5866cffc106f39c193b19e96cb0b37e3d06ef5addca9b80e2706ec",
+      "criteria": {
+        "109.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "cf6558ea114bbce48b1406bac0e95ffb6449952cd0cb5d5e91ffa0fa818d98b4",
+          "checks": [
+            "ml50_examples"
+          ],
+          "expected_proposition": "Each language quickstart and counterexample should execute in CI with distinct observed outcomes.",
+          "negative_control": "Reject promotion when the counterexample is missing, identical, or has the same observation as the quickstart.",
+          "remaining_work": "Checked tests inspect 38 examples and one Ruby boundary; they do not establish executable quickstarts for every language."
+        },
+        "109.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "cd7122c877e008df78511218002a4f648b111d3aaa0b689fe8e971bf33f7cef9",
+          "checks": [
+            "ml50_examples"
+          ],
+          "expected_proposition": "Capability status should be generated from evidence and resist manual promotion.",
+          "negative_control": "Reject changing an unsupported capability to supported without new evidence.",
+          "remaining_work": "Checked tests cover selected status behavior, but do not verify evidence-derived matrix generation."
+        },
+        "109.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "9e650e059dbbaecd35294a84f0488d4a6d1fd33390990d1293c5b12e5a79a468",
+          "checks": [
+            "ml50_examples"
+          ],
+          "expected_proposition": "Public capability output should retain unsupported and blocked states.",
+          "negative_control": "Reject promoting a missing toolchain or unmet version requirement.",
+          "remaining_work": "Checked tests cover these statuses locally; public dashboard exposure is not covered."
+        },
+        "109.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "45edf8f7624d485621e5e2caaf1f6b05956dec2b719ea1f8f64ab812e7452b0e",
+          "checks": [
+            "ml50_examples"
+          ],
+          "expected_proposition": "Epic aggregation should represent completion criteria across all 50 languages.",
+          "negative_control": "Reject declaring the Epic complete while any language criterion remains unmet.",
+          "remaining_work": "No checked test establishes the 50-language aggregation gate."
+        },
+        "109.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "8b797ef266f6a95c5f0440b8ccba00994ff62118eb4dfbaa1e3604c4f4c96114",
+          "checks": [
+            "ml50_examples"
+          ],
+          "expected_proposition": "Evidence should bind commit, command, tool versions, seed, input and artifact digests, logs, and criterion IDs.",
+          "negative_control": "Reject evidence with missing provenance or mismatched artifact digest.",
+          "remaining_work": "No checked test validates the full required execution provenance."
+        },
+        "109.C6": {
+          "body_id": "C6",
+          "normalized_sha256": "9e751acd7f45766e892ebb900646013bea281e736d2202fa73c93209d1b1aa4a",
+          "checks": [
+            "ml50_examples"
+          ],
+          "expected_proposition": "Evidence acceptance should require clean-checkout positive, negative, regression, and required Lean audits.",
+          "negative_control": "Reject skipped, timed-out, unknown, empty-domain, or self-reported results as success.",
+          "remaining_work": "No execution was requested; checked example tests do not establish the full clean-checkout and Lean gate."
+        },
+        "109.C7": {
+          "body_id": "C7",
+          "normalized_sha256": "2b5b71eb162124c7982f2d718ecfd17ae0a6d630eea13904b3ae163e9e88325b",
+          "checks": [
+            "ml50_examples"
+          ],
+          "expected_proposition": "Machine-readable evidence should record unproved regions, assumptions, TCB, and exclusions.",
+          "negative_control": "Reject a capability record that hides an unknown region or omits assumptions.",
+          "remaining_work": "No checked test validates this complete boundary record or information restrictions."
+        },
+        "109.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "e3996b9820e84b631fd445134e0320c9099a20f2b34db8c6e8e2c2b0c081d89f",
+          "checks": [
+            "ml50_examples"
+          ],
+          "expected_proposition": "Published coverage should separate specification rules, #161 L01–L20, tool versions, proofs, execution, and assumptions.",
+          "negative_control": "Reject counting a partial implementation as coverage of the full semantics denominator.",
+          "remaining_work": "No checked test establishes external-consumer quickstarts or machine-readable coverage with separate denominators."
+        },
+        "109.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "ml50_examples"
+          ],
+          "expected_proposition": "Capability artifacts and gaps should join the applicable D gate and current #84 conditions.",
+          "negative_control": "Reject treating an existing subset as completion of the broader gate.",
+          "remaining_work": "No checked test establishes #161/#84 synchronization or the subset distinction."
+        }
+      }
+    },
+    "163": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ0SxA@2026-12-14T09:28:21Z",
+      "body_sha256": "ba726e68a2faea50b3d7c794b7a537570f562e608a56e75b65aaad8da95bda4d",
+      "criteria": {
+        "163.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "b81b2ba6ca655687136ddfeb5fa759def4b4fe08345604b6aa7b0d3d27c10b2a",
+          "checks": [
+            "cap_frontend_zero_partial"
+          ],
+          "expected_proposition": "The audit checks frontend file inventory and Prism parses its fixed probe set under declared Ruby and Prism versions.",
+          "negative_control": "Reject acceptance when a source probe fails Prism parsing or runtime comparison.",
+          "remaining_work": "Criterion evidence still needs resolved AST and type/name binding records across multi-file and dynamic-binding cases."
+        },
+        "163.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "68f6da913ffc9f5970fb5fe65d186d527b4636e9eff39e4600d3fa43fb983e37",
+          "checks": [
+            "differential"
+          ],
+          "expected_proposition": "The test compares generated Ruby outputs with Lean oracle vectors and checks the exported API and erased theorem surface.",
+          "negative_control": "Reject a generated result that differs from the Lean oracle or an input violating a declared runtime type.",
+          "remaining_work": "Parser soundness/completeness and lowering preservation over the target grammar remain unestablished by these finite vectors."
+        },
+        "163.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "5aee328724a1b20c2965eb6b76e3ff5f333e433e433621014d54ea0826eef9f3",
+          "checks": [
+            "differential"
+          ],
+          "expected_proposition": "The vectors compare fixed and seeded examples including shadowing, nested structures, exceptions, and name collisions.",
+          "negative_control": "Reject a mismatch against the Lean oracle or a missing required vector kind.",
+          "remaining_work": "Official processing system comparison for multi-file, macro/generated-code, and type-erasure cases remains uncovered."
+        },
+        "163.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "5ed21e929e6593c5eefa14149d5b3f99eca5b62d43f93fd05f12279962532884",
+          "checks": [
+            "cap_frontend_zero_partial"
+          ],
+          "expected_proposition": "The audit rejects forbidden Lean tokens and partial definitions in scanned frontend and IR files.",
+          "negative_control": "Reject an injected `sorry` or `partial` definition in the audited input.",
+          "remaining_work": "AST mutation, unsupported nodes, ambiguous resolution, and native-only evidence rejection need explicit tests."
+        },
+        "163.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "129da0d6182b2785b6e3de9dc5ad6bf355c2deac27a7c9d80a49f1f8d4b70a55",
+          "checks": [
+            "assurance"
+          ],
+          "expected_proposition": "The assurance suite is the closest tracked Ruby test for evidence and assurance gates.",
+          "negative_control": "Reject stale or incomplete evidence when its recorded identity or required fields do not match.",
+          "remaining_work": "Criterion-level #161 D/L mapping, clean-checkout artifacts, digests, and invalidation coverage remain to be shown."
+        }
+      }
+    },
+    "164": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ0U6w@2026-12-14T09:28:23Z",
+      "body_sha256": "48a87178b2dca8e0c8d803c9d3f738f67cd8994eeabd864ea10d4453026f5d88",
+      "criteria": {
+        "164.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "0f64a1ea1252603261b77814f923be665a91dd8da76625cbbbe103e0243cd429",
+          "checks": [
+            "differential"
+          ],
+          "expected_proposition": "The Lean oracle and generated Ruby are compared on shared vectors, with a stated finite-vector scope.",
+          "negative_control": "Reject a Ruby result that differs from its Lean oracle value.",
+          "remaining_work": "A rule-by-rule map separating normative specification, implementation-derived model, and transformer responsibilities is not evidenced."
+        },
+        "164.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "ba1229c129d589ebf39285ab5db4fe84d1858e695fa52491a6d3caac2fb057bf",
+          "checks": [
+            "differential"
+          ],
+          "expected_proposition": "The test checks selected Lean and Ruby observations against the same fixed and seeded vector payloads.",
+          "negative_control": "Reject an observation mismatch on any compared vector.",
+          "remaining_work": "Standard suites and multiple official implementations, plus separate undefined/implementation-defined/unclear/bug classifications, remain uncovered."
+        },
+        "164.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "31048c8f26574a6355701131ebd17def71b4a33bc38f7131d29fa07d3646e36c",
+          "checks": [
+            "bidirectional_mutations"
+          ],
+          "expected_proposition": "The mutation suite is the closest tracked Ruby test for detecting altered semantics and evidence behavior.",
+          "negative_control": "Reject a mutated transformation or model when its expected observation changes or its evidence is invalidated.",
+          "remaining_work": "Shared-wrong-operation detection and specification-versus-implementation disagreement cases remain unestablished."
+        },
+        "164.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "04a113ded13e74a878ce27bac8bd28d046bcc3552c0b460556c1d64430d29cd4",
+          "checks": [
+            "assurance"
+          ],
+          "expected_proposition": "The assurance suite is the closest relevant test for binding claims to evidence records.",
+          "negative_control": "Reject evidence whose required identity or assurance metadata is absent or mismatched.",
+          "remaining_work": "A correspondence theorem tied to assumptions, TCB, and version is not established by this test path."
+        },
+        "164.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "09e91f2cd66addbc48419195a6877c93ef779cac16c4bd34bc7be066f434bdd6",
+          "checks": [
+            "assurance_run_integrity"
+          ],
+          "expected_proposition": "The run-integrity suite is the closest tracked Ruby test for artifact and evidence identity gates.",
+          "negative_control": "Reject a run record whose integrity metadata does not match its evidence.",
+          "remaining_work": "Criterion-level #161 D/L coverage and persisted clean-checkout proof artifacts and digests remain outstanding."
+        }
+      }
+    },
+    "165": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ0XZQ@2026-12-14T09:28:24Z",
+      "body_sha256": "87f0f3a0e7ef213598137518ec86e08ecc8849abe9d253393fdbe37f264c8b81",
+      "criteria": {
+        "165.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "992981136c5c4549758a32f49a16bac68c5431083e0cefcbf561fd2610e006bd",
+          "checks": [
+            "ml50ir_refinement"
+          ],
+          "expected_proposition": "The refinement suite is the closest tracked Ruby test for typed IR correspondence and observations.",
+          "negative_control": "Reject a refinement record with incompatible IR interfaces or observations.",
+          "remaining_work": "Typed interfaces and observation maps for every listed IR, including concurrency and hardware, remain to be evidenced."
+        },
+        "165.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "5b461de3e79129922ad55d3f1e9e6c5b0f93c6298f9e8da65ddb579e71e0c864",
+          "checks": [
+            "proof_composition"
+          ],
+          "expected_proposition": "The proof-composition suite is the closest tracked Ruby test for composing proof evidence.",
+          "negative_control": "Reject composition that includes a missing or invalid proof component.",
+          "remaining_work": "Kernel-checked lowering simulations and composition handling of exceptions, divergence, and nondeterminism remain unestablished."
+        },
+        "165.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "c30f0f1ce1d110dfbb24d25a26e7d74b0afccafa2cabba55c503a3aa541f93fc",
+          "checks": [
+            "policy_composition"
+          ],
+          "expected_proposition": "The policy composition suite is the closest tracked Ruby test for composing cross-stage policy evidence.",
+          "negative_control": "Reject composition when a required component or its assumptions are missing.",
+          "remaining_work": "A verified pure-to-memory-to-DB-to-external-effect example with transitive assumptions is not evidenced."
+        },
+        "165.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "e16023e347128b2add8b9380fd64b4e22340b597c125ede557b760f9c11762ed",
+          "checks": [
+            "proof_composition"
+          ],
+          "expected_proposition": "The proof-composition suite is the closest tracked Ruby test for composition rejection behavior.",
+          "negative_control": "Reject composition containing an invalid component or unsupported evidence state.",
+          "remaining_work": "Explicit direction, observation omission, intermediate mismatch, cyclic assumption, and unproved-segment negative controls remain to be verified."
+        },
+        "165.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "91c7a531c3db5517a5e42e7bc65b59c7b84c7f8c36d6ee2d3834da8aba376567",
+          "checks": [
+            "assurance_run_integrity"
+          ],
+          "expected_proposition": "The run-integrity suite is the closest tracked Ruby test for persisted assurance evidence.",
+          "negative_control": "Reject evidence with an invalid identity or integrity binding.",
+          "remaining_work": "#161 D/L criterion mapping and proof/artifact digest invalidation coverage remain outstanding."
+        }
+      }
+    },
+    "166": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ0ZvQ@2026-12-14T09:28:26Z",
+      "body_sha256": "0ac4113924ba495af15adc624027a3e713eea0becddd66914b38e1727e3c1bca",
+      "criteria": {
+        "166.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "045880d92a6cbc617d3664f35d807452fd8358441a6decaba00704184a4035ce",
+          "checks": [
+            "e2e_compiler_bridge"
+          ],
+          "expected_proposition": "The compiler bridge suite is the closest tracked Ruby test for source-to-generated artifact behavior.",
+          "negative_control": "Reject a generated artifact whose observed behavior differs from its expected source-level result.",
+          "remaining_work": "A defined observation relation across linked artifacts and execution environments remains unestablished."
+        },
+        "166.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "fd950d31a69879279c202df90dd690280e7ac91ba93be589d6f56f39de4475fc",
+          "checks": [
+            "proof_composition"
+          ],
+          "expected_proposition": "The proof-composition suite is the closest tracked Ruby test for connecting proof evidence across stages.",
+          "negative_control": "Reject a chain with a missing or invalid stage certificate.",
+          "remaining_work": "Complete interval coverage, external TCB disclosure, and explicit unproved portions remain to be evidenced."
+        },
+        "166.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "c6538df986a07fe0183c8407b6020f0173c72ee9a70ad64f91bde8d98a33beea",
+          "checks": [
+            "native_evidence_reexecution"
+          ],
+          "expected_proposition": "The native evidence re-execution suite is the closest tracked Ruby test for native artifact identity.",
+          "negative_control": "Reject evidence when the re-executed artifact does not match its recorded identity.",
+          "remaining_work": "Build flags, ABI, dependencies, and reuse rejection across distinct binaries or undefined behavior remain to be shown."
+        },
+        "166.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "02710091b6768bdbb847a377ab21314e598986edc4ffad1188fa109ae3c77677",
+          "checks": [
+            "e2e_compiler_bridge"
+          ],
+          "expected_proposition": "The compiler bridge suite is the closest tracked Ruby test for integrated generated-code observations.",
+          "negative_control": "Reject a result mismatch in the compared end-to-end example.",
+          "remaining_work": "Independent proof and native comparison for nontrivial return, exception, side-effect, divergence, and resource cases remain uncovered."
+        },
+        "166.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "bdb3e30b169d2209b2e569e1d2095f8733294efaea64adee27d38befb3b5d8f9",
+          "checks": [
+            "assurance_run_integrity"
+          ],
+          "expected_proposition": "The run-integrity suite is the closest tracked Ruby test for binding evidence to a run.",
+          "negative_control": "Reject a run whose identity or evidence binding is invalid.",
+          "remaining_work": "#161 D/L criterion coverage and saved artifact, assumption, TCB, and digest evidence remain outstanding."
+        }
+      }
+    },
+    "167": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ0byw@2026-12-14T09:28:28Z",
+      "body_sha256": "b84b343e081bb0ea25f40cc2c7ed32f51b11cce2753d79f59dc484ae9c18c63b",
+      "criteria": {
+        "167.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "38cd30d2c6af2743ecacbda693f86af8ec50926f21f05e352d4899dc42127fe6",
+          "checks": [
+            "deep_monkey_patch"
+          ],
+          "expected_proposition": "The monkey-patch suite is the closest tracked Ruby test for dynamic method changes and dispatch.",
+          "negative_control": "Reject behavior inconsistent with the tested method lookup after a patch or redefinition.",
+          "remaining_work": "A complete registry of supported inheritance, mixin, prototype, reflection, eval, macro, and closure paths remains to be evidenced."
+        },
+        "167.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "8e4f8778bdf229f66413368f744f6f928e78aec29b7b4576eec1d3d1a809ddba",
+          "checks": [
+            "gen_eval_metaprog"
+          ],
+          "expected_proposition": "The eval/metaprogramming suite is the closest tracked Ruby test for generated code and dynamic evaluation.",
+          "negative_control": "Reject an eval result or effect that differs from its expected observation.",
+          "remaining_work": "Coverage for redefinition, eval scope, exceptions, and side effects across positive and negative cases remains incomplete."
+        },
+        "167.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "b04b0f8961f5fa198020a4c404f85b1829e946165ad74ce4c96333d9fd896543",
+          "checks": [
+            "deep_monkey_patch"
+          ],
+          "expected_proposition": "The monkey-patch suite is the closest tracked Ruby test for dynamic dispatch behavior.",
+          "negative_control": "Reject an unresolved or mismatched dispatch target in the tested case.",
+          "remaining_work": "A soundness proof for dispatch abstraction and conservative handling of every unresolved target remain unestablished."
+        },
+        "167.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "da0349371405f0f3cbc60618dacafee76319bf42734491c113fbb4212e480824",
+          "checks": [
+            "deep_monkey_patch"
+          ],
+          "expected_proposition": "The monkey-patch suite is the closest tracked Ruby test for Ruby-specific dynamic behavior.",
+          "negative_control": "Reject a special-case result that conflicts with the tested runtime observation.",
+          "remaining_work": "Any hand-written language-specific exception still needs a stated official-path rationale, independent oracle, contract, and guarantee limit."
+        },
+        "167.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "71d205fb4981216fa67a342185af2a11d63ea08b54e548f7138e5bf48aa6b77a",
+          "checks": [
+            "assurance_run_integrity"
+          ],
+          "expected_proposition": "The run-integrity suite is the closest tracked Ruby test for assurance evidence binding.",
+          "negative_control": "Reject invalid or mismatched evidence identity.",
+          "remaining_work": "#161 D/L criterion evidence, saved proof/runtime artifacts, and invalidation gates remain outstanding."
+        }
+      }
+    },
+    "172": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ0nqQ@2026-12-14T09:28:38Z",
+      "body_sha256": "36d66d425191b7874cf84ce91f8188930a1eb97e454d944776b3dad730be87fd",
+      "criteria": {
+        "172.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "7eb29bda85bda37858d1586ac350c774ef1e4c4b43e88c211a00dc73c73e2cbc",
+          "checks": [
+            "open_raft_paxos"
+          ],
+          "expected_proposition": "Raft/Paxos scenarios cover quorum elections, crash survival, and minority partition refusal.",
+          "negative_control": "A two-of-five split-brain scenario must produce divergent committed values and a non-linearizable result.",
+          "remaining_work": "No explicit RPC/queue delay, duplicate, reorder, recovery, or fairness model is shown; those cases remain uncovered."
+        },
+        "172.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "7ba27dc6c429c4515862fbc71a93e4c5e953705f93130f33fd36d84ae855dfe0",
+          "checks": [
+            "open_raft_paxos"
+          ],
+          "expected_proposition": "The modeled five-shard cases assert quorum safety, Paxos value agreement, and linearizable reads, with unknown boundaries reported.",
+          "negative_control": "Disjoint two-of-five quorums with distinct values must be rejected as a counterexample.",
+          "remaining_work": "Evidence does not establish general idempotency or liveness proofs; fairness assumptions and property scope remain to be shown."
+        },
+        "172.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "905aaf8cd228d9102fca757fa6e7993edb8cde0954fe39ee0ab1d427b7a16d1a",
+          "checks": [
+            "open_raft_paxos"
+          ],
+          "expected_proposition": "Scenario tests compare generated outcomes with five SQLite shard databases and captured ActiveRecord events.",
+          "negative_control": "A minority partition must refuse election and writes without changing shard state.",
+          "remaining_work": "This is a local SQLite/ActiveRecord harness; multi-service/DB fault injection and replay against a real environment remain uncovered."
+        },
+        "172.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "2fe9976c8fef583eb2dc27ecb1614d19a58068411df7bbcd812e938507267cb7",
+          "checks": [
+            "open_raft_paxos"
+          ],
+          "expected_proposition": "Reports mark asynchronous liveness and other listed unmodeled fields unknown.",
+          "negative_control": "A report claiming asynchronous liveness as checked must be rejected.",
+          "remaining_work": "Timeout behavior and a clear bounded-search versus all-executions boundary remain to be evidenced."
+        },
+        "172.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "3c0e7eaa0d1b9c23c08c912785e225b6e2b2d1f924f6b731282ee27c38a839e6",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Pinned negative replay rejects changed expectations and checks catalog digests.",
+          "negative_control": "A changed catalog verdict or payload must be rejected despite a recomputed outer digest.",
+          "remaining_work": "Criterion-level #161/#52/#53/#84 gates, clean-checkout evidence, and execution/proof artifact, assumptions, TCB, and digest linkage remain to be evidenced."
+        }
+      }
+    },
+    "173": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ0p5w@2026-12-14T15:13:23Z",
+      "body_sha256": "9e443a98f147bfff7a75ed2277dfadc4a01a4347f4c8ea370beece0fce054151",
+      "criteria": {
+        "173.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "e265d7e2841f0881c9c0aa753c0812d3234b3a83ad83b581f29f48acc404ef19",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Checker soundness inputs and guarantee claims are validated against explicit modeled premises.",
+          "negative_control": "An unsatisfiable premise must not yield an accepted guarantee.",
+          "remaining_work": "Approved confidentiality labels, observer, declassification, tenant boundary, and authorization specification are not covered."
+        },
+        "173.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "d42efc61aec28d579d33531f02769a3b9f376362880cd9e07d559cb03ecc8282",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "The reference checker’s modeled guarantee claims reject required negative classes and accept a positive control.",
+          "negative_control": "A same-name claim with a different proposition must be rejected.",
+          "remaining_work": "No multiple-execution noninterference or information-flow soundness proof is evidenced."
+        },
+        "173.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "67be8c4c777e86280f61d56d554888b10c8ff10fd0a2e1c6fa5482770a724db5",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Ruby payload cases are checked against pinned expected verdicts, with positive controls.",
+          "negative_control": "Each cataloged leakage mutation must be rejected while the normal proof control is accepted.",
+          "remaining_work": "Neutral fixtures covering API, DB, cache, queue, and native dependencies remain unverified."
+        },
+        "173.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "0893a6cd4256e63182e6fee9ad0577db53c5d1a5cdb46703b7556596571439b8",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Unknown and timeout outcomes are represented as unverified in the checker model.",
+          "negative_control": "An unknown-timeout claim must not be accepted as a guarantee.",
+          "remaining_work": "Timing side channels and external contracts are not explicitly inventoried in the reviewed test evidence."
+        },
+        "173.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "d7edc6b3161c5dbeab7bbd820af03b289ee181ccbfbe3ca83f4859d622354391",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Pinned-catalog tests reject tampering and expectation changes.",
+          "negative_control": "A tampered payload or changed verdict must be rejected.",
+          "remaining_work": "Criterion-level #161/#52/#53/#84 evidence gates, clean checkout, and artifact/assumption/TCB/digest linkage remain outstanding."
+        },
+        "173.RF.173.C1": {
+          "body_id": "RF.173.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Evidence records distinguish not-run commands and require null exit codes for them.",
+          "negative_control": "An unrun command with a reported exit code must be rejected.",
+          "remaining_work": "No reviewed evidence binds W1–3 inputs, outputs, independent expectations, observations, proof assumptions, and digests to #84/#95 and related issues."
+        }
+      }
+    },
+    "178": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ3TDA@2026-12-16T04:13:45Z",
+      "body_sha256": "4c190d805551b576408a568f052030ea4e008b9fd2da58735b2a62f2ae3b2504",
+      "criteria": {
+        "178.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "dd8dd9affd4cce84ac1808d1f47304d806bae745d0d23d24dc5c810600320929",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "The checker’s guarantee-claim model and rejection mapping are tied to named premises and implementation branches.",
+          "negative_control": "A mapping to a missing checker symbol or undefined premise must be rejected.",
+          "remaining_work": "A full independent spec-to-decoder correspondence for all accepted artifact inputs remains to be established."
+        },
+        "178.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "c8ee619f84cb012f6b4de6f959e54310b1533e227b480cfd72d8c61fefdc8cbf",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "The Lean soundness theorem is listed alongside positive acceptance and negative rejection controls.",
+          "negative_control": "An accepted claim with an unsatisfiable premise must be rejected.",
+          "remaining_work": "No executed proof evidence was collected in this read-only review; theorem-to-real-artifact correspondence remains outstanding."
+        },
+        "178.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "3ab6fd2a5e1c1b4815fe37862837551231e9bd36e7e7975939ea99622fbddc81",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Catalog and modeled checker cases include negative controls for same-name claims, empty domains, unknowns, and unchecked external proofs.",
+          "negative_control": "Tampered catalog payloads and changed expected verdicts must be rejected.",
+          "remaining_work": "Ruby/CLI/CI correspondence and the full listed rejection set are not established by reading tests alone."
+        },
+        "178.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "2875bf5b0bf1aa33946c30be951c925aed9a578228316598847086ba58370a08",
+          "checks": [
+            "external_verification"
+          ],
+          "expected_proposition": "External verification tests are the closest existing coverage for toolchain and proof handling.",
+          "negative_control": "An unknown solver result must not be treated as a proved result.",
+          "remaining_work": "Distribution as an independent GitHub/LLM/Rails-free library and external-project use remain uncovered."
+        },
+        "178.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "97063e7421e5b741973f5e686bc435cb5fb7416b2ff1c079cb18e1df064cd751",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Tests specify pinned negative replay and positive/non-vacuity controls.",
+          "negative_control": "Old pinned negatives must retain rejection when target expectations are overridden.",
+          "remaining_work": "Current-commit clean-checkout and criterion-specific execution/proof digests, assumptions, TCB, and revocation evidence remain outstanding."
+        },
+        "178.GAP.178.1": {
+          "body_id": "GAP.178.1",
+          "normalized_sha256": "f4a6b54c563e3a25211281e893bdff1a181afcde4ce9b564458b6ecfbca16edf",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Rejection mappings must cover required issues, real implementation branches, premises, and pinned negative IDs.",
+          "negative_control": "Missing issue coverage, fake implementation symbols, or unknown premises must be rejected.",
+          "remaining_work": "Separate-runner execution under simultaneous target expectation changes is not evidenced here."
+        },
+        "178.GAP.178.2": {
+          "body_id": "GAP.178.2",
+          "normalized_sha256": "31245eb17f729988c1d4eba979977d3a91d5090869310f711c6af7b68a029094",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "Seven negative classes must reject while corresponding positive controls are accepted and an always-rejecting checker is disqualified.",
+          "negative_control": "Empty-domain, unknown, or otherwise vacuous claims must fail without rejecting the valid positive control.",
+          "remaining_work": "The test source names these checks, but their execution and proof artifacts were not reviewed or run."
+        },
+        "178.E18.178.1": {
+          "body_id": "E18.178.1",
+          "normalized_sha256": "536efba547a64b1ca336a72806b43e861ef50f972f233600d4575f9d83e304af",
+          "checks": [
+            "gap_178"
+          ],
+          "expected_proposition": "The test specifies claim-model and real Ruby payload checks for seven negative classes plus positive controls.",
+          "negative_control": "A Ruby-only acceptance-condition inversion must be detected against the model verdicts.",
+          "remaining_work": "Finite Ruby/model comparisons do not establish correspondence for all inputs; explicit bridge proof or bounded assurance scope remains needed."
+        },
+        "178.E18.178.2": {
+          "body_id": "E18.178.2",
+          "normalized_sha256": "2d6e7c2bebebf4a6d678f4618cf1e41a825813d8128164c815d558973b14b1e6",
+          "checks": [
+            "evd18_ci_and_bridge"
+          ],
+          "expected_proposition": "EVD18 bridge tests are the closest existing coverage for run/evidence consistency.",
+          "negative_control": "A report with absent input hash or inconsistent null and numeric run counts must be rejected.",
+          "remaining_work": "No same-target Lean build, axiom audit, and Ruby test logs or digest derivation were inspected in this review."
+        }
+      }
+    },
+    "179": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ3Vfg@2026-12-15T09:40:42Z",
+      "body_sha256": "68165f4dd0ed0dc32779dcc9c8fdf49dbe4a477476d34645a17838e94bf6fbf9",
+      "criteria": {
+        "179.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "abf651a3e050404bff70e1152816a21b5192c06da490753e6a1e88c5a12bc10d",
+          "checks": [
+            "external_verification"
+          ],
+          "expected_proposition": "External verification tests are the closest coverage for proof and toolchain result types.",
+          "negative_control": "An unknown solver result must remain unproved.",
+          "remaining_work": "A complete inventory of kernels, certificate formats, versions, and inspectability is not evidenced."
+        },
+        "179.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "9416a042b40bc48f5a31c2805bcaa8893955054d70364f0b7a07208ce89d994b",
+          "checks": [
+            "external_verification"
+          ],
+          "expected_proposition": "Tests cover external verification result handling and TCB-related checks.",
+          "negative_control": "A certificate for a different proposition or artifact must be rejected.",
+          "remaining_work": "Transitive axiom, assumption, and contract closure plus certificate-to-artifact correspondence remain to be evidenced."
+        },
+        "179.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "dd20dd6f23a97999126271f92edc727becd9e694ee137cfb05bb663825dab94f",
+          "checks": [
+            "external_verification"
+          ],
+          "expected_proposition": "External verification tests are the closest existing checker coverage.",
+          "negative_control": "A modified proof, unresolved assumption, missing certificate, or unknown result must not be accepted.",
+          "remaining_work": "The full malformed-certificate rejection matrix was not established from the reviewed test evidence."
+        },
+        "179.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "49038f8737145d4a79c2289ea2032cd2a02cdb4ba75364920455dd26d566917b",
+          "checks": [
+            "verification_manifest"
+          ],
+          "expected_proposition": "Manifest tests are the closest existing coverage for recorded verification evidence.",
+          "negative_control": "Missing or stale artifact evidence must not satisfy a criterion gate.",
+          "remaining_work": "Criterion-level clean-checkout, digest, assumptions, TCB, revocation, and independent-review evidence remain outstanding."
+        },
+        "179.AXON.179.A1": {
+          "body_id": "AXON.179.A1",
+          "normalized_sha256": "3ecadcf501cf00be004b4856a133c780d2d8c1a55785498c5a04438d699c4806",
+          "checks": [
+            "axon05"
+          ],
+          "expected_proposition": "AXON tests are the closest existing coverage for proof composition and dependency evidence.",
+          "negative_control": "Two individually accepted certificates joined through different intermediate ASTs must be rejected.",
+          "remaining_work": "Per-dependency invalidation after upstream axiom, semantics-version, or contract changes and final TCB recomputation remain to be evidenced."
+        }
+      }
+    },
+    "181": {
+      "revision": "I_kwDOWFSSGM8AAAABoQ3ZzQ@2026-12-16T04:13:46Z",
+      "body_sha256": "6304f5033f8f345d22d0e6d068fffd00fca6f972673083050bb81943cec4a89f",
+      "criteria": {
+        "181.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "ae81368d6858541d2689e7b55c4a210670bece10c3709bf54ef4fed86f62f1c0",
+          "checks": [
+            "evd18_runner_and_consistency"
+          ],
+          "expected_proposition": "Independent runner execution and review status should be bound to separate roles and key lifecycle.",
+          "negative_control": "Reject an unreviewed artifact when independent review is required.",
+          "remaining_work": "No test covers role permissions, key rotation, or revocation."
+        },
+        "181.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "71e1325c1bf1cb9d753873850e655a29a3d0aec5c801758fa1abee3d324b0d93",
+          "checks": [
+            "evd18_runner_and_consistency"
+          ],
+          "expected_proposition": "Attestation should bind run ID, commit, inputs, command, and result to runner evidence.",
+          "negative_control": "Reject a changed input hash or expected commit mismatch.",
+          "remaining_work": "Coverage of spec and toolchain binding is not established."
+        },
+        "181.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "5d944619f466fbe29b5e1f63807b1b1eddc7d31180b8ec5e6a0b5e9a1e0c492a",
+          "checks": [
+            "evd18_runner_and_consistency"
+          ],
+          "expected_proposition": "Only fresh isolated execution evidence should validate for the intended commit and command.",
+          "negative_control": "Reject tampered results, missing logs, conflicting duplicate run IDs, and SHA mismatch.",
+          "remaining_work": "No evidence here exercises real CI isolation, freshness, TOCTOU, or billing execution."
+        },
+        "181.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "74b62fb871526f69af4d7703c5c4ff48e793be3924138f9aaff5abb96799cfee",
+          "checks": [
+            "evd18_runner_and_consistency"
+          ],
+          "expected_proposition": "Each criterion should be independently checked against current commit and evidence with unknown or skipped work rejected.",
+          "negative_control": "Reject wrong commit, changed input, and unreviewed evidence.",
+          "remaining_work": "D01–D15/L01–L20 mapping, full TCB, revocation, and criterion-level coverage remain unshown."
+        },
+        "181.E18.181.1": {
+          "body_id": "E18.181.1",
+          "normalized_sha256": "9eefb83a03634badf3206da14b5263d1cf3563d92bb8149e7dda0988910acb5b",
+          "checks": [
+            "evd18_runner_and_consistency"
+          ],
+          "expected_proposition": "Runner should record subprocess execution details and derive status from actual completion and test counts.",
+          "negative_control": "Reject permission denied, not started, signaled, and failure outcomes as verified.",
+          "remaining_work": "The checked test does not assert argv, cwd, timestamps, or stdout/stderr digests."
+        },
+        "181.E18.181.2": {
+          "body_id": "E18.181.2",
+          "normalized_sha256": "ba95a368329201cbeaa19610cf007b65537412cf1b4251d6ab8591f013b16ae1",
+          "checks": [
+            "evd18_runner_and_consistency"
+          ],
+          "expected_proposition": "Runner evidence should be independently verified against signed artifact and raw logs while preserving retry history.",
+          "negative_control": "Reject PR-origin JSON, edited results, missing logs, and conflicting content for one run ID.",
+          "remaining_work": "No checked case covers replay of old logs or partial log edits."
+        }
+      }
+    },
+    "211": {
+      "revision": "I_kwDOWFSSGM8AAAABormXTA@2026-12-16T04:14:20Z",
+      "body_sha256": "87d9862c7cca2f62065b82ddf4ee5948d582ddb96146ccee4e1ed0a7f3d7676b",
+      "criteria": {
+        "211.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "cabed961846d81554b6eb5a3cbc396cb191e26d47eb2c04d410614cfb9a833d1",
+          "checks": [
+            "pbt"
+          ],
+          "expected_proposition": "Independently enumerate legal and invalid states for authorization, leave balances and approval retry from constraints and associations. Reconcile attempts, accepted, rejected and unreachable cases by boundary, nil, exception and transition.",
+          "negative_control": "Omit a known boundary and reject every sample in separate runs. Both must report insufficient coverage.",
+          "remaining_work": "Compare the finite model categories with persisted Rails records and constraint errors."
+        },
+        "211.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "9ee9408cc2b23175f2e72e3d774414635aedc62a9f342e97daa50061db443cd0",
+          "checks": [
+            "pbt",
+            "rails"
+          ],
+          "expected_proposition": "Compare random and guided coverage at equal budgets. Under reviewed preconditions, retry must add zero usage and adding another tenant must preserve authorization in Rails and the independent model.",
+          "negative_control": "Require a separate detected mutation for each relation. A controller load error cannot count.",
+          "remaining_work": "Bind reviewed transformation premises and run the unrelated-tenant relation through ActiveRecord."
+        },
+        "211.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "2ca27221271dc2684c5bccbe60d9140642928c194bd29a0a06ffb37e99aeac34",
+          "checks": [
+            "rails",
+            "pbt"
+          ],
+          "expected_proposition": "Replay one shrunk spec with fixed initial DB, clock, seed, external responses and action order. Require ten fresh processes with one identical violation and ten clean controls after repair.",
+          "negative_control": "Change only the clock. Quarantine inconsistent outcomes as flaky and reject a different failure signature.",
+          "remaining_work": "Exercise clock variation in the generated Rails spec. Its local controller has no external approval service."
+        },
+        "211.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "4be93ed6e5ec1303eb4fc3fef328e422158b8f9552aba2e09c26c7ee83ad7183",
+          "checks": [
+            "pbt",
+            "short"
+          ],
+          "expected_proposition": "Give #33 and #36 the seed, environment, trial and coverage budgets, replay count, coverage differences, failures and unverified scope. Replay both emitted commands and compare all domain reports.",
+          "negative_control": "A one-trial audit and its handoff must both exit 1. Reject default-budget substitution and claims outside the finite domain.",
+          "remaining_work": "Retain independent consumer replay logs for both issues."
+        },
+        "211.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "53e28b6caf48418d0fe9620cf2a782477c89f2400b0d02a3d9b2d4c60f77209d",
+          "checks": [
+            "pbt",
+            "rails",
+            "short"
+          ],
+          "expected_proposition": "An independent reviewer must rerun positive and negative cases on a clean checkout of the pinned commit using neutral or authorized sources. Record versions, argv, exit, input and output hashes and logs per condition.",
+          "negative_control": "Reject self-reports, missing runs, empty domains, timeouts, changed artifacts and mismatched revisions.",
+          "remaining_work": "Collect a third-party replay with per-condition provenance and review the remaining gaps before approval."
+        },
+        "211.E18.211.1": {
+          "body_id": "E18.211.1",
+          "normalized_sha256": "436ee23b1ece01533b65a34050c4d7f9c72801b49037a382462555623c4e8bc2",
+          "checks": [
+            "pbt",
+            "rails"
+          ],
+          "expected_proposition": "Bind the generated spec digest to the source bytes and ten distinct process records with the same property and observed failure, then verify the repaired runs.",
+          "negative_control": "Reject historical success without execution, duplicate IDs, nine runs, one differing property and an altered spec.",
+          "remaining_work": "Apply the negative controls to the retained Rails records as well as the model replay."
+        }
+      }
+    },
+    "212": {
+      "revision": "I_kwDOWFSSGM8AAAABormYVg@2026-12-16T04:14:22Z",
+      "body_sha256": "615b9ed8ea9d40f6e859287e8c21c44b79f451b8869f3dafe7642ab3b253febd",
+      "criteria": {
+        "212.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "b2cd4451162e35c031d106a0c55cd3e9ebe404bbe60212b66a13f566c413e19e",
+          "checks": [
+            "dist",
+            "history"
+          ],
+          "expected_proposition": "Install a versioned package into an empty directory with the checkout hidden. Record source and package digests, OS, exact Ruby and dependency versions, required space, payload and external tools.",
+          "negative_control": "Reject a missing required dependency, unsupported runtime and damaged package before granting success.",
+          "remaining_work": "Record exact dependency versions per supported environment and exercise incompatible runtimes."
+        },
+        "212.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "8241dfa1b696ca3b0a8183e49ea51a03bd5f36d36cd5c57356a37d72af2b9887",
+          "checks": [
+            "history",
+            "dist"
+          ],
+          "expected_proposition": "Run the installed diagnostic on an external neutral Rails checkout without external networking. Require machine and human reports, unchanged files, Git state and SQLite bytes, and no outbound traffic.",
+          "negative_control": "Reject missing dependencies, unsupported versions and corrupted payloads. Timeout and empty inventories give no credit.",
+          "remaining_work": "Retain both output formats and negative runtime logs from the isolated environment."
+        },
+        "212.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "b66414f07cf9ce6a6e8a82cc76060c274a75e78905aecdefa982da5770d65472",
+          "checks": [
+            "history",
+            "dist"
+          ],
+          "expected_proposition": "Diagnose identical input before upgrade, after upgrade and after rollback. Check configuration, matching verdicts, old evidence invalidation, fresh recovery evidence and both installation guides.",
+          "negative_control": "Corrupt an upgrade. The active version, settings and evidence must survive and a recovery event must be added.",
+          "remaining_work": "Demonstrate evidence invalidation across distinct source revisions in the same isolated run. Hosted CI remains excluded."
+        },
+        "212.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "0d56a6b08f82e0a52ba44481c8385b3c1e29114743b93cadb51047ff64293622",
+          "checks": [
+            "dist",
+            "history"
+          ],
+          "expected_proposition": "Compare the installed verdict and #198 reference on identical inputs and record explanations for every difference without publishing artifacts.",
+          "negative_control": "A changed candidate verdict must fail comparison even when both processes exit successfully.",
+          "remaining_work": "Compare the isolated historical run with a separately captured #198 reference."
+        },
+        "212.C5": {
+          "body_id": "C5",
+          "normalized_sha256": "d0848bfe7681bf528c927aa95189067db28325c5c105ae71a5ec191d7e67242d",
+          "checks": [
+            "dist",
+            "history"
+          ],
+          "expected_proposition": "An independent reviewer must rerun positive and negative cases on a clean checkout of the pinned commit using neutral or authorized sources. Record versions, argv, exit, input and output hashes and logs per condition.",
+          "negative_control": "Reject self-reports, missing runs, empty domains, timeouts, changed artifacts and mismatched revisions.",
+          "remaining_work": "Collect a third-party replay with per-condition provenance and review the remaining gaps before approval."
+        },
+        "212.E18.212.1": {
+          "body_id": "E18.212.1",
+          "normalized_sha256": "8c20d2598ceb807507320266d3886e65dc96a0bf1b55a7d318a492510031e987",
+          "checks": [
+            "history"
+          ],
+          "expected_proposition": "Bind real package hashes and source revisions to isolation logs, network interfaces, before and after snapshots, diagnosis outputs and restored release checks.",
+          "negative_control": "Reject missing commits, unit-only evidence and a packaged dependency on the hidden build tree.",
+          "remaining_work": "Independently replay the retained archive and bind the integration driver revision to the command logs."
+        }
+      }
+    },
+    "226": {
+      "revision": "I_kwDOWFSSGM8AAAABo9QOIQ@2026-12-16T04:12:52Z",
+      "body_sha256": "6dbbb489bd0bd92c8d523b337501e7f570c25681d0f8370247b898e1c8f6a1be",
+      "criteria": {
+        "226.C1": {
+          "body_id": "C1",
+          "normalized_sha256": "a2cd5241abfa390decebaa7c1792d9fa3a67ca2845a36e8b69c3e338bae004cd",
+          "checks": [
+            "evd18_migration_ledger_release"
+          ],
+          "expected_proposition": "Legacy inventory should reconcile all 18 records with source identity, target SHA, condition, status, and inconsistency reason.",
+          "negative_control": "Reject a missing record or a known hash-mismatch record treated as verified.",
+          "remaining_work": "Test checks counts and selected inconsistencies; complete bidirectional field reconciliation coverage is not shown."
+        },
+        "226.C2": {
+          "body_id": "C2",
+          "normalized_sha256": "d19b94cb21f9cdc6ba45ae3381101dc06f4d4ce945f0f77a9a43c2ce58e1b23b",
+          "checks": [
+            "evd18_migration_ledger_release"
+          ],
+          "expected_proposition": "Migration evidence should distinguish target SHA from evidence-generation commit and leave unexecutable work unverified with blockers.",
+          "negative_control": "Reject reinjected legacy evidence and missing migration records.",
+          "remaining_work": "No checked test demonstrates clean-checkout rerun or dependency/owner/unblocker recording."
+        },
+        "226.C3": {
+          "body_id": "C3",
+          "normalized_sha256": "a78a8291a20e80bcba47d610d00b0349e6c36c8cc4a573c1bbb05cc049d8e8d4",
+          "checks": [
+            "evd18_migration_ledger_release"
+          ],
+          "expected_proposition": "Regenerated migration evidence should preserve deterministic status deltas and bind commands, exits, logs, and digests.",
+          "negative_control": "Reject a deleted migration record and reinjected legacy evidence.",
+          "remaining_work": "Separate clean-environment comparison and old-evidence replay negative controls are not shown."
+        },
+        "226.C4": {
+          "body_id": "C4",
+          "normalized_sha256": "25b209f4a5134016e56d02c922f07777bdbc7f5ae4d1e90116598daf7a718ddc",
+          "checks": [
+            "evd18_migration_ledger_release"
+          ],
+          "expected_proposition": "Migration completion should remain distinct from feature acceptance and block close or release on unverified required work.",
+          "negative_control": "Reject release readiness when required external evidence is unmet.",
+          "remaining_work": "No checked test verifies 18/18 reflection into #84/#50 or independent review of that migration."
+        }
+      }
+    }
+  }
+}

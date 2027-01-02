@@ -14,9 +14,41 @@ module TransactionMatrix
   DSN = "RAILS_FORMAL_POSTGRES_DSN"
   EXPECTED = {
     "success" => "committed", "failure" => "rolled_back",
-    "partial" => "partially_committed", "unknown" => "unknown", "retry" => "committed"
+    "partial" => "partially_committed", "unknown" => "unknown", "retry" => "committed",
+    "commit_failure" => "rolled_back", "after_commit_job_failure" => "committed"
   }.freeze
+  COMMIT_FAILURE_EFFECTS = %w[begin write_parent write_child commit_attempt rollback].freeze
+  AFTER_COMMIT_JOB_FAILURE_EFFECTS = %w[begin write_row commit_attempt after_commit job_dispatch_attempt job_failure].freeze
   module_function
+
+  def validate_commit_failure!(observation)
+    expected = {
+      "classification" => "rolled_back",
+      "failure_class" => "ActiveRecord::InvalidForeignKey",
+      "initial_rows" => { "parents" => [], "children" => [] },
+      "final_rows" => { "parents" => [], "children" => [] },
+      "effects" => COMMIT_FAILURE_EFFECTS
+    }
+    expected.each do |key, value|
+      raise ArgumentError, "commit_failure #{key} mismatch" unless observation[key].eql?(value)
+    end
+    true
+  end
+
+  def validate_after_commit_job_failure!(observation)
+    expected = {
+      "classification" => "committed",
+      "job_status" => "failed",
+      "failure_class" => "RuntimeError",
+      "initial_rows" => [],
+      "final_rows" => [[1, "committed"]],
+      "effects" => AFTER_COMMIT_JOB_FAILURE_EFFECTS
+    }
+    expected.each do |key, value|
+      raise ArgumentError, "after_commit_job_failure #{key} mismatch" unless observation[key].eql?(value)
+    end
+    true
+  end
 
   def with_cluster
     Dir.mktmpdir("transaction-matrix-") do |dir|
@@ -71,6 +103,8 @@ module TransactionMatrix
                row.dig("scenarios", "unknown", "committed_observed") == true
           raise "incomplete scenario evidence for #{name}"
         end
+        validate_commit_failure!(row.dig("scenarios", "commit_failure"))
+        validate_after_commit_job_failure!(row.dig("scenarios", "after_commit_job_failure"))
       end
       [name, row.slice("status", "classifications")]
     end

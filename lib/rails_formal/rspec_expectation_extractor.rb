@@ -2128,12 +2128,14 @@ module RailsFormal
                 site = caller_locations(1, 1).first
                 args_before = observer.serialize_args(args, kwargs)
                 before = observer.receiver_snapshot(self, fields)
+                read = observer.leave_read(self, args) if sym == :pluck && observer.respond_to?(:leave_read)
                 begin
                   ret = kwargs.empty? ? super(*args, &blk) : super(*args, **kwargs, &blk)
                   unless fields.empty?
                     transition = { "before" => before, "after" => observer.receiver_snapshot(self, fields) }
                   end
                   observer.record_target_call(args_before, ret, nil, site, transition, target_class: klass_name, target_method: sym.to_s)
+                  observer.current_target_calls.last["leave_read"] = read if read
                   ret
                 rescue Exception => e
                   observer.record_target_call(args_before, nil, "#{e.class}: #{e.message.lines.first.to_s.strip}", site,
@@ -2193,6 +2195,44 @@ module RailsFormal
 
         class << self
           attr_reader :records
+
+          def observe_leave_requests(targets, example)
+            enabled = targets.any? do |target|
+              target["method"] == "pluck" && %w[LeaveRequestRecord LeaveAuditRecord].include?(target["class"])
+            end
+            return example.run unless enabled && defined?(ActiveSupport::Notifications)
+
+            thread = Thread.current
+            thread[:rf166_leave_requests] = []
+            record = lambda do |*args|
+              next unless Thread.current == thread
+
+              payload = args.last
+              params = payload[:params]
+              thread[:rf166_leave_requests] << {
+                "method" => payload[:method], "path" => payload[:path], "status" => payload[:status],
+                "params" => params.slice("employee_id", "requested_days", "idempotency_key").to_h,
+                "after_expectations" => current_calls.size
+              }
+            end
+            ActiveSupport::Notifications.subscribed(record, "process_action.action_controller") { example.run }
+          end
+
+          def leave_read(model, args)
+            requests = Thread.current[:rf166_leave_requests]
+            return unless requests && !requests.empty? && defined?(ActiveRecord::Base) && model < ActiveRecord::Base
+
+            sql = case [model.name, args]
+                  when ["LeaveRequestRecord", %i[id employee_id request_key requested_days]]
+                    "SELECT id, employee_id, request_key, requested_days, approved_by_id FROM leave_requests ORDER BY id"
+                  when ["LeaveAuditRecord", %i[request_id event]]
+                    "SELECT id, request_id, event, actor_id, employee_id FROM leave_audit_logs ORDER BY id"
+                  else return
+                  end
+            rows = model.uncached { model.connection_pool.with_connection { |conn| conn.select_all(sql).to_a } }
+            { "rows" => rows, "request_index" => requests.length - 1,
+              "request" => requests.last, "expectation_ordinal" => current_calls.size + 1 }
+          end
 
           def reset!
             Thread.current[:isolated_expect_calls] = []
@@ -2366,6 +2406,9 @@ module RailsFormal
               "attempt" => 1,
               "iteration" => nil
             }
+            if (Thread.current[:rf166_generated_example] || Thread.current[:rf166_leave_requests]) && matcher.class.name == "RSpec::Matchers::BuiltIn::Eq"
+              record["expected_arg_serializable"], record["expected_arg"] = serialize_value(matcher.expected)
+            end
             current_calls << record
             record["iteration"] = current_calls.length
             record
@@ -2485,9 +2528,15 @@ module RailsFormal
           targets = [{ "class" => ENV["OBS_TARGET_CLASS"], "method" => ENV["OBS_TARGET_METHOD"] }] if targets.empty?
           IsolatedExpectationObserver.install_hooks!(targets)
           IsolatedExpectationObserver.reset!
+          Thread.current[:rf166_generated_example] = example.example_group.examples.count do |peer|
+            peer.metadata[:location] == example.metadata[:location]
+          end > 1
           begin
-            example.run
+            IsolatedExpectationObserver.observe_leave_requests(targets, example)
           ensure
+            Thread.current[:rf166_generated_example] = nil
+            requests = Thread.current[:rf166_leave_requests]
+            Thread.current[:rf166_leave_requests] = nil
             res = example.execution_result
             IsolatedExpectationObserver.append_example({
               "id" => example.id,
@@ -2501,6 +2550,8 @@ module RailsFormal
               "exception_class" => res.exception ? res.exception.class.name.to_s : nil,
               "exception" => res.exception ? "#{res.exception.class}: #{res.exception.message.lines.first.to_s.strip}" : nil,
               "calls" => IsolatedExpectationObserver.current_target_calls.dup,
+              "leave_requests" => requests,
+              "expectation_count" => IsolatedExpectationObserver.current_calls.length,
               "expectation_calls" => IsolatedExpectationObserver.current_calls.dup,
               "observation_complete" => true
             })
@@ -2544,6 +2595,36 @@ module RailsFormal
         "source_digest" => source_digest,
         "examples" => visitor.examples
       }
+    end
+
+    def generated_observations_complete?(results, observations)
+      return false unless (results + observations).all? do |row|
+        row.is_a?(Hash) && row["line_number"].is_a?(Integer) && row["line_number"].positive? &&
+          row["file_path"].is_a?(String) && !row["file_path"].empty?
+      end
+
+      ids = results.map { |row| row["id"] }
+      return false unless ids.size > 1 && ids.uniq.size == ids.size && ids.all? { |id| id.is_a?(String) && !id.empty? }
+      return false unless observations.size == ids.size
+
+      by_id = observations.to_h { |row| [row["id"], row] }
+      results.all? do |row|
+        obs = by_id[row["id"]]
+        next false unless obs && obs["observation_complete"] == true &&
+                          obs["line_number"] == row["line_number"] && obs["file_path"] == row["file_path"]
+
+        calls = obs["expectation_calls"]
+        calls.is_a?(Array) && calls.size == obs["expectation_count"] &&
+          calls.each_with_index.all? do |call, i|
+            next false unless call.is_a?(Hash) && call["iteration"] == i + 1 && %w[passed failed error].include?(call["outcome"])
+
+            site = call["call_site"]
+            site.is_a?(Hash) && site["file"].is_a?(String) && !site["file"].empty? &&
+              site["line"].is_a?(Integer) && site["line"].positive? &&
+              %w[to not_to to_not].include?(call["verb"]) &&
+              call["matcher_class"].is_a?(String) && !call["matcher_class"].empty?
+          end
+      end
     end
 
     def observe_isolated_rspec(spec_path:, target_class:, target_method:, target_targets: nil, repo_root:, receiver_state: false)
@@ -2600,6 +2681,10 @@ module RailsFormal
                                      end
 
         obs_examples = obs_json ? Array(obs_json["examples"]) : []
+        unless obs_examples.all? { |row| row.is_a?(Hash) }
+          observer_complete = false
+          obs_examples = []
+        end
         obs_by_id = obs_examples.to_h { |e| [e["id"], e] }
         obs_by_line = obs_examples.group_by { |e| e["line_number"] }
 
@@ -2607,9 +2692,24 @@ module RailsFormal
         # with our observer's per-example expectation and target-call traces.
         merged_examples =
           if rspec_json && rspec_json["examples"].is_a?(Array)
-            rspec_json["examples"].map do |re|
+            results = rspec_json["examples"]
+            result_ids = results.map { |row| row["id"] }
+            complete_ids = result_ids.uniq.size == results.size && obs_by_id.size == obs_examples.size &&
+                           results.size == rspec_json.dig("summary", "example_count") &&
+                           result_ids.size == obs_examples.size && result_ids.all? { |id| obs_by_id.key?(id) }
+            generated = results.group_by { |row| row["line_number"] }.filter_map do |line, rows|
+              observed = obs_by_line.fetch(line, [])
+              next if rows.size == 1 && observed.size <= 1
+
+              [line, complete_ids && generated_observations_complete?(rows, observed)]
+            end.to_h
+            results.map do |re|
               ln = re["line_number"]
-              obs_ex = obs_by_id[re["id"]] || (obs_by_line[ln] || []).first || {}
+              obs_ex = if generated.key?(ln)
+                         generated[ln] ? obs_by_id.fetch(re["id"]) : {}
+                       else
+                         obs_by_id[re["id"]] || (obs_by_line[ln] || []).first || {}
+                       end
               {
                 "id" => runtime_trace_example_id(re["id"]),
                 "description" => re["description"],
@@ -3261,10 +3361,26 @@ module RailsFormal
       expectations = []
       unmatched_total = 0
 
-      v.expectations.group_by { |exp| exp["example_id"] }.each do |_example_id, static_group|
+      groups = v.expectations.group_by { |exp| exp["example_id"] }.values
+      definitions = groups.group_by { |group| group.first["example_line"] }
+      groups.flat_map do |group|
+        line = group.first["example_line"]
+        candidates = runtime_by_line.fetch(line, [])
+        next [[group, nil]] unless definitions[line].one?
+        next [[group, candidates.first]] if candidates.size <= 1
+        next [[group, nil]] unless runtime["rspec_json_present"] && candidates.all? { |row| row["observation_complete"] == true }
+        next [[group, nil]] unless candidates.map { |row| row["id"] }.uniq.size == candidates.size
+
+        candidates.map do |row|
+          expanded = group.map do |exp|
+            exp.merge("example_id" => "#{exp['example_id']}@#{row['id']}",
+                      "expectation_id" => "#{exp['expectation_id']}@#{row['id']}")
+          end
+          [expanded, row]
+        end
+      end.each do |static_group, rt|
         example_line = static_group.first["example_line"]
-        candidates = runtime_by_line[example_line] || []
-        rt = candidates.length == 1 ? candidates.first : nil
+        generated = runtime_by_line.fetch(example_line, []).size > 1
         complete = runtime["observer_complete"] == true && !rt.nil? && rt["observation_complete"] == true
         rt_status =
           if rt && %w[passed failed pending].include?(rt["status"].to_s)
@@ -3278,6 +3394,11 @@ module RailsFormal
 
         static_group.each_with_index do |exp, idx|
           match = mapping[idx] || { "calls" => [], "status" => "unknown" }
+          if generated && match["status"] == "matched" &&
+             (static_group.count { |other| expectation_source_key(other) == expectation_source_key(exp) } != 1 ||
+              !match["calls"].all? { |call| runtime_call_matches_static_matcher?(call, exp) })
+            match = { "status" => "ambiguous", "calls" => [] }
+          end
           matched = match["status"] == "matched" && !match["calls"].empty?
           ambiguous = match["status"] == "ambiguous"
           calls = matched && !ambiguous ? match["calls"] : []
@@ -3339,7 +3460,11 @@ module RailsFormal
             unsupported_reason = rt&.dig("pending_message") || "example was #{exec_status} and not executed as active verification"
           end
 
+          expected_observed = matched && calls.all? do |call|
+            call["expected_arg_serializable"] == true && call.key?("expected_arg")
+          end
           expectations << exp.merge(
+            "runtime_expected_value_status" => expected_observed ? "observed" : "unknown",
             "runtime_example_id" => rt && rt["id"],
             "runtime_trace_digest" => runtime["trace_digest"],
             "observed_value" => observed_val,
@@ -3374,7 +3499,7 @@ module RailsFormal
       invalidate_changed_source_observations!(expectations) unless source_unchanged
       counts = {
         "total_expectations" => expectations.length,
-        "static_candidates" => expectations.length,
+        "static_candidates" => v.expectations.length,
         "runtime_confirmed" => expectations.count { |e| Array(e["runtime_evidence"]).any? },
         "success" => expectations.count { |e| e["execution_status"] == "passed" && e["extraction_status"] == "extracted" && !e["hypothesis_only"] },
         "extracted" => expectations.count { |e| e["extraction_status"] == "extracted" },
@@ -5002,7 +5127,7 @@ module RailsFormal
           "expectation_id" => "#{ex_id}:exp#{seq}",
           "sequence_index_in_example" => seq,
           "revision" => @revision,
-          "source_location" => { "file" => RSpecExpectationExtractor.source_reference(@spec_path), "line" => to_node.location.start_line },
+          "source_location" => { "file" => RSpecExpectationExtractor.source_reference(@spec_path), "line" => to_node.message_loc.start_line },
           "source_digest" => @source_digest,
           "setup" => setup.map(&:dup),
           "scenario_prefix" => Array(scenario_prefix).map(&:dup),

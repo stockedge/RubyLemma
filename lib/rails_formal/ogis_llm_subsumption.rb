@@ -11,6 +11,7 @@ require "timeout"
 require "tmpdir"
 require "uri"
 require_relative "gen_audit"
+require_relative "proof_module_compiler"
 
 module RailsFormal
   # W236: Zenn P1 + P2 - Provider-Abstracted LLM Candidate & General-Property
@@ -693,6 +694,9 @@ module RailsFormal
 
       result["certificate"] = certificate
       apply_certificate_status!(result, certificate)
+      if options[:demo_only] == true
+        result = mark_demo_only(result, suppress_scripted_approval: options[:suppress_scripted_approval] == true)
+      end
       sanitized = sanitize_value(result)
 
       unless created_tmp
@@ -710,6 +714,35 @@ module RailsFormal
 
     def run(spec, output_dir = nil, **options)
       analyze(spec, output_dir, **options)
+    end
+
+    def mark_demo_only(result, suppress_scripted_approval: false)
+      boundaries = result["honest_boundaries"].is_a?(Hash) ? result["honest_boundaries"] : {}
+      demo_fixture = {
+        "choice_source" => "scripted_demo_fixture",
+        "human_signed" => result["human_signed"] == true,
+        "normative_approved" => result["normative_approved"] == true
+      }
+      marked = result.merge(
+        "demo_only" => true,
+        "choice_source" => "scripted_demo_fixture",
+        "demo_fixture" => demo_fixture,
+        "honest_boundaries" => boundaries.merge(
+          "demo_only" => true,
+          "choice_source" => "scripted_demo_fixture"
+        )
+      )
+      return marked unless suppress_scripted_approval
+
+      marked.merge(
+        "human_signed" => false,
+        "normative_approved" => false,
+        "demo_fixture" => demo_fixture,
+        "honest_boundaries" => marked.fetch("honest_boundaries").merge(
+          "human_signed" => false,
+          "normative_approved" => false
+        )
+      )
     end
 
     def verify(spec, output_dir = nil, **options)
@@ -1333,7 +1366,7 @@ module RailsFormal
 
         command = [
           RbConfig.ruby,
-          "-S", "rspec",
+          Gem.bin_path("rspec-core", "rspec"),
           "--options", options_path,
           "--order", "defined",
           "--require", impl_path,
@@ -1614,18 +1647,9 @@ module RailsFormal
     end
 
     def with_lean_path(root: repo_root)
-      build_lib = File.join(root, ".lake", "build", "lib", "lean")
-      vendor_lib = File.join(root, "vendor", "ruby-lean", "ruby-lean", ".lake", "build", "lib", "lean")
-      old_lean_path = ENV["LEAN_PATH"]
-      entries = [build_lib, vendor_lib, lean_sysroot_libdir, old_lean_path]
-        .compact
-        .map(&:to_s)
-        .reject(&:empty?)
-        .uniq
-      ENV["LEAN_PATH"] = entries.join(File::PATH_SEPARATOR)
-      yield
-    ensure
-      ENV["LEAN_PATH"] = old_lean_path
+      RailsFormal::ProofModuleCompiler.with_lean_path(root: root, module_name: LEAN_MODULE) do |env, package_root|
+        yield(env, package_root)
+      end
     end
 
     def generate_certificate(scenario, result, dir)
@@ -1683,7 +1707,9 @@ module RailsFormal
         end
       end
 
-      result = with_lean_path { GenAudit.verify(dir, filename, source) }
+      result = with_lean_path do |env, package_root|
+        GenAudit.verify(dir, filename, source, env: env, chdir: package_root)
+      end
       result = result.merge("theorem_names" => Array(expected_theorems)) if expected_theorems
       sanitize_value(result)
     rescue StandardError => error

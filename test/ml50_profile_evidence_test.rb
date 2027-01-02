@@ -276,8 +276,23 @@ class ML50ProfileEvidenceTest < Minitest::Test
     assert_raises(RuntimeError) { ML50::ProfileEvidence.validate_domain!(report, 126) }
   end
 
+  def test_historical_path_edits_leave_stale_execution_log_digests
+    { 123 => "ml50-go-123-8ad05d9.json", 125 => "ml50-ruby-125-2b689fc.json" }.each do |number, file|
+      report = JSON.parse(File.binread(File.expand_path("../audit/#{file}", __dir__)))
+      ML50::ProfileEvidence.validate_domain!(report, number)
+      mismatches = report.fetch("criterion_bindings").fetch("conditions").flat_map do |condition|
+        condition.fetch("artifact_digests").filter_map do |key, stored|
+          digest = RailsFormal::ML50Evidence.canonical_contract_sha256({ "value" => report.fetch(key) })
+          key unless digest == stored
+        end
+      end
+      assert_equal ["log"], mismatches.uniq, file
+      assert_raises(Minitest::Assertion) { assert_condition_bindings(report, number) }
+    end
+  end
+
   def test_ruby_leave_typed_rejections_and_migration
-    report = JSON.parse(File.read(File.expand_path("../audit/ml50-ruby-125-2b689fc.json", __dir__)))
+    report = JSON.parse(File.read(File.expand_path("../audit/ml50-ruby-125-db0cd16e.json", __dir__)))
     ML50::ProfileEvidence.validate_domain!(report, 125)
     assert_condition_bindings(report, 125)
     assert_includes report.dig("criterion_bindings", "inputs"), "lib/ml50/ruby_leave_evidence.rb"
@@ -297,7 +312,7 @@ class ML50ProfileEvidenceTest < Minitest::Test
   end
 
   def test_go_fee_both_architectures
-    report = JSON.parse(File.read(File.expand_path("../audit/ml50-go-123-8ad05d9.json", __dir__)))
+    report = JSON.parse(File.read(File.expand_path("../audit/ml50-go-123-db0cd16e.json", __dir__)))
     ML50::ProfileEvidence.validate_domain!(report, 123)
     assert_condition_bindings(report, 123)
     assert_includes report.dig("criterion_bindings", "inputs"), "lib/ml50/go_fee_evidence.rb"

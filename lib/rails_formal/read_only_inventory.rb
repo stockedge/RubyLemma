@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative "checkout_git"
 require "digest"
 require "json"
 require "open3"
@@ -160,7 +161,7 @@ module RailsFormal
       name = File.basename(root) if name.empty?
       git_version = tool_version("git", "--version")
       stdout, _stderr, status = Open3.capture3(
-        { "GIT_OPTIONAL_LOCKS" => "0" },
+        CheckoutGit::ENVIRONMENT,
         "git", "--no-optional-locks", "-C", root, "rev-parse", "--is-inside-work-tree"
       )
       git_repo = status.success? && stdout.strip == "true"
@@ -175,7 +176,7 @@ module RailsFormal
       end
 
       head_out, _head_err, head_status = Open3.capture3(
-        { "GIT_OPTIONAL_LOCKS" => "0" },
+        CheckoutGit::ENVIRONMENT,
         "git", "--no-optional-locks", "-C", root, "rev-parse", "--verify", "HEAD"
       )
       commit = head_status.success? ? head_out.strip : nil
@@ -184,7 +185,7 @@ module RailsFormal
       unless blank?(revision)
         requested = revision.to_s.strip
         resolved, _res_err, res_status = Open3.capture3(
-          { "GIT_OPTIONAL_LOCKS" => "0" },
+          CheckoutGit::ENVIRONMENT,
           "git", "--no-optional-locks", "-C", root, "rev-parse", "--verify", "#{requested}^{commit}"
         )
         unless commit && res_status.success? && resolved.strip == commit
@@ -194,12 +195,12 @@ module RailsFormal
       end
 
       prefix_out, _prefix_err, prefix_status = Open3.capture3(
-        { "GIT_OPTIONAL_LOCKS" => "0" },
+        CheckoutGit::ENVIRONMENT,
         "git", "--no-optional-locks", "-C", root, "rev-parse", "--show-prefix"
       )
       prefix = prefix_status.success? ? prefix_out.strip.tr("\\", "/") : ""
       status_out, status_err, status_status = Open3.capture3(
-        { "GIT_OPTIONAL_LOCKS" => "0" },
+        CheckoutGit::ENVIRONMENT,
         "git", "--no-optional-locks", "-C", root, "status", "--porcelain=v1", "-z",
         "--untracked-files=all", "--", "."
       )

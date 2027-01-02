@@ -70,12 +70,15 @@ Dir.mktmpdir("ml50-fee-abi-") do |dir|
       end
     end
     abort "uint32 maximum must be rejected" unless invoke.call(0xFFFFFFFF) == [1, 0xA5A5A5A5]
-    null_status = function.call(0, Fiddle::Pointer.new(0))
+    null_statuses = [0, 751, 0xFFFFFFFF].map do |amount|
+      [amount, function.call(amount, Fiddle::Pointer.new(0))]
+    end
   ensure
     handle.close
   end
 
-  abort "NULL must return null error" unless null_status == 2
+  bad_null = null_statuses.find { |_amount, status| !status.eql?(2) }
+  abort "NULL must return null error at amount=#{bad_null.first}" if bad_null
 
   puts JSON.generate(
     status: "compared",
@@ -94,6 +97,7 @@ Dir.mktmpdir("ml50-fee-abi-") do |dir|
     ruby_contract: "#95", native_contract: "#191 W191.1",
     ruby_oracle_pairs: actual.length, common_domain_pairs: actual.length - boundary.length,
     incompatible_751: boundary,
-    null_pointer_status: null_status
+    null_pointer_status: null_statuses.first.last,
+    null_pointer_statuses: null_statuses
   )
 end

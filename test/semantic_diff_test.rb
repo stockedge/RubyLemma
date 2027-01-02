@@ -48,7 +48,36 @@ class SemanticDiffTest < Minitest::Test
     assert_equal "incomplete", report.fetch("status")
     assert_equal 1, report.fetch("evaluation_error_count")
     assert_equal "evaluation_error", report.fetch("failure_class")
+    assert_equal({ "domain_empty" => false, "both_sides_evaluated" => 0, "one_side_error" => 0,
+                   "both_sides_error" => 1, "uninspected" => 0 }, report.fetch("row_evaluation_counts"))
     refute report.fetch("complete")
+  end
+
+  def test_expression_single_side_error_is_counted_and_blocks_equivalence
+    report = D.expressions(old_source: "x > 0", new_source: "x == \"not_int\"", domains: { "x" => ["not_int", 0] })
+
+    assert_equal "incomparable", report.fetch("status"), report.inspect
+    assert_equal "partial_evaluation_error", report.fetch("failure_class")
+    assert_equal 1, report.fetch("evaluation_error_count")
+    assert_equal({ "domain_empty" => false, "both_sides_evaluated" => 1, "one_side_error" => 1,
+                   "both_sides_error" => 0, "uninspected" => 0 }, report.fetch("row_evaluation_counts"))
+    assert_equal "evaluation_error", report.fetch("witnesses").first.fetch("change")
+    refute report.fetch("complete")
+  end
+
+  def test_expression_numeric_set_and_type_mismatch_differences_are_typed
+    numeric = D.expressions(old_source: "x", new_source: "1", domains: { "x" => [2] })
+    assert_equal "differences_found", numeric.fetch("status")
+    assert_equal 1, numeric.dig("change_counts", "value_changed")
+
+    set = D.expressions(old_source: "x", new_source: "Set(1, 2)", domains: { "x" => [Set.new([1])] })
+    assert_equal "differences_found", set.fetch("status")
+    assert_equal 1, set.dig("change_counts", "set_changed")
+
+    mismatch = D.expressions(old_source: "x == 1", new_source: "x", domains: { "x" => [1] })
+    assert_equal "incomparable", mismatch.fetch("status")
+    assert_equal 1, mismatch.dig("change_counts", "type_mismatch")
+    refute mismatch.fetch("complete")
   end
 
   def test_empty_expression_domain_is_incomplete
@@ -72,6 +101,25 @@ class SemanticDiffTest < Minitest::Test
     report = D.models(old_model, new_model)
     assert_equal "structure_changed", report.fetch("status")
     assert_equal ["pending"], report.dig("states", "added")
+  end
+
+  def test_transition_only_change_is_structural
+    old_model = { "states" => %w[pending approved rejected],
+                  "transitions" => [{ "id" => "approve", "from" => "pending", "to" => "approved" }],
+                  "invariants" => [{ "id" => "valid_state", "description" => "state is declared" }] }
+    new_model = { "states" => %w[pending approved rejected],
+                  "transitions" => [{ "id" => "approve", "from" => "pending", "to" => "rejected" }],
+                  "invariants" => [{ "id" => "valid_state", "description" => "state is declared" }] }
+
+    report = D.models(old_model, new_model)
+
+    assert_equal "structure_changed", report.fetch("status"), report.inspect
+    assert_equal true, report.dig("scope", "structural_change")
+    assert_equal 1, report.dig("transitions", "added").length
+    assert_equal 1, report.dig("transitions", "removed").length
+    assert_empty report.dig("states", "added")
+    assert_empty report.dig("states", "removed")
+    assert_empty report.dig("invariants", "changed")
   end
 
   def test_model_diff_reports_added_removed_and_changed_rows

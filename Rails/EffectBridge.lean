@@ -1128,9 +1128,9 @@ The repository manifest separately lists transitions outside the workflow. -/
 def reviewedCreateBinding : WorkflowBinding where
   generatedAstModule := "Rails.ImportedLeaveSqlEffects"
   generatedAstSha256 := "58f2a382acf8d6e5445aaa12ceafe0a9a4c0dd10e6c6430967683054d2376ac6"
-  controllerAstSha256 := "bf4a64824bdc0eec01bcc0d7585646c7d01d9b455c084feffddd9a68c609d18c"
+  controllerAstSha256 := "aa2c327c465063ed10eaab2b1a14413cdbebab885cc943cc875d45a5af22a2d2"
   abstractionMap := "Rails.LeaveApprovalRefinement.relates"
-  implementationSha256 := "10e37f537cbd3ae1f1c7c6b2a73800e7d2322a91cff161b2cb2d8541d5f3ee75"
+  implementationSha256 := "63104f911103cbe0c437b6e0582e5b270151804c70dabe979a148bc7224e66e8"
   contractSha256 := "657e644f736fa658d5d7129d487bb6ed97a828ad3c709f4d5fe3c87b159e9c89"
   unsupportedTransitions := []
   lostInformation := ["row identity and audit primary keys", "HTTP headers and rendering",

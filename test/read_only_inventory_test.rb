@@ -49,6 +49,53 @@ class ReadOnlyInventoryTest < Minitest::Test
     path
   end
 
+  def test_checkout_identity_ignores_foreign_git_environment
+    with_checkout do |root|
+      with_checkout do |other|
+        [root, other].each_with_index do |dir, index|
+          write(dir, "policy.rb", "true")
+          git(dir, "add", "policy.rb")
+          git(dir, "commit", "-m", "policy #{index}")
+        end
+        head = git(root, "rev-parse", "HEAD")
+        foreign = git(other, "rev-parse", "HEAD")
+        refute_equal head, foreign
+        write(root, "extra.rb", "false")
+        env = { "GIT_DIR" => File.join(other, ".git"), "GIT_WORK_TREE" => other,
+                "GIT_INDEX_FILE" => File.join(other, ".git/index") }
+        code = <<~'RUBY'
+          require_relative "lib/rails_formal/read_only_inventory"
+          require_relative "lib/rails_formal/leave_replay"
+          root = ARGV.fetch(0)
+          state = RailsFormal::ReadOnlyInventory.repository_state(root)
+          revision = RailsFormal::LeaveReplay.source_revision(File.join(root, "policy.rb"), "true")
+          puts JSON.generate([state["commit"], state["dirty"], revision])
+        RUBY
+        out, err, status = Open3.capture3(env, RbConfig.ruby, "-e", code, root, chdir: ROOT)
+        assert status.success?, err
+        assert_equal [head, true, head], JSON.parse(out)
+      end
+    end
+  end
+
+  def test_replaced_blob_does_not_identify_modified_bytes_as_committed
+    require_relative "../lib/rails_formal/leave_replay"
+    with_checkout do |root|
+      file = write(root, "policy.rb", "true")
+      git(root, "add", "policy.rb")
+      git(root, "commit", "-m", "original")
+      head = git(root, "rev-parse", "HEAD")
+      original = git(root, "rev-parse", "HEAD:policy.rb")
+      write(root, "policy.rb", "false")
+      replacement = git(root, "hash-object", "-w", "policy.rb")
+      git(root, "replace", original, replacement)
+      assert_equal "false", git(root, "cat-file", "blob", "HEAD:policy.rb")
+      assert_equal "unknown", RailsFormal::LeaveReplay.source_revision(file, File.binread(file))
+      write(root, "policy.rb", "true")
+      assert_equal head, RailsFormal::LeaveReplay.source_revision(file, File.binread(file))
+    end
+  end
+
   def populate(dir)
     write(dir, "Gemfile", "source \"https://rubygems.org\"\ngem \"rails\"\n")
     write(dir, "Gemfile.lock", <<~LOCK)

@@ -1,0 +1,392 @@
+{
+  "kind": "contract_proposals",
+  "repository_id": "R_kgDOWFSSGA",
+  "close_allowed": false,
+  "commands": {
+    "issue37_37_s1_seed301": "ruby test/assurance_sync_test.rb --seed 301",
+    "issue37_37_u1_seed302": "ruby test/gap_37_model_check_soundness_test.rb --seed 302",
+    "issue37_37_u2_seed303": "ruby test/assurance_sync_test.rb --seed 303",
+    "issue37_37_rf_37_c1_seed304": "ruby test/gap_37_model_check_soundness_test.rb --seed 304",
+    "issue37_37_gap_37_1_seed305": "ruby test/gap_37_model_check_soundness_test.rb --seed 305",
+    "issue37_37_gap_37_2_seed306": "ruby test/gap_37_model_check_soundness_test.rb --seed 306",
+    "issue37_37_e18_37_1_seed307": "ruby test/gap_37_model_check_soundness_test.rb --seed 307",
+    "issue39_39_g5_seed308": "ruby test/assurance_sync_test.rb --seed 308",
+    "issue39_39_u1_seed309": "ruby test/spec_views_test.rb --seed 309",
+    "issue39_39_u2_seed310": "ruby test/assurance_sync_test.rb --seed 310",
+    "issue39_39_rf_39_c1_seed311": "ruby test/spec_views_test.rb --seed 311",
+    "issue40_40_g2_seed312": "ruby test/assurance_sync_test.rb --seed 312",
+    "issue40_40_u1_seed313": "ruby test/semantic_diff_test.rb --seed 313",
+    "issue40_40_u2_seed314": "ruby test/assurance_sync_test.rb --seed 314",
+    "issue40_40_rf_40_c1_seed315": "ruby test/semantic_diff_test.rb --seed 315",
+    "issue41_41_g5_seed316": "ruby test/assurance_sync_test.rb --seed 316",
+    "issue41_41_u1_seed317": "ruby test/spec_views_test.rb --seed 317",
+    "issue41_41_u2_seed318": "ruby test/assurance_sync_test.rb --seed 318",
+    "issue41_41_rf_41_c1_seed319": "ruby test/spec_views_test.rb --seed 319",
+    "issue43_43_u1_seed320": "ruby test/gap_43_five_arm_study_test.rb --seed 320",
+    "issue43_43_u2_seed321": "ruby test/assurance_sync_test.rb --seed 321",
+    "issue43_43_rf_43_c1_seed322": "ruby test/gap_43_five_arm_study_test.rb --seed 322",
+    "issue43_43_gap_43_1_seed323": "ruby test/gap_43_five_arm_study_test.rb --seed 323",
+    "issue43_43_gap_43_2_seed324": "ruby test/gap_43_five_arm_study_test.rb --seed 324",
+    "issue43_43_e18_43_1_seed325": "ruby test/gap_43_five_arm_study_test.rb --seed 325",
+    "issue44_44_u1_seed326": "ruby test/assurance_contract_test.rb --seed 326",
+    "issue44_44_u2_seed327": "ruby test/assurance_sync_test.rb --seed 327",
+    "issue44_44_rf_44_c1_seed328": "ruby test/assurance_contract_test.rb --seed 328",
+    "issue46_46_u1_seed329": "ruby test/assurance_contract_test.rb --seed 329",
+    "issue46_46_u2_seed330": "ruby test/assurance_sync_test.rb --seed 330",
+    "issue46_46_rf_46_c1_seed331": "ruby test/assurance_contract_test.rb --seed 331"
+  },
+  "issues": {
+    "37": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmeUg@2026-12-16T04:13:35Z",
+      "body_sha256": "22a1c30ef911e65343b8822cb45489dbd4e8f0cb7bebfd1eebfb343b02e0e307",
+      "criteria": {
+        "37.S1": {
+          "body_id": "S1",
+          "normalized_sha256": "e7a90a3fc3780c80846c6fd9d195848379bd4aca8c6e6e74f3fcf4dee3e65af1",
+          "checks": [
+            "issue37_37_s1_seed301"
+          ],
+          "expected_proposition": "The offline synchronization checker detects that issue 37 has a newly required S1 identity and cannot infer close eligibility from the older catalog.",
+          "negative_control": "Remove 37.S1 from the candidate requirement set or reuse an older revision while leaving the source body changed; synchronization must report the missing or stale condition.",
+          "remaining_work": "The test uses local snapshots and cannot establish a fresh GitHub fetch, hosted CI success, or independent review; #84 close authorization remains GitHub-only and excluded."
+        },
+        "37.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "ae7ed7a1607fc20c0b6829cb07f3891ae1e18a6bd971f53205a5cad80a33a568",
+          "checks": [
+            "issue37_37_u1_seed302"
+          ],
+          "expected_proposition": "Finite model checking distinguishes sound reduction results, real versus spurious counterexamples, fairness cases, and an undetermined search outcome in the modeled domain.",
+          "negative_control": "Supply an unsound reduction that drops a reachable violation or label an incomplete/undetermined search as exhaustive; the focused model-check regressions must reject that claim.",
+          "remaining_work": "This is a bounded Ruby model suite, not integration with #172 fault traces or #177 symbolic execution/CEGAR; cross-system artifact promotion, unbounded behavior, and upstream D-gate remain unverified."
+        },
+        "37.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "issue37_37_u2_seed303"
+          ],
+          "expected_proposition": "Offline assurance synchronization reports missing upper-level condition bindings and does not grant close eligibility from a partial local requirement record.",
+          "negative_control": "Remove a required condition or retain a stale issue revision while claiming the upper gate is complete; synchronization must report a blocker.",
+          "remaining_work": "This test checks synchronization behavior only; #161 D-gate proof adequacy, complete TCB accounting, live #84 synchronization, and cross-language guarantees remain unverified."
+        },
+        "37.RF.37.C1": {
+          "body_id": "RF.37.C1",
+          "normalized_sha256": "e3de8350c885074257c9cd3134420068320031a953dac8ac68a43bf0ac9df9b3",
+          "checks": [
+            "issue37_37_rf_37_c1_seed304"
+          ],
+          "expected_proposition": "For the included finite models, reduction regressions preserve reachable states and violations and reject an unsound independence declaration.",
+          "negative_control": "Declare noncommuting updates independent and assert the reduced search remains complete; the model-check regression must expose the missed state or violation.",
+          "remaining_work": "This substitutes the local finite model-check regression for a slow real Rails replay; RF37 command/replay receipts, signed #84/#95 evidence, hosted execution, and full runtime scope remain unverified."
+        },
+        "37.GAP.37.1": {
+          "body_id": "GAP.37.1",
+          "normalized_sha256": "f5e8b5d1e49924966430b3bfda25d5973b77da87f84c92c2947cb33b80118a07",
+          "checks": [
+            "issue37_37_gap_37_1_seed305"
+          ],
+          "expected_proposition": "For the included finite model, sound symmetry and partial-order reductions preserve the reachable set and violations, while an unsound independence declaration is rejected.",
+          "negative_control": "Declare noncommuting concurrent updates independent and demonstrate that reduction hides a reachable violation; the test must detect the lost state or reject the reduction.",
+          "remaining_work": "Only the encoded finite models and checked reductions are covered; no unbounded preservation, Rails-wide model completeness, or liveness result follows."
+        },
+        "37.GAP.37.2": {
+          "body_id": "GAP.37.2",
+          "normalized_sha256": "491642881dd1590bee4ab4c54ed2414685342905972c5557fccfb9213d20cd90",
+          "checks": [
+            "issue37_37_gap_37_2_seed306"
+          ],
+          "expected_proposition": "The finite regression classifies real, spurious, and undetermined counterexamples and keeps fairness-sensitive outcomes distinct.",
+          "negative_control": "Change initial-state coverage, reverse an action order, or use an unfair schedule and report the result as an equivalent complete exploration; the suite must expose the distinction.",
+          "remaining_work": "The existing tests do not connect #19/#32 evidence or replay every abstract counterexample against Rails; finite outcomes do not establish unbounded preservation or liveness."
+        },
+        "37.E18.37.1": {
+          "body_id": "E18.37.1",
+          "normalized_sha256": "65f35e3f629a96ff454c265c6a8d18331b3e93712facd367e12467aecf06075b",
+          "checks": [
+            "issue37_37_e18_37_1_seed307"
+          ],
+          "expected_proposition": "The focused model-check suite reports behavior for the current checkout code and does not equate historical evidence with validation of a different source revision.",
+          "negative_control": "Change the implementation digest while reusing a historical passing result and claim that it validates the current source; revision-bound evidence must be treated as stale.",
+          "remaining_work": "The selected test does not independently reproduce the historical 1e1b32a digest or certify the cited e5cad6a artifact; exact historical/current SHA comparison remains unperformed."
+        }
+      }
+    },
+    "39": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmkHw@2026-12-14T15:11:56Z",
+      "body_sha256": "00783566cc72118fe967daa3dacfdd8d7960d53e6a6b24640ba7c8a02d1295c0",
+      "criteria": {
+        "39.G5": {
+          "body_id": "G5",
+          "normalized_sha256": "c913b5be57ff7291ef7311c55b7d0dc6338364bfc3c9b058dbbe2404ab6f6451",
+          "checks": [
+            "issue39_39_g5_seed308"
+          ],
+          "expected_proposition": "The offline sync logic requires the current catalog to include newly parsed conditions and refuses close eligibility when condition identity, revision, or state is stale.",
+          "negative_control": "Keep only the old four catalog conditions after adding a new body condition, or use a stale issue revision; synchronization must report a blocker.",
+          "remaining_work": "The local snapshot suite cannot establish fresh GitHub state, valid live attestation, hosted CI, or independent review; all are excluded from local coverage."
+        },
+        "39.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "4c6650390b818227aa0962f1e6115905f7c0ed7a6114398dea35e21596dc0dca",
+          "checks": [
+            "issue39_39_u1_seed309"
+          ],
+          "expected_proposition": "Specification view tests derive permission rows, state transitions, and rule links from local model inputs and expose unverified requirements rather than asserting them as facts.",
+          "negative_control": "Provide an unparsable model, missing evidence file, or unbound verification link and assert that the view fails closed or labels it unverified.",
+          "remaining_work": "The local fixtures do not cover versioned cross-language/service/DB/FFI schemas or #190/#161 integration; inferred versus approved content is checked only in the tested local paths."
+        },
+        "39.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "issue39_39_u2_seed310"
+          ],
+          "expected_proposition": "Offline assurance synchronization refuses close eligibility when current required conditions or dependency records are missing.",
+          "negative_control": "Keep an older condition catalog after new required IDs appear and claim complete upper-level coverage; the gate must block eligibility.",
+          "remaining_work": "This local snapshot test does not establish #161 D-gate coverage, live GitHub freshness, hosted CI, or upper-level completeness."
+        },
+        "39.RF.39.C1": {
+          "body_id": "RF.39.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "issue39_39_rf_39_c1_seed311"
+          ],
+          "expected_proposition": "The spec-view regressions verify that source/test/proof links are explicit and missing or unbound evidence is not presented as verified.",
+          "negative_control": "Point a rule at a missing test or unbound evidence record and claim verified provenance; the view must disclose the missing binding.",
+          "remaining_work": "The tests do not create #84/#95 execution records, signed attestations, digests for a reviewed PR, or a complete cross-issue evidence chain."
+        }
+      }
+    },
+    "40": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmmqw@2026-12-14T15:11:58Z",
+      "body_sha256": "540c7ec10a3dca340de279c91a7260ed055fcbe3b13946984c3191a754e27c80",
+      "criteria": {
+        "40.G2": {
+          "body_id": "G2",
+          "normalized_sha256": "91682aeb11c6f6aef75367b3663f7e8e1b9f68ab1df68918e1ace7b1d9fc404a",
+          "checks": [
+            "issue40_40_g2_seed312"
+          ],
+          "expected_proposition": "Offline synchronization keeps issue 40 ineligible while required conditions or local evidence are incomplete and does not grant close permission from a partial record.",
+          "negative_control": "Mark an issue resolved while a required condition is not complete or the snapshot is stale; the gate must block eligibility.",
+          "remaining_work": "This local test cannot prove clean hosted execution or billing-independent CI success and does not invoke GitHub; those close-gate requirements remain excluded."
+        },
+        "40.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "dbcbcaf63c3390e0c6d0c099169ce45f29587b94968c7fbcc394654be9744225",
+          "checks": [
+            "issue40_40_u1_seed313"
+          ],
+          "expected_proposition": "Semantic-diff tests distinguish equivalent, inequivalent, and incomparable expressions over the declared finite domain and reject malformed or unsupported comparisons.",
+          "negative_control": "Change an expression so an observable result differs, or use an unsupported construct and label the comparison equivalent; the checker must find a witness or return a non-success classification.",
+          "remaining_work": "The selected test is local and domain-bounded; it does not integrate #183/#195 runtime-version semantics or establish exception/effect/DB equivalence outside its modeled observations."
+        },
+        "40.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "issue40_40_u2_seed314"
+          ],
+          "expected_proposition": "Offline assurance synchronization blocks a partial requirement set instead of treating local issue evidence as complete upper-level coverage.",
+          "negative_control": "Leave a required condition absent while marking the issue resolved; synchronization must report the missing requirement.",
+          "remaining_work": "No #161 D-gate, live #84 state, or runtime/FFI scope is verified by this sync test."
+        },
+        "40.RF.40.C1": {
+          "body_id": "RF.40.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "issue40_40_rf_40_c1_seed315"
+          ],
+          "expected_proposition": "The local semantic-diff checks produce concrete finite witnesses for modeled differences and preserve an explicit non-success result for incomparable cases.",
+          "negative_control": "Use an empty or insufficient domain to claim general equivalence when the tool cannot establish it; the report must not mark that as a verified universal result.",
+          "remaining_work": "The suite does not supply the requested per-condition run manifest, independent review, hosted CI, or complete #84/#95 evidence binding."
+        }
+      }
+    },
+    "41": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmpHA@2026-12-14T15:12:01Z",
+      "body_sha256": "a519f8068e92ce5cc3a6d201f041cf11f2c4ffd67ddc71019e0b7e8caa9826e4",
+      "criteria": {
+        "41.G5": {
+          "body_id": "G5",
+          "normalized_sha256": "c913b5be57ff7291ef7311c55b7d0dc6338364bfc3c9b058dbbe2404ab6f6451",
+          "checks": [
+            "issue41_41_g5_seed316"
+          ],
+          "expected_proposition": "The sync checker detects condition-set, revision, and state drift and withholds close eligibility when the required local records are incomplete.",
+          "negative_control": "Delete a newly required condition from the catalog or change the issue revision without refreshing the snapshot; sync must fail with a specific blocker.",
+          "remaining_work": "No fresh GitHub read, attestation verification for this proposal, hosted CI, or independent reviewer decision occurs locally."
+        },
+        "41.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "8da9ed23a886d8dc2a1c30f080d011d18611f8096d440ea5637acc50043e514f",
+          "checks": [
+            "issue41_41_u1_seed317"
+          ],
+          "expected_proposition": "Provenance graph tests retain explicit typed links and distinguish stale evidence, cycles, and unresolved contradictions in the modeled local graph.",
+          "negative_control": "Reuse a local identifier across node kinds, introduce a conflicting duplicate or point to a stale/unverified artifact and claim verified support; graph checks must expose or reject it.",
+          "remaining_work": "This suite does not provide transitive multilingual/native/service TCB evidence or verify #179/#181 signed artifacts; those upper guarantees remain outside scope."
+        },
+        "41.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "issue41_41_u2_seed318"
+          ],
+          "expected_proposition": "Offline synchronization reports condition and revision drift and withholds eligibility while required evidence bindings are incomplete.",
+          "negative_control": "Delete a newly required condition or change the issue revision without refreshing the snapshot; sync must fail.",
+          "remaining_work": "The selected regression does not verify #161 D-gate artifact/proof semantics, complete TCB, live GitHub freshness, or cross-language guarantees."
+        },
+        "41.RF.41.C1": {
+          "body_id": "RF.41.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "issue41_41_rf_41_c1_seed319"
+          ],
+          "expected_proposition": "Local graph checks report missing, stale, cyclic, or contradictory provenance links instead of representing them as verified support.",
+          "negative_control": "Provide an unrelated but well-formed file hash as evidence for a rule and claim semantic support; the graph must not infer that the hash proves the proposition.",
+          "remaining_work": "This test does not create a reviewed #84/#95 evidence record, bind all relevant digests, or provide independent semantic review."
+        }
+      }
+    },
+    "43": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmucQ@2026-12-16T04:14:07Z",
+      "body_sha256": "887324c96591cfc2872c1d90d086ef7becbbfea6fbf3772e0979f3e9b3fce852",
+      "criteria": {
+        "43.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "05e28435f7a97ad5f7681ee90371a1dde965b39f5fb0ac19b5b9683921e09682",
+          "checks": [
+            "issue43_43_u1_seed320"
+          ],
+          "expected_proposition": "The local study gate keeps human comprehension unmeasured when no executed participant study is present, regardless of synthetic data or fixture success.",
+          "negative_control": "Supply AI-only or synthetic five-arm results with zero participants and assert human improvement; the gate must retain a not-run/unmeasured status.",
+          "remaining_work": "No independent benchmark participants or #185 results are present; no human/AI effectiveness, change-success, or token-cost conclusion is locally supported."
+        },
+        "43.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "issue43_43_u2_seed321"
+          ],
+          "expected_proposition": "Offline synchronization does not infer upper-level completion from a partial local requirement record.",
+          "negative_control": "Leave the U2 condition or another required issue condition absent and claim close eligibility; synchronization must reject it.",
+          "remaining_work": "This is requirement bookkeeping only and supplies no participant evidence, #161 D-gate result, or live #84 synchronization."
+        },
+        "43.RF.43.C1": {
+          "body_id": "RF.43.C1",
+          "normalized_sha256": "7216988621fe2d4f3eb27f1eb3c40a312c3901ca505fb7367a5b7fb939ce3db3",
+          "checks": [
+            "issue43_43_rf_43_c1_seed322"
+          ],
+          "expected_proposition": "Study protocol tests report the planned comparison and retain an unverified/not-run state until real human-study evidence exists.",
+          "negative_control": "Mark a protocol-only run or synthetic outcomes as completed human evidence; the study gate must reject the completion claim.",
+          "remaining_work": "Protocol and synthetic-input regressions do not satisfy the requested empirical evaluation, independent review, or #84/#95 evidence binding."
+        },
+        "43.GAP.43.1": {
+          "body_id": "GAP.43.1",
+          "normalized_sha256": "b4a648ce5a461a231467b84a8532fc61fc66267a77da361e67e61f708ad2d65b",
+          "checks": [
+            "issue43_43_gap_43_1_seed323"
+          ],
+          "expected_proposition": "The five-arm study protocol represents the specified comparison arms and exposes the planned primary comparison and evaluation controls.",
+          "negative_control": "Omit an arm or alter the preregistered comparison controls while claiming a valid five-arm protocol; validation must reject the malformed setup.",
+          "remaining_work": "Tests validate protocol and synthetic fixtures only; they do not establish recruitment, sample-size adequacy, randomization, model execution, or measured outcomes."
+        },
+        "43.GAP.43.2": {
+          "body_id": "GAP.43.2",
+          "normalized_sha256": "e443b34b431987f5c04986495bed5b40a6eabcf5858d66dfd985cf91657e48bd",
+          "checks": [
+            "issue43_43_gap_43_2_seed324"
+          ],
+          "expected_proposition": "The study gate separates unrun human evaluation from completed results and requires controlled, attributable study records before reporting measured effects.",
+          "negative_control": "Use AI-only trials, zero participants, or synthetic scores to report human accuracy/time improvement; the gate must classify the outcome as unmeasured.",
+          "remaining_work": "There are no independent participant results or confidence intervals in this checkout; all human-effect measurements and #50 target assessment remain not run."
+        },
+        "43.E18.43.1": {
+          "body_id": "E18.43.1",
+          "normalized_sha256": "8530faa356788db04078461189ead1081db5f9609428108982d5d5853b4b08cc",
+          "checks": [
+            "issue43_43_e18_43_1_seed325"
+          ],
+          "expected_proposition": "When human_study.status is not_run and participant count is zero, the report remains unmeasured even if tests pass and synthetic group values exist.",
+          "negative_control": "Set human study status to completed with zero real participants and synthetic group values; the evidence gate must continue to reject a measured-human-effect claim.",
+          "remaining_work": "This regression checks the not-run boundary only; it does not validate later anonymous participant data, allocation, exclusions, or third-party recomputation."
+        }
+      }
+    },
+    "44": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmxIQ@2026-12-14T15:13:05Z",
+      "body_sha256": "26b46a8919af0738fd1087bd4a23f28755298ff14b43f79ea182540f93b9a1c5",
+      "criteria": {
+        "44.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "2e7b29f2e5cf00fb98685a49895ecefefdf962ac361a05f7cb5f31cde6350f6f",
+          "checks": [
+            "issue44_44_u1_seed326"
+          ],
+          "expected_proposition": "Assurance contract checks reject unrelated or unauthenticated evidence bindings rather than accepting a proof claim from a matching status string alone.",
+          "negative_control": "Bind an unrelated artifact or omit its trusted attestation while claiming the target guarantee is verified; validation must reject the evidence.",
+          "remaining_work": "This is an authenticity/relevance boundary check, not a complete proof-composition or runtime/FFI proof of the #165/#178/#179 assumptions."
+        },
+        "44.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "issue44_44_u2_seed327"
+          ],
+          "expected_proposition": "Offline synchronization blocks incomplete condition sets and does not infer the #161 upper guarantee from a partial local ledger.",
+          "negative_control": "Remove a required condition while retaining a resolved label; synchronization must withhold close eligibility.",
+          "remaining_work": "The test does not validate proof-composition semantics or a live #84 snapshot; upper-level completeness remains unverified."
+        },
+        "44.RF.44.C1": {
+          "body_id": "RF.44.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "issue44_44_rf_44_c1_seed328"
+          ],
+          "expected_proposition": "Assurance contract regressions reject missing authentication and mismatched evidence bindings for a local criterion.",
+          "negative_control": "Change the evidence input or remove its trusted attestation but leave its result as passed; validation must reject the claim.",
+          "remaining_work": "This does not create condition-bound run evidence for the requested issue, establish runtime assumptions, or satisfy #84/#95 review."
+        }
+      }
+    },
+    "46": {
+      "revision": "I_kwDOWFSSGM8AAAABmZm22g@2026-12-14T15:13:09Z",
+      "body_sha256": "d0f2448eb261961c5fcaa1089eac0075126a423b4e89ebdddf97246799fb2a59",
+      "criteria": {
+        "46.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "fe192ae834e2641e7a5209cbc34d3262dc35dda535efe88053ae73bc6e462b5a",
+          "checks": [
+            "issue46_46_u1_seed329"
+          ],
+          "expected_proposition": "Assurance contract checks reject unsupported or unauthenticated evidence and require trusted execution bindings before a local criterion can be treated as verified.",
+          "negative_control": "Use a hand-authored success record, unsigned attestation, or unrelated test artifact and claim authenticated completion; validation must reject it.",
+          "remaining_work": "This checks local assurance evidence authenticity only; it does not exercise an autonomous work DAG, concurrent agent resumption, permission isolation, or #181/#182 integration."
+        },
+        "46.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "issue46_46_u2_seed330"
+          ],
+          "expected_proposition": "Offline synchronization withholds eligibility when required upper-level conditions are absent from the local requirement record.",
+          "negative_control": "Claim completion from an older partial catalog while a required condition is missing; synchronization must report a blocker.",
+          "remaining_work": "This checks sync bookkeeping only; #161 D-gate evidence, live #84 freshness, and the upper guarantee remain unverified."
+        },
+        "46.RF.46.C1": {
+          "body_id": "RF.46.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "issue46_46_rf_46_c1_seed331"
+          ],
+          "expected_proposition": "Assurance tests reject unauthenticated evidence and mismatched input bindings instead of trusting a self-declared passed status.",
+          "negative_control": "Remove the trusted attestation or change the bound input while retaining a passed claim; assurance validation must reject it.",
+          "remaining_work": "The test does not demonstrate agent permission separation, external-send controls, or full #84/#95 condition evidence."
+        }
+      }
+    }
+  }
+}

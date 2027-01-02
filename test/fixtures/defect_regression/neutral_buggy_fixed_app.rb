@@ -527,13 +527,14 @@ module DefectRegressionFixture
         "defect_regression:double_approval:duplicate_debit"
       end
     when "partial_commit_rollback"
-      if state["injected_failure_seen"] && (LeaveRequest.count.positive? || AuditEntry.count.positive?)
+      if state["rollback_leak"]
         "defect_regression:partial_commit_rollback:partial_rows_persisted"
       end
     when "retry_duplication"
       rows = IdempotentWrite.count
       audits = AuditEntry.where(event: "idempotent_written").count
-      if rows > 1 || audits > 1
+      distinct_keys = IdempotentWrite.distinct.pluck(:tenant_id, :idempotency_key).size
+      if rows > distinct_keys || audits > distinct_keys
         "defect_regression:retry_duplication:duplicate_idempotency_write"
       end
     when "toctou_race"
@@ -571,7 +572,12 @@ module DefectRegressionFixture
     abnormal = nil
     actions.each do |action|
       begin
+        rollback = action["type"] == "write_request_and_audit" && action["inject_failure"] == true
+        before = [LeaveRequest.count, AuditEntry.count] if rollback
         result = apply_action(scenario: scenario, mode: mode, action: action, state: state)
+        if rollback && before != [LeaveRequest.count, AuditEntry.count]
+          state["rollback_leak"] = true
+        end
         state.fetch("results") << result
         state["last_meaningful_result"] = result unless action["type"] == "noop"
         executed += 1

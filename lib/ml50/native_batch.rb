@@ -402,7 +402,10 @@ module ML50
       end
     end
 
-    def run(lang, expressions, rows, timeout_ms: 60_000)
+    def run(lang, expressions, rows, timeout_ms: nil)
+      implicit_timeout = timeout_ms.nil?
+      timeout_factor = implicit_timeout ? AdapterSDK.local_timeout_factor : 1
+      timeout_ms = 60_000 * timeout_factor if implicit_timeout
       path, text, build, execute = program(lang, expressions, rows)
       result = { "program_sha256" => Digest::SHA256.hexdigest(text), "commands" => [] }
       Dir.mktmpdir("ml50-native") do |dir|
@@ -425,7 +428,8 @@ module ML50
         steps = build_steps + [execute]
         steps.each_with_index do |argv, step_idx|
           return result.merge("status" => "timeout") unless remaining.positive?
-          proc_result = runner.run(argv, timeout_ms: remaining, cwd: dir, extra_env: env)
+          command_timeout_ms = remaining
+          proc_result = runner.run(argv, timeout_ms: command_timeout_ms, cwd: dir, extra_env: env)
           remaining -= proc_result.duration_ms.ceil
           display = case lang
                     when "kotlin" then KotlinRuntime.display(argv)
@@ -437,7 +441,12 @@ module ML50
             "exit_code" => proc_result.exit_code, "signal" => proc_result.signal,
             "timeout" => proc_result.timed_out?, "stdout_sha256" => Digest::SHA256.hexdigest(proc_result.stdout),
             "stderr_sha256" => Digest::SHA256.hexdigest(proc_result.stderr)
-          }
+          }.tap do |command|
+            if implicit_timeout && timeout_factor > 1
+              command["timeout_ms"] = command_timeout_ms
+              command["timeout_factor"] = timeout_factor
+            end
+          end
           return result.merge("status" => "timeout") if proc_result.timed_out?
           return result.merge("status" => "unavailable") unless proc_result.spawned?
           unless proc_result.exit_code == 0 && !proc_result.stdout_truncated && !proc_result.stderr_truncated

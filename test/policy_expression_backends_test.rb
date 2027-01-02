@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "minitest/autorun"
+require "tmpdir"
 require_relative "../lib/rails_formal/policy_expression_backends"
 
 class PolicyExpressionBackendsTest < Minitest::Test
@@ -31,6 +32,16 @@ class PolicyExpressionBackendsTest < Minitest::Test
     assert_equal "not_requested", report.fetch("quint_execution").fetch("status")
     assert_equal "not_requested", report.fetch("smt_execution").fetch("status")
     assert_equal "not_in_scope", report.fetch("backend_report").fetch("lean").fetch("status")
+  end
+
+  def test_ruby_backend_handles_more_than_four_variables
+    variables = %w[a b c d e]
+    domains = variables.to_h { |name| [name, [false, true]] }
+    report = B.validate(variables.join(" and "), variables: variables, domains: domains)
+
+    assert_equal "partial_validated", report.fetch("status")
+    assert_equal 32, report.fetch("domain_size")
+    assert_empty report.fetch("witnesses")
   end
 
   def test_full_scope_without_real_tools_is_incomplete_even_when_internal_backends_agree
@@ -347,6 +358,7 @@ class PolicyExpressionBackendsTest < Minitest::Test
     assert_equal 2, report.fetch("backend_report").fetch("ruby").fetch("matches")
     assert_equal 0, report.fetch("backend_report").fetch("ruby").fetch("mismatches")
     assert report.fetch("backend_report").fetch("ruby").fetch("executed")
+    assert_equal "internal_generated_execution", report.fetch("backend_report").fetch("ruby").fetch("execution_kind")
     assert report.fetch("backend_report").fetch("quint_executed").fetch("not_run")
     assert_equal 8, report.fetch("coverage").fetch("required_backend_rows")
     assert_equal 8, report.fetch("coverage").fetch("compared_required_rows")
@@ -394,6 +406,78 @@ class PolicyExpressionBackendsTest < Minitest::Test
     report = B.validate('"#{1+1}" == "2"', variables: [], domains: {})
     assert_equal "partial_validated", report.fetch("status")
     assert_empty report.fetch("witnesses")
+  end
+
+  def test_generated_ruby_artifact_preserves_string_bytes_and_encoding
+    values = ["quote\" slash\\ line\n snowman ☃", '#{1+1}', "\xFF".b]
+    values.each do |value|
+      source = B.to_ruby(RailsFormal::PolicyExpression::Literal.new(value))
+      actual = eval(source) # Generated artifact is the subject under test, with trusted local input only.
+      assert_equal value.bytes, actual.bytes
+      assert_equal value.encoding, actual.encoding
+    end
+  end
+
+  # #55.C1: compare generated Ruby source against caller-owned byte strings,
+  # including Unicode normalization distinctions and a code-execution negative.
+  def test_generated_ruby_literals_preserve_unicode_edges_and_keep_interpolation_inert
+    Dir.mktmpdir("policy-expression-unicode-literal-") do |directory|
+      marker = File.join(directory, "interpolation-ran")
+      interpolation = '#{File.write(' + marker.dump + ', "executed")}'
+      values = [
+        "\u00e9",
+        "e\u0301",
+        "non-BMP: \u{1f680}",
+        "separators: \u2028\u2029",
+        "controls: \u0000\u0001\u001f\u007f",
+        "quote: \\\"; slash: \\\\; lines: \r\n\t",
+        interpolation
+      ]
+
+      generated = values.map do |value|
+        source = B.to_ruby(RailsFormal::PolicyExpression::Literal.new(value))
+        actual = eval(source) # Generated source is the subject; values are test-owned data.
+
+        assert_equal value.bytes, actual.bytes, value.inspect
+        assert_equal value.encoding, actual.encoding, value.inspect
+        actual
+      end
+      assert_equal values.fetch(0), values.fetch(1).unicode_normalize(:nfc)
+      refute_equal generated.fetch(0).bytes, generated.fetch(1).bytes
+      refute File.exist?(marker)
+    end
+  end
+
+  def test_ruby_artifact_override_rejects_unsafe_eval_without_running_it
+    Dir.mktmpdir("policy-expression-unsafe-eval-") do |directory|
+      marker = File.join(directory, "marker")
+      malicious = "->() { File.write(#{marker.dump}, 'executed'); true }"
+
+      report = B.validate("true", variables: [], domains: {}, ruby_source: malicious)
+
+      assert_equal "incomplete", report.fetch("status")
+      assert_equal "evaluation_error", report.fetch("failure_class")
+      assert_equal "rejected", report.fetch("backend_report").fetch("ruby").fetch("execution_kind")
+      refute File.exist?(marker)
+    end
+  end
+
+  def test_ruby_artifact_override_rejects_reordered_parameters
+    report = B.validate("x == y", variables: %w[x y], domains: { "x" => [1, 2], "y" => [1, 2] },
+                        ruby_source: "->(y, x) { x == y }")
+
+    assert_equal "incomplete", report.fetch("status")
+    assert_equal "evaluation_error", report.fetch("failure_class")
+    assert_equal "error", report.fetch("backend_report").fetch("ruby").fetch("status")
+    assert_equal "rejected", report.fetch("backend_report").fetch("ruby").fetch("execution_kind")
+  end
+
+  def test_ruby_artifact_override_is_labeled_as_interpreted_execution
+    report = B.validate("x > 0", variables: %w[x], domains: { "x" => [0, 1] },
+                        ruby_source: "->(x) { x > 0 }")
+
+    assert_equal "interpreted_override", report.fetch("backend_report").fetch("ruby").fetch("execution_kind")
+    assert_equal 2, report.fetch("backend_report").fetch("ruby").fetch("rows_compared")
   end
 
   def test_unsafe_variable_names_are_rejected

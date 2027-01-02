@@ -6,6 +6,7 @@ require "minitest/autorun"
 require "open3"
 require "rbconfig"
 require "tmpdir"
+require_relative "../tools/rails_formal"
 
 # G2 old-commit counterexample regressions for #21/#30/#31/#34/#35/#49/#54/
 # #60/#62/#63. Each test materializes the audit-base commit (2a7f3fa8) or the
@@ -188,7 +189,7 @@ class GGateOldCommitReproTest < Minitest::Test
     current, current_err, current_status, current_timeout = run_current("test/hoare_obligations_r1_r5_test.rb")
     assert_passed("current Hoare obligations regression", current + current_err,
                   current_status, current_timeout)
-    assert_match(/13 runs, \d+ assertions, 0 failures, 0 errors, 0 skips/, current)
+    assert_equal 19, RailsFormalCLI.minitest_counts(current)&.fetch("runs"), current
   end
 
   # #31.G2: the old structural mapping returned preserved without any initial,
@@ -227,7 +228,7 @@ class GGateOldCommitReproTest < Minitest::Test
     current, current_err, current_status, current_timeout = run_current("test/updr_preservation_test.rb")
     assert_passed("current preservation regression", current + current_err,
                   current_status, current_timeout)
-    assert_match(/16 runs, \d+ assertions, 0 failures, 0 errors, 0 skips/, current)
+    assert_equal 18, RailsFormalCLI.minitest_counts(current)&.fetch("runs"), current
   end
 
   # #34.G2 / #63.G2: the audit-base shrinker cycled 0 -> -1 -> 0 because it had
@@ -361,6 +362,7 @@ class GGateOldCommitReproTest < Minitest::Test
     assert_equal true, result.dig("old", "result", "accepted")
     assert_equal "rejected_by_regression", result.dig("new", "status")
     assert_equal 0, result.dig("new", "exit_status")
+    assert RailsFormalCLI.minitest_complete?(RailsFormalCLI.minitest_counts(result.dig("new", "stdout_tail")), 1)
 
     current, current_err, current_status, current_timeout = run_current(
       "test/proof_composition_test.rb",
@@ -502,7 +504,7 @@ class GGateOldCommitReproTest < Minitest::Test
     current, current_err, current_status, current_timeout = run_current("test/evaluation_matrix_r1_r5_test.rb")
     assert_passed("current evaluation matrix regression", current + current_err,
                   current_status, current_timeout)
-    assert_match(/10 runs, \d+ assertions, 0 failures, 0 errors, 0 skips/, current)
+    assert_equal 10, RailsFormalCLI.minitest_counts(current)&.fetch("runs"), current
   end
 
   # #63.G2 original review defect: min=10/max=20 shrank to 0 and kept the

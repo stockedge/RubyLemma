@@ -1294,6 +1294,17 @@ module RailsFormal
       end
     end
 
+    def self.response_difference(expected, actual, empty)
+      return if expected.nil?
+      return { "invalid_expectation" => true } unless expected.is_a?(Hash)
+      return { "empty_response" => true } if empty
+      return { "non_object" => actual } unless actual.is_a?(Hash)
+
+      missing = expected.keys - actual.keys
+      wrong = actual.slice(*expected.keys).reject { |key, value| value == expected[key] }
+      { "missing" => missing, "wrong" => wrong } unless missing.empty? && wrong.empty?
+    end
+
     def self.authenticated_probe(verb, path, params, user, expected_status:, label:, expected_body: nil,
                                  expected_state: nil, expected_enqueued_jobs: nil, host: nil)
       frame_before = request_database_frame if expected_state
@@ -1315,9 +1326,8 @@ module RailsFormal
       parsed = payload.empty? ? {} : JSON.parse(payload)
       body.close if body.respond_to?(:close)
       matched = status.to_i == expected_status
-      if expected_body
-        matched &&= expected_body.all? { |key, value| parsed[key] == value }
-      end
+      difference = response_difference(expected_body, parsed, payload.empty?)
+      matched &&= difference.nil?
       state = verify_request_state(expected_state, frame_before) if expected_state
       matched &&= state["matched"] if state
       enqueued = test_adapter ? test_adapter.enqueued_jobs.dup : []
@@ -1331,10 +1341,14 @@ module RailsFormal
         @request_enqueued_jobs ||= {}
         @request_enqueued_jobs[label] = enqueued
       end
-      { "label" => label, "verb" => verb, "path" => path, "status" => status.to_i,
+      row = {
+        "label" => label, "verb" => verb, "path" => path, "status" => status.to_i,
         "expected_status" => expected_status, "body" => parsed, "authenticated" => !user.nil?,
         "state" => state, "enqueued_jobs" => enqueued.map { |payload| { "class" => payload[:job]&.name, "queue" => payload[:queue] } },
-        "expected_enqueued_jobs" => expected_enqueued_jobs, "matched" => matched }
+        "expected_enqueued_jobs" => expected_enqueued_jobs, "matched" => matched
+      }
+      row["body_difference"] = difference if difference
+      row
     rescue StandardError => e
       { "label" => label, "verb" => verb, "path" => path, "status" => "unknown",
         "exception" => e.class.name, "matched" => false }

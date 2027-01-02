@@ -448,14 +448,15 @@ module RailsFormal
         [domain, audit_domain(domain, trials: trials, seed: seed)]
       end
       checks = domains.transform_values { |report| report["status"] == "verified" }
+      status = checks.values.all? ? "verified" : "rejected"
       {
         "schema_version" => SCHEMA_VERSION,
         "kind" => REPORT_KIND,
         "issue_id" => ISSUE_ID,
         "criterion_id" => "PBT7.C1",
         "seed" => seed,
-        "status" => checks.values.all? ? "verified" : "rejected",
-        "status_category" => "verified",
+        "status" => status,
+        "status_category" => status,
         "checks" => checks,
         "domains" => domains,
         "finite_scope_note" => "Results apply only to the explicitly enumerated finite domains; no generalization outside them is claimed."
@@ -2065,6 +2066,7 @@ module RailsFormal
 
     def handoff_report(seed: DEFAULT_SEED, trials: nil, budget: 60,
                        replay_count: DEFAULT_REPLAY_COUNT, audit:, coverage:, metamorphic:, regression:)
+      trial_option = trials.nil? ? "" : " --trials #{Integer(trials)}"
       {
         "schema_version" => SCHEMA_VERSION,
         "kind" => "rails_formal_gap_211_handoff",
@@ -2073,11 +2075,11 @@ module RailsFormal
         "target_issues" => [33, 36],
         "seed" => seed,
         "reproduction_commands" => {
-          "audit" => "ruby tools/gap_211_pbt.rb audit --seed #{seed}",
+          "audit" => "ruby tools/gap_211_pbt.rb audit --seed #{seed}#{trial_option}",
           "coverage" => "ruby tools/gap_211_pbt.rb coverage --budget #{budget} --seed #{seed}",
           "metamorphic" => "ruby tools/gap_211_pbt.rb metamorphic --seed #{seed}",
           "regression" => "ruby tools/gap_211_pbt.rb regression --seed #{seed} --replay-count #{replay_count}",
-          "verify" => "ruby tools/gap_211_pbt.rb verify --seed #{seed} --budget #{budget} --replay-count #{replay_count}"
+          "verify" => "ruby tools/gap_211_pbt.rb verify --seed #{seed} --budget #{budget} --replay-count #{replay_count}#{trial_option}"
         },
         "environment" => {
           "ruby" => RUBY_DESCRIPTION,

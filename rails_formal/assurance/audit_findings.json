@@ -306,10 +306,22 @@
       "reaudit": "Live PostgreSQL 18.7 raw-SQL and ActiveRecord differentials matched all 6 query plans with constraint SQLSTATEs 23505/23505/23503; unsupported SQL was rejected. The relational refinement theorem is extracted with standard axioms."
     },
     "17": {
-      "verdict": "verified",
-      "blockers": [],
-      "required_to_close": [],
-      "reaudit": "Quint 0.35.0 returned NoError for the neutral stage model, and live SQLite plus PostgreSQL 18.7 failure injection preserved committed/rolled_back/partially_committed/unknown. Savepoint, after_commit, exception, retry, and classification theorems are extracted."
+      "verdict": "partial",
+      "blockers": [
+        "17.C1: the shared theorem extraction digest was stale at reviewed base 60a85bf3; the old proof records remain historical and do not support a current proved status.",
+        "17.C2-C4: E17-7 test/run inputs or dependencies were stale, and E17-8 depended on a stale rails_example/Gemfile.lock. Main commit 0c9cc4d1 (#671) further changes transaction test/probe inputs.",
+        "GitHub issue #17 is reopened with changed title/body/revision. 17.U1, 17.U2, and 17.RF.17.C1 remain outside the active catalog and unverified."
+      ],
+      "required_to_close": [
+        "17.C1",
+        "17.C2",
+        "17.C3",
+        "17.C4",
+        "17.U1",
+        "17.U2",
+        "17.RF.17.C1"
+      ],
+      "reaudit": "Fail-closed review: the prior E17 evidence objects and mappings remain intact as history, but all four current criterion statuses are not_run because the theorem extraction and runtime input bindings are stale. The added issue conditions have not been synchronized; main #671 further changes transaction test/probe inputs."
     },
     "18": {
       "verdict": "verified",

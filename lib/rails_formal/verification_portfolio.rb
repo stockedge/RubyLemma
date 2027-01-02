@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 require "digest"
+require_relative "checkout_git"
+require_relative "integer_bounds"
+require_relative "semantic_diff"
 require "fileutils"
 require "json"
 require "socket"
@@ -8,6 +11,7 @@ require "open3"
 require "rbconfig"
 require "timeout"
 require "tmpdir"
+require "tempfile"
 
 module RailsFormal
   # Risk-based verification planning, generated property tests, independent
@@ -109,6 +113,29 @@ module RailsFormal
       "differential" => "comparison against an independent implementation or oracle"
     }.freeze
 
+    SUPPLEMENTAL_METHODS = {
+      "abstract_interpretation" => {
+        "triggers" => %w[computation crud synchronization],
+        "related_issues" => [176, 177],
+        "independent_check" => "Compare inferred numeric/state bounds with independently authored boundary expectations."
+      },
+      "symbolic_execution" => {
+        "triggers" => %w[authorization isolation approval synchronization concurrency],
+        "related_issues" => [176, 177],
+        "independent_check" => "Replay solver witnesses against the implementation with independently selected identities and event order."
+      },
+      "fuzzing" => {
+        "triggers" => %w[computation dependency_boundary concurrency crud],
+        "related_issues" => [177, 180],
+        "independent_check" => "Check generated inputs against an independently authored oracle and retain a minimized mutant-killing case."
+      },
+      "external_certificate" => {
+        "triggers" => ["theorem"],
+        "related_issues" => [176, 180],
+        "independent_check" => "Verify the certificate proposition and assumptions independently against the source rule."
+      }
+    }.freeze
+
     class InvalidPlan < ArgumentError; end
     class InvalidContract < ArgumentError; end
     class InvalidOracleReport < ArgumentError; end
@@ -175,7 +202,9 @@ module RailsFormal
       }
     end
 
-    def verification_plan(registry, root: Dir.pwd)
+    def verification_plan(registry, root: Dir.pwd, allow_live_fuzzing: false, live_fuzzing_root: nil,
+                          allow_live_abstract_interpretation: false, allow_live_symbolic_execution: false,
+                          allow_live_external_certificate: false)
       declaration = declare_verification_plan(registry)
       raw_properties = registry.fetch("properties")
       seen_executions = {}
@@ -204,19 +233,11 @@ module RailsFormal
         end
 
         missing = required.reject { |method| statuses[method] == "passed" }
-        raw_allowed = Array(property["allowed_gaps"]) & missing
+        # The registry supplies requests and reasons, never independent approval.
+        requested = Array(property["allowed_gaps"])
         raw_rationales = Array(property["gap_rationale"])
-        approved_gaps = []
-        unapproved_gaps = []
-        raw_allowed.each_with_index do |method, gidx|
-          rat = raw_rationales[gidx]
-          if rat.is_a?(String) && !rat.strip.empty?
-            approved_gaps << method
-          else
-            unapproved_gaps << method
-          end
-        end
-        unexpected = (missing - approved_gaps)
+        unapproved_gaps = requested & missing
+        unexpected = missing
         stale_methods = statuses.select { |_m, s| s == "stale" }.keys
         review_required = !missing_dims.empty? || !unapproved_gaps.empty? || !stale_methods.empty?
 
@@ -224,10 +245,8 @@ module RailsFormal
           "gap"
         elsif !missing_dims.empty?
           "review_required"
-        elsif missing.empty?
-          "planned_complete"
         else
-          "planned_with_declared_gaps"
+          "planned_complete"
         end
 
         impl_req = required & IMPLEMENTATION_METHODS
@@ -240,6 +259,13 @@ module RailsFormal
           "missing_required_risk_dimensions" => missing_dims,
           "required_methods" => required,
           "methods" => statuses,
+          "supplemental_methods" => supplemental_method_results(
+            property, plan_row.fetch("risks"), required,
+            allow_live_fuzzing: allow_live_fuzzing, live_fuzzing_root: live_fuzzing_root,
+            allow_live_abstract_interpretation: allow_live_abstract_interpretation,
+            allow_live_symbolic_execution: allow_live_symbolic_execution,
+            allow_live_external_certificate: allow_live_external_certificate, root: root
+          ),
           "method_evidence" => property["method_evidence"] || {},
           "method_results" => PLAN_METHODS.to_h do |method|
             [method, {
@@ -265,10 +291,10 @@ module RailsFormal
             }
           },
           "missing_or_incomplete" => missing,
-          "allowed_gaps" => approved_gaps,
+          "allowed_gaps" => [],
           "unapproved_gaps" => unapproved_gaps,
           "stale_methods" => stale_methods,
-          "gap_rationale" => approved_gaps.to_h { |method| [method, raw_rationales[raw_allowed.index(method)]] },
+          "gap_rationale" => unapproved_gaps.to_h { |method| [method, raw_rationales[requested.index(method)]] },
           "unexpected_gaps" => unexpected,
           "out_of_scope" => out_of_scope,
           "review_required" => review_required,
@@ -323,7 +349,7 @@ module RailsFormal
           "review_required" => review_rows,
           "exit_code" => ci_missing.empty? && review_rows.empty? ? 0 : 1,
           "strict_exit_code" => rows.any? { |row| !row.fetch("missing_or_incomplete").empty? || row.fetch("review_required") } ? 1 : 0,
-          "note" => "Declared gaps remain visible. Use --strict to fail CI on them instead of only on unexpected missing methods."
+          "note" => "Registry rationales request review. Missing required methods fail both normal and strict CI."
         },
         "status" => overall_status,
         "limitations" => [
@@ -337,8 +363,14 @@ module RailsFormal
 
     # CI view of a plan. It reports every missing required method, including
     # declared gaps, and distinguishes them from unexpected gaps.
-    def verification_ci(registry, root: Dir.pwd, strict: false)
-      plan = verification_plan(registry, root: root)
+    def verification_ci(registry, root: Dir.pwd, strict: false, allow_live_fuzzing: false, live_fuzzing_root: nil,
+                        allow_live_abstract_interpretation: false, allow_live_symbolic_execution: false,
+                        allow_live_external_certificate: false)
+      plan = verification_plan(registry, root: root, allow_live_fuzzing: allow_live_fuzzing,
+                               live_fuzzing_root: live_fuzzing_root,
+                               allow_live_abstract_interpretation: allow_live_abstract_interpretation,
+                               allow_live_symbolic_execution: allow_live_symbolic_execution,
+                               allow_live_external_certificate: allow_live_external_certificate)
       missing = plan.fetch("ci").fetch("missing")
       declared = plan.fetch("ci").fetch("declared_gaps")
       review = plan.fetch("ci").fetch("review_required")
@@ -400,6 +432,245 @@ module RailsFormal
       private_class_method :new
     end
     private_constant :ExecutedProperty
+
+    # Execute one property-bound Minitest case locally. Serialized registry
+    # evidence still cannot pass verification_plan; this method builds the
+    # private live-execution token only after observing the test process.
+    def run_normal_test_evidence(registry, property_id:, root: Dir.pwd, timeout_seconds: 30)
+      raise InvalidPlan, "normal_test timeout must be in 0.05..300 seconds" unless
+        timeout_seconds.is_a?(Numeric) && (0.05..300).cover?(timeout_seconds)
+      properties = registry.fetch("properties")
+      declaration = declare_verification_plan(registry)
+      index = properties.index { |property| property.fetch("id") == property_id }
+      raise InvalidPlan, "unknown property #{property_id.inspect}" unless index
+
+      property = properties.fetch(index)
+      plan_row = declaration.fetch("properties").fetch(index)
+      raise InvalidPlan, "normal_test is not required for #{property_id.inspect}" unless
+        plan_row.fetch("required_methods").include?("normal_test")
+      test_name = property["normal_test_name"]
+      unless test_name.is_a?(String) && test_name.match?(/\Atest_[A-Za-z0-9_]+\z/)
+        raise InvalidPlan, "normal_test requires an exact property normal_test_name"
+      end
+      test_relative_path = property["normal_test_path"]
+      raise InvalidPlan, "normal_test requires a property normal_test_path" unless
+        test_relative_path.is_a?(String) && !test_relative_path.strip.empty?
+
+      root_path = File.realpath(root)
+      test_path = local_method_path!(root_path, test_relative_path, "test")
+      argv = [File.realpath(RbConfig.ruby)]
+      test_source = File.read(test_path, encoding: "UTF-8")
+      unless test_source.match?(/^\s*def\s+#{Regexp.escape(test_name)}\b/)
+        raise InvalidPlan, "normal_test #{test_name} is not declared in #{test_relative_path}"
+      end
+
+      spec_sha = property["spec_sha256"]
+      raise InvalidPlan, "normal_test requires a valid property spec_sha256" unless
+        spec_sha.is_a?(String) && spec_sha.match?(PLAN_HASH_PATTERN)
+      subject_path = property["subject_path"]
+      subject_sha_expected = property["subject_sha256"]
+      unless subject_path.is_a?(String) && subject_sha_expected.is_a?(String) &&
+             subject_sha_expected.match?(PLAN_HASH_PATTERN)
+        raise InvalidPlan, "normal_test requires a subject_path and subject_sha256"
+      end
+      subject_file = local_method_path!(root_path, subject_path, "subject")
+      subject_sha = Digest::SHA256.file(subject_file).hexdigest
+      raise InvalidPlan, "subject_sha256 does not match the live normal_test subject" unless
+        subject_sha == subject_sha_expected
+      test_sha = Digest::SHA256.file(test_path).hexdigest
+      captured = capture_normal_test(argv, root_path, test_path, test_name, subject_file, timeout_seconds)
+      summary = captured.fetch("summary")
+      subject_loaded = captured.fetch("subject_loaded")
+      subject_exercised = captured.fetch("subject_exercised")
+      status = if captured.fetch("timed_out")
+        "timeout"
+      elsif !summary || !subject_loaded || !subject_exercised
+        "unknown"
+      elsif summary.fetch("runs").zero? || summary.fetch("assertions").zero?
+        "unknown"
+      elsif summary.values_at("failures", "errors", "skips").any?(&:positive?)
+        "failed"
+      elsif captured.fetch("exit_code") == 0
+        "passed"
+      else
+        "unknown"
+      end
+      output_sha = Digest::SHA256.hexdigest(captured.fetch("stdout") + "\0" + captured.fetch("stderr"))
+      execution_id = Digest::SHA256.hexdigest(JSON.generate(
+        [property_id, test_name, argv, Process.pid, Process.clock_gettime(Process::CLOCK_MONOTONIC), output_sha]
+      ))
+      evidence = {
+        "method_kind" => "normal_test", "property_id" => property_id,
+        "execution_id" => execution_id, "path" => relative_method_path(root_path, test_path),
+        "artifact_sha256" => test_sha, "command" => argv.join(" "), "argv" => argv,
+        "test_name" => test_name, "tested_properties" => [property_id], "result" => status,
+        "subject_loaded" => subject_loaded, "subject_exercised" => subject_exercised,
+        "runs" => summary&.fetch("runs"), "assertions" => summary&.fetch("assertions"),
+        "failures" => summary&.fetch("failures"), "errors" => summary&.fetch("errors"),
+        "skips" => summary&.fetch("skips"), "exit_code" => captured.fetch("exit_code"),
+        "timed_out" => captured.fetch("timed_out"), "output_sha256" => output_sha,
+        "ruby_version" => RUBY_VERSION
+      }
+      evidence["spec_sha256"] = property["spec_sha256"] if property["spec_sha256"]
+      evidence["subject_sha256"] = subject_sha if subject_sha
+      property_copy = JSON.parse(JSON.generate(property))
+      property_copy["methods"] = property_copy.fetch("methods", {}).merge("normal_test" => status)
+      existing_evidence = property_copy.fetch("method_evidence", {})
+      raise InvalidPlan, "property method_evidence must be an object" unless existing_evidence.is_a?(Hash)
+
+      property_copy["method_evidence"] = existing_evidence.merge("normal_test" => evidence)
+      snapshot = lambda do
+        Digest::SHA256.file(test_path).hexdigest == test_sha &&
+          (!subject_file || Digest::SHA256.file(subject_file).hexdigest == subject_sha)
+      rescue SystemCallError
+        false
+      end
+      bound_property = ExecutedProperty.__send__(:new, property_copy, root_path, snapshot)
+      bound_properties = properties.dup
+      bound_properties[index] = bound_property
+      bound_registry = registry.merge("properties" => bound_properties)
+      plan = verification_plan(bound_registry, root: root_path)
+      ci = verification_ci(bound_registry, root: root_path, strict: true)
+      {
+        "schema_version" => 1, "kind" => "rails_formal_local_normal_test_evidence",
+        "property_id" => property_id, "test_name" => test_name,
+        "execution" => {
+          "status" => status, "exit_code" => captured.fetch("exit_code"),
+          "timed_out" => captured.fetch("timed_out"), "summary" => summary,
+          "subject_loaded" => subject_loaded, "subject_exercised" => subject_exercised,
+          "stdout_sha256" => Digest::SHA256.hexdigest(captured.fetch("stdout")),
+          "stderr_sha256" => Digest::SHA256.hexdigest(captured.fetch("stderr"))
+        },
+        "plan" => plan, "ci" => ci
+      }
+    rescue Errno::ENOENT, Errno::EACCES, SystemCallError => error
+      raise InvalidPlan, "normal_test could not execute: #{error.message}"
+    end
+
+    def local_method_path!(root, path, kind)
+      raise InvalidPlan, "normal_test #{kind} path must be a nonempty string" unless path.is_a?(String) && !path.strip.empty?
+
+      absolute = File.realpath(File.expand_path(path, root))
+      prefix = root.end_with?(File::SEPARATOR) ? root : root + File::SEPARATOR
+      raise InvalidPlan, "normal_test #{kind} path escapes workspace root" unless absolute == root || absolute.start_with?(prefix)
+
+      absolute
+    rescue Errno::ENOENT, Errno::EACCES => error
+      raise InvalidPlan, "normal_test #{kind} file is unavailable: #{error.message}"
+    end
+    private_class_method :local_method_path!
+
+    def relative_method_path(root, path)
+      path.delete_prefix(root + File::SEPARATOR).tr("\\", "/")
+    end
+    private_class_method :relative_method_path
+
+    def capture_normal_test(argv, root, test_path, test_name, subject_path, timeout_seconds)
+      Tempfile.create("verification-portfolio-stdout") do |stdout_file|
+        Tempfile.create("verification-portfolio-stderr") do |stderr_file|
+          Tempfile.create(["verification-portfolio-runner", ".rb"]) do |runner_file|
+            Tempfile.create("verification-portfolio-result") do |result_file|
+              runner_file.write(<<~RUBY)
+                require "json"
+                require "minitest"
+                $vp_summary = nil
+                $vp_subject_exercised = false
+                $vp_subject_path = #{subject_path.dump}
+                $vp_result_path = #{result_file.path.dump}
+                $vp_test_name = #{test_name.to_sym.inspect}
+                at_exit do
+                  loaded = $LOADED_FEATURES.any? do |feature|
+                    begin
+                      File.realpath(feature) == File.realpath($vp_subject_path)
+                    rescue SystemCallError
+                      false
+                    end
+                  end
+                  File.write($vp_result_path, JSON.generate("summary" => $vp_summary,
+                    "subject_loaded" => loaded, "subject_exercised" => $vp_subject_exercised))
+                end
+                require "minitest/autorun"
+                class Minitest::SummaryReporter
+                  alias_method :verification_portfolio_report, :report
+                  def report
+                    result = verification_portfolio_report
+                    $vp_summary = { "runs" => count, "assertions" => assertions, "failures" => failures,
+                                    "errors" => errors, "skips" => skips }
+                    result
+                  end
+                end
+                $vp_inside_test = false
+                $vp_trace = TracePoint.new(:call, :return) do |event|
+                  if event.self.is_a?(Minitest::Test) && event.method_id == $vp_test_name
+                    $vp_inside_test = event.event == :call
+                  elsif $vp_inside_test && event.event == :call
+                    begin
+                      $vp_subject_exercised = true if File.realpath(event.path) == File.realpath($vp_subject_path)
+                    rescue SystemCallError
+                      nil
+                    end
+                  end
+                end
+                $vp_trace.enable
+                $vp_test_path = #{test_path.dump}
+                ARGV.replace(["--name", #{test_name.dump}])
+                load $vp_test_path
+              RUBY
+              runner_file.flush
+              command = argv + [runner_file.path]
+          options = { chdir: root, out: stdout_file.path, err: stderr_file.path }
+          options[:pgroup] = true unless Gem.win_platform?
+          pid = Process.spawn(*command, **options)
+          deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + timeout_seconds
+          timed_out = false
+          status = nil
+          loop do
+            waited = Process.waitpid2(pid, Process::WNOHANG)
+            if waited
+              status = waited.fetch(1)
+              break
+            end
+            if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+              timed_out = true
+              target = Gem.win_platform? ? pid : -pid
+              Process.kill("TERM", target) rescue nil
+              grace_deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 0.2
+              loop do
+                waited = Process.waitpid2(pid, Process::WNOHANG)
+                if waited
+                  status = waited.fetch(1)
+                  break
+                end
+                break if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= grace_deadline
+
+                sleep 0.01
+              end
+              unless status
+                Process.kill("KILL", target) rescue nil
+                status = Process.waitpid2(pid).fetch(1)
+              end
+              break
+            end
+            sleep 0.01
+          end
+          structured = begin
+            JSON.parse(File.read(result_file.path, encoding: "UTF-8"))
+          rescue JSON::ParserError, Errno::ENOENT
+            {}
+          end
+          {
+            "stdout" => File.binread(stdout_file.path).force_encoding(Encoding::UTF_8).scrub,
+            "stderr" => File.binread(stderr_file.path).force_encoding(Encoding::UTF_8).scrub,
+            "exit_code" => status&.exitstatus, "signal" => status&.termsig, "timed_out" => timed_out,
+            "summary" => structured["summary"], "subject_loaded" => structured["subject_loaded"] == true,
+            "subject_exercised" => structured["subject_exercised"] == true
+          }
+            end
+          end
+        end
+      end
+    end
+    private_class_method :capture_normal_test
 
     def verify_method_evidence(method, evidence, property, root:, seen_executions: nil)
       reasons = []
@@ -570,6 +841,590 @@ module RailsFormal
       required.uniq
     end
 
+    # Selection is per property. Until a live engine and independent check are
+    # both bound to this property, a recommendation remains not_run. The
+    # independent expectation is intentionally separate from engine outputs so
+    # correlated engines cannot vote one shared error into a pass.
+    def supplemental_method_results(property, risks, required, allow_live_fuzzing: false, live_fuzzing_root: nil,
+                                    allow_live_abstract_interpretation: false, allow_live_symbolic_execution: false,
+                                    allow_live_external_certificate: false, root: Dir.pwd)
+      triggers = risks.select { |_dimension, level| level == "high" }.keys
+      triggers.concat(required & ["theorem"])
+      selected = SUPPLEMENTAL_METHODS.filter_map do |method, config|
+        matched = config.fetch("triggers") & triggers
+        matched |= ["independent_expectation"] if method == "fuzzing" &&
+          Array(property["independent_expectations"]).any?
+        next if matched.empty?
+
+        evaluation = property.dig("independent_evaluations", method)
+        live_fuzz = if method == "fuzzing" && allow_live_fuzzing &&
+                      live_fuzzing_root.is_a?(String) && property["live_fuzzing"].is_a?(Hash)
+          run_live_ruby_fuzz(property["live_fuzzing"], root: live_fuzzing_root)
+        end
+        live_abstract = if method == "abstract_interpretation" && allow_live_abstract_interpretation &&
+                           property["live_abstract_interpretation"].is_a?(Hash)
+          run_live_integer_bounds(property["live_abstract_interpretation"])
+        end
+        live_symbolic = if method == "symbolic_execution" && allow_live_symbolic_execution &&
+                           property["live_symbolic_execution"].is_a?(Hash)
+          run_live_authorization_symbolic(property["live_symbolic_execution"], root: root)
+        end
+        live_certificate = if method == "external_certificate" && allow_live_external_certificate &&
+                              property["live_external_certificate"].is_a?(Hash)
+          run_live_rf33_request_certificate(property["live_external_certificate"],
+                                             property_id: property.fetch("id"), root: root)
+        end
+        # Serialized registry fields are not live engine or oracle receipts.
+        # Keep them visible for diagnosis, but never promote them to a result.
+        live_result = live_abstract || live_fuzz || live_symbolic || live_certificate
+        status = evaluation ? "unverified" : (live_result ? live_result.fetch("status") : "not_run")
+        [method, {
+          "status" => status,
+          "triggers" => matched,
+          "related_issues" => config.fetch("related_issues"),
+          "independent_check" => config.fetch("independent_check"),
+          "oracle_id" => live_result && live_result["oracle_id"],
+          "live_result" => live_result,
+          "rejection_reason" => evaluation ? "serialized evaluation is not a bound live engine and independent oracle receipt" : nil
+        }]
+      end
+      selected.to_h
+    end
+
+    # Exhaustively interpret a restricted parsed arithmetic IR over a small,
+    # explicit integer domain. Observed outputs are never accepted as inputs.
+    def run_live_integer_bounds(config)
+      required = %w[property expression variable domain expected_interval expectation_source]
+      missing = required - config.keys
+      raise InvalidPlan, "live abstract interpretation missing #{missing.join(', ')}" unless missing.empty?
+      raise InvalidPlan, "live abstract property must be integer_interval_v1" unless config["property"] == "integer_interval_v1"
+      expression = config["expression"]
+      variable = config["variable"]
+      domain = config["domain"]
+      expected = config["expected_interval"]
+      unless expression.is_a?(String) && !expression.empty? && variable.is_a?(String) &&
+             variable.match?(/\A[A-Za-z_][A-Za-z0-9_]*\z/) && domain.is_a?(Hash) &&
+             domain["lower"].is_a?(Integer) && domain["upper"].is_a?(Integer) &&
+             domain["lower"] <= domain["upper"] && domain["upper"] - domain["lower"] <= 10_000 && expected.is_a?(Hash) &&
+             expected["lower"].is_a?(Integer) && expected["upper"].is_a?(Integer) && expected["lower"] <= expected["upper"]
+        raise InvalidPlan, "live abstract interpretation requires an expression, variable, small closed domain, and expected interval"
+      end
+      raise InvalidPlan, "independent expectation source is required" unless config["expectation_source"].is_a?(String) && !config["expectation_source"].strip.empty?
+      if config.key?("observed_outputs")
+        raise InvalidPlan, "observed_outputs are not accepted as live abstract interpretation evidence"
+      end
+      begin
+        ast = SpecExpression.parse(expression)
+      rescue SpecExpression::ParseError => error
+        raise InvalidPlan, "invalid integer expression: #{error.message}"
+      end
+      raise InvalidPlan, "expression must reference only #{variable}" unless SpecExpression.collect_variables(ast).uniq == [variable]
+      lower, upper = domain.values_at("lower", "upper")
+      concrete = (lower..upper).map do |value|
+        begin
+          output = SpecExpression.evaluate_node(ast, variable => value)
+          raise InvalidPlan, "expression output is not an integer" unless output.is_a?(Integer)
+          [value, output]
+        rescue SpecExpression::EvaluationError => error
+          raise InvalidPlan, "incomplete expression evaluation at #{variable}=#{value}: #{error.message}"
+        end
+      end
+      abstract = abstract_integer_interval(ast, { variable => [lower, upper] })
+      raise InvalidPlan, "unsupported expression in integer interval analyzer" unless abstract
+      actual = { "lower" => concrete.map(&:last).min, "upper" => concrete.map(&:last).max }
+      unreachable_extrema = []
+      unreachable_extrema << "lower" unless concrete.any? { |_x, y| y == abstract[0] }
+      unreachable_extrema << "upper" unless concrete.any? { |_x, y| y == abstract[1] }
+      expected_extrema_missing = []
+      expected_extrema_missing << "lower" unless concrete.any? { |_x, y| y == expected["lower"] }
+      expected_extrema_missing << "upper" unless concrete.any? { |_x, y| y == expected["upper"] }
+      expectation_violations = concrete.select { |_x, y| y < expected["lower"] || y > expected["upper"] }
+      unsound_bounds = concrete.select { |_x, y| y < abstract[0] || y > abstract[1] }
+      status = if !expectation_violations.empty?
+                 "counterexample"
+               elsif !unsound_bounds.empty?
+                 "counterexample"
+               elsif expected != actual || !unreachable_extrema.empty?
+                 "unknown"
+               else
+                 "passed"
+               end
+      { "status" => status, "property" => config["property"],
+        "oracle_id" => "rails_formal.integer_interval_v1", "cases_executed" => concrete.length,
+        "expression_sha256" => Digest::SHA256.hexdigest(expression), "expression" => expression,
+        "domain" => domain, "abstract_interval" => { "lower" => abstract[0], "upper" => abstract[1] },
+        "concrete_reachable_interval" => actual, "expected_interval" => expected,
+        "domain_exhausted" => true,
+        "unreachable_abstract_extrema" => unreachable_extrema,
+        "missing_expected_extrema" => expected_extrema_missing,
+        "expectation_source" => config["expectation_source"],
+        "input_sha256" => Digest::SHA256.hexdigest(JSON.generate([expression, variable, domain, expected])),
+        "counterexample" => (expectation_violations.first && { "input" => { variable => expectation_violations.first[0] },
+          "concrete_output" => expectation_violations.first[1], "expected_interval" => expected,
+          "reason" => "concrete output violates the expected interval" }),
+        "unsound_bound_witness" => (unsound_bounds.first && { "input" => { variable => unsound_bounds.first[0] },
+          "concrete_output" => unsound_bounds.first[1], "abstract_interval" => abstract,
+          "reason" => "concrete output lies outside the abstract interval" }) }
+    end
+
+    def abstract_integer_interval(node, environment)
+      case node
+      when SpecExpression::IntegerLiteral then [node.value, node.value]
+      when SpecExpression::Variable then environment[node.name]
+      when SpecExpression::Unary
+        return unless node.operator == "-"
+        interval = abstract_integer_interval(node.operand, environment)
+        interval && [-interval[1], -interval[0]]
+      when SpecExpression::Binary
+        return unless %w[+ - *].include?(node.operator)
+        left = abstract_integer_interval(node.left, environment)
+        right = abstract_integer_interval(node.right, environment)
+        return unless left && right
+        values = case node.operator
+                 when "+" then [left[0] + right[0], left[1] + right[1]]
+                 when "-" then [left[0] - right[1], left[1] - right[0]]
+                 when "*" then [left[0] * right[0], left[0] * right[1], left[1] * right[0], left[1] * right[1]]
+                 end
+        [values.min, values.max]
+      end
+    end
+
+    # Fixed translation for the reviewed RF36 neutral authorization policy.
+    # Registry data selects only finite identities; it cannot supply SMT or code.
+    LIVE_AUTHORIZATION_POLICY = "rf36_neutral_leave_approval_v1"
+    LIVE_AUTHORIZATION_SOURCE = "test/fixtures/rf36/neutral_policy.rb"
+    RF33_REQUEST_CERTIFICATE_PROPERTY = "rf33_request_creation_retry_conflict_v1"
+    RF33_REQUEST_CERTIFICATE_PROPERTY_ID = "rf33_request_creation_retry_conflict"
+    RF33_REQUEST_CERTIFICATE_CHECK = "test/rf33_request_certificate_check.lean"
+    RF33_REQUEST_CERTIFICATE_CHECK_SHA256 = "86943d2d5178e24a06c749050dbae65ea84f9793cee3524517b9a882ec0057cd"
+    RF33_REQUEST_LEAN_VERSION = "4.36.0"
+    RF33_REQUEST_CERTIFICATE_INPUTS = %w[
+      lean-toolchain lakefile.toml lake-manifest.json Examples/Authorization.lean Examples/PaidLeave.lean
+      Rails/RequestCreation.lean test/rf33_request_certificate_check.lean
+    ].freeze
+    RF33_REQUEST_CERTIFICATE_THEOREMS = %w[
+      Rails.RequestCreation.retry_does_not_add_row Rails.RequestCreation.payload_conflict_preserves_existing_rows
+    ].freeze
+    RF33_REQUEST_CERTIFICATE_AXIOMS = %w[propext Classical.choice Quot.sound].freeze
+    RF33_REQUEST_CERTIFICATE_CONTRACTS = [
+      {
+        "theorem" => "Rails.RequestCreation.retry_does_not_add_row",
+        "hypotheses" => [
+          "authorizeLeave c.actor .request c.owner = true",
+          "findByKey k s.rows = some r", "r.id = id", "r.requestedDays = c.requestDays"
+        ],
+        "conclusion" => "(create c id k s).1 = s ∧ (create c id k s).2 = .replayed"
+      },
+      {
+        "theorem" => "Rails.RequestCreation.payload_conflict_preserves_existing_rows",
+        "hypotheses" => [
+          "authorizeLeave c.actor .request c.owner = true",
+          "findByKey k s.rows = some r", "r.id ≠ id ∨ r.requestedDays ≠ c.requestDays"
+        ],
+        "conclusion" => "(create c id k s).1 = s ∧ (create c id k s).2 = .conflict"
+      }
+    ].freeze
+
+    def rf33_request_certificate_axiom_output_matches?(stdout, stderr)
+      return false unless stdout.is_a?(String) && stderr.is_a?(String) && stderr.empty?
+      return false if (stdout + stderr).match?(/\b(?:sorry|admit)\b/i)
+
+      expected = RF33_REQUEST_CERTIFICATE_THEOREMS.map do |name|
+        "'#{name}' depends on axioms: [#{RF33_REQUEST_CERTIFICATE_AXIOMS.join(', ')}]"
+      end.join(" ")
+      stdout.gsub(/\s+/, " ").strip == expected
+    end
+
+    def run_live_rf33_request_certificate(config, property_id:, root: Dir.pwd)
+      required = %w[property]
+      unless config.is_a?(Hash) && config.keys.sort == required &&
+             config.fetch("property") == RF33_REQUEST_CERTIFICATE_PROPERTY
+        raise InvalidPlan, "unsupported live RF33 request certificate configuration"
+      end
+
+      unless property_id == RF33_REQUEST_CERTIFICATE_PROPERTY_ID
+        return { "property" => RF33_REQUEST_CERTIFICATE_PROPERTY, "property_id" => property_id,
+                 "status" => "unknown", "reason" => "property_id_mismatch",
+                 "close_allowed" => false, "normative_pass" => false }
+      end
+
+      root_path = File.realpath(root)
+      trusted_root = File.realpath(File.expand_path("../..", __dir__))
+      unless root_path == trusted_root
+        return { "property" => RF33_REQUEST_CERTIFICATE_PROPERTY, "status" => "unknown",
+                 "reason" => "untrusted_project_root", "close_allowed" => false, "normative_pass" => false }
+      end
+
+      lake_name = RbConfig::CONFIG.fetch("host_os").match?(/mswin|mingw/i) ? "lake.exe" : "lake"
+      lake_path = File.realpath(File.join(Dir.home, ".elan", "bin", lake_name))
+      elan_bin = File.realpath(File.join(Dir.home, ".elan", "bin"))
+      unless lake_path.start_with?(elan_bin + File::SEPARATOR) && File.file?(lake_path)
+        return { "property" => RF33_REQUEST_CERTIFICATE_PROPERTY, "status" => "unknown",
+                 "reason" => "trusted_lake_unavailable", "close_allowed" => false, "normative_pass" => false }
+      end
+
+      source_sha256 = RF33_REQUEST_CERTIFICATE_INPUTS.to_h do |relative|
+        path = File.realpath(File.join(root_path, relative))
+        unless path.start_with?(root_path + File::SEPARATOR) && File.file?(path)
+          return { "property" => RF33_REQUEST_CERTIFICATE_PROPERTY, "status" => "unknown",
+                   "reason" => "certificate_input_unavailable", "path" => relative,
+                   "close_allowed" => false, "normative_pass" => false }
+        end
+        [relative, Digest::SHA256.file(path).hexdigest]
+      end
+      unless source_sha256.fetch(RF33_REQUEST_CERTIFICATE_CHECK) == RF33_REQUEST_CERTIFICATE_CHECK_SHA256
+        return { "property" => RF33_REQUEST_CERTIFICATE_PROPERTY, "property_id" => property_id,
+                 "status" => "unknown", "reason" => "trusted_checker_digest_mismatch",
+                 "close_allowed" => false, "normative_pass" => false }
+      end
+      commands = [
+        [lake_path, "build", "Rails.RequestCreation"],
+        [lake_path, "env", "lean", "--version"],
+        [lake_path, "env", "lean", RF33_REQUEST_CERTIFICATE_CHECK]
+      ]
+      result_base = {
+        "property" => RF33_REQUEST_CERTIFICATE_PROPERTY,
+        "checker" => RF33_REQUEST_CERTIFICATE_CHECK,
+        "theorem_contracts" => RF33_REQUEST_CERTIFICATE_CONTRACTS,
+        "theorem_names" => RF33_REQUEST_CERTIFICATE_THEOREMS,
+        "allowed_axioms" => RF33_REQUEST_CERTIFICATE_AXIOMS,
+        "input_sha256" => source_sha256,
+        "commands" => commands,
+        "close_allowed" => false,
+        "normative_pass" => false
+      }
+
+      outputs = []
+      tool_version = nil
+      commands.each do |argv|
+        stdout, stderr, status = Timeout.timeout(120) { Open3.capture3(*argv, chdir: root_path) }
+        outputs << { "argv" => argv, "exit_code" => status.exitstatus,
+                     "stdout_sha256" => Digest::SHA256.hexdigest(stdout),
+                     "stderr_sha256" => Digest::SHA256.hexdigest(stderr) }
+        unless status.success?
+          return result_base.merge("status" => "unknown", "reason" => "lean_command_failed", "runs" => outputs)
+        end
+        if argv.last == "--version"
+          unless stdout.include?("Lean (version #{RF33_REQUEST_LEAN_VERSION}")
+            return result_base.merge("status" => "unknown", "reason" => "lean_toolchain_mismatch", "runs" => outputs)
+          end
+          tool_version = stdout.strip
+        end
+        if argv.last == RF33_REQUEST_CERTIFICATE_CHECK
+          unless rf33_request_certificate_axiom_output_matches?(stdout, stderr)
+            return result_base.merge("status" => "unknown", "reason" => "axiom_closure_mismatch",
+                                     "runs" => outputs)
+          end
+        end
+      end
+
+      after_sha256 = RF33_REQUEST_CERTIFICATE_INPUTS.to_h do |relative|
+        [relative, Digest::SHA256.file(File.join(root_path, relative)).hexdigest]
+      end
+      unless after_sha256 == source_sha256
+        return result_base.merge("status" => "unknown", "reason" => "source_changed_during_check", "runs" => outputs)
+      end
+
+      result_base.merge("status" => "observations_match", "runs" => outputs)
+        .merge("tool_version" => tool_version)
+    rescue Timeout::Error
+      result_base ? result_base.merge("status" => "unknown", "reason" => "lean_timeout") :
+        { "property" => RF33_REQUEST_CERTIFICATE_PROPERTY, "status" => "unknown", "reason" => "lean_timeout",
+          "close_allowed" => false, "normative_pass" => false }
+    rescue Errno::ENOENT, Errno::EACCES, Errno::EISDIR, Errno::ELOOP, Errno::ENOTDIR => error
+      result_base ? result_base.merge("status" => "unknown", "reason" => "certificate_input_unavailable",
+                                      "detail" => error.class.name) :
+        { "property" => RF33_REQUEST_CERTIFICATE_PROPERTY, "status" => "unknown",
+          "reason" => "certificate_input_unavailable", "detail" => error.class.name,
+          "close_allowed" => false, "normative_pass" => false }
+    end
+
+    def run_live_authorization_symbolic(config, root: Dir.pwd)
+      unless config.is_a?(Hash) && config["property"] == LIVE_AUTHORIZATION_POLICY
+        raise InvalidPlan, "unsupported live symbolic authorization property"
+      end
+      required = %w[property actor_ids requester_ids]
+      missing = required - config.keys
+      raise InvalidPlan, "live symbolic execution missing #{missing.join(', ')}" unless missing.empty?
+      extra = config.keys - required
+      raise InvalidPlan, "live symbolic execution has unknown keys #{extra.join(', ')}" unless extra.empty?
+      actors = config["actor_ids"]
+      requesters = config["requester_ids"]
+      unless [actors, requesters].all? { |ids| ids.is_a?(Array) && !ids.empty? && ids.length <= 32 && ids.all? { |id| id.is_a?(Integer) } && ids.uniq == ids }
+        raise InvalidPlan, "identity sets must be unique nonempty integer arrays of at most 32 values"
+      end
+      source_path = File.realpath(File.join(root, LIVE_AUTHORIZATION_SOURCE))
+      expected_path = File.realpath(File.join(__dir__, "..", "..", LIVE_AUTHORIZATION_SOURCE))
+      source_digest = Digest::SHA256.file(source_path).hexdigest
+      expected_digest = Digest::SHA256.file(expected_path).hexdigest
+      base = { "property" => LIVE_AUTHORIZATION_POLICY, "implementation_path" => LIVE_AUTHORIZATION_SOURCE,
+               "implementation_sha256" => source_digest, "independent_oracle_id" => "rf36.approval_identity_rule_v1",
+               "identity_choices" => { "actor_ids" => actors, "requester_ids" => requesters },
+               "cases" => actors.length * requesters.length, "solver" => "z3" }
+      return base.merge("status" => "unknown", "reason" => "source_digest_mismatch") unless source_digest == expected_digest
+
+      # This encoding is intentionally generated here, using only validated integers.
+      # Search for disagreement between the independently stated inequality
+      # oracle and the actual finite Ruby truth table, encoded as a lookup.
+      # Use the digest-pinned checkout path for subprocess execution. The root
+      # supplied by the registry is only used to prove it names these bytes.
+      ruby_rows = live_authorization_ruby_batch(expected_path, actors.product(requesters))
+      table = actors.product(requesters).zip(ruby_rows).map do |(actor, requester), result|
+        "(and (= actor #{smt_integer(actor)}) (= requester #{smt_integer(requester)}) (= ruby_truth #{result ? 'true' : 'false'}))"
+      end
+      smt = ["(declare-const actor Int)", "(declare-const requester Int)",
+             "(declare-const ruby_truth Bool)",
+             "(assert (or #{actors.map { |id| "(= actor #{smt_integer(id)})" }.join(' ')}))",
+             "(assert (or #{requesters.map { |id| "(= requester #{smt_integer(id)})" }.join(' ')}))",
+             "(assert (or #{table.join(' ')}))",
+             "(assert (not (= ruby_truth (not (= actor requester)))))",
+             "(check-sat)"].join("\n")
+      begin
+        stdout, stderr, status = Open3.capture3(ENV.fetch("Z3_BIN", "z3"), "-T:5", "-in", "-smt2", stdin_data: smt)
+      rescue Errno::ENOENT, Errno::EACCES => error
+        return base.merge("status" => "unknown", "reason" => "solver_unavailable", "solver_error" => error.class.name)
+      end
+      return base.merge("status" => "unknown", "reason" => "solver_failed", "solver_exit_code" => status.exitstatus,
+                        "solver_stderr" => stderr) unless status.success?
+      answer = stdout.strip
+      return base.merge("status" => "unknown", "reason" => "solver_unknown", "solver_output" => stdout) unless %w[sat unsat].include?(answer)
+      if answer == "sat"
+        model_smt = smt.sub("(check-sat)", "(check-sat)\n(get-value (actor requester ruby_truth))")
+        begin
+          model_out, model_err, model_status = Open3.capture3(ENV.fetch("Z3_BIN", "z3"), "-T:5", "-in", "-smt2", stdin_data: model_smt)
+        rescue Errno::ENOENT, Errno::EACCES => error
+          return base.merge("status" => "unknown", "reason" => "solver_unavailable", "solver_error" => error.class.name)
+        end
+        unless model_status.success?
+          return base.merge("status" => "unknown", "reason" => "solver_model_failed", "solver_stderr" => model_err,
+                            "solver_output" => model_out, "solver_exit_code" => model_status.exitstatus)
+        end
+        unless model_out.lines.first&.strip == "sat"
+          return base.merge("status" => "unknown", "reason" => "solver_model_status_mismatch", "solver_output" => model_out)
+        end
+        stdout = model_out
+      end
+
+      pairs = actors.product(requesters)
+      actual_values = ruby_rows
+      assignments = pairs.zip(actual_values).map do |(actor, requester), actual|
+        expected = actor != requester # independent rule: self approval is denied
+        { "actor_id" => actor, "requester_id" => requester, "oracle_approved" => expected, "implementation_approved" => actual }
+      end
+      mismatch = assignments.find { |row| row["implementation_approved"] != row["oracle_approved"] }
+      if answer == "sat"
+        smt_int = '(?:-?\\d+|\\(-\\s+\\d+\\))'
+        model = stdout.match(/\Asat\s*\n\s*\(\(actor (?<actor>#{smt_int})\)\s*\(requester (?<requester>#{smt_int})\)\s*\(ruby_truth (?<ruby_truth>true|false)\)\)\s*\z/m)
+        return base.merge("status" => "unknown", "reason" => "invalid_solver_model", "solver_output" => stdout) unless model
+        actor = parse_smt_integer(model[:actor])
+        requester = parse_smt_integer(model[:requester])
+        return base.merge("status" => "unknown", "reason" => "out_of_domain_solver_model") unless actors.include?(actor) && requesters.include?(requester)
+        witness = assignments.find { |row| row["actor_id"] == actor && row["requester_id"] == requester }
+        model_truth = model[:ruby_truth] == "true"
+        unless witness && witness["implementation_approved"] == model_truth &&
+               witness["implementation_approved"] != witness["oracle_approved"]
+          return base.merge("status" => "unknown", "reason" => "spurious_or_unreplayed_sat", "assignments_checked" => assignments.length)
+        end
+        begin
+          replay_values = live_authorization_ruby_batch(expected_path, [[actor, requester]])
+        rescue InvalidPlan => error
+          return base.merge("status" => "unknown", "reason" => "sat_replay_failed", "detail" => error.message)
+        end
+        replayed = replay_values.length == 1 && replay_values.first.equal?(model_truth) &&
+                   replay_values.first != witness["oracle_approved"]
+        unless replayed
+          return base.merge("status" => "unknown", "reason" => "spurious_or_unreplayed_sat", "assignments_checked" => assignments.length)
+        end
+        base.merge("status" => "counterexample", "solver_status" => "sat", "assignments_checked" => assignments.length,
+                   "witness" => witness.merge("replayed_against_implementation" => replayed,
+                                              "independent_oracle_denied" => witness["oracle_approved"] == false))
+      elsif mismatch
+        base.merge("status" => "counterexample", "solver_status" => "unsat", "reason" => "exhaustive_oracle_mismatch", "witness" => mismatch)
+      elsif stdout.lines.first&.strip == "unsat" && assignments.all? { |row| row["implementation_approved"] == row["oracle_approved"] }
+        base.merge("status" => "passed", "solver_status" => "unsat", "assignments_checked" => assignments.length,
+                   "exhaustive_cross_check" => true, "all_assignments_match_oracle" => true)
+      else
+        base.merge("status" => "unknown", "reason" => "solver_result_inconsistent_with_finite_table",
+                   "solver_status" => answer, "assignments_checked" => assignments.length)
+      end
+    rescue SystemCallError => error
+      base ? base.merge("status" => "unknown", "reason" => "source_unavailable", "detail" => error.class.name) : raise
+    end
+
+    def smt_integer(value)
+      value.negative? ? "(- #{value.abs})" : value.to_s
+    end
+
+    def parse_smt_integer(value)
+      value.start_with?("(-") ? -value[/\d+/].to_i : value.to_i
+    end
+
+    def live_authorization_ruby_batch(source_path, pairs)
+      script = <<~'RUBY'
+        require "json"
+        require ARGV.fetch(0)
+        pairs = JSON.parse(STDIN.read)
+        values = pairs.map do |actor, requester|
+          Rf36NeutralPolicy.approve?(role: "manager", actor_tenant: "tenant-a", request_tenant: "tenant-a",
+                                     actor_id: actor, requester_id: requester, total: 1, used: 0, requested: 1)
+        end
+        abort "invalid policy outputs" unless values.all? { |value| value.equal?(true) || value.equal?(false) }
+        puts JSON.generate(values)
+      RUBY
+      stdout, stderr, status = Open3.capture3(RbConfig.ruby, "-e", script, source_path,
+                                              stdin_data: JSON.generate(pairs))
+      raise InvalidPlan, "authorization fixture subprocess failed" unless status.success?
+      values = JSON.parse(stdout)
+      raise InvalidPlan, "malformed authorization fixture response" unless values.is_a?(Array) && values.length == pairs.length && values.all? { |v| v.equal?(true) || v.equal?(false) }
+      values
+    rescue JSON::ParserError, SystemCallError
+      raise InvalidPlan, "malformed authorization fixture response"
+    end
+
+    # Bounded, live differential checks for a deliberately small pure Ruby
+    # policy: threshold_accepts?(value:, threshold:) must equal value >=
+    # threshold. The expectation is implemented here and is never loaded from
+    # target source. Target code runs in a fresh Ruby subprocess per trial batch.
+    # Trusted callers may run a serialized fuzz configuration only after they
+    # explicitly opt in and supply the trusted source root separately.
+    def run_live_ruby_fuzz(config, root:)
+      required = %w[source source_sha256 property module domain seed trials]
+      raise InvalidPlan, "live fuzz config missing #{(required - config.keys).join(', ')}" unless (required - config.keys).empty?
+      raise InvalidPlan, "live fuzz property must be threshold_accepts_v1" unless config["property"] == "threshold_accepts_v1"
+      domain = config["domain"]
+      unless domain.is_a?(Hash) && %w[value threshold].all? { |key| domain[key].is_a?(Hash) } &&
+             %w[value threshold].all? { |key| domain.dig(key, "min").is_a?(Integer) && domain.dig(key, "max").is_a?(Integer) && domain.dig(key, "min") <= domain.dig(key, "max") }
+        raise InvalidPlan, "live fuzz domain requires bounded integer value and threshold ranges"
+      end
+      raise InvalidPlan, "live fuzz ranges are limited to 10000 values" unless %w[value threshold].all? { |key| domain.dig(key, "max") - domain.dig(key, "min") <= 10_000 }
+      seed = config["seed"]
+      trials = config["trials"]
+      raise InvalidPlan, "live fuzz seed must be an integer" unless seed.is_a?(Integer)
+      raise InvalidPlan, "live fuzz trials must be in 1..10000" unless trials.is_a?(Integer) && (1..10_000).cover?(trials)
+      timeout_seconds = config.fetch("timeout_seconds", 5.0)
+      raise InvalidPlan, "live fuzz timeout must be in 0.05..60 seconds" unless timeout_seconds.is_a?(Numeric) && (0.05..60).cover?(timeout_seconds)
+      root_path = File.realpath(root)
+      source_path = File.realpath(File.expand_path(config.fetch("source"), root_path))
+      validate_live_fuzz_source_root!(root_path, source_path)
+      raise InvalidPlan, "live fuzz source missing" unless File.file?(source_path)
+      source_bytes = File.binread(source_path)
+      source_sha = Digest::SHA256.hexdigest(source_bytes)
+      expected_sha = config["source_sha256"]
+      raise InvalidPlan, "live fuzz source_sha256 must be a SHA-256 digest" unless expected_sha.is_a?(String) && expected_sha.match?(/\A[0-9a-f]{64}\z/)
+      if expected_sha && expected_sha != source_sha
+        return { "status" => "stale", "reason" => "source digest mismatch", "source_sha256" => source_sha }
+      end
+      method_name = config.fetch("method", "threshold_accepts?")
+      unless method_name.is_a?(String) && method_name.match?(/\A[a-zA-Z_]\w*[!?]?\z/)
+        raise InvalidPlan, "invalid live fuzz method"
+      end
+      raise InvalidPlan, "live fuzz module must be a constant name" unless config["module"].is_a?(String) && config.fetch("module").match?(/\A[A-Z]\w*\z/)
+      random = Random.new(seed)
+      cases = Array.new(trials) do
+        [random.rand(domain.dig("value", "min")..domain.dig("value", "max")),
+         random.rand(domain.dig("threshold", "min")..domain.dig("threshold", "max"))]
+      end
+      overlap_min = [domain.dig("value", "min"), domain.dig("threshold", "min")].max
+      overlap_max = [domain.dig("value", "max"), domain.dig("threshold", "max")].min
+      cases[0] = [overlap_min, overlap_min] if overlap_min <= overlap_max
+      observations = live_ruby_policy_batch(source_bytes, config.fetch("module"), method_name, cases, timeout_seconds)
+      failing_index = cases.each_index.find { |index| observations[index] != (cases[index][0] >= cases[index][1]) }
+      failing = failing_index && cases[failing_index]
+      result = { "status" => "passed", "property" => config.fetch("property"), "seed" => seed,
+                 "trials" => trials, "cases_executed" => cases.length, "source_sha256" => source_sha,
+                 "oracle_id" => "rails_formal.threshold_accepts_v1",
+                 "replay" => { "source" => config.fetch("source"), "source_sha256" => source_sha,
+                               "property" => config.fetch("property"), "module" => config.fetch("module"),
+                               "method" => method_name, "domain" => domain, "seed" => seed, "trials" => trials } }
+      if failing
+        value, threshold = failing
+        # Bounded shrinking holds the threshold fixed and scans every smaller
+        # declared value, so the returned value is the minimum failing value.
+        shrink_values = (domain.dig("value", "min")..value).to_a
+        shrink_cases = shrink_values.map { |candidate_value| [candidate_value, threshold] }
+        shrink_observations = live_ruby_policy_batch(source_bytes, config.fetch("module"), method_name, shrink_cases, timeout_seconds)
+        shrink_index = shrink_values.each_index.find { |index| shrink_observations[index] != (shrink_values[index] >= threshold) }
+        candidate = shrink_index && shrink_values.fetch(shrink_index)
+        replay_observation = if candidate
+          live_ruby_policy_batch(source_bytes, config.fetch("module"), method_name, [[candidate, threshold]], timeout_seconds).fetch(0)
+        end
+        reproduced = !candidate.nil? && replay_observation != (candidate >= threshold)
+        unless reproduced
+          result.merge!("status" => "unverified", "failures" => 0,
+                        "reason" => "minimized candidate did not reproduce in isolation",
+                        "minimization" => { "kind" => "exhaustive_bounded_value_scan", "candidates" => shrink_values.length,
+                                            "threshold_fixed" => threshold, "replay_status" => "non_reproducible" })
+          return result
+        end
+        result.merge!("status" => "counterexample", "failures" => 1,
+                      "counterexample" => { "value" => candidate, "threshold" => threshold,
+                                            "expected" => candidate >= threshold,
+                                            "observed" => replay_observation },
+                      "minimization" => { "kind" => "exhaustive_bounded_value_scan", "candidates" => shrink_values.length,
+                                          "threshold_fixed" => threshold, "replay_status" => "reproduced" })
+      else
+        result["failures"] = 0
+      end
+      result
+    rescue Timeout::Error
+      { "status" => "timeout", "source_sha256" => (source_sha if defined?(source_sha)), "reason" => "target Ruby subprocess timed out" }
+    end
+
+    def validate_live_fuzz_source_root!(root_path, source_path)
+      return true if source_path.start_with?("#{root_path}#{File::SEPARATOR}")
+
+      raise InvalidPlan, "live fuzz source must be inside root"
+    end
+
+    def live_ruby_policy_batch(source_bytes, module_name, method_name, cases, timeout_seconds)
+      script = <<~'RUBY'
+        require "json"
+        require File.expand_path(ARGV.fetch(0))
+        owner = Object.const_get(ARGV.fetch(1), false)
+        method_name = ARGV.fetch(2).to_sym
+        abort "target method not found" unless owner.respond_to?(method_name, true)
+        cases = JSON.parse(File.read(ARGV.fetch(3)))
+        results = cases.map do |value, threshold|
+          result = owner.public_send(method_name, value: Integer(value), threshold: Integer(threshold))
+          abort "target result is not boolean" unless result == true || result == false
+          result
+        end
+        puts(JSON.generate(results))
+      RUBY
+      status = stdout = stderr = nil
+      Tempfile.create("ruby-fuzz-out") do |stdout_file|
+        Tempfile.create("ruby-fuzz-err") do |stderr_file|
+          Tempfile.create("ruby-fuzz-input") do |input_file|
+            Tempfile.create(["ruby-fuzz-target", ".rb"]) do |target_file|
+              target_file.binmode
+              target_file.write(source_bytes)
+              target_file.flush
+              input_file.write(JSON.generate(cases))
+              input_file.flush
+              pid = Process.spawn(RbConfig.ruby, "-e", script,
+                                  target_file.path, module_name, method_name, input_file.path,
+                                  out: stdout_file, err: stderr_file)
+              begin
+                _pid, status = Timeout.timeout(timeout_seconds) { Process.wait2(pid) }
+              rescue Timeout::Error
+                Process.kill("KILL", pid) rescue nil
+                Process.wait(pid) rescue nil
+                raise
+              end
+            end
+          end
+          stdout_file.rewind
+          stderr_file.rewind
+          stdout = stdout_file.read
+          stderr = stderr_file.read
+        end
+      end
+      raise InvalidPlan, "target Ruby failed: #{stderr.to_s.strip}" unless status.success?
+      results = JSON.parse(stdout)
+      raise InvalidPlan, "target Ruby returned malformed batch" unless results.is_a?(Array) && results.length == cases.length && results.all? { |item| item == true || item == false }
+      results
+    end
+
     def high?(risks, dimension)
       risks[dimension] == "high"
     end
@@ -606,8 +1461,7 @@ module RailsFormal
     PBT_MAX_NESTING = 8
     PBT_MAX_ITEMS = 200
 
-    # A deterministic, recursively key-sorted representation used for the
-    # contract/generator/spec digests recorded beside every counterexample.
+    # The legacy canonical form used for contract and constraint bindings.
     def canonical_pbt_hash(value)
       case value
       when Hash
@@ -619,6 +1473,36 @@ module RailsFormal
         value.map { |entry| canonical_pbt_hash(entry) }
       else
         value
+      end
+    end
+
+    # Replay-only typed encoding prevents JSON version formatting differences
+    # from changing float digests while retaining the exact IEEE-754 value.
+    def canonical_pbt_replay(value)
+      case value
+      when Hash
+        keys = value.keys.map(&:to_s)
+        raise ArgumentError, "ambiguous canonical hash keys" unless keys.uniq.length == keys.length
+        ["object", keys.sort.map do |key|
+          original = value.key?(key) ? key : value.keys.find { |candidate| candidate.to_s == key }
+          [key, canonical_pbt_replay(value[original])]
+        end]
+      when Array
+        ["array", value.map { |entry| canonical_pbt_replay(entry) }]
+      when Float
+        ["float64", [value].pack("G").unpack1("H*")]
+      when Integer
+        ["integer", value.to_s]
+      when String
+        ["string", value]
+      when TrueClass
+        ["boolean", true]
+      when FalseClass
+        ["boolean", false]
+      when NilClass
+        ["null"]
+      else
+        raise ArgumentError, "unsupported PBT replay value: #{value.class}"
       end
     end
 
@@ -726,7 +1610,7 @@ module RailsFormal
       satisfiability_sha256 = pbt_satisfiability_sha256(contract)
       # A subsequent commit of the generated fixtures must not change their
       # own bytes. Track the generator's revision and its actual source digest.
-      revision, status = Open3.capture2e("git", "log", "-1", "--format=%H", "--", File.basename(__FILE__),
+      revision, status = Open3.capture2e(CheckoutGit::ENVIRONMENT, "git", "log", "-1", "--format=%H", "--", File.basename(__FILE__),
                                         chdir: __dir__)
       generator_commit = status.success? && !revision.strip.empty? ? revision.strip : "unknown"
       source_digest = Digest::SHA256.hexdigest(File.binread(__FILE__).gsub("\r\n", "\n"))
@@ -1204,6 +2088,38 @@ module RailsFormal
             JSON.generate(canonical_value(args))
           end
 
+          def canonical_replay_input(value)
+            JSON.generate(canonical_replay_value(value))
+          end
+
+          def canonical_replay_value(value)
+            case value
+            when Hash
+              keys = value.keys.map(&:to_s)
+              raise ArgumentError, "ambiguous canonical hash keys" unless keys.uniq.length == keys.length
+              ["object", keys.sort.map do |key|
+                original = value.key?(key) ? key : value.keys.find { |candidate| candidate.to_s == key }
+                [key, canonical_replay_value(value[original])]
+              end]
+            when Array
+              ["array", value.map { |entry| canonical_replay_value(entry) }]
+            when Float
+              ["float64", [value].pack("G").unpack1("H*")]
+            when Integer
+              ["integer", value.to_s]
+            when String
+              ["string", value]
+            when TrueClass
+              ["boolean", true]
+            when FalseClass
+              ["boolean", false]
+            when NilClass
+              ["null"]
+            else
+              raise ArgumentError, "unsupported PBT replay value: #{value.class}"
+            end
+          end
+
           # Candidate generation is lazy: without a block the method returns an
           # Enumerator, and with a block it yields one candidate at a time.
           # A wide nested value can have an exponential number of recursive
@@ -1490,7 +2406,7 @@ module RailsFormal
             if failure["kind"] == "postcondition"
               stats["accepted_actual_sha256"] = failure["actual_sha256"]
               stats["final_actual_sha256"] = final["actual_sha256"]
-              stats["recorded_result_sha256"] = Digest::SHA256.hexdigest(canonical_input(final["result"]))
+              stats["recorded_result_sha256"] = Digest::SHA256.hexdigest(canonical_replay_input(final["result"]))
             end
             stable_actual = failure["kind"] != "postcondition" ||
               (!failure["actual_sha256"].nil? && failure["actual_sha256"] == final["actual_sha256"] &&
@@ -2066,7 +2982,7 @@ module RailsFormal
               failure["replay"]["error_origin"] = failure["error_origin"] if failure.key?("error_origin")
               failure["replay"]["post_index"] = failure["post_index"] if failure.key?("post_index")
               failure["replay"]["failed"] = failure["failed"] if failure.key?("failed")
-              failure["replay_sha256"] = Digest::SHA256.hexdigest(canonical_input(failure["replay"]))
+              failure["replay_sha256"] = Digest::SHA256.hexdigest(canonical_replay_input(failure["replay"]))
             end
             attempted = tested + rejected + evaluation_timeouts
             diagnosis = if constraint_timeouts.positive?
@@ -2239,7 +3155,7 @@ module RailsFormal
                stats["accepted_actual_sha256"].to_s.match?(/\A[0-9a-f]{64}\z/) &&
                stats["accepted_actual_sha256"] == stats["final_actual_sha256"] &&
                failure["actual_sha256"] == stats["final_actual_sha256"] && replay.key?("result") &&
-               stats["recorded_result_sha256"] == Digest::SHA256.hexdigest(JSON.generate(canonical_pbt_hash(replay["result"])))
+               stats["recorded_result_sha256"] == Digest::SHA256.hexdigest(JSON.generate(canonical_pbt_replay(replay["result"])))
           raise InvalidContract, "inconsistent final postcondition replay"
         end
       else
@@ -2270,7 +3186,7 @@ module RailsFormal
           raise InvalidContract, "refusing to save a non-reproduced counterexample"
         end
         replay = failure.fetch("replay")
-        digest = Digest::SHA256.hexdigest(JSON.generate(canonical_pbt_hash(replay)))
+        digest = Digest::SHA256.hexdigest(JSON.generate(canonical_pbt_replay(replay)))
         raise InvalidContract, "corrupt replay metadata" unless failure["replay_sha256"] == digest
         unless replay["seed"].is_a?(Integer) && replay["target_sha256"].to_s.match?(/\A[0-9a-f]{64}\z/) &&
                replay["violation"].is_a?(String) && replay["violation"] == replay["final_violation"] &&
@@ -2629,17 +3545,13 @@ module RailsFormal
 
     def oracle_report(properties, options = {})
       root = options.fetch(:root, Dir.pwd)
-      # Ruby can fold the options into a single hash when braces are omitted.
-      # A document can request stricter checks, never grant itself execution trust.
-      require_execution = options.fetch(:require_execution, false) ||
-                          (properties.is_a?(Hash) && (properties[:require_execution] || properties["require_execution"]) == true)
+      # This is the serialized-input boundary. A JSON document and caller flags
+      # cannot mint the private live-adapter token required for agreement.
+      # Real executions use OracleAdapter and evaluate_oracle_property directly.
+      require_execution = true
       raise InvalidOracleReport, "oracle report must be an object" unless properties.is_a?(Hash)
       rows = properties.fetch("properties")
       raise InvalidOracleReport, "properties must be a nonempty array" unless rows.is_a?(Array) && !rows.empty?
-      require_execution ||= rows.any? do |row|
-        row.is_a?(Hash) && row["oracles"].is_a?(Hash) &&
-          row["oracles"].values.any? { |oracle| oracle.is_a?(Hash) && oracle.key?("execution") }
-      end
       reports = rows.map do |property|
         evaluate_oracle_property(property, root: root, require_execution: require_execution)
       end
@@ -2661,12 +3573,19 @@ module RailsFormal
       }
     end
 
+    # Kept inside OracleAdapter.run_property and never returned in the report.
+    # A caller-provided Hash can alias the input, even after JSON round-tripping.
+    LiveOracleRun = Struct.new(:results)
+    private_constant :LiveOracleRun
+
     def evaluate_oracle_property(property, root: Dir.pwd, require_execution: false, live_results: nil)
       raise InvalidOracleReport, "oracle property must be an object" unless property.is_a?(Hash)
       id = property.fetch("id")
       expectation = property["resolved_expectation"] || property.fetch("expectation")
       oracles = property.fetch("oracles")
       raise InvalidOracleReport, "property #{id} must name at least two independent oracles" unless oracles.is_a?(Hash) && oracles.length >= 2
+
+      require_execution ||= !live_results.nil? || oracles.values.any? { |row| row.is_a?(Hash) && row.key?("execution") }
 
       source = property["expectation_source"]
       if source && oracles.key?(source)
@@ -2706,7 +3625,7 @@ module RailsFormal
             problems = oracle_execution_problems(name, oracle, root, expected_commit: property["_expected_commit"])
             # Only the adapter holds the actual objects from this invocation.
             # Matching JSON, even with valid file digests, is not an execution.
-            live = live_results && live_results[name]
+            live = live_results.results[name] if LiveOracleRun === live_results
             unless live && live["execution"].equal?(oracle["execution"]) && live["observation"].equal?(observation)
               problems << "oracle #{name} has no live adapter result"
             end
@@ -2773,7 +3692,7 @@ module RailsFormal
       unless execution["exit_status"].is_a?(Integer)
         problems << "oracle #{name} execution has no structured exit status"
       end
-      unless execution["environment"].is_a?(Hash) && execution.dig("environment", "runner").to_s != ""
+      unless execution["environment"].is_a?(Hash) && execution.dig("environment", "runner") == "local_process"
         problems << "oracle #{name} execution has no trusted runner environment"
       end
       expected_sha = execution["output_sha256"].to_s
@@ -2999,7 +3918,7 @@ module RailsFormal
     end
 
     def repository_commit(root)
-      output, status = Open3.capture2e("git", "rev-parse", "HEAD", chdir: File.expand_path(root))
+      output, status = Open3.capture2e(CheckoutGit::ENVIRONMENT, "git", "rev-parse", "HEAD", chdir: File.expand_path(root))
       status.success? ? output.strip : "unknown"
     rescue SystemCallError
       "unknown"
@@ -3136,7 +4055,9 @@ module RailsFormal
           "provenance_problems" => provenance_problems + property_commit_problems,
           "_expected_commit" => commit
         )
-        report = VerificationPortfolio.evaluate_oracle_property(document, root: root, require_execution: true, live_results: executed)
+        report = VerificationPortfolio.evaluate_oracle_property(
+          document, root: root, require_execution: true, live_results: LiveOracleRun.new(executed)
+        )
         report["executions"] = executed.transform_values { |data| data.fetch("execution") }
         report["observations"] = executed.transform_values { |data| data.fetch("observation") }
         report["evidence_problems"] = (report.fetch("evidence_problems") + property_commit_problems).uniq
@@ -3528,6 +4449,49 @@ module RailsFormal
       candidates.find { |path| path && !path.empty? && File.file?(path) }
     end
 
+    def with_quint_server_endpoint(argv)
+      return [argv, nil] unless argv.include?("verify")
+
+      existing = argv.find { |argument| argument.start_with?("--server-endpoint=") }
+      return [argv, existing.split(":", 2).last.to_i] if existing
+
+      port = TCPServer.open("127.0.0.1", 0) { |server| server.addr[1] }
+      [argv + ["--server-endpoint=localhost:#{port}"], port]
+    end
+    private_class_method :with_quint_server_endpoint
+
+    def wait_for_quint_server_shutdown(port, timeout_seconds: 10)
+      return true unless port && port.positive?
+
+      deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + timeout_seconds
+      free_since = nil
+      loop do
+        ipv4_free = quint_port_free?("127.0.0.1", port)
+        ipv6_free = quint_port_free?("::1", port)
+        if ipv4_free && ipv6_free
+          free_since ||= Process.clock_gettime(Process::CLOCK_MONOTONIC)
+          return true if Process.clock_gettime(Process::CLOCK_MONOTONIC) - free_since >= 0.5
+        else
+          free_since = nil
+        end
+        return false if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+
+        sleep 0.05
+      end
+    end
+    private_class_method :wait_for_quint_server_shutdown
+
+    def quint_port_free?(address, port)
+      server = TCPServer.new(address, port)
+      server.close
+      true
+    rescue Errno::EADDRINUSE, Errno::EACCES
+      false
+    rescue Errno::EAFNOSUPPORT, Errno::EADDRNOTAVAIL, SocketError
+      true
+    end
+    private_class_method :quint_port_free?
+
     def normalize_quint_expression(expression)
       expression.to_s.gsub(/\s+/, " ").strip
     end
@@ -3661,12 +4625,16 @@ module RailsFormal
       info = quint_model_property(root, model_path, property)
       relative = info.fetch("path")
       argv = [executable, "verify", relative, "--backend=tlc", "--invariant=#{info.fetch('name')}", "--verbosity=3"]
+      argv, server_port = with_quint_server_endpoint(argv)
       version_argv = [executable, "--version"]
       version_capture = capture_external_command(version_argv, root: root, timeout_seconds: 30)
       tool_version = version_capture.fetch("stdout").strip.lines.first.to_s.strip
       capture = capture_external_command(argv, root: root, timeout_seconds: timeout_seconds)
+      server_shutdown = wait_for_quint_server_shutdown(server_port)
       parsed = parse_quint_tlc_output(capture.fetch("status")&.exitstatus, capture.fetch("output"),
                                      timed_out: capture.fetch("timed_out"))
+      parsed = parsed.merge("result" => "unknown", "exhausted" => false, "termination" => "unknown",
+                            "coverage" => parsed.fetch("coverage").merge("completed" => false, "termination" => "unknown")) unless server_shutdown
       directory = File.expand_path(artifacts_dir || ".rails-formal/quint-exploration", root)
       FileUtils.mkdir_p(directory)
       log = File.join(directory, "quint_tlc_#{Time.now.utc.strftime('%Y%m%dT%H%M%S%L')}_#{Digest::SHA256.hexdigest(capture.fetch('output'))[0, 12]}.log")
@@ -3684,6 +4652,7 @@ module RailsFormal
         "stderr_sha256" => Digest::SHA256.hexdigest(capture.fetch("stderr")),
         "output_sha256" => Digest::SHA256.hexdigest(capture.fetch("output")),
         "artifact" => artifact, "tool_version" => tool_version,
+        "server_endpoint" => server_port, "server_shutdown" => server_shutdown,
         "model_sha256" => info.fetch("model_sha256"), "property_sha256" => info.fetch("sha256"),
         "result" => parsed.fetch("result"), "coverage" => parsed.fetch("coverage"),
         "termination" => parsed.fetch("termination"), "commit" => VerificationPortfolio.repository_commit(root)
@@ -3732,23 +4701,42 @@ module RailsFormal
 
       root = File.expand_path(root)
       info = quint_model_property(root, model.fetch("path"), property)
-      argv = [executable, "verify", info.fetch("path"), "--backend=apalache",
-              "--invariant=#{info.fetch('name')}", "--max-steps=#{depth}", "--verbosity=3"]
+      base_argv = [executable, "verify", info.fetch("path"), "--backend=apalache",
+                   "--invariant=#{info.fetch('name')}", "--max-steps=#{depth}", "--verbosity=3"]
       capture = nil
       parsed = nil
-      2.times do |attempt|
-        capture = capture_external_command(argv, root: root, timeout_seconds: timeout_seconds)
-        parsed = parse_bounded_output(capture.fetch("status")&.exitstatus, capture.fetch("output"),
-                                      timed_out: capture.fetch("timed_out"), depth: depth)
-        break unless parsed.fetch("result") == "error" && attempt.zero? &&
-                     capture.fetch("output").match?(/Apalache server|Address already in use|Failed to bind/i)
-
-        sleep 2
-      end
+      argv = nil
+      server_port = nil
+      server_shutdown = nil
+      attempts = []
       directory = File.expand_path(artifacts_dir || ".rails-formal/quint-exploration", root)
       FileUtils.mkdir_p(directory)
+      2.times do |attempt|
+        argv, server_port = with_quint_server_endpoint(base_argv)
+        capture = capture_external_command(argv, root: root, timeout_seconds: timeout_seconds)
+        server_shutdown = wait_for_quint_server_shutdown(server_port)
+        parsed = parse_bounded_output(capture.fetch("status")&.exitstatus, capture.fetch("output"),
+                                      timed_out: capture.fetch("timed_out"), depth: depth)
+        attempt_log = File.join(directory, "quint_bounded_attempt#{attempt + 1}_#{Time.now.utc.strftime('%Y%m%dT%H%M%S%L')}_#{Digest::SHA256.hexdigest(capture.fetch('output'))[0, 12]}.log")
+        File.binwrite(attempt_log, capture.fetch("output"))
+        attempts << {
+          "command" => argv, "exit_status" => capture.fetch("status")&.exitstatus,
+          "signal" => capture.fetch("status")&.termsig, "timed_out" => capture.fetch("timed_out"),
+          "duration_seconds" => capture.fetch("duration_seconds"), "server_shutdown" => server_shutdown,
+          "result" => parsed.fetch("result"), "output_sha256" => Digest::SHA256.hexdigest(capture.fetch("output")),
+          "artifact" => { "path" => attempt_log.sub("#{root}/", "").tr("\\", "/"),
+                          "sha256" => Digest::SHA256.file(attempt_log).hexdigest }
+        }
+        startup_failure = capture.fetch("status") && !capture.fetch("status").success? &&
+          capture.fetch("output").match?(/Address already in use|EADDRINUSE|Failed to bind|Failed to launch Apalache server|Timed out waiting for Apalache server/i)
+        break unless attempt.zero? && startup_failure
+
+        sleep 0.1
+      end
       log = File.join(directory, "quint_bounded_#{Time.now.utc.strftime('%Y%m%dT%H%M%S%L')}_#{Digest::SHA256.hexdigest(capture.fetch('output'))[0, 12]}.log")
       File.binwrite(log, capture.fetch("output"))
+      parsed = parsed.merge("result" => "unknown", "termination" => "unknown",
+                            "coverage" => parsed.fetch("coverage").merge("completed" => false, "termination" => "unknown")) unless server_shutdown
       artifact = { "path" => log.sub("#{root}/", "").tr("\\", "/"),
                    "sha256" => Digest::SHA256.file(log).hexdigest }
       commit = VerificationPortfolio.repository_commit(root)
@@ -3756,6 +4744,7 @@ module RailsFormal
         "adapter" => "quint_apalache_bounded", "command" => argv, "cwd" => root,
         "exit_status" => capture.fetch("status")&.exitstatus, "signal" => capture.fetch("status")&.termsig,
         "timed_out" => capture.fetch("timed_out"), "duration_seconds" => capture.fetch("duration_seconds"),
+        "server_endpoint" => server_port, "server_shutdown" => server_shutdown, "attempts" => attempts,
         "stdout_sha256" => Digest::SHA256.hexdigest(capture.fetch("stdout")),
         "stderr_sha256" => Digest::SHA256.hexdigest(capture.fetch("stderr")),
         "output_sha256" => Digest::SHA256.hexdigest(capture.fetch("output")),
@@ -3767,7 +4756,7 @@ module RailsFormal
       {
         "schema_version" => 3, "kind" => "rails_formal_exploration_adapter_result",
         "method" => "bounded", "result" => parsed.fetch("result"),
-        "execution_status" => capture.fetch("timed_out") ? "timeout" : "completed",
+        "execution_status" => if capture.fetch("timed_out") then "timeout" elsif server_shutdown then "completed" else "incomplete" end,
         "exhausted" => false,
         "termination" => parsed.fetch("termination"),
         "bounds" => { "depth" => depth, "states" => parsed.dig("coverage", "states") },
@@ -4016,12 +5005,11 @@ module RailsFormal
       raise InvalidExplorationReport, "model does not exist: #{model.fetch('path')}" unless File.file?(absolute)
 
       relative = absolute.sub("#{root}/", "").tr("\\", "/")
-      # Each Quint process launches Apalache. Avoid sharing its default port.
-      port = TCPServer.open("127.0.0.1", 0) { |server| server.addr[1] }
-      argv = [executable, "verify", relative, "--backend=tlc", "--no-invariant", "--verbosity=3",
-              "--server-endpoint=localhost:#{port}"]
+      argv = [executable, "verify", relative, "--backend=tlc", "--no-invariant", "--verbosity=3"]
+      argv, port = with_quint_server_endpoint(argv)
       capture = capture_external_command(argv, root: root, timeout_seconds: timeout_seconds)
-      initial_states = captured_initial_count(capture)
+      server_shutdown = wait_for_quint_server_shutdown(port)
+      initial_states = server_shutdown ? captured_initial_count(capture) : nil
       directory = File.expand_path(artifacts_dir || ".rails-formal/quint-exploration", root)
       FileUtils.mkdir_p(directory)
       log = File.join(directory, "quint_initial_#{Time.now.utc.strftime('%Y%m%dT%H%M%S%L')}_#{Digest::SHA256.hexdigest(capture.fetch('output'))[0, 12]}.log")
@@ -4032,6 +5020,7 @@ module RailsFormal
         "adapter" => "quint_tlc_initial", "command" => argv, "cwd" => root,
         "exit_status" => capture.fetch("status")&.exitstatus, "signal" => capture.fetch("status")&.termsig,
         "timed_out" => capture.fetch("timed_out"), "duration_seconds" => capture.fetch("duration_seconds"),
+        "server_endpoint" => port, "server_shutdown" => server_shutdown,
         "stdout_sha256" => Digest::SHA256.hexdigest(capture.fetch("stdout")),
         "stderr_sha256" => Digest::SHA256.hexdigest(capture.fetch("stderr")),
         "output_sha256" => Digest::SHA256.hexdigest(capture.fetch("output")),
@@ -4085,7 +5074,18 @@ module RailsFormal
         base = command.find { |argument| argument.start_with?("--out-itf=") }&.split("=", 2)&.last
         FileUtils.rm_f(Dir.glob("#{base.sub(/\.itf\.json\z/, '')}*.itf.json")) if base
       end
-      replay = VerificationPortfolio.capture_external_command(command, root: root, timeout_seconds: 240)
+      replay_command = command
+      replay_port = nil
+      if %w[quint_tlc quint_apalache_bounded].include?(adapter)
+        replay_base = command.reject { |argument| argument.start_with?("--server-endpoint=") }
+        replay_command, replay_port = with_quint_server_endpoint(replay_base)
+      end
+      replay = VerificationPortfolio.capture_external_command(replay_command, root: root, timeout_seconds: 240)
+      replay_shutdown = nil
+      if %w[quint_tlc quint_apalache_bounded].include?(adapter)
+        replay_shutdown = wait_for_quint_server_shutdown(replay_port)
+        issues << "replayed Apalache server did not shut down" unless replay_shutdown
+      end
       replayed = case adapter
       when "quint_tlc"
         parse_quint_tlc_output(replay.fetch("status")&.exitstatus, replay.fetch("output"),
@@ -4117,6 +5117,8 @@ module RailsFormal
         }
       end
       issues << "replayed result #{replayed['result'].inspect} does not match #{execution['result'].inspect}" unless replayed.fetch("result") == execution.fetch("result")
+      issues << "Apalache server did not shut down after the recorded execution" if
+        %w[quint_tlc quint_apalache_bounded].include?(adapter) && execution["server_shutdown"] == false
       %w[states initial_states states_left_on_queue transitions branches action_sequences].each do |key|
         expected = execution.dig("coverage", key)
         actual = replayed.dig("coverage", key)
@@ -4128,7 +5130,9 @@ module RailsFormal
         "status" => issues.empty? ? "verified" : "failed",
         "issues" => issues,
         "replayed_result" => replayed,
-        "command" => command
+        "command" => replay_command,
+        "server_endpoint" => replay_port,
+        "server_shutdown" => replay_shutdown
       }
     end
 
@@ -5623,8 +6627,9 @@ module RailsFormal
       end
 
       def run_method(spec, timeout_seconds: 60, baseline: false)
-        argv = spec.fetch("command")
+        argv = spec.fetch("command").dup
         adapter = spec.fetch("adapter")
+        argv, quint_server_port = VerificationPortfolio.__send__(:with_quint_server_endpoint, argv) if adapter == "quint"
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         stdout = (+"").force_encoding(Encoding::UTF_8)
         stderr = (+"").force_encoding(Encoding::UTF_8)
@@ -5662,13 +6667,19 @@ module RailsFormal
           readers.each { |reader| reader.join(0.25) }
         end
         duration = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+        server_shutdown = VerificationPortfolio.__send__(:wait_for_quint_server_shutdown, quint_server_port) if quint_server_port
         stdout = stdout.dup.force_encoding(Encoding::UTF_8).scrub
         stderr = stderr.dup.force_encoding(Encoding::UTF_8).scrub
         base = {
           "adapter" => adapter, "command" => argv, "exit_status" => status, "signal" => signal,
           "duration_seconds" => duration.round(3), "stdout" => stdout, "stderr" => stderr,
+          "server_endpoint" => quint_server_port, "server_shutdown" => server_shutdown,
           "stdout_sha256" => Digest::SHA256.hexdigest(stdout), "stderr_sha256" => Digest::SHA256.hexdigest(stderr)
         }
+        if quint_server_port && !server_shutdown
+          return base.merge("classification" => "error", "reason" => "Quint left its isolated Apalache server running",
+                            "structured" => { "server_shutdown" => false })
+        end
         if timed_out
           return base.merge("classification" => "unknown", "reason" => "timeout",
                             "structured" => { "timed_out" => true, "termination" => termination })
@@ -5861,7 +6872,7 @@ module RailsFormal
       end
 
       def current_commit
-        output, status = Open3.capture2e("git", "rev-parse", "HEAD", chdir: root)
+        output, status = Open3.capture2e(CheckoutGit::ENVIRONMENT, "git", "rev-parse", "HEAD", chdir: root)
         status.success? ? output.strip : "unknown"
       rescue SystemCallError
         "unknown"
@@ -5874,7 +6885,10 @@ module RailsFormal
           begin
             helper = Process.spawn("taskkill", "/PID", pid.to_s, "/T", "/F", out: File::NULL, err: File::NULL)
             helper_wait = Process.detach(helper)
-            Process.kill("KILL", helper) unless helper_wait.join(1)
+            unless helper_wait.join(10)
+              Process.kill("KILL", helper)
+              helper_wait.join(1)
+            end
           rescue Errno::ENOENT, Errno::EACCES, Errno::EPERM, Errno::ESRCH
             # A restricted host may still allow termination of our direct child.
           end

@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "digest"
 require "json"
 require "minitest/autorun"
 require "time"
@@ -38,7 +39,17 @@ class GGateSyncTest < Minitest::Test
   end
 
   def snapshot
-    @snapshot ||= load_json("rails_formal/assurance/github_issue_state.json")
+    @snapshot ||= begin
+      path = ENV["RF_G5_SNAPSHOT"]
+      pin = ENV["RF_G5_SNAPSHOT_SHA256"]
+      if path || pin
+        bytes = File.binread(ENV.fetch("RF_G5_SNAPSHOT"))
+        assert_equal pin, Digest::SHA256.hexdigest(bytes), "G5 snapshot digest mismatch"
+        JSON.parse(bytes.force_encoding("UTF-8"), allow_duplicate_key: false)
+      else
+        load_json("rails_formal/assurance/github_issue_state.json")
+      end
+    end
   end
 
   def target_issues
@@ -65,7 +76,8 @@ class GGateSyncTest < Minitest::Test
   def test_snapshot_is_fresh_complete_and_excludes_pull_requests
     RailsFormal::AssuranceSync.validate_snapshot!(
       snapshot, now: Time.now.utc, max_age_hours: MAX_AGE_HOURS,
-      expected_repository: "stockedge/lean-ruby-transpiler"
+      expected_repository: RailsFormal::AssuranceSync::DEFAULT_REPOSITORY,
+      expected_repository_id: catalog.fetch("github_snapshot").fetch("repository_id")
     )
     assert_equal true, snapshot.dig("pagination", "complete")
     assert_operator snapshot.dig("pagination", "excluded_pull_requests"), :>, 0
@@ -73,11 +85,22 @@ class GGateSyncTest < Minitest::Test
     assert_equal "gh_api", snapshot.fetch("provider")
   end
 
+  def test_snapshot_with_the_right_name_but_wrong_identity_is_rejected
+    wrong = snapshot.merge("repository_id" => "another-repository")
+    error = assert_raises(RailsFormal::AssuranceSync::InvalidSnapshot) do
+      RailsFormal::AssuranceSync.validate_snapshot!(
+        wrong, now: Time.iso8601(wrong.fetch("captured_at")), max_age_hours: MAX_AGE_HOURS,
+        expected_repository_id: catalog.fetch("github_snapshot").fetch("repository_id")
+      )
+    end
+    assert_includes error.message, "repository id"
+  end
+
   def test_target_issue_bodies_revisions_conditions_and_contracts_are_synchronized
     blockers = RailsFormal::AssuranceSync.sync_blockers(
       snapshot: snapshot, catalog: catalog, resolution: resolution,
       contracts: contracts, audit: audit, now: Time.now.utc,
-      max_age_hours: MAX_AGE_HOURS, expected_repository: "stockedge/lean-ruby-transpiler"
+      max_age_hours: MAX_AGE_HOURS, expected_repository: RailsFormal::AssuranceSync::DEFAULT_REPOSITORY
     )
     assert_empty blockers
 
@@ -118,7 +141,7 @@ class GGateSyncTest < Minitest::Test
     eligibility = RailsFormal::AssuranceSync.close_eligibility(
       snapshot: snapshot, catalog: catalog, resolution: resolution,
       contracts: contracts, audit: audit, now: Time.now.utc,
-      max_age_hours: MAX_AGE_HOURS, expected_repository: "stockedge/lean-ruby-transpiler",
+      max_age_hours: MAX_AGE_HOURS, expected_repository: RailsFormal::AssuranceSync::DEFAULT_REPOSITORY,
       live: false
     ).to_h { |item| [item.fetch("number"), item] }
 

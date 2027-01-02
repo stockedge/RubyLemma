@@ -5,6 +5,7 @@ require "digest"
 require "json"
 require "open3"
 require "tmpdir"
+require_relative "../tools/rails_formal"
 
 class Rf36NativeTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
@@ -30,14 +31,6 @@ class Rf36NativeTest < Minitest::Test
     end
   end
 
-  def run_suite(name, env, path)
-    out, err, status = Open3.capture3({ env => path }, RbConfig.ruby, "test/rf36_#{name}_test.rb",
-                                     "--seed", "36", chdir: ROOT)
-    assert status.success?, "#{out}\n#{err}"
-    assert_match(/^[1-9]\d* runs, [1-9]\d* assertions, 0 failures, 0 errors, 0 skips$/, out)
-    JSON.parse(File.binread(path))
-  end
-
   def reference(binary, calls)
     input = calls.map do |call|
       values = call.fetch_values(*FIELDS)
@@ -60,7 +53,50 @@ class Rf36NativeTest < Minitest::Test
       binary_sha = Digest::SHA256.file(binary).hexdigest
       shared_path = File.join(dir, "shared.json")
       trace_path = File.join(dir, "trace.json")
-      shared = run_suite("shared_error", "RF36_SHARED_REPORT", shared_path)
+      specs = [["shared_error", "RF36_SHARED_REPORT", shared_path, 1],
+               ["quint_policy", "RF36_OBSERVATIONS", trace_path, 3]]
+      workers = specs.map do |name, env, path, expected_runs|
+        Thread.new do
+          begin
+            out, err, status = Open3.capture3({ env => path }, RbConfig.ruby,
+                                              "test/rf36_#{name}_test.rb", "--seed", "36", chdir: ROOT)
+            { name: name, expected_runs: expected_runs, path: path, out: out, err: err, status: status }
+          rescue StandardError => e
+            { name: name, expected_runs: expected_runs, path: path, out: "", err: "#{e.class}: #{e.message}",
+              status: nil }
+          end
+        end
+      end
+      workers.each(&:join)
+      child_results = workers.map(&:value)
+      child_failures = []
+      child_results.each do |child|
+        begin
+          assert child.fetch(:status)&.success?,
+                 "#{child.fetch(:name)} subprocess failed\n#{child.fetch(:out)}\n#{child.fetch(:err)}"
+        rescue Minitest::Assertion => e
+          child_failures << e.message
+        end
+        counts = RailsFormalCLI.minitest_counts(child.fetch(:out))
+        begin
+          assert_equal child.fetch(:expected_runs), counts&.fetch("runs"), child.fetch(:out)
+        rescue Minitest::Assertion => e
+          child_failures << e.message
+        end
+        begin
+          assert RailsFormalCLI.minitest_complete?(counts, child.fetch(:expected_runs)), child.fetch(:out)
+        rescue Minitest::Assertion => e
+          child_failures << e.message
+        end
+        begin
+          assert File.file?(child.fetch(:path)), "missing #{child.fetch(:name)} report"
+        rescue Minitest::Assertion => e
+          child_failures << e.message
+        end
+      end
+      flunk child_failures.join("\n") unless child_failures.empty?
+      shared = JSON.parse(File.binread(shared_path))
+      trace = JSON.parse(File.binread(trace_path))
       controls = shared.fetch("controls")
       assert_equal 13, controls.size
       calls = controls.values.map { |row| row.fetch("call") }
@@ -74,9 +110,9 @@ class Rf36NativeTest < Minitest::Test
           id unless fixed[:decisions].fetch(index) == expected.fetch(responses.fetch(id).last)
         end
       end
-      assert_equal [[], ["manager_same_tenant_exact_balance"], ["other_tenant_manager_denied"]], witnesses
+      assert_equal [[], %w[manager_same_tenant_exact_balance], %w[other_tenant_manager_denied],
+                    %w[member_same_tenant_denied unknown_role_denied], %w[self_approval_denied]], witnesses
 
-      trace = run_suite("quint_policy", "RF36_OBSERVATIONS", trace_path)
       rows = trace.fetch("observations")
       assert_equal 36, trace.dig("pbt", "seed")
       assert_equal 4096, trace.dig("pbt", "attempted")
@@ -89,18 +125,46 @@ class Rf36NativeTest < Minitest::Test
                      row.fetch_values("index", "lean", "quint", "result", "rspec"), "row #{index}"
       end
 
-      # Mutate the independent implementation too. The fixed controls must catch it.
-      mutant = File.join(dir, "mutant.rs")
+      # Also give Rust the same faults as Rails, the policy IR and Z3.
+      # Agreement across all four must still contradict a fixed control.
       source = File.read(SOURCE)
-      assert_equal 1, source.scan("spent > budget").size
-      File.write(mutant, source.sub("spent > budget", "spent >= budget"))
-      assert_equal binary_sha, Digest::SHA256.file(binary).hexdigest
-      mutant_dir = File.join(dir, "changed")
-      Dir.mkdir(mutant_dir)
-      mutated_binary = build(mutant_dir, mutant)
-      changed = reference(mutated_binary, calls)
-      differences = controls.keys.each_index.select { |i| changed[:decisions][i] != fixed[:decisions][i] }
-      assert_equal ["manager_same_tenant_exact_balance"], differences.map { |i| controls.keys[i] }
+      faults = {
+        %w[manager_same_tenant_exact_balance] => ["spent > budget", "spent >= budget"],
+        %w[other_tenant_manager_denied] => [" || owner != tenant", " || (owner != tenant && false)"],
+        %w[member_same_tenant_denied unknown_role_denied] => [' || role != "manager"', ""],
+        %w[self_approval_denied] => ["actor_id == requester_id", "(actor_id == requester_id && false)"]
+      }
+      common_errors = faults.to_h do |ids, (before, after)|
+        id = ids.first
+        mutant_dir = File.join(dir, id)
+        Dir.mkdir(mutant_dir)
+        mutant = File.join(mutant_dir, "mutant.rs")
+        assert_equal 1, source.scan(before).size
+        intended_bytes = source.sub(before, after).b
+        File.binwrite(mutant, intended_bytes)
+        assert_equal intended_bytes, File.binread(mutant), "mutant source bytes for #{id}"
+        mutated_binary = build(mutant_dir, mutant)
+        assert_equal binary_sha, Digest::SHA256.file(binary).hexdigest
+        changed = reference(mutated_binary, calls)
+        assert_equal fixed[:input_sha256], changed[:input_sha256]
+        matches = shared.fetch("runs").select { |run| run.fetch("differences") == ids }
+        assert_equal 1, matches.size
+        run = matches.first
+        assert_equal controls.keys.map { |key| expected.fetch(run.fetch("responses").fetch(key).last) },
+                     changed[:decisions]
+        differences = controls.keys.each_with_index.filter_map do |key, index|
+          key unless expected.fetch(controls.fetch(key).fetch("expected")) == changed[:decisions].fetch(index)
+        end
+        assert_equal ids, differences
+        ids.each do |key|
+          assert_equal run.fetch("ir").fetch(key), changed[:decisions].fetch(controls.keys.index(key)) == "allow", key
+        end
+        refute_equal binary_sha, Digest::SHA256.file(mutated_binary).hexdigest
+        [id, changed.merge(source_sha256: Digest::SHA256.file(mutant).hexdigest,
+                           binary_sha256: Digest::SHA256.file(mutated_binary).hexdigest,
+                           differences: differences, ruby_sha256: run.fetch("ruby_sha256"),
+                           policy_sha256: run.fetch("policy_sha256"))]
+      end
       return unless (output = ENV["RF36_NATIVE_REPORT"])
 
       version, err, status = Open3.capture3(COMPILER, "-Vv")
@@ -109,12 +173,14 @@ class Rf36NativeTest < Minitest::Test
         compiler: version, flags: %w[--edition=2021 -Dwarnings], normative_approved: false,
         source_sha256: Digest::SHA256.file(SOURCE).hexdigest, binary_sha256: binary_sha,
         fixed: fixed, sampled: sampled, shared_error_witnesses: witnesses,
-        mutant: changed.merge(source_sha256: Digest::SHA256.file(mutant).hexdigest,
-                              binary_sha256: Digest::SHA256.file(mutated_binary).hexdigest,
-                              differences: differences.map { |i| controls.keys[i] }),
+        mutant: common_errors.fetch("manager_same_tenant_exact_balance"),
+        common_errors: common_errors,
         shared: shared, trace: trace
       }
-      File.open(output, "wbx") { |file| file.write(JSON.generate(report)) }
+      report[:run_id] = ENV.fetch("RF36_NATIVE_RUN_ID") if ENV.key?("RF36_NATIVE_RUN_ID")
+      bytes = JSON.generate(report)
+      File.open(output, "wbx") { |file| file.write(bytes) }
+      puts "\nRF36_NATIVE_SHA256=#{Digest::SHA256.hexdigest(bytes)}"
     end
   end
 end

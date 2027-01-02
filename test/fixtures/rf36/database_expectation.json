@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "rf36_synthetic_installed_database_expectation",
+  "scope": "The rows and transaction effects of database_probe.rb with leave_service.rb; not Rails D11.",
+  "schema": {
+    "leave_requests": ["id", "approved"],
+    "employees": ["id"],
+    "audits": ["request_id", "approved"]
+  },
+  "initial_snapshot": {
+    "requests": [[17, 0], [18, 0]],
+    "employees": [[42], [43]],
+    "audits": []
+  },
+  "cases": [
+    {
+      "frame": "approved",
+      "service_input": true,
+      "request_id": 17,
+      "employee_id": 42,
+      "before": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "durable": {"requests": [[17, 1], [18, 0]], "employees": [[42], [43]], "audits": [[17, 1]]},
+      "changes": 2
+    },
+    {
+      "frame": "approved_17_43",
+      "service_input": true,
+      "request_id": 17,
+      "employee_id": 43,
+      "before": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "durable": {"requests": [[17, 1], [18, 0]], "employees": [[42], [43]], "audits": [[17, 1]]},
+      "changes": 2
+    },
+    {
+      "frame": "approved_other",
+      "service_input": true,
+      "request_id": 18,
+      "employee_id": 43,
+      "before": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "durable": {"requests": [[17, 0], [18, 1]], "employees": [[42], [43]], "audits": [[18, 1]]},
+      "changes": 2
+    },
+    {
+      "frame": "approved_18_42",
+      "service_input": true,
+      "request_id": 18,
+      "employee_id": 42,
+      "before": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "durable": {"requests": [[17, 0], [18, 1]], "employees": [[42], [43]], "audits": [[18, 1]]},
+      "changes": 2
+    },
+    {
+      "frame": "rejected",
+      "service_input": false,
+      "request_id": 17,
+      "employee_id": 42,
+      "before": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "durable": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "changes": 1
+    },
+    {
+      "frame": "rejected_17_43",
+      "service_input": false,
+      "request_id": 17,
+      "employee_id": 43,
+      "before": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "durable": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "changes": 1
+    },
+    {
+      "frame": "rejected_other",
+      "service_input": false,
+      "request_id": 18,
+      "employee_id": 43,
+      "before": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "durable": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "changes": 1
+    },
+    {
+      "frame": "rejected_18_42",
+      "service_input": false,
+      "request_id": 18,
+      "employee_id": 42,
+      "before": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "durable": {"requests": [[17, 0], [18, 0]], "employees": [[42], [43]], "audits": []},
+      "changes": 1
+    }
+  ]
+}

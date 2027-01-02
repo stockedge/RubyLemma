@@ -52,9 +52,35 @@ examples and the approved balance bound. General Gregorian equivalence,
 dynamic lookup in arbitrary Ruby, the frontend and emitter remain outside
 the proof. A local replay supplies no release approval.
 
+## Bounded CRuby division source trace (#188 W188.1, W188.4)
+
+`rails_formal/assurance/cruby_4_0_10_division_trace.json` pins the upstream
+CRuby `v4.0.10` tag, commit and official release archive digest, plus SHA256
+digests for the four source files used in this trace. In that tagged source,
+`insns.def` routes `opt_div` through `vm_opt_div`; fixnum operands under the
+operator redefinition guard use `rb_fix_div_fix`. A zero divisor returns the
+fallback marker, and the ordinary `Integer /` implementation raises
+`ZeroDivisionError`. The test runs the installed CRuby 4.0.10 executable,
+checks that `-3 / 2` disassembles to `opt_div`, and observes `-3 / 2 == -2`,
+`3 / -2 == -2`, `-3 / -2 == 1` and `1 / 0` raising `ZeroDivisionError`.
+The runtime check requires `RUBY_REVISION` to equal the pinned source commit.
+An offline recheck hashes the raw bytes of the four files in an extracted
+official source tree; its negative control changes a temporary copy of
+`numeric.c` and must reject it. Set `RUBY4_BIN` to the CRuby 4.0.10 executable
+and `CRUBY_SOURCE_ROOT` to the extracted `ruby-4.0.10` directory when running
+this test. Other negative controls reject altered manifest digests, arithmetic
+results and opcode evidence.
+
+This is a pinned source-path inventory and a finite observation of the local
+CRuby executable. It does not reproduce a CRuby build or establish equivalence
+between CRuby generated code/VM IR and the Lean model; JIT configurations,
+other CRuby versions and arbitrary Integer operands are outside this check.
+The upstream source is referenced by tag and digest, not vendored.
+
 ## Replay
 
 ```sh
+RUBY4_BIN=/path/to/cruby-4.0.10 CRUBY_SOURCE_ROOT=/path/to/ruby-4.0.10 ruby test/cruby_division_trace_test.rb
 lake build ML50 lean_ruby
 (cd vendor/ruby-lean/ruby-lean && lake build rubycore)
 ruby tools/ml50_ruby.rb > .lake/ruby125-report.json

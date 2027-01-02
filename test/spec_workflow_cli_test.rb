@@ -224,6 +224,84 @@ class SpecWorkflowCliTest < Minitest::Test
     end
   end
 
+  def test_contract_edge_lean_operators_prove_and_reject_obligations
+    gate = RailsFormal::SpecAnswerabilityGate
+    p_var = { "var" => "p" }
+    q_var = { "var" => "q" }
+    premise = { "and" => [{ "ne" => [p_var, q_var] }, p_var] }
+    consequence = { "ne" => [q_var, p_var] }
+    render = lambda do |ast|
+      case ast
+      when p_var then "p"
+      when q_var then "q"
+      when premise then "((p != q) and p)"
+      when consequence then "(q != p)"
+      else raise "unexpected test formula: #{ast.inspect}"
+      end
+    end
+    make_contract = lambda do |id, precondition, guarantee = p_var|
+      guarantee_text = render.call(guarantee)
+      { "id" => id, "precondition" => render.call(precondition), "guarantee" => guarantee_text,
+        "conclusion" => guarantee_text,
+        "formal" => { "precondition" => precondition, "guarantee" => guarantee, "conclusion" => guarantee } }
+    end
+    graph = { "formal_context" => { "variables" => { "p" => "Prop", "q" => "Prop" } } }
+
+    proved = gate.verify_contract_edge_implications(make_contract.call("parent", premise),
+                                                    make_contract.call("child", consequence), graph)
+    assert_equal "lean_checked", proved.fetch("status"), proved.inspect
+    assert_equal [[], []], proved.fetch("axiom_dependencies").values
+    assert_includes proved.fetch("lean_source"), "∀ (p : Prop) (q : Prop)"
+    assert_includes proved.fetch("lean_source"), "(p ≠ q) ∧ p"
+    assert_includes proved.fetch("lean_source"), "\u2192 ((q \u2260 p))"
+    assert_includes proved.fetch("lean_source"), "exact Ne.symm h.1"
+    refute_includes proved.fetch("lean_source"), "import Lean"
+    refute_includes proved.fetch("lean_source"), "omega"
+    refute_includes proved.fetch("lean_source"), "Rails.StringAmbiguity"
+    refute_includes proved.fetch("lean_source"), "Rails.CollectionAmbiguity"
+    assert_includes proved.fetch("lean_source"), "#print axioms parent_precondition_implies_child_requirement"
+
+    rejected = gate.verify_contract_edge_implications(make_contract.call("parent", p_var),
+                                                      make_contract.call("child", q_var), graph)
+    assert_equal "unknown", rejected.fetch("status")
+    assert_equal "formal_obligation_not_proved", rejected.fetch("reason")
+    refute rejected.fetch("timed_out", false)
+  end
+
+  def test_contract_ne_symmetry_does_not_bypass_general_search_for_unrelated_consequence
+    gate = RailsFormal::SpecAnswerabilityGate
+    var = ->(name) { { "var" => name } }
+    ne = ->(left, right) { { "ne" => [var.call(left), var.call(right)] } }
+    zero = { "int" => 0 }
+    premise = { "and" => [{ "ne" => [var.call("x"), zero] }, { "gt" => [var.call("x"), { "int" => 2 }] }] }
+    conclusion = { "gt" => [var.call("x"), { "int" => 1 }] }
+    assert_nil gate.contract_ne_symmetry_projection(premise, conclusion)
+    assert_equal "h.1", gate.contract_ne_symmetry_projection(premise, { "ne" => [zero, var.call("x")] })
+    nested = { "and" => [var.call("irrelevant"), { "and" => [{ "ne" => [var.call("x"), zero] }, var.call("x")] }] }
+    assert_equal "h.2.1", gate.contract_ne_symmetry_projection(nested, { "ne" => [zero, var.call("x")] })
+    disjunction = { "or" => [{ "ne" => [var.call("x"), zero] }, ne.call("a", "b")] }
+    assert_nil gate.contract_ne_symmetry_projection(disjunction, { "ne" => [zero, var.call("x")] })
+
+    gt_two = { "gt" => [var.call("x"), { "int" => 2 }] }
+    gt_one = { "gt" => [var.call("x"), { "int" => 1 }] }
+    swapped_ne = { "ne" => [zero, var.call("x")] }
+    contract = lambda do |id, pre, guarantee|
+      rendered_pre = gate.render_contract_formula(pre)
+      rendered_guarantee = gate.render_contract_formula(guarantee)
+      { "id" => id, "precondition" => rendered_pre, "guarantee" => rendered_guarantee,
+        "conclusion" => rendered_guarantee,
+        "formal" => { "precondition" => pre, "guarantee" => guarantee, "conclusion" => guarantee } }
+    end
+    proved = gate.verify_contract_edge_implications(
+      contract.call("parent", premise, swapped_ne),
+      contract.call("child", gt_one, premise),
+      { "formal_context" => { "variables" => { "x" => "Int" } } }
+    )
+    assert_equal "lean_checked", proved.fetch("status"), proved.inspect
+    assert_includes proved.fetch("lean_source"), "omega"
+    assert_includes proved.fetch("lean_source"), "exact Ne.symm h.1"
+  end
+
   def test_verify_contract_graph_cli_reports_fresh_evidence_binding_status
     Dir.mktmpdir("contract-graph-cli-fresh-evidence") do |dir|
       graph = evidence_bound_contract_graph(dir)
@@ -486,6 +564,20 @@ class SpecWorkflowCliTest < Minitest::Test
 
       extracted = run_cli.call("extract", "--spec", spec, "--class", "StaleStatePolicy", "--method", "allowed?")
       assert_equal 1, extracted.dig("counts", "success")
+      artifact = JSON.parse(File.binread(state)).fetch("stages").fetch("extract").fetch("artifact")
+      { "revision_mismatch" => artifact.merge("revision" => "not-a-commit"),
+        "count_mismatch" => artifact.merge("counts" => artifact.fetch("counts").merge("success" => 99)) }.each do |code, changed|
+        path = File.join(dir, "#{code}.json")
+        File.binwrite(path, JSON.generate(changed))
+        out, err, status = Open3.capture3("ruby", CLI, "generalize", "--domain", "amount", "--input", path)
+        assert status.success?, err
+        rejected = JSON.parse(out)
+        assert_equal "evidence_stale", rejected.fetch("status")
+        assert_equal ["rspec_evidence_document_invalid"], rejected.fetch("stale_artifacts")
+        assert_includes rejected.fetch("verification_errors"), code
+        assert_equal false, rejected.fetch("normative_approved")
+        assert_empty rejected.fetch("candidates", [])
+      end
       File.write(spec, File.read(spec).sub("value.positive?", "value.negative?"))
 
       result = run_cli.call("generalize", "--domain", "amount")

@@ -4,11 +4,14 @@ require "digest"
 require "fileutils"
 require "json"
 require "minitest/autorun"
+require "open3"
+require "rbconfig"
 require "tmpdir"
 require_relative "../lib/rails_formal/verification_portfolio"
 
 class Rf36NegativeTest < Minitest::Test
   P = RailsFormal::VerificationPortfolio
+  ROOT = File.expand_path("..", __dir__)
 
   def with_root
     Dir.mktmpdir("rf36-negative-") do |root|
@@ -83,6 +86,36 @@ class Rf36NegativeTest < Minitest::Test
     assert_includes report.dig("properties", 0, "evidence_problems").join(" "), "no adapter execution evidence"
   end
 
+  def test_oracle_cli_requires_private_live_execution_even_when_json_opts_out
+    with_root do |root|
+      input = File.join(root, "oracles.json")
+      output = File.join(root, "report.json")
+      document = {
+        "require_execution" => false,
+        "properties" => [{
+          "id" => "rf36-self-reported",
+          "expectation" => true,
+          "oracles" => {
+            "ruby" => { "kind" => "implementation", "status" => "ok", "value" => true },
+            "lean" => { "kind" => "proof", "status" => "ok", "value" => true }
+          }
+        }]
+      }
+      File.write(input, JSON.generate(document))
+      _stdout, stderr, status = Open3.capture3(
+        RbConfig.ruby, File.join(ROOT, "tools/verification_portfolio.rb"),
+        "oracles", "--input", input, "--output", output, chdir: ROOT
+      )
+      assert_equal 3, status.exitstatus
+      assert_equal "", stderr
+      report = JSON.parse(File.read(output))
+      assert_equal true, report.fetch("execution_required")
+      assert_equal "incomplete", report.fetch("status")
+      assert_includes report.dig("properties", 0, "evidence_problems").join(" "),
+                      "no adapter execution evidence"
+    end
+  end
+
   def test_serialized_claims_cannot_supply_live_results_or_disable_execution_checks
     with_root do |root|
       property = property_with_recorded_evidence(root, same_artifact: false)
@@ -112,6 +145,24 @@ class Rf36NegativeTest < Minitest::Test
       assert_includes report.dig("properties", 0, "evidence_problems").join(" "), "live adapter"
       refute_equal "agree", report.fetch("status"),
                    "input JSON must not be able to self-assert an execution runner and matching digests"
+    end
+  end
+
+  def test_direct_evaluator_rejects_caller_supplied_live_results_even_with_local_runner_metadata
+    with_root do |root|
+      property = property_with_recorded_evidence(root, same_artifact: false)
+      %w[caller-asserted-runner local_process].each do |runner|
+        property.fetch("oracles").each_value do |oracle|
+          oracle["execution"]["environment"] = { "runner" => runner, "platform" => RUBY_PLATFORM, "ruby" => RUBY_VERSION }
+        end
+        [true, false].each do |required|
+          report = P.evaluate_oracle_property(property, root: root, require_execution: required,
+                                              live_results: property.fetch("oracles"))
+          assert_equal "error", report.fetch("status"), runner
+          assert_equal 2, report.fetch("evidence_problems").grep(/no live adapter result/).size
+        end
+      end
+      assert_equal "error", P.evaluate_oracle_property(property, root: root).fetch("status")
     end
   end
 

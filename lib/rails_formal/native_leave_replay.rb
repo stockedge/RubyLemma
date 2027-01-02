@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
 require "tmpdir"
+require "securerandom"
 require_relative "leave_replay"
 require_relative "leave_rspec_replay"
+require_relative "leave_regression"
 
 module RailsFormal
   module NativeLeaveReplay
@@ -12,6 +14,13 @@ module RailsFormal
                   "invalid" => [422, { "error_class" => "ArgumentError" }] }.freeze
 
     FIELDS = %w[role actor_tenant request_tenant actor_id requester_id total used requested].freeze
+
+    MUTATION_SOURCE_EDITS = {
+      "manager_same_tenant_exact_balance" => ["spent > budget", "spent >= budget"],
+      "other_tenant_manager_denied" => [" || owner != tenant", " || (owner != tenant && false)"],
+      "member_same_tenant_denied" => [' || role != "manager"', ""],
+      "self_approval_denied" => ["actor_id == requester_id", "(actor_id == requester_id && false)"]
+    }.freeze
 
     def self.decisions_for(calls, reference)
       decisions = reference.fetch("decisions")
@@ -24,6 +33,115 @@ module RailsFormal
       raise "Rust input sequence changed" unless Digest::SHA256.hexdigest(input) == reference.fetch("input_sha256")
 
       decisions
+    end
+
+    class UniqueFields < Hash
+      def []=(key, value)
+        raise JSON::ParserError, "duplicate native evidence field" if key?(key)
+
+        super
+      end
+    end
+
+    def self.checked_decisions(calls, reference)
+      values = decisions_for(calls, reference)
+      raise "invalid Rust result" unless reference["exit"].eql?(0) && values.all? { |v| RESPONSES.key?(v) }
+      digest = Digest::SHA256.hexdigest(values.join("\n") + "\n")
+      raise "Rust output changed" unless digest == reference["stdout_sha256"]
+
+      values
+    end
+
+    def self.check_report(bytes, stdout, run_id)
+      receipts = stdout.lines.map(&:strip).grep(/\ARF36_NATIVE_SHA256=/)
+      raise "native receipt mismatch" unless receipts == ["RF36_NATIVE_SHA256=#{Digest::SHA256.hexdigest(bytes)}"]
+
+      report = JSON.parse(bytes, object_class: UniqueFields, allow_duplicate_key: false)
+      fields = %w[compiler flags normative_approved source_sha256 binary_sha256 fixed sampled
+                  shared_error_witnesses mutant common_errors shared trace run_id]
+      raise "unexpected native report" unless report.is_a?(Hash) && report.keys.sort == fields.sort
+      raise "missing compiler evidence" unless report["compiler"].is_a?(String) &&
+        !report["compiler"].strip.empty? && report["flags"] == %w[--edition=2021 -Dwarnings]
+      raise "wrong native run" unless report.fetch("run_id") == run_id && report["normative_approved"] == false
+
+      fixture = File.join(ROOT, LeaveReplay::FIXTURE)
+      digest = ->(name) { Digest::SHA256.file(File.join(fixture, name)).hexdigest }
+      raise "different Rust reference" unless report["source_sha256"] == digest.call("reference.rs")
+      shared = report.fetch("shared")
+      file = "independent_expectation.json"
+      controls = JSON.parse(File.binread(File.join(fixture, file))).fetch("expectation").fetch("policy_cases")
+      raise "different controls" unless shared["normative_approved"] == false &&
+        shared["expectation_sha256"] == digest.call(file) && controls.eql?(shared["controls"]) && controls.size == 13
+      raise "changed control order" unless controls.keys == shared.fetch("controls").keys
+      calls = controls.values.map { |row| row.fetch("call") }
+      fixed = checked_decisions(calls, report.fetch("fixed"))
+      controls.values.zip(fixed).each do |row, decision|
+        raise "fixed decision mismatch" unless RESPONSES.fetch(decision).last.eql?(row.fetch("expected"))
+      end
+      check_mutations(report, controls, calls, fixed)
+
+      trace = report.fetch("trace")
+      rows = trace.fetch("observations")
+      pbt = trace.fetch("pbt")
+      raise "incomplete generated cases" unless rows.size >= 1800 &&
+        pbt.values_at("status", "seed", "attempted", "tested", "discarded", "failures")
+           .eql?(["passed", 36, 4096, rows.size, 4096 - rows.size, []]) && rows.size <= 4096
+      samples = rows.map { |row| row.fetch("call") }
+      summary = trace.fetch("rspec")
+      raise "incomplete RSpec evidence" unless
+        summary.values_at("execution_complete", "exit", "example_count", "failure_count", "pending_count",
+                          "failed_indices", "target_sha256", "input_sha256").eql?(
+          [true, 0, rows.size, 0, 0, [], digest.call("neutral_policy.rb"), Digest::SHA256.hexdigest(JSON.generate(samples))]
+        )
+      checked_decisions(samples, report.fetch("sampled")).each_with_index do |decision, index|
+        expected = [index, decision, decision, decision == "allow", decision == "allow"]
+        raise "observation mismatch at #{index}" unless decision != "invalid" &&
+          rows.fetch(index).fetch_values("index", "lean", "quint", "result", "rspec").eql?(expected)
+      end
+      report
+    end
+
+    def self.check_mutations(report, controls, calls, fixed)
+      witnesses = [%w[manager_same_tenant_exact_balance], %w[other_tenant_manager_denied],
+                   %w[member_same_tenant_denied unknown_role_denied], %w[self_approval_denied]]
+      faults = report.fetch("common_errors")
+      check_mutation_sources(faults)
+      runs = report.fetch("shared").fetch("runs")
+      raise "missing shared error" unless faults.keys.sort == witnesses.map(&:first).sort &&
+        report["shared_error_witnesses"] == [[]] + witnesses && runs.map { |r| r.fetch("differences") } == [[]] + witnesses &&
+        report["mutant"].eql?(faults.fetch(witnesses.first.first))
+      hashes = [report, *faults.values].map { |r| r.fetch("binary_sha256") }
+      raise "missing or reused Rust binary" unless hashes.uniq.size == hashes.size &&
+        hashes.all? { |h| h.is_a?(String) && h.match?(/\A[0-9a-f]{64}\z/) }
+      runs.each_with_index do |run, i|
+        ids = run.fetch("differences")
+        result = i.zero? ? fixed : checked_decisions(calls, faults.fetch(ids.first))
+        differences = controls.keys.zip(fixed, result).filter_map { |id, a, b| id unless a == b }
+        raise "wrong mutant witnesses" unless differences == ids &&
+          (i.zero? || faults.fetch(ids.first).fetch("differences") == ids)
+        expected = controls.keys.zip(result.map { |v| RESPONSES.fetch(v) }).to_h
+        raise "shared Rails result mismatch" unless expected.eql?(run.fetch("responses"))
+        ir = expected.reject { |_, (code, _)| code == 422 }.transform_values { |_, body| body.fetch("allowed") }
+        solver = run.fetch("comparison")
+        indices = ids.map { |id| ir.keys.index(id) }
+        raise "shared IR or solver mismatch" unless run["ir"].eql?(ir) && run["z3_exit"].eql?(0) &&
+          run.fetch("z3_stdout").lines(chomp: true) == ir.values.map(&:to_s) &&
+          solver.values_at("status", "executed_rows", "results", "disagreements")
+                .eql?([i.zero? ? "consistent" : "disagree", ir.size, ir.values, indices])
+      end
+    end
+
+    def self.check_mutation_sources(faults)
+      source = File.binread(File.join(ROOT, LeaveReplay::FIXTURE, "reference.rs"))
+      raise "unexpected mutation set" unless faults.keys.sort == MUTATION_SOURCE_EDITS.keys.sort
+
+      MUTATION_SOURCE_EDITS.each do |id, (before, after)|
+        raise "ambiguous common error mutation" unless source.scan(before).size == 1
+
+        expected = Digest::SHA256.hexdigest(source.sub(before, after))
+        raise "common error source mismatch: #{id}" unless faults.fetch(id).fetch("source_sha256") == expected
+      end
+      true
     end
 
     def self.compare(dir, report, source, revision)
@@ -54,10 +172,15 @@ module RailsFormal
       File.binwrite(File.join(dir, "calls.json"), JSON.generate(calls))
       probe = File.join(ROOT, "test/fixtures/rf36/rails_probe.rb")
       args = [RbConfig.ruby, "-e", 'STDIN.reopen("calls.json", "rb"); load ARGV.shift', probe, target]
-      out, err, code = RailsFormalCLI.capture(args, chdir: dir, timeout: 180)
+      timeout = LeaveReplay.minimum_replay_timeout_seconds
+      begin
+        out, err, code = RailsFormalCLI.capture(args, chdir: dir, timeout: timeout)
+      rescue Timeout::Error
+        raise Timeout::Error, "minimum Rails probe timed out after #{timeout} seconds"
+      end
       raise "Rails probe exit #{code}: #{err}" unless code == 0
 
-      data = JSON.parse(out)
+      data = JSON.parse(out, object_class: UniqueFields, allow_duplicate_key: false)
       responses = data.fetch("responses")
       raise "different target" unless data.fetch("target_sha256") == Digest::SHA256.hexdigest(source)
       raise "incomplete response sequence" unless responses.keys == calls.keys
@@ -159,7 +282,12 @@ module RailsFormal
         raise "different Rust source" unless Digest::SHA256.file(rust).hexdigest == reference_sha
         binary = File.join(dir, Gem.win_platform? ? "reference.exe" : "reference")
         cmd = [ENV.fetch("RUSTC", "rustc"), "--edition=2021", "-Dwarnings", rust, "-o", binary]
-        _, err, code = RailsFormalCLI.capture(cmd, chdir: dir, timeout: 60)
+        timeout = LeaveReplay.minimum_compile_timeout_seconds
+        begin
+          _, err, code = RailsFormalCLI.capture(cmd, chdir: dir, timeout: timeout)
+        rescue Timeout::Error
+          raise Timeout::Error, "minimum Rust reference compilation timed out after #{timeout} seconds"
+        end
         raise "reference build failed: #{err}" unless code == 0
 
         evidence["binary_sha256"] = Digest::SHA256.file(binary).hexdigest
@@ -230,7 +358,8 @@ module RailsFormal
       Dir.mkdir(output, 0o700)
       Dir.mktmpdir("native-leave") do |dir|
         pending = File.join(dir, "observations.json")
-        env = { "RF36_NATIVE_REPORT" => pending, "MT_CPU" => "1", "MT_NO_PLUGINS" => "1",
+        run_id = SecureRandom.hex(16)
+        env = { "RF36_NATIVE_RUN_ID" => run_id, "RF36_NATIVE_REPORT" => pending, "MT_CPU" => "1", "MT_NO_PLUGINS" => "1",
                 "QUINT_BIN" => ENV.fetch("QUINT_BIN", "quint") }
         args = [RbConfig.ruby, "test/rf36_native_test.rb", "--seed", "36"]
         begin
@@ -239,21 +368,21 @@ module RailsFormal
           out, err, code = "", e.message, nil
         end
         File.binwrite(File.join(output, "native.log"), out + "\n" + err)
-        return unless code == 0 && out.match?(/^2 runs, [1-9]\d* assertions, 0 failures, 0 errors, 0 skips$/)
+        return unless code == 0 && RailsFormalCLI.minitest_complete?(RailsFormalCLI.minitest_counts(out), 2)
         return unless File.size?(pending)
 
         path = File.join(output, "report.json")
-        unless policy
-          File.open(path, "wbx") { |file| IO.copy_stream(pending, file) }
-          return [path, true]
-        end
-
         begin
-          report = JSON.parse(File.binread(pending))
+          bytes = File.binread(pending)
+          report = check_report(bytes, out, run_id)
+          unless policy
+            File.open(path, "wbx") { |file| file.write(bytes) }
+            return [path, true]
+          end
           external = Dir.mktmpdir("leave-target") do |probe_dir|
             compare(probe_dir, report, source, revision)
           end
-        rescue Timeout::Error, SystemCallError, JSON::ParserError, KeyError, RuntimeError, TypeError => e
+        rescue Timeout::Error, SystemCallError, JSON::ParserError, KeyError, RuntimeError, TypeError, NoMethodError, ArgumentError => e
           File.open(File.join(output, "native.log"), "ab") { |file| file.puts e.message }
           return
         end
@@ -273,10 +402,24 @@ module RailsFormal
           database["service_commit"] = service_revision
           external["database"] = database
         end
+        if (minimum = external["minimum_replay"])
+          regression = LeaveRegression.write_minimum(minimum, output)
+          minimum["regression"] = regression if regression
+        end
+        if database && database["status"] == "mismatch"
+          spec = LeaveRegression.write_database(database, database.fetch("expectation_sha256"), output,
+                                                 minimum: external["minimum_replay"])
+          database["regression"] = spec if spec
+        end
         report["external_policy"] = external
+        changed = LeaveReplay.changed_inputs(policy, source, service, service_bytes)
+        unless changed.empty?
+          report["changed_inputs"] = changed
+          report["status"] = "incomplete"
+        end
         File.open(path, "wbx") { |file| file.write(JSON.generate(report)) }
         matched = external.fetch("differences").empty? && rspec["status"] == "matched" && status == "passed"
-        [path, matched && (!service || database.fetch("status") == "matched")]
+        [path, changed.empty? && matched && (!service || database.fetch("status") == "matched")]
       end
     end
   end

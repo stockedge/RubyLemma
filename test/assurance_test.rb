@@ -81,7 +81,7 @@ class AssuranceTest < Minitest::Test
     report = validate
     assert_equal catalog.fetch("issue_count"), report.fetch("issue_count")
     assert_equal catalog.fetch("acceptance_criteria_count"), report.fetch("criterion_count")
-    assert_equal 25, report.fetch("status_counts").fetch("resolved")
+    assert_equal 24, report.fetch("status_counts").fetch("resolved")
     resolved = report.fetch("issues").select { |issue| issue.fetch("status") == "resolved" }
                           .map { |issue| issue.fetch("number") }
     assert_includes resolved, 2
@@ -101,7 +101,23 @@ class AssuranceTest < Minitest::Test
     refute_includes resolved, 52
     refute_includes resolved, 62
     refute_includes resolved, 84
-    assert_equal 25, resolved.length
+    refute_includes resolved, 17
+    assert_equal 24, resolved.length
+  end
+
+  def test_reopened_issue_17_leaves_criteria_open_and_preserves_evidence_history
+    entry = resolution.fetch("issues").fetch("17")
+    assert_equal "open", entry.fetch("status")
+    assert_equal Array.new(4, "not_run"), entry.fetch("criteria")
+    assert_equal %w[E17-1 E17-2 E17-3 E17-4 E17-5 E17-6 E17-7 E17-8],
+                 entry.fetch("evidence").map { |item| item.fetch("id") }
+    assert_equal [[0, 1, 2], [6], [3, 6, 7], [4, 5, 6, 7]], entry.fetch("criterion_evidence")
+
+    finding = audit.fetch("issues").fetch("17")
+    assert_equal "partial", finding.fetch("verdict")
+    assert_includes finding.fetch("blockers").join(" "), "17.C1"
+    assert_includes finding.fetch("blockers").join(" "), "17.U1"
+    assert_includes finding.fetch("required_to_close"), "17.RF.17.C1"
   end
 
   def test_review_issues_are_tracked_and_not_prematurely_resolved

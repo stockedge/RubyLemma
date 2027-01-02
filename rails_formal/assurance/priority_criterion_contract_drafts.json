@@ -1,0 +1,574 @@
+{
+  "schema_version": 2,
+  "kind": "rails_formal_criterion_contract_drafts",
+  "source_snapshot": {
+    "path": "post650/issues.json",
+    "sha256": "3f0c523e7ba76d3225e7d7c53a095b85d979c6d461599f2a033e63449dc81be8"
+  },
+  "source_proposal": {
+    "path": "rails_formal/assurance/priority_contract_proposals.json",
+    "sha256": "fb6ea8b607a3d61a47c5b0c2e8d26c7f747824daed04af2dc0777a466295653b"
+  },
+  "authority": {
+    "review_state": "not_reviewed",
+    "close_allowed": false,
+    "active_ledger_write": false,
+    "promotion_allowed": false
+  },
+  "contracts": {
+    "33.RF.33.C1": {
+      "property": "rf33_request_creation_retry_conflict_v1",
+      "subject": "Rails/RequestCreation.lean and the Rails request replay portfolio",
+      "scope": "Issue #33 criterion 33.RF.33.C1: authorized same-payload retry reuses the original request and payload conflict preserves the original rows",
+      "observed_property": "authorized same-payload retry reuses the original request and payload conflict preserves the original rows",
+      "check_method": {
+        "kind": "test",
+        "input": "test/verification_portfolio_33_test.rb",
+        "command": "ruby test/verification_portfolio_33_test.rb --seed 33",
+        "description": "Run the exact pending proposal checks; all results remain unreviewed observations."
+      },
+      "expected_proposition": "For the same pinned request histories, independently derive retry and conflict outcomes across the Rails replay, PBT, Quint and Lean work in W1-W3. Bind each method's result to its exact commit, input digest, seed or trial budget, command exit and observed rows; agreement between methods alone is insufficient.",
+      "required_evidence": [
+        "test",
+        "command",
+        "model_check",
+        "proof",
+        "replay",
+        "artifact"
+      ],
+      "boundary_ok": false,
+      "expected_executions": [
+        {
+          "kind": "test",
+          "input": "test/verification_portfolio_33_test.rb",
+          "command": "ruby test/verification_portfolio_33_test.rb --seed 33"
+        },
+        {
+          "kind": "test",
+          "input": "test/g_gate_execution_binding_test.rb",
+          "command": "ruby test/g_gate_execution_binding_test.rb --seed 33"
+        },
+        {
+          "kind": "test",
+          "input": "test/rf33_request_replay_test.rb",
+          "command": "ruby test/rf33_request_replay_test.rb --seed 33"
+        },
+        {
+          "kind": "test",
+          "input": "test/rf33_concurrent_request_test.rb",
+          "command": "ruby test/rf33_concurrent_request_test.rb --seed 33"
+        },
+        {
+          "kind": "test",
+          "input": "test/rf33_ruby_mutation_test.rb",
+          "command": "ruby test/rf33_ruby_mutation_test.rb --seed 33"
+        },
+        {
+          "kind": "test",
+          "input": "test/rf33_independent_contract_test.rb",
+          "command": "ruby test/rf33_independent_contract_test.rb --seed 33"
+        }
+      ],
+      "expected_documents": [],
+      "expected_artifacts": [],
+      "expected_proof": [],
+      "expected_runs": [],
+      "awaiting_evidence": true,
+      "body_id": "RF.33.C1",
+      "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+      "mandatory": true,
+      "depends_on": [
+        84,
+        95
+      ],
+      "acceptance_expectation": {
+        "oracle": "request call and durable row relation, independently derived from implementation output",
+        "scope": {
+          "seed": 33,
+          "histories": 32,
+          "calls_per_history": 5,
+          "requested_days": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "status_counts": {
+          "201": 32,
+          "200": 64,
+          "409": 64
+        },
+        "durable_invariants": {
+          "request_rows_per_key": 1,
+          "audit_rows_per_key": 1,
+          "leave_used_after_history": 0,
+          "same_payload_retry_reuses_created_row": true,
+          "different_payload_conflict_preserves_created_row": true
+        },
+        "lean_theorems": [
+          "Rails.RequestCreation.retry_does_not_add_row",
+          "Rails.RequestCreation.payload_conflict_preserves_existing_rows"
+        ]
+      },
+      "provenance": {
+        "source_snapshot": "supplied issue snapshot",
+        "source_snapshot_sha256": "3f0c523e7ba76d3225e7d7c53a095b85d979c6d461599f2a033e63449dc81be8",
+        "source_proposal": "rails_formal/assurance/priority_contract_proposals.json",
+        "source_proposal_sha256": "fb6ea8b607a3d61a47c5b0c2e8d26c7f747824daed04af2dc0777a466295653b",
+        "issue_number": 33,
+        "criterion_id": "33.RF.33.C1",
+        "issue_revision": "I_kwDOWFSSGM8AAAABmZmTig@2026-12-14T15:11:46Z",
+        "issue_body_sha256": "7bc6c068e994ebb052f5ac551aaa19127313cc89fb8fdb63962254e4168a54bc",
+        "criterion_request": {
+          "body_id": "RF.33.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "depends_on": [
+            84,
+            95
+          ],
+          "mandatory": true,
+          "reason": "missing_contract",
+          "status": "requires_independent_contract"
+        },
+        "acceptance_expectation_sha256": "76514c4d62004b962e119797083df7f6c6af1dbac97bf99482bce8ee2d86a483",
+        "review_state": "not_reviewed"
+      }
+    },
+    "36.RF.36.C1": {
+      "property": "rf36_request_identity_database_effects_v1",
+      "subject": "RF36 independent policy fixture, installed-gem DB probe, and Rails D11 request test",
+      "scope": "Issue #36 criterion 36.RF.36.C1: request and employee identity plus durable approved, rejected, and rollback effects",
+      "observed_property": "request and employee identity plus durable approved, rejected, and rollback effects",
+      "check_method": {
+        "kind": "test",
+        "input": "test/rf36_gem_replay_test.rb",
+        "command": "ruby test/rf36_gem_replay_test.rb --seed 36",
+        "description": "Run the exact pending proposal checks; all results remain unreviewed observations."
+      },
+      "expected_proposition": "For the synthetic installed-gem lane, the independently sourced policy oracle, four request/employee pairs, boolean service inputs and row/SQL oracle are checked as one finite probe. Separately, the named local Rails D11 command observes the stated request-owner and audit identities, retries, committed policy rejection and injected rollback. These are distinct schemas and evidence lanes; neither result is substituted for the other.",
+      "required_evidence": [
+        "test",
+        "command",
+        "replay",
+        "artifact"
+      ],
+      "boundary_ok": false,
+      "expected_executions": [
+        {
+          "kind": "test",
+          "input": "test/rf36_gem_replay_test.rb",
+          "command": "ruby test/rf36_gem_replay_test.rb --seed 36"
+        },
+        {
+          "kind": "test",
+          "input": "test/rf36_negative_test.rb",
+          "command": "ruby test/rf36_negative_test.rb --seed 36"
+        },
+        {
+          "kind": "test",
+          "input": "test/rf36_native_cli_test.rb",
+          "command": "ruby test/rf36_native_cli_test.rb --seed 36"
+        },
+        {
+          "kind": "test",
+          "input": "test/rf36_effects_cli_test.rb",
+          "command": "ruby test/rf36_effects_cli_test.rb --seed 36"
+        },
+        {
+          "kind": "test",
+          "input": "rails_example/test/active_record_request_test.rb",
+          "command": "bundle exec ruby rails_example/test/active_record_request_test.rb"
+        }
+      ],
+      "expected_documents": [],
+      "expected_artifacts": [],
+      "expected_proof": [],
+      "expected_runs": [],
+      "awaiting_evidence": true,
+      "body_id": "RF.36.C1",
+      "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+      "mandatory": true,
+      "depends_on": [
+        84,
+        95
+      ],
+      "acceptance_expectation": {
+        "policy_decision_oracle": {
+          "file": "test/fixtures/rf36/independent_expectation.json",
+          "scope": "neutral policy input to expected allow/error result"
+        },
+        "synthetic_installed_gem_database_probe": {
+          "probe_file": "test/fixtures/rf36/database_probe.rb",
+          "service_file": "test/fixtures/rf36/leave_service.rb",
+          "row_and_sql_oracle_file": "lib/rails_formal/leave_database_effects.rb",
+          "database_expectation_file": "test/fixtures/rf36/database_expectation.json",
+          "database_expectation_sha256": "e6a2b5551aee8b4855587ee6cc96c30d722f31ecbabb76b5e6ff16d321a7fde0",
+          "independent_oracle_test_command_id": "rf36_effects_cli",
+          "independent_oracle_test_command": "ruby test/rf36_effects_cli_test.rb --seed 36",
+          "request_employee_pairs": [
+            [
+              17,
+              42
+            ],
+            [
+              17,
+              43
+            ],
+            [
+              18,
+              42
+            ],
+            [
+              18,
+              43
+            ]
+          ],
+          "service_input_values": [
+            true,
+            false
+          ],
+          "audit_columns": [
+            "request_id",
+            "approved"
+          ],
+          "true_input_effects": {
+            "target_request_approved_value": 1,
+            "other_request_unchanged": true,
+            "employee_rows_unchanged": true,
+            "audit_row": [
+              "request_id",
+              1
+            ],
+            "transaction_event": "transaction_commit"
+          },
+          "false_input_effects": {
+            "request_rows_unchanged": true,
+            "employee_rows_unchanged": true,
+            "audit_rows_unchanged": true,
+            "transaction_event": "transaction_rollback"
+          }
+        },
+        "real_rails_d11_observation": {
+          "command_id": "rf36_real_rails_d11",
+          "command": "bundle exec ruby rails_example/test/active_record_request_test.rb",
+          "environment": {
+            "BUNDLE_GEMFILE": "rails_example/Gemfile",
+            "BUNDLE_PATH": "external Rails bundle directory"
+          },
+          "harness_and_assertions_file": "rails_example/test/active_record_request_test.rb",
+          "lean_finite_model_file": "test/fixtures/rf36/RailsD03.lean",
+          "request_owner_pairs": [
+            [
+              17001,
+              42001
+            ],
+            [
+              17002,
+              42002
+            ],
+            [
+              17003,
+              42001
+            ],
+            [
+              17004,
+              42002
+            ]
+          ],
+          "audit_identity_fields": [
+            "event",
+            "actor_id",
+            "employee_id",
+            "request_id"
+          ],
+          "retry_effect": "business and audit rows unchanged",
+          "policy_rejection_effect": "business rows unchanged; one attributed rejection audit commits",
+          "injected_exception_effect": "after audit insert, employee/request/audit snapshots restore"
+        },
+        "limits": [
+          "The installed-gem probe is a synthetic schema and does not exercise Rails associations, actor identity, employee counters, or Rails retries.",
+          "The Rails D11 run is a local sample-app observation on private SQLite; it is not an independent normative policy oracle or proof for arbitrary apps, database backends, or concurrent schedules.",
+          "The Rails identity Lean equations check generated finite observations and do not authenticate rows or prove a general SQL refinement."
+        ],
+        "installed_cli_report_required": true
+      },
+      "provenance": {
+        "source_snapshot": "supplied issue snapshot",
+        "source_snapshot_sha256": "3f0c523e7ba76d3225e7d7c53a095b85d979c6d461599f2a033e63449dc81be8",
+        "source_proposal": "rails_formal/assurance/priority_contract_proposals.json",
+        "source_proposal_sha256": "fb6ea8b607a3d61a47c5b0c2e8d26c7f747824daed04af2dc0777a466295653b",
+        "issue_number": 36,
+        "criterion_id": "36.RF.36.C1",
+        "issue_revision": "I_kwDOWFSSGM8AAAABmZmbeA@2026-12-14T15:11:49Z",
+        "issue_body_sha256": "00585fe6b8b966987d726cef85249d208a0a397627dc387860ca3c6e62a18775",
+        "criterion_request": {
+          "body_id": "RF.36.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "depends_on": [
+            84,
+            95
+          ],
+          "mandatory": true,
+          "reason": "missing_contract",
+          "status": "requires_independent_contract"
+        },
+        "acceptance_expectation_sha256": "1db3c4a7f9af3419b76ad085022e2b14658f4a7c5ff234941dd998cc17c3dbbd",
+        "review_state": "not_reviewed"
+      }
+    },
+    "95.G101": {
+      "property": "ml50_payment_role_domain_v1",
+      "subject": "ML50 shared payment contract and Kotlin, Python, Ruby, and Rust consumers",
+      "scope": "Issue #95 criterion 95.G101: role-based fee, allowance, approval, and net values for the complete finite domain and 751 boundary",
+      "observed_property": "role-based fee, allowance, approval, and net values for the complete finite domain and 751 boundary",
+      "check_method": {
+        "kind": "test",
+        "input": "test/ml50_payment_contract_test.rb",
+        "command": "ruby test/ml50_payment_contract_test.rb --seed 95",
+        "description": "Run the exact pending proposal checks; all results remain unreviewed observations."
+      },
+      "expected_proposition": "For each of the four roles, compare amounts 0 through 750 against the independently stated shared-domain expectation. At amount 751, each consumer reports fee 78, denies and returns net zero, while the shared API rejects the request without writing output. Preserve all 4 by 752 role/amount cases and identify the contract used by each language.",
+      "required_evidence": [
+        "test",
+        "command",
+        "model_check",
+        "artifact"
+      ],
+      "boundary_ok": false,
+      "expected_executions": [
+        {
+          "kind": "test",
+          "input": "test/ml50_payment_contract_test.rb",
+          "command": "ruby test/ml50_payment_contract_test.rb --seed 95"
+        },
+        {
+          "kind": "test",
+          "input": "test/ml50_payment_boundary_test.rb",
+          "command": "ruby test/ml50_payment_boundary_test.rb --seed 95"
+        },
+        {
+          "kind": "test",
+          "input": "test/ml50_payment_boundary_evidence_test.rb",
+          "command": "ruby test/ml50_payment_boundary_evidence_test.rb --seed 95"
+        },
+        {
+          "kind": "test",
+          "input": "test/ml50_payment_recheck_test.rb",
+          "command": "ruby test/ml50_payment_recheck_test.rb --seed 95"
+        }
+      ],
+      "expected_documents": [],
+      "expected_artifacts": [],
+      "expected_proof": [],
+      "expected_runs": [],
+      "awaiting_evidence": true,
+      "body_id": "G101",
+      "normalized_sha256": "51f53da7df5416ea3d6507539bc20958b441fde01b57dce66850b7cfc98a6a55",
+      "mandatory": true,
+      "depends_on": [],
+      "acceptance_expectation": {
+        "oracle": "test/ml50_payment_contract_test.rb expected_payment",
+        "languages": [
+          "kotlin",
+          "python",
+          "ruby",
+          "rust"
+        ],
+        "role_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "amount_range_inclusive": [
+          0,
+          750
+        ],
+        "boundary_amount": 751,
+        "rows_per_language": 3008,
+        "role_ceilings": [
+          0,
+          250,
+          750,
+          0
+        ],
+        "fee_rule": {
+          "divisor": 10,
+          "threshold": 375,
+          "below_addend": 5,
+          "at_or_above_addend": 3
+        },
+        "allowed_rule": {
+          "requires_positive_role_ceiling": true,
+          "amount_min": 1,
+          "amount_max": 750
+        },
+        "approved_rule": {
+          "amount_min": 1,
+          "amount_at_most_role_ceiling": true
+        },
+        "net_rule": {
+          "if_approved": "amount_plus_fee",
+          "otherwise": 0
+        },
+        "at_751": {
+          "allowed": false,
+          "approved": false,
+          "fee": 78,
+          "net": 0,
+          "native_status": 1
+        }
+      },
+      "provenance": {
+        "source_snapshot": "supplied issue snapshot",
+        "source_snapshot_sha256": "3f0c523e7ba76d3225e7d7c53a095b85d979c6d461599f2a033e63449dc81be8",
+        "source_proposal": "rails_formal/assurance/priority_contract_proposals.json",
+        "source_proposal_sha256": "fb6ea8b607a3d61a47c5b0c2e8d26c7f747824daed04af2dc0777a466295653b",
+        "issue_number": 95,
+        "criterion_id": "95.G101",
+        "issue_revision": "I_kwDOWFSSGM8AAAABn6j2nA@2026-12-16T11:29:00Z",
+        "issue_body_sha256": "e4f5ce9b2302dda02747a873cc552022399a90c7e906b2e16cddb1303f5ad6dc",
+        "criterion_request": {
+          "body_id": "G101",
+          "normalized_sha256": "51f53da7df5416ea3d6507539bc20958b441fde01b57dce66850b7cfc98a6a55",
+          "depends_on": [],
+          "mandatory": true,
+          "status": "requires_independent_contract"
+        },
+        "acceptance_expectation_sha256": "87e93468a06b98883f4d2ff115ffde882035ed202020c50e063bb2a3fb681713",
+        "review_state": "not_reviewed"
+      }
+    },
+    "95.G102": {
+      "property": "ml50_payment_packet_lineage_v1",
+      "subject": "ML50 language work packets and the cross-language recheck",
+      "scope": "Issue #95 criterion 95.G102: each language packet carries its own prerequisites, inputs, outputs, digests, and next work ID",
+      "observed_property": "each language packet carries its own prerequisites, inputs, outputs, digests, and next work ID",
+      "check_method": {
+        "kind": "test",
+        "input": "test/ml50_payment_packets_test.rb",
+        "command": "ruby test/ml50_payment_packets_test.rb --seed 95",
+        "description": "Run the exact pending proposal checks; all results remain unreviewed observations."
+      },
+      "expected_proposition": "Each language work packet records its own inputs, outputs, prerequisites, exact execution, negative results, gaps and next work ID. A packet's lineage follows the language's own source and build artifacts through the recheck.",
+      "required_evidence": [
+        "test",
+        "command",
+        "artifact",
+        "document"
+      ],
+      "boundary_ok": false,
+      "expected_executions": [
+        {
+          "kind": "test",
+          "input": "test/ml50_payment_packets_test.rb",
+          "command": "ruby test/ml50_payment_packets_test.rb --seed 95"
+        },
+        {
+          "kind": "test",
+          "input": "test/ml50_payment_summary_test.rb",
+          "command": "ruby test/ml50_payment_summary_test.rb --seed 95"
+        },
+        {
+          "kind": "test",
+          "input": "test/ml50_payment_recheck_test.rb",
+          "command": "ruby test/ml50_payment_recheck_test.rb --seed 95"
+        }
+      ],
+      "expected_documents": [],
+      "expected_artifacts": [],
+      "expected_proof": [],
+      "expected_runs": [],
+      "awaiting_evidence": true,
+      "body_id": "G102",
+      "normalized_sha256": "08579af929d2cc9f81db4448c14daba80406433d60d91f1f399d28eca77eb40c",
+      "mandatory": true,
+      "depends_on": [],
+      "acceptance_expectation": {
+        "packet_ids": [
+          "W95.2.kotlin",
+          "W95.2.python",
+          "W95.2.ruby",
+          "W95.2.rust"
+        ],
+        "prerequisites_by_language": {
+          "kotlin": [
+            "ruby",
+            "python3",
+            "lake",
+            "formal/ML50/DogfoodPolicy.lean",
+            "test/fixtures/ml50/dogfood/ruby/oracle.py",
+            "JDK21",
+            "gradle",
+            "adapters/ml50/kotlin/packages.sha256"
+          ],
+          "python": [
+            "ruby",
+            "python3",
+            "lake",
+            "formal/ML50/DogfoodPolicy.lean",
+            "test/fixtures/ml50/dogfood/ruby/oracle.py",
+            "venv",
+            "pip",
+            "flit_core==3.12.0"
+          ],
+          "ruby": [
+            "ruby",
+            "python3",
+            "lake",
+            "formal/ML50/DogfoodPolicy.lean",
+            "test/fixtures/ml50/dogfood/ruby/oracle.py",
+            "bundler",
+            "Gemfile.lock",
+            "lean_ruby"
+          ],
+          "rust": [
+            "ruby",
+            "python3",
+            "lake",
+            "formal/ML50/DogfoodPolicy.lean",
+            "test/fixtures/ml50/dogfood/ruby/oracle.py",
+            "rustc",
+            "cargo",
+            "Cargo.lock"
+          ]
+        },
+        "required_packet_fields": [
+          "head",
+          "command",
+          "exit",
+          "result",
+          "dependencies",
+          "tests",
+          "runner_sha256",
+          "suite_sha256",
+          "packet_sha256",
+          "artifact_sha256",
+          "next_work_id"
+        ],
+        "result_on_complete_recheck": "executed",
+        "cross_language_receipt_reuse_allowed": false
+      },
+      "provenance": {
+        "source_snapshot": "supplied issue snapshot",
+        "source_snapshot_sha256": "3f0c523e7ba76d3225e7d7c53a095b85d979c6d461599f2a033e63449dc81be8",
+        "source_proposal": "rails_formal/assurance/priority_contract_proposals.json",
+        "source_proposal_sha256": "fb6ea8b607a3d61a47c5b0c2e8d26c7f747824daed04af2dc0777a466295653b",
+        "issue_number": 95,
+        "criterion_id": "95.G102",
+        "issue_revision": "I_kwDOWFSSGM8AAAABn6j2nA@2026-12-16T11:29:00Z",
+        "issue_body_sha256": "e4f5ce9b2302dda02747a873cc552022399a90c7e906b2e16cddb1303f5ad6dc",
+        "criterion_request": {
+          "body_id": "G102",
+          "normalized_sha256": "08579af929d2cc9f81db4448c14daba80406433d60d91f1f399d28eca77eb40c",
+          "depends_on": [],
+          "mandatory": true,
+          "status": "requires_independent_contract"
+        },
+        "acceptance_expectation_sha256": "ad8c39fe4e17036c59051d854847f87467e3c329319679dfefb011a9a085defb",
+        "review_state": "not_reviewed"
+      }
+    }
+  }
+}

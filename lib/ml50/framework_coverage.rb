@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "extraction"
+require "digest"
 
 module ML50
   module FrameworkCoverage
@@ -50,6 +51,42 @@ module ML50
         expected_rules: expected.size, matched_rules: found.size,
         endpoints: found.count { |_, expr| expr.start_with?("endpoint ") }, files: files,
         adapter_validation: report.fetch("coverage"), dependencies: manifest.dig("inventory", "dependencies") }
+    end
+
+    # Bind the Rails probe's observation to extracted source rules. The trusted
+    # caller owns the independently reviewed expected observation matrix.
+    def validate_rails_observation(root, manifest, observed, expected)
+      rails = observed.fetch("rails")
+      raise "Rails observation mismatch" unless rails == expected.fetch("rails")
+
+      candidates = manifest.fetch("candidates").select { |candidate| candidate["framework"] == "rails" }
+      required = EXPECTED.select { |path, _| path.start_with?("rails_app/") }
+      required.each do |path, expressions|
+        matches = candidates.select { |candidate| candidate.dig("span", "path") == path }
+        expressions.each do |expression|
+          expression_matches = matches.select { |item| item.dig("expression", "text") == expression }
+          raise "Rails observation lacks unique extracted rule #{path}: #{expression}" unless expression_matches.one?
+          candidate = expression_matches.first
+
+          start_line = candidate.dig("span", "start_line")
+          raise "Rails source span drift #{path}:#{start_line}" unless start_line.is_a?(Integer) && start_line.positive?
+          line = File.readlines(File.join(root, path), chomp: true)[start_line - 1]
+          source_fragment = case expression
+                            when "days > 0" then "greater_than: 0"
+                            when "days <= 365" then "less_than_or_equal_to: 365"
+                            when "request_days <= balance" then expression
+                            when "endpoint /leave_requests/:id/approve" then "/leave_requests/:id/approve"
+                            when "endpoint /leave_requests" then "resources :leave_requests"
+                            end
+          unless line && Digest::SHA256.hexdigest(line) == candidate.dig("span", "line_sha256") && line.include?(source_fragment)
+            raise "Rails source span drift #{path}:#{candidate.dig('span', 'start_line')}"
+          end
+        end
+      end
+
+      { rails_observations: rails.length, bound_rules: required.values.sum(&:length) }
+    rescue KeyError, TypeError
+      raise "Rails observation is incomplete"
     end
   end
 end

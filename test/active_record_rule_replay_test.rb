@@ -2697,6 +2697,239 @@ class ActiveRecordRuleReplayTest < Minitest::Test
     }
   end
 
+  def test_installed_rails_replay_blocks_network_and_input_drift
+    cli = ENV.fetch("RF198_TEST_CLI", File.expand_path("../bin/rubylemma", __dir__))
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "app")
+      Dir.mkdir(app)
+      write_independent_probe_app(app, probes: independent_widget_probes)
+      run = lambda do |name|
+        out, err, code = Open3.capture3(RbConfig.ruby, cli, "replay-rails", "--allow-execution", app, name, chdir: dir)
+        assert_equal 2, code.exitstatus
+        assert_empty out
+        refute File.exist?(File.join(dir, name, "report.json"))
+        err
+      end
+      boot = File.join(app, "config/environment.rb")
+      original = File.binread(boot)
+      File.binwrite(boot, "TCPSocket.new('127.0.0.1', 1)\n" + original)
+      assert_includes run.call("network"), "network disabled during Rails replay"
+      File.binwrite(boot, original + "\nFile.open(__FILE__, 'ab') { |f| f.write('# changed') }\n")
+      assert_includes run.call("drift"), "tracked application inputs changed"
+      File.delete(File.join(app, "rails_formal_request_probes.json"))
+      assert_includes run.call("missing"), "missing rails_formal_request_probes.json"
+      refute File.exist?(File.join(dir, "missing"))
+    end
+  end
+
+  def test_rails_replay_timeout_does_not_publish_a_report
+    require_relative "../lib/rails_formal/rails_app_replay"
+    dir = Dir.mktmpdir
+    begin
+      write_independent_probe_app(dir, probes: independent_widget_probes)
+      output = File.join(dir, "timeout")
+      assert_raises(Timeout::Error) { RailsFormal::RailsAppReplay.run(dir, output, timeout: 0.1) }
+      refute File.exist?(File.join(output, "report.json"))
+    ensure
+      # Windows can briefly retain the terminated child's working directory.
+      retries = 0
+      begin
+        FileUtils.remove_entry(dir)
+      rescue Errno::EACCES
+        raise unless Gem.win_platform? && (retries += 1) <= 120
+
+        sleep 0.1
+        retry
+      end
+    end
+  end
+
+  def test_request_regression_ignores_empty_or_unknown_observations
+    require_relative "../lib/rails_formal/rails_app_replay"
+    Dir.mktmpdir do |dir|
+      requests = { "status" => "counterexample", "source" => "rails_formal_request_probes.json", "probes" => [] }
+      [[], [{ "status" => "unknown", "matched" => false }]].each do |rows|
+        requests["probes"] = rows
+        RailsFormal::RailsAppReplay.write_regression(dir, requests, [], "0" * 64)
+      end
+      assert_empty Dir.children(dir)
+    end
+  end
+
+  def test_request_minimum_preserves_required_database_setup
+    cli = ENV.fetch("RF198_TEST_CLI", File.join(ROOT, "bin/rubylemma"))
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "widget")
+      Dir.mkdir(app)
+      probes = independent_widget_probes
+      write_independent_probe_app(app, probes: probes)
+      controller = File.join(app, "app/controllers/widgets_controller.rb")
+      File.binwrite(controller, File.binread(controller).sub("head :forbidden",
+        "head(Widget.exists? ? :ok : :forbidden)"))
+      path = File.join(app, "rails_formal_request_probes.json")
+      before = File.binread(path)
+      out, err, code = Open3.capture3(RbConfig.ruby, cli, "replay-rails", "--allow-execution",
+                                     app, "results", "--minimize", chdir: dir)
+      assert_equal 1, code.exitstatus, err
+      report = File.binread(out.strip)
+      minimum = JSON.parse(File.binread(File.join(dir, "results/request_minimum.json")))
+      assert_equal Digest::SHA256.hexdigest(report), minimum.fetch("report_sha256")
+      assert_equal "shortest_reproduced", minimum.fetch("status"), minimum.inspect
+      assert_equal [403, 200, true], minimum.fetch("target").fetch_values("expected_status", "status", "authenticated")
+      assert_equal true, minimum.fetch("state_matched")
+      assert_equal [1, 2], minimum.fetch("indices")
+      assert_equal [[2], [0, 2], [1, 2], [1, 2]], minimum.fetch("attempts").map { |a| a["indices"] }
+      assert_equal probes.merge("probes" => probes["probes"].drop(1)), minimum.fetch("input")
+      assert_equal before, File.binread(path)
+      refute File.exist?(File.join(app, "db/test.sqlite3"))
+    end
+  end
+
+  def test_response_difference_preserves_only_declared_failures
+    replay = RailsFormal::ActiveRecordRuleReplay
+    expected = { "error" => nil, "ok" => true }
+    assert_nil replay.response_difference(expected, expected.merge("extra" => 7), false)
+    assert_equal({ "missing" => ["error"], "wrong" => { "ok" => false } },
+                 replay.response_difference(expected, { "ok" => false, "extra" => 7 }, false))
+    assert_equal({ "empty_response" => true }, replay.response_difference(expected, {}, true))
+    assert_equal({ "non_object" => nil }, replay.response_difference(expected, nil, false))
+    assert_equal({ "invalid_expectation" => true }, replay.response_difference(false, {}, false))
+    assert_nil replay.response_difference(nil, {}, true)
+  end
+
+  def test_request_minimum_distinguishes_missing_field_from_wrong_value
+    cli = ENV.fetch("RF198_TEST_CLI", File.join(ROOT, "bin/rubylemma"))
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "widget")
+      Dir.mkdir(app)
+      probes = independent_widget_probes
+      probes.fetch("coverage").fetch("widgets#create")[2]["expected_body"] = { "error" => nil }
+      probes.fetch("probes")[2]["expected_body"] = { "error" => nil }
+      write_independent_probe_app(app, probes: probes)
+      controller = File.join(app, "app/controllers/widgets_controller.rb")
+      replacement = 'render(json: (Widget.exists? ? {} : { error: "wrong" }), status: :forbidden)'
+      File.binwrite(controller, File.binread(controller).sub("head :forbidden", replacement))
+      out, err, code = Open3.capture3(RbConfig.ruby, cli, "replay-rails", "--allow-execution",
+                                     app, "results", "--minimize", chdir: dir)
+      assert_equal 1, code.exitstatus, err
+      report = JSON.parse(File.binread(out.strip))
+      failed = report.dig("request_replay", "authenticated_replay", "probes").fetch(2)
+      assert_equal [403, 403, {}, false], failed.fetch_values("expected_status", "status", "body", "matched")
+      assert_equal true, failed.dig("state", "matched")
+      path = File.join(dir, "results/request_minimum.json")
+      assert File.file?(path), "missing response body counterexample"
+      minimum = JSON.parse(File.binread(path))
+      assert_equal "shortest_reproduced", minimum.fetch("status"), minimum.inspect
+      assert_equal [1, 2], minimum.fetch("indices")
+      assert_equal %w[different different same same], minimum.fetch("attempts").map { |a| a["outcome"] }
+      assert_equal({ "missing" => ["error"], "wrong" => {} }, minimum.dig("target", "body_difference"))
+      assert_equal probes.fetch("probes").drop(1), minimum.dig("input", "probes")
+      assert_equal false, minimum.fetch("close_allowed")
+    end
+  end
+
+  def test_request_minimum_stops_on_unknown_or_exhaustion
+    require_relative "../lib/rails_formal/request_minimum"
+    search = RailsFormal::RequestMinimum
+    assert_equal "incomplete", search.search(2) { :unknown }.fetch(:status)
+    assert_equal "budget_exhausted", search.search(4) { :different }.fetch(:status)
+    outcomes = [:same, :different]
+    assert_equal "incomplete", search.search(2) { outcomes.shift }.fetch(:status)
+    assert_equal [2], search.search(2) { :same }.fetch(:indices)
+  end
+
+  def test_required_null_response_field_must_be_present
+    cli = ENV.fetch("RF198_TEST_CLI", File.join(ROOT, "bin/rubylemma"))
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "widget app")
+      Dir.mkdir(app)
+      probes = independent_widget_probes
+      probes.fetch("coverage").fetch("widgets#create")[1].fetch("expected_body")["error"] = nil
+      probes.fetch("probes")[1].fetch("expected_body")["error"] = nil
+      write_independent_probe_app(app, probes: probes)
+      controller = File.join(app, "app/controllers/widgets_controller.rb")
+      original = File.binread(controller)
+      repaired = original.sub('status: "created"', 'status: "created", error: nil, extra: true')
+      refute_equal original, repaired
+      [original, repaired].each_with_index do |source, index|
+        File.binwrite(controller, source)
+        out, err, code = Open3.capture3(RbConfig.ruby, cli, "replay-rails", "--allow-execution",
+                                       app, "result#{index}", chdir: dir)
+        assert_equal 1 - index, code.exitstatus, err
+        report = JSON.parse(File.binread(out.strip))
+        row = report.dig("request_replay", "authenticated_replay", "probes").fetch(1)
+        assert_equal 201, row.fetch("status")
+        assert_equal true, row.dig("state", "matched")
+        assert_equal index == 1, row.fetch("body").key?("error")
+        assert_equal index == 1, row.fetch("matched")
+        assert_nil row.fetch("body").fetch("error") if index == 1
+      end
+    end
+  end
+
+  def test_installed_rails_replay_detects_controller_drift
+    cli = ENV.fetch("RF198_TEST_CLI", File.join(ROOT, "bin/rubylemma"))
+    Dir.mktmpdir do |dir|
+      app = File.join(dir, "widget app")
+      Dir.mkdir(app)
+      write_independent_probe_app(app, probes: independent_widget_probes)
+      invoke = ->(*args) { Open3.capture3(RbConfig.ruby, cli, "replay-rails", *args, chdir: dir) }
+      _, err, code = invoke.call(app, "forbidden")
+      assert_equal 2, code.exitstatus
+      assert_includes err, "--allow-execution"
+      refute File.exist?(File.join(dir, "forbidden"))
+      controller = File.join(app, "app/controllers/widgets_controller.rb")
+      original = File.binread(controller)
+      changed = original.sub("head :forbidden", "head :ok")
+      refute_equal original, changed
+      [original, changed].each_with_index do |source, index|
+        File.binwrite(controller, source)
+        out, err, code = invoke.call("--allow-execution", app, "run#{index}")
+        assert_equal index, code.exitstatus, err
+        report = JSON.parse(File.binread(out.strip))
+        assert_equal "matched_on_probes", report.fetch("status")
+        assert_equal index.zero? ? "matched_on_probes" : "incomplete", report.fetch("application_verification")
+        actual = report.dig("request_replay", "authenticated_replay", "probes")
+        assert_equal 3, actual.size
+        manager = actual.find { |row| row["label"] == "manager_widget" }
+        assert_equal 403, manager.fetch("expected_status")
+        assert_equal index.zero? ? 403 : 200, manager.fetch("status")
+        assert_equal index.zero?, manager.fetch("matched")
+        assert_equal source, File.binread(controller)
+        refute File.exist?(File.join(app, "db/test.sqlite3"))
+      end
+      assert_equal ["report.json"], Dir.children(File.join(dir, "run0"))
+      output = File.join(dir, "run1")
+      meta = JSON.parse(File.binread(File.join(output, "request_regression.json")))
+      assert_equal "not_run", meta.fetch("execution")
+      assert_equal Digest::SHA256.file(File.join(output, "report.json")).hexdigest, meta.fetch("report_sha256")
+      assert_equal [[2, "manager_widget", 403, 200]], meta.fetch("differences").map { |row|
+        row.fetch_values("index", "label", "expected_status", "status")
+      }
+      spec = File.join(output, meta.fetch("path"))
+      assert_equal Digest::SHA256.file(spec).hexdigest, meta.fetch("sha256")
+      run_spec = lambda do |failures|
+        env = { "RF198_APP" => app }
+        lib = ENV["RF198_TEST_CLI"] ? [] : ["-I", File.join(ROOT, "lib")]
+        text, errors, result = Open3.capture3(env, RbConfig.ruby, *lib, "-S", "rspec", spec,
+                                             "--format", "json", chdir: dir)
+        assert_equal failures, result.exitstatus, errors
+        data = JSON.parse(text)
+        assert_equal [1, failures, 0, 0], data.fetch("summary").fetch_values(
+          "example_count", "failure_count", "pending_count", "errors_outside_of_examples_count"
+        )
+        data.dig("examples", 0, "exception", "message")
+      end
+      assert_includes run_spec.call(1), "manager_widget"
+      File.binwrite(controller, original)
+      run_spec.call(0)
+      File.write(File.join(app, "rails_formal_request_probes.json"), JSON.generate(independent_widget_probes(forbidden_status: 200)))
+      assert_includes run_spec.call(1), "request probes changed"
+      _, _, status = invoke.call("--allow-execution", app, "run1")
+      assert_equal 2, status.exitstatus
+    end
+  end
+
   def test_independent_probe_file_compares_an_unseen_rails_app_and_rejects_mismatch
     Dir.mktmpdir do |dir|
       write_independent_probe_app(dir, probes: independent_widget_probes)

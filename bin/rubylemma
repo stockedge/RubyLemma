@@ -23,15 +23,22 @@ def print_usage
     RubyLemma #{VERSION} — Specification recovery, OGIS disambiguation, Lean 4 verification, and polyglot auditing
 
     Usage:
+      rubylemma workflow {run|stage|show|validate|demo} [options]
+      rubylemma neutral-demo --allow-execution --workspace DIR [--consumer PATH]
+      rubylemma replay-rails --allow-execution APP NEW_DIR [--minimize]
+      rubylemma replay-request-sample --allow-execution NEW_DIR
       rubylemma replay-leave --allow-execution POLICY.rb NEW_DIR
+      rubylemma replay-leave-rules --allow-execution TARGET POLICY.rb SERVICE.rb NEW_DIR [--risk-baseline FILE SHA256]
       rubylemma replay-leave-effects --allow-execution [--service SERVICE.rb] POLICY.rb NEW_DIR
       rubylemma replay-native-leave --allow-execution [--policy POLICY.rb [--service SERVICE.rb]] NEW_DIR
       rubylemma plan REGISTRY.json             Print a risk plan and exit nonzero for strict gaps
       rubylemma generate-pbt CONTRACT.json TEST.rb
       rubylemma generate-regression CONTRACT.json FAILURE.json SPEC.rb
       rubylemma review-bundle RECOVERY.json   Export unsigned review items without running the app
+      rubylemma quote-impact --runtime-replay REPORT.json   Compare upgrade and rollback observations
+      rubylemma fee-contracts [--lean] REPORT.json   Compare recorded policy and ABI contracts by runtime
       rubylemma quote-impact BASE.json [HEAD.json]   Compare unsigned W198.2 observations
-      rubylemma inspect-rules TARGET          List static rule dependencies and locked gems without running the app
+      rubylemma inspect-rules TARGET [--risk-baseline FILE SHA256]   List static rule dependencies and locked gems without running the app
       rubylemma inspect-specs TARGET NEW_DIR [--risk-baseline FILE SHA256]   Extract unapproved test expectations without running the app
       rubylemma diagnose TARGET [--text]      Inventory a local Ruby/Rails checkout without executing it
       rubylemma discover <output_dir>          Run Zenn OGIS LLM candidate/property subsumption + RSpec writeback
@@ -56,6 +63,55 @@ when nil, "-h", "--help", "help"
 when "-v", "--version", "version"
   puts "rubylemma #{VERSION}"
   exit 0
+when "workflow"
+  require_relative "../tools/rails_workflow"
+  exit RailsFormalWorkflowCLI.run(ARGV.drop(1))
+when "neutral-demo"
+  require_relative "../tools/rails_demo"
+  exit RailsFormalDemoCLI.run(ARGV.drop(1) + ["--real-rails"])
+when "replay-rails"
+  minimize = ARGV.size == 5 && ARGV.last == "--minimize"
+  ARGV.pop if minimize
+  unless ARGV.size == 4 && ARGV[1] == "--allow-execution" && ARGV.drop(2).none? { |arg| arg.start_with?("--") }
+    warn "Usage: rubylemma replay-rails --allow-execution APP NEW_DIR [--minimize]"
+    exit 2
+  end
+  begin
+    require "rails_formal/rails_app_replay"
+    exit RailsFormal::RailsAppReplay.run(ARGV[2], ARGV[3], minimize: minimize)
+  rescue ArgumentError, SystemCallError, JSON::ParserError, Timeout::Error => error
+    warn "rubylemma replay-rails: #{error.message}"
+    exit 2
+  end
+when "replay-request-sample"
+  unless ARGV.size == 3 && ARGV[1] == "--allow-execution" && !ARGV.last.start_with?("--")
+    warn "Usage: rubylemma replay-request-sample --allow-execution NEW_DIR"
+    exit 2
+  end
+  begin
+    require "rails_formal/request_sample"
+    exit RailsFormal::RequestSample.run(ARGV.last)
+  rescue ArgumentError, SystemCallError, JSON::ParserError => error
+    warn "rubylemma replay-request-sample: #{error.message}"
+    exit 2
+  end
+when "replay-leave-rules"
+  baseline = ARGV.size == 9 && ARGV[6] == "--risk-baseline"
+  unless (ARGV.size == 6 || baseline) && ARGV[1] == "--allow-execution" && ARGV[5] != "--risk-baseline"
+    warn "Usage: rubylemma replay-leave-rules --allow-execution TARGET POLICY.rb SERVICE.rb NEW_DIR [--risk-baseline FILE SHA256]"
+    exit 2
+  end
+  begin
+    require "rails_formal/leave_rule_review"
+    puts RailsFormal::LeaveRuleReview.run(*ARGV[2, 4], risk_baseline: ARGV[7], digest: ARGV[8])
+    exit 1
+  rescue RailsFormal::ReadOnlyInventory::PolicyViolation => error
+    warn "rubylemma replay-leave-rules: #{error.message}"
+    exit 3
+  rescue LoadError, SystemCallError, ArgumentError, KeyError, JSON::ParserError => error
+    warn "rubylemma replay-leave-rules: #{error.message}"
+    exit 2
+  end
 when "replay-leave-effects"
   service = ARGV[3] if ARGV.size == 6 && ARGV[2] == "--service" && File.file?(ARGV[3])
   unless (ARGV.size == 4 || service) && ARGV[1] == "--allow-execution" && File.file?(ARGV[-2])
@@ -163,23 +219,44 @@ when "review-bundle"
     warn "rubylemma review-bundle: #{error.message}"
     exit 2
   end
+when "fee-contracts"
+  lean = ARGV[1] == "--lean"
+  unless ARGV.size == (lean ? 3 : 2)
+    warn "Usage: rubylemma fee-contracts [--lean] REPORT.json"
+    exit 2
+  end
+  begin
+    require "rails_formal/fee_contract_review"
+    bytes = File.binread(ARGV.last)
+    report = JSON.parse(bytes, allow_duplicate_key: false)
+    review = RailsFormal::FeeContractReview.run(report, lean: lean)
+    review[:report_sha256] = Digest::SHA256.hexdigest(bytes)
+    puts JSON.pretty_generate(review)
+    exit 1
+  rescue LoadError, SystemCallError, ArgumentError, KeyError, JSON::ParserError, TypeError, NoMethodError => error
+    warn "rubylemma fee-contracts: #{error.message}"
+    exit 2
+  end
 when "quote-impact"
-  unless (2..3).cover?(ARGV.size)
-    warn "Usage: rubylemma quote-impact BASE.json [HEAD.json]"
+  replay = ARGV[1] == "--runtime-replay"
+  unless replay ? ARGV.size == 3 : (2..3).cover?(ARGV.size)
+    warn "Usage: rubylemma quote-impact BASE.json [HEAD.json] | --runtime-replay REPORT.json"
     exit 2
   end
   begin
     require "rails_formal/quote_impact"
-    reports = ARGV.drop(1).map { |path| JSON.parse(File.binread(path)) }
-    puts JSON.pretty_generate(RailsFormal::QuoteImpact.compare(*reports))
+    reports = ARGV.drop(replay ? 2 : 1).map { |path| JSON.parse(File.binread(path)) }
+    result = replay ? RailsFormal::QuoteImpact.runtime_replay(reports.first) : RailsFormal::QuoteImpact.compare(*reports)
+    puts JSON.pretty_generate(result)
     exit 1
   rescue SystemCallError, ArgumentError, KeyError, JSON::ParserError, TypeError, NoMethodError => error
     warn "rubylemma quote-impact: #{error.message}"
     exit 2
   end
 when "inspect-rules"
-  unless ARGV.size == 2 && !ARGV[1].strip.empty? && !ARGV[1].start_with?("-")
-    warn "Usage: rubylemma inspect-rules TARGET"
+  baseline = ARGV.size == 5 && ARGV[2] == "--risk-baseline"
+  unless (ARGV.size == 2 || baseline) && !ARGV[1].strip.empty? && !ARGV[1].start_with?("-")
+    warn "Usage: rubylemma inspect-rules TARGET [--risk-baseline FILE SHA256]"
     exit 2
   end
   begin
@@ -188,7 +265,7 @@ when "inspect-rules"
     engine = RailsFormal::Gap212Distribution
     ENV.replace(engine.offline_environment)
     engine.install_offline_guard!
-    puts JSON.pretty_generate(RailsFormal::RuleReview.run(ARGV[1]))
+    puts JSON.pretty_generate(RailsFormal::RuleReview.run(ARGV[1], risk_baseline: ARGV[3], digest: ARGV[4]))
     exit 1
   rescue RailsFormal::ReadOnlyInventory::PolicyViolation => error
     warn "rubylemma inspect-rules: #{error.message}"
@@ -259,7 +336,10 @@ when "discover"
     warn "usage: rubylemma discover <output_dir>"
     exit 2
   end
-  res = RailsFormal::OgisLlmSubsumption.analyze({ "scenario" => "zenn_discount_full_ogis_discover_and_writeback" }, out_dir)
+  res = RailsFormal::OgisLlmSubsumption.analyze(
+    { "scenario" => "zenn_discount_full_ogis_discover_and_writeback" }, out_dir,
+    demo_only: true, suppress_scripted_approval: true
+  )
   puts JSON.generate(res)
   exit(res["status"] == "checked" && res.dig("certificate", "status") == "proved" ? 0 : 1)
 when "disambiguate"
@@ -268,7 +348,9 @@ when "disambiguate"
     warn "usage: rubylemma disambiguate <output_dir>"
     exit 2
   end
-  res = RailsFormal::OgisLlmSubsumption.analyze({ "scenario" => "zenn_discount_full_ogis_discover_and_writeback" }, out_dir)
+  res = RailsFormal::OgisLlmSubsumption.analyze(
+    { "scenario" => "zenn_discount_full_ogis_discover_and_writeback" }, out_dir, demo_only: true
+  )
   puts JSON.generate(res)
   exit(res["status"] == "checked" && res.dig("certificate", "status") == "proved" ? 0 : 1)
 when "factory"

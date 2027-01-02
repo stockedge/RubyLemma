@@ -24,6 +24,10 @@ class Rf36SharedErrorTest < Minitest::Test
     calls = @cases.transform_values { |row| row.fetch("call") }
     out, err, status = Open3.capture3(RbConfig.ruby, File.join(FIXTURE, "rails_probe.rb"), target,
                                      stdin_data: JSON.generate(calls))
+    observe_capture(target, model, mismatches, calls, out, err, status)
+  end
+
+  def observe_capture(target, model, mismatches, calls, out, err, status)
     assert status.success?, err
     probe = JSON.parse(out)
     assert_equal Digest::SHA256.file(target).hexdigest, probe.fetch("target_sha256")
@@ -77,20 +81,51 @@ class Rf36SharedErrorTest < Minitest::Test
     model = File.join(FIXTURE, "approval.policy")
     runs = [observe(ruby, model, [])]
     mutations = [
-      ["requested <=", "requested <", "requested <=", "requested <", "manager_same_tenant_exact_balance"],
+      ["requested <=", "requested <", "requested <=", "requested <", %w[manager_same_tenant_exact_balance]],
       ["return false unless actor_tenant == request_tenant", "", "actor_tenant == request_tenant and ", "",
-       "other_tenant_manager_denied"]
+       %w[other_tenant_manager_denied]],
+      ['return false unless role == "manager"', "", 'role == "manager" and ', "",
+       %w[member_same_tenant_denied unknown_role_denied]],
+      ["return false if actor_id == requester_id", "", "actor_id != requester_id and ", "",
+       %w[self_approval_denied]]
     ]
-    mutations.each do |from, to, ir_from, ir_to, witness|
-      Dir.mktmpdir do |dir|
+    Dir.mktmpdir do |parent|
+      prepared = mutations.each_with_index.map do |(from, to, ir_from, ir_to, witnesses), index|
+        dir = File.join(parent, index.to_s)
+        Dir.mkdir(dir)
         paths = [[ruby, from, to], [model, ir_from, ir_to]].map do |path, old, replacement|
           source = File.read(path)
           assert_equal 1, source.scan(old).length
           copy = File.join(dir, File.basename(path))
-          File.write(copy, source.sub(old, replacement))
+          File.binwrite(copy, source.sub(old, replacement))
           copy
         end
-        runs << observe(*paths, [witness])
+        [*paths, witnesses, @cases.transform_values { |row| row.fetch("call") }]
+      end
+
+      batches = prepared.each_slice(2).to_a
+      workers = batches.map do |batch|
+        Thread.new(batch) do |items|
+          items.map do |target, _policy, _witnesses, calls|
+            Open3.capture3(RbConfig.ruby, File.join(FIXTURE, "rails_probe.rb"), target,
+                           stdin_data: JSON.generate(calls))
+          end
+        end
+      end
+
+      captures = []
+      failures = []
+      workers.each do |worker|
+        begin
+          captures.concat(worker.value)
+        rescue StandardError => error
+          failures << error
+        end
+      end
+      raise failures.first unless failures.empty?
+
+      prepared.zip(captures).each do |(target, policy, witnesses, calls), (out, err, status)|
+        runs << observe_capture(target, policy, witnesses, calls, out, err, status)
       end
     end
     return unless (output = ENV["RF36_SHARED_REPORT"])

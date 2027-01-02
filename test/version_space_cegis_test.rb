@@ -32,6 +32,7 @@ class VersionSpaceCEGISTest < Minitest::Test
 
     assert_equal "converged_for_supplied_candidates", report.fetch("status")
     assert_equal true, report.fetch("converged")
+    assert_equal %w[matched matched], report.fetch("initial_observation_checks").map { |check| check.fetch("status") }
     assert_equal 1, report.fetch("rounds_executed")
     round = report.fetch("rounds").first
     assert_equal({ "admin" => true, "active" => false }, round.fetch("witness"))
@@ -76,13 +77,30 @@ class VersionSpaceCEGISTest < Minitest::Test
   end
 
   def test_runtime_exception_is_not_added_as_an_observation
-    report = run_oracle("RaisingAdminPolicy")
+    valid_seed = [{ "values" => { "admin" => true, "active" => true }, "result" => true }]
+    report = run_oracle("RaisingAdminPolicy", rows: valid_seed)
 
     assert_equal "runtime_error", report.fetch("status")
-    assert_equal 2, report.fetch("rows_after")
+    assert_equal 1, report.fetch("rows_after")
     assert_equal "runtime_error", report.dig("rounds", 0, "runtime_observation", "status")
     assert_equal "RuntimeError", report.dig("rounds", 0, "runtime_observation", "class")
     assert_equal false, report.fetch("converged")
+  end
+
+  def test_fabricated_initial_observation_is_rejected_before_synthesis
+    forged_rows = INITIAL_ROWS.map(&:dup)
+    forged_rows[0] = forged_rows.first.merge("result" => true)
+    report = run_oracle("AdminPolicy", rows: forged_rows)
+
+    assert_equal "initial_observation_mismatch", report.fetch("status")
+    assert_equal false, report.fetch("converged")
+    assert_equal 2, report.fetch("rows_after")
+    assert_empty report.fetch("rounds")
+    check = report.fetch("initial_observation_checks").first
+    assert_equal true, check.fetch("expected_result")
+    assert_equal "observed", check.dig("runtime_observation", "status")
+    assert_equal false, check.dig("runtime_observation", "result")
+    assert_equal "initial_observation_mismatch", check.fetch("status")
   end
 
   def test_runtime_method_without_source_call_trace_is_not_added_as_an_observation
@@ -101,7 +119,8 @@ class VersionSpaceCEGISTest < Minitest::Test
 
       assert_equal "runtime_trace_incomplete", report.fetch("status"), report.inspect
       assert_equal 1, report.fetch("rows_after")
-      assert_equal "trace_incomplete", report.dig("rounds", 0, "runtime_observation", "status")
+      assert_equal "trace_incomplete", report.dig("initial_observation_checks", 0, "runtime_observation", "status")
+      assert_equal "runtime_trace_incomplete", report.dig("initial_observation_checks", 0, "status")
       assert_equal false, report.fetch("converged")
     end
   end
@@ -163,9 +182,10 @@ class VersionSpaceCEGISTest < Minitest::Test
       root = File.join(dir, "app")
       FileUtils.cp_r(File.join(ROOT, "test/fixtures/rails_demo/neutral_rails_consumer"), root)
       schema = File.read(File.join(root, "db/schema.rb"))
-      schema.sub!("  create_table \"approval_requests\"", "  create_table \"approval_requests\"")
-      schema.sub!("    t.integer \"amount\", null: false", "    t.integer \"amount\", null: false\n    t.boolean \"active\", null: false")
-      schema.sub!("  add_index :approval_requests", "  add_check_constraint :approval_requests, \"amount > 15\", name: \"positive_amount\"\n\n  add_index :approval_requests")
+      schema.sub!("    t.integer :amount, null: false", "    t.integer :amount, null: false\n    t.boolean :active, null: false")
+      schema.sub!("  add_index :approval_requests", "  add_check_constraint :approval_requests, \"active = 1\", name: \"active_required\"\n\n  add_index :approval_requests")
+      assert_includes schema, "t.boolean :active, null: false"
+      assert_includes schema, "add_check_constraint :approval_requests, \"active = 1\", name: \"active_required\""
       File.write(File.join(root, "db/schema.rb"), schema)
       implementation = File.join(root, "app/models/rails_admin_policy.rb")
       File.write(implementation, <<~RUBY)
@@ -177,7 +197,7 @@ class VersionSpaceCEGISTest < Minitest::Test
       RUBY
       rails_spec = spec.merge("witness_adapter" => {
         "kind" => "active_record_create", "model" => "ApprovalRequest",
-        "attribute_map" => { "tenant_key" => "tenant_key", "requester_id" => "requester_id", "amount" => "amount", "status" => "status" },
+        "attribute_map" => { "tenant_key" => "tenant_key", "requester_id" => "requester_id", "amount" => "amount", "status" => "status", "active" => "active" },
         "seed_records" => []
       })
       rails_spec["rows"] = [
@@ -278,8 +298,8 @@ class VersionSpaceCEGISTest < Minitest::Test
         impl_class: "RailsAdminPolicy", impl_method: "allowed?", rails_root: root)
 
       assert_equal "runtime_error", report.fetch("status")
-      assert_equal "runtime_error", report.dig("rounds", 0, "runtime_observation", "status")
-      assert_equal "RuntimeError", report.dig("rounds", 0, "runtime_observation", "class")
+      assert_equal "runtime_error", report.dig("initial_observation_checks", 0, "runtime_observation", "status")
+      assert_equal "RuntimeError", report.dig("initial_observation_checks", 0, "runtime_observation", "class")
       assert_equal 2, report.fetch("rows_after")
     end
   end

@@ -1,0 +1,15 @@
+[package]
+name = "payment-consumer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "payment-consumer"
+path = "main.rs"
+
+[dependencies]
+policy = { path = "policy" }
+
+[lints.rust]
+warnings = "deny"

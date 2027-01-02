@@ -19,6 +19,7 @@
   `contents.required_disk_bytes` に記録する。展開後の容量は `SHA256SUMS` 検証前に確認できる。
 - 同梱物 (Bundled): `payload/bin/rails_formal_diagnose.rb`、
   `payload/lib/rails_formal/gap_212_distribution.rb`、
+  `payload/lib/rails_formal/checkout_git.rb`、
   `payload/lib/rails_formal/read_only_inventory.rb`、`payload/lib/rails_formal/offline_guard.rb`、
   `payload/LICENSE`、日英ドキュメント、`payload/VERSION`。
 - 同梱しないもの: 開発 checkout、対象 Rails プロジェクト、DB、Lean toolchain、`.git`、

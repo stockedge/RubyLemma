@@ -103,9 +103,12 @@ class TransitionRailsTest < Minitest::Test
     model = D::TransitionSynthesis.new(ir).synthesize
     search = model.fetch("unobserved_transitions")
     assert_operator search.fetch("unobserved_transition_count"), :>, 0
-    assert_includes %w[complete_over_synthesized_model truncated], search.fetch("status")
+    # A successor beyond the budget triggers truncation before it enters the queue.
+    assert_equal "truncated", search.fetch("status")
+    assert_equal "bounded_truncated", search.fetch("reachability_status")
     assert_equal 64, search.fetch("limit")
-    assert_equal true, search.fetch("status") == "truncated" ? search.fetch("states_explored") > 64 : true
+    assert_equal 64, search.fetch("states_explored")
+    assert_equal({ "limit" => 64, "states_explored" => 64, "exhausted" => true }, search.fetch("search_budget"))
 
     candidate = search.fetch("transitions").find do |transition|
       transition.fetch("kind") == "unobserved_transition" &&

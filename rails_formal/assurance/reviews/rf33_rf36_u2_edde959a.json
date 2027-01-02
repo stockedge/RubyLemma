@@ -1,0 +1,602 @@
+{
+  "kind": "unsigned_bounded_review",
+  "commit": "edde959a295770ab557b3de14f199f13e3730844",
+  "close_allowed": false,
+  "approval": "pending",
+  "captured_at": "2026-12-29T07:20:00Z",
+  "snapshot_sha256": "34094dc4ce7e0c2bc6b2cd2ddeb54e3a4a633e492f65d52e97112c082228be6d",
+  "repository_id": "R_kgDOWFSSGA",
+  "related_issues": [
+    {
+      "number": 84,
+      "revision": "I_kwDOWFSSGM8AAAABnWDfeA@2026-12-16T11:29:05Z",
+      "body_sha256": "60a9eefd328492b8362c184eace49d5ec7b4438d29cf89902e80193f554054f5"
+    },
+    {
+      "number": 95,
+      "revision": "I_kwDOWFSSGM8AAAABn6j2nA@2026-12-16T11:29:00Z",
+      "body_sha256": "e4f5ce9b2302dda02747a873cc552022399a90c7e906b2e16cddb1303f5ad6dc"
+    },
+    {
+      "number": 161,
+      "revision": "I_kwDOWFSSGM8AAAABoQy5TQ@2026-12-16T11:29:04Z",
+      "body_sha256": "703ab6c67fb75fae40a374ce5d89fea1655b0a8bd1c3bd8314dd44bcfc5ffb39"
+    }
+  ],
+  "issues": {
+    "33": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmTig@2026-12-14T15:11:46Z",
+      "body_sha256": "7bc6c068e994ebb052f5ac551aaa19127313cc89fb8fdb63962254e4168a54bc",
+      "catalog_revision": "I_kwDOWFSSGM8AAAABmZmTig@2026-12-12T02:48:39Z",
+      "catalog_body_sha256": "b8c31d85b56878c8619eeaa201fff5f918ee55890a3f66a95a0660b2b019d0a1",
+      "criteria": {
+        "33.G5": {
+          "body_id": "G5",
+          "normalized_sha256": "c913b5be57ff7291ef7311c55b7d0dc6338364bfc3c9b058dbbe2404ab6f6451",
+          "depends_on": [
+            84
+          ],
+          "mandatory": true,
+          "reason": "criterion_changed",
+          "status": "review_required",
+          "runs": [
+            "scope"
+          ],
+          "remaining": "Reconcile all current requirement hashes with decisions and attestations. A changed body must block closure."
+        },
+        "33.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "62f622a851cb01d932576a36e7203ef9ceba94b4050e76cbdb89f12138734e14",
+          "depends_on": [
+            176,
+            177,
+            180
+          ],
+          "mandatory": true,
+          "reason": "missing_contract",
+          "status": "review_required",
+          "runs": [
+            "keys",
+            "request",
+            "proof"
+          ],
+          "remaining": "Check method selection per property and independent errors across #176, #177 and #180. The adapter control alone covers one error."
+        },
+        "33.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "depends_on": [
+            84,
+            161
+          ],
+          "mandatory": true,
+          "reason": "missing_contract",
+          "status": "review_required",
+          "runs": [
+            "scope",
+            "keys",
+            "request",
+            "proof"
+          ],
+          "remaining": "Obtain independent decisions for applicable D gates for the request sample."
+        },
+        "33.RF.33.C1": {
+          "body_id": "RF.33.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "depends_on": [
+            84,
+            95
+          ],
+          "mandatory": true,
+          "reason": "missing_contract",
+          "status": "review_required",
+          "runs": [
+            "scope",
+            "keys",
+            "request",
+            "proof"
+          ],
+          "remaining": "Bind all RF33.W1-W3 executions and negative controls to #84 and #95. Never credit unexecuted methods."
+        }
+      },
+      "stale_file_count": 10
+    },
+    "36": {
+      "revision": "I_kwDOWFSSGM8AAAABmZmbeA@2026-12-14T15:11:49Z",
+      "body_sha256": "00585fe6b8b966987d726cef85249d208a0a397627dc387860ca3c6e62a18775",
+      "catalog_revision": "I_kwDOWFSSGM8AAAABmZmbeA@2026-12-11T02:29:47Z",
+      "catalog_body_sha256": "b96a700f24f4079b7f50d2d4c3e2b573d5c76ea35023ec23d81f6db6b3b26422",
+      "criteria": {
+        "36.S1": {
+          "body_id": "S1",
+          "normalized_sha256": "e7a90a3fc3780c80846c6fd9d195848379bd4aca8c6e6e74f3fcf4dee3e65af1",
+          "depends_on": [
+            52,
+            84
+          ],
+          "mandatory": true,
+          "reason": "criterion_changed",
+          "status": "review_required",
+          "runs": [
+            "scope",
+            "sync"
+          ],
+          "remaining": "Check the current catalog and dependencies with #84. The four original criteria alone must never permit closure."
+        },
+        "36.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "182449884a43acc4a7beb97395746422ad9121719e1f259299964a621d4a0c5d",
+          "depends_on": [
+            164,
+            177,
+            180
+          ],
+          "mandatory": true,
+          "reason": "missing_contract",
+          "status": "review_required",
+          "runs": [
+            "native",
+            "proof"
+          ],
+          "remaining": "Require independent controls even when runtimes agree. Establish the complete #164, #177 and #180 artifact chain."
+        },
+        "36.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "depends_on": [
+            84,
+            161
+          ],
+          "mandatory": true,
+          "reason": "missing_contract",
+          "status": "review_required",
+          "runs": [
+            "scope",
+            "sync",
+            "native",
+            "proof"
+          ],
+          "remaining": "Obtain independent decisions for applicable D gates for the leave sample."
+        },
+        "36.RF.36.C1": {
+          "body_id": "RF.36.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "depends_on": [
+            84,
+            95
+          ],
+          "mandatory": true,
+          "reason": "missing_contract",
+          "status": "review_required",
+          "runs": [
+            "scope",
+            "sync",
+            "native",
+            "proof"
+          ],
+          "remaining": "Bind all RF36.W1-W3 executions and negative controls to #84 and #95. Never credit discarded inputs."
+        }
+      },
+      "stale_file_count": 22
+    }
+  },
+  "runs": {
+    "scope": {
+      "command": "ruby tools/assurance_scope_review.rb live486.json --migration-review",
+      "started_at": "2026-12-29T07:20:40Z",
+      "exit": 0,
+      "stdout_sha256": "6e94cde5fe60fe164ca9463f3f1dea24ed4fc68d4d08282817e3da7a699c85ff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "limit": "Read-only migration review. Pending independent contracts grant no execution credit."
+    },
+    "sync": {
+      "command": "ruby test/review_36_37_38_test.rb -n /s1_/ --seed 84",
+      "started_at": "2026-12-29T07:20:40Z",
+      "exit": 0,
+      "stdout_sha256": "0d59578b3ff486ffbb5210d67a1a29980dcde454a5b3af231236b6089667eba2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 3,
+      "assertions": 108,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "log_sha256": "0d59578b3ff486ffbb5210d67a1a29980dcde454a5b3af231236b6089667eba2",
+      "limit": "Offline #36 S1 tests use historical and checked-in captures. Live drift is measured separately by scope."
+    },
+    "request": {
+      "command": "ruby tools/verification_portfolio.rb request-run --output request.json",
+      "started_at": "2026-12-29T07:20:40Z",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": "d1faadeaaae78ff8e23f0eea983a8ed0704c0fc9cad5e2ed828e9b08f1c21f1d",
+      "property": "request_idempotency",
+      "methods": {
+        "normal_test": "passed",
+        "pbt": "passed",
+        "model_check": "passed",
+        "theorem": "passed",
+        "contract_test": "not_run",
+        "differential": "passed"
+      },
+      "scope": {
+        "seed": 33,
+        "sequences": 32,
+        "requests_per_sequence": 5,
+        "requested_days": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "concurrent": false
+      },
+      "evidence": {
+        "normal_test": {
+          "inputs_sha256": "ec1b76d152bf3c433c0af4653c41a013b82136ee734b1e31df4335974f1b1ace",
+          "artifact_sha256": "82ed49386478d6589db810fcdffc6db215535ad2f27092190d00397394924b4e",
+          "execution_id": "91620727dcf463a96e78f033550e753f02e7fd1e7aadd1c51fa0e9ed80abaf1c",
+          "exit_code": 0
+        },
+        "pbt": {
+          "inputs_sha256": "ec1b76d152bf3c433c0af4653c41a013b82136ee734b1e31df4335974f1b1ace",
+          "artifact_sha256": "8db747cf744e8ea07e4d5109af144d1a1d773dde94ef11aa57bf16d10ec14061",
+          "execution_id": "d414937ef554d840b4820e6a069d349980985854586c7521da3c3600b728ccef",
+          "exit_code": 0
+        },
+        "model_check": {
+          "inputs_sha256": "ec1b76d152bf3c433c0af4653c41a013b82136ee734b1e31df4335974f1b1ace",
+          "artifact_sha256": "0e0ff711daae249220211f179b53a8d49a8af530c826ae233631e08fb5f5bd1b",
+          "execution_id": "764dbabf8b4e0bf9912571d423d8094e1dffcf54c8a64939be9fc3e0ea9b3ac7",
+          "exit_code": 0
+        },
+        "differential": {
+          "inputs_sha256": "ec1b76d152bf3c433c0af4653c41a013b82136ee734b1e31df4335974f1b1ace",
+          "artifact_sha256": "6ad601be4faa1c920629c4ad9d7a80191534599ff0d949eb5d7434f697ebc432",
+          "execution_id": "f9e171ca326a3d9e3a88c807064854b08263390e4cce6ed64256c726f7137682",
+          "exit_code": 0
+        },
+        "theorem": {
+          "inputs_sha256": "ec1b76d152bf3c433c0af4653c41a013b82136ee734b1e31df4335974f1b1ace",
+          "artifact_sha256": "2af73631a37fe055dcd10a5d7b3cfda5bbe4fbf45ad35b0c0259d1b37ad32f89",
+          "execution_id": "2bfc9f271eed8fe44d590fa908a54c7381d5c326044f53ebaa02fe96f1d008a8",
+          "theorem_name": "Rails.RequestCreation.retry_does_not_add_row, Rails.RequestCreation.payload_conflict_preserves_existing_rows",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exit_code": 0,
+          "statement_sha256": "2af73631a37fe055dcd10a5d7b3cfda5bbe4fbf45ad35b0c0259d1b37ad32f89"
+        }
+      },
+      "limit": "Sequential sample only. Methods may share one execution. No contract test credit."
+    },
+    "keys": {
+      "command": "ruby test/rf33_request_key_test.rb --seed 33",
+      "started_at": "2026-12-29T07:20:40Z",
+      "exit": 0,
+      "stdout_sha256": "bb34d8473afd454ee0979a887faf61bae28264db4f4ff162a890370e627b80a9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 3,
+      "assertions": 321,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "log_sha256": "bb34d8473afd454ee0979a887faf61bae28264db4f4ff162a890370e627b80a9",
+      "domain": 144,
+      "shared_error": {
+        "input": {
+          "idempotency_key": false
+        },
+        "expected": [
+          400,
+          [],
+          0,
+          0
+        ],
+        "observed_in_mutant": [
+          201,
+          [
+            null
+          ],
+          1,
+          0
+        ],
+        "fields": [
+          "http_status",
+          "stored_keys",
+          "audit_count",
+          "leave_used"
+        ],
+        "disagreements_with_control": 1
+      },
+      "theorems": [
+        "Rails.RequestKey.boolean_rejected",
+        "Rails.RequestKey.unkeyed_iff",
+        "Rails.RequestKey.keyed_iff"
+      ],
+      "limit": "Classifier theorems start after JSON decoding. Changing both input adapters preserves agreement while violating the independent control."
+    },
+    "native": {
+      "command": "ruby bin/rubylemma replay-native-leave --allow-execution native",
+      "started_at": "2026-12-29T07:20:40Z",
+      "exit": 0,
+      "stdout_sha256": "4c410f3806552d6b86e934efc409714274b0c9c8444f585575ebd8e54de84fd3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 2,
+      "assertions": 2300,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "log_sha256": "e58707669365ba411348cc247b128633d4b61b47b9e2b5d3ae689f2853ef12e5",
+      "artifact_sha256": "87b53af1a9a8210f375f2c610a87e76200a58a4aeb3e285c764e8704840c6341",
+      "source_sha256": "5aeb8a9f489314307f3fb5f4157e83fca18e966d3dedc9bbd20560e4189204fd",
+      "binary_sha256": "05873d01ff9187fdbc03ed8fa554431a5ba550aff14f53028422e8e7d31e1903",
+      "sampled": {
+        "input_sha256": "dc969c701fbd16626cd5abfe51ba3354a04cd2c6c62a54926eb8641ee9edab00",
+        "stdout_sha256": "0f52864a80818cfecff3b1ffccd20eb7ff8f96c98f9d9183250497440b4c6cf6",
+        "exit": 0
+      },
+      "controls": 13,
+      "pbt": {
+        "seed": 36,
+        "attempted": 4096,
+        "tested": 2213,
+        "discarded": 1883,
+        "generator_sha256": "345556b92d623101df2d03647e0a71618e3169aa1769d6f8cfe0bc82f7b15d6f",
+        "spec_sha256": "362b8177008a38029be3bded868c81c918e28fcae2ed2751de194756ed7fd827",
+        "target_sha256": "0b36cfac6d48c1d5c738d6026f993ecda275acc7dd84c6c7cb934a93207c5fe5"
+      },
+      "distinct_calls": 2088,
+      "disagreements": 0,
+      "common_errors": [
+        {
+          "input_sha256": "c5702ee4f89ff6aab4eea617ed9360c82eeae374cef4655fa7d449cf29197633",
+          "stdout_sha256": "729e876e7f5a303aa6d4bd2badbe1168791aba3ad95b857bcab050430f056f65",
+          "exit": 0,
+          "source_sha256": "411e1c174a05deda80af5779350a1752e41551c166ef7f0775eff56f6617cdcc",
+          "binary_sha256": "ee039e1c7371fb8a477652a269d580e2c7f5e36782da30af08138ee0d5019d62",
+          "differences": [
+            "manager_same_tenant_exact_balance"
+          ],
+          "ruby_sha256": "3d0af35ab461e04b2eb2bc5141d073fb70c1121b8822a40cce1f1ad6bb3fdfc8",
+          "policy_sha256": "394a4afe385e3d181cf01ae495199d09c9b7592d96d7e13431c741464e3f9a04"
+        },
+        {
+          "input_sha256": "c5702ee4f89ff6aab4eea617ed9360c82eeae374cef4655fa7d449cf29197633",
+          "stdout_sha256": "1181ca1ab1c621c16b7f86f5fb8b5b9a7d944104cc5acac61bd6905c58150d6e",
+          "exit": 0,
+          "source_sha256": "65897391df0b0dc171f4d706c10da8dba7667d4737089a09f1b8b5b9ee5b460d",
+          "binary_sha256": "071f78f57863995f6b2dabc2fce20b9eabc58c9ad321a05da10f10bb5a6cfb88",
+          "differences": [
+            "other_tenant_manager_denied"
+          ],
+          "ruby_sha256": "0abfee3229d157468b7b0ed0d96725e25c0310aef87da7fb18656b9f4f35c16c",
+          "policy_sha256": "d0612c3d38941a7a8c3a7780ebe726d71d64f8d8388a99a28f0faa00b95c4e59"
+        },
+        {
+          "input_sha256": "c5702ee4f89ff6aab4eea617ed9360c82eeae374cef4655fa7d449cf29197633",
+          "stdout_sha256": "290f9d55014d1c1a5a0816a13264515149d6b91b2aa4e9dc307d97547f8d6e0b",
+          "exit": 0,
+          "source_sha256": "a0ecb88131e195358b6d740ed77d4b2b3e030e2f7e6f9b9e4d80eb46bb4fdc6e",
+          "binary_sha256": "4326c7f31f58929f7bb18e7fb18411b1e599a8026617108b0f35d4c0473a929f",
+          "differences": [
+            "member_same_tenant_denied",
+            "unknown_role_denied"
+          ],
+          "ruby_sha256": "5ed4134fb6cb99db8d708528251f2d8137b2a1429159babb4f172f9014376b85",
+          "policy_sha256": "42ed9c4ed1bee8afa4c3d6b4799a32f358ac5d900ccfa711f465fe85a12f4fde"
+        },
+        {
+          "input_sha256": "c5702ee4f89ff6aab4eea617ed9360c82eeae374cef4655fa7d449cf29197633",
+          "stdout_sha256": "bd1e6b7fb3c7e57250e6c71bdc67245c54ef8b0052cd23a23e7f407f841860d9",
+          "exit": 0,
+          "source_sha256": "26ebea688cf59a9d09e63b2c9d72e68a252aecc4d6704d43a966decc395cc6c8",
+          "binary_sha256": "8a390e6b16067d2468a86721b80c4744a155fa14423f7157cb398d0c2f7d1c62",
+          "differences": [
+            "self_approval_denied"
+          ],
+          "ruby_sha256": "66d74e117007e726ed899d383e4b2b8a7c40af63c0512e93fd863e5bc25c5be8",
+          "policy_sha256": "0643bdeb20d3b1c1b323347a0413e9b19aa0c5f1b836c6d403c5e4f6f12630a5"
+        }
+      ],
+      "limit": "Finite neutral leave policy only. The 13 controls detect four shared faults. No approval or general Rails equivalence."
+    },
+    "proof": {
+      "command": "ruby -Itest -rrf33_closure_test -rrf33_ruby_mutation_test -rrf36_lean_test -e nil -- --seed 33",
+      "started_at": "2026-12-29T07:20:40Z",
+      "exit": 0,
+      "stdout_sha256": "b9d7145675a5679e1ca58f642401abdf12dc82fa2d03de474f532964ea9f8f9f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 9,
+      "assertions": 271,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "log_sha256": "b9d7145675a5679e1ca58f642401abdf12dc82fa2d03de474f532964ea9f8f9f",
+      "theorems": [
+        "Rails.VerificationPortfolio.strict_closure_evidence_soundness",
+        "Rf36NeutralPolicy.approval_iff",
+        "Rf36NeutralPolicy.invalid_iff",
+        "Rf36NeutralPolicy.noninteger_request",
+        "Rf36NeutralPolicy.ordered_effects"
+      ],
+      "limit": "Model and closure statements only. Mutations exercise selected proof targets and evidence checks, without proving the Ruby driver."
+    }
+  },
+  "gates": {
+    "D01": {
+      "requirement": "対象仕様・保証範囲を独立承認",
+      "runs": [],
+      "gap": "Independent approval of the business rules and scope is pending.",
+      "status": "unverified"
+    },
+    "D02": {
+      "requirement": "実装要求をstub/mock/固定値で代替しない",
+      "runs": [
+        "keys",
+        "request",
+        "native"
+      ],
+      "gap": "Local samples only. No validation against arbitrary Rails applications.",
+      "status": "partial"
+    },
+    "D03": {
+      "requirement": "正常・異常・境界の回帰",
+      "runs": [
+        "keys",
+        "request",
+        "native",
+        "proof"
+      ],
+      "gap": "No concurrent request workload or production traffic.",
+      "status": "partial"
+    },
+    "D04": {
+      "requirement": "要求された証明をkernelまたは独立証明書検査",
+      "runs": [
+        "proof",
+        "keys",
+        "request"
+      ],
+      "gap": "No implementation-level proof of the Rails controller.",
+      "status": "partial"
+    },
+    "D05": {
+      "requirement": "定理型・仮定・公理closureの監査（sorryAx禁止）",
+      "runs": [
+        "proof",
+        "keys",
+        "request"
+      ],
+      "gap": "No complete audit of the runtime and dependency assumptions.",
+      "status": "partial"
+    },
+    "D06": {
+      "requirement": "独立参照意味論/実処理系・実生成物の照合",
+      "runs": [
+        "keys",
+        "native",
+        "request"
+      ],
+      "gap": "No universal agreement across inputs or platforms.",
+      "status": "partial"
+    },
+    "D07": {
+      "requirement": "故意の意味改変・偽証拠の拒否",
+      "runs": [
+        "proof",
+        "native",
+        "keys"
+      ],
+      "gap": "Only selected evidence mutations, four shared leave faults and one shared key adapter error.",
+      "status": "partial"
+    },
+    "D08": {
+      "requirement": "現行commit clean checkoutで再現",
+      "runs": [
+        "proof",
+        "native",
+        "request",
+        "keys",
+        "sync"
+      ],
+      "gap": "Clean checkout before and after. Dependencies were already installed.",
+      "status": "partial"
+    },
+    "D09": {
+      "requirement": "入力・artifact・toolchain・実行ID/署名等の束縛",
+      "runs": [
+        "scope",
+        "request",
+        "native",
+        "proof",
+        "keys",
+        "sync"
+      ],
+      "gap": "Local unsigned digests. No independent provenance or toolchain attestation.",
+      "status": "partial"
+    },
+    "D10": {
+      "requirement": "未対応/未実行/skip/timeout/空domain/unknownを成功にしない",
+      "runs": [
+        "proof",
+        "native",
+        "sync"
+      ],
+      "gap": "No exhaustive invalidation test for unknown, timeout, empty domains and skips.",
+      "status": "partial"
+    },
+    "D11": {
+      "requirement": "IR・依存・機能の合成に必要な仮定を検査",
+      "runs": [],
+      "gap": "Model assumptions have not been discharged across all adapters.",
+      "status": "unverified"
+    },
+    "D12": {
+      "requirement": "無断の仕様・checker・条件弱化を拒否",
+      "runs": [
+        "proof"
+      ],
+      "gap": "No independent authorization audit for changes to checkers and rules.",
+      "status": "partial"
+    },
+    "D13": {
+      "requirement": "必須依存条件・証拠の失効/未充足を伝播",
+      "runs": [
+        "scope",
+        "sync"
+      ],
+      "gap": "No complete transitive invalidation. Contracts remain pending.",
+      "status": "partial"
+    },
+    "D14": {
+      "requirement": "CI・増分失効・回帰を独立確認",
+      "runs": [],
+      "gap": "Hosted CI excluded. Incremental invalidation remains unverified.",
+      "status": "unverified"
+    },
+    "D15": {
+      "requirement": "実装Agentの自己申告でなく独立検証・必要な人間承認で昇格",
+      "runs": [],
+      "gap": "No independent attestation or human promotion.",
+      "status": "unverified"
+    }
+  },
+  "tcb": [
+    "Windows x64",
+    "ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x64-mingw-ucrt]",
+    "Rails, SQLite, RSpec and local drivers",
+    "Lean 4.36.0 kernel, propext, Classical.choice, Quot.sound",
+    "Quint 0.35.0 simulation",
+    "rustc 1.96.1",
+    "Z3 5.5.0",
+    "Git, GitHub snapshot and control authors"
+  ],
+  "inputs": {
+    "test/rf33_request_key_test.rb": "88c32c1d0bf6c75b496c06e4ef8f20dc7164f347907ccb04f7db39d7b492dc3e",
+    "test/rf33_request_key.lean": "95c7dd9360467c8a3eefd41cef040cab040af964501cd7ba3cf4ab613e9d3b11",
+    "rails_example/app/controllers/rails_leave_requests_controller.rb": "63104f911103cbe0c437b6e0582e5b270151804c70dabe979a148bc7224e66e8",
+    "test/rf33_closure_test.rb": "718cdb48c73123fd151ef29938d67b97478dd667e99327a9b0f762a7d1d326f9",
+    "test/rf33_ruby_mutation_test.rb": "c9d8d988e40ccde47cce5a42f72e9788d8ecaf9f224a1d94bb37d734bbb0e2c0",
+    "test/rf36_lean_test.rb": "cc06eccbea5e00e81c8f4d93a8a23c8400601ac52ee90af6269604e4d3a405fa",
+    "test/rf36_native_test.rb": "d071599a701929f3aef78c966fd1b9fd0239ae96c79fefb5a408ad1af2fdbe83",
+    "test/rf36_shared_error_test.rb": "078b2f28c2d65e40e8b51b2e177c7476db97e9cecca4aa21133e13b44d27627a",
+    "test/rf36_quint_policy_test.rb": "ad40a1ed0c16f8d23d6199edfc36d3c6d1c73d730baed2252dc316a528e8fa31",
+    "test/review_36_37_38_test.rb": "841d66aaae80b6b332698c7af04ea7cef23494eae427b5fa002c3e5cd929354c",
+    "test/fixtures/rf36/independent_expectation.json": "af369ea00d31a4fd8de589b281a429c6a5d800da83e258043992ef4295a53da8",
+    "test/fixtures/rf36/NeutralPolicy.lean": "8556bae579063511a3918ec34a2e2039417c1a8bbd5594580fda69b373c24770",
+    "test/fixtures/rf36/LeaveEffects.lean": "9c23c62d25751bfaeeaa67b4abec5ebb99b06c47beba7f015981cccf70f0f968",
+    "test/fixtures/rf36/reference.rs": "5aeb8a9f489314307f3fb5f4157e83fca18e966d3dedc9bbd20560e4189204fd",
+    "Rails/VerificationPortfolio.lean": "ce26963d6a43be780c54ba933235b68c1079386e28098ab104ba165f59b542f9",
+    "tools/assurance_scope_review.rb": "ef6a887edf28c38420ea03acc187c251140cda5077a382a624ed8f21f028dff4",
+    "lib/rails_formal/native_leave_replay.rb": "89bb7d9674293190a46de01ed99851f1b72de6d2ceb8acd7c425668caae6a58d"
+  },
+  "ledger_sha256": {
+    "issues.json": "bc6ef61af11d8de0e744f6f6ede9e49d9bac1e8aa484fbf162dadda479a6d3c5",
+    "resolution.json": "4d5d674a538bede093bbe2af4ec3405b400049f79e5842f8ea2b9f2dea8b8ebc",
+    "criterion_contracts.json": "ce187d9f724eee65d04a3f6c17c33a62e14a8308a3f98c3a451b311a67ae951b",
+    "audit_findings.json": "4a91ee0910285c6dfa80215fa905d20108cca6d1fda5a22a6d34cc9c40e1bff1"
+  }
+}

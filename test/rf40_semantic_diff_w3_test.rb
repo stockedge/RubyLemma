@@ -39,6 +39,29 @@ class Rf40SemanticDiffW3Test < Minitest::Test
     File.expand_path(path, ROOT).sub("#{ROOT}/", "").tr("\\", "/")
   end
 
+  def test_runtime_and_extracted_core_are_both_bound_to_the_witness
+    plan = plan_document
+    Dir.mktmpdir do |root|
+      plan.fetch("dependencies").each do |dependency|
+        path = dependency.fetch("path")
+        FileUtils.mkdir_p(File.dirname(File.join(root, path)))
+        FileUtils.cp(File.join(ROOT, path), File.join(root, path))
+      end
+      %w[neutral_runtime.rb neutral_runtime_core.rb].each do |name|
+        path = "lib/rails_formal/#{name}"
+        row = plan.fetch("dependencies").find { |dep| dep.fetch("path") == path }
+        refute_nil row, path
+        copy = File.join(root, path)
+        File.open(copy, "ab") { |file| file.write("\n# modified witness dependency\n") }
+        blockers = []
+        checked = E.verify_dependencies(root, plan, {}, blockers)
+        assert_equal ["dependency #{row.fetch('id')} digest mismatch"], blockers
+        refute checked.find { |dep| dep.fetch("path") == path }.fetch("verified")
+        FileUtils.cp(File.join(ROOT, path), copy)
+      end
+    end
+  end
+
   def test_rf40_w3_positive_connects_spans_real_witness_pr_198_200_84_95
     report = E.verify(root: ROOT, plan_path: PLAN)
 

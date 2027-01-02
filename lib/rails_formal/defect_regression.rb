@@ -412,12 +412,15 @@ module RailsFormal
       spec_source = generate_rspec(pair, minimized_actions)
       spec_path, persistent = write_generated_rspec(root, id, spec_source, rspec_dir)
       begin
+        raise InvalidCatalog, "#{id}: changed generated spec" unless File.binread(spec_path) == spec_source.b
         rspec_buggy = run_rspec!(
           root: root, spec_path: spec_path, mode: "buggy", timeout: timeout, runner: rspec_runner
         )
+        raise InvalidCatalog, "#{id}: changed generated spec" unless File.binread(spec_path) == spec_source.b
         rspec_fixed = run_rspec!(
           root: root, spec_path: spec_path, mode: "fixed", timeout: timeout, runner: rspec_runner
         )
+        raise InvalidCatalog, "#{id}: changed generated spec" unless File.binread(spec_path) == spec_source.b
       ensure
         File.delete(spec_path) if !persistent && File.file?(spec_path)
       end
@@ -692,6 +695,9 @@ module RailsFormal
             result = DefectRegressionFixture.replay(
               scenario: #{scenario.inspect}, actions: actions, mode: mode
             )
+            if result["status"] == "violation" && result["violation_signature"] != #{pair.dig("target_property", "failure_signature").inspect}
+              raise "unexpected violation signature"
+            end
             expect(result["status"]).to eq("safe")
             expect(result["violation_signature"]).to be_nil
           end
@@ -704,12 +710,12 @@ module RailsFormal
         directory = File.expand_path(rspec_dir, root)
         FileUtils.mkdir_p(directory)
         path = File.join(directory, "#{id}_regression_spec.rb")
-        File.write(path, source)
+        File.binwrite(path, source)
         [path, true]
       else
         directory = Dir.mktmpdir("defect-regression-rspec-")
         path = File.join(directory, "#{id}_regression_spec.rb")
-        File.write(path, source)
+        File.binwrite(path, source)
         [path, false]
       end
     end
@@ -720,25 +726,48 @@ module RailsFormal
         "DEFECT_REGRESSION_ROOT" => root,
         "BUNDLE_GEMFILE" => File.join(root, "rails_example/Gemfile")
       }
-      command = [RbConfig.ruby, rspec_bin, spec_path, "--format", "progress", "--no-color"]
-      stdout, stderr, status = execute_command(command, root, timeout, env, runner, label: "rspec #{File.basename(spec_path)} #{mode}")
-      combined = "#{stdout}\n#{stderr}"
-      summary = combined.match(/(\d+) examples?, (\d+) failures?(?:, (\d+) errors?)?/)
-      examples = summary && summary[1].to_i
-      failures = summary && summary[2].to_i
-      errors = summary && summary[3].to_i
-      errors ||= 0
-      classification = if status && status.success? && failures.zero? && errors.zero? && examples == 1
-        "passed"
-      elsif status && !status.success? && failures == 1 && errors.zero? &&
-            combined.include?('expected: "safe"') && combined.include?('got: "violation"')
-        "expected_failure"
-      else
-        "unexpected"
+      command = [RbConfig.ruby, rspec_bin, spec_path, "--format", "json", "--no-color"]
+      stdout, stderr, status, payload = Dir.mktmpdir("rf02-rspec-output") do |dir|
+        path = File.join(dir, "result.json")
+        command.concat(["--out", path])
+        out, err, code = execute_command(command, root, timeout, env, runner, label: "rspec #{File.basename(spec_path)} #{mode}")
+        # Rails logs share stdout. Only the RSpec formatter writes this file.
+        bytes = runner ? out : (File.file?(path) ? File.binread(path) : "")
+        [out, err, code, bytes]
       end
+      begin
+        report = JSON.parse(payload)
+      rescue JSON::ParserError
+        report = nil
+      end
+      report = {} unless report.is_a?(Hash)
+      summary = report["summary"]
+      summary = {} unless summary.is_a?(Hash)
+      examples, failures, errors, pending = summary.values_at(
+        "example_count", "failure_count", "errors_outside_of_examples_count", "pending_count"
+      )
+      rows = report["examples"]
+      row = rows.first if rows.is_a?(Array) && rows.length == 1
+      complete = [examples, failures, errors, pending].all? { |count| count.is_a?(Integer) } &&
+                 examples == 1 && errors.zero? && pending.zero? && row.is_a?(Hash) &&
+                 row["file_path"].is_a?(String) && !row["file_path"].include?("\0") &&
+                 File.expand_path(row["file_path"], root) == File.expand_path(spec_path, root)
+      classification = "unexpected"
+      if complete && status
+        exception = row["exception"]
+        if status.exitstatus == 0 && failures.zero? && row["status"] == "passed" && exception.nil?
+          classification = "passed"
+        elsif status.exitstatus == 1 && failures == 1 && row["status"] == "failed" &&
+              exception.is_a?(Hash) && exception["class"] == "RSpec::Expectations::ExpectationNotMetError" &&
+              exception["message"].to_s.strip.match?(/\Aexpected: "safe"\s+got: "violation"(?:\s|\z)/)
+          classification = "expected_failure"
+        end
+      end
+
       {
         "mode" => mode,
-        "command" => ["ruby", relative_to(root, rspec_bin), relative_to(root, spec_path), "--format", "progress", "--no-color"],
+        "command" => ["ruby", relative_to(root, rspec_bin), relative_to(root, spec_path), "--format", "json", "--no-color", "--out", "<temporary>/result.json"],
+        "formatter_sha256" => Digest::SHA256.hexdigest(payload),
         "exit_status" => status && status.exitstatus,
         "classification" => classification,
         "examples" => examples,
@@ -746,7 +775,7 @@ module RailsFormal
         "errors" => errors,
         "stdout_sha256" => Digest::SHA256.hexdigest(stdout.to_s),
         "stderr_sha256" => Digest::SHA256.hexdigest(stderr.to_s),
-        "summary_line" => summary && summary[0]
+        "pending" => pending, "summary_line" => report["summary_line"]
       }
     rescue Timeout::Error
       raise InvalidCatalog, "generated RSpec timed out after #{timeout} seconds"

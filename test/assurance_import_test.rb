@@ -4,14 +4,18 @@ require "minitest/autorun"
 require "tmpdir"
 require_relative "../lib/rails_formal/assurance_import"
 
+require_relative "support/assurance_snapshot"
+
 class AssuranceImportTest < Minitest::Test
+  include AssuranceSnapshot
   I = RailsFormal::AssuranceImport
   S = RailsFormal::AssuranceSync
 
   def setup
     read = ->(name) { S.catalog_file(File.expand_path("../rails_formal/assurance/#{name}.json", __dir__)) }
-    snapshot = S.catalog_file(File.expand_path("../audit/github-issues-2026-12-13.json", __dir__))
-    @inputs = { snapshot: snapshot, catalog: read.call("issues"), resolution: read.call("resolution"),
+    catalog = read.call("issues")
+    snapshot = historical_snapshot(File.expand_path("../audit/github-issues-2026-12-13.json", __dir__), catalog)
+    @inputs = { snapshot: snapshot, catalog: catalog, resolution: read.call("resolution"),
                 contracts: read.call("criterion_contracts"), audit: read.call("audit_findings"),
                 now: Time.iso8601(snapshot.fetch("captured_at")) }
   end
@@ -48,6 +52,49 @@ class AssuranceImportTest < Minitest::Test
                              audit: staged.fetch("audit_findings"), resolution: staged.fetch("resolution")))
     end
     assert_includes error.message, "invalid contract #{id}"
+  end
+
+  def test_pending_requests_remain_bound_to_the_snapshot_on_reimport
+    staged = I.build(**@inputs)
+    args = @inputs.merge(catalog: staged.fetch("issues"), contracts: staged.fetch("criterion_contracts"),
+                         audit: staged.fetch("audit_findings"), resolution: staged.fetch("resolution"))
+    pending = args.fetch(:contracts).fetch("pending_contracts")
+    id, original = pending.first
+    issue = args.fetch(:catalog).fetch("issues").find { |item| item.fetch("criterion_ids").include?(id) }
+    criterion = issue.fetch("requirements").fetch("criteria").find { |row| row.fetch("id") == id }
+    assert_equal pending, I.build(**args).dig("criterion_contracts", "pending_contracts")
+    [nil, original.merge("status" => "approved"), original.merge("approved_by" => "self"),
+     original.merge("body_id" => "other"), original.merge("mandatory" => !original.fetch("mandatory")),
+     original.merge("normalized_sha256" => "0" * 64), original.merge("depends_on" => [999_999])].each do |bad|
+      pending[id] = bad
+      error = assert_raises(I::Error) { I.build(**args) }
+      assert_includes error.message, id
+    end
+    # Matching each other is insufficient when both copies contradict the issue body.
+    pending[id] = original.merge("mandatory" => !original.fetch("mandatory"))
+    criterion["mandatory"] = pending[id].fetch("mandatory")
+    error = assert_raises(I::Error) { I.build(**args) }
+    assert_includes error.message, id
+  end
+
+  def test_pending_contracts_cannot_carry_completion_or_borrow_evidence
+    staged = I.build(**@inputs)
+    args = @inputs.merge(catalog: staged.fetch("issues"), contracts: staged.fetch("criterion_contracts"),
+                         audit: staged.fetch("audit_findings"), resolution: staged.fetch("resolution"))
+    id = args.fetch(:contracts).fetch("pending_contracts").keys.first
+    issue = args.fetch(:catalog).fetch("issues").find { |item| item.fetch("criterion_ids").include?(id) }
+    key = issue.fetch("number").to_s
+    index = issue.fetch("criterion_ids").index(id)
+    entry = args.fetch(:resolution).fetch("issues").fetch(key)
+    finding = args.fetch(:audit).fetch("issues").fetch(key)
+    [[entry, "status", "resolved"], [entry.fetch("criteria"), index, "tested"],
+     [entry.fetch("criterion_evidence"), index, [0]], [finding, "verdict", "verified"]].each do |row, field, value|
+      original = row.fetch(field)
+      row[field] = value
+      error = assert_raises(I::Error) { I.build(**args) }
+      assert_includes error.message, id
+      row[field] = original
+    end
   end
 
   def test_snapshot_and_pending_ledgers_are_bijective_without_invented_approvals
@@ -130,6 +177,16 @@ class AssuranceImportTest < Minitest::Test
       assert_equal [0, 1], rows.map { |r| r.fetch("evidence_index") }
       assert_equal [%w[2.C1], %w[2.C3 2.C1]], rows.map { |r| r.fetch("criterion_ids") }
       assert rows.all? { |r| r.fetch("actual").nil? }
+    end
+  end
+
+  def test_existing_criterion_references_cannot_point_outside_snapshot_or_to_self
+    issue = @inputs.fetch(:catalog).fetch("issues").first
+    criterion = issue.fetch("requirements").fetch("criteria").first
+    [issue.fetch("number"), 999_999].each do |number|
+      criterion["depends_on"] = [number]
+      error = assert_raises(S::InvalidSnapshot) { I.build(**@inputs) }
+      assert_includes error.message, "invalid dependencies"
     end
   end
 

@@ -12,3 +12,6 @@ pub unsafe extern "C" fn ml50_fee_v1(amount: u32, output: *mut u32) -> i32 {
     unsafe { output.write(amount / 10 + surcharge) };
     0
 }
+
+// W191.1: check the exported function against the consumer's declared ABI.
+const _: unsafe extern "C" fn(u32, *mut u32) -> i32 = ml50_fee_v1;

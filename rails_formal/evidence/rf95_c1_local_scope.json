@@ -1,0 +1,210 @@
+{
+  "task": "RF.95.C1",
+  "status": "partial",
+  "scope": "Neutral local fixtures only. Historical observations, not reusable execution receipts.",
+  "production_use": "not_run",
+  "human_study": "not_run",
+  "github_ci": "excluded",
+  "ml50_completion": "not_established",
+  "usap_completion": "not_established",
+  "rails": {
+    "RF.50.C1": {
+      "status": "partial",
+      "suites": [
+        "rails_workflow",
+        "linux_rerun"
+      ],
+      "scope": "Local checkout controls, stage integrity and resumption. A complete independently reviewed external checkout is outstanding."
+    },
+    "RF.50.C2": {
+      "status": "partial",
+      "suites": [
+        "defects"
+      ],
+      "scope": "Seven neutral pairs across six critical classes in Active Record with SQLite. No additional real OSS defects credited. Full Rails concurrency and external regression coverage remain open."
+    },
+    "RF.50.C3": {
+      "status": "partial",
+      "suites": [
+        "scope"
+      ],
+      "scope": "Local side effects, PR gate and incremental controls. No merge safety judgment on an external change."
+    },
+    "RF.50.C4": {
+      "status": "partial",
+      "suites": [
+        "scope"
+      ],
+      "scope": "50 synthetic questions. 30 correct answers and 20 appropriate abstentions in the spec-only arm. No participant timing, external study or independently measured field outcomes. Issue 84 synchronization remains separate."
+    }
+  },
+  "df": {
+    "DF.95.C1": {
+      "status": "unverified",
+      "scope": "Registry priority and full dependency DAG not audited by payment tests."
+    },
+    "DF.95.C2": {
+      "status": "partial",
+      "scope": "Isolated consumer tests by language below. No blanket source-to-proof or external installation claim."
+    },
+    "DF.95.C3": {
+      "status": "unverified",
+      "scope": "Payment decisions alone do not establish shared ABI, extension or compiler proof reuse."
+    },
+    "DF.95.C4": {
+      "status": "partial",
+      "scope": "Local neutral inputs only. No customer checkout or deployment evaluated."
+    },
+    "DF.95.C5": {
+      "status": "partial",
+      "scope": "Finite counts and test durations only. Adoption time, work frequency and field repair cycles unmeasured."
+    },
+    "DF.95.C6": {
+      "status": "partial",
+      "scope": "Go and TypeScript controls ran separately. Full portability and D gates remain unverified."
+    }
+  },
+  "payment_domain": {
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "amount_inclusive": [
+      0,
+      751
+    ],
+    "pairs_per_consumer": 3008,
+    "model": "ML50.DogfoodPolicy.correct",
+    "limit": "Lean model theorem plus bounded runtime comparison. No runtime refinement proof."
+  },
+  "priority_consumers": {
+    "Rust": {
+      "suite": "other",
+      "test": "test_rust_payment_policy",
+      "result": "passed",
+      "test_seconds": 6.54
+    },
+    "Python": {
+      "suite": "other",
+      "test": "test_python_payment_policy",
+      "result": "passed",
+      "test_seconds": 11.26
+    },
+    "Kotlin": {
+      "suite": "other",
+      "test": "test_kotlin_payment_policy",
+      "result": "passed",
+      "test_seconds": 49.74
+    },
+    "Ruby": {
+      "suite": "ruby",
+      "test": "test_clean_temp_consumer_matches_independent_python_oracle_on_the_full_domain",
+      "result": "passed",
+      "test_seconds": 2.67,
+      "suite_seconds": 96.16
+    }
+  },
+  "additional_consumers": {
+    "Go": "other/test_go_payment_policy",
+    "TypeScript": "other/test_typescript_payment_policy"
+  },
+  "rails_payment": {
+    "suite": "payment",
+    "rejected_http_422": 6,
+    "changed_service": {
+      "role": 2,
+      "amount": 375,
+      "fee": [
+        40,
+        42
+      ],
+      "net": [
+        415,
+        417
+      ]
+    }
+  },
+  "runs": {
+    "ruby": {
+      "commit": "0e50a40d82b98bb2babbfde1385e99b311c9edec",
+      "ruby": "4.0.10",
+      "command": "ruby test/ml50_ruby_dogfood_consumer_test.rb --seed 95 --verbose",
+      "runs": 9,
+      "assertions": 263,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "exit_code": 0
+    },
+    "other": {
+      "commit": "0e50a40d82b98bb2babbfde1385e99b311c9edec",
+      "ruby": "4.0.10",
+      "command": "ruby test/ml50_policy_consumers_test.rb --seed 95 --verbose",
+      "runs": 6,
+      "assertions": 316,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "exit_code": 0
+    },
+    "payment": {
+      "commit": "0e50a40d82b98bb2babbfde1385e99b311c9edec",
+      "ruby": "3.4.13",
+      "command": "ruby test/ml50_rails_payment_test.rb --seed 95 --verbose",
+      "runs": 2,
+      "assertions": 46,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "exit_code": 0
+    },
+    "defects": {
+      "commit": "0a1f3539f75348601efda1575316b4d45caf2ccf",
+      "ruby": "3.4.13",
+      "command": "ruby -Itest -rdefect_registry_test -rdefect_regression_test -e \"exit\" -- --seed 95 --verbose",
+      "runs": 23,
+      "assertions": 411,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "exit_code": 0
+    },
+    "scope": {
+      "commit": "88cbb3782087af97efac57314a5561f35296ffe5",
+      "ruby": "3.4.13",
+      "command": "ruby -Itest -rgap_200_sideeffect_equiv_test -rincremental_measurement_test -runderstanding_debt_eval_test -rpr_ci_test -e \"exit\" -- --seed 95 --verbose",
+      "runs": 21,
+      "assertions": 633,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "exit_code": 0
+    },
+    "rails_workflow": {
+      "commit": "0e50a40d82b98bb2babbfde1385e99b311c9edec",
+      "ruby": "3.4.13",
+      "command": "ruby test/rails_workflow_test.rb --seed 95 --verbose",
+      "runs": 15,
+      "assertions": 291,
+      "errors": 2,
+      "failures": 0,
+      "skips": 0,
+      "exit_code": 1,
+      "reason": "Windows denied two symlink creations. See separate Linux rerun."
+    },
+    "linux_rerun": {
+      "commit": "88cbb3782087af97efac57314a5561f35296ffe5",
+      "ruby": "3.3.8",
+      "command": "ruby test/rails_workflow_test.rb --seed 95 --verbose",
+      "runs": 15,
+      "assertions": 302,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "exit_code": 0,
+      "scope": "Full suite under Ubuntu on WSL with symlink support. The Windows result remains separate."
+    }
+  }
+}

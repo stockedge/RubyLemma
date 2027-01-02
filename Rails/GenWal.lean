@@ -272,7 +272,7 @@ theorem property_plan_order (s : State) (ps : List Plan) (P : State → Prop)
     (start : P s) (step : ∀ p ∈ ps, ∀ x, P x → P (runPlan p x).1)
     (pre post : List Plan) (h : ps.Perm (pre ++ post)) : P (runPlans s pre) :=
   property_plan_schedule s ps P start step pre
-    (fun p hp => h.mem_iff.mpr (List.mem_append_left _ hp))
+    (fun _ hp => h.mem_iff.mpr (List.mem_append_left _ hp))
 
 theorem invariant_plan_order (s : State) (ps : List Plan) (k : Nat) (lo hi : Int)
     (start : lo ≤ s k ∧ s k ≤ hi)
@@ -312,7 +312,7 @@ theorem total_plan_order {α : Type} [TotalKey α] (keys : List α)
     (s : State) (ps : List Plan) (ok : ps.all (balancedPlan keys) = true)
     (pre post : List Plan) (h : ps.Perm (pre ++ post)) :
     total keys (runPlans s pre) = total keys s :=
-  total_plan_schedule keys s ps ok pre (fun p hp => h.mem_iff.mpr (List.mem_append_left _ hp))
+  total_plan_schedule keys s ps ok pre (fun _ hp => h.mem_iff.mpr (List.mem_append_left _ hp))
 
 /-- Every prefix of any schedule drawn from the approved actions preserves
     the total, including repeated requests and guard rejections. -/

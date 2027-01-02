@@ -61,10 +61,43 @@ module RailsFormal
       expressions = spec.fetch("expressions")
       rounds = []
       status = "inconclusive_budget"
-      analysis = nil
-
+      analysis = analyze(expressions, rows, spec, distinguisher)
+      initial_observation_checks = verify_initial_observations(
+        source: source, initial_source_sha: initial_source_sha, rows: rows, spec: spec,
+        variable_names: analysis.fetch("variable_types").keys, impl_class: impl_class,
+        impl_method: impl_method, rails_root: rails_root
+      )
+      invalid_initial = initial_observation_checks.find { |check| check.fetch("status") != "matched" }
+      if invalid_initial
+        status = invalid_initial.fetch("status")
+        return {
+          "schema_version" => 1,
+          "kind" => "rails_formal_version_space_cegis",
+          "status" => status,
+          "converged" => false,
+          "source" => { "path" => source, "sha256" => initial_source_sha,
+                        "sha256_after" => Digest::SHA256.file(source).hexdigest },
+          "input_spec_sha256" => Digest::SHA256.hexdigest(JSON.generate(spec)),
+          "orchestrator_sha256" => Digest::SHA256.file(__FILE__).hexdigest,
+          "runtime_runner_sha256" => Digest::SHA256.hexdigest(RUNTIME_RUNNER),
+          "runtime" => { "ruby" => ruby_version, "execution" => "isolated_subprocess" },
+          "solver" => solver_metadata,
+          "stop_reason" => status,
+          "initial_observation_checks" => initial_observation_checks,
+          "rounds" => [],
+          "rounds_executed" => 0,
+          "rows_initial" => spec.fetch("rows").length,
+          "rows_after" => rows.length,
+          "rows_sha256_after" => Digest::SHA256.hexdigest(JSON.generate(rows)),
+          "final_analysis" => analysis,
+          "remaining_candidates" => Array(analysis["consistent"]),
+          "realization_boundary" => "Boolean, integer, and observed-string variables with no declarative DB/business constraints are concretized; opaque constraints and set abstractions fail closed",
+          "scope" => "only the supplied candidate set and declared allowed domain; runtime observations do not establish business-norm approval",
+          "normative_approved" => false
+        }
+      end
       max_rounds.times do |index|
-        analysis = analyze(expressions, rows, spec, distinguisher)
+        analysis = analyze(expressions, rows, spec, distinguisher) if index.positive?
         pair = verified_distinguishing_pair(analysis)
         unless pair
           status = terminal_status(analysis)
@@ -177,6 +210,7 @@ module RailsFormal
         "solver" => solver_metadata,
         "stop_reason" => status,
         "rounds" => rounds,
+        "initial_observation_checks" => initial_observation_checks,
         "rounds_executed" => rounds.length,
         "rows_initial" => spec.fetch("rows").length,
         "rows_after" => rows.length,
@@ -197,6 +231,64 @@ module RailsFormal
       ).analyze
     end
     private_class_method :analyze
+
+    # Caller-supplied seed rows influence which candidates survive. Before
+    # using their labels, verify every row against the selected real oracle.
+    # This prevents a fabricated starting observation from steering CEGIS.
+    def verify_initial_observations(source:, initial_source_sha:, rows:, spec:, variable_names:,
+                                    impl_class:, impl_method:, rails_root:)
+      runtime_arguments = spec.fetch("runtime_arguments", variable_names)
+      rows.each_with_index.map do |row, index|
+        values = row.fetch("values")
+        args = runtime_arguments.map { |name| values.fetch(name) }
+        before_sha = Digest::SHA256.file(source).hexdigest
+        if before_sha != initial_source_sha
+          next { "row_index" => index, "status" => "implementation_changed",
+                 "expected_result" => row.fetch("result"), "implementation_sha256" => before_sha }
+        end
+
+        runtime = if spec["witness_adapter"]
+          unless rails_root
+            next { "row_index" => index, "status" => "unknown_rails_root_required",
+                   "expected_result" => row.fetch("result"), "implementation_sha256" => before_sha }
+          end
+          adapter = spec.fetch("witness_adapter")
+          RailsWitnessAdapter.check(
+            root: rails_root, adapter: adapter, witness: values, baseline_values: values,
+            implementation: { "file" => source, "class" => impl_class, "method" => impl_method,
+                              "arguments" => runtime_arguments }, runtime_args: args
+          )
+        else
+          execute(source, impl_class, impl_method, args)
+        end
+
+        after_sha = Digest::SHA256.file(source).hexdigest
+        status = if after_sha != initial_source_sha
+          "implementation_changed"
+        elsif runtime["status"] == "observed" && runtime["result"] == row.fetch("result")
+          "matched"
+        elsif runtime["status"] == "observed"
+          "initial_observation_mismatch"
+        elsif runtime["status"] == "rejected"
+          "unrealizable_witness"
+        elsif runtime["status"] == "runtime_error"
+          "runtime_error"
+        elsif runtime["status"] == "trace_incomplete"
+          "runtime_trace_incomplete"
+        elsif runtime["status"] == "unsupported_output"
+          "unsupported_runtime_output"
+        else
+          "initial_observation_#{runtime.fetch('status', 'unknown')}"
+        end
+        { "row_index" => index, "status" => status,
+          "expected_result" => row.fetch("result"), "runtime_observation" => runtime,
+          "implementation_sha256_before" => before_sha,
+          "implementation_sha256_after" => after_sha }
+      end
+    rescue KeyError => error
+      [{ "status" => "invalid_initial_observation", "reason" => error.message }]
+    end
+    private_class_method :verify_initial_observations
 
     def verified_distinguishing_pair(analysis)
       return unless analysis && analysis.dig("semantic_uniqueness", "status") == "distinguishable_over_allowed_domain"

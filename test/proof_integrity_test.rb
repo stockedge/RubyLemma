@@ -8,7 +8,10 @@ require "open3"
 require "rbconfig"
 require "time"
 require "tmpdir"
+require "shellwords"
+require_relative "../lib/rails_formal/assurance"
 require_relative "../lib/rails_formal/proof_carrying"
+require_relative "../tools/assurance_attest"
 
 # Regression tests for issue #53: S5/proved may not be earned by a proof JSON's
 # self-declared proposition, strength, extraction, or kernel flag. The positive
@@ -36,12 +39,87 @@ class ProofIntegrityTest < Minitest::Test
       Dir.glob(File.join(ROOT, FIXTURE, "*")).each do |path|
         FileUtils.cp(path, File.join(root, FIXTURE, File.basename(path)))
       end
-      yield root
+      run_path = File.join(root, FIXTURE, "run.json")
+      FileUtils.cp(run_path, File.join(root, FIXTURE, "saved_untrusted_run.json"))
+      runtime_path = "#{FIXTURE}/neutral_business_runtime.lean"
+      File.write(File.join(root, runtime_path), <<~LEAN)
+        import Examples.NeutralBusiness
+        open Examples.NeutralBusiness
+
+        #eval [implTotal (Order.mk 2 3 1), implTotal (Order.mk 2 3 6), implTotal (Order.mk 2 3 7)]
+        def main : IO Unit := pure ()
+      LEAN
+      test_path = "#{FIXTURE}/neutral_business_test.rb"
+      File.write(File.join(root, test_path), <<~RUBY)
+        require "minitest/autorun"
+        require "open3"
+        class NeutralBusinessSourceTest < Minitest::Test
+          def test_lean_runtime_evaluates_independent_expected_cases
+            lean_root = ENV.fetch("PROOF_INTEGRITY_LEAN_ROOT")
+            path = File.expand_path("#{runtime_path}", Dir.pwd)
+            stdout, stderr, status = Open3.capture3("lake", "env", "lean", "--run", path, chdir: lean_root)
+            assert status.success?, "Lean runtime failed:\\n\#{stdout}\\n\#{stderr}"
+            assert_match(/\\[5, 0, 0\\]/, stdout)
+          end
+        end
+      RUBY
+      property = JSON.parse(File.read(File.join(root, FIXTURE, "proof_carrying.json"), encoding: "utf-8")).fetch("properties").first
+      binding = P.compute_binding(property, root: root)
+      key = OpenSSL::PKey.generate_key("ED25519")
+      argv = [RbConfig.ruby, test_path]
+      stdout, stderr, status = Open3.capture3({ "PROOF_INTEGRITY_LEAN_ROOT" => ROOT }, *argv, chdir: root)
+      record = {
+        "schema_version" => 1, "kind" => "rails_formal_run_evidence",
+        "command" => Shellwords.join(argv), "argv" => argv,
+        "result" => status.success? ? "passed" : "failed", "exit_code" => status.exitstatus,
+        "commit" => COMMIT, "dirty_worktree" => false, "inputs_unchanged" => true,
+        "input" => test_path, "input_sha256" => P.digest_file(File.join(root, test_path)),
+        "binding_sha256" => binding.fetch("implementation_sha256"),
+        "equivalence_claim_sha256" => binding.fetch("equivalence_claim_sha256"),
+        "expected_proposition_sha256" => binding.fetch("expected_proposition_sha256"),
+        "dependencies" => binding.fetch("implementation_files").merge(
+          runtime_path => P.digest_file(File.join(root, runtime_path))
+        ), "environment_artifacts" => nil,
+        "stdout_tail" => stdout, "stderr_tail" => stderr
+      }
+      record["structured_result"] = RailsFormal::Assurance.structured_result(record)
+      File.write(run_path, JSON.pretty_generate(record) + "\n")
+      digest = P.digest_file(run_path)
+      test_run_path = "#{FIXTURE}/run.json"
+      key_path = File.join(root, FIXTURE, "fixture-private-key.pem")
+      File.write(key_path, key.private_to_pem)
+      attestation = AssuranceAttestCLI.attestation_for(
+        root, run_path, "proof-integrity-test-runner", key_path
+      )
+      attestation_path = File.join(root, FIXTURE, "run.attestation.json")
+      File.write(attestation_path, JSON.pretty_generate(attestation) + "\n")
+      policy = { "schema_version" => 1, "kind" => "rails_formal_trusted_runners",
+                 "runners" => [{ "id" => "proof-integrity-test-runner", "public_key" => key.public_to_pem,
+                                 "allowed_evidence_kinds" => ["run"] }] }
+      run_ref = property.fetch("implementation").fetch("run")
+      run_ref["sha256"] = digest
+      run_ref["attestation"] = { "path" => "#{FIXTURE}/run.attestation.json",
+                                 "sha256" => P.digest_file(attestation_path) }
+      doc_path = File.join(root, FIXTURE, "proof_carrying.json")
+      doc = JSON.parse(File.read(doc_path, encoding: "utf-8"))
+      doc.fetch("properties").first.fetch("implementation")["run"] = run_ref
+      File.write(doc_path, JSON.pretty_generate(doc) + "\n")
+
+      @fixture_root = root
+      original_trust_loader = P.method(:project_trusted_runner_policy)
+      P.define_singleton_method(:project_trusted_runner_policy) { policy }
+      begin
+        yield root
+      ensure
+        P.define_singleton_method(:project_trusted_runner_policy, original_trust_loader)
+        @fixture_root = nil
+      end
     end
   end
 
   def document
-    JSON.parse(File.read(File.join(ROOT, FIXTURE, "proof_carrying.json"), encoding: "utf-8"))
+    source_root = @fixture_root || ROOT
+    JSON.parse(File.read(File.join(source_root, FIXTURE, "proof_carrying.json"), encoding: "utf-8"))
   end
 
   def write_json(root, path, value)
@@ -102,6 +180,18 @@ class ProofIntegrityTest < Minitest::Test
       assert_equal false, property.dig("proof", "live_kernel_replay")
       assert_equal false, property.dig("proof", "s5_eligible")
       assert_includes property.fetch("unverified_segments").join(" "), "live kernel replay"
+    end
+  end
+
+  def test_checked_in_self_declared_run_is_not_execution_evidence
+    with_fixture do |root|
+      doc = document
+      saved = "#{FIXTURE}/saved_untrusted_run.json"
+      doc.fetch("properties").first.fetch("implementation")["run"] = {
+        "path" => saved, "sha256" => P.digest_file(File.join(root, saved))
+      }
+      error = assert_raises(P::InvalidSpec) { build(root, doc, live: false) }
+      assert_match(/exact clean execution result/, error.message)
     end
   end
 

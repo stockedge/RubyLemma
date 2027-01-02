@@ -88,10 +88,15 @@ def evalMod (prof : SemanticProfile) (a b : Int) : Outcome :=
     | .binary64 => .ok .nan
     | _ => .err .divByZero
   else
-    let r := match prof.divMode with
-      | .floorDiv => a.fmod b
-      | .truncDiv | .sqlite | .binary64 => a.tmod b
-    normalizeInt prof r
+    match prof.divMode with
+    | .floorDiv => normalizeInt prof (a.fmod b)
+    | .sqlite | .binary64 => normalizeInt prof (a.tmod b)
+    | .truncDiv =>
+      -- Rust panics and C has undefined behavior if the quotient overflows,
+      -- even when the mathematical remainder is zero. Wrapping profiles continue.
+      match normalizeInt prof (a.tdiv b) with
+      | .err reason => .err reason
+      | .ok _ => normalizeInt prof (a.tmod b)
 
 /-- Ruby, Python and ECMAScript select an operand, preserving its value. -/
 def logicalResult (mode : TruthinessMode) (v : Val) (truth : Bool) : Outcome :=
@@ -114,6 +119,11 @@ def equalWithProfile (p : SemanticProfile) (lhs rhs : Val) : Bool :=
   match lhs, rhs with
   | .bool b, .int n | .int n, .bool b =>
     p.boolAsInt && decide (n = if b then 1 else 0)
+  -- Derived BEq for recursive Val is opaque to kernel reduction.
+  | .none, .none => true
+  | .none, _ | _, .none => false
+  | .int a, .int b => decide (a = b)
+  | .bool a, .bool b => decide (a = b)
   | _, _ => lhs == rhs
 
 def eval (prof : SemanticProfile) : Nat → Env → Expr → Outcome

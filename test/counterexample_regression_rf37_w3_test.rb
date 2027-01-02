@@ -61,15 +61,16 @@ class CounterexampleRegressionRF37W3Test < Minitest::Test
   end
 
   def fake_rspec_payload(id, summary_overrides: {}, examples: nil)
+    prefix = "RF37.W3 independent counterexample regressions #{id} (#{record_for(id).fetch("scenario")})"
     examples ||= [
       {
         "description" => "#{id} buggy replay reproduces the recorded violation and database state",
-        "full_description" => "RF37.W3 independent counterexample regressions #{id} buggy replay",
+        "full_description" => "#{prefix} #{id} buggy replay reproduces the recorded violation and database state",
         "status" => "passed"
       },
       {
         "description" => "#{id} fixed replay prevents the violation and matches the independent database state",
-        "full_description" => "RF37.W3 independent counterexample regressions #{id} fixed replay",
+        "full_description" => "#{prefix} #{id} fixed replay prevents the violation and matches the independent database state",
         "status" => "passed"
       }
     ]
@@ -231,6 +232,44 @@ class CounterexampleRegressionRF37W3Test < Minitest::Test
     document = duplicate_catalog
     document.dig("regressions", 0, "execution", "rspec_command")[1] = "C:/absolute/ruby.exe"
     assert_invalid(document, /absolute|start with ruby/)
+  end
+
+  def test_rejects_partial_or_conflicting_minitest_receipts
+    success = minitest_output(runs: 4, assertions: 63)
+    [success + minitest_output(runs: 4, assertions: 63, failures: 1),
+     success * 2, minitest_output(runs: 4, assertions: 0), minitest_output(runs: 3, assertions: 63)].each do |log|
+      runner = runner_with(lambda do |command, response|
+        command.include?("test/counterexample_shrinking_rf37_w1_test.rb") ? response.merge("stdout" => log) : response
+      end)
+      error = assert_raises(C::InvalidCatalog) { C.verify(root: ROOT, execute: true, command_runner: runner) }
+      assert_match(/RF37.W1 regression/, error.message)
+    end
+  end
+
+  def test_rejects_missing_or_misattributed_rspec_examples
+    id = CATALOG.fetch("regressions").first.fetch("id")
+    payload = JSON.parse(fake_rspec_payload(id))
+    examples = payload.fetch("examples")
+    combined = examples.first.merge("full_description" => "#{id} buggy fixed")
+    [[combined], [combined, combined], examples + [examples.last],
+     examples.map { |row| row.merge("full_description" => row.fetch("full_description").sub(id, "#{id}9")) }].each do |rows|
+      assert_raises(C::InvalidCatalog) { C.validate_rspec_payload!(payload.merge("examples" => rows), id, record_for(id).fetch("scenario")) }
+    end
+    summary = payload.fetch("summary")
+    [summary.except("failure_count"), summary.merge("pending_count" => "unknown"),
+     summary.merge("example_count" => 2.1)].each do |counts|
+      assert_raises(C::InvalidCatalog) { C.validate_rspec_payload!(payload.merge("summary" => counts), id, record_for(id).fetch("scenario")) }
+    end
+    assert_equal 2, C.validate_rspec_payload!(payload.merge("examples" => examples.reverse), id, record_for(id).fetch("scenario")).fetch("examples")
+  end
+
+  def test_rejects_duplicate_keys_in_replay_and_rspec_output
+    assert_raises(C::InvalidCatalog) do
+      C.parse_json_output('{"summary":{"failure_count":1,"failure_count":0}}', "RSpec")
+    end
+    assert_raises(C::InvalidCatalog) do
+      C.parse_json_output('{"state":{"used":1,"used":0}}', "DB replay")
+    end
   end
 
   def test_injected_runner_rejects_zero_runs_skips_timeouts_and_fake_exit_zero

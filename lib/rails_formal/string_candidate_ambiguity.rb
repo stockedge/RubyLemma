@@ -1695,6 +1695,22 @@ module RailsFormal
                  "exit_code" => version_status.exitstatus, "theorem_names" => theorem_names }
       end
 
+      # lake env alone can load stale objects or fail on a fresh checkout.
+      targets = %w[Rails.StringAmbiguity Rails.CollectionAmbiguity].select do |name|
+        source.each_line.any? { |line| line.strip == "import #{name}" }
+      end
+      unless targets.empty?
+        command = ["lake", "build", *targets]
+        out, err, build, timeout = RSpecExpectationExtractor.capture_runtime({}, *command, chdir: repo_root)
+        if timeout || !build.success?
+          return { "status" => "unknown", "command" => command.join(" "),
+                   "reason" => timeout ? "lean_dependency_build_timed_out" : "lean_dependency_build_failed",
+                   "timed_out" => timeout, "exit_code" => build&.exitstatus, "theorem_names" => theorem_names,
+                   "lean_version" => version_output.strip, "source_sha256" => Digest::SHA256.hexdigest(source),
+                   "stdout" => out, "stderr" => err }
+        end
+      end
+
       stdout, stderr, process_status, timed_out = RSpecExpectationExtractor.capture_runtime(
         {}, "lake", "env", "lean", "--stdin", stdin_data: source, chdir: repo_root
       )

@@ -138,9 +138,43 @@ module ML50
 
     # Build logs may contain temporary paths and timings. Compare every runtime
     # stream, the compiler arguments and exit status, and the actual program.
+    COMMAND_FIELDS = %w[argv exit_code signal timeout stdout_sha256 stderr_sha256 timeout_ms timeout_factor].freeze
+
+    def comparable_commands(commands)
+      raise "empty native command log" unless commands.is_a?(Array) && !commands.empty?
+
+      commands.each do |command|
+        unless command.is_a?(Hash) && (command.keys - COMMAND_FIELDS).empty?
+          raise "invalid native command fields"
+        end
+      end
+
+      timeout_fields = commands.map { |command| command.key?("timeout_ms") || command.key?("timeout_factor") }
+      unless timeout_fields.none? || timeout_fields.all?
+        raise "inconsistent timeout metadata presence"
+      end
+      return commands unless timeout_fields.all?
+
+      factor = commands.first["timeout_factor"]
+      unless factor.is_a?(Integer) && factor.between?(2, 10) &&
+             commands.all? { |command| command["timeout_factor"].eql?(factor) } &&
+             commands.first["timeout_ms"].eql?(60_000 * factor)
+        raise "invalid initial timeout policy"
+      end
+      previous = commands.first.fetch("timeout_ms")
+      commands.drop(1).each do |command|
+        remaining = command["timeout_ms"]
+        unless remaining.is_a?(Integer) && remaining.positive? && remaining <= previous
+          raise "invalid remaining timeout budget"
+        end
+        previous = remaining
+      end
+      commands.map { |command| command.except("timeout_ms") }
+    end
+
     def comparable(row)
       row.merge("runs" => row.fetch("runs").map do |run|
-        commands = run.fetch("commands")
+        commands = comparable_commands(run.fetch("commands"))
         build = commands[0...-1].map { |cmd| cmd.except("stdout_sha256", "stderr_sha256") }
         run.merge("commands" => build + [commands.last])
       end)

@@ -1,0 +1,359 @@
+{
+  "kind": "contract_proposals",
+  "repository_id": "R_kgDOWFSSGA",
+  "close_allowed": false,
+  "commands": {
+    "i48_48_u1": "ruby test/ruby_vertical_slice_test.rb --seed 901",
+    "i48_48_u2": "ruby test/assurance_sync_test.rb --seed 902",
+    "i48_48_rf_48_c1": "ruby test/rails_formal_test.rb --seed 903",
+    "i52_52_r3": "ruby test/assurance_sync_test.rb --seed 904",
+    "i52_52_g4": "ruby test/assurance_reconcile_test.rb --seed 905",
+    "i52_52_u1": "ruby test/assurance_run_integrity_test.rb --seed 906",
+    "i52_52_u2": "ruby test/assurance_sync_test.rb --seed 907",
+    "i52_52_e18_52_1": "ruby test/assurance_run_integrity_test.rb --seed 908",
+    "i52_52_e18_52_2": "ruby test/assurance_run_integrity_test.rb --seed 909",
+    "i53_53_g4": "ruby test/proof_integrity_test.rb --seed 910",
+    "i53_53_u1": "ruby test/proof_integrity_test.rb --seed 911",
+    "i53_53_u2": "ruby test/assurance_sync_test.rb --seed 912",
+    "i53_53_axon_53_a1": "ruby test/axon05_test.rb --seed 913",
+    "i59_59_g4": "ruby test/policy_expression_distinguisher_test.rb --seed 914",
+    "i59_59_u1": "ruby test/policy_expression_distinguisher_test.rb --seed 915",
+    "i59_59_u2": "ruby test/assurance_sync_test.rb --seed 916",
+    "i61_61_g4": "ruby test/incremental_cache_test.rb --seed 917",
+    "i61_61_u1": "ruby test/incremental_cache_test.rb --seed 918",
+    "i61_61_u2": "ruby test/assurance_sync_test.rb --seed 919",
+    "i65_65_g4": "ruby test/change_authorization_test.rb --seed 920",
+    "i65_65_u1": "ruby test/change_authorization_test.rb --seed 921",
+    "i65_65_u2": "ruby test/assurance_sync_test.rb --seed 922",
+    "i84_84_u1": "ruby test/assurance_sync_test.rb --seed 923",
+    "i84_84_u2": "ruby test/assurance_sync_test.rb --seed 924",
+    "i84_84_df_84_wg1": "ruby test/assurance_reconcile_test.rb --seed 925",
+    "i84_84_e18_84_1": "ruby test/assurance_sync_test.rb --seed 926",
+    "i84_84_g101": "ruby test/assurance_sync_test.rb --seed 927",
+    "i84_84_g102": "ruby test/assurance_sync_test.rb --seed 928"
+  },
+  "issues": {
+    "48": {
+      "revision": "I_kwDOWFSSGM8AAAABmZnBAQ@2026-12-14T15:13:14Z",
+      "body_sha256": "d9fa7b6106fdd1132c8faf4dab44648466d658c32c4c9a031de006c0825397a8",
+      "criteria": {
+        "48.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "d355da1e5d854ec34a456ae7960709e62561affb27fe474fee2c9fc07624a8a6",
+          "checks": [
+            "i48_48_u1"
+          ],
+          "expected_proposition": "The local Ruby-to-Lean vertical slice preserves the same neutral specification across generated and runtime paths, with observed scope and native-call gaps stated separately.",
+          "negative_control": "A mismatch between the generated result and the independent expected result, or an unobserved native boundary reported as equivalent.",
+          "remaining_work": "Compare concrete outputs and proof/contract bindings for the same input across both paths; document native calls and unmodeled runtime behavior as uncovered."
+        },
+        "48.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8b2486124127c0412b0399bc31fa11fec320940150739f4a745d39b7196c3939",
+          "checks": [
+            "i48_48_u2"
+          ],
+          "expected_proposition": "A completed local milestone remains distinct from the higher-level D-gate decision until every applicable added artifact, proof, gap, and TCB item is synchronized.",
+          "negative_control": "Treating an existing subset of resolved conditions as full upper-level completion while an applicable condition or artifact is absent.",
+          "remaining_work": "Map applicable condition IDs to artifacts and blockers and report D-gate status; hosted GitHub state and final Close remain excluded from local coverage."
+        },
+        "48.RF.48.C1": {
+          "body_id": "RF.48.C1",
+          "normalized_sha256": "4367379b2d5e0b75b523538c1c3af5fa2cdb0b3da7cda68162fc752ed2220098",
+          "checks": [
+            "i48_48_rf_48_c1"
+          ],
+          "expected_proposition": "A local Ruby regression can record its command and result for a condition without implying the broader workstream or Issue is complete.",
+          "negative_control": "Marking unknown, unrun, or an empty-domain result as success, or treating a local test as GitHub evidence.",
+          "remaining_work": "Run the listed local regression and record its scope; link broader W1–W3 evidence separately. GitHub issue updates and hosted CI are excluded."
+        }
+      }
+    },
+    "52": {
+      "revision": "I_kwDOWFSSGM8AAAABmnrLGA@2026-12-16T04:13:39Z",
+      "body_sha256": "940b646119c10f32a3d307c25fff6b3235e2313eb16dfc60a8ec7e1c232587b9",
+      "criteria": {
+        "52.R3": {
+          "body_id": "R3",
+          "normalized_sha256": "cc5e74c493788d13a81f5b092907116aa85d8f5e3d8030c6608c1b146a2425f0",
+          "checks": [
+            "i52_52_r3"
+          ],
+          "expected_proposition": "The tracked issue snapshot, source conditions, and local assurance records expose missing or mismatched condition IDs instead of silently treating them as aligned.",
+          "negative_control": "Omit a review issue or alter an expected condition set while reporting synchronized completeness.",
+          "remaining_work": "Exercise local snapshot/ledger reconciliation for exact ID sets; reconciliation against live GitHub and resolution of all historical issues remain outstanding."
+        },
+        "52.G4": {
+          "body_id": "G4",
+          "normalized_sha256": "9ea172cfd3c7de07c902dde4969ebde4895c7be87ea6430d0a991863726ab302",
+          "checks": [
+            "i52_52_g4"
+          ],
+          "expected_proposition": "Local reconciliation keeps unsupported or incomplete evidence from satisfying a condition and distinguishes local findings from review approval.",
+          "negative_control": "Mark a condition complete based only on a hand-edited ledger entry or self-reported evidence.",
+          "remaining_work": "Inspect local reconciliation outcomes and blockers; independent human review and GitHub state synchronization are outside this local check."
+        },
+        "52.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "cf73a0191c31bf9d03307f88cfd9130068ed0d0fef1087e9efeca8108e882106",
+          "checks": [
+            "i52_52_u1"
+          ],
+          "expected_proposition": "A local run record is accepted only when its structured result and bound inputs support the claimed condition.",
+          "negative_control": "Accept a stale, fabricated, or unrelated artifact as successful evidence for the current condition.",
+          "remaining_work": "Check local run integrity and artifact bindings; signed runner provenance and external soundness are not established by this test."
+        },
+        "52.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "8403069823aa385ab2ff259ea751f6ef94ebed0e2a84489230fe9e108342ec6c",
+          "checks": [
+            "i52_52_u2"
+          ],
+          "expected_proposition": "Added requirements remain open until their artifacts, proof or tests, gaps, and TCB are represented in the applicable D-gate mapping.",
+          "negative_control": "Infer full completion from a subset of passing local checks while an added requirement is absent.",
+          "remaining_work": "Verify local condition synchronization and preserve unresolved D-gate items; upper-level approval and GitHub Close are excluded."
+        },
+        "52.E18.52.1": {
+          "body_id": "E18.52.1",
+          "normalized_sha256": "cc050de2500fb9091df2f8dcccbc2052f3072e3fe8313554dae736cd51f01112",
+          "checks": [
+            "i52_52_e18_52_1"
+          ],
+          "expected_proposition": "Contradictory status fields within one execution record are rejected or remain unverified, while distinct attempts remain distinct.",
+          "negative_control": "Accept one execution marked passed while it also records a mandatory check as not run, or accepts empty commands as evidence.",
+          "remaining_work": "Exercise locally modeled execution-record consistency; primary CI logs and independent hosted-run authenticity remain uncovered."
+        },
+        "52.E18.52.2": {
+          "body_id": "E18.52.2",
+          "normalized_sha256": "87b80e2a9f892f84c6d05ed8f1105887ce79a88c5e2d7801425c3c50e7117f4a",
+          "checks": [
+            "i52_52_e18_52_2"
+          ],
+          "expected_proposition": "A valid local rerun can be represented separately from negative records with missing logs, mismatched hashes, or changed signed values.",
+          "negative_control": "Accept missing mandatory log material or post-signature value changes as a valid run.",
+          "remaining_work": "Check local positive and malformed record handling; this does not prove CI execution or cryptographic signer identity."
+        }
+      }
+    },
+    "53": {
+      "revision": "I_kwDOWFSSGM8AAAABmnrMwQ@2026-12-15T09:40:43Z",
+      "body_sha256": "820517a78d081cce3b817e013a3a57bdb20b4803a397f8913a4c09c48b24a9ad",
+      "criteria": {
+        "53.G4": {
+          "body_id": "G4",
+          "normalized_sha256": "9ea172cfd3c7de07c902dde4969ebde4895c7be87ea6430d0a991863726ab302",
+          "checks": [
+            "i53_53_g4"
+          ],
+          "expected_proposition": "Local proof evidence remains tied to the theorem and assumptions actually checked, with unresolved review gates visible.",
+          "negative_control": "Promote a different theorem, unchecked assumption, or synthetic proof record to an approved complete result.",
+          "remaining_work": "Inspect proof-integrity checks and recorded blockers; independent human review and GitHub synchronization are excluded."
+        },
+        "53.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "03c977344c4e472adc278a303141b37803e3e2e556bec422a39858e3d4bb6a19",
+          "checks": [
+            "i53_53_u1"
+          ],
+          "expected_proposition": "A proof claim is bounded by its checked proposition, assumption closure, and verification boundary.",
+          "negative_control": "Treat external TCB behavior or an unproved runtime premise as part of a stronger proved result.",
+          "remaining_work": "Check local proof metadata and assumption reporting; cross-project soundness and signed independent certificate verification remain outstanding."
+        },
+        "53.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "i53_53_u2"
+          ],
+          "expected_proposition": "Added proof and TCB obligations remain visible as unresolved until mapped to applicable D-gate evidence.",
+          "negative_control": "Treat an existing proof subset as completion when a newly applicable condition or artifact is missing.",
+          "remaining_work": "Check local additional-condition synchronization; full upper-level D-gate evidence and approval remain outstanding."
+        },
+        "53.AXON.53.A1": {
+          "body_id": "AXON.53.A1",
+          "normalized_sha256": "a101f371749fd1dce3ecda809ea00b3942f7dca40826687e1b9ef0c0c32b07f3",
+          "checks": [
+            "i53_53_axon_53_a1"
+          ],
+          "expected_proposition": "Evidence comparison preserves the association between each job, its input, output, proposition, and certificate.",
+          "negative_control": "Swap an artifact between jobs with identical theorem labels and accept it based only on a self-reported digest.",
+          "remaining_work": "Inspect local evidence-comparison behavior; this check alone does not establish independent production-runner provenance."
+        }
+      }
+    },
+    "59": {
+      "revision": "I_kwDOWFSSGM8AAAABmnrVkQ@2026-12-14T09:41:23Z",
+      "body_sha256": "9b23f6a9e10bfaec6836c86f3cdac2a1bcfa0fd0808c378c63968a518e0182f9",
+      "criteria": {
+        "59.G4": {
+          "body_id": "G4",
+          "normalized_sha256": "9ea172cfd3c7de07c902dde4969ebde4895c7be87ea6430d0a991863726ab302",
+          "checks": [
+            "i59_59_g4"
+          ],
+          "expected_proposition": "Local distinguisher results report candidate cost and observed semantic distinguishability as separate outcomes.",
+          "negative_control": "Infer equivalence or completion from a small tested domain with no observed counterexample.",
+          "remaining_work": "Check the existing finite-domain distinguisher path and retain unknown for unsearched inputs; hosted review and full-domain guarantees are excluded."
+        },
+        "59.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "64cb06629add5a2291f4aa06d4a21023dfe79f50fc020fe1fef8d9666c607401",
+          "checks": [
+            "i59_59_u1"
+          ],
+          "expected_proposition": "A candidate’s cost status is distinct from whether symbolic or observed inputs distinguish its behavior.",
+          "negative_control": "Report minimum cost as proof of semantic equivalence, or report no counterexample as complete when the domain was not fully explored.",
+          "remaining_work": "Use existing distinguisher checks for searched inputs; broader CEGIS completeness and abstraction soundness remain unproved."
+        },
+        "59.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "i59_59_u2"
+          ],
+          "expected_proposition": "Additional CEGIS and abstraction obligations are mapped to applicable artifacts and remain open when evidence is missing.",
+          "negative_control": "Mark the higher-level condition complete from local candidate checks alone.",
+          "remaining_work": "Record local mapping and missing evidence; D-gate approval and GitHub synchronization remain outside local coverage."
+        }
+      }
+    },
+    "61": {
+      "revision": "I_kwDOWFSSGM8AAAABmnrYWw@2026-12-14T09:41:25Z",
+      "body_sha256": "0f709fad56a7a7919e6eaee107cf18e28a521fd7e9dc536eac4e8ec1502e5740",
+      "criteria": {
+        "61.G4": {
+          "body_id": "G4",
+          "normalized_sha256": "9ea172cfd3c7de07c902dde4969ebde4895c7be87ea6430d0a991863726ab302",
+          "checks": [
+            "i61_61_g4"
+          ],
+          "expected_proposition": "A cache result is scoped to the exact inputs and dependencies whose unchanged identity justifies reuse.",
+          "negative_control": "Reuse a result after a relevant dependency or generated artifact changes.",
+          "remaining_work": "Check local cache invalidation cases; this does not establish hosted CI provenance or upper-level D-gate completion."
+        },
+        "61.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "0789d022fc9a3d8b3e0c553af87fd21bf30f1599f19cae3931c34dc9b7e82bf0",
+          "checks": [
+            "i61_61_u1"
+          ],
+          "expected_proposition": "Changes to compiler or proof ABI, summary, and dependency closure invalidate cached evidence when they affect verification.",
+          "negative_control": "Accept a cache hit after a relevant ABI or transitive proof dependency change.",
+          "remaining_work": "Exercise existing local invalidation comparisons; completeness of all external toolchain dependencies remains unverified."
+        },
+        "61.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "i61_61_u2"
+          ],
+          "expected_proposition": "Cache-specific added obligations, artifacts, gaps, and TCB are represented in local D-gate synchronization.",
+          "negative_control": "Infer full completion from a cache test while applicable integration evidence is absent.",
+          "remaining_work": "Check local mapping and leave uncovered D-gate items open; GitHub and hosted CI state are excluded."
+        }
+      }
+    },
+    "65": {
+      "revision": "I_kwDOWFSSGM8AAAABmnsSyg@2026-12-14T09:41:31Z",
+      "body_sha256": "b9ec39844eea29e67a7cff96becd627270c9d73c66ffb629f38a4f4a2d1338a0",
+      "criteria": {
+        "65.G4": {
+          "body_id": "G4",
+          "normalized_sha256": "9ea172cfd3c7de07c902dde4969ebde4895c7be87ea6430d0a991863726ab302",
+          "checks": [
+            "i65_65_g4"
+          ],
+          "expected_proposition": "Authorization status is bound to the reviewed change and its verification record, with unresolved conditions blocking local eligibility.",
+          "negative_control": "Reuse an approval for a different change or treat local authorization checks as GitHub approval.",
+          "remaining_work": "Inspect local change-authorization decisions; authenticated human review and GitHub approval state are not established here."
+        },
+        "65.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "552931341311e0eb62c37ed6e347f6671aad3ec48bf8c53bb4b7becafa55db6a",
+          "checks": [
+            "i65_65_u1"
+          ],
+          "expected_proposition": "An approval remains specific to its reviewer authority, specification change, target commit, and execution artifact.",
+          "negative_control": "Reuse an approval after changing the specification, target, artifact, or reviewer authority.",
+          "remaining_work": "Check local binding and stale-approval controls; signature authenticity and live reviewer authorization remain outside this test."
+        },
+        "65.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "0f26b2c1e13146c104b3bb2b365eb18656cf30ca76efab337df9216f6171e32d",
+          "checks": [
+            "i65_65_u2"
+          ],
+          "expected_proposition": "Added authorization obligations and TCB evidence remain open until the applicable D-gate mapping is complete.",
+          "negative_control": "Treat a subset of local change checks as upper-level completion despite missing added evidence.",
+          "remaining_work": "Verify local condition mapping and preserve missing items; GitHub review and final Close are excluded."
+        }
+      }
+    },
+    "84": {
+      "revision": "I_kwDOWFSSGM8AAAABnWDfeA@2026-12-16T11:29:05Z",
+      "body_sha256": "60a9eefd328492b8362c184eace49d5ec7b4438d29cf89902e80193f554054f5",
+      "criteria": {
+        "84.U1": {
+          "body_id": "U1",
+          "normalized_sha256": "4906fd3d2a5592dbcca09f3e0cd36f46a103c38fc76d898572135d9e63195dee",
+          "checks": [
+            "i84_84_u1"
+          ],
+          "expected_proposition": "Required references resolve by stable identity and version, while missing, cyclic, or stale references are surfaced as blockers.",
+          "negative_control": "Accept a missing or stale mandatory reference and still mark the higher-level milestone complete.",
+          "remaining_work": "Check local reference resolution and blocker reporting; references outside the tracked snapshot and external signatures remain uncovered."
+        },
+        "84.U2": {
+          "body_id": "U2",
+          "normalized_sha256": "c7fcc7bcbfd4c725467f1d2e7110eb5dbce782e4a58bda758a081b00866a3d72",
+          "checks": [
+            "i84_84_u2"
+          ],
+          "expected_proposition": "A synchronized condition set is separate from proof or test success, and incomplete artifacts keep the gate open.",
+          "negative_control": "Promote the currently synchronized subset to complete upper-level assurance without per-condition evidence.",
+          "remaining_work": "Check local synchronization and incomplete-state reporting; the full D-gate and hosted GitHub state are not covered."
+        },
+        "84.DF.84.WG1": {
+          "body_id": "DF.84.WG1",
+          "normalized_sha256": "37614017682a0bd0019325d2e88239283fa5c10210902d770abd819c6919239e",
+          "checks": [
+            "i84_84_df_84_wg1"
+          ],
+          "expected_proposition": "Work-item execution, proof, counterexample, dependencies, and remaining gaps can be associated locally without equating work completion with Issue closure.",
+          "negative_control": "Treat one completed work item as evidence that all Issue conditions passed or that the Issue may close.",
+          "remaining_work": "Check local reconciliation output and retain blockers; GitHub-only status and Close actions are excluded."
+        },
+        "84.E18.84.1": {
+          "body_id": "E18.84.1",
+          "normalized_sha256": "6c77f2d24a5fb0b8b2e23f91599df8d96251e7511d985c8720d4938f968fad35",
+          "checks": [
+            "i84_84_e18_84_1"
+          ],
+          "expected_proposition": "Repeated synchronization is idempotent, and changing an input invalidates only affected local dependent judgments.",
+          "negative_control": "Keep an old judgment after its bound condition/input changed, or duplicate IDs on a second sync.",
+          "remaining_work": "Exercise local repeated-sync and dependency invalidation cases; this does not claim live GitHub synchronization."
+        },
+        "84.G101": {
+          "body_id": "G101",
+          "normalized_sha256": "e7878307745f0e303bc6f4306a26fd681c56d9382bd3e32fe8b2716d870a8e26",
+          "checks": [
+            "i84_84_g101"
+          ],
+          "expected_proposition": "The independent expected condition set and synchronized set agree exactly, including duplicate and missing-ID detection.",
+          "negative_control": "Accept a duplicate, missing, foreign-prefixed, or stale condition as if the exact set matched.",
+          "remaining_work": "Check local exact-set comparison; the independent list is limited to tracked local data, not live GitHub completeness."
+        },
+        "84.G102": {
+          "body_id": "G102",
+          "normalized_sha256": "a2da37e3ca5966933e21afa16f1d013c3bb7a3d773e03722b7a0eb60f7094dcf",
+          "checks": [
+            "i84_84_g102"
+          ],
+          "expected_proposition": "Identical inputs resynchronize without duplicate conditions, while a changed premise rechecks dependent judgments and separates sync from verification.",
+          "negative_control": "Claim proof/test success merely because text synchronized, or retain dependent success after its premise changes.",
+          "remaining_work": "Check local idempotence and dependency invalidation; actual proof/test execution and hosted status require separate evidence."
+        }
+      }
+    }
+  }
+}

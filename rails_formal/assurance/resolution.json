@@ -1919,12 +1919,12 @@
       ]
     },
     "17": {
-      "status": "resolved",
+      "status": "open",
       "criteria": [
-        "proved",
-        "tested",
-        "tested",
-        "tested"
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
       ],
       "evidence": [
         {
@@ -2162,7 +2162,7 @@
           "boundary": "Standalone live failure-injection probe; PostgreSQL and SQLite are reported separately and cross_backend_inference is false."
         }
       ],
-      "notes": "Savepoints, nested begin, rollback, exception capture, after_commit, retry, and the four-way outcome classification are formalized and bound. The neutral Quint stage model reports NoError, and live SQLite/PostgreSQL failure injection reproduces committed, rolled_back, partially_committed, and unknown without promoting SQLite behavior to PostgreSQL.",
+      "notes": "Historical E17-1 through E17-8 records and their original criterion mappings are preserved but grant no current completion. At reviewed base 60a85bf3, `ruby tools/assurance.rb check` reported a stale shared theorem extraction for E17-1 through E17-3, stale E17-7 test/run inputs and dependencies for 17.C2-C4, and a stale E17-8 Gemfile.lock dependency; all four current statuses are therefore not_run. Main commit 0c9cc4d1 (#671) further changes transaction test/probe inputs, so the old execution records cannot be reused. The reopened issue adds 17.U1, 17.U2, and 17.RF.17.C1, not represented in the active catalog.",
       "criterion_evidence": [
         [
           0,

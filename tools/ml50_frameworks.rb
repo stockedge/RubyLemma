@@ -123,11 +123,12 @@ module ML50
           raise "#{name} mismatch #{result}" unless result.eql?(expected)
           [name, result]
         end
+        rails_binding = FrameworkCoverage.validate_rails_observation(FIX, manifest, observed, EXPECTED)
         raise "dependency or source changed during run" unless FrameworkCoverage.inventory(FIX) == pinned
         { commit: commit, criteria: %w[106.C1 106.C2 106.C3 106.C4], ruby: RUBY_DESCRIPTION,
           files: FILES.to_h { |path| [path, Digest::SHA256.file(File.join(ROOT, path)).hexdigest] },
           dependency_fingerprint: Digest::SHA256.hexdigest(JSON.generate([@versions, coverage[:dependencies], FrameworkCoverage.inventory(H)])),
-          observed: observed, versions: @versions, commands: @logs, coverage: coverage,
+          observed: observed, rails_binding: rails_binding, versions: @versions, commands: @logs, coverage: coverage,
           probes: FrameworkCoverage.inventory(H), adapters: FrameworkCoverage.inventory(Extraction.adapters_dir),
           inputs_sha256: Digest::SHA256.hexdigest(JSON.generate(EXPECTED)),
           runtime_contracts: { rails: "Rails routes, ActiveRecord in-memory SQLite, balance 10",

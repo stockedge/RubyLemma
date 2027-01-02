@@ -41,6 +41,42 @@ class Rf33ClosureTest < Minitest::Test
     assert_empty axioms.split(",").map(&:strip) - %w[propext Classical.choice Quot.sound]
   end
 
+  def test_closure_metrics_are_proved_even_if_the_validator_is_edited
+    source = File.read(SOURCE, encoding: "UTF-8")
+    name = "Rails.VerificationPortfolio.strict_closure_metric_witness"
+    out, status = check(source + "\n#print axioms #{name}\n")
+    assert status.success?, out
+    refute_includes out, "sorry"
+    line = out.lines.find { |row| row.include?("'#{name}'") }
+    refute_nil line, out
+    unless line.include?("does not depend on any axioms")
+      axioms = line[/depends on axioms: \[([^\]]*)\]/, 1]
+      refute_nil axioms, out
+      assert_empty axioms.split(",").map(&:strip) - %w[propext Classical.choice Quot.sound]
+    end
+
+    guards = {
+      "normalTest" => ["runs > 0", "assertions > 0", "failures == 0", "errors == 0", "skips == 0", "nonTrivialCmd"],
+      "pbt" => ["trials > 0", "accepted > 0", "failures == 0", "hasSeed"],
+      "modelCheck" => ["statesExplored > 0", "completed", "modelHashBound"],
+      "theoremProof" => ["axiomsClean", "kernelVerified", "statementBound"],
+      "contractTest" => ["casesExecuted > 0", "failures == 0"],
+      "differential" => ["casesExecuted > 0", "disagreements == 0"]
+    }
+    guards.each do |constructor, checks|
+      expression = checks.join(" && ")
+      assert_equal 1, source.scan(expression).size
+      checks.each_index do |index|
+        weakened = checks.dup
+        weakened[index] = "true"
+        out, status = check(source.sub(expression, weakened.join(" && ")))
+        refute status.success?, "#{constructor}: #{checks[index]}"
+        assert_includes out, "unsolved goals", out
+        assert_match(/case \w+\.#{constructor}\b/, out)
+      end
+    end
+  end
+
   def test_missing_bindings_actually_admit_wrong_evidence
     definitions = File.read(SOURCE, encoding: "UTF-8").split("/-- No silent promotion:").first
     base = <<~LEAN

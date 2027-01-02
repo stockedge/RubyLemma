@@ -26,8 +26,8 @@ module GeneratedProperty_edge_domain_preservation
     Digest::SHA256.file(target_path).hexdigest
   end
   GENERATOR_SHA256 = "9df5139144f82e2a02581c927079899e793ee5de8b9ed2434463e93c8c92584b"
-  GENERATOR_COMMIT = "a3902019e7acb8ddb33928d7eab3f7855a42b9c2"
-  GENERATOR_SOURCE_SHA256 = "8f2348bbad37e27f62d2c385eeaa24ab19a55f920b89cf984b9ef924ae17cc66"
+  GENERATOR_COMMIT = "b90255d2e312ac126ffda9a4ee222edc86828121"
+  GENERATOR_SOURCE_SHA256 = "e32b0d7bd7e525b409502013325aa1437d4b959b34807f2dabcb1449dc51b396"
   SPEC_SHA256 = "1aca468aec60465dc3c03784e6f32ae9dc01e2ed0ec21acfe812fd7eff22a7dc"
   SATISFIABILITY_SHA256 = "9df5139144f82e2a02581c927079899e793ee5de8b9ed2434463e93c8c92584b"
   SATISFIABILITY_EVIDENCE = JSON.parse("null")
@@ -88,6 +88,8 @@ module GeneratedProperty_edge_domain_preservation
       value.each_with_object({}) { |(key, entry), memo| memo[key.to_sym] = deep_symbolize(entry) }
     when Array
       value.map { |entry| deep_symbolize(entry) }
+    when String
+      value.dup
     else
       value
     end
@@ -263,9 +265,28 @@ module GeneratedProperty_edge_domain_preservation
     end
   end
 
+  # Predicates observe the generated value tree. A write must never
+  # change an admitted input or an object shared by enumerated rows.
+  def readonly_input(value)
+    case value
+    when Hash
+      value.transform_values { |item| readonly_input(item) }.freeze
+    when Array
+      value.map { |item| readonly_input(item) }.freeze
+    when String
+      value.dup.freeze
+    else
+      value
+    end
+  end
+
   def satisfies_constraints?(args)
-    DOMAIN.all? { |argument| valid_value?(argument, args.fetch(argument.fetch("name").to_sym)) } &&
-      DB_CONSTRAINTS.all? { |constraint| constraint.call(args) }
+    return false unless args.is_a?(Hash) && args.size == DOMAIN.size &&
+                        DOMAIN.all? { |argument| valid_value?(argument, args.fetch(argument.fetch("name").to_sym)) }
+    return true if DB_CONSTRAINTS.empty?
+
+    input = readonly_input(args)
+    DB_CONSTRAINTS.all? { |constraint| constraint.call(input) }
   end
 
   def valid_candidate?(args)
@@ -274,10 +295,16 @@ module GeneratedProperty_edge_domain_preservation
     false
   end
 
-  def eligibility(args)
-    return :domain unless satisfies_constraints?(args)
+  def eligibility(args, seconds = EVALUATION_TIMEOUT_SECONDS)
+    return :constraint_timeout unless seconds.positive?
 
-    PRE.call(args) ? :accepted : :pre
+    Timeout.timeout(seconds) do
+      next :domain unless satisfies_constraints?(args)
+
+      PRE.call(readonly_input(args)) ? :accepted : :pre
+    end
+  rescue Timeout::Error
+    :constraint_timeout
   rescue StandardError
     :constraint_error
   end
@@ -338,7 +365,22 @@ module GeneratedProperty_edge_domain_preservation
   def bounded_evaluation(args, seconds = EVALUATION_TIMEOUT_SECONDS)
     return { "kind" => "timeout" } unless seconds.positive?
 
-    Timeout.timeout(seconds) { evaluate(args) }
+    Timeout.timeout(seconds) do
+      evaluation = evaluate(args)
+      next evaluation unless evaluation["kind"] == "postcondition"
+
+      # Snapshot before another call can mutate a shared result. Preserve
+      # Ruby value types for comparison even when JSON erases them.
+      begin
+        actual = evaluation.fetch("result")
+        evaluation["actual_sha256"] = Digest::SHA256.hexdigest(Marshal.dump(actual))
+        evaluation["result"] = JSON.parse(JSON.generate(actual))
+      rescue TypeError, JSON::JSONError
+        evaluation["actual_sha256"] = nil
+        evaluation["result"] = nil
+      end
+      evaluation
+    end
   rescue Timeout::Error
     { "kind" => "timeout" }
   end
@@ -431,6 +473,38 @@ module GeneratedProperty_edge_domain_preservation
 
   def canonical_input(args)
     JSON.generate(canonical_value(args))
+  end
+
+  def canonical_replay_input(value)
+    JSON.generate(canonical_replay_value(value))
+  end
+
+  def canonical_replay_value(value)
+    case value
+    when Hash
+      keys = value.keys.map(&:to_s)
+      raise ArgumentError, "ambiguous canonical hash keys" unless keys.uniq.length == keys.length
+      ["object", keys.sort.map do |key|
+        original = value.key?(key) ? key : value.keys.find { |candidate| candidate.to_s == key }
+        [key, canonical_replay_value(value[original])]
+      end]
+    when Array
+      ["array", value.map { |entry| canonical_replay_value(entry) }]
+    when Float
+      ["float64", [value].pack("G").unpack1("H*")]
+    when Integer
+      ["integer", value.to_s]
+    when String
+      ["string", value]
+    when TrueClass
+      ["boolean", true]
+    when FalseClass
+      ["boolean", false]
+    when NilClass
+      ["null"]
+    else
+      raise ArgumentError, "unsupported PBT replay value: #{value.class}"
+    end
   end
 
   # Candidate generation is lazy: without a block the method returns an
@@ -548,6 +622,8 @@ module GeneratedProperty_edge_domain_preservation
   end
 
   def apply_evaluation!(failure, evaluation)
+    failure.delete("actual_sha256")
+    failure["actual_sha256"] = evaluation["actual_sha256"] if evaluation.key?("actual_sha256")
     failure.delete("result")
     failure.delete("error")
     failure.delete("error_class")
@@ -619,7 +695,15 @@ module GeneratedProperty_edge_domain_preservation
           budget_exhausted = true
           break
         end
-        admission = eligibility(candidate)
+        admission = eligibility(candidate, [deadline - monotonic_now, EVALUATION_TIMEOUT_SECONDS].min)
+        if admission == :constraint_timeout
+          stats["rejected"] += 1
+          stats["constraint_timeouts"] = 1
+          budget_exhausted = true
+          timed_out = true
+          stop_reason = "wall_clock_timeout"
+          break
+        end
         if admission == :constraint_error
           stats["rejected"] += 1
           stats["constraint_errors"] += 1
@@ -706,7 +790,20 @@ module GeneratedProperty_edge_domain_preservation
     replay_timeout = final["kind"] == "timeout"
     stats["reexecuted"] += 1
     final_signature = violation_signature(final)
-    reproduced = !!same_failure?(failure, final) && accepts?(current)
+    if failure["kind"] == "postcondition"
+      stats["accepted_actual_sha256"] = failure["actual_sha256"]
+      stats["final_actual_sha256"] = final["actual_sha256"]
+      stats["recorded_result_sha256"] = Digest::SHA256.hexdigest(canonical_replay_input(final["result"]))
+    end
+    stable_actual = failure["kind"] != "postcondition" ||
+      (!failure["actual_sha256"].nil? && failure["actual_sha256"] == final["actual_sha256"] &&
+       failure["result"].eql?(final["result"]))
+    final_admission = eligibility(current)
+    if final_admission == :constraint_timeout
+      stats["constraint_timeouts"] = stats.fetch("constraint_timeouts", 0) + 1
+      replay_timeout = true
+    end
+    reproduced = !!same_failure?(failure, final) && stable_actual && final_admission == :accepted
     finished_at = monotonic_now
     if replay_timeout || finished_at >= deadline
       timed_out = true
@@ -757,13 +854,8 @@ module GeneratedProperty_edge_domain_preservation
     failure
   end
 
-  def combination_count(size, length)
-    return 0 if length.negative? || length > size
-
-    length = [length, size - length].min
-    (1..length).reduce(1) { |memo, index| memo * (size - length + index) / index }
-  end
-
+  # A unique integer_set is passed to Ruby as an ordered array.
+  # A predicate can distinguish permutations of the same members.
   def permutation_count(size, length)
     return 0 if length.negative? || length > size
 
@@ -787,7 +879,7 @@ module GeneratedProperty_edge_domain_preservation
         unique = argument.fetch("unique", true)
         total = 0
         (low..high).each do |length|
-          total += unique ? combination_count(size, length) : size**length
+          total += unique ? permutation_count(size, length) : size**length
           return nil if total > ENUM_LIMIT
         end
         total
@@ -853,7 +945,7 @@ module GeneratedProperty_edge_domain_preservation
         high = argument.fetch("max_items", 3)
         size = domain_size(argument)
         unique = argument.fetch("unique", true)
-        (low..high).sum { |length| unique ? combination_count(size, length) : size**length }
+        (low..high).sum { |length| unique ? permutation_count(size, length) : size**length }
       when "string"
         return nil unless argument.fetch("max_length", 8).zero?
 
@@ -894,6 +986,9 @@ module GeneratedProperty_edge_domain_preservation
   def enumerate_sets(argument)
     low = argument.fetch("min_items", 0)
     high = argument.fetch("max_items", 3)
+    return [[]] if high.zero?
+    return nil unless finite_value_count(argument)
+
     domain = integer_domain(argument).to_a
     unique = argument.fetch("unique", true)
     results = []
@@ -912,6 +1007,7 @@ module GeneratedProperty_edge_domain_preservation
     low = argument.fetch("min_items", 0)
     high = argument.fetch("max_items", 3)
     return low.zero? ? [[]] : [] if high.zero?
+    return nil unless finite_value_count(argument)
 
     items = argument.fetch("items")
     item_values = domain_values(items)
@@ -1085,11 +1181,29 @@ module GeneratedProperty_edge_domain_preservation
         when :accepted
           witness = args
           break
+        when :constraint_timeout
+          return {
+            "status" => "timeout", "verified" => false, "method" => "finite_enumeration",
+            "constraint_sha256" => SATISFIABILITY_SHA256, "constraint_errors" => constraint_errors,
+            "domain_cardinality" => cardinality, "enumerated" => enumerated, "exhausted" => false,
+            "reason" => "constraint_evaluation_timeout"
+          }
         when :constraint_error
           constraint_errors += 1
         end
       end
       if witness
+        rechecked = eligibility(witness)
+        unless rechecked == :accepted
+          timeout = rechecked == :constraint_timeout
+          return {
+            "status" => timeout ? "timeout" : "invalid_evidence", "verified" => false,
+            "method" => "finite_enumeration", "constraint_sha256" => SATISFIABILITY_SHA256,
+            "domain_cardinality" => cardinality, "enumerated" => enumerated,
+            "exhausted" => false, "witness_rechecked" => false,
+            "reason" => timeout ? "constraint_evaluation_timeout" : "witness_recheck_failed"
+          }
+        end
         result = {
           "status" => "sat", "verified" => true, "method" => "finite_enumeration",
           "constraint_sha256" => SATISFIABILITY_SHA256,
@@ -1164,7 +1278,9 @@ module GeneratedProperty_edge_domain_preservation
       history << DOMAIN.to_h { |argument| [argument.fetch("name").to_sym, generate_value(argument, random)] }
       distribution["random_inputs"] += 1
     end
-    [history, distribution]
+    # A repeated boundary may reuse a mutable item. Build the same
+    # independent value tree that a saved JSON counterexample replays.
+    [history.map { |input| deep_symbolize(input) }, distribution]
   end
 
   def run(seed: SEED, trials: TRIALS)
@@ -1172,7 +1288,13 @@ module GeneratedProperty_edge_domain_preservation
     random = Random.new(seed)
     satisfiability = analyze_satisfiability
     satisfiability["enumeration_limit"] = ENUM_LIMIT
-    history, distribution = arguments_for(random, trials, satisfiability)
+    constraint_timeouts = satisfiability["reason"] == "constraint_evaluation_timeout" ? 1 : 0
+    if constraint_timeouts.positive?
+      history = []
+      distribution = { "boundary_inputs" => 0, "random_inputs" => 0, "satisfiability_witnesses" => 0 }
+    else
+      history, distribution = arguments_for(random, trials, satisfiability)
+    end
     failures = []
     tested = 0
     rejected = 0
@@ -1180,6 +1302,25 @@ module GeneratedProperty_edge_domain_preservation
     evaluation_timeouts = 0
     history.each do |args|
       admission = eligibility(args)
+      if satisfiability["verified"]
+        conflict = if satisfiability["status"] == "unsat" && admission == :accepted
+          "unsat_contradicted_by_accepted_input"
+        elsif satisfiability["status"] == "unsat" && [:constraint_timeout, :constraint_error].include?(admission)
+          "unsat_constraint_recheck_failed"
+        elsif satisfiability["status"] == "sat" && admission != :accepted &&
+              canonical_input(satisfiability["witness"]) == canonical_input(args)
+          "witness_rejected_during_generation"
+        end
+        if conflict
+          satisfiability = satisfiability.merge("status" => "invalid_evidence", "verified" => false,
+                                               "reason" => conflict, "conflicting_input" => args)
+        end
+      end
+      if admission == :constraint_timeout
+        constraint_timeouts += 1
+        rejected += 1
+        break
+      end
       unless admission == :accepted
         constraint_errors += 1 if admission == :constraint_error
         rejected += 1
@@ -1228,10 +1369,12 @@ module GeneratedProperty_edge_domain_preservation
       failure["replay"]["error_origin"] = failure["error_origin"] if failure.key?("error_origin")
       failure["replay"]["post_index"] = failure["post_index"] if failure.key?("post_index")
       failure["replay"]["failed"] = failure["failed"] if failure.key?("failed")
-      failure["replay_sha256"] = Digest::SHA256.hexdigest(canonical_input(failure["replay"]))
+      failure["replay_sha256"] = Digest::SHA256.hexdigest(canonical_replay_input(failure["replay"]))
     end
     attempted = tested + rejected + evaluation_timeouts
-    diagnosis = if evaluation_timeouts.positive?
+    diagnosis = if constraint_timeouts.positive?
+      "constraint_evaluation_timeout"
+    elsif evaluation_timeouts.positive?
       "evaluation_timeout"
     elsif failures.last&.dig("shrink", "timed_out")
       failures.last.dig("shrink", "stop_reason")
@@ -1264,7 +1407,7 @@ module GeneratedProperty_edge_domain_preservation
       "discard_rate" => attempted.zero? ? 0.0 : (rejected.to_f / attempted).round(4),
       "diagnosis" => diagnosis,
       "generation" => {
-        "constraint_errors" => constraint_errors,
+        "constraint_errors" => constraint_errors, "constraint_timeouts" => constraint_timeouts,
         "evaluation_timeouts" => evaluation_timeouts,
         "seed" => seed, "trials" => trials, "attempted" => attempted,
         "accepted" => tested, "rejected" => rejected, "min_tested" => MIN_TESTED,

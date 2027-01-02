@@ -442,5 +442,46 @@ The second command also mutates actual C and Ruby source copies and requires
 each mismatch to be detected. Missing tools or failed builds are errors.
 
 This Windows runtime comparison does not establish a Lean proof of the C
-implementation or certify any other language adapter. The next Ruby check
-is to bind these results to clean-checkout evidence under #95 G102.
+implementation or certify any other language adapter.
+
+## W95.7 local evidence run
+
+The full local evidence runner checks the Ruby, Rust, Python and Kotlin
+consumers against the C fee boundary, then runs the bounded Ruby/Rails binding
+check separately. It records the current checkout and local outputs in a new
+directory outside the repository. Start with a clean checkout because the
+runner rejects changes to the checkout during evidence collection. It does not
+authorize an Issue transition.
+
+On Windows, use Ruby 4.0.10 for the runner. Set `CC` to the full GCC executable
+path, and make Python 3.12, Java 21, GNU objdump and the required build tools
+available. Set `ML50_DOGFOOD_PYTHON` to Python 3.12 with `flit_core==3.12.0`,
+`ML50_GRADLE` to the Gradle 8.14.3 launcher, and `ML50_KOTLIN` to the root of
+the pinned Kotlin jars when they are not at the default `.lake/kotlin137`
+location. `GEM_PATH` must include a Ruby 4.0 compatible Rails gem directory
+with Action Pack 8.0.5.2. Otherwise the Ruby/Rails lane fails with
+`cannot load such file -- action_controller`.
+
+~~~powershell
+$env:CC = (Get-Command gcc.exe).Source
+if (-not $env:ML50_DOGFOOD_PYTHON) {
+  $env:ML50_DOGFOOD_PYTHON = (Get-Command python.exe -ErrorAction Stop).Source
+}
+if (-not $env:ML50_GRADLE) {
+  $env:ML50_GRADLE = (Get-Command gradle.bat -ErrorAction Stop).Source
+}
+$out = Join-Path $env:TEMP ("ml50-w957-" + [guid]::NewGuid().ToString("N"))
+ruby tools/ml50_payment_boundary_evidence.rb --all $out
+~~~
+
+Before running, check that the selected Python reports version 3.12 and imports
+`flit_core` version 3.12.0, and that `ruby -v` reports 4.0.10. A missing
+`flit_core` package usually means `ML50_DOGFOOD_PYTHON` points at the global
+Python instead of the prepared environment. A Ruby version mismatch means the
+wrong Ruby is first on `PATH`. If the Rails gem is installed outside Ruby's
+default gem paths, add its Ruby 4.0 gem directory to `GEM_PATH` before running.
+
+Each language lane runs two selected integration tests. The Rails lane runs
+one. The result is bounded to these fixtures and installed toolchains. It does
+not prove general runtime equivalence, cover arbitrary Rails applications, or
+replace independent review. The emitted record keeps `close_allowed` false.

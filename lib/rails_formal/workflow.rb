@@ -54,6 +54,7 @@ module RailsFormal
       "dependencies" => DEPENDENCIES,
       "rules" => {
         "manifest_schema_version" => 1,
+        "workflow_risk_floor" => "linked_scenario_high_v3",
         "unapproved_candidate_proved" => false,
         "target_ruby_executed_without_explicit_allow" => false,
         "external_llm_allowed" => false,
@@ -269,12 +270,23 @@ module RailsFormal
       # ---- public stage entry points ------------------------------------
 
       def run_stage(stage, options = {})
+        perform_stage(stage, options, resume: false)
+      end
+
+      def perform_stage(stage, options, resume:)
         raise InvalidInput, "unknown stage #{stage.inspect}" unless STAGES.include?(stage)
         ensure_prerequisites!(stage)
         started_at = Time.now.utc
         monotonic = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         begin
           result = send("stage_#{stage.tr('-', '_')}", options)
+          # A dirty path list can stay identical across edits. Retain the
+          # prior artifacts only when the scanner sees the same content.
+          if resume && stage == "inventory" && !options[:force] &&
+             @manifest.dig("stages", stage, "status") == "complete" &&
+             result.fetch(:output).fetch("input_manifest_sha256") == inventory_document.fetch("input_manifest_sha256")
+            return 0
+          end
         rescue PolicyViolation => error
           result = {
             status: "rejected",
@@ -308,15 +320,23 @@ module RailsFormal
         result.fetch(:exit_code)
       end
 
+      private :perform_stage
+
       def run_pipeline(through, options = {})
         target_index = STAGES.index(through)
         raise InvalidInput, "unknown stage #{through.inspect}" unless target_index
 
         exits = []
         STAGES.take(target_index + 1).each do |stage|
-          next if skip_in_pipeline?(stage, options)
+          if skip_in_pipeline?(stage, options)
+            status = @manifest.fetch("stages").fetch(stage).fetch("status")
+            exits << { "complete" => 0, "failed" => 1, "timeout" => 124 }.fetch(status, 3)
+            break if %w[inventory evidence descriptive].include?(stage) && status != "complete"
 
-          code = run_stage(stage, options)
+            next
+          end
+
+          code = perform_stage(stage, options, resume: true)
           exits << code
           break if %w[inventory evidence descriptive].include?(stage) && code != 0
         end
@@ -532,12 +552,16 @@ module RailsFormal
         record = @manifest.fetch("stages")[stage]
         return false unless record
 
+        return false if stage == "inventory" && record["status"] == "complete"
         if stage == "approval" && options[:normative]
           return false
         end
-        if %w[spec-map verification-plan].include?(stage) && options[:force]
+        # Explicit input files may have changed in place since the last run.
+        if stage == "spec-map" && %i[spec_model refinement verification_plan_registry quint].any? { |key| options[key] }
           return false
         end
+        return false if stage == "verification-plan" && options[:property_registry]
+        verify_resumed_verification_plan_inputs! if stage == "verification-plan"
         if stage == "execute" && (options[:allow_execution] || options[:execution_command] || options[:select])
           return false
         end
@@ -547,6 +571,39 @@ module RailsFormal
         return false if options[:force]
 
         %w[complete pending_approval blocked failed timeout rejected].include?(record["status"])
+      end
+
+      def verify_resumed_verification_plan_inputs!
+        plan = artifact("verification-plan")
+        return unless plan["registry_source"] == "supplied_property_registry"
+
+        registry_path = plan["registry_source_path"]
+        unless registry_path.is_a?(String) && !registry_path.empty?
+          raise InvalidInput, "verification-plan resume requires --property-registry because its source path was not recorded"
+        end
+        unless File.file?(registry_path)
+          raise InvalidInput, "verification-plan property registry source is missing; rerun with --property-registry"
+        end
+        actual_registry_digest = Digest::SHA256.file(registry_path).hexdigest
+        unless actual_registry_digest == plan["registry_sha256"]
+          raise InvalidInput, "verification-plan property registry changed since it was planned; rerun with --property-registry"
+        end
+
+        registry_baseline_digest = plan.dig("registry", "risk_baseline_sha256")
+        return unless registry_baseline_digest
+
+        baseline_path = plan["risk_baseline_source_path"]
+        unless baseline_path.is_a?(String) && !baseline_path.empty?
+          raise InvalidInput, "verification-plan resume requires --risk-baseline because its source path was not recorded"
+        end
+        unless File.file?(baseline_path)
+          raise InvalidInput, "verification-plan risk baseline source is missing; rerun with --risk-baseline"
+        end
+        actual_baseline_digest = Digest::SHA256.file(baseline_path).hexdigest
+        unless actual_baseline_digest == registry_baseline_digest &&
+               actual_baseline_digest == plan["risk_baseline_sha256"]
+          raise InvalidInput, "verification-plan risk baseline changed since it was planned; rerun with --risk-baseline and --risk-baseline-sha256"
+        end
       end
 
       def artifact(stage)
@@ -927,35 +984,17 @@ module RailsFormal
       def stage_verification_plan(options)
         descriptive = artifact("descriptive")
         approval = artifact("approval")
+        properties = workflow_properties(descriptive, approval)
         if options[:property_registry]
           path = File.expand_path(options[:property_registry].to_s)
           raise InvalidInput, "property registry file does not exist" unless File.file?(path)
 
-          registry = parse_json_file(path, "property registry")
+          registry_hash = nil
+          registry = parse_json_file(path, "property registry") { |bytes| registry_hash = Digest::SHA256.hexdigest(bytes) }
           registry_source = "supplied_property_registry"
-          registry_hash = Digest::SHA256.file(path).hexdigest
         else
-          approved_ids = Array(approval["approved_normative_ids"])
-          properties = []
-          seen = {}
-          descriptive.fetch("candidates").each do |candidate|
-            id = candidate.fetch("id")
-            seen[id] = true
-            properties << generated_property(
-              id,
-              candidate.fetch("predicate"),
-              approved_ids.include?(id) ? "approved_normative" : "descriptive_unapproved"
-            )
-          end
-          Array(approval["approved_normative"]).each do |entry|
-            id = entry["id"].to_s
-            next if seen[id]
-
-            seen[id] = true
-            expression = entry.dig("formal", "expression") || entry["id"].to_s
-            properties << generated_property(id, expression, "approved_normative")
-          end
           registry = {
+            "require_all_risk_dimensions" => true,
             "schema_version" => 1,
             "kind" => "rails_formal_property_registry",
             "properties" => properties,
@@ -987,7 +1026,22 @@ module RailsFormal
           }
         end
 
-        plan = RailsFormal::VerificationPortfolio.verification_plan(registry, root: ENGINE_ROOT)
+        # Preserve the supplied bytes and digest for audit. The workflow owns
+        # the coverage requirement, even for registries that omit or disable it.
+        if options[:property_registry]
+          check_risk_baseline_scope!(registry, options[:risk_baseline])
+          VerificationPortfolio.declare_verification_plan(registry)
+          if registry["plan_input"] == "extracted_test_expectations"
+            check_expectation_risk_registry!(registry, descriptive, properties,
+                                             risk_baseline: options[:risk_baseline])
+          elsif registry.key?("plan_input")
+            raise InvalidInput, "unsupported property registry plan input"
+          else
+            check_workflow_risks!(registry, properties)
+          end
+        end
+        plan = VerificationPortfolio.verification_plan(registry.merge("require_all_risk_dimensions" => true),
+                                                       root: ENGINE_ROOT)
         output = {
           "schema_version" => 1,
           "kind" => "rails_formal_workflow_verification_plan",
@@ -998,7 +1052,11 @@ module RailsFormal
           "approved_normative_ids" => Array(approval["approved_normative_ids"]),
           "unapproved_candidate_ids" => Array(approval["pending_candidate_ids"]),
           "registry_source" => registry_source,
+          "registry_source_path" => options[:property_registry] ? path : nil,
           "registry_sha256" => registry_hash,
+          "risk_baseline_source_path" => options.dig(:risk_baseline, :path) &&
+                                          File.expand_path(options.dig(:risk_baseline, :path)),
+          "risk_baseline_sha256" => options.dig(:risk_baseline, :digest),
           "registry" => registry,
           "plan" => plan,
           "proved_specifications" => [],
@@ -1553,20 +1611,175 @@ module RailsFormal
         unknowns.sort_by { |row| [row["kind"], row["path"].to_s, row["line"].to_i] }
       end
 
-      def generated_property(id, description, source_status)
+      def workflow_properties(descriptive, approval)
+        rows = evidence_document.fetch("evidence")
+        by_id = rows.to_h { |row| [row.fetch("id"), row] }
+        scenarios = rows.filter_map do |row|
+          data = row["data"]
+          data if data.is_a?(Hash) && data["spec_path"] && data["scenario"] && data["action_index"].is_a?(Integer)
+        end.group_by { |data| data.values_at("spec_path", "scenario") }
+        approved = Array(approval["approved_normative"]).to_h { |entry| [entry.fetch("id"), entry] }
+        candidates = descriptive.fetch("candidates").to_h { |entry| [entry.fetch("id"), entry] }
+        (candidates.keys | approved.keys).map do |id|
+          candidate = candidates[id]
+          expression = approved[id]&.dig("formal", "expression")
+          context = [expression]
+          Array(candidate&.fetch("evidence_ids")).each do |reference|
+            row = by_id.fetch(reference)
+            data = row.fetch("data")
+            context << row["statement"] << data["spec_path"]
+            scenarios.fetch(data.values_at("spec_path", "scenario"), []).each do |step|
+              next if step["action_index"] > data.fetch("action_index")
+
+              context << step.dig("action", "type") << step["ast_ir_source"]
+            end
+          end
+          status = Array(approval["approved_normative_ids"]).include?(id) ? "approved_normative" : "descriptive_unapproved"
+          generated_property(id, candidate&.fetch("predicate") || expression || id, status, context)
+        end
+      end
+
+      def check_workflow_risks!(registry, properties)
+        supplied = registry.fetch("properties").to_h { |entry| [entry.fetch("id"), entry] }
+        extra = supplied.keys - properties.map { |property| property.fetch("id") }
+        raise InvalidInput, "property registry added unknown candidates: #{extra.join(', ')}" unless extra.empty?
+
+        properties.each do |property|
+          id = property.fetch("id")
+          entry = supplied[id]
+          raise InvalidInput, "property registry omitted #{id}" unless entry
+          unless entry["description"] == property.fetch("description")
+            raise InvalidInput, "property registry changed the predicate for #{id}"
+          end
+          unless entry["risk_terms"] == property.fetch("risk_terms")
+            raise InvalidInput, "property registry changed workflow risk terms for #{id}"
+          end
+          if entry.key?("candidate_status") && entry["candidate_status"] != property.fetch("candidate_status")
+            raise InvalidInput, "property registry changed the approval status for #{id}"
+          end
+
+          property.fetch("risk_terms").each_key do |dimension|
+            next if entry.dig("risks", dimension) == "high"
+
+            raise InvalidInput, "property #{id} requires #{dimension}/high from workflow evidence"
+          end
+        end
+      end
+
+      def check_expectation_risk_registry!(registry, descriptive, workflow_properties, risk_baseline: nil)
+        if workflow_properties.any? { |property| property["candidate_status"] == "approved_normative" }
+          raise InvalidInput, "expectation registry cannot replace approved workflow candidates"
+        end
+        supplied_rows = registry.fetch("properties")
+        raise InvalidInput, "expectation registry requires extracted test expectations" if supplied_rows.empty?
+
+        require_relative "spec_review"
+        rows = evidence_document.fetch("evidence").select { |row| row["class"] == "test_expectation" }
+        raise InvalidInput, "expectation registry requires extracted test expectations" if rows.empty?
+
+        baseline_properties = nil
+        registry_baseline_digest = registry["risk_baseline_sha256"]
+        if registry_baseline_digest
+          unless risk_baseline.is_a?(Hash)
+            raise InvalidInput, "expectation registry risk baseline requires " \
+                                "--risk-baseline FILE --risk-baseline-sha256 SHA256"
+          end
+          baseline_digest = risk_baseline.fetch(:digest)
+          unless baseline_digest == registry_baseline_digest
+            raise InvalidInput, "property registry risk baseline digest does not match --risk-baseline"
+          end
+          baseline = SpecReview.load_baseline(risk_baseline.fetch(:path), baseline_digest)
+          baseline_rows = rows.map do |row|
+            data = row.fetch("data", {})
+            actual = data.dig("actual", "source") if data["actual"].is_a?(Hash)
+            row.slice("id", "kind", "source", "statement").merge(
+              "actual" => actual, "semantic_status" => data.fetch("semantic_status", "unknown")
+            )
+          end
+          baseline_registry = SpecReview.registry(baseline_rows, descriptive)
+          baseline_registry["risk_inputs_sha256"] = SpecReview.risk_inputs_sha256(@root, artifact("inventory"))
+          SpecReview.apply_baseline(baseline_registry, baseline, baseline_digest)
+          baseline_properties = baseline_registry.fetch("properties").to_h { |entry| [entry.fetch("id"), entry] }
+        elsif risk_baseline
+          raise InvalidInput, "--risk-baseline requires a property registry with risk_baseline_sha256"
+        end
+
+        expected = rows.to_h { |row| [row.fetch("id"), row] }
+        supplied = supplied_rows.to_h { |entry| [entry.fetch("id"), entry] }
+        raise InvalidInput, "duplicate extracted expectation property id" unless supplied.size == supplied_rows.size
+
+        extra = supplied.keys - expected.keys
+        missing = expected.keys - supplied.keys
+        raise InvalidInput, "property registry has unknown expectation ids: #{extra.join(', ')}" unless extra.empty?
+        raise InvalidInput, "property registry omitted expectation ids: #{missing.join(', ')}" unless missing.empty?
+
+        linked = Hash.new { |hash, id| hash[id] = [] }
+        descriptive.fetch("candidates").each do |candidate|
+          candidate.fetch("evidence_ids").each { |id| linked[id] << candidate.fetch("id") }
+        end
+        rows.each do |row|
+          entry = supplied.fetch(row.fetch("id"))
+          data = row.fetch("data", {})
+          actual = data.dig("actual", "source") if data["actual"].is_a?(Hash)
+          source = row.fetch("source")
+          source_path = source.fetch("path")
+          source_file = File.join(@root, source_path)
+          unless ReadOnlyInventory.relative_path?(source_path) && File.file?(source_file) &&
+                 !File.symlink?(source_file) && ReadOnlyInventory.path_inside_root?(source_file, @root) &&
+                 source["sha256"].to_s.match?(/\A[0-9a-f]{64}\z/) &&
+                 Digest::SHA256.file(source_file).hexdigest == source["sha256"]
+            raise InvalidInput, "extracted expectation source is missing, stale, or unbound for #{row.fetch('id')}"
+          end
+          expected_terms = SpecReview.risk_hints([source.fetch("path"), row["kind"], actual, row["statement"]].join(" "))
+          unless entry["source"] == source && entry["description"] == row["statement"] &&
+                 entry["semantic_status"] == data.fetch("semantic_status", "unknown") &&
+                 entry["scenario_ids"] == linked[row.fetch("id")] && entry["risk_terms"] == expected_terms &&
+                 entry["candidate_status"] == "descriptive_unapproved"
+            raise InvalidInput, "property registry does not match extracted expectation #{row.fetch('id')}"
+          end
+          expected_terms.each_key do |dimension|
+            next if entry.dig("risks", dimension) == "high"
+
+            raise InvalidInput, "property #{row.fetch('id')} requires #{dimension}/high from extracted evidence"
+          end
+          next unless baseline_properties
+
+          baseline_entry = baseline_properties.fetch(row.fetch("id"))
+          unless entry["risks"] == baseline_entry["risks"] &&
+                 entry["risk_reason"] == baseline_entry["risk_reason"] &&
+                 entry["risk_assumptions"] == baseline_entry["risk_assumptions"]
+            raise InvalidInput, "property registry changed risk baseline obligations for #{row.fetch('id')}"
+          end
+        end
+      end
+
+      def check_risk_baseline_scope!(registry, risk_baseline)
+        return if risk_baseline.nil?
+        return if registry["plan_input"] == "extracted_test_expectations"
+
+        raise InvalidInput, "--risk-baseline only applies to extracted_test_expectations registries"
+      end
+
+      def generated_property(id, description, source_status, context)
+        require_relative "spec_review"
+        hints = SpecReview.risk_hints([description, *context].join(" "))
+        risks = hints.transform_values { "high" }
+        risks["crud"] = "low" if risks.empty?
         methods = RailsFormal::VerificationPortfolio::PLAN_METHODS.to_h { |method| [method, "not_run"] }
         {
           "id" => id.to_s,
           "description" => description.to_s,
-          "risks" => { "crud" => "low" },
+          "risks" => risks, "risk_terms" => hints, "risk_review" => "pending",
           "methods" => methods,
           "candidate_status" => source_status,
-          "assumption" => "Default risk classification crud/low until an authorized reviewer supplies explicit risks. All methods remain not_run."
+          "assumption" => "Matched terms set a high minimum. No match defaults to crud/low pending review. All methods remain not_run."
         }
       end
 
       def parse_json_file(path, label)
-        JSON.parse(File.binread(path))
+        bytes = File.binread(path)
+        yield bytes if block_given?
+        JSON.parse(bytes)
       rescue JSON::ParserError => error
         raise InvalidInput, "#{label} JSON is invalid: #{error.message}"
       end

@@ -1905,6 +1905,19 @@ module RailsFormal
       branches
     end
 
+    def contract_ne_symmetry_projection(left_ast, right_ast, path = "h")
+      return nil unless left_ast.is_a?(Hash) && left_ast.keys.length == 1
+
+      operator, operands = left_ast.first
+      if operator.to_s == "and" && operands.is_a?(Array) && operands.length == 2
+        contract_ne_symmetry_projection(operands[0], right_ast, "#{path}.1") ||
+          contract_ne_symmetry_projection(operands[1], right_ast, "#{path}.2")
+      elsif operator.to_s == "ne" && operands.is_a?(Array) && operands.length == 2 &&
+            right_ast == { "ne" => operands.reverse }
+        path
+      end
+    end
+
     def verify_contract_edge_implications(parent, child, graph_hash, repo_root: File.expand_path("../..", __dir__))
       context = graph_hash["formal_context"]
       variables = context.is_a?(Hash) ? context["variables"] : nil
@@ -1930,11 +1943,33 @@ module RailsFormal
         ["parent_precondition_implies_child_requirement", parent_formal["precondition"], child_formal["precondition"]],
         ["child_guarantee_implies_parent_conclusion", child_formal["guarantee"], parent_formal["conclusion"]]
       ]
-      lines = [
-        "import Lean", "import Lean.Elab.Tactic.Omega", "import Rails.StringAmbiguity",
-        "import Rails.CollectionAmbiguity",
-        "", "set_option autoImplicit false", ""
-      ]
+      needs_general_tactics = obligations.any? do |_name, left_ast, right_ast|
+        left_ast != right_ast && !contract_ne_symmetry_projection(left_ast, right_ast)
+      end
+      has_operator = lambda do |ast, operators|
+        case ast
+        when Hash
+          ast.any? do |operator, operands|
+            operators.include?(operator.to_s) || has_operator.call(operands, operators)
+          end
+        when Array
+          ast.any? { |operand| has_operator.call(operand, operators) }
+        else
+          false
+        end
+      end
+      needs_string_ambiguity = obligations.any? do |_name, left_ast, right_ast|
+        has_operator.call([left_ast, right_ast], %w[starts_with ends_with])
+      end
+      needs_collection_ambiguity = obligations.any? do |_name, left_ast, _right_ast|
+        !collect_contract_string_length_branches(left_ast).empty?
+      end
+      lines = []
+      if needs_general_tactics
+        lines << "import Rails.StringAmbiguity" if needs_string_ambiguity
+        lines << "import Rails.CollectionAmbiguity" if needs_collection_ambiguity
+      end
+      lines.concat(["", "set_option autoImplicit false", "#eval Lean.versionString", ""])
       quantified = variables.map { |name, type| "(#{name} : #{type})" }.join(" ")
       quantified_names = variables.keys.join(" ")
       obligations.each_with_index do |(name, left_ast, right_ast), index|
@@ -1944,32 +1979,43 @@ module RailsFormal
           return { "status" => "unknown", "reason" => "formal_obligation_ast_unsupported", "obligation" => name }
         end
         length_branches = collect_contract_string_length_branches(left_ast)
-        lines << "theorem #{name} : ∀ #{quantified}, (#{left}) → (#{right}) := by"
+        ne_symmetry_path = contract_ne_symmetry_projection(left_ast, right_ast)
+        lines << "theorem #{name} : \u2200 #{quantified}, (#{left}) \u2192 (#{right}) := by"
         lines << "  intro #{quantified_names} h"
-        lines << "  first | exact h | omega" \
-                 " | exact Rails.StringAmbiguity.startsWith_implies_contains _ _ h" \
-                 " | exact Rails.StringAmbiguity.endsWith_implies_contains _ _ h" \
-                 " | refine Rails.StringAmbiguity.startsWith_subsumes_prefix _ _ ?_ _ h" \
-                 " | refine Rails.StringAmbiguity.endsWith_subsumes_suffix _ _ ?_ _ h" \
-                 "#{length_branches.join}" \
-                 " | simp_all"
-        lines << "  all_goals decide +kernel"
+        if left_ast == right_ast
+          lines << "  exact h"
+        elsif ne_symmetry_path
+          lines << "  exact Ne.symm #{ne_symmetry_path}"
+        else
+          search_branches = ["exact h", "omega"]
+          if needs_string_ambiguity
+            search_branches.concat([
+              "exact Rails.StringAmbiguity.startsWith_implies_contains _ _ h",
+              "exact Rails.StringAmbiguity.endsWith_implies_contains _ _ h",
+              "refine Rails.StringAmbiguity.startsWith_subsumes_prefix _ _ ?_ _ h",
+              "refine Rails.StringAmbiguity.endsWith_subsumes_suffix _ _ ?_ _ h"
+            ])
+          end
+          search_branches.concat(length_branches.map { |branch| branch.delete_prefix(" | ") })
+          search_branches << "simp_all"
+          lines << "  first | #{search_branches.join(' | ')}"
+          lines << "  all_goals decide +kernel"
+        end
         lines << "#print axioms #{name}"
         lines << ""
       end
       source = lines.join("\n")
-      lean_version, _version_stderr, version_status, version_timeout = RSpecExpectationExtractor.capture_runtime(
-        {}, "lake", "env", "lean", "--version", chdir: repo_root
-      )
-      return { "status" => "unknown", "reason" => "formal_obligation_lean_timed_out", "timed_out" => true } if version_timeout
-      return { "status" => "unknown", "reason" => "formal_obligation_lean_unavailable" } unless version_status.success?
-
       stdout, stderr, process_status, timed_out = RSpecExpectationExtractor.capture_runtime(
         {}, "lake", "env", "lean", "--stdin", stdin_data: source, chdir: repo_root
       )
       return { "status" => "unknown", "reason" => "formal_obligation_check_timed_out", "timed_out" => true } if timed_out
       return { "status" => "unknown", "reason" => "formal_obligation_not_proved", "exit_code" => process_status.exitstatus,
                "source_sha256" => Digest::SHA256.hexdigest(source), "stdout" => stdout, "stderr" => stderr } unless process_status.success?
+
+      lean_version = stdout.lines.find { |line| line.match?(/\A"[^"\r\n]+"\s*\z/) }
+      return { "status" => "unknown", "reason" => "formal_obligation_lean_version_missing",
+               "source_sha256" => Digest::SHA256.hexdigest(source), "stdout" => stdout } unless lean_version
+      lean_version = JSON.parse(lean_version)
 
       dependencies = obligations.to_h do |name, _left, _right|
         line = stdout.lines.find { |entry| entry.include?("'#{name}'") }
@@ -1988,7 +2034,7 @@ module RailsFormal
                  "forbidden_axioms" => forbidden_axioms, "stdout" => stdout }
       end
 
-      { "status" => "lean_checked", "command" => "lake env lean --stdin", "lean_version" => lean_version.strip,
+      { "status" => "lean_checked", "command" => "lake env lean --stdin", "lean_version" => lean_version,
         "source_sha256" => Digest::SHA256.hexdigest(source), "theorem_names" => obligations.map(&:first),
         "axiom_dependencies" => dependencies, "lean_source" => source }
     rescue SystemCallError => error

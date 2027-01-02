@@ -5,10 +5,42 @@ require "open3"
 require "tmpdir"
 require "json"
 require "digest"
+require_relative "../lib/rails_formal/leave_database_effects"
 
 class Rf36EffectsCliTest < Minitest::Test
   CLI = ENV.fetch("RF36_TEST_CLI", File.expand_path("../bin/rubylemma", __dir__))
   ROOT = File.join(__dir__, "fixtures/rf36")
+  DATABASE_EXPECTATION_SHA256 = "e6a2b5551aee8b4855587ee6cc96c30d722f31ecbabb76b5e6ff16d321a7fde0".freeze
+
+  def test_independent_database_oracle_is_digest_bound_and_rejects_duplicate_or_mistyped_rows
+    path = File.join(ROOT, "database_expectation.json")
+    bytes = File.binread(path)
+    assert_equal DATABASE_EXPECTATION_SHA256, Digest::SHA256.hexdigest(bytes)
+    oracle = RailsFormal::LeaveDatabaseEffects.load_database_expectation(path)
+    assert_equal 8, oracle.fetch("cases").size
+
+    duplicate_key = '{"kind":"one","kind":"two"}'
+    error = assert_raises(JSON::ParserError) do
+      JSON.parse(duplicate_key, allow_duplicate_key: false)
+    end
+    assert_match(/duplicate key/, error.message)
+
+    bad_snapshot = Marshal.load(Marshal.dump(oracle.fetch("initial_snapshot")))
+    bad_snapshot.fetch("requests").first[0] = 17.0
+    refute RailsFormal::LeaveDatabaseEffects.valid_snapshot?(bad_snapshot)
+
+    Dir.mktmpdir do |dir|
+      changed_path = File.join(dir, "changed-database-expectation.json")
+      changed = bytes.sub('"durable": {"requests": [[17, 1], [18, 0]]',
+                          '"durable": {"requests": [[17, 0], [18, 0]]')
+      refute_equal bytes, changed
+      File.binwrite(changed_path, changed)
+      error = assert_raises(RuntimeError) do
+        RailsFormal::LeaveDatabaseEffects.load_database_expectation(changed_path)
+      end
+      assert_match(/digest mismatch/, error.message)
+    end
+  end
 
   def replay(source, code, env = {})
     Dir.mktmpdir do |dir|
@@ -42,14 +74,36 @@ class Rf36EffectsCliTest < Minitest::Test
     end
   end
 
+  def test_changed_policy_and_removed_service_invalidate_matching_snapshots
+    Dir.mktmpdir do |dir|
+      policy = File.join(dir, "policy.rb")
+      service = File.join(dir, "service.rb")
+      File.binwrite(policy, File.binread(File.join(ROOT, "neutral_policy.rb")))
+      # The probe loads a snapshot. Simulate edits to the caller's files at that point.
+      source = File.binread(File.join(ROOT, "leave_service.rb"))
+      source << "\nFile.binwrite(#{policy.dump}, 'raise :changed')\nFile.delete(#{service.dump})\n"
+      File.binwrite(service, source)
+      _, err, status = Open3.capture3(RbConfig.ruby, CLI, "replay-leave-effects", "--allow-execution",
+                                      "--service", service, policy, "out", chdir: dir)
+      assert_equal "raise :changed", File.binread(policy)
+      refute File.exist?(service)
+      report = JSON.parse(File.binread(File.join(dir, "out/report.json")))
+      assert_equal ["matched"], report.fetch("runs").values.map { |row| row.fetch("status") }.uniq
+      assert_equal 1, status.exitstatus, err
+      assert_equal "incomplete", report.fetch("status")
+      assert_equal %w[policy service], report.fetch("changed_inputs")
+      assert_equal false, report.fetch("normative_approved")
+    end
+  end
+
   def test_cross_tenant_decision_reaches_the_database
     source = File.binread(File.join(ROOT, "leave_service.rb"))
     policy = File.binread(File.join(ROOT, "neutral_policy.rb"))
     changed = policy.sub("return false unless actor_tenant == request_tenant", "# tenant check removed")
     refute_equal policy, changed
     db = replay_service(source, 1, policy_source: changed)
+    assert_equal "mismatch", db.fetch("status"), db.slice("error", "exit", "log_sha256").inspect
     assert_empty db.fetch("differences")
-    assert_equal "mismatch", db.fetch("status")
     assert_equal ["other_tenant_manager_denied"], db.fetch("policy_differences")
     frame = db.dig("cases", "other_tenant_manager_denied")
     assert_equal({ "allowed" => true }, frame.fetch("decision"))
@@ -101,6 +155,32 @@ class Rf36EffectsCliTest < Minitest::Test
     assert_equal [[17, 1]], db.dig("frames", "approved", "durable", "audits")
     assert_equal [], db.dig("frames", "rejected", "durable", "audits")
     assert_equal 1, db.dig("frames", "rejected", "changes")
+    oracle = RailsFormal::LeaveDatabaseEffects.load_database_expectation
+    expected_events = JSON.parse(File.binread(File.join(ROOT, "independent_expectation.json")))
+      .dig("expectation", "effects")
+    oracle.fetch("cases").each do |case_expectation|
+      frame = frames.fetch(case_expectation.fetch("frame"))
+      assert RailsFormal::LeaveDatabaseEffects.matches_frame?(frame, case_expectation, expected_events),
+             case_expectation.fetch("frame")
+    end
+
+    actual = frames.fetch("approved")
+    assert_equal DATABASE_EXPECTATION_SHA256, db.fetch("database_expectation_sha256")
+    approved_expectation = oracle.fetch("cases").find { |entry| entry.fetch("frame") == "approved" }
+    wrong_id = Marshal.load(Marshal.dump(actual))
+    wrong_id["employee_id"] = 43
+    refute RailsFormal::LeaveDatabaseEffects.matches_frame?(wrong_id, approved_expectation, expected_events),
+           "wrong employee ID must fail the independent case binding"
+    noninteger_id = Marshal.load(Marshal.dump(actual))
+    noninteger_id["employee_id"] = 42.0
+    refute RailsFormal::LeaveDatabaseEffects.matches_frame?(noninteger_id, approved_expectation, expected_events),
+           "a numerically equal floating-point ID must fail the exact integer binding"
+
+    changed_oracle = Marshal.load(Marshal.dump(approved_expectation))
+    changed_oracle.fetch("durable").fetch("requests").first[1] = 0
+    refute RailsFormal::LeaveDatabaseEffects.matches_frame?(actual, changed_oracle, expected_events),
+           "changed expected snapshot must fail against the observed database rows"
+
     wrong = replay_service(source.sub("raise ActiveRecord::Rollback unless approved", "nil"), 1)
     assert_equal %w[rejected rejected_other rejected_17_43 rejected_18_42], wrong.fetch("differences")
     assert_equal [[17, 0]], wrong.dig("frames", "rejected", "durable", "audits")

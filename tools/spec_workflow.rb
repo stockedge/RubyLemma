@@ -3631,14 +3631,17 @@ module SpecWorkflowCli
   end
 
   def verify_rspec_evidence_document(artifact)
+    rspec_evidence_report(artifact)["valid"] == true
+  end
+
+  def rspec_evidence_report(artifact)
     Tempfile.create(["ruby_lemma-rspec-evidence-", ".json"]) do |file|
       file.write(JSON.generate(artifact))
       file.flush
-      result = RSpecEvidenceVerifier.new(evidence_path: file.path, repo_root: REPO_ROOT).verify
-      result["valid"] == true
+      RSpecEvidenceVerifier.new(evidence_path: file.path, repo_root: REPO_ROOT).verify
     end
   rescue IOError, SystemCallError
-    false
+    { "valid" => false, "errors" => ["rspec_evidence_io_error"] }
   end
 
   def string_training_rows(expectations, domain, family)
@@ -3796,9 +3799,14 @@ module SpecWorkflowCli
                     end
       fresh, reason = fresh_extractor_evidence?(input_artifact, source_path: source_path)
       return { "status" => "evidence_stale", "stale_artifacts" => [reason] } unless fresh
-      if input_artifact["framework"] != "minitest" && !verify_rspec_evidence_document(input_artifact)
-        return { "status" => "evidence_stale", "stale_artifacts" => ["rspec_evidence_document_invalid"],
-                 "normative_approved" => false }
+      if input_artifact["framework"] != "minitest"
+        verification = rspec_evidence_report(input_artifact)
+        unless verification["valid"] == true
+          # Omit temporary paths and expectation IDs from the CLI diagnostics.
+          codes = verification.fetch("errors").map { |error| error.partition(":").first }.uniq
+          return { "status" => "evidence_stale", "stale_artifacts" => ["rspec_evidence_document_invalid"],
+                   "verification_errors" => codes, "normative_approved" => false }
+        end
       end
 
       raw_expectations = expectations

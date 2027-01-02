@@ -76,6 +76,16 @@ claims:
 - `proof_carrying.json` binds a sample property to evidence, a named Lean
   theorem, an approval, and assumptions. It is intentionally conditional at S3:
   the DB/approval assumptions are not kernel-proved.
+- A `proof_carrying.json` property with `implementation.status: "passed"` must
+  reference a detached attestation accepted by the public key in
+  `trusted_runners.json`. The signed run must bind the exact implementation
+  aggregate via `binding_sha256`, the run input and every declared file by
+  digest, the property commit, and both equivalence-claim and proposition
+  digests when the binding has them. It also needs a successful Ruby test
+  invocation of that bound `*_test.rb` input with positive run/assertion counts
+  and zero failures, errors, or skips. The checker never executes a command
+  taken from the run record. A JSON record with a matching self-computed hash,
+  an unsigned record, or a run of another script remains unverified.
 - evaluation fixtures under `test/fixtures/evaluation/` are neutral comparison
   inputs, not production OSS results.
 
@@ -118,6 +128,17 @@ ruby tools/assurance.rb check --require-resolved
 # Record a real local execution as evidence (command, exit code, commit, input/output digests).
 ruby tools/assurance_run.rb --input test/toolchain_compatibility_test.rb \
   --output /tmp/toolchain-run.json -- ruby -w test/toolchain_compatibility_test.rb
+
+# For a proof-carrying implementation run, add the computed implementation
+# binding and, when present, both separately computed claim/proposition digests.
+# Sign the resulting run with the trusted local runner, then set
+# implementation.run.attestation to the detached attestation path and SHA-256.
+ruby tools/assurance_run.rb --input test/implementation_test.rb \
+  --dependency lib/implementation.rb \
+  --binding-sha256 IMPLEMENTATION_BINDING_SHA256 \
+  --equivalence-claim-sha256 CLAIM_SHA256 \
+  --expected-proposition-sha256 PROPOSITION_SHA256 \
+  --output /tmp/implementation-run.json -- ruby test/implementation_test.rb
 
 # Build and verify the per-condition G1 matrix, then run the strengthened gates.
 ruby tools/assurance_gate_matrix.rb build \
@@ -176,6 +197,13 @@ ruby tools/rubycore_feature_matrix.rb matrix --ruby "$(command -v ruby)"
 # Mutation testing, independent oracles, and the stateful harness have CLI
 # wrappers as well; see the corresponding tool sources for the JSON schemas.
 ```
+
+The `verification_portfolio.rb oracles` JSON CLI is a diagnostic input boundary;
+serialized `status`/`value` rows cannot establish a live oracle run or produce
+`agree`. It requires private adapter execution evidence, which only the
+in-process adapter can create. A report assembled from JSON alone stays
+`incomplete`; use the adapter execution path for results that can establish
+agreement.
 
 ## Status meaning
 
@@ -433,6 +461,22 @@ historical record.
   SQLite schema. The four event traces are separate service probes.
   Arbitrary Rails applications and production transactions remain outside
   this check.
+  The synthetic database probe has only `leave_requests(id, approved)`,
+  `employees(id)`, and an audit table; it checks four request/employee ID
+  pairs, request approval rows, unchanged employee rows and transaction
+  events. It does not observe Rails actor IDs, employee leave counters,
+  request ownership, retries, or the Rails distinction between a committed
+  policy-rejection audit and a rolled-back exception.
+  The installed-gem replay gets policy-call expectations and event sequences
+  from `test/fixtures/rf36/independent_expectation.json`. Its independent
+  row snapshots for all eight true/false inputs across IDs 17/18 and 42/43
+  come from `test/fixtures/rf36/database_expectation.json`; the runtime
+  observations come from `database_probe.rb` and `leave_service.rb`, and
+  `lib/rails_formal/leave_database_effects.rb` checks both sources. The
+  snapshot fixture is digest-pinned, included in the gem and in replay input
+  hashes, and checked by wrong-ID and altered-snapshot negatives. The local
+  Rails D11 observations use a different app schema and remain finite private
+  SQLite observations, not a general SQL refinement.
 - **36.G1, 36.G3 and RF.36.C1** — Each run records its argument vector,
   exit code, counts and SHA-256 of combined stdout and stderr. Source
   hashes cover selected checkout bytes. Local logs, binaries and the
@@ -465,17 +509,17 @@ It does not change the approved catalog or authorize closure.
 | Gate | Evidence and outstanding check |
 | --- | --- |
 | D01 | The neutral leave rules still require independent approval. |
-| D02 | The installed Gem invokes real tools and SQLite. The supplied service uses a synthetic schema. |
-| D03 | See the 13 controls and sampled witnesses in the c57a8259 packet. They do not exhaust Ruby inputs. |
-| D04 | Run `ruby test/rf36_lean_test.rb --seed 36` with Lean 4.36.0. The kernel checks the pure models only. |
-| D05 | The same run checks four required theorem types and printed dependencies. See the table below. |
-| D06 | Compare the packet's fixed decisions, ordered calls and database observations. No general Ruby-to-Lean refinement proof exists here. |
+| D02 | `rails_example/test/active_record_request_test.rb` boots the local Rails application with its configured schema in a private SQLite database and checks the required columns, partial unique idempotency index and employee foreign key before sending requests through the Rails router. It then removes the real app index and foreign key one at a time and confirms schema validation rejects each drift. Positive and negative requests exercise the application controller and ActiveRecord. This is a local sample app only; arbitrary application schemas and deployments remain out of scope. |
+| D03 | `rails_example/test/active_record_request_test.rb` independently checks 168 local Rails create requests across member/manager/admin actor and owner roles, same/cross-department and same/other identity, tenure 5/6 months and requested days 0/1/3/4 (expected HTTP counts: 201×6, 403×144, 422×18). It checks 63 approval requests across the feasible role/department/identity combinations and used-days 0/1/2 around a 3-day request against a 4-day balance (200×14, 403×42, 422×7). The exact status from all 168 create cases, 63 approval setup creates and 63 approval cases is re-evaluated in Lean 4.36.0. These exhaust only the stated finite grids; arbitrary Ruby inputs and deployments remain outside scope. |
+| D04 | `ruby test/rf36_lean_test.rb --seed 36` checks the pure models with Lean 4.36.0. The live Rails D03 test compiles the 294 observed status equations plus observed persisted-approval states against `RailsD03.lean`; this is a finite bridge for this local app, not a general Ruby-to-Lean proof. |
+| D05 | The Lean suite checks six required theorem types and printed dependencies: the existing four and `Rf36RailsD03.create_created_iff` / `Rf36RailsD03.approval_approved_iff`. See the table below. |
+| D06 | The live Rails D03 run compares status, row and audit observations against independent expected rules, then checks the exact observed statuses with Lean. No general Ruby-to-Lean or SQL refinement proof exists here. |
 | D07 | See the Rust mutation, common error tests and theorem substitutions. Authenticated evidence remains open. |
 | D08 | The packet identifies its checkout. Repeat the suite on the candidate commit before acceptance. |
 | D09 | Input and output hashes identify local artifacts. Signed execution provenance remains open. |
-| D10 | Missing tools and incomplete runs have negative CLI tests. Full coverage of interrupted execution remains unverified. |
-| D11 | The decision and effect models are separate. Composition with arbitrary service code remains unproved. |
-| D12 | A changed theorem type fails at its use site. Independent protection of requirements and checkers remains open. |
+| D10 | `test/usap36_u2_evidence_test.rb` rejects each missing native tool, timeout, parent interruption, exit-130 interruption, missing native reports, zero-run and skipped summaries. Owned Ruby children verify large-stream draining, timeout cleanup, TERM-ignoring Unix descendant cleanup, and PID reaping. External tools' internal cancellation remains out of scope; full interruption coverage remains unverified. |
+| D11 | `RailsD03.lean` models the finite approval transition across the employee used-days counter, request approver/remaining/used metadata, and approval/rejection audit counts. The live Rails sweep checks 63 first attempts and 14 successful retries. Additional route cases use four explicit request IDs (17001–17004) attached across two explicit owner IDs (42001–42002), verify each request's actual `employee_id`, approval actor, audit event/actor/employee/request identity, and snapshots of all case employee/request/audit rows before and after each approval and retry. A real 422 balance rejection leaves business rows unchanged and commits one correctly attributed rejection audit. A separate injected exception after audit insertion restores all employee, request and audit row snapshots. These finite local SQLite observations do not prove arbitrary service composition, other DB backends, callbacks, or concurrent schedules. |
+| D12 | Generated Lean equations check each observed request-owner/audit identity tuple. A wrong-owner tuple is a negative control that must fail because `decide` reports the proposition false; existing negatives also alter the used-days and audit-count observations. Independent protection of requirements and checkers, and any authorization to promote a gate, remain open. |
 | D13 | The #84 check rejected stale conditions. Dependency alignment remains outstanding. |
 | D14 | Local regressions cover selected mutations. Hosted CI is excluded from this run. Incremental invalidation remains unverified. |
 | D15 | Independent review and human approval remain outstanding. |
@@ -491,6 +535,176 @@ for `Rf36NeutralPolicy` on Lean 4.36.0. Review any change to this list.
 | `invalid_iff` | `propext`, `Quot.sound` |
 | `noninteger_request` | `propext` |
 | `ordered_effects` | None |
+| `create_created_iff` | `propext`, `Classical.choice`, `Quot.sound` |
+| `approval_approved_iff` | `propext`, `Classical.choice`, `Quot.sound` |
 
 This regression assumes trusted Lean output and fixture sources. It does
 not authenticate a third-party proof log or grant any D gate approval.
+
+### USAP.36.U2 evidence coverage diagnostic
+
+Run `ruby tools/usap36_u2_evidence.rb SNAPSHOT` from the checkout root. Exit 1 emits a usable unverified report for a valid snapshot; a digest mismatch is an explicit historical provenance gap. Exit 2 rejects invalid input, altered historical packets, wrong repositories, missing/duplicate #36/#84 IDs, missing current #161 E1/E2/G101/G102 IDs, or modified/untracked artifacts. Gate rows preserve historical run labels and record current #36/#84/#161 condition IDs, TCB, and proof scope. Issue #36 U2 names #161 applicable D gates and #84 synchronization, but current parsed #161 conditions do not state gate-to-criterion assignments. Therefore D01/D08/D09/D15 carry only `36.U2` as a candidate reference; D13 carries `36.U2` and #84 C1–C9 as candidates. Established links stay empty until issue text supports a specific mapping. All D gates remain unverified. Git subprocesses use `RailsFormal::CheckoutGit::ENVIRONMENT`; the diagnostic does not write Git settings.
+
+### Source ledger history in an unapproved migration draft
+
+An unapproved migration draft retains all four source ledger documents in its
+`previous` field. Its `preserved_history` manifest binds the pinned checkout
+HEAD and snapshot digest to each source file digest, each parsed document
+digest, and each issue decision, evidence, contract, approval-change, and audit
+record digest. This keeps the source decisions and their signed references
+outside the candidate's active decision state.
+
+Restore the exact source Git blobs to a new directory outside the repository
+with:
+
+```sh
+ruby tools/assurance_migration_draft.rb restore-history DRAFT EXPECTED_HEAD EXISTING_EXTERNAL_DIR
+```
+
+`EXPECTED_HEAD` is supplied independently by the caller and must equal the
+draft's source checkout HEAD. The command verifies that HEAD exists in Git,
+checks every source ledger SHA-256 against that commit's blob, then checks the
+stored documents and per-record manifest against the parsed blobs. It writes
+the byte-exact ledger files only to an existing directory outside the
+repository and refuses to overwrite any file. The restore result is for
+historical review only. It does not apply source decisions, evidence, approval
+references, or signatures to the active ledger and does not grant close credit.
+
+### Closed issues in an unapproved migration draft
+
+`tools/assurance_migration_draft.rb` adds a top-level
+`closed_issue_reconciliation_diagnostics` list for snapshot records that are
+`CLOSED` while the candidate resolution is not `resolved`. The diagnostic binds
+the issue number, revision, state and body digest to the supplied snapshot, and
+lists incomplete criteria from the candidate ledger. It is review guidance
+only: it is not copied into `resolution.json` or the snapshot's
+`closure_pending` field, contains no approval, and has no gate effect. The
+candidate status, criterion statuses and evidence remain as produced by the
+existing migration path. A closed issue remains blocked until the normal gate
+receives a valid reviewed resolution or an explicitly supported reconciliation.
+
+### Offline validation of an unapproved migration candidate
+
+Compare the active ledger and a migration draft against the same fresh issue
+snapshot without applying the draft:
+
+```sh
+ruby tools/assurance_migration_candidate_validate.rb DRAFT.json SNAPSHOT.json
+```
+
+The CLI emits JSON to stdout with the authoritative `AssuranceSync` blocker
+lists and counts before and after the candidate, plus the resolved and newly
+introduced blocker counts. It validates snapshot freshness and digest, restores
+the draft's preserved source ledger from its Git blobs, checks that the draft
+source commit is an ancestor of the current checkout, and requires the active
+ledger to equal the preserved source ledger. The source commit need not equal
+the current HEAD: the CLI then rebuilds the candidate from the current checkout
+and snapshot and requires exact agreement for the candidate and closed-issue
+diagnostics.
+
+Exit 0 means the candidate was revalidated and has no sync blockers; exit 1
+means validation succeeded but sync blockers remain; exit 2 means arguments,
+snapshot, history, checkout, or recomputation validation failed. In every case
+the report keeps `close_allowed`, `approval`, and `ledger_write` false. The
+command is a local diagnostic: it neither installs nor applies the draft, does
+not change active ledgers, and grants no approval or close authority.
+
+### Reopened #17 scope migration
+
+The independent migration inventory for the 2026-12-14 #17 revision requires
+the original `17.C1`–`17.C4` IDs plus `17.U1`, `17.U2`, and `17.RF.17.C1`.
+When a snapshot contains this revision, `tools/assurance_migration_draft.rb`
+rejects a candidate that omits or duplicates one of those IDs. Its unapproved
+candidate leaves all seven criteria `not_run`; the earlier resolution and its
+evidence remain in the draft's `previous` section for review. The candidate
+does not grant closure, approval, or evidence credit. A later #17 body revision
+requires a fresh snapshot and an explicit inventory review.
+
+### #33 / #36 / #95 priority command observation
+
+`tools/assurance_priority_observe.rb` runs one fixed command ID from the pending
+priority proposals at a time:
+
+```sh
+ruby tools/assurance_priority_observe.rb SNAPSHOT.json rf33_portfolio
+```
+
+Accepted IDs are `rf33_portfolio`, `rf33_gate_binding`, `rf33_request_replay`,
+`rf33_concurrent`, `rf33_mutation`, `rf33_independent_contract`,
+`rf36_gem_replay`, `rf36_negative`, `rf36_native_cli`, `rf36_effects_cli`,
+`rf36_real_rails_d11`, `ml50_contract`, `ml50_boundary`,
+`ml50_boundary_evidence`, `ml50_recheck`, `ml50_packets`, and `ml50_summary`.
+The caller supplies no shell command or extra arguments. The tool resolves the
+ID through the fixed proposal catalog and refuses IDs not required by a current
+priority draft.
+
+Before execution it requires a fresh validated snapshot, exact #33/#36/#95
+revision, body and criterion bindings, an unchanged generated priority draft,
+tracked regular source inputs, and a clean checkout. It checks the checkout,
+snapshot, proposal, draft, test-source and runtime-environment hashes again
+after the command. Standard Minitest commands require a nonempty run and
+assertion count, zero failures, zero errors, zero skips and exit 0. The Rails
+D11 command uses only the tracked `rails_example/Gemfile` through a fixed
+`BUNDLE_GEMFILE`. The runner clears `RUBYOPT` and `RUBYLIB` so inherited Ruby
+startup hooks cannot change the test process. It accepts exactly one final summary marker with
+`create=168`, `approval=63`, and `lean=294`, and rejects a nonzero exit,
+conflicting marker or stderr error. Rails debug output and diagnostic warnings
+are hashed and retained as local observation details.
+
+The JSON output includes the single command and argv, affected criterion IDs,
+snapshot/proposal/draft/source/environment hashes, output hashes, exit code,
+status and counts. Exit 0 means only that this local command matched its
+bounded output check; exit 1 means the executed command failed that check; exit
+2 means input, freshness, draft, command identity or checkout validation
+failed. `normative_approved`, `attestation`, `promotion_allowed` and
+`close_allowed` remain false. The tool writes no report file or ledger and
+cannot approve or close a criterion.
+
+`tools/assurance_priority_rollup.rb` checks and groups the complete observation
+set against the same fresh snapshot and current clean checkout:
+
+```sh
+ruby tools/assurance_priority_rollup.rb SNAPSHOT.json OBSERVATIONS_DIR
+```
+
+`OBSERVATIONS_DIR` must contain exactly one JSON file for each of the 17 fixed
+IDs listed above, named `<command_id>.json`. The rollup checks each observation's
+exact fields, criterion scope, fixed argv and environment shape, source and
+input hashes, checkout head, zero-failure counts, and authority fields. Minitest
+observations must report nonzero runs and assertions with no failures, errors,
+or skips. The D11 observation must report exactly 168 create, 63 approval, and
+294 Lean cases. It also verifies the snapshot and checkout remain unchanged
+while it reads the set. Tracked text digests accept the checkout's raw bytes or
+their LF/CRLF checkout conversions, so observations from another checkout path
+with the same commit and source content can be reviewed.
+
+The JSON result groups all required command IDs by criterion and includes the
+counts and output digests. Exit 0 means all 17 local observation records match
+the bounded current inputs; exit 2 means the set, inputs, scope, freshness, or
+checkout failed validation. Observation JSON is unauthenticated user-supplied
+data: the rollup cannot establish who ran a command or prove its output came
+from that command. It is not a test executor, attestation, approval, promotion,
+ledger update, or issue closure mechanism. All authority fields remain false.
+
+### #211 short expected-negative control
+
+`tools/assurance_proposal_run.rb` executes the `short` proposal command for
+#211 C4/C5 as an expected-negative control. The fixed one-trial `verify` argv
+must exit 1 with a structured `rejected` report: C1 rejects the three finite
+domains and detects the boundary-excluding, all-rejected, and biased controls;
+C2 and C3 pass; and C4 retains its finite-scope and unverified-boundary
+fields. The runner checks exact report fields and category accounting from the
+real CLI output. An arbitrary nonzero exit, malformed JSON, stderr output, or
+exit 0 fails the control. This remains a non-authoritative local observation;
+it does not attest, promote, or close an issue.
+
+### #212 isolated history command
+
+The proposal runner executes the fixed integration driver command
+(`bash test/integration/distribution_history.sh`) only on a Linux host. It
+requires the script's exact three-line success summary and then reruns the
+tracked `tools/validate_distribution_history_receipt.rb` validator against the
+receipt in the script's fixed `/tmp/rails-history.<8 alphanumeric>` directory.
+Missing receipts, symlinks, altered output, validator errors, and nonzero
+exits fail the command. On Windows the row is recorded as `blocked` with
+`linux_only_command`; it cannot satisfy a proposal criterion.

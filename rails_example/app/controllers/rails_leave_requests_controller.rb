@@ -14,7 +14,7 @@ class RailsLeaveRequestsController < ActionController::API
     days = StrictNat.parse(params.require(:requested_days), "requested_days")
     key = params[:idempotency_key]
     return render(json: { error: "invalid idempotency key" }, status: :bad_request) if
-      key && (!key.instance_of?(String) || !LeaveRequestRecord::REQUEST_KEY_PATTERN.match?(key))
+      !key.nil? && (!key.instance_of?(String) || !LeaveRequestRecord::REQUEST_KEY_PATTERN.match?(key))
 
     request = nil
     response_status = nil

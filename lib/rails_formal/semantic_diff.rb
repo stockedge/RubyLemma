@@ -469,21 +469,36 @@ module RailsFormal
       invariants = keyed_diff(old_model.fetch("invariants", []), new_model.fetch("invariants", []), "id")
       states = keyed_diff(state_rows(old_model), state_rows(new_model), "id")
       changed = [states, transitions, invariants].any? { |diff| diff_changed?(diff) }
+      comparison_contract = %w[semantics observation_map].to_h do |key|
+        old_value = old_model[key]
+        new_value = new_model[key]
+        [key, { "old" => old_value, "new" => new_value, "changed" => old_value != new_value }]
+      end
+      contract_changed = comparison_contract.values.any? { |entry| entry.fetch("changed") }
       {
         "schema_version" => 1,
         "kind" => "rails_formal_model_diff",
         "states" => states,
         "transitions" => transitions,
         "invariants" => invariants,
+        "comparison_contract" => comparison_contract,
         "scope" => {
           "compared_sections" => %w[states transitions invariants],
           "change_kinds" => %w[added removed changed],
           "structural_change" => changed,
+          "comparison_contract_changed" => contract_changed,
           "behavioral_change_evaluated" => false
         },
-        "status" => changed ? "structure_changed" : "no_structural_change",
+        "status" => if changed
+          "structure_changed"
+        elsif contract_changed
+          "comparison_contract_changed"
+        else
+          "no_structural_change"
+        end,
         "limitations" => [
           "The structural comparison covers only added, removed, and changed entries in states, transitions, and invariants; unchanged entries do not cause structure_changed.",
+          "Semantic version and observation-map changes alter the comparison contract; behavioral change is not evaluated by this report.",
           "A structural change is not automatically a behavioral change; operation/expression diff, replay, or model checking is still required.",
           "Unmodelled behavior and implementation drift are not detected.",
           "The report lists changes, not a semantic equivalence proof."
@@ -1329,12 +1344,17 @@ module RailsFormal
                       "- **Compared sections**: #{Array(scope['compared_sections']).join(', ')}",
                       "- **Change kinds**: #{Array(scope['change_kinds']).join(', ')}",
                       "- **Structural change detected**: `#{scope['structural_change']}`",
+                      "- **Comparison contract changed**: `#{scope['comparison_contract_changed']}`",
                       "- **Behavioral change evaluated**: `#{scope['behavioral_change_evaluated']}`"])
       end
       if structure
         { "states" => "State changes", "transitions" => "Transition changes",
           "invariants" => "Invariant changes" }.each do |section, heading|
           lines.concat(["", "## #{heading}", "", "```json", JSON.pretty_generate(structure.fetch(section)), "```"])
+        end
+        if structure["comparison_contract"]
+          lines.concat(["", "## Comparison contract", "", "```json",
+                        JSON.pretty_generate(structure.fetch("comparison_contract")), "```"])
         end
       elsif report["transitions"]
         lines.concat(["", "## Transition changes", "", "```json", JSON.pretty_generate(report.fetch("transitions")), "```"])

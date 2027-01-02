@@ -49,10 +49,15 @@ module ProofCarryingCLI
     values
   end
 
-  def load(path, label)
+  def load(path, label, strict_cache_json: false)
     raise OptionParser::MissingArgument, "--#{label} is required" unless path
 
-    JSON.parse(File.read(path, encoding: "utf-8"))
+    content = File.read(path, encoding: "utf-8")
+    if strict_cache_json
+      RailsFormal::ProofCarrying::Incremental.parse_cache_json(content)
+    else
+      JSON.parse(content)
+    end
   end
 
   def write(value, path)
@@ -105,7 +110,7 @@ module ProofCarryingCLI
 
   def plan(argv)
     options = parse(argv, "Usage: proof_carrying.rb plan --input PLAN.json [--output REPORT.json]")
-    document = load(options[:input], :input)
+    document = load(options[:input], :input, strict_cache_json: true)
     report = RailsFormal::ProofCarrying::Incremental.plan(
       changed_paths: document.fetch("changed_paths"),
       mapping: document.fetch("mapping"),

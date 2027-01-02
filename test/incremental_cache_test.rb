@@ -4,6 +4,8 @@ require "digest"
 require "fileutils"
 require "json"
 require "minitest/autorun"
+require "open3"
+require "rbconfig"
 require "tmpdir"
 require_relative "../lib/rails_formal/proof_carrying"
 
@@ -82,6 +84,55 @@ class IncrementalCacheTest < Minitest::Test
         entry["outputs"][path]["sha256"] = P.digest_file(path)
         refute reusable(entry, path).fetch("reusable"), record.inspect
       end
+    end
+  end
+
+  def test_duplicate_output_status_keys_are_rejected_after_rehashing
+    Dir.mktmpdir("incremental-cache") do |directory|
+      output = File.join(directory, "create.json")
+      entry = entry_for(output)
+      target = JSON.generate(TARGET)
+      File.write(output,
+                 "{\"schema_version\":1,\"kind\":\"#{P::CACHE_OUTPUT_KIND}\"," \
+                 "\"status\":\"failed\",\"status\":\"passed\",\"target\":#{target}}\n")
+      entry["outputs"][output]["sha256"] = P.digest_file(output)
+
+      result = reusable(entry, output)
+      assert_equal false, result.fetch("reusable")
+      assert_match(/duplicate object key|not a JSON verification result/, result.fetch("reason"))
+    end
+  end
+
+  def test_escaped_duplicate_output_keys_are_rejected_after_rehashing
+    Dir.mktmpdir("incremental-cache") do |directory|
+      output = File.join(directory, "create.json")
+      entry = entry_for(output)
+      target = JSON.generate(TARGET)
+      File.write(output,
+                 "{\"schema_version\":1,\"kind\":\"#{P::CACHE_OUTPUT_KIND}\"," \
+                 "\"status\":\"failed\",\"sta\\u0074us\":\"passed\",\"target\":#{target}}\n")
+      entry["outputs"][output]["sha256"] = P.digest_file(output)
+
+      result = reusable(entry, output)
+      assert_equal false, result.fetch("reusable")
+      assert_match(/duplicate object key|not a JSON verification result/, result.fetch("reason"))
+    end
+  end
+
+  def test_plan_cli_rejects_duplicate_keys_in_loaded_cache_manifest
+    Dir.mktmpdir("incremental-cache") do |directory|
+      input = File.join(directory, "plan.json")
+      File.write(input,
+                 "{\"changed_paths\":[],\"mapping\":{},\"semantics\":\"ruby-import-v1\"," \
+                 "\"toolchain\":{\"ruby\":\"3.4.0\"},\"contracts\":{\"leave\":\"#{'1' * 64}\"}," \
+                 "\"cache\":{\"leave_create\":{\"key\":\"old\",\"key\":\"passed\"}}}")
+
+      _stdout, stderr, status = Open3.capture3(
+        RbConfig.ruby, File.expand_path("../tools/proof_carrying.rb", __dir__),
+        "plan", "--input", input
+      )
+      assert_equal 2, status.exitstatus
+      assert_match(/duplicate|already defined/i, stderr)
     end
   end
 

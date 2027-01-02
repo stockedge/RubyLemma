@@ -49,6 +49,8 @@ module RailsFormalWorkflowCLI
       timeout: 60,
       require_revision: false,
       performance_format: "json",
+      risk_baseline: nil,
+      risk_baseline_digest: nil,
       select: [],
       counterexamples: [],
       revoked_approvals: [],
@@ -109,6 +111,12 @@ module RailsFormalWorkflowCLI
       parser.on("--property-registry PATH", "Explicit verification plan property registry JSON") do |value|
         options[:property_registry] = value
       end
+      parser.on("--risk-baseline FILE", "Reviewed risk baseline file for an expectation registry") do |path|
+        options[:risk_baseline] = path
+      end
+      parser.on("--risk-baseline-sha256 SHA256", "Expected SHA256 of the reviewed risk baseline file") do |digest|
+        options[:risk_baseline_digest] = digest
+      end
 
       parser.on("--select ID", "Selected property id for isolated execution (repeatable)") do |value|
         options[:select] << value
@@ -154,6 +162,17 @@ module RailsFormalWorkflowCLI
     parser.parse!(argv)
     unless argv.empty?
       raise RailsFormal::Workflow::InvalidInput, "unexpected arguments: #{argv.join(' ')}"
+    end
+    if options[:risk_baseline].nil? != options[:risk_baseline_digest].nil?
+      raise RailsFormal::Workflow::InvalidInput, "--risk-baseline and --risk-baseline-sha256 must be used together"
+    end
+    if options[:risk_baseline] && !options[:property_registry]
+      raise RailsFormal::Workflow::InvalidInput, "--risk-baseline requires --property-registry"
+    end
+    if options[:risk_baseline]
+      options[:risk_baseline] = {
+        path: File.expand_path(options[:risk_baseline]), digest: options[:risk_baseline_digest]
+      }
     end
     unless %w[json text].include?(options.fetch(:performance_format))
       raise RailsFormal::Workflow::InvalidInput, "unknown format #{options[:performance_format].inspect}"
@@ -316,6 +335,8 @@ module RailsFormalWorkflowCLI
     puts "  --now ISO8601               Approval validity evaluation time"
     puts "  --spec-model/--refinement/--verification-plan-registry/--quint PATH"
     puts "  --property-registry PATH    Explicit verification property registry"
+    puts "  --risk-baseline FILE        Reviewed baseline for an expectation registry"
+    puts "  --risk-baseline-sha256 SHA  Expected baseline file SHA256"
     puts ""
     puts "Isolated execution options:"
     puts "  --select ID                 Selected property id (repeatable)"

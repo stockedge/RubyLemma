@@ -5,6 +5,8 @@ require_relative "../lib/ml50/adapters"
 require_relative "../lib/ml50/lean_audit"
 require_relative "../lib/ml50/profile_evidence"
 
+root = File.expand_path("..", __dir__)
+Dir.chdir(root)
 command = [ML50::Adapters::PYTHON_BIN, "-I", "-B", "tools/ml50_ruby.py"]
 output, errors, status = Open3.capture3(*command)
 abort errors unless status.success? && errors.empty?

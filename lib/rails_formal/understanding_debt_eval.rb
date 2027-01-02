@@ -195,11 +195,25 @@ module RailsFormal
       qs
     end
 
-    def evaluate_50_questions
+    # Pin the neutral benchmark independently of the files observed at run time.
+    RECORDED_APPROVAL_DIGESTS = {
+      "source_sha256" => "296440669d0c34b1291d703ce8a1fd4a839b4d1bd4aa4b163686514e77927d43",
+      "spec_sha256" => "06811b6ac3a1d2fde8d9f10d704e035602904227b3580f47b36faa7cbd4cd47b"
+    }.freeze
+    APPROVAL_RULE = File.expand_path("../../test/fixtures/rspec_expectation_extractor/amount_approval_rule.rb", __dir__)
+
+    def evaluate_50_questions(rule_path: APPROVAL_RULE)
+      # Hash bytes before scoring. The answering arms receive no source text.
+      table = SpecAnswerabilityGate.render_decision_table_and_json(
+        spec_id: "SPEC-NEUTRAL-AMOUNT-01", min_inclusive: 0, max_inclusive: 100_000, unit: "JPY"
+      )
+      current = { "source_sha256" => Digest::SHA256.file(rule_path).hexdigest,
+                  "spec_sha256" => table.fetch("render_sha256") }
       questions = build_50_questions
       known_table = { 0 => true, 50_000 => true, 100_000 => true, 100_001 => false, -1 => false }
 
       approval_bundle = {
+        "artifact_digests" => RECORDED_APPROVAL_DIGESTS,
         "covered_observed_targets" => ["approval_decision"],
         "out_of_scope" => ["notification_count"],
         "evidence_ids" => ["Rails.ImplSpecCorrespondence.impl_spec_bidirectional_equiv"],
@@ -225,6 +239,14 @@ module RailsFormal
         ]
       }
 
+      query_gate = lambda do |question|
+        if question["observed_target"] == "discounted_price"
+          SpecAnswerabilityGate.answer_query(query: question, spec_bundle: discount_bundle)
+        else
+          SpecAnswerabilityGate.answer_query(query: question, spec_bundle: approval_bundle, current_digests: current)
+        end
+      end
+
       arms = [
         score_arm("table_lookup_baseline", questions, impl_lines_read: 0) do |q|
           if q["observed_target"] == "approval_decision" && q["question_kind"] == "current_implementation" && known_table.key?(q["input"])
@@ -237,8 +259,7 @@ module RailsFormal
           { "abstained" => false, "answer" => true }
         end,
         score_arm("guaranteed_spec_only_source_blocked", questions, impl_lines_read: 0) do |q|
-          bundle = q["observed_target"] == "discounted_price" ? discount_bundle : approval_bundle
-          resp = SpecAnswerabilityGate.answer_query(query: q, spec_bundle: bundle)
+          resp = query_gate.call(q)
           if %w[answerable_from_spec answerable_with_assumptions].include?(resp["status"])
             { "abstained" => false, "answer" => resp["answer"] }
           else
@@ -246,8 +267,7 @@ module RailsFormal
           end
         end,
         score_arm("guaranteed_spec_plus_minimal_ref", questions, impl_lines_read: 12 * 10) do |q|
-          bundle = q["observed_target"] == "discounted_price" ? discount_bundle : approval_bundle
-          resp = SpecAnswerabilityGate.answer_query(query: q, spec_bundle: bundle)
+          resp = query_gate.call(q)
           if %w[answerable_from_spec answerable_with_assumptions].include?(resp["status"])
             { "abstained" => false, "answer" => resp["answer"] }
           elsif q["category"] == "state_and_side_effect"
@@ -267,6 +287,7 @@ module RailsFormal
       {
         "schema_version" => SCHEMA_VERSION,
         "kind" => EVAL_KIND,
+        "freshness" => { "recorded" => RECORDED_APPROVAL_DIGESTS, "current" => current },
         "evaluated_at" => Time.now.utc.iso8601,
         "scope_labels" => scope_labels,
         "total_questions" => questions.length,

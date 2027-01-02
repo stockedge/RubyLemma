@@ -214,6 +214,31 @@ class RailsWorkflowTest < Minitest::Test
     }
   end
 
+  def test_workflow_rejects_omitted_and_downgraded_properties
+    runner = RailsFormal::Workflow::Runner.allocate
+    property = runner.send(:generated_property, "p", "authorize tenant approval", "descriptive_unapproved", [])
+    expected = { "authorization" => "high", "isolation" => "high", "approval" => "high" }
+    assert_equal expected, property.fetch("risks")
+    check = ->(rows) { runner.send(:check_workflow_risks!, { "properties" => rows }, [property]) }
+    check.call([property])
+    [property.merge("description" => "unrelated"),
+     property.merge("candidate_status" => "approved_normative")].each do |replacement|
+      assert_raises(RailsFormal::Workflow::InvalidInput) { check.call([replacement]) }
+    end
+    assert_raises(RailsFormal::Workflow::InvalidInput) { check.call([property, property.merge("id" => "extra")]) }
+    assert_raises(RailsFormal::Workflow::InvalidInput) { check.call([property.reject { |key, _| key == "risk_terms" }]) }
+    altered_terms = property.fetch("risk_terms").transform_values { |terms| [*terms, "untrusted alteration"] }
+    assert_raises(RailsFormal::Workflow::InvalidInput) do
+      check.call([property.merge("risk_terms" => altered_terms)])
+    end
+    assert_raises(RailsFormal::Workflow::InvalidInput) { check.call([]) }
+    expected.each_key do |dimension|
+      downgraded = property.merge("risks" => expected.merge(dimension => "low"))
+      error = assert_raises(RailsFormal::Workflow::InvalidInput) { check.call([downgraded]) }
+      assert_includes error.message, dimension
+    end
+  end
+
   def test_help_forbidden_options_schema_and_exit_codes
     stdout, stderr, status = run_cli("--help")
     assert_equal 0, status.exitstatus, stderr
@@ -273,6 +298,110 @@ class RailsWorkflowTest < Minitest::Test
     assert_equal "unknown", runner.send(:aggregate_execution_results,
                                          [{ "property_id" => "property-a", "status" => "unknown" }])
     assert_equal "unknown", runner.send(:aggregate_execution_results, [])
+  end
+
+  def test_resume_rechecks_changed_bytes_with_the_same_dirty_path
+    with_checkout do |dir|
+      populate(dir)
+      commit_fixture(dir)
+      path = File.join(dir, "app/models/order.rb")
+      File.open(path, "ab") { |f| f.write("# draft one") }
+      with_workspace do |workspace|
+        _, err, status = run_full(workspace, dir, ["--through", "descriptive"])
+        assert_equal 0, status.exitstatus, err
+        original = manifest(workspace)
+        File.binwrite(path, File.binread(path).sub("draft one", "draft two"))
+        _, err, status = run_full(workspace, dir, ["--through", "evidence"])
+        assert_equal 0, status.exitstatus, err
+        current = manifest(workspace)
+        refute_equal original.dig("stages", "evidence", "output_sha256"),
+                     current.dig("stages", "evidence", "output_sha256")
+        refute current.fetch("stages").key?("descriptive")
+        row = read_stage(workspace, "evidence").fetch("sources").find { |r| r["path"] == "app/models/order.rb" }
+        assert_equal Digest::SHA256.file(path).hexdigest, row.fetch("sha256")
+      end
+    end
+  end
+
+  def test_installed_workflow_resumes_without_losing_pending_status_or_ignoring_map_inputs
+    cli = ENV.fetch("RF198_TEST_CLI", File.join(ROOT, "bin/rubylemma"))
+    with_checkout do |dir|
+      populate(dir)
+      commit_fixture(dir)
+      with_workspace do |workspace|
+        run = lambda do |expected, *args|
+          out, err, code = Open3.capture3(RbConfig.ruby, cli, "workflow", "run", "--root", dir,
+                                          "--workspace", workspace, *args, chdir: workspace)
+          assert_equal expected, code.exitstatus, "#{err} #{out[0, 300]}"
+        end
+        run.call(0, "--through", "inventory")
+        inventory = manifest(workspace).dig("stages", "inventory")
+        2.times { run.call(3, "--through", "approval") }
+        assert_equal inventory, manifest(workspace).dig("stages", "inventory")
+        run.call(3, "--through", "spec-map")
+        model = File.join(workspace, "model.json")
+        run.call(2, "--through", "spec-map", "--spec-model", model)
+        FileUtils.cp(File.join(ROOT, "rails_formal/assurance/spec_model.json"), model)
+        2.times do
+          File.open(model, "ab") { |f| f.write(" ") }
+          run.call(3, "--through", "spec-map", "--spec-model", model)
+          assert_equal Digest::SHA256.file(model).hexdigest,
+                       read_stage(workspace, "spec-map").dig("reference_model", "model_sha256")
+        end
+        run.call(3)
+        assert_equal "not_proved", read_stage(workspace, "report").fetch("proof_status")
+        registry = read_stage(workspace, "verification-plan").fetch("registry")
+        registry["require_all_risk_dimensions"] = false
+        supplied = write(workspace, "supplied.json", JSON.generate(registry))
+        run.call(3, "--property-registry", supplied)
+        reviewed = read_stage(workspace, "verification-plan")
+        assert_equal Digest::SHA256.file(supplied).hexdigest, reviewed.fetch("registry_sha256")
+        assert_equal registry, reviewed.fetch("registry")
+        planned = reviewed.dig("plan", "properties", 0)
+        assert_includes planned.fetch("missing_required_risk_dimensions"), "isolation"
+        assert_equal "gap", planned.fetch("status")
+        original = registry.fetch("properties").first
+        altered = original.merge("description" => "lastStatus == 403")
+        changed = write(workspace, "changed.json", JSON.generate(registry.merge("properties" => [altered])))
+        run.call(2, "--property-registry", changed)
+        registry.fetch("properties").first["risks"] = { "crud" => "low" }
+        downgraded = write(workspace, "downgraded.json", JSON.generate(registry))
+        run.call(2, "--property-registry", downgraded)
+        run.call(2, "--property-registry", File.join(workspace, "absent.json"))
+        write(dir, "app/models/order.rb", "class Order; end")
+        run.call(4)
+      end
+    end
+  end
+
+  def test_resume_rejects_v2_manifest_with_cached_stages_after_risk_terms_constraint
+    old_contract = W::STAGE_CONTRACT.dup
+    old_contract["rules"] = old_contract.fetch("rules").merge(
+      "workflow_risk_floor" => "linked_scenario_high_v2"
+    )
+    old_digest = RailsFormal::StableDigest.sha256(old_contract)
+    with_checkout do |dir|
+      populate(dir)
+      commit_fixture(dir)
+      with_workspace do |workspace|
+        stdout, stderr, status = run_cli("run", "--root", dir, "--workspace", workspace,
+                                         "--through", "inventory")
+        assert_equal 0, status.exitstatus, "#{stderr} #{stdout}"
+        old_manifest = manifest(workspace)
+        old_manifest["contract"]["sha256"] = old_digest
+        old_manifest.fetch("stages").each_value { |record| record["contract_sha256"] = old_digest }
+        old_manifest["manifest_checksum"] = RailsFormal::StableDigest.sha256(
+          old_manifest.reject { |key, _| key == "manifest_checksum" }
+        )
+        File.binwrite(File.join(workspace, "manifest.json"), JSON.generate(old_manifest))
+
+        _out, err, resumed = run_cli("run", "--root", dir, "--workspace", workspace,
+                                    "--through", "inventory")
+        assert_equal 4, resumed.exitstatus
+        assert_includes err, "manifest contract digest mismatch"
+        assert_equal old_manifest.fetch("stages"), manifest(workspace).fetch("stages")
+      end
+    end
   end
 
   def test_full_pipeline_pending_approval_binds_manifest_and_never_marks_proved
@@ -350,6 +479,12 @@ class RailsWorkflowTest < Minitest::Test
 
         plan = read_stage(workspace, "verification-plan")
         refute_empty plan.dig("plan", "properties")
+        property = plan.dig("registry", "properties", 0)
+        assert_includes property.dig("risk_terms", "approval"), "approve"
+        assert_equal "high", property.dig("risks", "approval")
+        assert_equal "pending", property.fetch("risk_review")
+        assert_includes plan.dig("plan", "properties", 0, "required_methods"), "model_check"
+        assert_includes plan.dig("plan", "properties", 0, "required_methods"), "pbt"
         assert plan.dig("plan", "properties").all? { |property|
           property.fetch("methods").values.all? { |status| status != "passed" }
         }

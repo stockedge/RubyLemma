@@ -9,6 +9,7 @@ require "rbconfig"
 require "timeout"
 require "tmpdir"
 require_relative "gen_audit"
+require_relative "proof_module_compiler"
 
 module RailsFormal
   # W237: Zenn P3 - FactoryBot / Fixtures / `let!` / Bounded Stub Assumptions Extractor.
@@ -1131,7 +1132,7 @@ module RailsFormal
 
         command = [
           RbConfig.ruby,
-          "-S", "rspec",
+          Gem.bin_path("rspec-core", "rspec"),
           "--options", options_path,
           "--order", "defined",
           "--require", formatter_path,
@@ -1704,18 +1705,9 @@ module RailsFormal
     end
 
     def with_lean_path(root: repo_root)
-      build_lib = File.join(root, ".lake", "build", "lib", "lean")
-      vendor_lib = File.join(root, "vendor", "ruby-lean", "ruby-lean", ".lake", "build", "lib", "lean")
-      old_lean_path = ENV["LEAN_PATH"]
-      entries = [build_lib, vendor_lib, lean_sysroot_libdir, old_lean_path]
-        .compact
-        .map(&:to_s)
-        .reject(&:empty?)
-        .uniq
-      ENV["LEAN_PATH"] = entries.join(File::PATH_SEPARATOR)
-      yield
-    ensure
-      ENV["LEAN_PATH"] = old_lean_path
+      RailsFormal::ProofModuleCompiler.with_lean_path(root: root, module_name: LEAN_MODULE) do |env, package_root|
+        yield(env, package_root)
+      end
     end
 
     def verify_certificate(dir, filename, source, expected_theorems: nil)
@@ -1766,7 +1758,9 @@ module RailsFormal
         end
       end
 
-      result = with_lean_path { GenAudit.verify(dir, filename, source) }
+      result = with_lean_path do |env, package_root|
+        GenAudit.verify(dir, filename, source, env: env, chdir: package_root)
+      end
       result = result.merge("theorem_names" => Array(expected_theorems)) if expected_theorems
       sanitize_value(result)
     rescue StandardError => error

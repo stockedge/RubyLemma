@@ -11,8 +11,12 @@ require "tmpdir"
 require_relative "../lib/rails_formal/verification_portfolio"
 require_relative "../lib/rails_formal/stateful_harness"
 require_relative "../lib/rails_formal/review_requirement_gate"
+require_relative "support/test_deadline"
+require_relative "support/assurance_snapshot"
 
 class Review363738Test < Minitest::Test
+  include TestDeadline
+  include AssuranceSnapshot
   P = RailsFormal::VerificationPortfolio
   H = RailsFormal::StatefulHarness
   ROOT = File.expand_path("..", __dir__)
@@ -30,6 +34,14 @@ class Review363738Test < Minitest::Test
   QUINT_MODEL = "#{REVIEW}/neutral_leave.qnt"
   LEAN_PROOF = "#{REVIEW}/NeutralLeave.lean"
   HEAD = `git -C "#{ROOT}" rev-parse HEAD`.strip
+
+  # Keep fixture paths repository-relative without making concurrent evidence
+  # runs see these disposable copies as untracked source files.
+  def with_review_directory(prefix, &block)
+    scratch = File.join(ROOT, ".lake")
+    FileUtils.mkdir_p(scratch)
+    Dir.mktmpdir(prefix, scratch, &block)
+  end
 
   def sha(path)
     Digest::SHA256.file(File.expand_path(path, ROOT)).hexdigest
@@ -173,7 +185,7 @@ class Review363738Test < Minitest::Test
     assert_equal "error", circular_report.fetch("status")
     assert(circular_report.fetch("evidence_problems").any? { |problem| problem.include?("cycle") })
 
-    Dir.mktmpdir("review-spec-shared-", ROOT) do |directory|
+    with_review_directory("review-spec-shared-") do |directory|
       spec = File.join(directory, "expectation_cap.json")
       document = JSON.parse(File.read(File.join(ROOT, SPEC_CAP), encoding: "UTF-8"))
       document["provenance"]["derived_from"] = ["normal_test"]
@@ -197,7 +209,7 @@ class Review363738Test < Minitest::Test
   def test_36_r4_real_ruby_converter_quint_lean_and_expectation_breaks_are_detected
     skip "Quint CLI is unavailable" if QUINT.nil? || QUINT.empty?
 
-    Dir.mktmpdir("review-ruby-break-", ROOT) do |directory|
+    with_review_directory("review-ruby-break-") do |directory|
       target = File.join(directory, "neutral_leave.rb")
       test = File.join(directory, "neutral_leave_test.rb")
       FileUtils.cp(File.join(ROOT, TARGET), target)
@@ -212,7 +224,7 @@ class Review363738Test < Minitest::Test
       refute_includes detecting, "lean_proof"
     end
 
-    Dir.mktmpdir("review-converter-break-", ROOT) do |directory|
+    with_review_directory("review-converter-break-") do |directory|
       target = File.join(directory, "neutral_leave.rb")
       FileUtils.cp(File.join(ROOT, TARGET), target)
       text = File.read(target, encoding: "UTF-8").sub(
@@ -240,7 +252,7 @@ class Review363738Test < Minitest::Test
                    report.fetch("properties").first.fetch("detecting_oracles").sort
     end
 
-    Dir.mktmpdir("review-quint-break-", ROOT) do |directory|
+    with_review_directory("review-quint-break-") do |directory|
       model = File.join(directory, "neutral_leave.qnt")
       FileUtils.cp(File.join(ROOT, QUINT_MODEL), model)
       text = File.read(model, encoding: "UTF-8").sub(
@@ -253,7 +265,7 @@ class Review363738Test < Minitest::Test
       assert_includes report.fetch("properties").first.fetch("detecting_oracles"), "quint_model"
     end
 
-    Dir.mktmpdir("review-lean-break-", ROOT) do |directory|
+    with_review_directory("review-lean-break-") do |directory|
       proof = File.join(directory, "NeutralLeave.lean")
       FileUtils.cp(File.join(ROOT, LEAN_PROOF), proof)
       text = File.read(proof, encoding: "UTF-8").sub(": used <= total := by", ": used < total := by")
@@ -264,7 +276,7 @@ class Review363738Test < Minitest::Test
       assert_includes report.fetch("properties").first.fetch("detecting_oracles"), "lean_proof"
     end
 
-    Dir.mktmpdir("review-expectation-break-", ROOT) do |directory|
+    with_review_directory("review-expectation-break-") do |directory|
       spec = File.join(directory, "expectation_cap.json")
       document = JSON.parse(File.read(File.join(ROOT, SPEC_CAP), encoding: "UTF-8"))
       document["expectation"]["value"] = false
@@ -287,12 +299,13 @@ class Review363738Test < Minitest::Test
   def test_37_r5_exhaustive_simulation_and_bounded_are_distinct
     skip "Quint CLI is unavailable" if QUINT.nil? || QUINT.empty?
 
-    Dir.mktmpdir("review-exploration-", ROOT) do |directory|
+    with_review_directory("review-exploration-") do |directory|
       simulation = P.quint_simulation(
         model: { "path" => "test/fixtures/quint/exploration_small.qnt" },
         property: { "name" => "committed_implies_active" },
         root: ROOT, quint_executable: QUINT, artifacts_dir: directory,
-        seed: "0x2", max_steps: 4, max_samples: 30, traces: 2
+        seed: "0x2", max_steps: 4, max_samples: 30, traces: 2,
+        timeout_seconds: deadline_for_test(180)
       )
       assert_equal "safe", simulation.fetch("result"), simulation.fetch("execution").inspect
       assert_operator simulation.dig("coverage", "states"), :>, 0
@@ -309,9 +322,13 @@ class Review363738Test < Minitest::Test
       bounded = P.quint_bounded_exploration(
         model: { "path" => "test/fixtures/quint/exploration_small.qnt" },
         property: { "name" => "committed_implies_active" },
-        depth: 4, root: ROOT, quint_executable: QUINT, artifacts_dir: directory
+        depth: 4, root: ROOT, quint_executable: QUINT, artifacts_dir: directory,
+        timeout_seconds: deadline_for_test(240)
       )
       assert_equal "safe", bounded.fetch("result"), bounded.fetch("execution").inspect
+      assert_match(/\A--server-endpoint=localhost:\d+\z/, bounded.dig("execution", "command").last)
+      assert_equal true, bounded.dig("execution", "server_shutdown")
+      assert_equal 1, bounded.dig("execution", "attempts").length
       assert_equal "depth_bound", bounded.fetch("termination")
       assert_operator bounded.dig("coverage", "states"), :>, 0
       bounded_report = P.exploration_report(bounded, root: ROOT, reexecute: false)
@@ -322,9 +339,13 @@ class Review363738Test < Minitest::Test
       exhaustive = P.quint_exploration(
         model: { "path" => "test/fixtures/quint/exploration_small.qnt" },
         property: { "name" => "committed_implies_active" },
-        root: ROOT, quint_executable: QUINT, artifacts_dir: directory
+        root: ROOT, quint_executable: QUINT, artifacts_dir: directory,
+        timeout_seconds: deadline_for_test(180)
       )
+      assert_equal "safe", exhaustive.fetch("result"), exhaustive.dig("execution").inspect
       exhaustive_report = P.exploration_report(exhaustive, root: ROOT, reexecute: true)
+      assert_match(/\A--server-endpoint=localhost:\d+\z/, exhaustive.dig("execution", "command").last)
+      assert_equal true, exhaustive.dig("execution", "server_shutdown")
       assert_equal "exhaustively_safe", exhaustive_report.fetch("status"), exhaustive_report.fetch("problems").inspect
       assert_equal true, exhaustive_report.dig("claims", "proof_of_all_states")
       assert_equal "exhausted", exhaustive_report.fetch("termination")
@@ -335,7 +356,8 @@ class Review363738Test < Minitest::Test
       violation = P.quint_exploration(
         model: { "path" => "test/fixtures/quint/exploration_small_violation.qnt" },
         property: { "name" => "committed_implies_active" },
-        root: ROOT, quint_executable: QUINT, artifacts_dir: directory
+        root: ROOT, quint_executable: QUINT, artifacts_dir: directory,
+        timeout_seconds: deadline_for_test(180)
       )
       assert_equal "violation", violation.fetch("result")
       assert_raises(P::InvalidExplorationReport) do
@@ -344,10 +366,48 @@ class Review363738Test < Minitest::Test
     end
   end
 
+  def test_37_bounded_retries_recorded_apalache_startup_failure_on_fresh_port
+    Dir.mktmpdir("quint-startup-retry-") do |directory|
+      FileUtils.cp(File.join(ROOT, "test/fixtures/quint/exploration_small.qnt"), File.join(directory, "model.qnt"))
+      fake_source = File.join(directory, "fake_quint.rb")
+      counter = File.join(directory, "verify-count")
+      File.write(fake_source, <<~RUBY)
+        if ARGV == ["--version"]
+          puts "Quint 0.35.0"
+          exit 0
+        end
+        counter = #{counter.dump}
+        unless File.file?(counter)
+          File.write(counter, "1")
+          warn "Address already in use while starting Apalache server"
+          exit 1
+        end
+        puts "Model checking completed. No violation found."
+        puts "State 0:"
+      RUBY
+      fake_cli = File.join(directory, "quint.cmd")
+      File.write(fake_cli, "@echo off\r\n\"#{RbConfig.ruby}\" \"%~dp0fake_quint.rb\" %*\r\n")
+
+      result = P.quint_bounded_exploration(
+        model: { "path" => "model.qnt" }, property: { "name" => "committed_implies_active" },
+        depth: 4, root: directory, quint_executable: fake_cli,
+        artifacts_dir: File.join(directory, "artifacts"), timeout_seconds: deadline_for_test(5)
+      )
+      assert_equal "safe", result.fetch("result"), result.dig("execution", "attempts").inspect
+      attempts = result.dig("execution", "attempts")
+      assert_equal 2, attempts.length
+      assert_equal 1, attempts.first.fetch("exit_status")
+      assert_equal "unknown", attempts.first.fetch("result")
+      assert File.file?(File.expand_path(attempts.first.dig("artifact", "path"), directory))
+      refute_equal attempts.first.dig("command").last, attempts.last.dig("command").last
+      assert_equal 0, attempts.last.fetch("exit_status")
+    end
+  end
+
   def test_37_r5_fake_coverage_timeout_wrong_model_and_zero_exploration_are_not_proofs
     skip "Quint CLI is unavailable" if QUINT.nil? || QUINT.empty?
 
-    Dir.mktmpdir("review-exploration-negative-", ROOT) do |directory|
+    with_review_directory("review-exploration-negative-") do |directory|
       simulation = P.quint_simulation(
         model: { "path" => "test/fixtures/quint/exploration_small.qnt" },
         property: { "name" => "committed_implies_active" },
@@ -440,7 +500,7 @@ class Review363738Test < Minitest::Test
   end
 
   def test_37_r4_registration_binds_target_input_command_and_promotes_replayable_asset
-    Dir.mktmpdir("review-registry-", ROOT) do |directory|
+    with_review_directory("review-registry-") do |directory|
       target = File.join(directory, "target.rb")
       input = File.join(directory, "input.json")
       artifact = File.join(directory, "artifact.json")
@@ -494,7 +554,7 @@ class Review363738Test < Minitest::Test
     skip "Lean is unavailable" unless File.file?(LEAN)
     skip "Quint CLI is unavailable" if QUINT.nil? || QUINT.empty?
 
-    Dir.mktmpdir("review-inductive-", ROOT) do |directory|
+    with_review_directory("review-inductive-") do |directory|
       proof = P.lean_inductive_proof(
         model: { "path" => QUINT_MODEL },
         property: { "name" => "balance_safe" },
@@ -562,7 +622,7 @@ class Review363738Test < Minitest::Test
       refute_nil mutant.dig("semantic_change", "description")
     end
 
-    Dir.mktmpdir("review-generator-", ROOT) do |directory|
+    with_review_directory("review-generator-") do |directory|
       duplicate = File.join(directory, "duplicate.rb")
       File.write(duplicate, "a = 1\na = 1\n")
       missing = File.join(directory, "missing.rb")
@@ -591,7 +651,7 @@ class Review363738Test < Minitest::Test
     skip "Quint CLI is unavailable" if QUINT.nil? || QUINT.empty?
     skip "Lean is unavailable" unless File.file?(LEAN)
 
-    Dir.mktmpdir("review-multiedit-", ROOT) do |directory|
+    with_review_directory("review-multiedit-") do |directory|
       ruby = File.join(directory, "neutral_leave.rb")
       test = File.join(directory, "neutral_leave_test.rb")
       model = File.join(directory, "neutral_leave.qnt")
@@ -616,7 +676,7 @@ class Review363738Test < Minitest::Test
                      "adapter" => "quint" },
         "lean" => { "command" => [LEAN, rel(proof)], "adapter" => "lean" }
       }
-      report = P::MutationRunner.new(ROOT).run(mutant, methods: methods, timeout_seconds: 90)
+      report = P::MutationRunner.new(ROOT).run(mutant, methods: methods, timeout_seconds: deadline_for_test(90))
       assert_equal "all_killed", report.fetch("status"), report.inspect
       assert_equal true, report.fetch("applied")
       methods.each_key do |method|
@@ -638,7 +698,7 @@ class Review363738Test < Minitest::Test
     skip "Quint CLI is unavailable" if QUINT.nil? || QUINT.empty?
     skip "Lean is unavailable" unless File.file?(LEAN)
 
-    Dir.mktmpdir("review-cohort-", ROOT) do |directory|
+    with_review_directory("review-cohort-") do |directory|
       ruby = File.join(directory, "neutral_leave.rb")
       test = File.join(directory, "neutral_leave_test.rb")
       model = File.join(directory, "neutral_leave.qnt")
@@ -687,7 +747,7 @@ class Review363738Test < Minitest::Test
         "required_kinds" => P::REQUIRED_MUTATION_KINDS,
         "allowed_missing_kinds" => P::REQUIRED_MUTATION_KINDS - mutants.map { |mutant| mutant["kind"] }.uniq
       )
-      cohort = P::MutationCohort.new(ROOT, timeout_seconds: 90).run(
+      cohort = P::MutationCohort.new(ROOT, timeout_seconds: deadline_for_test(90)).run(
         mutants: catalog.fetch("mutants"), methods: methods
       )
       assert_equal "complete", cohort.fetch("status"), cohort.fetch("mutants").inspect
@@ -708,7 +768,7 @@ class Review363738Test < Minitest::Test
   end
 
   def test_38_r3_r4_self_declared_equivalence_duplicate_holdout_and_forged_kills_are_rejected
-    Dir.mktmpdir("review-mutation-negative-", ROOT) do |directory|
+    with_review_directory("review-mutation-negative-") do |directory|
       File.write(File.join(directory, "target.rb"), "x = 1\n")
       File.write(File.join(directory, "test.rb"), <<~RUBY)
         require "minitest/autorun"
@@ -777,7 +837,51 @@ class Review363738Test < Minitest::Test
   # ---------------------------------------------------------------
   # S1: requirement sync/close eligibility via #84
   # ---------------------------------------------------------------
-  def test_s1_current_issue_bodies_require_all_original_r_g_s_conditions
+  def test_s1_rejects_a_missing_sync_condition_even_without_a_catalog
+    issue = JSON.parse(File.binread(File.join(ROOT, "test/fixtures/review/issue_36.json")))
+    issue["body"] = issue.fetch("body").lines.reject { |line| line.include?("36.S1") }.join
+    report = RailsFormal::ReviewRequirementGate.audit(issues: [issue])
+    assert_equal "incomplete", report.fetch("status")
+    assert_includes report.fetch("issues").first.fetch("blockers").join(" "), "36.S1"
+  end
+
+  def test_s1_matches_the_current_revision_and_each_condition_not_just_ids
+    gate = RailsFormal::ReviewRequirementGate
+    snapshot = RailsFormal::AssuranceSync.catalog_file(File.join(ROOT, "rails_formal/assurance/github_issue_state.json"))
+    issues = snapshot.fetch("issues").select { |row| [36, 37, 38].include?(row.fetch("number")) }
+    catalog = { "issues" => issues.map do |issue|
+      parsed = gate.parse_issue(issue)
+      requirements = parsed.slice("issue_revision", "body_sha256", "criteria")
+      requirements.fetch("criteria").each { |criterion| criterion.delete("text") }
+      { "number" => issue.fetch("number"), "requirements" => requirements }
+    end }
+    check = ->(data) { gate.audit(issues: issues, catalog: data, snapshot: snapshot) }
+    original = check.call(catalog)
+    assert_equal "requirements_complete", original.fetch("status")
+    assert_equal({ 36 => 17, 37 => 20, 38 => 17 }, original.fetch("issues").to_h { |i| i.values_at("number", "criterion_count") })
+    [
+      ->(r) { r["issue_revision"] = "other" },
+      ->(r) { r["body_sha256"] = "0" * 64 },
+      ->(r) { r["criteria"].first["normalized_sha256"] = "0" * 64 },
+      ->(r) { r["criteria"].first["depends_on"] = [999] },
+      ->(r) { r["criteria"].first["mandatory"] = false },
+      ->(r) { r["criteria"] << r["criteria"].first.dup },
+      ->(r) { r["criteria"].reverse! }
+    ].each_with_index do |mutate, index|
+      copy = JSON.parse(JSON.generate(catalog))
+      mutate.call(copy["issues"].find { |row| row["number"] == 36 }.fetch("requirements"))
+      report = check.call(copy)
+      issue = report.fetch("issues").find { |row| row["number"] == 36 }
+      refute issue.fetch("catalog_matches_current"), index.to_s
+      refute report.fetch("all_requirements_present")
+      assert_equal "incomplete", report.fetch("status")
+    end
+    other = issues.map { |row| row.merge("revision" => "other") }
+    result = gate.audit(issues: other, snapshot: snapshot)
+    assert_equal "incomplete", result.fetch("status")
+  end
+
+  def test_s1_historical_issue_bodies_require_all_original_r_g_s_conditions
     issues = %w[36 37 38].map do |number|
       JSON.parse(File.read(File.join(ROOT, "test/fixtures/review/issue_#{number}.json"), encoding: "UTF-8"))
     end
@@ -815,19 +919,47 @@ class Review363738Test < Minitest::Test
     end
   end
 
-  def test_s1_close_eligibility_uses_the_assurance_sync_mechanism
-    snapshot = JSON.parse(File.read(File.join(ROOT, "rails_formal/assurance/github_issue_state.json"), encoding: "UTF-8"))
+  def test_s1_historical_close_eligibility_uses_the_assurance_sync_mechanism
+    report = s1_report(historical: true)
+    assert_equal "close_blocked", report.fetch("status")
+    assert_equal true, report.fetch("all_requirements_present")
+    assert_s1_close_blocked(report)
+  end
+
+  def test_s1_current_requirements_reject_the_stale_catalog
+    report = s1_report(historical: false)
+    assert_equal "incomplete", report.fetch("status")
+    issues = report.fetch("issues").to_h { |item| [item.fetch("number"), item] }
+    assert_equal "complete", issues.fetch(23).fetch("status")
+    { 7 => %w[7.U1 7.U2 7.AXON.7.A1], 36 => %w[36.U1 36.U2 36.RF.36.C1] }.each do |number, missing|
+      issue = issues.fetch(number)
+      assert_equal "incomplete", issue.fetch("status")
+      assert_includes issue.fetch("blockers"), "issue ##{number} body hash does not match the catalog"
+      assert_equal missing, issue.fetch("criterion_ids") - issue.fetch("catalog_ids")
+    end
+    assert_includes issues.fetch(36).fetch("criterion_ids"), "36.S1"
+    assert_s1_close_blocked(report)
+  end
+
+  def s1_report(historical:)
     catalog = JSON.parse(File.read(File.join(ROOT, "rails_formal/assurance/issues.json"), encoding: "UTF-8"))
     resolution = JSON.parse(File.read(File.join(ROOT, "rails_formal/assurance/resolution.json"), encoding: "UTF-8"))
     contracts = JSON.parse(File.read(File.join(ROOT, "rails_formal/assurance/criterion_contracts.json"), encoding: "UTF-8"))
     audit = JSON.parse(File.read(File.join(ROOT, "rails_formal/assurance/audit_findings.json"), encoding: "UTF-8"))
-    records = [7, 23].map { |number| snapshot.fetch("issues").find { |record| record.fetch("number") == number } }
-    report = RailsFormal::ReviewRequirementGate.audit(
+    snapshot = if historical
+                 historical_snapshot(File.join(__dir__, "fixtures/assurance/github-issues-81785e5e.json"), catalog)
+               else
+                 RailsFormal::AssuranceSync.catalog_file(File.join(ROOT, "rails_formal/assurance/github_issue_state.json"))
+               end
+    records = [7, 23, 36].map { |number| snapshot.fetch("issues").find { |record| record.fetch("number") == number } }
+    RailsFormal::ReviewRequirementGate.audit(
       issues: records, catalog: catalog, resolution: resolution, contracts: contracts,
       audit: audit, snapshot: snapshot,
       now: Time.iso8601(snapshot.fetch("captured_at")) + 3600, max_age_hours: 168
     )
-    assert_equal "close_blocked", report.fetch("status")
+  end
+
+  def assert_s1_close_blocked(report)
     eligibility = report.fetch("close_eligibility")
     assert_equal false, eligibility.find { |item| item["number"] == 36 }["eligible"]
     assert(eligibility.find { |item| item["number"] == 36 }["blockers"].any? do |blocker|

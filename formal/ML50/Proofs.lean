@@ -247,7 +247,13 @@ theorem integer_division_reconstructs (prof : SemanticProfile) (a b : Int)
   | truncDiv | sqlite =>
     refine ⟨a.tdiv b, a.tmod b, ?_, ?_, Int.tdiv_mul_add_tmod a b⟩
     · simpa [evalDiv, mode, nz] using quotientFits _ (Or.inr rfl)
-    · simpa [evalMod, mode, nz] using remainderFits _ (Or.inr rfl)
+    · simpa [evalMod, mode, nz, quotientFits _ (Or.inr rfl)] using remainderFits _ (Or.inr rfl)
+
+theorem rust_min_rem_neg_one :
+    evalMod rustProfile (-9223372036854775808) (-1) = .err .overflowPanic := by rfl
+
+theorem kotlin_min_rem_neg_one :
+    evalMod kotlinProfile (-2147483648) (-1) = .ok (.int 0) := by rfl
 
 theorem false_and_ignores_rhs (prof : SemanticProfile) (env : Env) (lhs rhs : Expr) (fuel : Nat)
     (left : eval prof fuel env lhs = .ok (.bool false)) :

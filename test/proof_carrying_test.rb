@@ -5,8 +5,13 @@ require "fileutils"
 require "json"
 require "minitest/autorun"
 require "open3"
+require "openssl"
+require "shellwords"
+require "rbconfig"
 require "tmpdir"
 require_relative "../lib/rails_formal/proof_carrying"
+require_relative "../lib/rails_formal/assurance"
+require_relative "../tools/assurance_attest"
 
 class ProofCarryingTest < Minitest::Test
   P = RailsFormal::ProofCarrying
@@ -24,7 +29,17 @@ class ProofCarryingTest < Minitest::Test
       File.write(File.join(root, "tools/quint/package.json"), "{}\n")
       File.write(File.join(root, "tools/quint/package-lock.json"), "{}\n")
       File.write(File.join(root, "contract.json"), "{\"property\":\"demo\"}\n")
-      File.write(File.join(root, "impl.rb"), "def demo = true\n")
+      File.write(File.join(root, "impl.rb"), "module DemoImpl; def self.value = true; end\n")
+      FileUtils.mkdir_p(File.join(root, "test"))
+      File.write(File.join(root, "test/impl_test.rb"), <<~RUBY)
+        require "minitest/autorun"
+        require_relative "../impl"
+        class DemoImplementationTest < Minitest::Test
+          def test_demo
+            assert_equal true, DemoImpl.value
+          end
+        end
+      RUBY
       File.write(File.join(root, "Demo.lean"), "namespace Demo\ntheorem demo : True := trivial\nend Demo\n")
       File.write(File.join(root, "evidence.json"), "{\"observed\":true}\n")
 
@@ -66,7 +81,19 @@ class ProofCarryingTest < Minitest::Test
       }
 
       binding = P.compute_binding(property, root: root)
-      property["implementation"]["run"]["sha256"] = write_run(root, binding)
+      key = OpenSSL::PKey.generate_key("ED25519")
+      trust = {
+        "schema_version" => 1,
+        "kind" => "rails_formal_trusted_runners",
+        "runners" => [{
+          "id" => "proof-carrying-test-runner",
+          "public_key" => key.public_to_pem,
+          "allowed_evidence_kinds" => ["run"]
+        }]
+      }
+      run_digest, attestation = write_run(root, binding, key: key)
+      property["implementation"]["run"]["sha256"] = run_digest
+      property["implementation"]["run"]["attestation"] = attestation
       property["proof"]["extraction"]["sha256"] = write_extraction(root)
       property["proof"].merge!(
         "spec_sha256" => binding.fetch("spec_sha256"),
@@ -81,7 +108,13 @@ class ProofCarryingTest < Minitest::Test
         "contract_sha256" => binding.fetch("contract_sha256"),
         "toolchain_sha256" => binding.fetch("toolchain_sha256")
       )
-      yield root, property
+      original_trust_loader = P.method(:project_trusted_runner_policy)
+      P.define_singleton_method(:project_trusted_runner_policy) { trust }
+      begin
+        yield root, property, key, original_trust_loader
+      ensure
+        P.define_singleton_method(:project_trusted_runner_policy, original_trust_loader)
+      end
     end
   end
 
@@ -97,13 +130,61 @@ class ProofCarryingTest < Minitest::Test
     P.digest_file(path)
   end
 
-  def write_run(root, binding, commit: COMMIT, result: "passed", exit_code: 0)
+  def write_run(root, binding, key:, commit: COMMIT, result: "passed", exit_code: nil,
+                binding_sha256: binding.fetch("implementation_sha256"),
+                input: "test/impl_test.rb", skips: 0, equivalence_claim_sha256: nil,
+                expected_proposition_sha256: nil)
     path = File.join(root, "run.json")
-    File.write(path, JSON.generate({
-      "command" => "ruby impl.rb", "result" => result, "exit_code" => exit_code,
-      "commit" => commit, "input_sha256" => binding.fetch("implementation_sha256")
-    }))
-    P.digest_file(path)
+    input_sha = P.digest_file(File.join(root, input))
+    argv = [RbConfig.ruby, input]
+    stdout, stderr, actual_status = Open3.capture3(*argv, chdir: root)
+    actual_result = actual_status.success? ? "passed" : "failed"
+    summary = RailsFormal::Assurance.structured_result({
+      "kind" => "rails_formal_run_evidence", "argv" => argv,
+      "command" => Shellwords.join(argv), "result" => actual_result,
+      "exit_code" => actual_status.exitstatus, "input" => input,
+      "inputs_unchanged" => true, "stdout_tail" => stdout, "stderr_tail" => stderr
+    })
+    record = {
+      "schema_version" => 1, "kind" => "rails_formal_run_evidence",
+      "command" => Shellwords.join(argv), "argv" => argv,
+      "result" => result || actual_result, "exit_code" => exit_code.nil? ? actual_status.exitstatus : exit_code,
+      "commit" => commit, "dirty_worktree" => false, "inputs_unchanged" => true,
+      "input" => input, "input_sha256" => input_sha, "binding_sha256" => binding_sha256,
+      "dependencies" => {}, "environment_artifacts" => nil,
+      "equivalence_claim_sha256" => equivalence_claim_sha256,
+      "expected_proposition_sha256" => expected_proposition_sha256,
+      "stdout_tail" => stdout, "stderr_tail" => stderr,
+      "structured_result" => summary.merge("skips" => skips)
+    }
+    record.delete("structured_result") if skips.zero?
+    record["result"] = actual_result if result == "passed"
+    record.delete_if { |_key, value| value.nil? }
+    record["dependencies"] = binding.fetch("implementation_files").dup
+    File.write(path, JSON.generate(record) + "\n")
+    digest = P.digest_file(path)
+    attestation_path = write_fixture_attestation(root, key)
+    [digest, { "path" => "run.attestation.json", "sha256" => P.digest_file(attestation_path) }]
+  end
+
+  def resign_run_record(root, record, key:)
+    path = File.join(root, "run.json")
+    File.write(path, JSON.generate(record) + "\n")
+    digest = P.digest_file(path)
+    attestation_path = write_fixture_attestation(root, key)
+    { "path" => "run.json", "sha256" => digest,
+      "attestation" => { "path" => "run.attestation.json", "sha256" => P.digest_file(attestation_path) } }
+  end
+
+  def write_fixture_attestation(root, key)
+    key_path = File.join(root, "fixture-private-key.pem")
+    File.write(key_path, key.private_to_pem)
+    attestation = AssuranceAttestCLI.attestation_for(
+      root, File.join(root, "run.json"), "proof-carrying-test-runner", key_path
+    )
+    attestation_path = File.join(root, "run.attestation.json")
+    File.write(attestation_path, JSON.generate(attestation) + "\n")
+    attestation_path
   end
 
   def document(property)
@@ -259,6 +340,138 @@ class ProofCarryingTest < Minitest::Test
       property["implementation"].delete("run")
       error = assert_raises(P::InvalidSpec) { P.build(document(property), root: root) }
       assert_match(/run artifact/, error.message)
+    end
+  end
+
+  def test_handwritten_run_with_correct_file_hash_cannot_prove_execution
+    with_fixture do |root, property|
+      run_path = File.join(root, "run.json")
+      record = JSON.parse(File.read(run_path, encoding: "utf-8"))
+      record["command"] = "ruby arbitrary_command.rb"
+      record["argv"] = [RbConfig.ruby, "arbitrary_command.rb"]
+      File.write(run_path, JSON.generate(record) + "\n")
+      property["implementation"]["run"]["sha256"] = P.digest_file(run_path)
+      error = assert_raises(P::InvalidSpec) { P.build(document(property), root: root) }
+      assert_match(/execute its bound Ruby test input directly/, error.message)
+    end
+  end
+
+  def test_validly_signed_unrelated_script_does_not_certify_bound_test_input
+    with_fixture do |root, property, key|
+      binding = P.compute_binding(property, root: root)
+      record = JSON.parse(File.read(File.join(root, "run.json"), encoding: "utf-8"))
+      record["argv"] = [RbConfig.ruby, "unrelated.rb", "test/impl_test.rb"]
+      record["command"] = Shellwords.join(record["argv"])
+      ref = resign_run_record(root, record, key: key)
+      property["implementation"]["run"].merge!(ref)
+      error = assert_raises(P::InvalidSpec) { P.build(document(property), root: root) }
+      assert_match(/execute its bound Ruby test input directly/, error.message)
+      assert_equal binding.fetch("implementation_sha256"), record.fetch("binding_sha256")
+    end
+  end
+
+  def test_validly_signed_run_for_different_binding_scope_is_rejected
+    with_fixture do |root, property, key|
+      binding = P.compute_binding(property, root: root)
+      record = JSON.parse(File.read(File.join(root, "run.json"), encoding: "utf-8"))
+      record["binding_sha256"] = "0" * 64
+      property["implementation"]["run"].merge!(resign_run_record(root, record, key: key))
+      error = assert_raises(P::InvalidSpec) { P.build(document(property), root: root) }
+      assert_match(/different implementation binding/, error.message)
+      assert_equal binding.fetch("implementation_sha256"), P.compute_binding(property, root: root).fetch("implementation_sha256")
+    end
+  end
+
+  def test_attested_run_rejects_a_changed_dependency
+    with_fixture do |root, property, key|
+      binding = P.compute_binding(property, root: root)
+      dependency_path = File.join(root, "test/extra.rb")
+      File.write(dependency_path, "puts 'before'\n")
+      record = JSON.parse(File.read(File.join(root, "run.json"), encoding: "utf-8"))
+      record.fetch("dependencies")["test/extra.rb"] = P.digest_file(dependency_path)
+      property["implementation"]["run"].merge!(resign_run_record(root, record, key: key))
+      File.write(dependency_path, "puts 'after'\n")
+      error = assert_raises(P::InvalidSpec) { P.build(document(property), root: root) }
+      assert_match(/missing or changed dependency/, error.message)
+      assert_equal binding.fetch("implementation_sha256"), record.fetch("binding_sha256")
+    end
+  end
+
+  def test_distinct_bound_claim_and_proposition_hashes_are_required_and_accepted
+    with_fixture do |root, property, key|
+      binding = P.compute_binding(property, root: root).merge(
+        "equivalence_claim_sha256" => "a" * 64,
+        "expected_proposition_sha256" => "b" * 64
+      )
+      implementation = property.fetch("implementation")
+      digest, attestation = write_run(
+        root, binding, key: key,
+        equivalence_claim_sha256: binding.fetch("equivalence_claim_sha256"),
+        expected_proposition_sha256: binding.fetch("expected_proposition_sha256")
+      )
+      implementation.fetch("run").merge!("sha256" => digest, "attestation" => attestation)
+      assert_equal true, P.verify_implementation(implementation, binding, root).fetch("run_verified")
+
+      record = JSON.parse(File.read(File.join(root, "run.json"), encoding: "utf-8"))
+      record["expected_proposition_sha256"] = "c" * 64
+      implementation.fetch("run").merge!(resign_run_record(root, record, key: key))
+      error = assert_raises(P::InvalidSpec) do
+        P.verify_implementation(implementation, binding, root)
+      end
+      assert_match(/different expected proposition/, error.message)
+    end
+  end
+
+  def test_callers_fixture_trust_policy_cannot_authorize_an_attestation
+    with_fixture do |root, property, _fixture_key, project_trust_loader|
+      FileUtils.mkdir_p(File.join(root, "rails_formal/assurance"))
+      File.write(File.join(root, "rails_formal/assurance/trusted_runners.json"),
+                 JSON.generate({ "schema_version" => 1, "kind" => "rails_formal_trusted_runners",
+                                 "runners" => [{ "id" => "proof-carrying-test-runner",
+                                                 "public_key" => "attacker key",
+                                                 "allowed_evidence_kinds" => ["run"] }] }))
+      P.define_singleton_method(:project_trusted_runner_policy, project_trust_loader)
+      error = assert_raises(P::InvalidSpec) { P.build(document(property), root: root) }
+      assert_match(/unknown runner|attestation signature is invalid|cannot verify attestation signature/, error.message)
+    end
+  end
+
+  def test_attested_skip_is_rejected
+    with_fixture do |root, property, key|
+      binding = P.compute_binding(property, root: root)
+      _digest, attestation = write_run(root, binding, key: key, skips: 1)
+      property["implementation"]["run"]["sha256"] = P.digest_file(File.join(root, "run.json"))
+      property["implementation"]["run"]["attestation"] = attestation
+      error = assert_raises(P::InvalidSpec) { P.build(document(property), root: root) }
+      assert_match(/failed, missing, or skipped structured result/, error.message)
+    end
+  end
+
+  def test_duplicate_keys_in_run_record_are_rejected
+    with_fixture do |root, property|
+      path = File.join(root, "run.json")
+      original = File.read(path, encoding: "utf-8")
+      File.write(path, original.sub('"result":"passed"', '"result":"passed","result":"failed"'))
+      property["implementation"]["run"]["sha256"] = P.digest_file(path)
+      error = assert_raises(P::InvalidSpec) { P.build(document(property), root: root) }
+      assert_match(/duplicate JSON key/, error.message)
+    end
+  end
+
+  def test_duplicate_keys_in_trust_policy_are_rejected
+    error = assert_raises(P::InvalidSpec) do
+      P.parse_unique_json('{"kind":"trusted","kind":"attacker"}', "test trust policy")
+    end
+    assert_match(/duplicate JSON key/, error.message)
+  end
+
+  def test_string_exit_code_is_not_an_integer_success
+    with_fixture do |root, property, key|
+      record = JSON.parse(File.read(File.join(root, "run.json"), encoding: "utf-8"))
+      record["exit_code"] = "0"
+      property["implementation"]["run"].merge!(resign_run_record(root, record, key: key))
+      error = assert_raises(P::InvalidSpec) { P.build(document(property), root: root) }
+      assert_match(/exact clean execution result/, error.message)
     end
   end
 

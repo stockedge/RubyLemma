@@ -47,6 +47,41 @@ module RailsFormal
       end.uniq
     end
 
+    def validate_pending!(issue, record, requests, decision, finding)
+      ordered_ids = S.criterion_ids(issue)
+      ids = ordered_ids.select { |id| requests.key?(id) }
+      return if ids.empty?
+
+      criteria = issue.fetch("requirements").fetch("criteria")
+      catalog = criteria.to_h { |row| [row.fetch("id"), row] }
+      parsed = S.parse_conditions(issue.fetch("number"), record.fetch("body"), known: criteria)
+      current = parsed.to_h { |row| [row.fetch("id"), row] }
+      ids.each do |id|
+        position = ordered_ids.index(id)
+        unless decision.fetch("criteria")[position] == "not_run" &&
+               decision.fetch("criterion_evidence")[position] == [] &&
+               decision.fetch("status") != "resolved" && finding.fetch("verdict") != "verified"
+          raise Error, "pending contract #{id} cannot carry a decision or evidence"
+        end
+
+        request = requests.fetch(id)
+        row = current[id]
+        unless row && row.eql?(catalog[id]) && request.is_a?(Hash)
+          raise Error, "invalid pending contract #{id}"
+        end
+
+        expected = row.slice("body_id", "normalized_sha256", "depends_on", "mandatory")
+        expected["status"] = "requires_independent_contract"
+        if request.key?("reason")
+          reasons = %w[missing_contract criterion_changed contract_identity_differs contract_dependencies_differ]
+          raise Error, "invalid pending contract reason #{id}" unless reasons.include?(request["reason"])
+
+          expected["reason"] = request["reason"]
+        end
+        raise Error, "invalid pending contract #{id}" unless request.eql?(expected)
+      end
+    end
+
     def build(snapshot:, catalog:, resolution:, contracts:, audit:, now: Time.now.utc,
               root: File.expand_path("../..", __dir__))
       root = File.realpath(root)
@@ -74,10 +109,6 @@ module RailsFormal
         required, conditional = S.declared_dependencies(record, req.fetch("criteria"), index)
         issue["blocking_dependencies"] = (Array(issue["blocking_dependencies"]) | required).sort
         issue["conditional_dependencies"] = conditional unless conditional.empty?
-        refs = issue["blocking_dependencies"] + Array(issue["conditional_dependencies"])
-        unless (refs - records.keys).empty? && !refs.include?(number)
-          raise Error, "issue ##{number} has invalid dependencies"
-        end
         key = number.to_s
         entry = resolution.fetch("issues").fetch(key)
         stale = stale_files(entry, root, digests, criterion_ids: S.criterion_ids(issue))
@@ -106,11 +137,8 @@ module RailsFormal
         record = records.fetch(number)
         criteria = issue.fetch("requirements").fetch("criteria")
         required, conditional = S.declared_dependencies(record, criteria, index)
-        refs = (required + conditional + criteria.flat_map { |c| c.fetch("depends_on") }).uniq
-        unknown = refs - records.keys
-        raise Error, "issue ##{number} invalid dependencies #{unknown}" if !unknown.empty? || refs.include?(number)
         issue.merge!("blocking_dependencies" => required, "conditional_dependencies" => conditional,
-                     "dependencies" => refs.sort.map { |n| "##{n}" }, "priority" => issue["title"][/\[(P\d+)\]/, 1])
+                     "priority" => issue["title"][/\[(P\d+)\]/, 1])
         catalog.fetch("issues") << issue
         draft.fetch("contract_requests").each do |id, request|
           if requests.key?(id) || contracts.fetch("criteria").key?(id)
@@ -133,7 +161,20 @@ module RailsFormal
         raise Error, "missing or previously tracked pilot gate ##{gate}" unless target && additions.any? { |d| d["number"] == gate.to_i }
 
         target["blocking_dependencies"] = (target.fetch("blocking_dependencies") | [record["number"]]).sort
-        target["dependencies"] |= ["##{record['number']}"]
+      end
+      # Index references after pilot edges are known. Criterion references
+      # are not automatically prerequisites for closing an issue.
+      issues.each do |issue|
+        number = issue.fetch("number")
+        criteria = issue.fetch("requirements").fetch("criteria")
+        refs = issue.fetch("blocking_dependencies") | Array(issue["conditional_dependencies"]) |
+               criteria.flat_map { |criterion| criterion.fetch("depends_on") }
+        invalid = refs.reject { |ref| ref != number && by_number.key?(ref) }
+        raise Error, "issue ##{number} invalid dependencies #{invalid}" unless invalid.empty?
+
+        issue["dependencies"] = refs.sort.map { |ref| "##{ref}" }
+        validate_pending!(issue, records.fetch(number), requests,
+                          resolution.fetch("issues").fetch(number.to_s), audit.fetch("issues").fetch(number.to_s))
       end
       dependency_resets = invalidate_dependents(issues, resolution, audit, archived)
       ids = issues.flat_map { |issue| S.criterion_ids(issue) }
